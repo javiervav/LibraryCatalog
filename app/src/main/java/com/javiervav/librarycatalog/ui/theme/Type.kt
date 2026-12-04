@@ -1,4 +1,4 @@
-package com.javiervav.librarycatalogue.ui.theme
+package com.javiervav.librarycatalog.ui.theme
 
 import androidx.compose.material3.Typography
 import androidx.compose.ui.text.TextStyle

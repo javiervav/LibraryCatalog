@@ -1,4 +1,4 @@
-package com.javiervav.librarycatalogue.ui.theme
+package com.javiervav.librarycatalog.ui.theme
 
 import android.app.Activity
 import android.os.Build
@@ -34,7 +34,7 @@ private val LightColorScheme = lightColorScheme(
 )
 
 @Composable
-fun LibraryCatalogueTheme(
+fun LibraryCatalogTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
     // Dynamic color is available on Android 12+
     dynamicColor: Boolean = true,

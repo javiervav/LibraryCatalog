@@ -1,4 +1,4 @@
-package com.javiervav.librarycatalogue
+package com.javiervav.librarycatalog
 
 import org.junit.Test
 

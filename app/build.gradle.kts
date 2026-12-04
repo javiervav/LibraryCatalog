@@ -5,11 +5,11 @@ plugins {
 }
 
 android {
-    namespace = "com.javiervav.librarycatalogue"
+    namespace = "com.javiervav.librarycatalog"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.javiervav.librarycatalogue"
+        applicationId = "com.javiervav.librarycatalog"
         minSdk = 24
         targetSdk = 36
         versionCode = 1
