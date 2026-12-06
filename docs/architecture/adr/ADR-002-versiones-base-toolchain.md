@@ -1,5 +1,5 @@
 # ADR-002: Versiones base de la toolchain y del SDK
-- Status: Accepted (AGP y Kotlin sustituidos por ADR-006)
+- Status: Accepted (AGP y Kotlin sustituidos por ADR-006; revisión de versiones para parches sustituida por ADR-016; flags de gradle.properties sustituidos por ADR-017)
 - Date: 2026-12-04
 - Depends on: —
 

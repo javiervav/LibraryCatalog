@@ -1,14 +1,14 @@
 # Módulos y capas
 
-Derived from: [ADR-001](adr/ADR-001-fuente-de-datos-catalogo.md), [ADR-002](adr/ADR-002-versiones-base-toolchain.md), [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-005](adr/ADR-005-cliente-http-y-parseo-html.md), [ADR-006](adr/ADR-006-version-kotlin-agp.md), [ADR-007](adr/ADR-007-politica-de-red.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-009](adr/ADR-009-anotaciones-inyeccion-en-domain.md), [ADR-010](adr/ADR-010-data-como-libreria-android.md), [ADR-011](adr/ADR-011-modelo-de-errores.md). Paquetes y contratos: [contracts.md](contracts.md)
+Derived from: [ADR-001](adr/ADR-001-fuente-de-datos-catalogo.md), [ADR-002](adr/ADR-002-versiones-base-toolchain.md), [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-005](adr/ADR-005-cliente-http-y-parseo-html.md), [ADR-006](adr/ADR-006-version-kotlin-agp.md), [ADR-007](adr/ADR-007-politica-de-red.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-009](adr/ADR-009-anotaciones-inyeccion-en-domain.md), [ADR-010](adr/ADR-010-data-como-libreria-android.md), [ADR-011](adr/ADR-011-modelo-de-errores.md), [ADR-012](adr/ADR-012-librerias-de-tests-unitarios.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md), [ADR-019](adr/ADR-019-build-de-release.md), [ADR-020](adr/ADR-020-formato-y-analisis-estatico.md). Paquetes y contratos: [contracts.md](contracts.md)
 
 ## Módulos
 
 | Módulo | Tipo | Responsabilidad | Depende de |
 |--------|------|-----------------|------------|
-| `:app` | Android application | Punto de entrada (`Application` con `@HiltAndroidApp`, `MainActivity` con `@AndroidEntryPoint`). Es la raíz del grafo de Hilt; las conexiones viven en el `@Module` de cada módulo (ADR-008). Activa el desugaring NIO (`desugar_jdk_libs_nio` 2.1.5). No contiene pantallas, lógica de negocio ni parseo | `:presentation`, `:domain`, `:data` |
+| `:app` | Android application | Punto de entrada (`Application` con `@HiltAndroidApp`, `MainActivity` con `@AndroidEntryPoint`). Es la raíz del grafo de Hilt; las conexiones viven en el `@Module` de cada módulo (ADR-008). Activa el desugaring NIO (`desugar_jdk_libs_nio` 2.1.5). Release optimizada con `optimization { enable = true }` y firmada con `keystore.properties` si existe; reglas propias en `src/main/keepRules/` (ADR-019). Bloque `lint {}` con `checkDependencies = true` y `warningsAsErrors = true`, que revisa todos los módulos (ADR-020). No contiene pantallas, lógica de negocio ni parseo | `:presentation`, `:domain`, `:data` |
 | `:presentation` | Android library (Compose) | Capa de UI: pantallas Compose, ViewModels, modelos UiState/UiEvent, tema | `:domain` |
-| `:domain` | Kotlin/JVM | Modelos de dominio, interfaces de repositorio, errores de dominio, casos de uso | Stdlib de Kotlin, `kotlinx-coroutines-core` y `javax.inject` (solo `@Inject`, ADR-009) |
+| `:domain` | Kotlin/JVM | Modelos de dominio, interfaces de repositorio, errores de dominio, casos de uso | Stdlib de Kotlin, `kotlinx-coroutines-core` y `javax.inject` (solo `@Inject`, ADR-009). Aplica el plugin `com.android.lint` de AGP para que Lint lo revise (ADR-020) |
 | `:data` | Android library (ADR-010) | Implementaciones de repositorio y fuentes de datos: remota (OkHttp 5.5.1 + parseo HTML con jsoup 1.24.1) y local (no hay en la v1). `@Module` de Hilt `internal` | `:domain` |
 
 `:data` es una librería Android (ADR-010), pero no importa nada de `android.*` ni de
@@ -91,6 +91,9 @@ Patrón MVI propio (ADR-004).
 :presentation  (com.javiervav.librarycatalog.presentation)
 ├── mvi/
 │   └── MviViewModel.kt          clase base de todos los ViewModels de pantalla
+├── navigation/                  Navigation 3 (ADR-015)
+│   ├── AppNavKey.kt             sealed interface AppNavKey : NavKey; una clave @Serializable por destino
+│   └── AppNavigation.kt         rememberNavBackStack + NavDisplay + entradas; :app solo llama a AppNavigation()
 ├── <pantalla>/                  un paquete por pantalla (según los diseños aprobados)
 │   ├── <Pantalla>Screen.kt      composable con estado + composable sin estado
 │   ├── <Pantalla>ViewModel.kt   extiende MviViewModel; solo recibe casos de uso
@@ -116,8 +119,16 @@ graph LR
 3. Solo el composable sin estado de nivel de pantalla recibe `onEvent`. Los componentes
    hijos reciben lambdas individuales.
 
+4. Un ViewModel con argumentos de navegación los recibe por constructor con inyección
+   asistida de Hilt (ADR-015).
+
+Dependencias de navegación en `:presentation` (ADR-015): `navigation3-runtime` y
+`navigation3-ui` 1.2.2, `lifecycle-viewmodel-navigation3` 2.11.1,
+`kotlinx-serialization-core` 1.13.0 y el plugin `org.jetbrains.kotlin.plugin.serialization`
+(versión de Kotlin).
+
 Las reglas completas están en `conventions.md`. Los `UiState` y `UiEvent` concretos irán en
-`ui-models.md` cuando haya diseños aprobados.
+`ui-models.md`, y las rutas en `navigation.md`, cuando haya diseños aprobados.
 
 ## Estructura interna de `:data`
 
@@ -225,3 +236,15 @@ graph LR
 - Los reducers se prueban como funciones puras, sin corrutinas (ADR-004).
 - Los parsers se prueban con copias de páginas reales del OPAC en `:data/src/test/resources`
   y con casos de HTML incompleto (ADR-005).
+- Librerías (ADR-012): JUnit 4.13.2, `kotlin-test-junit` (versión = Kotlin) y
+  `kotlinx-coroutines-test` 1.11.0. Sin librerías de terceros de test.
+- Código de test compartido (ADR-012):
+
+| Ubicación | Contenido | Quién lo usa |
+|-----------|-----------|--------------|
+| `:domain/src/testFixtures/kotlin` (plugin `java-test-fixtures`) | `FakeCatalogRepository`; datos de prueba de los modelos de dominio (`aBookSummary()`…) | Tests de `:domain` y, con `testImplementation(testFixtures(project(":domain")))`, de `:presentation` y `:data` |
+| `:data/src/test` | `FakeCatalogRemoteDataSource`, cadena fake de OkHttp, HTML de ejemplo en `resources/` | Solo `:data` |
+| `:presentation/src/test` | `MainDispatcherRule`, tests de reducer y ViewModel | Solo `:presentation` |
+
+- El consumo de los test fixtures no añade dependencias nuevas entre módulos: `:presentation`
+  y `:data` ya dependen de `:domain` (ADR-003).

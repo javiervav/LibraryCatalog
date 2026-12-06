@@ -1,21 +1,75 @@
 # Convenciones para developer y reviewer
 
-Derived from: [ADR-001](adr/ADR-001-fuente-de-datos-catalogo.md), [ADR-002](adr/ADR-002-versiones-base-toolchain.md), [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-005](adr/ADR-005-cliente-http-y-parseo-html.md), [ADR-006](adr/ADR-006-version-kotlin-agp.md), [ADR-007](adr/ADR-007-politica-de-red.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-009](adr/ADR-009-anotaciones-inyeccion-en-domain.md), [ADR-010](adr/ADR-010-data-como-libreria-android.md), [ADR-011](adr/ADR-011-modelo-de-errores.md)
+Derived from: [ADR-001](adr/ADR-001-fuente-de-datos-catalogo.md), [ADR-002](adr/ADR-002-versiones-base-toolchain.md), [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-005](adr/ADR-005-cliente-http-y-parseo-html.md), [ADR-006](adr/ADR-006-version-kotlin-agp.md), [ADR-007](adr/ADR-007-politica-de-red.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-009](adr/ADR-009-anotaciones-inyeccion-en-domain.md), [ADR-010](adr/ADR-010-data-como-libreria-android.md), [ADR-011](adr/ADR-011-modelo-de-errores.md), [ADR-012](adr/ADR-012-librerias-de-tests-unitarios.md), [ADR-013](adr/ADR-013-criterio-de-seleccion-de-dependencias.md), [ADR-014](adr/ADR-014-paginacion-de-resultados.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md), [ADR-016](adr/ADR-016-politica-de-parches-de-version.md), [ADR-017](adr/ADR-017-flags-de-gradle-properties.md), [ADR-018](adr/ADR-018-comprobacion-de-reglas-de-capas.md), [ADR-019](adr/ADR-019-build-de-release.md), [ADR-020](adr/ADR-020-formato-y-analisis-estatico.md)
 
 Reglas de obligado cumplimiento derivadas de ADRs con estado Accepted. Si un ADR queda
 sustituido, sus reglas se actualizan o se eliminan de aquí. Ante cualquier duda o
 conflicto, se registra en `docs/open-questions.md`; no se improvisa.
+
+## Lista de comprobación del reviewer
+
+Reglas que no garantizan el compilador ni Gradle; el reviewer las comprueba en cada
+revisión ([ADR-018](adr/ADR-018-comprobacion-de-reglas-de-capas.md)). El resto de reglas
+de este documento también aplican; estas son las que más fácilmente se escapan.
+
+| Comprobación | ADR |
+|--------------|-----|
+| Ningún `android.*` ni `androidx.*` en `:data` sin un ADR que lo autorice | [ADR-010](adr/ADR-010-data-como-libreria-android.md) |
+| En `:domain`, solo `javax.inject.Inject` en constructores de casos de uso; ni `@Singleton`, ni `@Qualifier`, ni `Provider` | [ADR-009](adr/ADR-009-anotaciones-inyeccion-en-domain.md) |
+| ViewModels con solo casos de uso en el constructor, salvo argumentos de navegación por inyección asistida | [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md) |
+| Reducer puro y exhaustivo; sin canal de efectos; navegación por callbacks | [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md) |
+| Excepciones convertidas a `Outcome` solo en los repositorios de `:data`; `CancellationException` relanzada; sin `runCatching` | [ADR-011](adr/ADR-011-modelo-de-errores.md) |
+| Ninguna dependencia, versión o flag fuera de lo aprobado (parches solo según ADR-016) | [ADR-013](adr/ADR-013-criterio-de-seleccion-de-dependencias.md), [ADR-016](adr/ADR-016-politica-de-parches-de-version.md), [ADR-017](adr/ADR-017-flags-de-gradle-properties.md) |
+| Tests: solo fakes, `kotlin.test`, sin librerías de test de terceros | [ADR-012](adr/ADR-012-librerias-de-tests-unitarios.md) |
+| El informe del developer muestra `./gradlew lint` sin errores ni avisos; toda supresión o desactivación lleva comentario con el motivo (si no, bloqueo) | [ADR-020](adr/ADR-020-formato-y-analisis-estatico.md) |
+| Formato según la guía de Kotlin para Android (desviaciones como sugerencia, no bloqueo) | [ADR-020](adr/ADR-020-formato-y-analisis-estatico.md) |
 
 ## Build y versiones
 
 | Regla | Motivo | ADR |
 |-------|--------|-----|
 | Todas las versiones se declaran en `gradle/libs.versions.toml`. Ningún `build.gradle.kts` lleva versiones literales | Una sola fuente de verdad para las versiones | [ADR-002](adr/ADR-002-versiones-base-toolchain.md) |
-| Las versiones base (AGP 9.3.3, Gradle 9.6.0, Kotlin 2.4.21 en KGP, plugin Compose y `org.jetbrains.kotlin.jvm`, Compose BOM 2026.12.00, SDK 37/37/26, Java 17) no se cambian sin un ADR nuevo | AGP 9.3 + KGP 2.4.21 + Gradle 9.6.0 es una combinación certificada por JetBrains; el resto, versiones estables verificadas | [ADR-002](adr/ADR-002-versiones-base-toolchain.md), [ADR-006](adr/ADR-006-version-kotlin-agp.md) |
+| Las versiones base (AGP 9.3.3, Gradle 9.6.0, Kotlin 2.4.21 en KGP, plugin Compose y `org.jetbrains.kotlin.jvm`, Compose BOM 2026.12.00, SDK 37/37/26, Java 17) no se cambian sin un ADR nuevo, salvo parches según ADR-016 | AGP 9.3 + KGP 2.4.21 + Gradle 9.6.0 es una combinación certificada por JetBrains; el resto, versiones estables verificadas | [ADR-002](adr/ADR-002-versiones-base-toolchain.md), [ADR-006](adr/ADR-006-version-kotlin-agp.md) |
 | Se usa el Kotlin integrado de AGP 9: no se aplica `org.jetbrains.kotlin.android` ni se usa `kotlinOptions` | El opt-out desaparece en AGP 10 | [ADR-002](adr/ADR-002-versiones-base-toolchain.md) |
-| No se modifican los flags heredados de `gradle.properties` (salvo `android.builtInKotlin` y `android.newDsl`) sin un ADR | No están verificados uno a uno | [ADR-002](adr/ADR-002-versiones-base-toolchain.md) |
+| `gradle.properties` contiene solo `org.gradle.jvmargs=-Xmx2048m -Dfile.encoding=UTF-8`, `android.useAndroidX=true`, `kotlin.code.style=official` y `android.nonTransitiveRClass=true`. Se usan los valores por defecto de AGP 9: sin flags de comportamiento antiguo (`uniquePackageNames`, `enableAppCompileTimeRClass`, `defaultTargetSdkToCompileSdkIfUnset`, `dependency.useConstraints`, `buildfeatures.resvalues`, `r8.strictFullModeForKeepRules`, `r8.optimizedResourceShrinking`, `usesSdkInManifest.disallowed`, `builtInKotlin`, `newDsl`) | Proyecto nuevo; configuración estándar de AGP 9 | [ADR-017](adr/ADR-017-flags-de-gradle-properties.md) |
+| No se añade ningún flag a `gradle.properties` sin ADR (incluidos `android.experimental.*` y los de Gradle). Si un valor por defecto rompe la compilación, se registra en `docs/open-questions.md`; no se restaura el flag por iniciativa propia | Control de la configuración de build | [ADR-017](adr/ADR-017-flags-de-gradle-properties.md) |
 | Toda librería nueva debe ser estable y compatible con Kotlin 2.4.21, AGP 9.3.3, compileSdk 37 y minSdk 26, y se introduce solo mediante un ADR aceptado | Requisito de combinación certificada | [ADR-002](adr/ADR-002-versiones-base-toolchain.md), [ADR-006](adr/ADR-006-version-kotlin-agp.md) |
 | Si un ADR necesita KSP, su versión se declara en el `buildscript` raíz (AGP 9.0–9.5 imponen solo un mínimo, `2.2.10-2.0.2`) | Forma documentada por AGP 9.0 para usar un KSP superior | [ADR-006](adr/ADR-006-version-kotlin-agp.md) |
+| Un parche de corrección se sube sin ADR si es estable, de la misma línea aprobada (tabla de familias de ADR-016), sus notas solo incluyen correcciones, y el proyecto compila y pasa los tests. Kotlin: solo versiones de corrección (`2.x.yz`), nunca `2.x.20`. Compose BOM, KSP y familias no listadas: siempre ADR | Proporcionalidad | [ADR-016](adr/ADR-016-politica-de-parches-de-version.md) |
+| La versión de cada ADR es la línea aprobada; la versión exacta vigente es la de `gradle/libs.versions.toml` | No editar ADRs aceptados por un parche | [ADR-016](adr/ADR-016-politica-de-parches-de-version.md) |
+| El developer solo sube un parche por encargo del usuario (o a propuesta del architect). El commit indica dependencia, versiones y "(ADR-016)". Si las notas incluyen cambios de comportamiento o de API, se trata como versión menor: requiere ADR y se registra en `docs/open-questions.md` | Trazabilidad | [ADR-016](adr/ADR-016-politica-de-parches-de-version.md) |
+
+## Formato y análisis estático
+
+| Regla | Motivo | ADR |
+|-------|--------|-----|
+| Formato según la guía de Kotlin para Android (4 espacios, 100 columnas, sin imports con comodín, imports ordenados) y el estilo oficial de Kotlin de Android Studio. Sin herramientas de formato en el build (ni ktlint, ni ktfmt, ni Spotless) | Sin dependencias de terceros; estilo oficial | [ADR-020](adr/ADR-020-formato-y-analisis-estatico.md) |
+| Los tests unitarios mantienen los nombres entre comillas invertidas aunque la guía de Android los desaconseja: se ejecutan en la JVM | Excepción justificada | [ADR-012](adr/ADR-012-librerias-de-tests-unitarios.md), [ADR-020](adr/ADR-020-formato-y-analisis-estatico.md) |
+| Análisis estático solo con Android Lint (sin detekt ni otras herramientas). `:app` configura `lint { checkDependencies = true; warningsAsErrors = true }` con `abortOnError` por defecto; `:domain` aplica el plugin `com.android.lint`. Sin línea base | Oficial; cero avisos desde el principio | [ADR-020](adr/ADR-020-formato-y-analisis-estatico.md) |
+| Se desactivan `GradleDependency`, `NewerVersionAvailable` y `AndroidGradlePluginVersion` en el bloque `lint {}` de `:app` | Las actualizaciones las decide ADR-016, no Lint | [ADR-016](adr/ADR-016-politica-de-parches-de-version.md), [ADR-020](adr/ADR-020-formato-y-analisis-estatico.md) |
+| Otras desactivaciones globales solo en el bloque `lint {}` de `:app`, con comentario del motivo. Supresiones locales (`@SuppressLint("Id")`, `tools:ignore`) con comentario del motivo; nunca `"all"` | Supresiones justificadas y revisables | [ADR-020](adr/ADR-020-formato-y-analisis-estatico.md) |
+| El developer ejecuta `./gradlew lint` en cada tarea y lo incluye en su informe. Si una actualización de AGP trae avisos nuevos, se corrigen o desactivan con motivo en la misma tarea | El reviewer no ejecuta Gradle | [ADR-020](adr/ADR-020-formato-y-analisis-estatico.md) |
+
+## Build de release
+
+| Regla | Motivo | ADR |
+|-------|--------|-----|
+| La release de `:app` se optimiza con `optimization { enable = true }` (DSL de AGP 9.3); debug no se optimiza. No se usan `isMinifyEnabled`, `isShrinkResources` ni `proguardFiles` | Recomendación oficial; configuración mínima | [ADR-019](adr/ADR-019-build-de-release.md) |
+| Reglas de conservación propias solo si la release falla, en `:app/src/main/keepRules/*.keep`, cada una con un comentario del motivo. Con el modo estricto, `-keep class A { <init>(); }` si hace falta el constructor | Máxima optimización; reglas justificadas | [ADR-017](adr/ADR-017-flags-de-gradle-properties.md), [ADR-019](adr/ADR-019-build-de-release.md) |
+| Formato APK; sin distribución de momento. Distribuir requiere un ADR nuevo (canal y verificación de desarrolladores) | Sin Google Play; verificación obligatoria en 2027 | [ADR-019](adr/ADR-019-build-de-release.md) |
+| La firma de release lee `keystore.properties` de la raíz si existe; si no existe, debug y tests funcionan y la release sale sin firmar | Credenciales fuera del build | [ADR-019](adr/ADR-019-build-de-release.md) |
+| `.gitignore` excluye `keystore.properties`, `*.jks` y `*.keystore`. Ninguna clave ni contraseña entra en el repositorio. El developer nunca crea, lee ni sube claves | Seguridad de la clave | [ADR-019](adr/ADR-019-build-de-release.md) |
+| `versionCode` sube en 1 por cada APK que salga del ordenador del usuario; `versionName` es la versión visible (la usa el User-Agent) | Actualizaciones instalables; trazabilidad | [ADR-007](adr/ADR-007-politica-de-red.md), [ADR-019](adr/ADR-019-build-de-release.md) |
+
+## Selección de dependencias
+
+| Regla | Motivo | ADR |
+|-------|--------|-----|
+| Se aplica a toda dependencia directa (librerías y plugins de Gradle), además de la regla de compatibilidad de "Build y versiones" | Alcance del criterio | [ADR-013](adr/ADR-013-criterio-de-seleccion-de-dependencias.md) |
+| Preferencia: stdlib de Kotlin, Android SDK, AndroidX, Google, JetBrains y especificaciones estándar de Java | Evitar terceros (criterio del usuario) | [ADR-013](adr/ADR-013-criterio-de-seleccion-de-dependencias.md) |
+| Una librería de terceros solo entra si se necesita para un caso real **y** no hay alternativa oficial razonable o es estándar de facto (la cita la documentación oficial de Android o la usan los ejemplos oficiales de Google) | Nada "por si acaso"; nada poco contrastado | [ADR-013](adr/ADR-013-criterio-de-seleccion-de-dependencias.md) |
+| Mantenimiento: versión o actividad en los últimos 12 meses, salvo librerías estables que la documentación oficial siga usando (JUnit 4, `javax.inject`) | Evitar dependencias abandonadas | [ADR-013](adr/ADR-013-criterio-de-seleccion-de-dependencias.md) |
+| Licencia: lo que llega a la app (`implementation`, `api`), solo permisiva (Apache 2.0, MIT, BSD); lo de tests o compilación, código abierto | Reutilización de la base en empresas | [ADR-013](adr/ADR-013-criterio-de-seleccion-de-dependencias.md) |
 
 ## Módulos y dependencias
 
@@ -54,6 +108,30 @@ conflicto, se registra en `docs/open-questions.md`; no se improvisa.
 | Cada pantalla tiene un composable con estado (obtiene el ViewModel y recoge `state` con `collectAsStateWithLifecycle()`) y uno sin estado (`state`, `onEvent` y callbacks de navegación) | Pantallas previsualizables y sin acoplamiento al ViewModel | [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md) |
 | El ViewModel no se pasa a composables hijos. Solo el composable sin estado de nivel de pantalla recibe `onEvent`. Los hijos reciben lambdas individuales `on` + verbo + objetivo y no conocen el `UiEvent` | Componentes reutilizables (guía de Google) | [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md) |
 | El ViewModel decide en `onEvent`, leyendo `state.value`, si una petición procede (por ejemplo, ignora `LoadNextPage` si ya hay una carga en curso o no quedan páginas). Una operación que sustituye a otra cancela el `Job` anterior | Evitar peticiones duplicadas o resultados obsoletos | [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md) |
+
+## Navegación
+
+| Regla | Motivo | ADR |
+|-------|--------|-----|
+| Navegación con Navigation 3 (`navigation3-runtime`, `navigation3-ui`). No se usa Navigation Compose | Navigation Compose en modo mantenimiento | [ADR-015](adr/ADR-015-libreria-de-navegacion.md) |
+| Todo el código de navegación vive en `:presentation`, paquete `navigation`: `AppNavKey` (`sealed interface AppNavKey : NavKey`, una clave `@Serializable` por destino) y `AppNavigation` (pila, `NavDisplay` y entradas). `:app` solo llama a `AppNavigation()` | Un único punto de navegación | [ADR-015](adr/ADR-015-libreria-de-navegacion.md) |
+| La pila se crea con `rememberNavBackStack`; `NavDisplay` usa `rememberSaveableStateHolderNavEntryDecorator()` y `rememberViewModelStoreNavEntryDecorator()` | Pila que sobrevive al cierre del proceso; un ViewModel por entrada | [ADR-015](adr/ADR-015-libreria-de-navegacion.md) |
+| Las claves llevan identificadores de tipo simple (`String`); la entrada los convierte a tipos de dominio (`BookId(key.bookId)`). `:domain` no usa `kotlinx-serialization` | `:domain` puro | [ADR-009](adr/ADR-009-anotaciones-inyeccion-en-domain.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md) |
+| Las pantallas no reciben la pila: reciben callbacks (`onBookClick`, `onBack`) y `AppNavigation` añade o quita claves. Ningún ViewModel navega ni recibe la pila | Navegación por callbacks | [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md) |
+| Un ViewModel que necesita un argumento de navegación lo recibe por constructor con inyección asistida: `@HiltViewModel(assistedFactory = <VM>.Factory::class)`, `@AssistedInject constructor(@Assisted …)` y una interfaz `@AssistedFactory` anidada `Factory`. La entrada lo obtiene con `hiltViewModel<VM, VM.Factory> { it.create(…) }` | Receta oficial; no existe un ViewModel sin su argumento | [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md) |
+| No se usa `SavedStateHandle` para leer argumentos de navegación | Argumentos tipados y comprobados al compilar | [ADR-015](adr/ADR-015-libreria-de-navegacion.md) |
+
+## Paginación
+
+| Regla | Motivo | ADR |
+|-------|--------|-----|
+| Paginación manual; no se usa Paging 3. Añadirla requiere un ADR | Coherencia con MVI, `Outcome` y `:domain` puro | [ADR-014](adr/ADR-014-paginacion-de-resultados.md) |
+| Las páginas empiezan en 0; `:data` calcula `offset = page * 20` | Contrato de `contracts.md` | [ADR-014](adr/ADR-014-paginacion-de-resultados.md) |
+| La lista acumulada, la página, `hasMore`, `totalCount`, la carga de la página siguiente y su error viven en el `UiState`. El reducer añade cada página al final, sin reordenar | Todo es estado (ADR-004) | [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-014](adr/ADR-014-paginacion-de-resultados.md) |
+| La UI solo detecta el final: envía `LoadNextPage` cuando el último elemento visible está a 5 o menos del final | La decisión de cargar es del ViewModel | [ADR-014](adr/ADR-014-paginacion-de-resultados.md) |
+| El ViewModel ignora `LoadNextPage` si hay una carga en curso, si `hasMore` es `false` o si la última carga falló; tras un fallo solo se reintenta con un evento explícito | Evitar cargas duplicadas y bucles de error | [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-014](adr/ADR-014-paginacion-de-resultados.md) |
+| Un error al cargar la página siguiente conserva los resultados ya cargados | No perder lo que el usuario ya ve | [ADR-014](adr/ADR-014-paginacion-de-resultados.md) |
+| Una búsqueda nueva cancela la carga en curso y reinicia lista, página, `hasMore`, `totalCount` y errores | Estado coherente con la consulta actual | [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-014](adr/ADR-014-paginacion-de-resultados.md) |
 
 ## Capa de datos
 
@@ -116,7 +194,9 @@ conflicto, se registra en `docs/open-questions.md`; no se improvisa.
 |-------|--------|-----|
 | Fuentes de datos: `<Dato><Remote\|Local>DataSource`, por ejemplo `CatalogRemoteDataSource` | Convención de Google | [ADR-003](adr/ADR-003-modulos-y-capas.md) |
 | Implementaciones de interfaces: prefijo descriptivo o `Default`, por ejemplo `DefaultCatalogRepository` | Convención de Google | [ADR-003](adr/ADR-003-modulos-y-capas.md) |
-| Dobles de test: prefijo `Fake`, por ejemplo `FakeCatalogRemoteDataSource` | Preferir fakes a mocks | [ADR-003](adr/ADR-003-modulos-y-capas.md) |
+| Dobles de test: `Fake<Interfaz>`, por ejemplo `FakeCatalogRemoteDataSource` | Preferir fakes a mocks | [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-012](adr/ADR-012-librerias-de-tests-unitarios.md) |
+| Datos de prueba: funciones con parámetros por defecto y prefijo `a`/`an`, por ejemplo `aBookSummary(title = …)` | Escenarios legibles; no se confunden con funciones `get…` del código real | [ADR-012](adr/ADR-012-librerias-de-tests-unitarios.md) |
+| Nombres de test con comillas invertidas que describen el comportamiento, por ejemplo ``fun `skips a result without title`()`` | Legibilidad del informe de tests | [ADR-012](adr/ADR-012-librerias-de-tests-unitarios.md) |
 | Por pantalla, un paquete `presentation/<pantalla>/` con seis ficheros: `<Pantalla>Screen.kt`, `<Pantalla>ViewModel.kt`, `<Pantalla>UiState.kt`, `<Pantalla>UiEvent.kt`, `<Pantalla>Mutation.kt` y `<Pantalla>Reducer.kt` | Un fichero por pieza, según la convención de nombres de Kotlin | [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md) |
 | Visibilidad: `UiState`, `UiEvent`, `Mutation` y ViewModel públicos; el reducer `internal` | `Mutation` pública por la restricción de Kotlin con supertipos genéricos | [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md) |
 
@@ -129,3 +209,11 @@ conflicto, se registra en `docs/open-questions.md`; no se improvisa.
 | Cada reducer se prueba transición a transición como función pura, sin corrutinas | Es donde vive la lógica de estado | [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md) |
 | Cada ViewModel se prueba con el flujo de `UiEvent` a `state`, con casos de uso reales sobre repositorios *fake* y `kotlinx-coroutines-test` (sustituyendo `Dispatchers.Main`). El reducer no se sustituye | Probar el comportamiento completo, no la secuencia interna de `Mutation` | [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md) |
 | Los parsers se prueban con copias de páginas reales del OPAC en `:data/src/test/resources` y con casos de HTML incompleto o vacío. No se usa un servidor HTTP simulado | Detectar cambios de plantilla o de versión de jsoup | [ADR-005](adr/ADR-005-cliente-http-y-parseo-html.md) |
+| Las copias de páginas del OPAC las guarda el usuario desde su navegador; ni el developer ni el architect las descargan con herramientas | robots.txt veta `opac-search.pl` a agentes automáticos | [ADR-001](adr/ADR-001-fuente-de-datos-catalogo.md), [ADR-012](adr/ADR-012-librerias-de-tests-unitarios.md) |
+| Framework: JUnit 4 (`junit:junit:4.13.2`). Anotaciones de `org.junit` (`Test`, `Rule`, `Before`…) | Estándar de Android; encaja con la futura fase de UI | [ADR-012](adr/ADR-012-librerias-de-tests-unitarios.md) |
+| Aserciones: solo `kotlin.test` (`org.jetbrains.kotlin:kotlin-test-junit`, versión = Kotlin del catálogo). `assertIs<T>()` para comprobar `Outcome` y tipos `sealed`. No se usa `org.junit.Assert` | Aserciones tipadas; sin versión propia | [ADR-012](adr/ADR-012-librerias-de-tests-unitarios.md) |
+| Sin librerías de terceros de test: ni Turbine, ni MockK, ni Mockito, ni Truth. Añadir una requiere ADR | Criterio del usuario; guías oficiales | [ADR-012](adr/ADR-012-librerias-de-tests-unitarios.md) |
+| Los dobles de test son fakes escritos a mano que implementan la interfaz; no se usan mocks | Guía de Google: fakes preferidos; tests de comportamiento | [ADR-012](adr/ADR-012-librerias-de-tests-unitarios.md) |
+| Los `StateFlow` se comprueban leyendo `state.value`; las corrutinas con `runTest` de `kotlinx-coroutines-test` | Guía oficial de tests de Flow | [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-012](adr/ADR-012-librerias-de-tests-unitarios.md) |
+| `Dispatchers.Main` se sustituye con `MainDispatcherRule` (copiada de la guía oficial) en `:presentation/src/test` | Guía oficial de tests de corrutinas | [ADR-012](adr/ADR-012-librerias-de-tests-unitarios.md) |
+| Fakes de las interfaces de `:domain` y datos de prueba de sus modelos: en `:domain/src/testFixtures/kotlin` (plugin `java-test-fixtures`). Se consumen con `testImplementation(testFixtures(project(":domain")))`. Los fakes de interfaces `internal` de `:data` van en `:data/src/test` | Un solo fake compartido; solución estándar de Gradle | [ADR-012](adr/ADR-012-librerias-de-tests-unitarios.md) |

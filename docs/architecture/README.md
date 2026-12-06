@@ -16,7 +16,7 @@ en debate y no deben implementarse.
 | ADR | Título | Estado | Fecha | Depende de |
 |-----|--------|--------|-------|------------|
 | [ADR-001](adr/ADR-001-fuente-de-datos-catalogo.md) | Fuente de datos del catálogo | Accepted | 2026-12-04 | — |
-| [ADR-002](adr/ADR-002-versiones-base-toolchain.md) | Versiones base de la toolchain y del SDK | Accepted (AGP y Kotlin sustituidos por ADR-006) | 2026-12-04 | — |
+| [ADR-002](adr/ADR-002-versiones-base-toolchain.md) | Versiones base de la toolchain y del SDK | Accepted (AGP y Kotlin sustituidos por ADR-006; revisión de versiones para parches sustituida por ADR-016; flags de gradle.properties sustituidos por ADR-017) | 2026-12-04 | — |
 | [ADR-003](adr/ADR-003-modulos-y-capas.md) | Estructura de módulos y capas | Accepted (dependencias de :domain sustituidas por ADR-009; tipo de :data sustituido por ADR-010) | 2026-12-04 | ADR-001, ADR-002 |
 | [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md) | Gestión del estado de la UI (MVI) | Accepted | 2026-12-04 | ADR-003 |
 | [ADR-005](adr/ADR-005-cliente-http-y-parseo-html.md) | Cliente HTTP y parseo HTML | Accepted (tipo de :data sustituido por ADR-010) | 2026-12-05 | ADR-001, ADR-002, ADR-003 |
@@ -26,16 +26,25 @@ en debate y no deben implementarse.
 | [ADR-009](adr/ADR-009-anotaciones-inyeccion-en-domain.md) | Anotaciones de inyección en `:domain` | Accepted | 2026-12-05 | ADR-003, ADR-008 |
 | [ADR-010](adr/ADR-010-data-como-libreria-android.md) | `:data` como librería Android | Accepted | 2026-12-05 | ADR-002, ADR-003, ADR-005, ADR-006, ADR-008 |
 | [ADR-011](adr/ADR-011-modelo-de-errores.md) | Modelo de errores entre capas | Accepted | 2026-12-05 | ADR-001, ADR-003, ADR-004, ADR-005, ADR-007 |
+| [ADR-012](adr/ADR-012-librerias-de-tests-unitarios.md) | Librerías y organización de los tests unitarios | Accepted | 2026-12-06 | ADR-002, ADR-003, ADR-004, ADR-006, ADR-008, ADR-009, ADR-010 |
+| [ADR-013](adr/ADR-013-criterio-de-seleccion-de-dependencias.md) | Criterio de selección de dependencias | Accepted | 2026-12-06 | ADR-002, ADR-005, ADR-012 |
+| [ADR-014](adr/ADR-014-paginacion-de-resultados.md) | Paginación de los resultados de búsqueda | Accepted | 2026-12-06 | ADR-004, ADR-007, ADR-009, ADR-011, ADR-012, ADR-013 |
+| [ADR-015](adr/ADR-015-libreria-de-navegacion.md) | Librería de navegación | Accepted | 2026-12-06 | ADR-002, ADR-003, ADR-004, ADR-006, ADR-008, ADR-009, ADR-012, ADR-013 |
+| [ADR-016](adr/ADR-016-politica-de-parches-de-version.md) | Política de parches de versión | Accepted | 2026-12-06 | ADR-002, ADR-006, ADR-008, ADR-012, ADR-013 |
+| [ADR-017](adr/ADR-017-flags-de-gradle-properties.md) | Flags heredados de `gradle.properties` | Accepted | 2026-12-06 | ADR-002, ADR-006 |
+| [ADR-018](adr/ADR-018-comprobacion-de-reglas-de-capas.md) | Comprobación de las reglas de capas | Accepted | 2026-12-06 | ADR-002, ADR-003, ADR-004, ADR-009, ADR-010, ADR-012, ADR-013 |
+| [ADR-019](adr/ADR-019-build-de-release.md) | Build de release (optimización, firma y distribución) | Accepted | 2026-12-06 | ADR-002, ADR-005, ADR-006, ADR-007, ADR-008, ADR-015, ADR-017 |
+| [ADR-020](adr/ADR-020-formato-y-analisis-estatico.md) | Formato del código y análisis estático | Accepted | 2026-12-06 | ADR-002, ADR-003, ADR-010, ADR-012, ADR-013, ADR-016, ADR-017, ADR-018 |
 
 ## Documentos
 
 | Documento | Contenido | Estado |
 |-----------|-----------|--------|
 | [koha-opac.md](koha-opac.md) | Referencia de la fuente externa: estructura del OPAC, selectores y fragilidad | Vigente (2026-12-04) |
-| [modules.md](modules.md) | Módulos, capas y reglas de dependencia | Vigente (ADR-001 a ADR-011) |
+| [modules.md](modules.md) | Módulos, capas y reglas de dependencia | Vigente (ADR-001 a ADR-020) |
 | [contracts.md](contracts.md) | Contratos de dominio (interfaces, modelos, errores) | Vigente (ADR-001, 003, 004, 005, 007, 008, 009, 011), 2026-12-06 |
 | [ui-models.md](ui-models.md) | UiState y UiEvent por pantalla | Pendiente |
 | [navigation.md](navigation.md) | Flujos de navegación entre pantallas | Pendiente |
-| [conventions.md](conventions.md) | Reglas para developer y reviewer derivadas de ADRs aceptados | Vigente (ADR-001 a ADR-011) |
+| [conventions.md](conventions.md) | Reglas para developer y reviewer derivadas de ADRs aceptados | Vigente (ADR-001 a ADR-020) |
 
 Cada ADR está en [adr/](adr/) con el formato `ADR-NNN-titulo-corto.md`.
