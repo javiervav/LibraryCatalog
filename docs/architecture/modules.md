@@ -1,6 +1,6 @@
 # Módulos y capas
 
-Derived from: [ADR-001](adr/ADR-001-fuente-de-datos-catalogo.md), [ADR-002](adr/ADR-002-versiones-base-toolchain.md), [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-005](adr/ADR-005-cliente-http-y-parseo-html.md), [ADR-006](adr/ADR-006-version-kotlin-agp.md), [ADR-007](adr/ADR-007-politica-de-red.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-009](adr/ADR-009-anotaciones-inyeccion-en-domain.md), [ADR-010](adr/ADR-010-data-como-libreria-android.md), [ADR-011](adr/ADR-011-modelo-de-errores.md), [ADR-012](adr/ADR-012-librerias-de-tests-unitarios.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md), [ADR-019](adr/ADR-019-build-de-release.md), [ADR-020](adr/ADR-020-formato-y-analisis-estatico.md). Paquetes y contratos: [contracts.md](contracts.md)
+Derived from: [ADR-001](adr/ADR-001-fuente-de-datos-catalogo.md), [ADR-002](adr/ADR-002-versiones-base-toolchain.md), [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-005](adr/ADR-005-cliente-http-y-parseo-html.md), [ADR-006](adr/ADR-006-version-kotlin-agp.md), [ADR-007](adr/ADR-007-politica-de-red.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-009](adr/ADR-009-anotaciones-inyeccion-en-domain.md), [ADR-010](adr/ADR-010-data-como-libreria-android.md), [ADR-011](adr/ADR-011-modelo-de-errores.md), [ADR-012](adr/ADR-012-librerias-de-tests-unitarios.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md), [ADR-019](adr/ADR-019-build-de-release.md), [ADR-020](adr/ADR-020-formato-y-analisis-estatico.md), [ADR-021](adr/ADR-021-implementacion-por-pasos.md). Paquetes y contratos: [contracts.md](contracts.md)
 
 ## Módulos
 
@@ -248,3 +248,33 @@ graph LR
 
 - El consumo de los test fixtures no añade dependencias nuevas entre módulos: `:presentation`
   y `:data` ya dependen de `:domain` (ADR-003).
+
+## Orden de implementación (ADR-021)
+
+Cada pantalla se implementa por pasos, de la capa más baja a la más alta, para que cada
+paso compile sin depender de los siguientes. Al developer se le encarga **un paso por
+tarea**, y el usuario revisa entre pasos. Los pasos concretos de cada pantalla (clases y
+funciones) están en `ui-models.md`, en la sección de la pantalla.
+
+| Paso | Contenido | Módulo | Tests |
+|------|-----------|--------|-------|
+| 1. Dominio | Modelos, errores, interfaz de repositorio y caso de uso; fake del repositorio y datos de prueba en `testFixtures` | `:domain` | Caso de uso con el fake |
+| 2. Parser | Función pura HTML → modelo de `model/`; copias de páginas reales en `src/test/resources` | `:data` | Parser con HTML real e incompleto |
+| 3. Datos | Fuente remota, repositorio (conversión a dominio y errores) y `@Binds` en el `@Module` de `:data` | `:data` | Repositorio con fuente fake |
+| 4. Estado | `UiState`, `UiEvent`, `Mutation` y reducer | `:presentation` | Reducer como función pura |
+| 5. ViewModel | ViewModel sobre `MviViewModel` | `:presentation` | ViewModel con casos de uso sobre repositorio fake |
+| 6. Pantalla | Composable con estado y sin estado, según el diseño aprobado | `:presentation` | Ninguno (los tests de UI son una fase posterior) |
+| 7. Navegación | Clave en `AppNavKey` y entrada en `AppNavigation`; conexión con las otras pantallas | `:presentation` | Ninguno |
+
+```mermaid
+graph LR
+    P1["1. Dominio"] --> P2["2. Parser"] --> P3["3. Datos"] --> P4["4. Estado"] --> P5["5. ViewModel"] --> P6["6. Pantalla"] --> P7["7. Navegación"]
+```
+
+1. **Paso terminado:** compila con `./gradlew`, sus tests pasan y no toca nada de pasos
+   posteriores.
+2. **Pasos vacíos se omiten.** Si una pantalla reutiliza dominio o datos de otra, ese paso
+   solo incluye lo nuevo o desaparece.
+3. **Base común previa:** las tareas fijadas en los ADRs aceptados (módulos, toolchain,
+   `MviViewModel`, `Call.await()`, `OkHttpClient`, DI, Lint…) se hacen antes de la primera
+   pantalla, cada una como tarea separada.

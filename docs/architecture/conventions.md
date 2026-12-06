@@ -1,6 +1,6 @@
 # Convenciones para developer y reviewer
 
-Derived from: [ADR-001](adr/ADR-001-fuente-de-datos-catalogo.md), [ADR-002](adr/ADR-002-versiones-base-toolchain.md), [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-005](adr/ADR-005-cliente-http-y-parseo-html.md), [ADR-006](adr/ADR-006-version-kotlin-agp.md), [ADR-007](adr/ADR-007-politica-de-red.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-009](adr/ADR-009-anotaciones-inyeccion-en-domain.md), [ADR-010](adr/ADR-010-data-como-libreria-android.md), [ADR-011](adr/ADR-011-modelo-de-errores.md), [ADR-012](adr/ADR-012-librerias-de-tests-unitarios.md), [ADR-013](adr/ADR-013-criterio-de-seleccion-de-dependencias.md), [ADR-014](adr/ADR-014-paginacion-de-resultados.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md), [ADR-016](adr/ADR-016-politica-de-parches-de-version.md), [ADR-017](adr/ADR-017-flags-de-gradle-properties.md), [ADR-018](adr/ADR-018-comprobacion-de-reglas-de-capas.md), [ADR-019](adr/ADR-019-build-de-release.md), [ADR-020](adr/ADR-020-formato-y-analisis-estatico.md)
+Derived from: [ADR-001](adr/ADR-001-fuente-de-datos-catalogo.md), [ADR-002](adr/ADR-002-versiones-base-toolchain.md), [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-005](adr/ADR-005-cliente-http-y-parseo-html.md), [ADR-006](adr/ADR-006-version-kotlin-agp.md), [ADR-007](adr/ADR-007-politica-de-red.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-009](adr/ADR-009-anotaciones-inyeccion-en-domain.md), [ADR-010](adr/ADR-010-data-como-libreria-android.md), [ADR-011](adr/ADR-011-modelo-de-errores.md), [ADR-012](adr/ADR-012-librerias-de-tests-unitarios.md), [ADR-013](adr/ADR-013-criterio-de-seleccion-de-dependencias.md), [ADR-014](adr/ADR-014-paginacion-de-resultados.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md), [ADR-016](adr/ADR-016-politica-de-parches-de-version.md), [ADR-017](adr/ADR-017-flags-de-gradle-properties.md), [ADR-018](adr/ADR-018-comprobacion-de-reglas-de-capas.md), [ADR-019](adr/ADR-019-build-de-release.md), [ADR-020](adr/ADR-020-formato-y-analisis-estatico.md), [ADR-021](adr/ADR-021-implementacion-por-pasos.md)
 
 Reglas de obligado cumplimiento derivadas de ADRs con estado Accepted. Si un ADR queda
 sustituido, sus reglas se actualizan o se eliminan de aquí. Ante cualquier duda o
@@ -23,6 +23,17 @@ de este documento también aplican; estas son las que más fácilmente se escapa
 | Tests: solo fakes, `kotlin.test`, sin librerías de test de terceros | [ADR-012](adr/ADR-012-librerias-de-tests-unitarios.md) |
 | El informe del developer muestra `./gradlew lint` sin errores ni avisos; toda supresión o desactivación lleva comentario con el motivo (si no, bloqueo) | [ADR-020](adr/ADR-020-formato-y-analisis-estatico.md) |
 | Formato según la guía de Kotlin para Android (desviaciones como sugerencia, no bloqueo) | [ADR-020](adr/ADR-020-formato-y-analisis-estatico.md) |
+| Los cambios se limitan al paso encargado; nada de pasos posteriores | [ADR-021](adr/ADR-021-implementacion-por-pasos.md) |
+
+## Orden de implementación
+
+| Regla | Motivo | ADR |
+|-------|--------|-----|
+| Cada pantalla se implementa en los pasos de `modules.md` ("Orden de implementación"): dominio, parser, datos, estado, ViewModel, pantalla y navegación. Los pasos concretos de cada pantalla están en `ui-models.md` | Revisiones pequeñas, cada una de una capa | [ADR-021](adr/ADR-021-implementacion-por-pasos.md) |
+| Una tarea del developer es un solo paso. No adelanta trabajo de pasos posteriores | El usuario revisa entre pasos | [ADR-021](adr/ADR-021-implementacion-por-pasos.md) |
+| Un paso está terminado cuando compila con `./gradlew`, sus tests pasan y no toca nada de pasos posteriores | Cada paso es revisable por sí solo | [ADR-021](adr/ADR-021-implementacion-por-pasos.md) |
+| Si una pantalla reutiliza dominio o datos de otra, el paso solo incluye lo nuevo o se omite | No repetir trabajo | [ADR-021](adr/ADR-021-implementacion-por-pasos.md) |
+| Las tareas de base común de los ADRs aceptados se hacen antes de la primera pantalla, cada una como tarea separada | Base estable antes de las pantallas | [ADR-021](adr/ADR-021-implementacion-por-pasos.md) |
 
 ## Build y versiones
 

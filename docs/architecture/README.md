@@ -35,16 +35,17 @@ en debate y no deben implementarse.
 | [ADR-018](adr/ADR-018-comprobacion-de-reglas-de-capas.md) | Comprobación de las reglas de capas | Accepted | 2026-12-06 | ADR-002, ADR-003, ADR-004, ADR-009, ADR-010, ADR-012, ADR-013 |
 | [ADR-019](adr/ADR-019-build-de-release.md) | Build de release (optimización, firma y distribución) | Accepted | 2026-12-06 | ADR-002, ADR-005, ADR-006, ADR-007, ADR-008, ADR-015, ADR-017 |
 | [ADR-020](adr/ADR-020-formato-y-analisis-estatico.md) | Formato del código y análisis estático | Accepted | 2026-12-06 | ADR-002, ADR-003, ADR-010, ADR-012, ADR-013, ADR-016, ADR-017, ADR-018 |
+| [ADR-021](adr/ADR-021-implementacion-por-pasos.md) | Implementación de cada pantalla por pasos | Accepted | 2026-12-06 | ADR-003, ADR-004, ADR-005, ADR-008, ADR-012, ADR-015 |
 
 ## Documentos
 
 | Documento | Contenido | Estado |
 |-----------|-----------|--------|
 | [koha-opac.md](koha-opac.md) | Referencia de la fuente externa: estructura del OPAC, selectores y fragilidad | Vigente (2026-12-04) |
-| [modules.md](modules.md) | Módulos, capas y reglas de dependencia | Vigente (ADR-001 a ADR-020) |
+| [modules.md](modules.md) | Módulos, capas y reglas de dependencia | Vigente (ADR-001 a ADR-021) |
 | [contracts.md](contracts.md) | Contratos de dominio (interfaces, modelos, errores) | Vigente (ADR-001, 003, 004, 005, 007, 008, 009, 011), 2026-12-06 |
 | [ui-models.md](ui-models.md) | UiState y UiEvent por pantalla | Pendiente |
 | [navigation.md](navigation.md) | Flujos de navegación entre pantallas | Pendiente |
-| [conventions.md](conventions.md) | Reglas para developer y reviewer derivadas de ADRs aceptados | Vigente (ADR-001 a ADR-020) |
+| [conventions.md](conventions.md) | Reglas para developer y reviewer derivadas de ADRs aceptados | Vigente (ADR-001 a ADR-021) |
 
 Cada ADR está en [adr/](adr/) con el formato `ADR-NNN-titulo-corto.md`.
