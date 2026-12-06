@@ -11,9 +11,11 @@ biblioteca, idioma, accesibilidad, condiciones de uso del servicio y mantenimien
 ## Alcance de la v1
 Incluido:
 - Búsqueda por título.
-- Lista de resultados: título, autor, año y disponibilidad en la Biblioteca González Garcés.
+- Lista de resultados: título, autor, año y disponibilidad en la Biblioteca González
+  Garcés. Número total de resultados cuando el catálogo lo proporcione.
 - Detalle: título, autor, año, editorial, ISBN, resumen y disponibilidad en la
-  Biblioteca González Garcés.
+  Biblioteca González Garcés. Para cada ejemplar de esa biblioteca: estado (disponible,
+  prestado hasta una fecha u otro motivo), signatura y sala.
 - Estados de carga, vacío (sin resultados) y error (sin conexión o fallo del servicio).
 
 Excluido de la v1: favoritos, historial de búsquedas, caché y uso sin conexión,
@@ -40,8 +42,8 @@ selección de biblioteca, búsqueda por autor, ISBN u otros campos.
 ## Riesgos
 - La disponibilidad depende del HTML de la fuente; puede ser frágil si cambia la plantilla.
 
-## Preguntas abiertas (a investigar por el architect)
-- Qué identificador usa el catálogo para la Biblioteca González Garcés (¿es branch:BC?).
-- Dónde aparece la disponibilidad: ¿en la lista de resultados, en el detalle o en ambos?
-- Paginación de resultados.
-- Condiciones de uso del servicio y límites razonables de peticiones.
+## Preguntas abiertas (resueltas por el architect)
+- Identificador de la Biblioteca González Garcés: `branch:BC`, verificado en la faceta de biblioteca del OPAC (ver docs/architecture/koha-opac.md). Resuelta 2026-12-04.
+- Disponibilidad: en la lista solo "disponible / no disponible"; el motivo, en la ficha. Resuelta 2026-12-04.
+- Paginación: 20 resultados por página, con scroll infinito. Resuelta 2026-12-04.
+- Condiciones de uso y límites de peticiones: la portada del OPAC no enlaza condiciones de uso (no se ha revisado el resto del sitio); peticiones solo a petición del usuario (ADR-001) y política de red de ADR-007. Resuelta 2026-12-05.
