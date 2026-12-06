@@ -1,0 +1,170 @@
+# Fuente externa: Koha OPAC de la Rede de Bibliotecas de Galicia
+
+Derivado de: [ADR-001](adr/ADR-001-fuente-de-datos-catalogo.md)
+
+Documento de referencia sobre cómo es la fuente de datos. No contiene decisiones: las
+decisiones están en los ADRs. Cada dato indica si está **verificado** o es un
+**supuesto**.
+
+Método: análisis de `robots.txt`, de dos peticiones puntuales (`/api/v1/` y la portada)
+y de dos páginas guardadas manualmente por el usuario desde su navegador el 2026-12-04:
+
+- Búsqueda: `opac-search.pl?idx=ti&q=quijote&branch_group_limit=branch:BC`
+- Detalle: `opac-detail.pl?biblionumber=1803751`
+
+El architect no hace peticiones a rutas vetadas por `robots.txt`.
+
+## 1. Servidor
+
+| Dato | Valor | Estado |
+|------|-------|--------|
+| URL base | `https://catalogo-rbgalicia.xunta.gal` | Verificado |
+| Software | `<meta name="generator" content="Koha 18.1103002037">` (Koha 18.11) | Verificado |
+| Personalización | `<meta name="author" content="Xercode Media Software S.L.">`, plantilla `bootstrap` con iconos `icons-xercode` | Verificado |
+| Idioma por defecto | `<html lang="gl">`. Menú con Galego, Castellano (`es-ES`) e English (`en`) | Verificado |
+| Mecanismo para cambiar idioma | Koha 18.11 elige por: parámetro `language` (si está habilitado), cookie `KohaOpacLanguage`, cabecera `Accept-Language` y, si no, el primer idioma habilitado (código de `C4::Languages`). `?language=es-ES` en `opac-detail.pl` da la interfaz en castellano; el contenido del catálogo sigue en gallego (2026-12-05). `Accept-Language` no probado | Verificado (parámetro); supuesto (`Accept-Language`) |
+| Codificación | `charset=utf-8` | Verificado |
+| Soporte de Koha 18.11 | Probablemente fuera de soporte por la comunidad | Supuesto |
+
+## 2. robots.txt (verificado 2026-12-04)
+
+```
+User-Agent: *
+Crawl-Delay: 300
+Visit-time: 0200-0745
+Disallow: /cgi-bin/koha/opac-search.pl
+Disallow: /cgi-bin/koha/opac-showmarc.pl
+Disallow: /cgi-bin/koha/opac-detailprint.pl
+Disallow: /cgi-bin/koha/opac-ISBDdetail.pl
+Disallow: /cgi-bin/koha/opac-authoritiesdetail.pl
+Disallow: /cgi-bin/koha/opac-MARCdetail.pl
+Disallow: /cgi-bin/koha/opac-checkresources.pl
+Disallow: /cgi-bin/koha/opac-authorities-home.pl
+```
+
+`opac-detail.pl` y `unapi` no están vetados. El uso de `opac-search.pl` por la app se
+rige por el [ADR-001](adr/ADR-001-fuente-de-datos-catalogo.md).
+
+## 3. Vías de acceso alternativas
+
+| Vía | Resultado | Estado |
+|-----|-----------|--------|
+| API REST `/api/v1/` | HTTP 404 | Verificado |
+| unAPI `/cgi-bin/koha/unapi` | Anunciado con `<link rel="unapi-server">`. El detalle expone `koha:biblionumber:{id}`. No probado | Verificado que existe; contenido supuesto |
+| RSS de búsqueda | `<link rel="alternate" type="application/rss+xml">` con `opac-search.pl?...&format=rss2` (mismo endpoint vetado) | Verificado que existe; contenido no inspeccionado |
+| Z39.50, SRU, OAI-PMH | Sin mención en la portada | Verificado (solo portada) |
+| Condiciones de uso o aviso legal | No enlazados en la portada | Verificado (solo portada) |
+
+## 4. Búsqueda (`opac-search.pl`)
+
+### Petición
+- Parámetros de la spec: `idx=ti`, `q={query}`, `branch_group_limit=branch:BC`.
+- El OPAC muestra el límite aplicado como `(homebranch:BC) AND (suppress:0)` en
+  `<title>`, así que se filtra por **biblioteca de origen** del ejemplar.
+- Los enlaces internos de paginación usan `limit=branch%3ABC` en lugar de
+  `branch_group_limit`. Hay que verificar que ambos son equivalentes.
+
+### Biblioteca
+- `BC` = "A Coruña – Biblioteca Pública Miguel González Garcés". Se verifica en la
+  faceta: `<a ... title="BC (397)">A Coruña – Biblioteca Pública Miguel González Garcés</a>`.
+
+### Paginación (verificado)
+- 20 resultados por página.
+- Parámetro `offset` (0, 20, 40…). El enlace "Último" usa `offset=380` para 397
+  resultados.
+- Total en texto: `<strong>A súa busca xerou 397 resultados.</strong>`, en gallego y
+  dependiente del idioma.
+- Contenedor: `<div class="pagination pagination-small noprint">`.
+- Orden por defecto en los enlaces: `sort_by=relevance_dsc`.
+- Un parámetro `count` para cambiar el tamaño de página aparece en el RSS
+  (`count=50`). En HTML no está verificado.
+
+### Estructura de cada resultado (verificado)
+- Contenedor: `div.searchresults`.
+- Título y enlace: `a.title[href="/cgi-bin/koha/opac-detail.pl?biblionumber={id}"]`. El
+  `biblionumber` es el identificador del registro.
+- Autor: `a.author`, cuyo `href` contiene `opac-search.pl?q=an:{id}`.
+- Editorial y año: `span.results_summary.publisher` (texto como
+  `Barcelona : Planeta-De Agostini, 2005`).
+- Datos estructurados COinS: `span.Z3988[title]`, con `rft.btitle`, `rft.isbn`, `rft.au`
+  (repetible), `rft.pub` y `rft.date` en formato KEV, URL-encoded y con doble escape
+  `&amp;amp;`.
+
+### Disponibilidad en la lista (verificado)
+- Bloque `span.results_summary > span.available` con la etiqueta "Dispoñible(s) para
+  préstamo:".
+- Dentro, un `<span>` por biblioteca con ejemplares **disponibles**: nombre de la
+  biblioteca y recuento, por ejemplo `A Coruña – Biblioteca Pública Miguel González
+  Garcés (1)`.
+- `span.checkedout` y `span.unavailable` están **vacíos**. El código contiene
+  `<!-- TODO: 18.11.x ... -->`.
+- Consecuencia: en la lista solo se sabe si la González Garcés tiene ejemplares
+  disponibles y cuántos. Si no aparece, tiene ejemplares (por el filtro) pero ninguno
+  disponible, y no se sabe el motivo.
+- La biblioteca se identifica por **nombre visible**, no por código.
+
+## 5. Detalle (`opac-detail.pl?biblionumber={id}`)
+
+### Datos bibliográficos (verificado)
+Están en una línea HTML generada por XSLT:
+
+| Campo | Selector o etiqueta |
+|-------|---------------------|
+| Título | `.title` |
+| Autor | `.author` |
+| Editorial | `span.results_summary.publisher`, etiqueta "Editor:" |
+| Edición | `span.results_summary.edition` |
+| Descripción física | `span.results_summary.description` |
+| ISBN | `span.results_summary.isbn`, etiqueta "ISBN:" |
+| Materias | `span.results_summary.subjects` |
+| Resumen | `span.results_summary.summary`, etiqueta "Resumo:" |
+| COinS | `span.Z3988[title]`. Ejemplo: `rft.isbn=978-84-322-3637-2`, `rft.pub=: Seix Barral`, `rft.date=, 2020` |
+
+Hay que revisar el año: en COinS viene con puntuación ISBD (`, 2020`) y requiere
+normalización.
+
+### Ejemplares (verificado)
+- Tabla `table#holdingst` dentro de `div#holdings`. Una fila `tr[typeof="Offer"]` por
+  ejemplar.
+- Columnas (`th[data-colname]`):
+  - `item_home_location`: biblioteca de origen.
+  - `item_current_location`: localización actual.
+  - `item_callnumber`: signatura.
+  - `item_copy`: número de volumen.
+  - `item_status`: disponibilidad.
+  - `item_datedue`: fecha de vencimiento.
+  - `item_barcode`: código de barras.
+  - `item_holds`: reservas.
+  - `item_itemdata`: datos del ejemplar.
+- Biblioteca: `td.location span` con el nombre visible, por ejemplo "A Coruña –
+  Biblioteca Pública Miguel González Garcés". Además, `span.shelvingloc` (por ejemplo
+  "Sala préstamo").
+- Signatura: `td.call_no`, por ejemplo `N RUSH qui`.
+- Estado legible por máquina, en dos formas:
+  - `td.status link[property="availability"][href]`: `http://schema.org/InStock` u
+    `http://schema.org/OutOfStock`.
+  - `span.item-status.{clase}`: `available` ("Dispoñible") o `checkedout` ("Prestado").
+- Otras clases de estado (no prestable, en tránsito, perdido, reservado…) no se han
+  observado en la muestra. Son un **supuesto pendiente**.
+- Textos de estado en JS: `"Prestado"` y `"Prestado ata (%s)"`.
+
+## 6. Fragilidad identificada
+
+| Punto | Riesgo | Mitigación posible (a decidir en ADR) |
+|-------|--------|----------------------------------------|
+| Identificar la biblioteca por nombre visible | Un cambio de nombre o de idioma rompe el filtro | Comparar con una constante normalizada; considerar el código `BC` donde aparezca |
+| Textos en gallego ("xerou N resultados", "Dispoñible") | Dependencia del idioma | Usar clases CSS, `schema.org` y COinS antes que textos |
+| Plantilla personalizada (Xercode) sobre Koha 18.11 | Una actualización de Koha cambiaría el HTML | Aislar el parseo y tratar una estructura inesperada como error de fuente (ADR-001) |
+| Disponibilidad incompleta en la lista | Solo se ve "disponible o no" | Decisión de producto o diseño |
+
+## Fuentes
+
+| Fuente | Fecha |
+|--------|-------|
+| https://catalogo-rbgalicia.xunta.gal/robots.txt | 2026-12-04 |
+| https://catalogo-rbgalicia.xunta.gal/api/v1/ (HTTP 404) | 2026-12-04 |
+| https://catalogo-rbgalicia.xunta.gal/ (portada) | 2026-12-04 |
+| Página de resultados guardada por el usuario (`idx=ti&q=quijote&branch_group_limit=branch:BC`) | 2026-12-04 |
+| Página de detalle guardada por el usuario (`biblionumber=1803751`) | 2026-12-04 |
+| https://catalogo-rbgalicia.xunta.gal/cgi-bin/koha/opac-detail.pl?biblionumber=1803751&language=es-ES (una petición) | 2026-12-05 |
+| https://git.koha-community.org/Koha-community/Koha/raw/branch/18.11.x/C4/Languages.pm | 2026-12-05 |

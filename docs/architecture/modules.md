@@ -1,0 +1,227 @@
+# Módulos y capas
+
+Derived from: [ADR-001](adr/ADR-001-fuente-de-datos-catalogo.md), [ADR-002](adr/ADR-002-versiones-base-toolchain.md), [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-005](adr/ADR-005-cliente-http-y-parseo-html.md), [ADR-006](adr/ADR-006-version-kotlin-agp.md), [ADR-007](adr/ADR-007-politica-de-red.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-009](adr/ADR-009-anotaciones-inyeccion-en-domain.md), [ADR-010](adr/ADR-010-data-como-libreria-android.md), [ADR-011](adr/ADR-011-modelo-de-errores.md). Paquetes y contratos: [contracts.md](contracts.md)
+
+## Módulos
+
+| Módulo | Tipo | Responsabilidad | Depende de |
+|--------|------|-----------------|------------|
+| `:app` | Android application | Punto de entrada (`Application` con `@HiltAndroidApp`, `MainActivity` con `@AndroidEntryPoint`). Es la raíz del grafo de Hilt; las conexiones viven en el `@Module` de cada módulo (ADR-008). Activa el desugaring NIO (`desugar_jdk_libs_nio` 2.1.5). No contiene pantallas, lógica de negocio ni parseo | `:presentation`, `:domain`, `:data` |
+| `:presentation` | Android library (Compose) | Capa de UI: pantallas Compose, ViewModels, modelos UiState/UiEvent, tema | `:domain` |
+| `:domain` | Kotlin/JVM | Modelos de dominio, interfaces de repositorio, errores de dominio, casos de uso | Stdlib de Kotlin, `kotlinx-coroutines-core` y `javax.inject` (solo `@Inject`, ADR-009) |
+| `:data` | Android library (ADR-010) | Implementaciones de repositorio y fuentes de datos: remota (OkHttp 5.5.1 + parseo HTML con jsoup 1.24.1) y local (no hay en la v1). `@Module` de Hilt `internal` | `:domain` |
+
+`:data` es una librería Android (ADR-010), pero no importa nada de `android.*` ni de
+`androidx.*` salvo lo que autorice un ADR (lo comprueba el reviewer). Dagger/Hilt sí se
+permite (ADR-008). Una fuente de datos local (por ejemplo, Room) se decidirá en su propio
+ADR.
+
+Base técnica común (ADR-002, con AGP y Kotlin según ADR-006):
+- AGP 9.3.3 y Gradle 9.6.0 (ADR-006).
+- Kotlin 2.4.21, con el Kotlin integrado de AGP 9 en los módulos Android (`:app`,
+  `:presentation`, `:data`) y el plugin `org.jetbrains.kotlin.jvm` 2.4.21 en el único
+  módulo JVM, `:domain` (ADR-006, ADR-010).
+- Java 17 (toolchain).
+- Módulos Android con compileSdk 37, targetSdk 37 y minSdk 26.
+
+Paquetes: `com.javiervav.librarycatalog.app`, `.presentation`, `.domain` y `.data`.
+
+## Grafo de dependencias
+
+```mermaid
+graph TD
+    app[":app<br/>Android application<br/>entrada + raíz de Hilt"]
+    presentation[":presentation<br/>Android library<br/>Compose + ViewModels"]
+    domain[":domain<br/>Kotlin/JVM<br/>modelos, contratos, casos de uso"]
+    data[":data<br/>Android library<br/>repositorios + fuentes de datos"]
+    app --> presentation
+    app --> domain
+    app --> data
+    presentation --> domain
+    data --> domain
+```
+
+## Flujo entre capas
+
+```mermaid
+graph LR
+    subgraph presentation[":presentation"]
+        Screen["Pantalla Compose"] --> VM["ViewModel"]
+    end
+    subgraph domain[":domain"]
+        UC["Caso de uso"] --> RepoI["Interfaz de repositorio"]
+    end
+    subgraph data[":data"]
+        RepoImpl["Implementación de repositorio"] --> Remote["Fuente remota<br/>(HTTP + parseo)"]
+        RepoImpl -.-> Local["Fuente local<br/>(no hay en la v1)"]
+    end
+    VM --> UC
+    RepoImpl -. implementa .-> RepoI
+    Remote --> OPAC[("OPAC Koha")]
+```
+
+## Reglas de dependencia entre módulos
+Las impone Gradle.
+
+1. `:domain` no depende de ningún otro módulo del proyecto, ni de Android, ni de librerías
+   de red o HTML. Sus únicas dependencias externas son la stdlib, `kotlinx-coroutines-core`
+   y `javax.inject:javax.inject:1` (ADR-009).
+2. `:presentation` depende solo de `:domain`.
+3. `:data` depende solo de `:domain`.
+4. `:app` es el único módulo que depende de todos, y solo para conectarlos.
+5. No hay ciclos.
+6. Las dependencias se declaran con `implementation`. `api` solo si un tipo forma parte de
+   la API pública de otro módulo y está justificado.
+
+## Reglas de capas
+Las comprueba el reviewer.
+
+1. Los ViewModels reciben **solo casos de uso** en su constructor. Nunca interfaces de
+   repositorio ni clases de `:data`.
+2. Hay un caso de uso por operación de negocio, en `:domain`. En la v1 son
+   `SearchBooksUseCase` y `GetBookDetailUseCase` (firmas en `contracts.md`).
+3. Los casos de uso dependen de interfaces de repositorio. No conocen implementaciones.
+4. La caché, la combinación de fuentes y la limitación de peticiones viven en `:data`, no
+   en los casos de uso.
+
+## Estructura interna de `:presentation`
+Patrón MVI propio (ADR-004).
+
+```
+:presentation  (com.javiervav.librarycatalog.presentation)
+├── mvi/
+│   └── MviViewModel.kt          clase base de todos los ViewModels de pantalla
+├── <pantalla>/                  un paquete por pantalla (según los diseños aprobados)
+│   ├── <Pantalla>Screen.kt      composable con estado + composable sin estado
+│   ├── <Pantalla>ViewModel.kt   extiende MviViewModel; solo recibe casos de uso
+│   ├── <Pantalla>UiState.kt     estado inmutable (público)
+│   ├── <Pantalla>UiEvent.kt     lo que pide el usuario (público)
+│   ├── <Pantalla>Mutation.kt    cambios de estado (público)
+│   └── <Pantalla>Reducer.kt     internal fun reduce(state, mutation), pura
+└── theme/                       tema Compose
+```
+
+```mermaid
+graph LR
+    Screen["Pantalla sin estado"] -- "UiEvent" --> VM["ViewModel.onEvent"]
+    VM -- "casos de uso" --> UC[":domain"]
+    VM -- "mutate(Mutation)" --> R["reduce(state, mutation)"]
+    R --> S[("StateFlow&lt;UiState&gt;")]
+    S -- "collectAsStateWithLifecycle" --> Screen
+```
+
+1. Todo cambio de estado pasa por `mutate` y el reducer. La clase base lo impone.
+2. No hay canal de efectos. Los mensajes transitorios son estado y la navegación son
+   callbacks de la pantalla.
+3. Solo el composable sin estado de nivel de pantalla recibe `onEvent`. Los componentes
+   hijos reciben lambdas individuales.
+
+Las reglas completas están en `conventions.md`. Los `UiState` y `UiEvent` concretos irán en
+`ui-models.md` cuando haya diseños aprobados.
+
+## Estructura interna de `:data`
+
+```
+:data
+├── repository/        implementaciones de las interfaces de repositorio de :domain
+├── datasource/
+│   ├── remote/        acceso al OPAC: peticiones HTTP + parseo HTML
+│   └── local/         persistencia en el dispositivo (vacío en la v1)
+├── model/             modelos internos de las fuentes de datos
+└── di/                @Module de Hilt y calificador del dispatcher (ADR-008; contracts.md)
+```
+
+## Estructura interna de `:domain`
+Por tipo de pieza, con la misma lógica que `:data` (`contracts.md`, sección 1):
+
+```
+:domain
+├── common/            Outcome (ADR-011)
+├── model/             modelos de dominio
+├── error/             errores de dominio (<Dominio>Error)
+├── repository/        interfaces de repositorio
+└── usecase/           casos de uso (uno por operación; los comparten varias pantallas)
+```
+
+1. Las fuentes de datos son `internal`. Solo las usan los repositorios del módulo.
+2. Cada fuente trabaja con un único origen: la remota con el OPAC y la local con el
+   almacenamiento del dispositivo.
+3. Cada fuente se define como una interfaz `internal` más una implementación, para poder
+   usar *fakes* en los tests.
+4. Los repositorios reciben sus fuentes por constructor.
+5. Los modelos de `model/` no salen de `:data`. El repositorio los convierte a modelos de
+   `:domain`.
+6. El parseo HTML queda aislado en la fuente remota. Una estructura HTML inesperada se
+   traduce en un error de dominio que el usuario puede ver y reintentar, nunca en un fallo
+   de la app (ADR-001).
+
+### Fuente remota (ADR-005)
+
+```
+datasource/remote/
+├── CatalogRemoteDataSource       interfaz internal
+├── <implementación>              descarga con OkHttp y llama al parser
+├── Call.await()                  envoltorio suspend y cancelable de OkHttp
+└── parsers                       funciones internal puras: HTML (String) -> modelos de model/
+```
+
+```mermaid
+graph LR
+    Repo["Repositorio"] --> DS["Fuente remota"]
+    DS -- "Call.await()" --> OkHttp["OkHttpClient único<br/>interceptores: idioma, User-Agent<br/>timeouts 10 s / 15 s (ADR-007)"]
+    OkHttp --> OPAC[("OPAC")]
+    DS -- "HTML (String)" --> P["Parser jsoup<br/>(función pura)"]
+    P -- "modelo de model/" --> DS
+```
+
+1. Un único `OkHttpClient` para toda la app, creado con `@Provides @Singleton` en el
+   `@Module` de Hilt de `:data` (ADR-008). Configuración (ADR-007): interceptores de idioma
+   (`language=es-ES`) y User-Agent propio; timeouts de 10 s (conexión, lectura,
+   escritura) y 15 s en total; sin reintentos propios, sin cookies y sin caché.
+2. Los parsers no hacen red, y la descarga no parsea.
+3. El parseo se ejecuta en un `CoroutineDispatcher` recibido por constructor, inyectado con
+   su calificador (`Dispatchers.Default`, ADR-008).
+
+## Inyección de dependencias (ADR-008)
+
+Hilt 2.61 con KSP 2.3.15 (declarado en el `buildscript` raíz). Sin kapt.
+
+| Módulo | Configuración de Hilt | Qué contiene |
+|--------|-----------------------|--------------|
+| `:app` | Plugin de Hilt, KSP con `hilt-compiler`, `hilt-android` | `Application` con `@HiltAndroidApp`; `MainActivity` con `@AndroidEntryPoint`. Sin `@Module` de red ni de datos |
+| `:presentation` | Plugin de Hilt, KSP con `hilt-compiler`, `hilt-android`, `androidx.hilt:hilt-lifecycle-viewmodel-compose` 1.4.0 | ViewModels con `@HiltViewModel` + `@Inject constructor`; obtenidos con `hiltViewModel()` en el composable con estado |
+| `:data` | Plugin de Hilt, KSP con `hilt-compiler`, `hilt-android` (librería Android, ADR-010) | `@Module` `internal` con `@InstallIn(SingletonComponent::class)`: `OkHttpClient` (`@Provides @Singleton`), dispatcher del parseo (`@Provides` + calificador definido en `:data`) y `@Binds` de interfaces a implementaciones |
+| `:domain` | Solo `javax.inject:javax.inject:1`; sin KSP ni compilador de Dagger/Hilt (ADR-009) | Casos de uso con `@Inject constructor`. Sus fábricas las genera Dagger en los módulos que lo consumen |
+
+```mermaid
+graph LR
+    subgraph app[":app"]
+        HA["@HiltAndroidApp<br/>(raíz del grafo)"]
+    end
+    subgraph presentation[":presentation"]
+        VM["@HiltViewModel"]
+    end
+    subgraph domain[":domain"]
+        UC["Caso de uso<br/>@Inject constructor"]
+    end
+    subgraph data[":data"]
+        M["@Module internal<br/>OkHttpClient, dispatcher, @Binds"]
+        Repo["Repositorio"]
+    end
+    HA -. agrega .-> M
+    HA -. agrega .-> VM
+    VM --> UC
+    UC --> Repo
+    M -. provee .-> Repo
+```
+
+## Tests unitarios
+- En el `src/test` de cada módulo.
+- Los de `:domain` y `:data` son tests locales en la JVM, sin emulador. Los de `:data` no
+  usan dobles del framework de Android ni `unitTests.returnDefaultValues` (ADR-010).
+- Los repositorios se prueban con fuentes de datos *fake*, y los ViewModels con casos de
+  uso sobre repositorios *fake*. No se hacen peticiones reales al OPAC en los tests.
+- Los tests unitarios no usan Hilt: construyen las clases por constructor (ADR-008).
+- Los reducers se prueban como funciones puras, sin corrutinas (ADR-004).
+- Los parsers se prueban con copias de páginas reales del OPAC en `:data/src/test/resources`
+  y con casos de HTML incompleto (ADR-005).

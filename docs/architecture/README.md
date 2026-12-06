@@ -1,0 +1,41 @@
+# Arquitectura
+
+Índice de decisiones de arquitectura (ADR) y documentos de diseño técnico de la app.
+
+El developer solo implementa ADRs con estado **Accepted**. Los ADRs **Proposed** están
+en debate y no deben implementarse.
+
+## Estados
+- **Proposed**: en debate con el usuario. No implementar.
+- **Accepted**: aprobado explícitamente por el usuario. Listo para implementar.
+- **Rejected**: descartado.
+- **Superseded by ADR-XXX**: sustituido por un ADR posterior.
+
+## Índice de ADRs
+
+| ADR | Título | Estado | Fecha | Depende de |
+|-----|--------|--------|-------|------------|
+| [ADR-001](adr/ADR-001-fuente-de-datos-catalogo.md) | Fuente de datos del catálogo | Accepted | 2026-12-04 | — |
+| [ADR-002](adr/ADR-002-versiones-base-toolchain.md) | Versiones base de la toolchain y del SDK | Accepted (AGP y Kotlin sustituidos por ADR-006) | 2026-12-04 | — |
+| [ADR-003](adr/ADR-003-modulos-y-capas.md) | Estructura de módulos y capas | Accepted (dependencias de :domain sustituidas por ADR-009; tipo de :data sustituido por ADR-010) | 2026-12-04 | ADR-001, ADR-002 |
+| [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md) | Gestión del estado de la UI (MVI) | Accepted | 2026-12-04 | ADR-003 |
+| [ADR-005](adr/ADR-005-cliente-http-y-parseo-html.md) | Cliente HTTP y parseo HTML | Accepted (tipo de :data sustituido por ADR-010) | 2026-12-05 | ADR-001, ADR-002, ADR-003 |
+| [ADR-006](adr/ADR-006-version-kotlin-agp.md) | Versión de Kotlin y de AGP | Accepted | 2026-12-05 | ADR-002 |
+| [ADR-007](adr/ADR-007-politica-de-red.md) | Política de red con el OPAC | Accepted | 2026-12-05 | ADR-001, ADR-004, ADR-005, ADR-008 |
+| [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md) | Inyección de dependencias | Accepted | 2026-12-05 | ADR-003, ADR-004, ADR-005, ADR-006 |
+| [ADR-009](adr/ADR-009-anotaciones-inyeccion-en-domain.md) | Anotaciones de inyección en `:domain` | Accepted | 2026-12-05 | ADR-003, ADR-008 |
+| [ADR-010](adr/ADR-010-data-como-libreria-android.md) | `:data` como librería Android | Accepted | 2026-12-05 | ADR-002, ADR-003, ADR-005, ADR-006, ADR-008 |
+| [ADR-011](adr/ADR-011-modelo-de-errores.md) | Modelo de errores entre capas | Accepted | 2026-12-05 | ADR-001, ADR-003, ADR-004, ADR-005, ADR-007 |
+
+## Documentos
+
+| Documento | Contenido | Estado |
+|-----------|-----------|--------|
+| [koha-opac.md](koha-opac.md) | Referencia de la fuente externa: estructura del OPAC, selectores y fragilidad | Vigente (2026-12-04) |
+| [modules.md](modules.md) | Módulos, capas y reglas de dependencia | Vigente (ADR-001 a ADR-011) |
+| [contracts.md](contracts.md) | Contratos de dominio (interfaces, modelos, errores) | Vigente (ADR-001, 003, 004, 005, 007, 008, 009, 011), 2026-12-06 |
+| [ui-models.md](ui-models.md) | UiState y UiEvent por pantalla | Pendiente |
+| [navigation.md](navigation.md) | Flujos de navegación entre pantallas | Pendiente |
+| [conventions.md](conventions.md) | Reglas para developer y reviewer derivadas de ADRs aceptados | Vigente (ADR-001 a ADR-011) |
+
+Cada ADR está en [adr/](adr/) con el formato `ADR-NNN-titulo-corto.md`.
