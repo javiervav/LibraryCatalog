@@ -1,0 +1,38 @@
+# Diseño
+
+Índice de documentos y pantallas. Estados posibles: Draft | Approved. Una pantalla o
+documento pasa a Approved solo cuando el usuario lo confirma de forma explícita.
+
+## Documentos base
+
+| Documento | Estado | Fecha |
+|-----------|--------|-------|
+| [experience.md](experience.md) | Approved | 2026-12-07 |
+| [visual-criteria.md](visual-criteria.md) | Approved | 2026-12-07 |
+
+## Pantallas
+
+| Pantalla | Estado | Fecha | Documento | Mockup |
+|----------|--------|-------|-----------|--------|
+| Búsqueda y resultados | Approved | 2026-12-07 | [screens/busqueda-y-resultados.md](screens/busqueda-y-resultados.md) | [mockups/busqueda-y-resultados.html](mockups/busqueda-y-resultados.html) |
+| Ficha del libro | Approved | 2026-12-07 | [screens/ficha.md](screens/ficha.md) | [mockups/ficha.html](mockups/ficha.html) |
+
+Exploración (no es una pantalla): [mockups/opciones-de-color.html](mockups/opciones-de-color.html),
+cuatro paletas alternativas. El usuario eligió la 2 (azul profundo) con fondo blanco el
+2026-12-07. Se conserva como registro de la decisión.
+
+Pantallas previstas (sin empezar): ninguna. Pantallas anchas y horizontal: sin diseño
+específico por decisión del usuario (2026-12-07); solo un ancho máximo centrado (ver
+visual-criteria.md, sección 8).
+
+## Decisiones de diseño pendientes
+
+Las preguntas abiertas para el designer están en [../open-questions.md](../open-questions.md).
+Base visual: el usuario eligió paleta fija, sin color dinámico (2026-12-06). Aprobada el
+2026-12-07 junto con las dos pantallas. Los valores de color son la referencia aprobada,
+pero su contraste no está verificado con herramienta: se comprobará al implementar.
+
+Aprobación del 2026-12-07 con peticiones abiertas para el architect (no bloquean el
+diseño, pero afectan a la implementación): conservar la lista al volver desde la ficha,
+cancelar la espera larga, mejora opcional de la ficha con los datos del resultado y
+orientación. Ver [../open-questions.md](../open-questions.md).

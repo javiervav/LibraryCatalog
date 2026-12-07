@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Opciones de color — exploración (Draft)</title>
+<style>
+  /* Exploration only. Web approximation, not a native Material 3 specification.
+     All colour values are provisional; contrast is NOT verified with a tool. */
+
+  /* 1. Azul verdoso (current approved proposal) */
+  .p1       { --surface:#FFFFFF; --on-surface:#161D1D; --on-variant:#3F4948; --card:#E8EFEE; --bar:#E2E9E8; --primary:#006A6A; --on-primary:#FFFFFF; --pc:#9CF1F0; --on-pc:#002020; --ok:#1B6D2F; }
+  .p1.dark  { --surface:#0E1514; --on-surface:#DDE4E3; --on-variant:#BEC9C8; --card:#1A2121; --bar:#242B2B; --primary:#4CDADA; --on-primary:#003737; --pc:#004F4F; --on-pc:#9CF1F0; --ok:#7FDA8E; }
+  /* 2. Azul profundo */
+  .p2       { --surface:#FFFFFF; --on-surface:#1A1C1E; --on-variant:#42474E; --card:#EBEFF5; --bar:#E4E8EF; --primary:#0061A4; --on-primary:#FFFFFF; --pc:#D1E4FF; --on-pc:#001D36; --ok:#1B6D2F; }
+  .p2.dark  { --surface:#111418; --on-surface:#E1E2E8; --on-variant:#C2C7CF; --card:#1C2025; --bar:#272A30; --primary:#9FCAFF; --on-primary:#003258; --pc:#00497D; --on-pc:#D1E4FF; --ok:#7FDA8E; }
+  /* 3. Verde bosque */
+  .p3       { --surface:#FFFFFF; --on-surface:#181D18; --on-variant:#414941; --card:#E6EEE4; --bar:#DFE8DD; --primary:#2D6A3E; --on-primary:#FFFFFF; --pc:#B1F1BC; --on-pc:#00210C; --ok:#1B6D2F; }
+  .p3.dark  { --surface:#0F1510; --on-surface:#DFE4DC; --on-variant:#C0C9BF; --card:#1B211B; --bar:#252C25; --primary:#97D8A4; --on-primary:#00391A; --pc:#115229; --on-pc:#B1F1BC; --ok:#7FDA8E; }
+  /* 4. Terracota cálido (papel) */
+  .p4       { --surface:#FFFFFF; --on-surface:#211A16; --on-variant:#52443C; --card:#F5E8E0; --bar:#EFE1D8; --primary:#8B4F2C; --on-primary:#FFFFFF; --pc:#FFDBC9; --on-pc:#331200; --ok:#1B6D2F; }
+  .p4.dark  { --surface:#1A120D; --on-surface:#F0DFD7; --on-variant:#D7C2B8; --card:#261C16; --bar:#31251E; --primary:#FFB68F; --on-primary:#532200; --pc:#703710; --on-pc:#FFDBC9; --ok:#7FDA8E; }
+
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 24px; background: #CFD6D5; font-family: Roboto, "Segoe UI", system-ui, sans-serif; color: #161D1D; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  h2 { font-size: 18px; margin: 40px 0 4px; }
+  .note { font-size: 13px; color: #3F4948; max-width: 780px; margin: 0 0 8px; line-height: 1.45; }
+  .swatches { display: flex; gap: 8px; margin: 8px 0 4px; }
+  .sw { width: 72px; font-size: 11px; color: #3F4948; }
+  .sw i { display: block; height: 36px; border-radius: 8px; border: 1px solid rgba(0,0,0,.15); margin-bottom: 2px; }
+  .grid { display: flex; flex-wrap: wrap; gap: 24px; margin-top: 12px; }
+  .frame { width: 360px; }
+  .label { font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+  .phone { width: 360px; height: 560px; background: var(--surface); color: var(--on-surface); border-radius: 28px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 2px 10px rgba(0,0,0,.25); }
+  .status { height: 24px; flex: none; display: flex; justify-content: space-between; padding: 6px 20px 0; font-size: 12px; color: var(--on-variant); }
+  .search { flex: none; margin: 8px 16px 8px; height: 56px; background: var(--bar); border-radius: 28px; display: flex; align-items: center; padding: 0 4px 0 18px; gap: 8px; }
+  .search .q { flex: 1; font-size: 16px; }
+  .icon { width: 24px; height: 24px; fill: currentColor; flex: none; }
+  .ibtn { width: 48px; height: 48px; border-radius: 24px; display: grid; place-items: center; color: var(--on-variant); }
+  .go { background: var(--primary); color: var(--on-primary); }
+  .total { flex: none; padding: 4px 20px 8px; font-size: 14px; color: var(--on-variant); }
+  .list { flex: 1; overflow: hidden; padding: 0 16px 16px; display: flex; flex-direction: column; gap: 8px; }
+  .card { background: var(--card); border-radius: 16px; padding: 16px; }
+  .card h3 { margin: 0 0 4px; font-size: 16px; font-weight: 500; line-height: 22px; }
+  .meta { margin: 0 0 10px; font-size: 14px; color: var(--on-variant); line-height: 20px; }
+  .avail { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 500; }
+  .avail .icon { width: 20px; height: 20px; }
+  .avail.ok, .st.ok { color: var(--ok); }
+  .avail.no, .st.no { color: var(--on-variant); }
+  .topbar { flex: none; height: 56px; display: flex; align-items: center; padding: 0 4px; }
+  .ibtn.plain { color: var(--on-surface); }
+  .body { flex: 1; overflow: hidden; padding: 0 16px 16px; display: flex; flex-direction: column; gap: 8px; }
+  .head h1 { font-size: 24px; line-height: 32px; font-weight: 400; margin: 8px 0 4px; }
+  .head p { margin: 0; }
+  .head .authors { font-size: 16px; }
+  .head .year { font-size: 14px; color: var(--on-variant); margin-top: 2px; }
+  h2.sec { font-size: 16px; font-weight: 500; margin: 16px 0 0; }
+  .sum { font-size: 14px; color: var(--on-variant); margin: 0; }
+  .ecard { background: var(--card); border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+  .st { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 500; }
+  .st .icon { width: 20px; height: 20px; }
+  .k { font-size: 12px; color: var(--on-variant); letter-spacing: .4px; }
+  .v { font-size: 22px; line-height: 28px; font-weight: 500; }
+  .v.s { font-size: 16px; line-height: 24px; font-weight: 400; }
+  .btn { height: 40px; padding: 0 20px; border-radius: 20px; font: 500 14px Roboto, system-ui, sans-serif; display: inline-flex; align-items: center; background: var(--pc); color: var(--on-pc); align-self: flex-start; }
+  .pros { font-size: 13px; color: #3F4948; max-width: 780px; line-height: 1.45; margin: 4px 0 0; }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-search" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></symbol>
+  <symbol id="i-block" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zM4 12c0-4.42 3.58-8 8-8 1.85 0 3.55.63 4.9 1.69L5.69 16.9A7.902 7.902 0 014 12zm8 8c-1.85 0-3.55-.63-4.9-1.69L18.31 7.1A7.902 7.902 0 0120 12c0 4.42-3.58 8-8 8z"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></symbol>
+</svg>
+
+<h1>Opciones de color — exploración (Draft, 2026-12-07)</h1>
+<p class="note">Cuatro paletas aplicadas a las mismas pantallas aprobadas (resultados en claro y en oscuro, y ficha en claro). Solo cambia el color; formas, textos y estructura son idénticos. Los valores son provisionales y <strong>el contraste no está verificado con ninguna herramienta</strong>. Los libros y datos son de ejemplo inventados. Aproximación web, no una especificación nativa de Material 3. El verde de "Disponible" es el mismo en las cuatro para poder comparar. En el tema claro el fondo es blanco puro (#FFFFFF) en las cuatro; las tarjetas y la barra de búsqueda conservan un tono suave para separarse del fondo. En el tema oscuro el fondo sigue teñido.</p>
+
+<!-- ============ 1 ============ -->
+<h2>1. Azul verdoso (propuesta actual)</h2>
+<div class="swatches">
+  <div class="sw"><i style="background:#006A6A"></i>#006A6A acento</div>
+  <div class="sw"><i style="background:#9CF1F0"></i>#9CF1F0 contenedor</div>
+  <div class="sw"><i style="background:#FFFFFF"></i>#FFFFFF fondo</div>
+  <div class="sw"><i style="background:#E8EFEE"></i>#E8EFEE tarjeta</div>
+</div>
+<p class="pros">Sobria y fresca. Riesgo: el acento y el verde de "Disponible" son de tono cercano, así que el estado se apoya más en el icono y el texto que en el color.</p>
+<div class="grid">
+  <div class="frame"><div class="label">Resultados, claro</div>
+    <div class="phone p1">
+      <div class="status"><span>9:41</span><span>●●●</span></div>
+      <div class="search"><svg class="icon"><use href="#i-search"/></svg><span class="q">quijote</span><span class="ibtn"><svg class="icon"><use href="#i-close"/></svg></span><span class="ibtn go"><svg class="icon"><use href="#i-search"/></svg></span></div>
+      <div class="total">124 resultados</div>
+      <div class="list">
+        <article class="card"><h3>Quichotte</h3><p class="meta">Salman Rushdie · 2019</p><span class="avail ok"><svg class="icon"><use href="#i-check"/></svg>Disponible</span></article>
+        <article class="card"><h3>Don Quijote de la Mancha: edición del IV centenario</h3><p class="meta">Miguel de Cervantes Saavedra · 2004</p><span class="avail no"><svg class="icon"><use href="#i-block"/></svg>No disponible</span></article>
+        <article class="card"><h3>O Quixote en galego</h3><p class="meta">Miguel de Cervantes Saavedra · 1996</p><span class="avail ok"><svg class="icon"><use href="#i-check"/></svg>Disponible</span></article>
+      </div>
+    </div></div>
+  <div class="frame"><div class="label">Resultados, oscuro</div>
+    <div class="phone p1 dark">
+      <div class="status"><span>9:41</span><span>●●●</span></div>
+      <div class="search"><svg class="icon"><use href="#i-search"/></svg><span class="q">quijote</span><span class="ibtn"><svg class="icon"><use href="#i-close"/></svg></span><span class="ibtn go"><svg class="icon"><use href="#i-search"/></svg></span></div>
+      <div class="total">124 resultados</div>
+      <div class="list">
+        <article class="card"><h3>Quichotte</h3><p class="meta">Salman Rushdie · 2019</p><span class="avail ok"><svg class="icon"><use href="#i-check"/></svg>Disponible</span></article>
+        <article class="card"><h3>Don Quijote de la Mancha: edición del IV centenario</h3><p class="meta">Miguel de Cervantes Saavedra · 2004</p><span class="avail no"><svg class="icon"><use href="#i-block"/></svg>No disponible</span></article>
+        <article class="card"><h3>O Quixote en galego</h3><p class="meta">Miguel de Cervantes Saavedra · 1996</p><span class="avail ok"><svg class="icon"><use href="#i-check"/></svg>Disponible</span></article>
+      </div>
+    </div></div>
+  <div class="frame"><div class="label">Ficha, claro</div>
+    <div class="phone p1">
+      <div class="status"><span>9:41</span><span>●●●</span></div>
+      <div class="topbar"><span class="ibtn plain"><svg class="icon"><use href="#i-back"/></svg></span></div>
+      <div class="body">
+        <div class="head"><h1>Quichotte</h1><p class="authors">Salman Rushdie</p><p class="year">2019</p></div>
+        <h2 class="sec">Dónde encontrarlo</h2><p class="sum">1 de 3 ejemplares disponibles</p>
+        <article class="ecard"><span class="st ok"><svg class="icon"><use href="#i-check"/></svg>Disponible</span><div><div class="k">Signatura</div><div class="v">N RUSH qui</div></div><div><div class="k">Sala</div><div class="v s">Sala préstamo</div></div></article>
+        <article class="ecard"><span class="st no"><svg class="icon"><use href="#i-block"/></svg>Prestado hasta 15/01/2027</span><div><div class="k">Signatura</div><div class="v">N RUSH qui</div></div></article>
+        <span class="btn">Reintentar</span>
+      </div>
+    </div></div>
+</div>
+
+<!-- ============ 2 ============ -->
+<h2>2. Azul profundo</h2>
+<div class="swatches">
+  <div class="sw"><i style="background:#0061A4"></i>#0061A4 acento</div>
+  <div class="sw"><i style="background:#D1E4FF"></i>#D1E4FF contenedor</div>
+  <div class="sw"><i style="background:#FFFFFF"></i>#FFFFFF fondo</div>
+  <div class="sw"><i style="background:#EBEFF5"></i>#EBEFF5 tarjeta</div>
+</div>
+<p class="pros">Clásica y clara, la opción más segura. Se distingue bien del verde de "Disponible". Algo más corporativa y menos "de libros".</p>
+<div class="grid">
+  <div class="frame"><div class="label">Resultados, claro</div>
+    <div class="phone p2">
+      <div class="status"><span>9:41</span><span>●●●</span></div>
+      <div class="search"><svg class="icon"><use href="#i-search"/></svg><span class="q">quijote</span><span class="ibtn"><svg class="icon"><use href="#i-close"/></svg></span><span class="ibtn go"><svg class="icon"><use href="#i-search"/></svg></span></div>
+      <div class="total">124 resultados</div>
+      <div class="list">
+        <article class="card"><h3>Quichotte</h3><p class="meta">Salman Rushdie · 2019</p><span class="avail ok"><svg class="icon"><use href="#i-check"/></svg>Disponible</span></article>
+        <article class="card"><h3>Don Quijote de la Mancha: edición del IV centenario</h3><p class="meta">Miguel de Cervantes Saavedra · 2004</p><span class="avail no"><svg class="icon"><use href="#i-block"/></svg>No disponible</span></article>
+        <article class="card"><h3>O Quixote en galego</h3><p class="meta">Miguel de Cervantes Saavedra · 1996</p><span class="avail ok"><svg class="icon"><use href="#i-check"/></svg>Disponible</span></article>
+      </div>
+    </div></div>
+  <div class="frame"><div class="label">Resultados, oscuro</div>
+    <div class="phone p2 dark">
+      <div class="status"><span>9:41</span><span>●●●</span></div>
+      <div class="search"><svg class="icon"><use href="#i-search"/></svg><span class="q">quijote</span><span class="ibtn"><svg class="icon"><use href="#i-close"/></svg></span><span class="ibtn go"><svg class="icon"><use href="#i-search"/></svg></span></div>
+      <div class="total">124 resultados</div>
+      <div class="list">
+        <article class="card"><h3>Quichotte</h3><p class="meta">Salman Rushdie · 2019</p><span class="avail ok"><svg class="icon"><use href="#i-check"/></svg>Disponible</span></article>
+        <article class="card"><h3>Don Quijote de la Mancha: edición del IV centenario</h3><p class="meta">Miguel de Cervantes Saavedra · 2004</p><span class="avail no"><svg class="icon"><use href="#i-block"/></svg>No disponible</span></article>
+        <article class="card"><h3>O Quixote en galego</h3><p class="meta">Miguel de Cervantes Saavedra · 1996</p><span class="avail ok"><svg class="icon"><use href="#i-check"/></svg>Disponible</span></article>
+      </div>
+    </div></div>
+  <div class="frame"><div class="label">Ficha, claro</div>
+    <div class="phone p2">
+      <div class="status"><span>9:41</span><span>●●●</span></div>
+      <div class="topbar"><span class="ibtn plain"><svg class="icon"><use href="#i-back"/></svg></span></div>
+      <div class="body">
+        <div class="head"><h1>Quichotte</h1><p class="authors">Salman Rushdie</p><p class="year">2019</p></div>
+        <h2 class="sec">Dónde encontrarlo</h2><p class="sum">1 de 3 ejemplares disponibles</p>
+        <article class="ecard"><span class="st ok"><svg class="icon"><use href="#i-check"/></svg>Disponible</span><div><div class="k">Signatura</div><div class="v">N RUSH qui</div></div><div><div class="k">Sala</div><div class="v s">Sala préstamo</div></div></article>
+        <article class="ecard"><span class="st no"><svg class="icon"><use href="#i-block"/></svg>Prestado hasta 15/01/2027</span><div><div class="k">Signatura</div><div class="v">N RUSH qui</div></div></article>
+        <span class="btn">Reintentar</span>
+      </div>
+    </div></div>
+</div>
+
+<!-- ============ 3 ============ -->
+<h2>3. Verde bosque</h2>
+<div class="swatches">
+  <div class="sw"><i style="background:#2D6A3E"></i>#2D6A3E acento</div>
+  <div class="sw"><i style="background:#B1F1BC"></i>#B1F1BC contenedor</div>
+  <div class="sw"><i style="background:#FFFFFF"></i>#FFFFFF fondo</div>
+  <div class="sw"><i style="background:#E6EEE4"></i>#E6EEE4 tarjeta</div>
+</div>
+<p class="pros">Natural y tranquila. Inconveniente claro: el acento y el verde de "Disponible" se confunden, y el verde deja de señalar solo la disponibilidad. Si se elige, habría que cambiar el color de ese estado. No la recomiendo.</p>
+<div class="grid">
+  <div class="frame"><div class="label">Resultados, claro</div>
+    <div class="phone p3">
+      <div class="status"><span>9:41</span><span>●●●</span></div>
+      <div class="search"><svg class="icon"><use href="#i-search"/></svg><span class="q">quijote</span><span class="ibtn"><svg class="icon"><use href="#i-close"/></svg></span><span class="ibtn go"><svg class="icon"><use href="#i-search"/></svg></span></div>
+      <div class="total">124 resultados</div>
+      <div class="list">
+        <article class="card"><h3>Quichotte</h3><p class="meta">Salman Rushdie · 2019</p><span class="avail ok"><svg class="icon"><use href="#i-check"/></svg>Disponible</span></article>
+        <article class="card"><h3>Don Quijote de la Mancha: edición del IV centenario</h3><p class="meta">Miguel de Cervantes Saavedra · 2004</p><span class="avail no"><svg class="icon"><use href="#i-block"/></svg>No disponible</span></article>
+        <article class="card"><h3>O Quixote en galego</h3><p class="meta">Miguel de Cervantes Saavedra · 1996</p><span class="avail ok"><svg class="icon"><use href="#i-check"/></svg>Disponible</span></article>
+      </div>
+    </div></div>
+  <div class="frame"><div class="label">Resultados, oscuro</div>
+    <div class="phone p3 dark">
+      <div class="status"><span>9:41</span><span>●●●</span></div>
+      <div class="search"><svg class="icon"><use href="#i-search"/></svg><span class="q">quijote</span><span class="ibtn"><svg class="icon"><use href="#i-close"/></svg></span><span class="ibtn go"><svg class="icon"><use href="#i-search"/></svg></span></div>
+      <div class="total">124 resultados</div>
+      <div class="list">
+        <article class="card"><h3>Quichotte</h3><p class="meta">Salman Rushdie · 2019</p><span class="avail ok"><svg class="icon"><use href="#i-check"/></svg>Disponible</span></article>
+        <article class="card"><h3>Don Quijote de la Mancha: edición del IV centenario</h3><p class="meta">Miguel de Cervantes Saavedra · 2004</p><span class="avail no"><svg class="icon"><use href="#i-block"/></svg>No disponible</span></article>
+        <article class="card"><h3>O Quixote en galego</h3><p class="meta">Miguel de Cervantes Saavedra · 1996</p><span class="avail ok"><svg class="icon"><use href="#i-check"/></svg>Disponible</span></article>
+      </div>
+    </div></div>
+  <div class="frame"><div class="label">Ficha, claro</div>
+    <div class="phone p3">
+      <div class="status"><span>9:41</span><span>●●●</span></div>
+      <div class="topbar"><span class="ibtn plain"><svg class="icon"><use href="#i-back"/></svg></span></div>
+      <div class="body">
+        <div class="head"><h1>Quichotte</h1><p class="authors">Salman Rushdie</p><p class="year">2019</p></div>
+        <h2 class="sec">Dónde encontrarlo</h2><p class="sum">1 de 3 ejemplares disponibles</p>
+        <article class="ecard"><span class="st ok"><svg class="icon"><use href="#i-check"/></svg>Disponible</span><div><div class="k">Signatura</div><div class="v">N RUSH qui</div></div><div><div class="k">Sala</div><div class="v s">Sala préstamo</div></div></article>
+        <article class="ecard"><span class="st no"><svg class="icon"><use href="#i-block"/></svg>Prestado hasta 15/01/2027</span><div><div class="k">Signatura</div><div class="v">N RUSH qui</div></div></article>
+        <span class="btn">Reintentar</span>
+      </div>
+    </div></div>
+</div>
+
+<!-- ============ 4 ============ -->
+<h2>4. Terracota cálido (papel)</h2>
+<div class="swatches">
+  <div class="sw"><i style="background:#8B4F2C"></i>#8B4F2C acento</div>
+  <div class="sw"><i style="background:#FFDBC9"></i>#FFDBC9 contenedor</div>
+  <div class="sw"><i style="background:#FFFFFF"></i>#FFFFFF fondo</div>
+  <div class="sw"><i style="background:#F5E8E0"></i>#F5E8E0 tarjeta</div>
+</div>
+<p class="pros">Tonos de papel y tinta: la que más recuerda a una biblioteca y la que más carácter propio tiene. No se confunde con el verde de "Disponible". Riesgo: los marrones pueden verse apagados si no se afinan, y habría que revisar el contraste con cuidado.</p>
+<div class="grid">
+  <div class="frame"><div class="label">Resultados, claro</div>
+    <div class="phone p4">
+      <div class="status"><span>9:41</span><span>●●●</span></div>
+      <div class="search"><svg class="icon"><use href="#i-search"/></svg><span class="q">quijote</span><span class="ibtn"><svg class="icon"><use href="#i-close"/></svg></span><span class="ibtn go"><svg class="icon"><use href="#i-search"/></svg></span></div>
+      <div class="total">124 resultados</div>
+      <div class="list">
+        <article class="card"><h3>Quichotte</h3><p class="meta">Salman Rushdie · 2019</p><span class="avail ok"><svg class="icon"><use href="#i-check"/></svg>Disponible</span></article>
+        <article class="card"><h3>Don Quijote de la Mancha: edición del IV centenario</h3><p class="meta">Miguel de Cervantes Saavedra · 2004</p><span class="avail no"><svg class="icon"><use href="#i-block"/></svg>No disponible</span></article>
+        <article class="card"><h3>O Quixote en galego</h3><p class="meta">Miguel de Cervantes Saavedra · 1996</p><span class="avail ok"><svg class="icon"><use href="#i-check"/></svg>Disponible</span></article>
+      </div>
+    </div></div>
+  <div class="frame"><div class="label">Resultados, oscuro</div>
+    <div class="phone p4 dark">
+      <div class="status"><span>9:41</span><span>●●●</span></div>
+      <div class="search"><svg class="icon"><use href="#i-search"/></svg><span class="q">quijote</span><span class="ibtn"><svg class="icon"><use href="#i-close"/></svg></span><span class="ibtn go"><svg class="icon"><use href="#i-search"/></svg></span></div>
+      <div class="total">124 resultados</div>
+      <div class="list">
+        <article class="card"><h3>Quichotte</h3><p class="meta">Salman Rushdie · 2019</p><span class="avail ok"><svg class="icon"><use href="#i-check"/></svg>Disponible</span></article>
+        <article class="card"><h3>Don Quijote de la Mancha: edición del IV centenario</h3><p class="meta">Miguel de Cervantes Saavedra · 2004</p><span class="avail no"><svg class="icon"><use href="#i-block"/></svg>No disponible</span></article>
+        <article class="card"><h3>O Quixote en galego</h3><p class="meta">Miguel de Cervantes Saavedra · 1996</p><span class="avail ok"><svg class="icon"><use href="#i-check"/></svg>Disponible</span></article>
+      </div>
+    </div></div>
+  <div class="frame"><div class="label">Ficha, claro</div>
+    <div class="phone p4">
+      <div class="status"><span>9:41</span><span>●●●</span></div>
+      <div class="topbar"><span class="ibtn plain"><svg class="icon"><use href="#i-back"/></svg></span></div>
+      <div class="body">
+        <div class="head"><h1>Quichotte</h1><p class="authors">Salman Rushdie</p><p class="year">2019</p></div>
+        <h2 class="sec">Dónde encontrarlo</h2><p class="sum">1 de 3 ejemplares disponibles</p>
+        <article class="ecard"><span class="st ok"><svg class="icon"><use href="#i-check"/></svg>Disponible</span><div><div class="k">Signatura</div><div class="v">N RUSH qui</div></div><div><div class="k">Sala</div><div class="v s">Sala préstamo</div></div></article>
+        <article class="ecard"><span class="st no"><svg class="icon"><use href="#i-block"/></svg>Prestado hasta 15/01/2027</span><div><div class="k">Signatura</div><div class="v">N RUSH qui</div></div></article>
+        <span class="btn">Reintentar</span>
+      </div>
+    </div></div>
+</div>
+
+</body>
+</html>
