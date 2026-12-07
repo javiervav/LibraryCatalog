@@ -1,8 +1,8 @@
 # Pantalla: Ficha del libro
 
 Estado: Approved (2026-12-07). Revisada para retirar la espera larga y la carga con datos
-del resultado (docs/open-questions.md, entradas 18 y 22-24) y aprobada de nuevo por el
-usuario el 2026-12-07. Paleta azul profundo y fondo blanco.
+del resultado (docs/open-questions.md, entradas 18 y 22-24) y para dejar el texto
+seleccionable fuera de la v1 (entrada 25). Aprobada de nuevo por el usuario el 2026-12-07. Paleta azul profundo y fondo blanco.
 Mockup: [ficha.html](../mockups/ficha.html)
 
 ## Propósito
@@ -81,8 +81,9 @@ Los campos se apilan en vertical (no en columnas) para que aguanten fuentes gran
 - **Rotar la pantalla** conserva la ficha abierta.
 - **Reintentar:** repite la petición de la ficha.
 - **Leer más / Leer menos:** amplía o recorta el resumen.
-- Los textos de la ficha (signatura incluida) deben poder seleccionarse y copiarse
-  (propuesta; su coste técnico no está evaluado y no es imprescindible).
+- **Sin texto seleccionable en la v1:** el usuario no necesita copiar ningún dato
+  (open-questions.md, entrada 25). Si se retoma, la opción preferida es hacer seleccionables
+  solo la signatura, el ISBN y el título, cada uno por separado.
 - No hay acciones de reserva, favoritos ni compartir (fuera de la v1).
 
 ## Textos (castellano, impersonal)
