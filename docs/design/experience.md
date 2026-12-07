@@ -1,6 +1,8 @@
 # Experiencia
 
-Estado: Approved (2026-12-07)
+Estado: Approved (2026-12-07). Revisado el principio 4 y la navegación
+(docs/open-questions.md, entradas 17, 22-24) y aprobado de nuevo por el usuario el
+2026-12-07.
 
 ## Principios
 
@@ -10,12 +12,13 @@ Estado: Approved (2026-12-07)
    está el ejemplar (estado, signatura y sala). El resto es secundario.
 3. **Nunca solo color.** La disponibilidad se comunica siempre con icono y texto además de
    color.
-4. **Honestidad con la espera.** El catálogo puede tardar (hasta 15 s). La app siempre
-   muestra que trabaja y permite salir. No se queda en blanco ni bloquea. Las cargas
-   iniciales (primera búsqueda y ficha) usan esqueletos que anticipan la forma del
-   contenido; al cargar más resultados se usa un indicador circular pequeño. Pasados 5 s,
-   el esqueleto deja de animarse y aparece el aviso de espera con "Cancelar", para que no
-   parezca bloqueada.
+4. **Honestidad con la espera.** El catálogo puede tardar. La app siempre muestra que
+   trabaja y permite salir (lanzar otra búsqueda o volver atrás cancela la petición). No se
+   queda en blanco ni bloquea. Las cargas iniciales (primera búsqueda y ficha) usan
+   esqueletos que anticipan la forma del contenido, con brillo suave hasta que llega la
+   respuesta o el error; al cargar más resultados se usa un indicador circular pequeño. No
+   hay aviso de espera larga ni botón "Cancelar" en la v1; se puede reintroducir si en uso
+   real hay esperas largas frecuentes.
 5. **Los fallos no son culpa de la persona usuaria.** Los errores explican qué ha pasado
    en una frase y ofrecen una acción clara (reintentar).
 6. **Moderna y tranquila.** Superficies suaves, formas redondeadas y mucho espacio, sin
@@ -37,7 +40,8 @@ Estado: Approved (2026-12-07)
 - Estructura de dos niveles: **Búsqueda y resultados** → **Ficha**. Sin barra de
   navegación inferior (solo hay un área en la v1).
 - Volver desde la ficha regresa a los resultados en el mismo punto, con la lista ya
-  cargada (comportamiento deseado; la viabilidad la confirma el architect).
+  cargada (viable según el architect). Si Android cierra la app en segundo plano, la
+  búsqueda vuelve al estado inicial conservando el texto escrito; la lista se pierde.
 - El gesto de atrás del sistema y el botón de atrás de la barra superior hacen lo mismo.
   Volver cancela cualquier petición en curso.
 - Una nueva búsqueda sustituye a la anterior y cancela la que estuviera en curso.
@@ -47,6 +51,7 @@ Estado: Approved (2026-12-07)
 ## Sensación de uso
 
 - Respuesta inmediata al toque (estados pulsado y foco visibles).
-- Transiciones suaves y cortas entre resultados y ficha (ver visual-criteria.md, movimiento).
+- Transición entre resultados y ficha: la del sistema de navegación por defecto, sin
+  movimiento propio (ver visual-criteria.md, movimiento).
 - El teclado se muestra al entrar en la búsqueda y se oculta al lanzarla o al desplazar la
   lista.

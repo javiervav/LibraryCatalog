@@ -1,8 +1,10 @@
 # Criterios visuales
 
-Estado: Approved (2026-12-07), con la paleta azul profundo y fondo blanco. El contraste de
-los colores no está verificado con herramienta: se comprobará al implementar. El HTML de
-los mockups es una aproximación web, no una especificación nativa de Material 3.
+Estado: Approved (2026-12-07). Revisadas la sección 6 (movimiento) y la 8
+(docs/open-questions.md, entradas 17, 21 y 23-24) y aprobadas de nuevo por el usuario el
+2026-12-07. Paleta azul profundo y fondo blanco. El contraste de los colores
+no está verificado con herramienta: se comprobará al implementar. El HTML de los mockups
+es una aproximación web, no una especificación nativa de Material 3.
 
 ## 1. Color
 
@@ -91,14 +93,14 @@ suficiente para 4,5:1), pero **el contraste no está verificado numéricamente t
 
 ## 6. Movimiento
 
-- Transiciones de contenedor cortas entre resultado y ficha (deseable; su viabilidad la
-  decide el architect).
-- Curvas de énfasis de Material 3, duraciones de 200–400 ms.
+- Transición entre resultado y ficha: la que ofrece por defecto la navegación (Navigation 3),
+  sin transición de contenedor propia (decidido el 2026-12-07, pregunta 17(b)). No se
+  diseña movimiento propio para ella.
 - Atrás predictivo de Android cuando el sistema lo ofrezca.
-- Respetar "reducir animaciones" del sistema: transiciones sustituidas por un fundido simple
-  y esqueletos sin brillo.
-- Esqueletos: brillo de unos 1,4 s en bucle durante la espera normal; a partir de 5 s se
-  detiene. Los esqueletos se ocultan a los lectores de pantalla y se anuncia el estado de
+- Respetar "reducir animaciones" del sistema: esqueletos sin brillo. Si la transición por
+  defecto lo respeta no está verificado; el architect lo comprobará al implementar.
+- Esqueletos: brillo de unos 1,4 s en bucle, sin parada, hasta que llega la respuesta o el
+  error. Los esqueletos se ocultan a los lectores de pantalla y se anuncia el estado de
   carga en su lugar.
 
 ## 7. Accesibilidad
@@ -125,4 +127,5 @@ escenario de uso. No se diseña ninguna disposición específica para ellos.
 - Sin lista y detalle a la vez, sin cuadrícula y sin comportamientos especiales de la barra
   de búsqueda en horizontal.
 - Rotación y plegado: no deben perder la búsqueda, la lista cargada, la posición ni la
-  ficha abierta (requisito para el architect, docs/open-questions.md).
+  ficha abierta. El architect confirmó que se conservan, con la orientación libre
+  (docs/open-questions.md, preguntas 17(c) y 21).

@@ -32,7 +32,9 @@ Base visual: el usuario eligió paleta fija, sin color dinámico (2026-12-06). A
 2026-12-07 junto con las dos pantallas. Los valores de color son la referencia aprobada,
 pero su contraste no está verificado con herramienta: se comprobará al implementar.
 
-Aprobación del 2026-12-07 con peticiones abiertas para el architect (no bloquean el
-diseño, pero afectan a la implementación): conservar la lista al volver desde la ficha,
-cancelar la espera larga, mejora opcional de la ficha con los datos del resultado y
-orientación. Ver [../open-questions.md](../open-questions.md).
+**Revisión aprobada de nuevo por el usuario (2026-12-07).** Los documentos base y las dos
+pantallas se actualizaron con las decisiones del architect y del usuario del mismo día
+(open-questions.md, entradas 17, 18 y 22-24): sin espera larga ni "Cancelar", sin estado
+de carga con datos del resultado, sin transición de contenedor propia, lista conservada al
+volver y orientación libre.
+Ver [../open-questions.md](../open-questions.md).

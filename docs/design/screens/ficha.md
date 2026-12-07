@@ -1,6 +1,8 @@
 # Pantalla: Ficha del libro
 
-Estado: Approved (2026-12-07), con la paleta azul profundo y fondo blanco.
+Estado: Approved (2026-12-07). Revisada para retirar la espera larga y la carga con datos
+del resultado (docs/open-questions.md, entradas 18 y 22-24) y aprobada de nuevo por el
+usuario el 2026-12-07. Paleta azul profundo y fondo blanco.
 Mockup: [ficha.html](../mockups/ficha.html)
 
 ## Propósito
@@ -9,7 +11,7 @@ González Garcés y dónde encontrarlos (estado, signatura y sala de cada uno).
 
 ## Decisión de estructura
 El usuario eligió la **Dirección A: ejemplares primero** el 2026-12-07 (descartadas: orden
-clásico y pestañas). Pantalla aprobada por el usuario el 2026-12-07.
+clásico y pestañas).
 
 ## Contenido
 
@@ -62,9 +64,9 @@ Los campos se apilan en vertical (no en columnas) para que aguanten fuentes gran
 | # | Estado | Qué ve la persona usuaria |
 |---|--------|---------------------------|
 | 1 | Ideal | Cabecera, ejemplares, datos y resumen (mockup 1 y 2). |
-| 2 | Cargando | Esqueleto de la ficha: barras para título, autor y año, un título de sección y dos tarjetas de ejemplar fantasma, con brillo suave animado. Sin texto visible; los lectores de pantalla oyen "Cargando ficha…". La barra superior con atrás sigue activa. |
-| 3 | Cargando, espera larga | A los 5 s (propuesta) el brillo se detiene y aparece, bajo la barra superior, una banda con "Está tardando más de lo normal…" y el botón "Cancelar", que vuelve a los resultados. A los 15 s termina con el error reintentable. |
-| 4 | Cargando con datos del resultado (mejora opcional) | Cabecera real ya visible (título, autores, año), el título "Dónde encontrarlo" y debajo dos tarjetas de ejemplar fantasma. Anuncio para lectores de pantalla: "Cargando ejemplares…". Depende del architect (docs/open-questions.md, 2026-12-07); si no es viable, se usa el estado 2. |
+| 2 | Cargando | Esqueleto completo de la ficha: barras para título, autor y año, un título de sección y dos tarjetas de ejemplar fantasma, con brillo suave animado. Se mantiene hasta que llega la respuesta o el error. Sin texto visible; los lectores de pantalla oyen "Cargando ficha…". La barra superior con atrás sigue activa y cancela la petición. |
+| 3 | (Retirado) | Antes: espera larga con aviso y "Cancelar". Eliminado el 2026-12-07 (open-questions.md, entradas 22-23). |
+| 4 | (Descartado) | Antes: cargando con los datos del resultado (título, autores y año). Descartado el 2026-12-07 (open-questions.md, pregunta 18): a la ficha solo se le pasa el identificador del libro. Se podría retomar con un ADR nuevo si la carga resulta lenta en uso real. |
 | 5 | Error sin conexión | Icono, "Sin conexión", texto y "Reintentar". |
 | 6 | Error del servicio | Icono, "El catálogo no responde", texto y "Reintentar". Incluye una ficha que no existe (el OPAC no la devuelve; comportamiento no verificado). |
 | 7 | Sin ejemplares | Cabecera y datos con la tarjeta "Sin ejemplares en la Biblioteca González Garcés". |
@@ -73,8 +75,10 @@ Los campos se apilan en vertical (no en columnas) para que aguanten fuentes gran
 ## Interacciones
 - **Entrar:** al tocar un resultado de la lista. La petición se lanza al entrar.
 - **Atrás** (flecha o gesto del sistema): vuelve a los resultados con la lista y la
-  posición conservadas (comportamiento deseado, viabilidad pendiente del architect). Si hay
-  una petición en curso, se cancela.
+  posición conservadas (viable según el architect, pregunta 17(c)). Si hay una petición en
+  curso, se cancela. La ficha se abre con la transición por defecto del sistema de
+  navegación, sin transición de contenedor propia.
+- **Rotar la pantalla** conserva la ficha abierta.
 - **Reintentar:** repite la petición de la ficha.
 - **Leer más / Leer menos:** amplía o recorta el resumen.
 - Los textos de la ficha (signatura incluida) deben poder seleccionarse y copiarse
@@ -102,9 +106,6 @@ Los campos se apilan en vertical (no en columnas) para que aguanten fuentes gran
 | Sección resumen | Resumen |
 | Ampliar / recortar | Leer más / Leer menos |
 | Cargando (solo anuncio para lector de pantalla, no visible) | Cargando ficha… |
-| Cargando ejemplares, mejora opcional (solo anuncio, no visible) | Cargando ejemplares… |
-| Espera larga | Está tardando más de lo normal… |
-| Cancelar | Cancelar |
 | Sin conexión, título | Sin conexión |
 | Sin conexión, texto | No se pudo conectar con el catálogo. Comprobar la conexión e intentar de nuevo. |
 | Servicio, título | El catálogo no responde |
@@ -119,7 +120,7 @@ Los campos se apilan en vertical (no en columnas) para que aguanten fuentes gran
 - La disponibilidad no depende solo del color: icono + texto.
 - Los esqueletos se ocultan a TalkBack y en su lugar se anuncia el estado de carga. Con
   "reducir animaciones" activado, el esqueleto no brilla. Errores con prioridad alta.
-- Áreas táctiles de 48 dp como mínimo (atrás, "Leer más", "Reintentar", "Cancelar").
+- Áreas táctiles de 48 dp como mínimo (atrás, "Leer más" y "Reintentar").
 - Con fuente al 200 %: los campos de cada ejemplar están apilados y el texto pasa a más
   líneas; el título no se limita. A verificar en el mockup.
 - Contraste: estimación manual aproximada (pendiente de verificar con herramienta): verde

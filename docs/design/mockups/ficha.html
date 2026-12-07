@@ -66,11 +66,8 @@
   @media (prefers-reduced-motion: reduce) { .spinner { animation: none; } }
   /* Skeletons: hidden from screen readers; a live region announces the loading state instead. */
   .sk { border-radius: 8px; background: linear-gradient(90deg, var(--skel) 25%, var(--skel-hi) 50%, var(--skel) 75%); background-size: 200% 100%; animation: shimmer 1.4s linear infinite; }
-  .static .sk { animation: none; background: var(--skel); }
   @keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
   @media (prefers-reduced-motion: reduce) { .sk { animation: none; background: var(--skel); } }
-  .slowband { flex: none; margin: 0 16px 8px; padding: 4px 4px 4px 16px; border-radius: 16px; background: var(--primary-container); color: var(--on-primary-container); display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 14px; line-height: 20px; }
-  .slowband .btn { flex: none; }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .loadrow { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 48px 0; font-size: 14px; color: var(--on-variant); }
 </style>
@@ -85,7 +82,7 @@
   <symbol id="i-book" viewBox="0 0 24 24"><path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z"/></symbol>
 </svg>
 
-<h1>Ficha del libro — Approved (2026-12-07, paleta azul profundo con fondo blanco)</h1>
+<h1>Ficha del libro — Approved (revisión aprobada 2026-12-07, paleta azul profundo con fondo blanco)</h1>
 <p class="note">Aproximación web, no una especificación nativa de Material 3. Colores provisionales. Los libros, ISBN, fechas, signaturas y salas son datos de ejemplo inventados para ilustrar el diseño; no proceden del catálogo.</p>
 
 <div class="grid">
@@ -161,48 +158,8 @@
     </div>
   </div>
 
-  <!-- 4. Espera larga -->
-  <div class="frame"><div class="label">4 Cargando, espera larga (a partir de 5 s): esqueleto quieto + aviso</div>
-    <div class="phone">
-      <div class="status"><span>9:41</span><span>●●●</span></div>
-      <div class="topbar"><span class="ibtn"><svg class="icon"><use href="#i-back"/></svg></span></div>
-      <div class="slowband" role="status" aria-live="polite">
-        <span>Está tardando más de lo normal…</span>
-        <span class="btn text">Cancelar</span>
-      </div>
-      <div class="body static" aria-hidden="true">
-        <div class="head">
-          <div class="sk" style="width:62%;height:26px;margin-top:4px"></div>
-          <div class="sk" style="width:40%;height:16px;margin-top:14px"></div>
-          <div class="sk" style="width:14%;height:14px;margin-top:10px"></div>
-        </div>
-        <div class="sk" style="width:44%;height:18px;margin-top:20px"></div>
-        <article class="card"><div class="sk" style="width:34%;height:16px"></div><div class="sk" style="width:16%;height:12px"></div><div class="sk" style="width:42%;height:22px"></div><div class="sk" style="width:12%;height:12px"></div><div class="sk" style="width:32%;height:16px"></div></article>
-      </div>
-    </div>
-  </div>
-
-  <!-- 5. Cargando con datos previos (mejora opcional) -->
-  <div class="frame"><div class="label">5 Cargando con los datos del resultado + esqueleto de ejemplares (mejora opcional)</div>
-    <div class="phone">
-      <div class="status"><span>9:41</span><span>●●●</span></div>
-      <div class="topbar"><span class="ibtn"><svg class="icon"><use href="#i-back"/></svg></span></div>
-      <div class="body">
-        <div class="head">
-          <h1>Quichotte</h1>
-          <p class="authors">Salman Rushdie</p>
-          <p class="year">2019</p>
-        </div>
-        <h2 class="sec">Dónde encontrarlo</h2>
-        <div class="sr" role="status" aria-live="polite">Cargando ejemplares…</div>
-        <div aria-hidden="true" style="display:flex;flex-direction:column;gap:8px">
-          <article class="card"><div class="sk" style="width:34%;height:16px"></div><div class="sk" style="width:16%;height:12px"></div><div class="sk" style="width:42%;height:22px"></div><div class="sk" style="width:12%;height:12px"></div><div class="sk" style="width:32%;height:16px"></div></article>
-          <article class="card"><div class="sk" style="width:46%;height:16px"></div><div class="sk" style="width:16%;height:12px"></div><div class="sk" style="width:42%;height:22px"></div><div class="sk" style="width:12%;height:12px"></div><div class="sk" style="width:32%;height:16px"></div></article>
-        </div>
-      </div>
-    </div>
-    <div class="annot">Pendiente del architect (docs/open-questions.md, 2026-12-07). Si no es viable, se usa el estado 3.</div>
-  </div>
+  <!-- Mockups 4 (espera larga) y 5 (cargando con datos del resultado) retirados el
+       2026-12-07: se conserva la numeración de los demás. -->
 
   <!-- 6. Error sin conexión -->
   <div class="frame"><div class="label">6 Error: sin conexión</div>

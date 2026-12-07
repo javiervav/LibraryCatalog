@@ -1,6 +1,8 @@
 # Pantalla: Búsqueda y resultados
 
-Estado: Approved (2026-12-07), con la paleta azul profundo y fondo blanco.
+Estado: Approved (2026-12-07). Revisada para retirar la espera larga y recoger la
+conservación de la lista (docs/open-questions.md, entradas 22-24) y aprobada de nuevo por
+el usuario el 2026-12-07. Paleta azul profundo y fondo blanco.
 Mockup: [busqueda-y-resultados.html](../mockups/busqueda-y-resultados.html)
 
 ## Propósito
@@ -45,8 +47,8 @@ De arriba abajo:
 | # | Estado | Qué ve la persona usuaria |
 |---|--------|---------------------------|
 | 1 | Inicial | Barra vacía y botón de buscar desactivado. Centrado: icono, "Buscar un libro" y "Búsqueda por título en los fondos de la Biblioteca González Garcés." |
-| 2 | Cargando (primera búsqueda) | Esqueleto: 5 tarjetas fantasma con la forma de un resultado (barras para título, autor y disponibilidad) y un brillo suave animado. Sin texto visible; los lectores de pantalla oyen "Buscando…". Los controles de la barra siguen activos. |
-| 3 | Cargando, espera larga | A los 5 s (propuesta) el brillo se detiene (los bloques quedan quietos) y aparece, entre la barra y el esqueleto, una banda con "Está tardando más de lo normal…" y el botón "Cancelar". A los 15 s la petición termina con el error reintentable. |
+| 2 | Cargando (primera búsqueda) | Esqueleto: 5 tarjetas fantasma con la forma de un resultado (barras para título, autor y disponibilidad) y un brillo suave animado. Se mantiene, sin cambios, hasta que llega la respuesta o el error. Sin texto visible; los lectores de pantalla oyen "Buscando…". Los controles de la barra siguen activos: lanzar otra búsqueda cancela la que está en curso. |
+| 3 | (Retirado) | Antes: espera larga con aviso y "Cancelar". Eliminado el 2026-12-07 (open-questions.md, entradas 22-23). Se conserva el número para no alterar las referencias. |
 | 4 | Resultados | Total (si existe) y lista de tarjetas. |
 | 5 | Resultados sin total | Igual que 4, sin la línea del total ni hueco. |
 | 6 | Cargando más | Al acercarse al final, indicador circular pequeño centrado debajo de la última tarjeta. |
@@ -59,9 +61,11 @@ Notas:
 - Los errores 9 y 10 corresponden a `CatalogError.Network` y `CatalogError.Source`
   (docs/architecture/contracts.md). No se muestra ningún detalle técnico.
 - Si la primera búsqueda falla, la barra conserva el texto escrito.
-- "Cancelar" (estado 3) vuelve al estado anterior a la búsqueda: el inicial si no había
-  resultados previos; la lista anterior si la había. Ese comportamiento exacto debe
-  confirmarlo el architect (ver docs/open-questions.md).
+- No hay botón "Cancelar" ni aviso de espera. La espera termina con la respuesta o con el
+  error de red (por los tiempos de espera del cliente; no se muestra ninguna cifra).
+- Si Android cierra la app en segundo plano, al volver se ve el estado inicial (1) con el
+  texto escrito conservado; la lista se pierde (open-questions.md, pregunta 17(c)).
+- Rotar la pantalla conserva la búsqueda, la lista y la posición.
 
 ## Interacciones
 - **Buscar:** botón de la barra o tecla "Buscar" del teclado. Se ignora con el campo vacío
@@ -72,8 +76,9 @@ Notas:
 - **Borrar (X):** vacía el campo y devuelve el foco con el teclado visible. No borra los
   resultados mostrados hasta lanzar otra búsqueda.
 - **Nueva búsqueda:** sustituye a la anterior y cancela la que estuviera en curso.
-- **Tocar un resultado:** abre la ficha. Al volver, la lista y la posición se mantienen
-  (comportamiento deseado; viabilidad pendiente del architect).
+- **Tocar un resultado:** abre la ficha con la transición por defecto del sistema de
+  navegación (sin transición de contenedor propia). Al volver, la lista y la posición se
+  mantienen (viable según el architect, pregunta 17(c)).
 - **Scroll infinito:** al acercarse al final se carga la siguiente página de 20. No hay
   botón de "cargar más" salvo el reintento tras un error.
 - **Teclado:** se muestra al entrar en la pantalla en el estado inicial. Se oculta al
@@ -95,8 +100,6 @@ Notas:
 | Inicial, título | Buscar un libro |
 | Inicial, texto | Búsqueda por título en los fondos de la Biblioteca González Garcés. |
 | Cargando (solo anuncio para lector de pantalla, no visible) | Buscando… |
-| Espera larga | Está tardando más de lo normal… |
-| Cancelar | Cancelar |
 | Vacío, título | Sin resultados |
 | Vacío, texto | No se ha encontrado ningún libro con «{texto}». Probar con otro título o con menos palabras. |
 | Sin conexión, título | Sin conexión |
@@ -114,8 +117,8 @@ Notas:
   animaciones" activado, el esqueleto no brilla. Los errores se anuncian con prioridad
   alta (`alert`).
 - La disponibilidad nunca depende solo del color: icono + texto.
-- Áreas táctiles de 48 dp como mínimo: botones de la barra, tarjetas, "Reintentar",
-  "Cancelar".
+- Áreas táctiles de 48 dp como mínimo: botones de la barra, tarjetas y
+  "Reintentar".
 - Con fuente al 200 %: títulos y textos pasan a más líneas, nada se corta; el título puede
   superar las 2 líneas si el sistema lo exige (a verificar en el mockup).
 - Contraste, estimación manual aproximada (pendiente de verificar con herramienta):
@@ -132,5 +135,5 @@ Notas:
 - Total de resultados: línea discreta sobre la lista, ausente si no existe.
 - Cargando más: indicador circular al final.
 - Error al cargar más: elemento al final con "Reintentar".
-- Espera larga: aviso a los 5 s y botón "Cancelar" (el umbral de 5 s es una propuesta,
-  no un dato verificado).
+- Espera larga: se elimina en la v1; solo esqueleto hasta la respuesta o el error. Se puede
+  reintroducir si en uso real hay esperas largas frecuentes.

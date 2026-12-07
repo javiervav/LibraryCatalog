@@ -69,11 +69,8 @@
   .hidden-bar { height: 0; }
   /* Skeletons: hidden from screen readers; a live region announces "Buscando…" instead. */
   .sk { border-radius: 8px; background: linear-gradient(90deg, var(--skel) 25%, var(--skel-hi) 50%, var(--skel) 75%); background-size: 200% 100%; animation: shimmer 1.4s linear infinite; }
-  .static .sk { animation: none; background: var(--skel); }
   @keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
   @media (prefers-reduced-motion: reduce) { .sk { animation: none; background: var(--skel); } }
-  .slowband { flex: none; margin: 0 16px 8px; padding: 4px 4px 4px 16px; border-radius: 16px; background: var(--primary-container); color: var(--on-primary-container); display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 14px; line-height: 20px; }
-  .slowband .btn { flex: none; }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .annot { font-size: 12px; color: #3F4948; margin-top: 6px; }
 </style>
@@ -88,7 +85,7 @@
   <symbol id="i-error" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></symbol>
 </svg>
 
-<h1>Búsqueda y resultados — Approved (2026-12-07, paleta azul profundo con fondo blanco)</h1>
+<h1>Búsqueda y resultados — Approved (revisión aprobada 2026-12-07, paleta azul profundo con fondo blanco)</h1>
 <p class="note">Aproximación web, no una especificación nativa de Material 3. Colores provisionales. Los libros, autores y cifras son datos de ejemplo inventados para ilustrar el diseño; no proceden del catálogo.</p>
 
 <h2>Barra de búsqueda siempre visible</h2>
@@ -126,25 +123,7 @@
     </div>
   </div>
 
-  <!-- 3. Espera larga -->
-  <div class="frame"><div class="label">1.3 Cargando, espera larga (a partir de 5 s): esqueleto quieto + aviso</div>
-    <div class="phone">
-      <div class="status"><span>9:41</span><span>●●●</span></div>
-      <div class="search"><svg class="icon"><use href="#i-search"/></svg><span class="q">Quichotte</span>
-        <span class="ibtn"><svg class="icon"><use href="#i-close"/></svg></span>
-        <span class="ibtn go"><svg class="icon"><use href="#i-search"/></svg></span></div>
-      <div class="slowband" role="status" aria-live="polite">
-        <span>Está tardando más de lo normal…</span>
-        <span class="btn text">Cancelar</span>
-      </div>
-      <div class="list static" aria-hidden="true" style="padding-top:4px">
-        <article class="card"><div class="sk" style="width:78%;height:16px"></div><div class="sk" style="width:46%;height:14px;margin-top:12px"></div><div class="sk" style="width:28%;height:16px;margin-top:14px"></div></article>
-        <article class="card"><div class="sk" style="width:90%;height:16px"></div><div class="sk" style="width:38%;height:14px;margin-top:12px"></div><div class="sk" style="width:30%;height:16px;margin-top:14px"></div></article>
-        <article class="card"><div class="sk" style="width:64%;height:16px"></div><div class="sk" style="width:52%;height:14px;margin-top:12px"></div><div class="sk" style="width:28%;height:16px;margin-top:14px"></div></article>
-        <article class="card"><div class="sk" style="width:84%;height:16px"></div><div class="sk" style="width:42%;height:14px;margin-top:12px"></div><div class="sk" style="width:30%;height:16px;margin-top:14px"></div></article>
-      </div>
-    </div>
-  </div>
+  <!-- 3. Retirado (espera larga eliminada el 2026-12-07); se conserva la numeración -->
 
   <!-- 4. Resultados -->
   <div class="frame"><div class="label">1.4 Resultados (estado ideal, con total)</div>
