@@ -127,7 +127,7 @@ Notas:
 - Rotación y pantallas anchas: sin diseño específico; solo el ancho máximo centrado de unos
   640 dp (visual-criteria.md, sección 8).
 
-## Preguntas abiertas que cierra esta pantalla (pendientes de aprobación del usuario)
+## Preguntas abiertas que cierra esta pantalla (cerradas con la aprobación del 2026-12-07)
 - Búsqueda vacía: botón desactivado sin mensaje.
 - Total de resultados: línea discreta sobre la lista, ausente si no existe.
 - Cargando más: indicador circular al final.

@@ -128,6 +128,6 @@ Los campos se apilan en vertical (no en columnas) para que aguanten fuentes gran
 - Rotación y pantallas anchas: sin diseño específico; solo el ancho máximo centrado de unos
   640 dp (visual-criteria.md, sección 8).
 
-## Preguntas abiertas que cierra esta pantalla (pendientes de aprobación del usuario)
+## Preguntas abiertas que cierra esta pantalla (cerradas con la aprobación del 2026-12-07)
 - Cómo mostrar signatura y sala junto al estado de cada ejemplar: tarjeta con estado,
   signatura destacada y sala; aviso explícito si falta alguno.
