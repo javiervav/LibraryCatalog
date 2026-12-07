@@ -18,8 +18,9 @@ documento pasa a Approved solo cuando el usuario lo confirma de forma explícita
 | Ficha del libro | Approved | 2026-12-07 | [screens/ficha.md](screens/ficha.md) | [mockups/ficha.html](mockups/ficha.html) |
 
 Exploración (no es una pantalla): [mockups/opciones-de-color.html](mockups/opciones-de-color.html),
-cuatro paletas alternativas. El usuario eligió la 2 (azul profundo) con fondo blanco el
-2026-12-07. Se conserva como registro de la decisión.
+cuatro paletas alternativas. Estado: Archivado (2026-12-07). El usuario eligió la 2 (azul
+profundo) con fondo blanco el 2026-12-07. Se conserva como registro de la decisión; no
+es una referencia vigente (la vigente es visual-criteria.md).
 
 Pantallas previstas (sin empezar): ninguna. Pantallas anchas y horizontal: sin diseño
 específico por decisión del usuario (2026-12-07); solo un ancho máximo centrado (ver
