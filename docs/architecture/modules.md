@@ -1,6 +1,6 @@
 # Módulos y capas
 
-Derived from: [ADR-001](adr/ADR-001-fuente-de-datos-catalogo.md), [ADR-002](adr/ADR-002-versiones-base-toolchain.md), [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-005](adr/ADR-005-cliente-http-y-parseo-html.md), [ADR-006](adr/ADR-006-version-kotlin-agp.md), [ADR-007](adr/ADR-007-politica-de-red.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-009](adr/ADR-009-anotaciones-inyeccion-en-domain.md), [ADR-010](adr/ADR-010-data-como-libreria-android.md), [ADR-011](adr/ADR-011-modelo-de-errores.md), [ADR-012](adr/ADR-012-librerias-de-tests-unitarios.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md), [ADR-019](adr/ADR-019-build-de-release.md), [ADR-020](adr/ADR-020-formato-y-analisis-estatico.md), [ADR-021](adr/ADR-021-implementacion-por-pasos.md), [ADR-022](adr/ADR-022-modelos-de-ui-propios.md), [ADR-023](adr/ADR-023-timeouts-por-defecto.md). Paquetes y contratos: [contracts.md](contracts.md)
+Derived from: [ADR-001](adr/ADR-001-fuente-de-datos-catalogo.md), [ADR-002](adr/ADR-002-versiones-base-toolchain.md), [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-005](adr/ADR-005-cliente-http-y-parseo-html.md), [ADR-006](adr/ADR-006-version-kotlin-agp.md), [ADR-007](adr/ADR-007-politica-de-red.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-009](adr/ADR-009-anotaciones-inyeccion-en-domain.md), [ADR-010](adr/ADR-010-data-como-libreria-android.md), [ADR-011](adr/ADR-011-modelo-de-errores.md), [ADR-012](adr/ADR-012-librerias-de-tests-unitarios.md), [ADR-013](adr/ADR-013-criterio-de-seleccion-de-dependencias.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md), [ADR-016](adr/ADR-016-politica-de-parches-de-version.md), [ADR-017](adr/ADR-017-flags-de-gradle-properties.md), [ADR-019](adr/ADR-019-build-de-release.md), [ADR-020](adr/ADR-020-formato-y-analisis-estatico.md), [ADR-021](adr/ADR-021-implementacion-por-pasos.md), [ADR-022](adr/ADR-022-modelos-de-ui-propios.md), [ADR-023](adr/ADR-023-timeouts-por-defecto.md), [ADR-026](adr/ADR-026-revision-por-bloques.md). Paquetes y contratos: [contracts.md](contracts.md)
 
 ## Módulos
 
@@ -137,7 +137,7 @@ Dependencias de navegación en `:presentation` (ADR-015): `navigation3-runtime` 
 (versión de Kotlin).
 
 Las reglas completas están en `conventions.md`. Los `UIState`, `UIEvent` y `UIModel`
-concretos están en `ui-models.md`, y las rutas irán en `navigation.md`.
+concretos están en `ui-models.md`, y las rutas en `navigation.md`.
 
 ## Estructura interna de `:data`
 
@@ -262,7 +262,8 @@ graph LR
 
 Cada pantalla se implementa por pasos, de la capa más baja a la más alta, para que cada
 paso compile sin depender de los siguientes. Al developer se le encarga **un paso por
-tarea**, y el usuario revisa entre pasos. Los pasos concretos de cada pantalla (clases y
+tarea**. El reviewer revisa cada paso y el usuario revisa al final de cada **bloque**
+(base común, cada pantalla) (ADR-026). Los pasos concretos de cada pantalla (clases y
 funciones) están en `ui-models.md`, en la sección de la pantalla.
 
 | Paso | Contenido | Módulo | Tests |
@@ -284,6 +285,58 @@ graph LR
    posteriores.
 2. **Pasos vacíos se omiten.** Si una pantalla reutiliza dominio o datos de otra, ese paso
    solo incluye lo nuevo o desaparece.
-3. **Base común previa:** las tareas fijadas en los ADRs aceptados (módulos, toolchain,
-   `MviViewModel`, `Call.await()`, `OkHttpClient`, DI, Lint…) se hacen antes de la primera
-   pantalla, cada una como tarea separada.
+3. **Base común previa:** las tareas fijadas en los ADRs aceptados se hacen antes de la
+   primera pantalla, cada una como tarea separada, según la lista siguiente.
+
+### Base común: tareas
+
+Primer bloque (ADR-026). Una fila = una tarea = un paso (ADR-021), en este orden. Cada
+tarea se rige por la definición de paso terminado (compila, tests y `./gradlew lint` sin
+errores ni avisos) y no adelanta nada de las siguientes. Versiones: las de los ADRs
+citados; la vigente es la de `libs.versions.toml` (ADR-016).
+
+| # | Tarea | Contenido | Tests | ADRs |
+|---|-------|-----------|-------|------|
+| B1 | Módulos y toolchain | Versiones base en `libs.versions.toml` (AGP 9.3.3, Gradle 9.6.0, Kotlin 2.4.21, Compose BOM 2026.12.00, AndroidX de la plantilla actualizadas, SDK 37/37/26, Java 17); Kotlin integrado de AGP 9; `gradle.properties` según ADR-017. Crear `:domain` (Kotlin/JVM, con `kotlinx-coroutines-core`), `:data` y `:presentation` (librerías Android) con sus paquetes y las dependencias entre módulos de la tabla "Módulos". Quitar de la plantilla lo que ningún ADR aprueba: dependencias de test instrumentado (`androidx.test.ext:junit`, `espresso-core`, `compose-ui-test-junit4`, `ui-test-manifest`) y los tests de ejemplo | Ninguno (compila) | 002, 003, 006, 010, 013, 017 |
+| B2 | Lint y formato | Bloque `lint {}` en `:app` (`checkDependencies`, `warningsAsErrors`, comprobaciones desactivadas de ADR-016/020); plugin `com.android.lint` en `:domain` | Ninguno (`./gradlew lint` limpio) | 016, 020 |
+| B3 | Infraestructura de tests | JUnit 4.13.2, `kotlin-test-junit` y `kotlinx-coroutines-test` 1.11.0 donde se usen; plugin `java-test-fixtures` en `:domain` y su consumo en `:presentation` y `:data`; `MainDispatcherRule` en `:presentation/src/test` | Un test mínimo por módulo que demuestre que la infraestructura funciona | 012 |
+| B4 | Inyección de dependencias | Hilt 2.61 + KSP 2.3.15 (en el `buildscript` raíz) en `:app`, `:presentation` y `:data`; `hilt-lifecycle-viewmodel-compose` 1.4.0 en `:presentation`; `Application` con `@HiltAndroidApp` y `MainActivity` con `@AndroidEntryPoint`; `javax.inject` en `:domain`; `@Module` `internal` de `:data` con el calificador y el `@Provides` del dispatcher del parseo | Ninguno (el grafo se comprueba al compilar) | 006, 008, 009 |
+| B5 | `MviViewModel` | Clase base en `presentation/mvi/` (`state`, `onEvent`, `mutate`, reducer en el constructor); dependencias de `androidx.lifecycle` 2.11.1 (`lifecycle-viewmodel`, `lifecycle-runtime-compose`) | Con un ViewModel de prueba en `src/test`: el estado inicial y que `mutate` aplica el reducer | 004 |
+| B6 | Red | OkHttp 5.5.1 y jsoup 1.24.1 en `:data`; desugaring NIO en `:app` (`desugar_jdk_libs_nio` 2.1.5); `OkHttpClient` único con `@Provides @Singleton` (interceptores de idioma y User-Agent, sin cookies ni caché, sin timeouts propios); `Call.await()` | Interceptores sobre una cadena de OkHttp simulada; `Call.await()` (resultado, error y cancelación) con una `Call` falsa | 005, 007, 008, 023 |
+| B7 | Tema | Mover el tema de la plantilla (`app/.../ui/theme/`) a `:presentation/theme` con la paleta fija y la tipografía de `visual-criteria.md` (sin color dinámico); `MainActivity` aplica el tema | Ninguno (UI) | 003, 013; diseño `visual-criteria.md` (Approved) |
+| B8 | Build de release | `optimization { enable = true }` en la release de `:app`; firma con `keystore.properties` si existe; carpeta `src/main/keepRules/`; `.gitignore` con `keystore.properties`, `*.jks` y `*.keystore` | Ninguno (`./gradlew assembleRelease` compila sin clave) | 017, 019 |
+
+- **Fuera de la base común:** las dependencias de navegación (ADR-015) entran en el paso 7
+  de la pantalla de búsqueda, junto con `AppNavKey` y `AppNavigation`.
+- **Hasta B7**, `MainActivity` puede seguir mostrando el contenido de la plantilla; no se
+  crean pantallas en la base común.
+
+### Revisión por bloques (ADR-026)
+
+```mermaid
+graph TD
+    S["Paso N: developer<br/>(commits)"] --> R["reviewer revisa el paso"]
+    R -- "bloqueos<br/>(máx. 2 vueltas)" --> S
+    R -- "aprobado y paso terminado" --> N{"¿Último paso<br/>del bloque?"}
+    N -- "no" --> S2["Paso N+1"]
+    N -- "sí" --> U["Usuario revisa el bloque"]
+    R -- "pregunta para architect/designer<br/>o bloqueos tras 2 vueltas" --> STOP["Parada: aviso al usuario"]
+```
+
+1. **Bloques:** base común, búsqueda y resultados, y ficha. Una pantalla futura es un
+   bloque nuevo.
+2. **Revisión automática de cada paso:** el reviewer revisa los commits del paso. Solo
+   los bloqueos vuelven al developer, como máximo dos vueltas. Desviaciones menores y
+   sugerencias se acumulan para el usuario.
+3. **Encadenamiento:** un paso empieza solo si el anterior está aprobado sin bloqueos y
+   terminado (compila, tests y `./gradlew lint` sin errores ni avisos).
+4. **Parada inmediata:** pregunta para el architect o el designer (o anotación en
+   `docs/open-questions.md`), bloqueos tras dos vueltas, o algo no respaldado por un ADR
+   aceptado o un diseño aprobado.
+5. **Revisión del usuario al final del bloque:** informes de cada paso, sugerencias
+   acumuladas y lista de commits. Los cambios que pida se encargan antes del bloque
+   siguiente.
+6. **HTML del OPAC:** se guarda antes de empezar el bloque de cada pantalla; si falta, se
+   para antes del paso 2 (parser).
+7. La coordinación la hace la conversación principal de Claude Code, que lanza al
+   developer y al reviewer en secuencia.

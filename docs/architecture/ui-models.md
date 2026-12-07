@@ -1,6 +1,6 @@
 # Modelos de UI: UIState, UIEvent, Mutation y UIModel por pantalla
 
-Derived from: [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-007](adr/ADR-007-politica-de-red.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-011](adr/ADR-011-modelo-de-errores.md), [ADR-012](adr/ADR-012-librerias-de-tests-unitarios.md), [ADR-014](adr/ADR-014-paginacion-de-resultados.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md), [ADR-021](adr/ADR-021-implementacion-por-pasos.md), [ADR-022](adr/ADR-022-modelos-de-ui-propios.md)
+Derived from: [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-007](adr/ADR-007-politica-de-red.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-011](adr/ADR-011-modelo-de-errores.md), [ADR-012](adr/ADR-012-librerias-de-tests-unitarios.md), [ADR-014](adr/ADR-014-paginacion-de-resultados.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md), [ADR-021](adr/ADR-021-implementacion-por-pasos.md), [ADR-022](adr/ADR-022-modelos-de-ui-propios.md), [ADR-023](adr/ADR-023-timeouts-por-defecto.md), [ADR-024](adr/ADR-024-texto-de-busqueda-en-la-ui.md), [ADR-025](adr/ADR-025-estado-tras-cierre-del-proceso.md), [ADR-026](adr/ADR-026-revision-por-bloques.md)
 
 > **Estado: Vigente.** Aprobado por el usuario el 2026-12-07. Las decisiones están en la
 > sección 8 (Registro del debate).
@@ -22,7 +22,7 @@ el designer ya lo retiró de los diseños, aprobados de nuevo por el usuario el 
 
 | # | Punto | Propuesta del architect | Estado |
 |---|-------|-------------------------|--------|
-| D1 | Dónde vive el texto del campo de búsqueda | En la UI, con `rememberTextFieldState()`; el evento `Search` lleva el texto (sección 3.2) | **Decidido: A** (2026-12-07) |
+| D1 | Dónde vive el texto del campo de búsqueda | En la UI, con `rememberTextFieldState()`; el evento `Search` lleva el texto (sección 4.2) | **Decidido: A** (2026-12-07); formalizado en [ADR-024](adr/ADR-024-texto-de-busqueda-en-la-ui.md) |
 | D2 | `BookId` como `value class` y la inyección asistida de Hilt | `BookId` pasa a `data class` en `contracts.md` (sección 5) | **Decidido: A** (2026-12-07) |
 | D3 | Modelos de dominio o modelos de UI en el estado de pantalla | Modelos de UI propios siempre, con nombres `UIModel`/`UIState` | **Decidido en [ADR-022](adr/ADR-022-modelos-de-ui-propios.md)** (Accepted, 2026-12-07) |
 | D4 | Ubicación de `LONG_WAIT_THRESHOLD` | — | **Sin objeto**: el aviso de espera larga se elimina (2026-12-07) |
@@ -125,9 +125,9 @@ sealed interface NextPageUIState {
 - `query` es el texto enviado (sin espacios en los extremos), no el texto que hay en el
   campo. Se usa para el mensaje de "Sin resultados" («texto»), para "Reintentar" y para
   pedir la página siguiente.
-- **Texto del campo (D1, decidido):** vive en la UI con `rememberTextFieldState()`. Desde
-  Compose 1.13 los campos de texto basados en `String` (`value`/`onValueChange`) están
-  obsoletos en favor de `TextFieldState` (verificado 2026-12-07, ver Fuentes). Guardarlo
+- **Texto del campo (D1, decidido; ADR-024):** vive en la UI con `rememberTextFieldState()`.
+  Desde Compose 1.13 el `BasicTextField` basado en valor y el `TextField` de Material 2
+  están obsoletos en favor de `TextFieldState` (verificado 2026-12-07, ver Fuentes). Guardarlo
   en el ViewModel, como sugiere Google, añadiría estado mutable fuera del `StateFlow` y
   una propiedad pública más, contra ADR-004. Consecuencias:
   - El botón de buscar se activa en la UI con `text.isNotBlank()`; el ViewModel vuelve a
@@ -135,7 +135,8 @@ sealed interface NextPageUIState {
   - "Borrar (X)" llama a `clearText()` en la UI y no toca los resultados (diseño).
   - `rememberTextFieldState()` guarda el texto en el estado guardable, por lo que también
     sobrevive al cierre del proceso: tras un cierre en segundo plano, la búsqueda vuelve a
-    `Initial` con el texto escrito (actualización de la pregunta 17(c), 2026-12-07).
+    `Initial` con el texto escrito (actualización de la pregunta 17(c), 2026-12-07). El
+    `UIState` no se guarda para ese caso (ADR-025).
 
 Correspondencia con el diseño:
 
@@ -398,9 +399,10 @@ no verificada con KSP), Dagger no admite clases `value`. Para quitar el riesgo,
 
 ## 7. Pasos de implementación por pantalla (ADR-021)
 
-Orden genérico en [modules.md](modules.md). La base común previa (módulos,
-`MviViewModel`, `Call.await()`, `OkHttpClient`, DI, Lint…) va antes de la primera
-pantalla. Cada paso es una tarea; los pasos vacíos se omiten.
+Orden genérico en [modules.md](modules.md). La base común previa (tareas B1 a B8 de
+`modules.md`, "Base común: tareas") va antes de la primera pantalla; el tema visual
+llega de B7, así que el paso 6 de cada pantalla lo usa y no lo crea. Cada paso es una tarea; los pasos vacíos se omiten. Cada pantalla es un bloque:
+el reviewer revisa cada paso y el usuario revisa al final del bloque (ADR-026).
 
 ### 7.1 Búsqueda y resultados (primera pantalla)
 
@@ -461,6 +463,17 @@ usan (ADR-022: dos o más pantallas).
   (obliga a `Column` con scroll en lugar de `LazyColumn`, a excluir los controles y es la
   de más riesgo con TalkBack). El architect recomienda A: la spec no pide copiar y la
   signatura se lee en la estantería. El usuario elige **A** (no necesita copiar nada).
+- 2026-12-07: corrección de coherencia, sin cambio de decisiones, autorizada por el
+  usuario. La cabecera añade ADR-023, que el documento ya citaba.
+- 2026-12-07: D1 se formaliza en ADR-024 (Accepted). Se corrige la afirmación sobre qué
+  campos están obsoletos en Compose 1.13 (solo el `BasicTextField` basado en valor y el
+  `TextField` de Material 2) y la referencia a la sección del evento `Search` (4.2).
+- 2026-12-07: el comportamiento tras el cierre del proceso se formaliza en ADR-025
+  (Accepted); la sección 4.1 lo cita. Sin cambio de comportamiento.
+- 2026-12-07: ADR-026 (Accepted) cambia la revisión del usuario a una por bloque; la
+  sección 7 lo recoge.
+- 2026-12-07: la sección 7 remite a la lista de tareas de la base común (B1 a B8) de
+  `modules.md`, aprobada por el usuario; el tema visual se crea en B7.
 
 ## Fuentes
 

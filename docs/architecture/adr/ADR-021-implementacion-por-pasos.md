@@ -1,5 +1,5 @@
 # ADR-021: Implementación de cada pantalla por pasos
-- Status: Accepted
+- Status: Accepted (revisión del usuario entre pasos sustituida por ADR-026)
 - Date: 2026-12-06
 - Depends on: ADR-003, ADR-004, ADR-005, ADR-008, ADR-012, ADR-015
 

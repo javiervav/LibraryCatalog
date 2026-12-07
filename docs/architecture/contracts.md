@@ -1,6 +1,6 @@
 # Contratos de dominio y de datos
 
-Derived from: [ADR-001](adr/ADR-001-fuente-de-datos-catalogo.md), [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-005](adr/ADR-005-cliente-http-y-parseo-html.md), [ADR-007](adr/ADR-007-politica-de-red.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-009](adr/ADR-009-anotaciones-inyeccion-en-domain.md), [ADR-011](adr/ADR-011-modelo-de-errores.md), [ADR-022](adr/ADR-022-modelos-de-ui-propios.md)
+Derived from: [ADR-001](adr/ADR-001-fuente-de-datos-catalogo.md), [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-005](adr/ADR-005-cliente-http-y-parseo-html.md), [ADR-007](adr/ADR-007-politica-de-red.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-009](adr/ADR-009-anotaciones-inyeccion-en-domain.md), [ADR-011](adr/ADR-011-modelo-de-errores.md), [ADR-014](adr/ADR-014-paginacion-de-resultados.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md), [ADR-022](adr/ADR-022-modelos-de-ui-propios.md), [ADR-023](adr/ADR-023-timeouts-por-defecto.md)
 
 > **Estado: Vigente.** Aprobado por el usuario el 2026-12-06; `BookId` cambiado a
 > `data class` con aprobación del usuario el 2026-12-07; nombres de modelos y
@@ -62,7 +62,7 @@ sealed interface Outcome<out T, out E> {
 
 ```kotlin
 sealed interface CatalogError {
-    /** No connection or timeout (IOException, ADR-005/ADR-007). Shown as "sin conexión". */
+    /** No connection or timeout (IOException, ADR-005; default timeouts, ADR-023). Shown as "sin conexión". */
     data object Network : CatalogError
     /** HTTP not 2xx or unexpected HTML (ADR-001/ADR-005). Shown as "fallo del servicio". */
     data object Source : CatalogError
@@ -312,7 +312,7 @@ internal fun ItemDto.toModel(): BookCopyModel
 | Caso | Resultado |
 |------|-----------|
 | Texto vacío o solo espacios | El ViewModel no llama al caso de uso; no hay petición. En la UI, el botón de buscar está desactivado (`ui-models.md`) |
-| Búsqueda sin resultados | `Success(SearchPageModel(emptyList(), hasMore = false))` |
+| Búsqueda sin resultados | `Success(SearchPageModel(emptyList(), hasMore = false, totalCount = 0))`, o `totalCount = null` si el total no se puede leer |
 | Sin conexión o timeout de conexión o de lectura (10 s, valores por defecto de OkHttp, ADR-023) | `Failure(CatalogError.Network)` |
 | HTTP no 2xx (incluido un bloqueo 403/429) | `Failure(CatalogError.Source)` |
 | HTML sin la estructura esperada | `Failure(CatalogError.Source)` |
@@ -379,3 +379,7 @@ internal fun ItemDto.toModel(): BookCopyModel
   `SearchPageModel`, `BookDetailModel`, `BookCopyModel` y `CopyStatusModel`; se fijan las
   conversiones `toModel()` de `:data`. Las entradas anteriores de este registro conservan
   los nombres de su momento.
+- 2026-12-07: corrección de coherencia, sin cambio de decisiones, autorizada por el
+  usuario. Se completa `totalCount` en el caso límite "búsqueda sin resultados", el
+  comentario de `CatalogError.Network` cita ADR-023 para los timeouts y la cabecera añade
+  ADR-014, ADR-015 y ADR-023, que el documento ya citaba.

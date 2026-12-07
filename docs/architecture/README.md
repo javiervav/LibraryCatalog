@@ -35,19 +35,22 @@ en debate y no deben implementarse.
 | [ADR-018](adr/ADR-018-comprobacion-de-reglas-de-capas.md) | Comprobación de las reglas de capas | Accepted | 2026-12-06 | ADR-002, ADR-003, ADR-004, ADR-009, ADR-010, ADR-012, ADR-013 |
 | [ADR-019](adr/ADR-019-build-de-release.md) | Build de release (optimización, firma y distribución) | Accepted | 2026-12-06 | ADR-002, ADR-005, ADR-006, ADR-007, ADR-008, ADR-015, ADR-017 |
 | [ADR-020](adr/ADR-020-formato-y-analisis-estatico.md) | Formato del código y análisis estático | Accepted | 2026-12-06 | ADR-002, ADR-003, ADR-010, ADR-012, ADR-013, ADR-016, ADR-017, ADR-018 |
-| [ADR-021](adr/ADR-021-implementacion-por-pasos.md) | Implementación de cada pantalla por pasos | Accepted | 2026-12-06 | ADR-003, ADR-004, ADR-005, ADR-008, ADR-012, ADR-015 |
+| [ADR-021](adr/ADR-021-implementacion-por-pasos.md) | Implementación de cada pantalla por pasos | Accepted (revisión del usuario entre pasos sustituida por ADR-026) | 2026-12-06 | ADR-003, ADR-004, ADR-005, ADR-008, ADR-012, ADR-015 |
 | [ADR-022](adr/ADR-022-modelos-de-ui-propios.md) | Modelos propios por capa y sus nombres | Accepted | 2026-12-07 | ADR-003, ADR-004, ADR-011, ADR-012, ADR-015, ADR-021 |
 | [ADR-023](adr/ADR-023-timeouts-por-defecto.md) | Timeouts de red por defecto de OkHttp | Accepted | 2026-12-07 | ADR-001, ADR-005, ADR-007 |
+| [ADR-024](adr/ADR-024-texto-de-busqueda-en-la-ui.md) | Estado de los campos de texto en la UI | Accepted | 2026-12-07 | ADR-002, ADR-004, ADR-007 |
+| [ADR-025](adr/ADR-025-estado-tras-cierre-del-proceso.md) | Estado de pantalla tras el cierre del proceso | Accepted | 2026-12-07 | ADR-001, ADR-004, ADR-007, ADR-015, ADR-024 |
+| [ADR-026](adr/ADR-026-revision-por-bloques.md) | Revisión del usuario por bloques | Accepted | 2026-12-07 | ADR-018, ADR-020, ADR-021 |
 
 ## Documentos
 
 | Documento | Contenido | Estado |
 |-----------|-----------|--------|
 | [koha-opac.md](koha-opac.md) | Referencia de la fuente externa: estructura del OPAC, selectores y fragilidad | Vigente (2026-12-04; sección 6, portadas, 2026-12-07) |
-| [modules.md](modules.md) | Módulos, capas y reglas de dependencia | Vigente (ADR-001 a ADR-023) |
-| [contracts.md](contracts.md) | Contratos de dominio (interfaces, modelos, errores) | Vigente (ADR-001, 003, 004, 005, 007, 008, 009, 011, 022), 2026-12-06; `BookId` como `data class` y nombres de ADR-022, 2026-12-07 |
-| [ui-models.md](ui-models.md) | `UIState`, `UIEvent`, `Mutation` y `UIModel` por pantalla | Vigente (ADR-003, 004, 007, 008, 011, 012, 014, 015, 021, 022, 023), 2026-12-07; texto de la ficha no seleccionable en la v1, 2026-12-07 |
-| [navigation.md](navigation.md) | Flujos de navegación entre pantallas | Vigente (ADR-002, 004, 008, 015, 022), 2026-12-07 |
-| [conventions.md](conventions.md) | Reglas para developer y reviewer derivadas de ADRs aceptados | Vigente (ADR-001 a ADR-023) |
+| [modules.md](modules.md) | Módulos, capas y reglas de dependencia | Vigente (ADR-001 a 013, 015 a 017, 019 a 023, 026); corrección de coherencia, 2026-12-07; revisión por bloques, 2026-12-07; tareas de la base común (B1 a B8), 2026-12-07 |
+| [contracts.md](contracts.md) | Contratos de dominio (interfaces, modelos, errores) | Vigente (ADR-001, 003, 004, 005, 007, 008, 009, 011, 014, 015, 022, 023), 2026-12-06; `BookId` como `data class` y nombres de ADR-022, 2026-12-07; corrección de coherencia, 2026-12-07 |
+| [ui-models.md](ui-models.md) | `UIState`, `UIEvent`, `Mutation` y `UIModel` por pantalla | Vigente (ADR-003, 004, 007, 008, 011, 012, 014, 015, 021, 022, 023, 024, 025, 026), 2026-12-07; texto de la ficha no seleccionable en la v1, 2026-12-07; corrección de coherencia, 2026-12-07 |
+| [navigation.md](navigation.md) | Flujos de navegación entre pantallas | Vigente (ADR-002, 004, 008, 015, 022, 025), 2026-12-07 |
+| [conventions.md](conventions.md) | Reglas para developer y reviewer derivadas de ADRs aceptados | Vigente (ADR-001 a ADR-026); corrección de coherencia (timeouts y clave de lista), 2026-12-07 |
 
 Cada ADR está en [adr/](adr/) con el formato `ADR-NNN-titulo-corto.md`.

@@ -1,6 +1,6 @@
 # Navegación
 
-Derived from: [ADR-002](adr/ADR-002-versiones-base-toolchain.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md), [ADR-022](adr/ADR-022-modelos-de-ui-propios.md)
+Derived from: [ADR-002](adr/ADR-002-versiones-base-toolchain.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md), [ADR-022](adr/ADR-022-modelos-de-ui-propios.md), [ADR-025](adr/ADR-025-estado-tras-cierre-del-proceso.md)
 
 > **Estado: Vigente.** Aprobado por el usuario el 2026-12-07.
 
@@ -120,7 +120,7 @@ animaciones"; se comprobará al implementar.
 |-----------|----------|-------|
 | Abrir una ficha y volver | Lista, total, página y posición del scroll; texto del campo | Se descarta (su ViewModel se elimina al salir de la pila) |
 | Rotar o plegar | Todo | Todo; no se repite la carga |
-| Android cierra la app en segundo plano y se vuelve | Estado inicial con el texto escrito; la lista se pierde | Se restaura la pila: si la ficha estaba abierta, se vuelve a ella y se repite su carga |
+| Android cierra la app en segundo plano y se vuelve (ADR-025) | Estado inicial con el texto escrito; la lista se pierde | Se restaura la pila: si la ficha estaba abierta, se vuelve a ella y se repite su carga (compatible con ADR-001, confirmado por el usuario) |
 
 Fuentes de este comportamiento: `rememberNavBackStack` (pila guardada ante rotación y
 cierre del proceso), `rememberViewModelStoreNavEntryDecorator` (un ViewModel por entrada,
@@ -141,6 +141,9 @@ Sin tests unitarios: la navegación es UI y sus tests son de una fase posterior 
 - 2026-12-07: el architect redacta el borrador a partir de ADR-015, ADR-022 y las
   decisiones del mismo día (preguntas 17, 18 y 21).
 - 2026-12-07: el usuario aprueba el documento y pasa a Vigente.
+- 2026-12-07: el comportamiento tras el cierre del proceso se formaliza en ADR-025
+  (Accepted). Sin cambio de comportamiento; se citan ADR-025 y la confirmación de que la
+  recarga de la ficha es compatible con ADR-001.
 
 ## Fuentes
 
