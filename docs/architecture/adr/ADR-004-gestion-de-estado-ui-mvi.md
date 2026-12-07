@@ -1,5 +1,5 @@
 # ADR-004: Gestión del estado de la UI (MVI)
-- Status: Accepted
+- Status: Accepted (estructura de ficheros por pantalla y nombres `UiState`/`UiEvent` sustituidos por ADR-022)
 - Date: 2026-12-04
 - Depends on: ADR-003
 

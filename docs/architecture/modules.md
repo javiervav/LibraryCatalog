@@ -1,13 +1,13 @@
 # Módulos y capas
 
-Derived from: [ADR-001](adr/ADR-001-fuente-de-datos-catalogo.md), [ADR-002](adr/ADR-002-versiones-base-toolchain.md), [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-005](adr/ADR-005-cliente-http-y-parseo-html.md), [ADR-006](adr/ADR-006-version-kotlin-agp.md), [ADR-007](adr/ADR-007-politica-de-red.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-009](adr/ADR-009-anotaciones-inyeccion-en-domain.md), [ADR-010](adr/ADR-010-data-como-libreria-android.md), [ADR-011](adr/ADR-011-modelo-de-errores.md), [ADR-012](adr/ADR-012-librerias-de-tests-unitarios.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md), [ADR-019](adr/ADR-019-build-de-release.md), [ADR-020](adr/ADR-020-formato-y-analisis-estatico.md), [ADR-021](adr/ADR-021-implementacion-por-pasos.md). Paquetes y contratos: [contracts.md](contracts.md)
+Derived from: [ADR-001](adr/ADR-001-fuente-de-datos-catalogo.md), [ADR-002](adr/ADR-002-versiones-base-toolchain.md), [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-005](adr/ADR-005-cliente-http-y-parseo-html.md), [ADR-006](adr/ADR-006-version-kotlin-agp.md), [ADR-007](adr/ADR-007-politica-de-red.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-009](adr/ADR-009-anotaciones-inyeccion-en-domain.md), [ADR-010](adr/ADR-010-data-como-libreria-android.md), [ADR-011](adr/ADR-011-modelo-de-errores.md), [ADR-012](adr/ADR-012-librerias-de-tests-unitarios.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md), [ADR-019](adr/ADR-019-build-de-release.md), [ADR-020](adr/ADR-020-formato-y-analisis-estatico.md), [ADR-021](adr/ADR-021-implementacion-por-pasos.md), [ADR-022](adr/ADR-022-modelos-de-ui-propios.md), [ADR-023](adr/ADR-023-timeouts-por-defecto.md). Paquetes y contratos: [contracts.md](contracts.md)
 
 ## Módulos
 
 | Módulo | Tipo | Responsabilidad | Depende de |
 |--------|------|-----------------|------------|
 | `:app` | Android application | Punto de entrada (`Application` con `@HiltAndroidApp`, `MainActivity` con `@AndroidEntryPoint`). Es la raíz del grafo de Hilt; las conexiones viven en el `@Module` de cada módulo (ADR-008). Activa el desugaring NIO (`desugar_jdk_libs_nio` 2.1.5). Release optimizada con `optimization { enable = true }` y firmada con `keystore.properties` si existe; reglas propias en `src/main/keepRules/` (ADR-019). Bloque `lint {}` con `checkDependencies = true` y `warningsAsErrors = true`, que revisa todos los módulos (ADR-020). No contiene pantallas, lógica de negocio ni parseo | `:presentation`, `:domain`, `:data` |
-| `:presentation` | Android library (Compose) | Capa de UI: pantallas Compose, ViewModels, modelos UiState/UiEvent, tema | `:domain` |
+| `:presentation` | Android library (Compose) | Capa de UI: pantallas Compose, ViewModels, `UIState`/`UIEvent`, modelos de UI propios (`UIModel`, ADR-022), tema | `:domain` |
 | `:domain` | Kotlin/JVM | Modelos de dominio, interfaces de repositorio, errores de dominio, casos de uso | Stdlib de Kotlin, `kotlinx-coroutines-core` y `javax.inject` (solo `@Inject`, ADR-009). Aplica el plugin `com.android.lint` de AGP para que Lint lo revise (ADR-020) |
 | `:data` | Android library (ADR-010) | Implementaciones de repositorio y fuentes de datos: remota (OkHttp 5.5.1 + parseo HTML con jsoup 1.24.1) y local (no hay en la v1). `@Module` de Hilt `internal` | `:domain` |
 
@@ -94,22 +94,31 @@ Patrón MVI propio (ADR-004).
 ├── navigation/                  Navigation 3 (ADR-015)
 │   ├── AppNavKey.kt             sealed interface AppNavKey : NavKey; una clave @Serializable por destino
 │   └── AppNavigation.kt         rememberNavBackStack + NavDisplay + entradas; :app solo llama a AppNavigation()
-├── <pantalla>/                  un paquete por pantalla (según los diseños aprobados)
+├── common/                      UIModel usados por dos o más pantallas (ADR-022)
+│   ├── <Concepto>UIModel.kt     p. ej. ErrorUIModel (público)
+│   └── <Concepto>UIMapper.kt    internal fun <Model>.toUIModel(), puras
+├── <pantalla>/                  un paquete por pantalla, siete ficheros (ADR-022)
 │   ├── <Pantalla>Screen.kt      composable con estado + composable sin estado
 │   ├── <Pantalla>ViewModel.kt   extiende MviViewModel; solo recibe casos de uso
-│   ├── <Pantalla>UiState.kt     estado inmutable (público)
-│   ├── <Pantalla>UiEvent.kt     lo que pide el usuario (público)
-│   ├── <Pantalla>Mutation.kt    cambios de estado (público)
-│   └── <Pantalla>Reducer.kt     internal fun reduce(state, mutation), pura
+│   ├── <Pantalla>UIState.kt     estado inmutable y UIModel de la pantalla (públicos)
+│   ├── <Pantalla>UIEvent.kt     lo que pide el usuario (público)
+│   ├── <Pantalla>Mutation.kt    cambios de estado; lleva datos de dominio (público)
+│   ├── <Pantalla>Reducer.kt     internal fun reduce(state, mutation), pura; llama a toUIModel()
+│   └── <Pantalla>UIMapper.kt    internal fun <Model>.toUIModel(), puras
 └── theme/                       tema Compose
 ```
 
+Nombres por capa (ADR-022): `Dto` en `:data`, `Model` en los tipos de datos de `:domain`
+y `UIModel` en `:presentation`; conversiones `toModel()` y `toUIModel()`. Ningún tipo de
+`:domain` aparece en `UIState`, `UIModel` ni callbacks de pantalla.
+
 ```mermaid
 graph LR
-    Screen["Pantalla sin estado"] -- "UiEvent" --> VM["ViewModel.onEvent"]
+    Screen["Pantalla sin estado"] -- "UIEvent" --> VM["ViewModel.onEvent"]
     VM -- "casos de uso" --> UC[":domain"]
     VM -- "mutate(Mutation)" --> R["reduce(state, mutation)"]
-    R --> S[("StateFlow&lt;UiState&gt;")]
+    R -- "toUIModel()" --> M["UIMapper"]
+    R --> S[("StateFlow&lt;UIState&gt;")]
     S -- "collectAsStateWithLifecycle" --> Screen
 ```
 
@@ -127,8 +136,8 @@ Dependencias de navegación en `:presentation` (ADR-015): `navigation3-runtime` 
 `kotlinx-serialization-core` 1.13.0 y el plugin `org.jetbrains.kotlin.plugin.serialization`
 (versión de Kotlin).
 
-Las reglas completas están en `conventions.md`. Los `UiState` y `UiEvent` concretos irán en
-`ui-models.md`, y las rutas en `navigation.md`, cuando haya diseños aprobados.
+Las reglas completas están en `conventions.md`. Los `UIState`, `UIEvent` y `UIModel`
+concretos están en `ui-models.md`, y las rutas irán en `navigation.md`.
 
 ## Estructura interna de `:data`
 
@@ -179,7 +188,7 @@ datasource/remote/
 ```mermaid
 graph LR
     Repo["Repositorio"] --> DS["Fuente remota"]
-    DS -- "Call.await()" --> OkHttp["OkHttpClient único<br/>interceptores: idioma, User-Agent<br/>timeouts 10 s / 15 s (ADR-007)"]
+    DS -- "Call.await()" --> OkHttp["OkHttpClient único<br/>interceptores: idioma, User-Agent<br/>timeouts por defecto (ADR-023)"]
     OkHttp --> OPAC[("OPAC")]
     DS -- "HTML (String)" --> P["Parser jsoup<br/>(función pura)"]
     P -- "modelo de model/" --> DS
@@ -187,8 +196,8 @@ graph LR
 
 1. Un único `OkHttpClient` para toda la app, creado con `@Provides @Singleton` en el
    `@Module` de Hilt de `:data` (ADR-008). Configuración (ADR-007): interceptores de idioma
-   (`language=es-ES`) y User-Agent propio; timeouts de 10 s (conexión, lectura,
-   escritura) y 15 s en total; sin reintentos propios, sin cookies y sin caché.
+   (`language=es-ES`) y User-Agent propio; sin timeouts configurados (rigen los de
+   OkHttp, ADR-023); sin reintentos propios, sin cookies y sin caché.
 2. Los parsers no hacen red, y la descarga no parsea.
 3. El parseo se ejecuta en un `CoroutineDispatcher` recibido por constructor, inyectado con
    su calificador (`Dispatchers.Default`, ADR-008).
@@ -242,7 +251,7 @@ graph LR
 
 | Ubicación | Contenido | Quién lo usa |
 |-----------|-----------|--------------|
-| `:domain/src/testFixtures/kotlin` (plugin `java-test-fixtures`) | `FakeCatalogRepository`; datos de prueba de los modelos de dominio (`aBookSummary()`…) | Tests de `:domain` y, con `testImplementation(testFixtures(project(":domain")))`, de `:presentation` y `:data` |
+| `:domain/src/testFixtures/kotlin` (plugin `java-test-fixtures`) | `FakeCatalogRepository`; datos de prueba de los modelos de dominio (`aBookSummaryModel()`…) | Tests de `:domain` y, con `testImplementation(testFixtures(project(":domain")))`, de `:presentation` y `:data` |
 | `:data/src/test` | `FakeCatalogRemoteDataSource`, cadena fake de OkHttp, HTML de ejemplo en `resources/` | Solo `:data` |
 | `:presentation/src/test` | `MainDispatcherRule`, tests de reducer y ViewModel | Solo `:presentation` |
 
@@ -261,7 +270,7 @@ funciones) están en `ui-models.md`, en la sección de la pantalla.
 | 1. Dominio | Modelos, errores, interfaz de repositorio y caso de uso; fake del repositorio y datos de prueba en `testFixtures` | `:domain` | Caso de uso con el fake |
 | 2. Parser | Función pura HTML → modelo de `model/`; copias de páginas reales en `src/test/resources` | `:data` | Parser con HTML real e incompleto |
 | 3. Datos | Fuente remota, repositorio (conversión a dominio y errores) y `@Binds` en el `@Module` de `:data` | `:data` | Repositorio con fuente fake |
-| 4. Estado | `UiState`, `UiEvent`, `Mutation` y reducer | `:presentation` | Reducer como función pura |
+| 4. Estado | `UIModel`, `UIState`, `UIEvent`, `Mutation`, `UIMapper` y reducer (ADR-022) | `:presentation` | Mappers y reducer como funciones puras |
 | 5. ViewModel | ViewModel sobre `MviViewModel` | `:presentation` | ViewModel con casos de uso sobre repositorio fake |
 | 6. Pantalla | Composable con estado y sin estado, según el diseño aprobado | `:presentation` | Ninguno (los tests de UI son una fase posterior) |
 | 7. Navegación | Clave en `AppNavKey` y entrada en `AppNavigation`; conexión con las otras pantallas | `:presentation` | Ninguno |

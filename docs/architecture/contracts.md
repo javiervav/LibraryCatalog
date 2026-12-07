@@ -1,9 +1,11 @@
 # Contratos de dominio y de datos
 
-Derived from: [ADR-001](adr/ADR-001-fuente-de-datos-catalogo.md), [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-005](adr/ADR-005-cliente-http-y-parseo-html.md), [ADR-007](adr/ADR-007-politica-de-red.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-009](adr/ADR-009-anotaciones-inyeccion-en-domain.md), [ADR-011](adr/ADR-011-modelo-de-errores.md)
+Derived from: [ADR-001](adr/ADR-001-fuente-de-datos-catalogo.md), [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-005](adr/ADR-005-cliente-http-y-parseo-html.md), [ADR-007](adr/ADR-007-politica-de-red.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-009](adr/ADR-009-anotaciones-inyeccion-en-domain.md), [ADR-011](adr/ADR-011-modelo-de-errores.md), [ADR-022](adr/ADR-022-modelos-de-ui-propios.md)
 
-> **Estado: Vigente.** Aprobado por el usuario el 2026-12-06. Las decisiones de modelado
-> están en la sección 6 (Registro del debate).
+> **Estado: Vigente.** Aprobado por el usuario el 2026-12-06; `BookId` cambiado a
+> `data class` con aprobación del usuario el 2026-12-07; nombres de modelos y
+> `toModel()` según ADR-022 (Accepted, 2026-12-07). Las decisiones de modelado están en
+> la sección 6 (Registro del debate), que conserva los nombres de cada momento.
 
 El Kotlin de este documento es especificación, no código de producción. Los nombres de
 paquete son relativos a `com.javiervav.librarycatalog`.
@@ -22,7 +24,8 @@ necesiten.
 
 ```
 :domain  domain.common              Outcome
-         domain.model               BookId, BookSummary, SearchPage, BookDetail, BookCopy, CopyStatus
+         domain.model               BookId, BookSummaryModel, SearchPageModel, BookDetailModel,
+                                    BookCopyModel, CopyStatusModel
          domain.error               CatalogError
          domain.repository          CatalogRepository
          domain.usecase             SearchBooksUseCase, GetBookDetailUseCase
@@ -31,6 +34,7 @@ necesiten.
                                     parsers, SourceException
          data.datasource.local      (vacío en la v1)
          data.model                 DTO (SearchPageDto, SearchResultDto, BookDetailDto, ItemDto)
+                                    y sus conversiones toModel() (ADR-022)
          data.di                    @Module de Hilt y calificador del dispatcher (ADR-008)
 ```
 
@@ -69,26 +73,32 @@ sealed interface CatalogError {
 Propósito: identificador de un registro del catálogo (el `biblionumber` de Koha).
 
 ```kotlin
-@JvmInline
-value class BookId(val value: String)
+data class BookId(val value: String)
 ```
 
 - Opaco para el resto de la app: no se asume que sea numérico. Se usará como argumento
   de navegación.
+- Es `data class`, no `value class`: Dagger podría no admitir `value class` en el
+  constructor `@AssistedInject` ni en `Factory.create(...)` del ViewModel de la ficha
+  (ADR-015). Ver el registro del debate (2026-12-07).
 
 ### Texto de búsqueda (Debate 2)
 El texto de búsqueda es un `String`. El ViewModel comprueba `isBlank()` antes de llamar al
-caso de uso y no lo llama si el texto está vacío o solo tiene espacios (ADR-007). Lo que
-ve el usuario en ese caso lo decide el designer (`docs/open-questions.md`). El
-repositorio recibe siempre un texto no vacío; se recomienda quitar los espacios de los
-extremos en el ViewModel antes de llamar.
+caso de uso y no lo llama si el texto está vacío o solo tiene espacios (ADR-007). En la
+UI, el botón de buscar está desactivado en ese caso (diseño aprobado, 2026-12-07; ver
+`ui-models.md`). El repositorio recibe siempre un texto no vacío; el ViewModel quita los
+espacios de los extremos antes de llamar.
 
-### `BookSummary`
+### Nombres (ADR-022)
+Los tipos de datos del negocio llevan el sufijo `Model`. `BookId`, `CatalogError`,
+`Outcome`, el repositorio y los casos de uso no lo llevan.
+
+### `BookSummaryModel`
 Propósito: un resultado de la lista (spec: título, autor, año y disponibilidad en la
 Biblioteca González Garcés).
 
 ```kotlin
-data class BookSummary(
+data class BookSummaryModel(
     val id: BookId,
     val title: String,
     val authors: List<String>,      // may be empty; display decided by the designer
@@ -101,12 +111,12 @@ data class BookSummary(
   búsqueda) pero ninguno disponible ahora; el motivo no se conoce en la lista
   (`koha-opac.md`, sección 4).
 
-### `SearchPage`
+### `SearchPageModel`
 Propósito: una página de resultados para el scroll infinito.
 
 ```kotlin
-data class SearchPage(
-    val books: List<BookSummary>,
+data class SearchPageModel(
+    val books: List<BookSummaryModel>,
     val hasMore: Boolean,
     /** Total results of the search, or null if it could not be read. Never an error. */
     val totalCount: Int?,
@@ -121,12 +131,12 @@ data class SearchPage(
   se encuentra o no se puede leer, es `null` y la pantalla no muestra el total; nunca
   provoca `CatalogError.Source`.
 
-### `BookDetail`
+### `BookDetailModel`
 Propósito: la ficha de un libro (spec: título, autor, año, editorial, ISBN, resumen y
 disponibilidad en la Biblioteca González Garcés).
 
 ```kotlin
-data class BookDetail(
+data class BookDetailModel(
     val id: BookId,
     val title: String,
     val authors: List<String>,      // may be empty; display decided by the designer
@@ -134,23 +144,23 @@ data class BookDetail(
     val publisher: String?,
     val isbns: List<String>,
     val summary: String?,
-    val copies: List<BookCopy>,     // only copies of González Garcés
+    val copies: List<BookCopyModel>, // only copies of González Garcés
 )
 
-data class BookCopy(
-    val status: CopyStatus,
+data class BookCopyModel(
+    val status: CopyStatusModel,
     /** Call number, e.g. "N RUSH qui". Required by the user to find the book. */
     val callNumber: String?,
     /** Shelving location (room), e.g. "Sala préstamo". Required by the user. */
     val location: String?,
 )
 
-sealed interface CopyStatus {
-    data object Available : CopyStatus
+sealed interface CopyStatusModel {
+    data object Available : CopyStatusModel
     /** dueDate as the OPAC shows it (format not verified), or null if absent. */
-    data class CheckedOut(val dueDate: String?) : CopyStatus
+    data class CheckedOut(val dueDate: String?) : CopyStatusModel
     /** Any other status (not for loan, in transit, lost...). Label as the OPAC shows it. */
-    data class Unavailable(val label: String) : CopyStatus
+    data class Unavailable(val label: String) : CopyStatusModel
 }
 ```
 
@@ -166,10 +176,10 @@ Propósito: única entrada a los datos del catálogo. Implementación en `:data`
 ```kotlin
 interface CatalogRepository {
     /** page is 0-based. Main-safe. */
-    suspend fun searchBooks(query: String, page: Int): Outcome<SearchPage, CatalogError>
+    suspend fun searchBooks(query: String, page: Int): Outcome<SearchPageModel, CatalogError>
 
     /** Main-safe. */
-    suspend fun getBookDetail(id: BookId): Outcome<BookDetail, CatalogError>
+    suspend fun getBookDetail(id: BookId): Outcome<BookDetailModel, CatalogError>
 }
 ```
 
@@ -179,13 +189,13 @@ interface CatalogRepository {
 class SearchBooksUseCase @Inject constructor(
     private val repository: CatalogRepository,
 ) {
-    suspend operator fun invoke(query: String, page: Int): Outcome<SearchPage, CatalogError>
+    suspend operator fun invoke(query: String, page: Int): Outcome<SearchPageModel, CatalogError>
 }
 
 class GetBookDetailUseCase @Inject constructor(
     private val repository: CatalogRepository,
 ) {
-    suspend operator fun invoke(id: BookId): Outcome<BookDetail, CatalogError>
+    suspend operator fun invoke(id: BookId): Outcome<BookDetailModel, CatalogError>
 }
 ```
 
@@ -281,15 +291,29 @@ internal class DefaultCatalogRepository @Inject constructor(
   `SourceException` → `CatalogError.Source`.
 - Calcula `offset = page * 20` (tamaño de página del OPAC).
 - Filtra los ejemplares de la Biblioteca González Garcés y convierte DTO en modelos de
-  dominio (normalización del año, estado de cada ejemplar).
+  dominio (normalización del año, estado de cada ejemplar) con las funciones de
+  conversión siguientes.
+
+### Conversiones DTO → dominio (ADR-022)
+
+```kotlin
+// data.model, internal and pure
+internal fun SearchPageDto.toModel(): SearchPageModel
+internal fun SearchResultDto.toModel(): BookSummaryModel
+internal fun BookDetailDto.toModel(): BookDetailModel   // keeps only González Garcés items
+internal fun ItemDto.toModel(): BookCopyModel
+```
+
+- Cada una tiene su test en `:data/src/test`. Si una regla necesita datos externos al
+  DTO (por ejemplo, el nombre de la biblioteca objetivo), se pasan como parámetro.
 
 ## 5. Casos límite
 
 | Caso | Resultado |
 |------|-----------|
-| Texto vacío o solo espacios | El ViewModel no llama al caso de uso; no hay petición. Presentación según el designer |
-| Búsqueda sin resultados | `Success(SearchPage(emptyList(), hasMore = false))` |
-| Sin conexión o timeout de 15 s | `Failure(CatalogError.Network)` |
+| Texto vacío o solo espacios | El ViewModel no llama al caso de uso; no hay petición. En la UI, el botón de buscar está desactivado (`ui-models.md`) |
+| Búsqueda sin resultados | `Success(SearchPageModel(emptyList(), hasMore = false))` |
+| Sin conexión o timeout de conexión o de lectura (10 s, valores por defecto de OkHttp, ADR-023) | `Failure(CatalogError.Network)` |
 | HTTP no 2xx (incluido un bloqueo 403/429) | `Failure(CatalogError.Source)` |
 | HTML sin la estructura esperada | `Failure(CatalogError.Source)` |
 | Un resultado sin autor, año o editorial | Campo vacío o `null`; no es error |
@@ -344,3 +368,14 @@ internal class DefaultCatalogRepository @Inject constructor(
   escalar. No hace falta ADR nuevo. Se añade el paquete `data.di` para el `@Module` de
   ADR-008.
 - 2026-12-06: el usuario aprueba el paquete `data.di`.
+- 2026-12-07, `BookId` (debate D2 de `ui-models.md`): según mantenedores de Dagger
+  (Slack de Kotlin, fuente comunitaria, época de kapt; no verificado con KSP), Dagger no
+  admite `value class`, lo que rompería la inyección asistida de ADR-015. Opciones: A)
+  `BookId` como `data class`; B) mantener la `value class` y pasar un `String` a la
+  fábrica (exigiría un ADR que sustituyera ese detalle de ADR-015); C) no cambiar y
+  comprobarlo al compilar. El architect recomienda A. El usuario elige **A**: `BookId`
+  pasa a `data class`. ADR-015 y `conventions.md` no cambian.
+- 2026-12-07, ADR-022 (Accepted): los tipos de datos del dominio pasan a `BookSummaryModel`,
+  `SearchPageModel`, `BookDetailModel`, `BookCopyModel` y `CopyStatusModel`; se fijan las
+  conversiones `toModel()` de `:data`. Las entradas anteriores de este registro conservan
+  los nombres de su momento.

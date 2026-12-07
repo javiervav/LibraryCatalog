@@ -148,7 +148,44 @@ normalización.
   observado en la muestra. Son un **supuesto pendiente**.
 - Textos de estado en JS: `"Prestado"` y `"Prestado ata (%s)"`.
 
-## 6. Fragilidad identificada
+## 6. Portadas (imágenes de cubierta)
+
+Fuente: página de resultados `opac-search.pl?q=batman&branch_group_limit=branch:BC`
+guardada por el usuario el 2026-12-07, URLs de imagen copiadas por el usuario desde su
+navegador y lectura de dos scripts estáticos del OPAC (2026-12-07).
+
+### En el HTML no hay imágenes (verificado)
+- Cada resultado tiene un `div.coverimages` con un hueco **vacío**. El JavaScript del
+  navegador lo rellena después con una petición aparte por resultado.
+- La ficha (`opac-detail.pl?biblionumber=1803751`) consultada el 2026-12-04/05 no
+  mostraba portada. Esa consulta convirtió la página a texto y pudo descartar scripts,
+  así que no se sabe si la ficha carga portadas.
+
+### Dos mecanismos según el registro (verificado)
+
+| Mecanismo | Hueco en el HTML | Petición del JS | URL final de la imagen | `robots.txt` |
+|-----------|------------------|-----------------|------------------------|--------------|
+| Portada local de Koha | `span#local-thumbnail{n}`, `class` = `biblionumber`, `title` = título | `GET /cgi-bin/koha/opac-checklocalresources.pl?biblionumber={id}` (JSON, campo `image`) | `https://catalogo-rbgalicia.xunta.gal/cgi-bin/koha/opac-image.pl?thumbnail=1&biblionumber={id}` | Ninguna de las dos rutas está vetada |
+| Qlees (servicio externo por ISBN) | `span#qlees-thumbnail{n}`, `class` = ISBN, `bib` = `biblionumber` | `POST /cgi-bin/koha/opac-checkresources.pl`, cuerpo `env=OPAC&isxn={isbn}&size=…` (XML: `resource[isxn] > image`, `preview`) | `https://dixirep.qlees.es/application/GetImage.php?img={token opaco}` | `opac-checkresources.pl` **vetado** |
+
+- El token `img=` de Qlees es opaco: no se deduce del ISBN. Solo se obtiene con
+  `opac-checkresources.pl` (vetado) o con una API de Qlees de la que no hay datos
+  públicos.
+- En la muestra de "batman", 5 de 17 resultados usan portada local y 12 usan Qlees.
+  Los resultados sin ISBN no usan Qlees.
+- La URL de portada local sigue un patrón fijo a partir del `biblionumber`. Que sea
+  válida para todo registro con `local-thumbnail` es un **supuesto** (es el script
+  estándar de Koha para portadas locales), comprobado en un solo caso.
+
+### Imagen de relleno (verificado)
+- Si no hay portada, los dos scripts ponen
+  `http(s)://dixirep.qlees.es/application/GetImage.php?img=none&title={título}`. El
+  usuario observó una con `http://` (sin cifrar).
+- Por la URL, se **supone** que es una imagen genérica con el título, no una portada
+  real. Por eso "cada resultado tiene imagen" en el navegador no implica que exista
+  portada.
+
+## 7. Fragilidad identificada
 
 | Punto | Riesgo | Mitigación posible (a decidir en ADR) |
 |-------|--------|----------------------------------------|
@@ -168,3 +205,7 @@ normalización.
 | Página de detalle guardada por el usuario (`biblionumber=1803751`) | 2026-12-04 |
 | https://catalogo-rbgalicia.xunta.gal/cgi-bin/koha/opac-detail.pl?biblionumber=1803751&language=es-ES (una petición) | 2026-12-05 |
 | https://git.koha-community.org/Koha-community/Koha/raw/branch/18.11.x/C4/Languages.pm | 2026-12-05 |
+| Página de resultados guardada por el usuario (`q=batman&branch_group_limit=branch:BC`) | 2026-12-07 |
+| URLs de imagen copiadas por el usuario desde su navegador (portada local, Qlees y relleno) | 2026-12-07 |
+| https://catalogo-rbgalicia.xunta.gal/opac-tmpl/bootstrap/js/qlees.js (una petición) | 2026-12-07 |
+| https://catalogo-rbgalicia.xunta.gal/opac-tmpl/bootstrap/js/localcovers_18.1103002037.js (dos peticiones) | 2026-12-07 |

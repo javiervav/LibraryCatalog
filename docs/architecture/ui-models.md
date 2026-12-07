@@ -1,0 +1,456 @@
+# Modelos de UI: UIState, UIEvent, Mutation y UIModel por pantalla
+
+Derived from: [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-007](adr/ADR-007-politica-de-red.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-011](adr/ADR-011-modelo-de-errores.md), [ADR-012](adr/ADR-012-librerias-de-tests-unitarios.md), [ADR-014](adr/ADR-014-paginacion-de-resultados.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md), [ADR-021](adr/ADR-021-implementacion-por-pasos.md), [ADR-022](adr/ADR-022-modelos-de-ui-propios.md)
+
+> **Estado: Vigente.** Aprobado por el usuario el 2026-12-07. Las decisiones están en la
+> sección 8 (Registro del debate).
+
+El Kotlin de este documento es especificación, no código de producción. Los nombres de
+paquete son relativos a `com.javiervav.librarycatalog.presentation`. Los modelos de
+dominio (`BookSummaryModel`, `BookDetailModel`, `CatalogError`…) están en
+[contracts.md](contracts.md).
+
+Diseños de origen (Approved, 2026-12-07):
+[busqueda-y-resultados.md](../design/screens/busqueda-y-resultados.md) y
+[ficha.md](../design/screens/ficha.md), con las decisiones posteriores registradas en
+`docs/open-questions.md` (preguntas 17, 18, 21 y eliminación de la espera larga,
+2026-12-07). El estado 3 ("Cargando, espera larga") de las dos pantallas queda eliminado;
+el designer debe retirarlo de los diseños.
+
+## 1. Puntos en debate
+
+| # | Punto | Propuesta del architect | Estado |
+|---|-------|-------------------------|--------|
+| D1 | Dónde vive el texto del campo de búsqueda | En la UI, con `rememberTextFieldState()`; el evento `Search` lleva el texto (sección 3.2) | **Decidido: A** (2026-12-07) |
+| D2 | `BookId` como `value class` y la inyección asistida de Hilt | `BookId` pasa a `data class` en `contracts.md` (sección 5) | **Decidido: A** (2026-12-07) |
+| D3 | Modelos de dominio o modelos de UI en el estado de pantalla | Modelos de UI propios siempre, con nombres `UIModel`/`UIState` | **Decidido en [ADR-022](adr/ADR-022-modelos-de-ui-propios.md)** (Accepted, 2026-12-07) |
+| D4 | Ubicación de `LONG_WAIT_THRESHOLD` | — | **Sin objeto**: el aviso de espera larga se elimina (2026-12-07) |
+
+## 2. Reglas comunes
+
+- **Un `UIState` por pantalla como jerarquía sellada:** cada estado del diseño es un
+  tipo, de modo que no se pueden representar combinaciones imposibles (por ejemplo,
+  "cargando" con lista de resultados). Origen: ADR-004 (todo es estado, reducer
+  exhaustivo).
+- **Modelos de UI propios** (ADR-022): ningún tipo de `:domain` aparece en `UIState`,
+  `UIModel` ni callbacks. La `Mutation` lleva datos de dominio y el reducer los convierte
+  con `toUIModel()` (`<Pantalla>UIMapper.kt`). Los `UIModel` llevan datos estructurados,
+  no textos: los textos salen de `strings.xml` en los composables.
+- **Modelos compartidos** en `presentation/common/` (ADR-022): hoy, `ErrorUIModel`, que
+  usan las dos pantallas aprobadas.
+- **Estado de elemento de UI fuera del `UIState`** (guía de Google; ADR-004 solo cubre el
+  estado de pantalla): texto del campo (D1), posición de la lista, "Leer más" desplegado,
+  foco, teclado y animación del esqueleto. Se guardan con `remember`/`rememberSaveable`
+  dentro de la entrada de navegación (`conventions.md`, Navegación).
+- **Navegación por callbacks** (ADR-004, ADR-015): abrir una ficha
+  (`onBookClick: (String) -> Unit`) y volver (`onBack`) no son `UIEvent`.
+- **Sin aviso de espera larga** (`conventions.md`, Capa de UI): mientras se carga se
+  muestra el esqueleto hasta la respuesta o el error de red (ADR-023). No hay
+  temporizadores ni botón "Cancelar".
+- **Mutaciones que no aplican:** si una `Mutation` llega en un estado al que no aplica
+  (por ejemplo, `NextPageLoaded` fuera de `Results`), el reducer devuelve el estado sin
+  cambios. El `when` sobre la `Mutation` es exhaustivo y sin `else` (ADR-004).
+
+## 3. Común (paquete `common`)
+
+```kotlin
+// common/ErrorUIModel.kt
+sealed interface ErrorUIModel {
+    /** Design: "Sin conexión". */
+    data object NoConnection : ErrorUIModel
+    /** Design: "El catálogo no responde". */
+    data object ServiceUnavailable : ErrorUIModel
+}
+
+// common/ErrorUIMapper.kt
+internal fun CatalogError.toUIModel(): ErrorUIModel
+```
+
+| `CatalogError` | `ErrorUIModel` |
+|----------------|----------------|
+| `Network` | `NoConnection` |
+| `Source` | `ServiceUnavailable` |
+
+## 4. Pantalla de búsqueda y resultados (paquete `search`)
+
+### 4.1 UIModel y UIState (`SearchUIState.kt`)
+
+```kotlin
+data class BookSummaryUIModel(
+    val id: String,
+    val title: String,
+    val firstAuthor: String?,      // null if the record has no author
+    val hasMoreAuthors: Boolean,   // design: "{first author} y otros"
+    val year: String?,
+    val isAvailable: Boolean,
+)
+
+sealed interface SearchUIState {
+    /** Design state 1. */
+    data object Initial : SearchUIState
+
+    /** Design state 2. No copy of previous results. */
+    data class Loading(val query: String) : SearchUIState
+
+    /** Design states 4 to 7. */
+    data class Results(
+        val query: String,
+        val books: List<BookSummaryUIModel>,  // never empty
+        val totalCount: Int?,                 // from the first page; null = not shown
+        val lastLoadedPage: Int,              // 0-based (ADR-014)
+        val hasMore: Boolean,
+        val nextPage: NextPageUIState = NextPageUIState.Idle,
+    ) : SearchUIState
+
+    /** Design state 8. */
+    data class Empty(val query: String) : SearchUIState
+
+    /** Design states 9 and 10. */
+    data class Error(
+        val query: String,
+        val error: ErrorUIModel,
+    ) : SearchUIState
+}
+
+sealed interface NextPageUIState {
+    data object Idle : NextPageUIState
+    /** Design state 6. */
+    data object Loading : NextPageUIState
+    /** Design state 7. Same message for any error, so the error type is not kept. */
+    data object Failed : NextPageUIState
+}
+```
+
+- `query` es el texto enviado (sin espacios en los extremos), no el texto que hay en el
+  campo. Se usa para el mensaje de "Sin resultados" («texto»), para "Reintentar" y para
+  pedir la página siguiente.
+- **Texto del campo (D1, decidido):** vive en la UI con `rememberTextFieldState()`. Desde
+  Compose 1.13 los campos de texto basados en `String` (`value`/`onValueChange`) están
+  obsoletos en favor de `TextFieldState` (verificado 2026-12-07, ver Fuentes). Guardarlo
+  en el ViewModel, como sugiere Google, añadiría estado mutable fuera del `StateFlow` y
+  una propiedad pública más, contra ADR-004. Consecuencias:
+  - El botón de buscar se activa en la UI con `text.isNotBlank()`; el ViewModel vuelve a
+    comprobarlo (`contracts.md`, texto de búsqueda).
+  - "Borrar (X)" llama a `clearText()` en la UI y no toca los resultados (diseño).
+  - `rememberTextFieldState()` guarda el texto en el estado guardable, por lo que también
+    sobrevive al cierre del proceso: tras un cierre en segundo plano, la búsqueda vuelve a
+    `Initial` con el texto escrito (actualización de la pregunta 17(c), 2026-12-07).
+
+Correspondencia con el diseño:
+
+| Estado del diseño | `SearchUIState` |
+|-------------------|-----------------|
+| 1. Inicial | `Initial` |
+| 2. Cargando | `Loading` |
+| 3. Cargando, espera larga | Eliminado (2026-12-07) |
+| 4. Resultados | `Results(totalCount != null)` |
+| 5. Resultados sin total | `Results(totalCount = null)` |
+| 6. Cargando más | `Results(nextPage = Loading)` |
+| 7. Error al cargar más | `Results(nextPage = Failed)` |
+| 8. Sin resultados | `Empty` |
+| 9. Error sin conexión | `Error(error = NoConnection)` |
+| 10. Error del servicio | `Error(error = ServiceUnavailable)` |
+
+### 4.2 UIEvent (`SearchUIEvent.kt`)
+
+```kotlin
+sealed interface SearchUIEvent {
+    /** Search button or keyboard "Search" action. Carries the text of the field (D1). */
+    data class Search(val query: String) : SearchUIEvent
+    /** Sent by the UI when the last visible item is 5 or fewer from the end (ADR-014). */
+    data object LoadNextPage : SearchUIEvent
+    /** "Reintentar" at the end of the list (design state 7). */
+    data object RetryNextPage : SearchUIEvent
+    /** "Reintentar" on a full-screen error (design states 9 and 10). */
+    data object Retry : SearchUIEvent
+}
+```
+
+Callbacks de navegación de la pantalla: `onBookClick: (String) -> Unit` (identificador
+del libro, ADR-022).
+
+### 4.3 Mutation (`SearchMutation.kt`)
+
+```kotlin
+sealed interface SearchMutation {
+    data class SearchStarted(val query: String) : SearchMutation
+    data class FirstPageLoaded(val query: String, val page: SearchPageModel) : SearchMutation
+    data class FirstPageFailed(val query: String, val error: CatalogError) : SearchMutation
+    data object NextPageStarted : SearchMutation
+    data class NextPageLoaded(val page: SearchPageModel) : SearchMutation
+    data object NextPageFailed : SearchMutation
+}
+```
+
+### 4.4 UIMapper (`SearchUIMapper.kt`)
+
+```kotlin
+internal fun BookSummaryModel.toUIModel(): BookSummaryUIModel
+```
+
+| Campo | Regla |
+|-------|-------|
+| `id` | `id.value` |
+| `firstAuthor` | Primer elemento de `authors`, o `null` si está vacía |
+| `hasMoreAuthors` | `authors.size > 1` |
+| `title`, `year`, `isAvailable` | Sin cambios |
+
+### 4.5 Reducer (`SearchReducer.kt`)
+
+`internal fun reduce(state: SearchUIState, mutation: SearchMutation): SearchUIState`
+
+| Mutation | Estado de partida | Estado resultante |
+|----------|-------------------|-------------------|
+| `SearchStarted(q)` | Cualquiera | `Loading(q)` |
+| `FirstPageLoaded(q, page)` | Cualquiera | `Empty(q)` si `page.books` está vacía; si no, `Results(q, page.books.map { it.toUIModel() }, page.totalCount, lastLoadedPage = 0, page.hasMore)` |
+| `FirstPageFailed(q, e)` | Cualquiera | `Error(q, e.toUIModel())` |
+| `NextPageStarted` | `Results` | `nextPage = Loading` |
+| `NextPageLoaded(page)` | `Results` | `books + page.books.map { it.toUIModel() }` (sin reordenar ni quitar duplicados, ADR-014), `lastLoadedPage + 1`, `hasMore = page.hasMore`, `nextPage = Idle`; `totalCount` se mantiene |
+| `NextPageFailed` | `Results` | `nextPage = Failed` |
+
+```mermaid
+stateDiagram-v2
+    [*] --> Initial
+    Initial --> Loading: Search
+    Loading --> Loading: Search (reinicia)
+    Loading --> Results: primera página con libros
+    Loading --> Empty: primera página vacía
+    Loading --> Error: fallo
+    Results --> Loading: Search
+    Empty --> Loading: Search
+    Error --> Loading: Search o Retry
+    Results --> Results: página siguiente (cargando, cargada o fallida)
+```
+
+### 4.6 ViewModel (`SearchViewModel.kt`)
+
+```kotlin
+@HiltViewModel
+class SearchViewModel @Inject constructor(
+    private val searchBooks: SearchBooksUseCase,
+) : MviViewModel<SearchUIState, SearchUIEvent, SearchMutation>(SearchUIState.Initial, ::reduce)
+```
+
+Decisiones de `onEvent` (ADR-004: el ViewModel decide leyendo `state.value`):
+
+| Evento | Procede si | Acción |
+|--------|-----------|--------|
+| `Search(text)` | `text.trim()` no está vacío | Cancela el `Job` en curso (búsqueda o página) y lanza la búsqueda de la página 0 |
+| `LoadNextPage` | `Results` con `hasMore` y `nextPage == Idle` | Lanza la página `lastLoadedPage + 1` |
+| `RetryNextPage` | `Results` con `nextPage == Failed` | Igual que `LoadNextPage` |
+| `Retry` | `Error` | Igual que `Search(state.query)` |
+
+- Un único `Job` para todo el trabajo de la búsqueda (primera página o siguientes): una
+  búsqueda nueva cancela también una carga de página en curso (ADR-014).
+- "Reintentar" repite la búsqueda fallida (`state.query`), aunque el usuario haya cambiado
+  después el texto del campo.
+
+### 4.7 Notas para la pantalla (paso 6)
+
+- El `LazyListState` de los resultados se crea con `rememberLazyListState()` dentro de la
+  rama `Results`. Así cada búsqueda nueva empieza arriba (el estado sale de la composición
+  durante `Loading`) y la posición se conserva al volver de la ficha y al rotar (pregunta
+  17(c)). Supuesto no verificado: que el estado guardable de una rama que sale de la
+  composición se descarta; se comprobará al implementar.
+- Cada tarjeta lleva `key = { it.id }` (`conventions.md`, Navegación).
+- La línea "Autor · año" se compone con `firstAuthor`, `hasMoreAuthors` y `year`; si
+  falta uno, no hay separador; si faltan los dos, la línea no aparece (diseño).
+
+## 5. Pantalla de ficha (paquete `detail`)
+
+### 5.1 UIModel y UIState (`DetailUIState.kt`)
+
+```kotlin
+data class BookDetailUIModel(
+    val title: String,
+    val authors: List<String>,             // all of them (design: no "y otros")
+    val year: String?,
+    val publisher: String?,
+    val isbns: List<String>,
+    val summary: String?,
+    val copies: List<BookCopyUIModel>,     // OPAC order; empty = "Sin ejemplares…"
+    val availableCopies: Int,
+    val showCopiesSummary: Boolean,        // design: only with 2 or more copies
+    val showDataSection: Boolean,          // design: only if publisher or ISBN exist
+)
+
+data class BookCopyUIModel(
+    val status: CopyStatusUIModel,
+    val callNumber: String?,               // null = "Signatura no indicada"
+    val location: String?,                 // null = "Sala no indicada"
+)
+
+sealed interface CopyStatusUIModel {
+    data object Available : CopyStatusUIModel
+    data class CheckedOut(val dueDate: String?) : CopyStatusUIModel  // null = "Prestado"
+    data class Other(val label: String) : CopyStatusUIModel          // OPAC label as is
+}
+
+sealed interface DetailUIState {
+    /** Design state 2. Initial state: the load starts when the ViewModel is created. */
+    data object Loading : DetailUIState
+
+    /** Design states 1, 7 (no copies) and 8 (missing data). */
+    data class Content(val book: BookDetailUIModel) : DetailUIState
+
+    /** Design states 5 and 6 (including a record that does not exist). */
+    data class Error(val error: ErrorUIModel) : DetailUIState
+}
+```
+
+| Estado del diseño | `DetailUIState` |
+|-------------------|-----------------|
+| 1. Ideal | `Content` |
+| 2. Cargando | `Loading` |
+| 3. Cargando, espera larga | Eliminado (2026-12-07) |
+| 4. Cargando con datos del resultado | Descartado (pregunta 18) |
+| 5. Error sin conexión | `Error(NoConnection)` |
+| 6. Error del servicio | `Error(ServiceUnavailable)` |
+| 7. Sin ejemplares | `Content` con `book.copies` vacía |
+| 8. Datos incompletos | `Content` con campos `null` o vacíos |
+
+"Leer más / Leer menos" es estado de elemento de UI (`rememberSaveable`), no del
+`UIState`.
+
+### 5.2 UIEvent (`DetailUIEvent.kt`)
+
+```kotlin
+sealed interface DetailUIEvent {
+    /** "Reintentar" on design states 5 and 6. */
+    data object Retry : DetailUIEvent
+}
+```
+
+Callbacks de navegación: `onBack: () -> Unit`, usado por la flecha y el gesto de atrás.
+Si hay una carga en curso, se cancela al salir la entrada de la pila (pregunta 17(c)).
+
+### 5.3 Mutation (`DetailMutation.kt`)
+
+```kotlin
+sealed interface DetailMutation {
+    data object LoadStarted : DetailMutation
+    data class Loaded(val book: BookDetailModel) : DetailMutation
+    data class Failed(val error: CatalogError) : DetailMutation
+}
+```
+
+### 5.4 UIMapper (`DetailUIMapper.kt`)
+
+```kotlin
+internal fun BookDetailModel.toUIModel(): BookDetailUIModel
+internal fun BookCopyModel.toUIModel(): BookCopyUIModel
+internal fun CopyStatusModel.toUIModel(): CopyStatusUIModel
+```
+
+| Campo | Regla |
+|-------|-------|
+| `availableCopies` | Número de ejemplares con estado `Available` |
+| `showCopiesSummary` | `copies.size >= 2` (también con 0 disponibles: "0 de 2") |
+| `showDataSection` | `publisher != null` o `isbns` no vacía |
+| `CopyStatusModel.Available` / `CheckedOut` / `Unavailable` | `Available` / `CheckedOut` / `Other` |
+| Resto | Sin cambios |
+
+### 5.5 Reducer (`DetailReducer.kt`)
+
+| Mutation | Estado de partida | Estado resultante |
+|----------|-------------------|-------------------|
+| `LoadStarted` | Cualquiera | `Loading` |
+| `Loaded(book)` | Cualquiera | `Content(book.toUIModel())` |
+| `Failed(e)` | Cualquiera | `Error(e.toUIModel())` |
+
+### 5.6 ViewModel (`DetailViewModel.kt`)
+
+```kotlin
+@HiltViewModel(assistedFactory = DetailViewModel.Factory::class)
+class DetailViewModel @AssistedInject constructor(
+    @Assisted bookId: BookId,                 // data class, see D2 (section 6)
+    private val getBookDetail: GetBookDetailUseCase,
+) : MviViewModel<DetailUIState, DetailUIEvent, DetailMutation>(DetailUIState.Loading, ::reduce) {
+
+    @AssistedFactory
+    interface Factory {
+        fun create(bookId: BookId): DetailViewModel
+    }
+}
+```
+
+- La entrada de navegación convierte la clave (`Detail(bookId: String)`) a `BookId` y
+  llama a `create(...)` (ADR-015). `BookId` no sale del ViewModel hacia la UI (ADR-022).
+- Al crearse lanza la carga. Al rotar no se repite (el ViewModel
+  sobrevive); al salir de la pila se cancela (pregunta 17(c)).
+- `Retry` procede solo en `Error`: emite `LoadStarted` y repite la carga.
+
+## 6. D2: `BookId` y la inyección asistida (decidido)
+
+ADR-015 pasa el identificador al ViewModel de la ficha con la inyección asistida de
+Hilt, y `conventions.md` dice que la entrada lo convierte a `BookId` antes de llamar a
+`create(...)`. Según mantenedores de Dagger en el Slack de Kotlin (fuente comunitaria,
+no verificada con KSP), Dagger no admite clases `value`. Para quitar el riesgo,
+`BookId` pasa a ser `data class BookId(val value: String)` en `contracts.md`. ADR-015 y
+`conventions.md` no cambian.
+
+## 7. Pasos de implementación por pantalla (ADR-021)
+
+Orden genérico en [modules.md](modules.md). La base común previa (módulos,
+`MviViewModel`, `Call.await()`, `OkHttpClient`, DI, Lint…) va antes de la primera
+pantalla. Cada paso es una tarea; los pasos vacíos se omiten.
+
+### 7.1 Búsqueda y resultados (primera pantalla)
+
+| Paso | Contenido | Tests |
+|------|-----------|-------|
+| 1. Dominio | `Outcome`, `CatalogError`, `BookId`, `BookSummaryModel`, `SearchPageModel`; `CatalogRepository` **solo con `searchBooks`**; `SearchBooksUseCase`; en `testFixtures`, `FakeCatalogRepository` (solo búsqueda) y `aBookSummaryModel()` | Caso de uso con el fake |
+| 2. Parser | `parseSearchResults`, `SearchPageDto`, `SearchResultDto`; HTML real de búsqueda en `src/test/resources` | Parser con HTML real e incompleto (`contracts.md`, casos límite) |
+| 3. Datos | `SearchPageDto.toModel()` y `SearchResultDto.toModel()`; `CatalogRemoteDataSource.search` y su implementación; `DefaultCatalogRepository.searchBooks` (offset, errores); `@Binds` | Conversiones; repositorio con fuente fake |
+| 4. Estado | `common/ErrorUIModel` y su `toUIModel()`; `BookSummaryUIModel`, `SearchUIState`, `NextPageUIState`, `SearchUIEvent`, `SearchMutation`, `SearchUIMapper`, `reduce` | Mappers (tablas 3 y 4.4); reducer (una prueba por fila de la tabla 4.5) |
+| 5. ViewModel | `SearchViewModel` | Flujo de eventos de la tabla 4.6; una búsqueda nueva cancela la anterior y la carga de página en curso |
+| 6. Pantalla | `SearchScreen` (con y sin estado) según el diseño | Ninguno |
+| 7. Navegación | `AppNavKey.Search` como destino inicial y su entrada en `AppNavigation`; `onBookClick` sin destino todavía (se conecta en 7.2, paso 7) | Ninguno |
+
+`ErrorUIModel` va a `common/` desde el principio porque las dos pantallas aprobadas lo
+usan (ADR-022: dos o más pantallas).
+
+### 7.2 Ficha
+
+| Paso | Contenido | Tests |
+|------|-----------|-------|
+| 1. Dominio | `BookDetailModel`, `BookCopyModel`, `CopyStatusModel`; `getBookDetail` en `CatalogRepository` y en el fake; `GetBookDetailUseCase`; `aBookDetailModel()` | Caso de uso con el fake |
+| 2. Parser | `parseBookDetail`, `BookDetailDto`, `ItemDto`; HTML real de fichas | Parser con HTML real, sin ejemplares e incompleto |
+| 3. Datos | `BookDetailDto.toModel()` (filtro de la González Garcés) e `ItemDto.toModel()` (estado de cada ejemplar); `CatalogRemoteDataSource.getBookDetail` y su implementación; `DefaultCatalogRepository.getBookDetail` | Conversiones; repositorio con fuente fake |
+| 4. Estado | `BookDetailUIModel`, `BookCopyUIModel`, `CopyStatusUIModel`, `DetailUIState`, `DetailUIEvent`, `DetailMutation`, `DetailUIMapper`, `reduce` | Mapper (tabla 5.4); reducer (tabla 5.5) |
+| 5. ViewModel | `DetailViewModel` con `Factory` | Carga al crearse, reintento |
+| 6. Pantalla | `DetailScreen` según el diseño | Ninguno |
+| 7. Navegación | `AppNavKey.Detail(bookId: String)` y su entrada; conectar `onBookClick` y `onBack` | Ninguno |
+
+## 8. Registro del debate
+
+- 2026-12-07: el architect redacta el borrador a partir de los diseños aprobados y de las
+  decisiones del mismo día. Quedan abiertos D1 a D4.
+- 2026-12-07, D1 (texto del campo): A) en la UI con `rememberTextFieldState()`, el evento
+  `Search` lleva el texto; B) `TextFieldState` en el ViewModel, como sugiere Google, con
+  un ADR nuevo por romper la API `state` + `onEvent` de ADR-004. El architect recomienda
+  A. El usuario elige **A**. Consecuencia aceptada: el texto sobrevive al cierre del
+  proceso (se actualizan la pregunta 17(c) y `conventions.md`).
+- 2026-12-07, D2 (`BookId`): A) `data class`; B) `value class` y `String` en la fábrica
+  (ADR nuevo); C) comprobar al compilar. El architect recomienda A. El usuario elige
+  **A**; se cambia `contracts.md` (registrado en su sección 6).
+- 2026-12-07, D3 (modelos en el estado de pantalla): el architect recomienda modelos de
+  dominio con regla para crear modelos de UI cuando aporten. El usuario elige modelos de
+  UI propios siempre, por uniformidad. Se decide en ADR-022 (Accepted el mismo día), que
+  fija también los nombres (`Model`, `UIModel`, `UIState`, `UIEvent`, `UIMapper`). El
+  documento se reescribe con esos nombres.
+- 2026-12-07, D4 (ubicación de `LONG_WAIT_THRESHOLD`): el usuario pregunta qué son los
+  5 s y considera que el aviso de espera larga complica demasiado una app personal. El
+  architect expone ventajas (tranquilizar, cancelar antes de 15 s) y coste, y señala que
+  ya se cancela con otra búsqueda o volviendo atrás. El usuario decide **eliminar el
+  aviso**. Se retiran `isLongWait`, `LongWaitReached`, `CancelSearch`,
+  `SearchCancelled` y la constante; D4 queda sin objeto.
+- 2026-12-07: el usuario aprueba el documento y pasa a Vigente.
+
+## Fuentes
+
+| Fuente | Dato verificado | Fecha de consulta |
+|--------|-----------------|-------------------|
+| https://developer.android.com/develop/ui/compose/text/user-input | Desde Compose 1.13, `BasicTextField` basado en valor y `TextField` de Material 2 obsoletos en favor de `TextFieldState`; `rememberTextFieldState()` guarda y restaura el texto; se anima a guardar `TextFieldState` en ViewModels | 2026-12-07 |
+| https://developer.android.com/kotlin/coroutines/test | Con `Dispatchers.Main` sustituido por un `TestDispatcher`, `runTest` comparte su planificador y `advanceTimeBy` avanza el tiempo virtual | 2026-12-07 |
+| https://slack-chats.kotlinlang.org/t/12904057 y https://slack-chats.kotlinlang.org/t/496510 (comunidad, no oficial) | Dagger no admite inyectar clases `value` | 2026-12-07 |

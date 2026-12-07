@@ -1,5 +1,5 @@
 # ADR-007: Política de red con el OPAC
-- Status: Accepted
+- Status: Accepted (timeouts sustituidos por ADR-023)
 - Date: 2026-12-05
 - Depends on: ADR-001, ADR-004, ADR-005, ADR-008
 
