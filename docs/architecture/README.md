@@ -46,7 +46,7 @@ en debate y no deben implementarse.
 | [koha-opac.md](koha-opac.md) | Referencia de la fuente externa: estructura del OPAC, selectores y fragilidad | Vigente (2026-12-04; sección 6, portadas, 2026-12-07) |
 | [modules.md](modules.md) | Módulos, capas y reglas de dependencia | Vigente (ADR-001 a ADR-023) |
 | [contracts.md](contracts.md) | Contratos de dominio (interfaces, modelos, errores) | Vigente (ADR-001, 003, 004, 005, 007, 008, 009, 011, 022), 2026-12-06; `BookId` como `data class` y nombres de ADR-022, 2026-12-07 |
-| [ui-models.md](ui-models.md) | `UIState`, `UIEvent`, `Mutation` y `UIModel` por pantalla | Vigente (ADR-003, 004, 007, 008, 011, 012, 014, 015, 021, 022, 023), 2026-12-07 |
+| [ui-models.md](ui-models.md) | `UIState`, `UIEvent`, `Mutation` y `UIModel` por pantalla | Vigente (ADR-003, 004, 007, 008, 011, 012, 014, 015, 021, 022, 023), 2026-12-07; texto de la ficha no seleccionable en la v1, 2026-12-07 |
 | [navigation.md](navigation.md) | Flujos de navegación entre pantallas | Vigente (ADR-002, 004, 008, 015, 022), 2026-12-07 |
 | [conventions.md](conventions.md) | Reglas para developer y reviewer derivadas de ADRs aceptados | Vigente (ADR-001 a ADR-023) |
 

@@ -15,7 +15,8 @@ Diseños de origen (Approved, 2026-12-07):
 [ficha.md](../design/screens/ficha.md), con las decisiones posteriores registradas en
 `docs/open-questions.md` (preguntas 17, 18, 21 y eliminación de la espera larga,
 2026-12-07). El estado 3 ("Cargando, espera larga") de las dos pantallas queda eliminado;
-el designer debe retirarlo de los diseños.
+el designer ya lo retiró de los diseños, aprobados de nuevo por el usuario el 2026-12-07
+(`docs/open-questions.md`, entrada 24).
 
 ## 1. Puntos en debate
 
@@ -312,6 +313,12 @@ sealed interface DetailUIState {
 "Leer más / Leer menos" es estado de elemento de UI (`rememberSaveable`), no del
 `UIState`.
 
+**Texto no seleccionable en la v1** (decidido por el usuario, 2026-12-07): la ficha no
+usa `SelectionContainer`. La propuesta de `ficha.md` (seleccionar y copiar textos) queda
+fuera de la v1. Si se retoma, la opción preferida es un `SelectionContainer` por dato
+(signatura, ISBN, título), comprobando con TalkBack que cada tarjeta de ejemplar se sigue
+leyendo como una unidad.
+
 ### 5.2 UIEvent (`DetailUIEvent.kt`)
 
 ```kotlin
@@ -446,6 +453,14 @@ usan (ADR-022: dos o más pantallas).
   aviso**. Se retiran `isLongWait`, `LongWaitReached`, `CancelSearch`,
   `SearchCancelled` y la constante; D4 queda sin objeto.
 - 2026-12-07: el usuario aprueba el documento y pasa a Vigente.
+- 2026-12-07: corrección de coherencia, sin cambio de decisiones. La nota sobre el
+  estado 3 recoge que el designer ya lo retiró de los diseños (entrada 24 de
+  `docs/open-questions.md`).
+- 2026-12-07, texto seleccionable en la ficha: A) nada seleccionable en la v1; B) solo
+  signatura, ISBN y título, cada uno en su `SelectionContainer`; C) toda la ficha
+  (obliga a `Column` con scroll en lugar de `LazyColumn`, a excluir los controles y es la
+  de más riesgo con TalkBack). El architect recomienda A: la spec no pide copiar y la
+  signatura se lee en la estantería. El usuario elige **A** (no necesita copiar nada).
 
 ## Fuentes
 
@@ -453,4 +468,6 @@ usan (ADR-022: dos o más pantallas).
 |--------|-----------------|-------------------|
 | https://developer.android.com/develop/ui/compose/text/user-input | Desde Compose 1.13, `BasicTextField` basado en valor y `TextField` de Material 2 obsoletos en favor de `TextFieldState`; `rememberTextFieldState()` guarda y restaura el texto; se anima a guardar `TextFieldState` en ViewModels | 2026-12-07 |
 | https://developer.android.com/kotlin/coroutines/test | Con `Dispatchers.Main` sustituido por un `TestDispatcher`, `runTest` comparte su planificador y `advanceTimeBy` avanza el tiempo virtual | 2026-12-07 |
+| https://developer.android.com/develop/ui/compose/text/user-interactions | El texto no es seleccionable por defecto; `SelectionContainer` lo habilita y `DisableSelection` excluye partes | 2026-12-07 |
+| https://developer.android.com/reference/kotlin/androidx/compose/foundation/text/selection/SelectionContainer.composable | Comportamiento indefinido con listas perezosas dentro de `SelectionContainer` para elementos no compuestos | 2026-12-07 |
 | https://slack-chats.kotlinlang.org/t/12904057 y https://slack-chats.kotlinlang.org/t/496510 (comunidad, no oficial) | Dagger no admite inyectar clases `value` | 2026-12-07 |
