@@ -36,6 +36,12 @@ android {
     buildFeatures {
         compose = true
     }
+    lint {
+        checkDependencies = true
+        warningsAsErrors = true
+        // Dependency updates are decided by ADR-016, not by Lint (ADR-020).
+        disable += setOf("GradleDependency", "NewerVersionAvailable", "AndroidGradlePluginVersion")
+    }
 }
 
 dependencies {
