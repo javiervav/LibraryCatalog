@@ -8,7 +8,7 @@ documento pasa a Approved solo cuando el usuario lo confirma de forma explícita
 | Documento | Estado | Fecha |
 |-----------|--------|-------|
 | [experience.md](experience.md) | Approved | 2026-12-07 |
-| [visual-criteria.md](visual-criteria.md) | Approved | 2026-12-07 |
+| [visual-criteria.md](visual-criteria.md) | Approved (incluye la ampliación de roles de la sección 1, aprobada el 2026-12-08) | 2026-12-08 |
 
 ## Pantallas
 
