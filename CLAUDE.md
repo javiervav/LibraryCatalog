@@ -84,6 +84,7 @@ The block summary has two lists: "Important decisions" (each with the user's ans
   docs/open-questions.md as: "- [date] [role] question - status (open | resolved:
   resolution, date)". Do not improvise.
 - Language: documents and ADRs in Spanish; code, identifiers and comments in English.
-- Git: one branch per block (feature/base, feature/search, feature/detail), local commits only. Never push or merge. The user merges after reviewing the block.
+- Git: one branch per block (feature/base, feature/search, feature/detail). Only the developer commits, locally. Nobody merges except the user, in GitHub, after reviewing the block.
+- Pull requests: only the main session pushes, and only the block branch (`feature/*`, never `main`), and only when the user asks for it after the block summary. It opens the PR as a draft against `main`; the body is the block summary (Important decisions, Minor decisions taken, commits, what is not tested). No personal data in the body. Developer, reviewer, architect and designer never push or open PRs.
 - Testing: unit tests only for now; UI tests are a later phase.
 - Done means: it compiles with ./gradlew, unit tests pass and ./gradlew lint reports no errors or warnings.

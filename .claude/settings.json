@@ -11,9 +11,11 @@
       "Bash(git commit *)"
     ],
     "deny": [
-      "Bash(git push)",
-      "Bash(git push *)",
+      "Bash(git push --force*)",
+      "Bash(git push -f*)",
+      "Bash(git push * main*)",
       "Bash(git merge *)",
+      "Bash(gh pr merge *)",
       "Bash(git rebase *)",
       "Bash(git reset --hard *)"
     ]
