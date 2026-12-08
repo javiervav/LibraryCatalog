@@ -34,6 +34,8 @@ android {
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
+        // Required by jsoup on Android (ADR-005).
+        isCoreLibraryDesugaringEnabled = true
     }
     buildFeatures {
         compose = true
@@ -50,6 +52,8 @@ dependencies {
     implementation(project(":presentation"))
     implementation(project(":domain"))
     implementation(project(":data"))
+
+    coreLibraryDesugaring(libs.desugar.jdk.libs.nio)
 
     implementation(libs.hilt.android)
     ksp(libs.hilt.compiler)
