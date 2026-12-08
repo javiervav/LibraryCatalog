@@ -49,7 +49,8 @@ cambian. Esta ampliación responde a la entrada [developer] B7 de docs/open-ques
 sin ella, los roles no definidos quedarían con los valores por defecto de Material 3
 (violeta en secondary y tertiary), en conflicto con "un único acento azul".
 
-Criterio: ningún rol queda con el valor por defecto de Material 3. Todos se derivan del
+Criterio: ningún rol queda con el valor por defecto de Material 3, salvo la excepción de los
+roles "Fixed" (ver más abajo). Todos se derivan del
 mismo tono azul (matiz de #0061A4) y de los neutros ya aprobados. Secondary y tertiary son
 grises azulados de croma bajo, no un segundo acento. Los valores los propone el designer;
 los de errorContainer, inverse* y los pares de secondary son los tonos estándar de la
@@ -93,6 +94,35 @@ Notas:
   (copiar los de primaryContainer) queda descartada.
 - Los tonos de esqueleto y los estados deshabilitados no son roles de Material 3 y siguen
   como están definidos en la sección 5 y en los mockups.
+
+#### Excepción: roles "Fixed" (aceptada por el usuario el 2026-12-08)
+
+Roles afectados (12): primaryFixed, primaryFixedDim, onPrimaryFixed, onPrimaryFixedVariant
+y los equivalentes de secondary y tertiary (secondaryFixed, secondaryFixedDim,
+onSecondaryFixed, onSecondaryFixedVariant, tertiaryFixed, tertiaryFixedDim,
+onTertiaryFixed, onTertiaryFixedVariant).
+
+- **Decisión del usuario:** estos 12 roles quedan con el valor por defecto de Material 3,
+  como excepción al criterio "ningún rol queda por defecto". Motivo: ninguna pantalla
+  aprobada los usa. No se les asigna valor en esta ampliación y no figuran en la tabla.
+- **Si una pantalla futura los usa**, habrá que definirlos (derivados del mismo matiz azul
+  y de los neutros, con su contraste calculado) y que el usuario los apruebe en ese
+  momento. Hasta entonces, ningún diseño debe depender de ellos.
+- **Comprobación hecha (2026-12-08), con las fuentes y límites siguientes:**
+  - Existen en `androidx.compose.material3`: la referencia de `ColorScheme` los lista
+    (los 12) y el constructor completo con roles Fixed figura como añadido en 1.4.0.
+  - Las notas de versión indican que el constructor sin roles Fixed está obsoleto desde
+    1.4.0-alpha15, y la última versión estable que vi publicada es la 1.5.0.
+  - **Verificado por el architect (2026-12-08, docs/open-questions.md):** la Compose BOM
+    2026.12.00 del proyecto resuelve `material3` 1.5.0 (POM oficial de Google Maven), así
+    que los roles Fixed existen en el `ColorScheme` del proyecto.
+  - **Verificado por el architect (2026-12-08):** el tema construye el esquema con
+    `lightColorScheme(...)` y `darkColorScheme(...)` sin pasar ningún rol Fixed. En esas
+    funciones los 12 roles tienen valor por defecto, así que no hace falta valor
+    explícito. Son los tonos de la paleta base de Material 3 (violeta y rosa), iguales en
+    claro y en oscuro, tomados del código fuente de androidx (rama `androidx-main`, no la
+    etiqueta exacta de 1.5.0). No está comprobado que la etiqueta 1.5.0 tenga los mismos
+    valores; no importa mientras ninguna pantalla use estos roles.
 
 #### Contraste calculado (WCAG 2.x, luminancia relativa de sRGB)
 

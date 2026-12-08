@@ -47,8 +47,6 @@ necesiten.
                                     contratos de :domain; lo aporta :app)
 :app     (raíz)                     LibraryCatalogApplication (@HiltAndroidApp), MainActivity
          di                         AppInfoModule (único @Module de :app; sección 4)
-         ui.theme                   tema de la plantilla, provisional hasta B7, que lo mueve
-                                    a presentation.theme (modules.md)
 ```
 
 - `data.di` no figura en ADR-003; lo añade este documento para ubicar el `@Module` que
