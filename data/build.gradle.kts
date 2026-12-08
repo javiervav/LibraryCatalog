@@ -1,6 +1,7 @@
 plugins {
     alias(libs.plugins.android.library)
-
+    alias(libs.plugins.hilt)
+    id("com.google.devtools.ksp")
 }
 
 kotlin {
@@ -28,6 +29,10 @@ android {
 
 dependencies {
     implementation(project(":domain"))
+    implementation(libs.kotlinx.coroutines.core)
+
+    implementation(libs.hilt.android)
+    ksp(libs.hilt.compiler)
 
     testImplementation(testFixtures(project(":domain")))
     testImplementation(libs.junit)
