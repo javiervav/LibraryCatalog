@@ -5,4 +5,4 @@ import javax.inject.Qualifier
 /** Qualifies the [kotlinx.coroutines.CoroutineDispatcher] used for CPU-bound work such as HTML parsing. */
 @Qualifier
 @Retention(AnnotationRetention.BINARY)
-annotation class DefaultDispatcher
+internal annotation class DefaultDispatcher
