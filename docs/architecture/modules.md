@@ -1,6 +1,6 @@
 # Módulos y capas
 
-Derived from: [ADR-001](adr/ADR-001-fuente-de-datos-catalogo.md), [ADR-002](adr/ADR-002-versiones-base-toolchain.md), [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-005](adr/ADR-005-cliente-http-y-parseo-html.md), [ADR-006](adr/ADR-006-version-kotlin-agp.md), [ADR-007](adr/ADR-007-politica-de-red.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-009](adr/ADR-009-anotaciones-inyeccion-en-domain.md), [ADR-010](adr/ADR-010-data-como-libreria-android.md), [ADR-011](adr/ADR-011-modelo-de-errores.md), [ADR-012](adr/ADR-012-librerias-de-tests-unitarios.md), [ADR-013](adr/ADR-013-criterio-de-seleccion-de-dependencias.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md), [ADR-016](adr/ADR-016-politica-de-parches-de-version.md), [ADR-017](adr/ADR-017-flags-de-gradle-properties.md), [ADR-019](adr/ADR-019-build-de-release.md), [ADR-020](adr/ADR-020-formato-y-analisis-estatico.md), [ADR-021](adr/ADR-021-implementacion-por-pasos.md), [ADR-022](adr/ADR-022-modelos-de-ui-propios.md), [ADR-023](adr/ADR-023-timeouts-por-defecto.md), [ADR-026](adr/ADR-026-revision-por-bloques.md). Paquetes y contratos: [contracts.md](contracts.md)
+Derived from: [ADR-001](adr/ADR-001-fuente-de-datos-catalogo.md), [ADR-002](adr/ADR-002-versiones-base-toolchain.md), [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-005](adr/ADR-005-cliente-http-y-parseo-html.md), [ADR-006](adr/ADR-006-version-kotlin-agp.md), [ADR-007](adr/ADR-007-politica-de-red.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-009](adr/ADR-009-anotaciones-inyeccion-en-domain.md), [ADR-010](adr/ADR-010-data-como-libreria-android.md), [ADR-011](adr/ADR-011-modelo-de-errores.md), [ADR-012](adr/ADR-012-librerias-de-tests-unitarios.md), [ADR-013](adr/ADR-013-criterio-de-seleccion-de-dependencias.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md), [ADR-016](adr/ADR-016-politica-de-parches-de-version.md), [ADR-017](adr/ADR-017-flags-de-gradle-properties.md), [ADR-019](adr/ADR-019-build-de-release.md), [ADR-020](adr/ADR-020-formato-y-analisis-estatico.md), [ADR-021](adr/ADR-021-implementacion-por-pasos.md), [ADR-022](adr/ADR-022-modelos-de-ui-propios.md), [ADR-023](adr/ADR-023-timeouts-por-defecto.md), [ADR-026](adr/ADR-026-revision-por-bloques.md), [ADR-027](adr/ADR-027-compilesdk-37-1.md). Paquetes y contratos: [contracts.md](contracts.md)
 
 ## Módulos
 
@@ -22,7 +22,10 @@ Base técnica común (ADR-002, con AGP y Kotlin según ADR-006):
   `:presentation`, `:data`) y el plugin `org.jetbrains.kotlin.jvm` 2.4.21 en el único
   módulo JVM, `:domain` (ADR-006, ADR-010).
 - Java 17 (toolchain).
-- Módulos Android con compileSdk 37, targetSdk 37 y minSdk 26.
+- Módulos Android con compileSdk 37.1, targetSdk 37 y minSdk 26 (compileSdk según
+  ADR-027). compileSdk se declara con el bloque
+  `compileSdk { version = release(37) { minorApiLevel = 1 } }`; targetSdk no admite
+  versión menor.
 
 Paquetes: `com.javiervav.librarycatalog.app`, `.presentation`, `.domain` y `.data`.
 
@@ -297,7 +300,7 @@ citados; la vigente es la de `libs.versions.toml` (ADR-016).
 
 | # | Tarea | Contenido | Tests | ADRs |
 |---|-------|-----------|-------|------|
-| B1 | Módulos y toolchain | Versiones base en `libs.versions.toml` (AGP 9.3.3, Gradle 9.6.0, Kotlin 2.4.21, Compose BOM 2026.12.00, AndroidX de la plantilla actualizadas, SDK 37/37/26, Java 17); Kotlin integrado de AGP 9; `gradle.properties` según ADR-017. Crear `:domain` (Kotlin/JVM, con `kotlinx-coroutines-core`), `:data` y `:presentation` (librerías Android) con sus paquetes y las dependencias entre módulos de la tabla "Módulos". Quitar de la plantilla lo que ningún ADR aprueba: dependencias de test instrumentado (`androidx.test.ext:junit`, `espresso-core`, `compose-ui-test-junit4`, `ui-test-manifest`) y los tests de ejemplo | Ninguno (compila) | 002, 003, 006, 010, 013, 017 |
+| B1 | Módulos y toolchain | Versiones base en `libs.versions.toml` (AGP 9.3.3, Gradle 9.6.0, Kotlin 2.4.21, Compose BOM 2026.12.00, AndroidX de la plantilla actualizadas, SDK 37.1/37/26 con compileSdk según ADR-027, Java 17); Kotlin integrado de AGP 9; `gradle.properties` según ADR-017. Crear `:domain` (Kotlin/JVM, con `kotlinx-coroutines-core`), `:data` y `:presentation` (librerías Android) con sus paquetes y las dependencias entre módulos de la tabla "Módulos". Quitar de la plantilla lo que ningún ADR aprueba: dependencias de test instrumentado (`androidx.test.ext:junit`, `espresso-core`, `compose-ui-test-junit4`, `ui-test-manifest`) y los tests de ejemplo | Ninguno (compila) | 002, 003, 006, 010, 013, 017, 027 |
 | B2 | Lint y formato | Bloque `lint {}` en `:app` (`checkDependencies`, `warningsAsErrors`, comprobaciones desactivadas de ADR-016/020); plugin `com.android.lint` en `:domain` | Ninguno (`./gradlew lint` limpio) | 016, 020 |
 | B3 | Infraestructura de tests | JUnit 4.13.2, `kotlin-test-junit` y `kotlinx-coroutines-test` 1.11.0 donde se usen; plugin `java-test-fixtures` en `:domain` y su consumo en `:presentation` y `:data`; `MainDispatcherRule` en `:presentation/src/test` | Un test mínimo por módulo que demuestre que la infraestructura funciona | 012 |
 | B4 | Inyección de dependencias | Hilt 2.61 + KSP 2.3.15 (en el `buildscript` raíz) en `:app`, `:presentation` y `:data`; `hilt-lifecycle-viewmodel-compose` 1.4.0 en `:presentation`; `Application` con `@HiltAndroidApp` y `MainActivity` con `@AndroidEntryPoint`; `javax.inject` en `:domain`; `@Module` `internal` de `:data` con el calificador y el `@Provides` del dispatcher del parseo | Ninguno (el grafo se comprueba al compilar) | 006, 008, 009 |
