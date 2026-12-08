@@ -1,5 +1,5 @@
 # ADR-017: Flags heredados de `gradle.properties`
-- Status: Accepted
+- Status: Accepted (valor de `org.gradle.jvmargs` sustituido por ADR-029)
 - Date: 2026-12-06
 - Depends on: ADR-002, ADR-006
 
