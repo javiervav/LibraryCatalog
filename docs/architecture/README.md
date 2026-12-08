@@ -17,7 +17,7 @@ en debate y no deben implementarse.
 |-----|--------|--------|-------|------------|
 | [ADR-001](adr/ADR-001-fuente-de-datos-catalogo.md) | Fuente de datos del catálogo | Accepted | 2026-12-04 | — |
 | [ADR-002](adr/ADR-002-versiones-base-toolchain.md) | Versiones base de la toolchain y del SDK | Accepted (AGP y Kotlin sustituidos por ADR-006; revisión de versiones para parches sustituida por ADR-016; flags de gradle.properties sustituidos por ADR-017; compileSdk sustituido por ADR-027) | 2026-12-04 | — |
-| [ADR-003](adr/ADR-003-modulos-y-capas.md) | Estructura de módulos y capas | Accepted (dependencias de :domain sustituidas por ADR-009; tipo de :data sustituido por ADR-010) | 2026-12-04 | ADR-001, ADR-002 |
+| [ADR-003](adr/ADR-003-modulos-y-capas.md) | Estructura de módulos y capas | Accepted (dependencias de :domain sustituidas por ADR-009; tipo de :data sustituido por ADR-010; paquete de :app sustituido por ADR-028) | 2026-12-04 | ADR-001, ADR-002 |
 | [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md) | Gestión del estado de la UI (MVI) | Accepted (estructura de ficheros por pantalla y nombres `UiState`/`UiEvent` sustituidos por ADR-022) | 2026-12-04 | ADR-003 |
 | [ADR-005](adr/ADR-005-cliente-http-y-parseo-html.md) | Cliente HTTP y parseo HTML | Accepted (tipo de :data sustituido por ADR-010) | 2026-12-05 | ADR-001, ADR-002, ADR-003 |
 | [ADR-006](adr/ADR-006-version-kotlin-agp.md) | Versión de Kotlin y de AGP | Accepted | 2026-12-05 | ADR-002 |
@@ -42,16 +42,17 @@ en debate y no deben implementarse.
 | [ADR-025](adr/ADR-025-estado-tras-cierre-del-proceso.md) | Estado de pantalla tras el cierre del proceso | Accepted | 2026-12-07 | ADR-001, ADR-004, ADR-007, ADR-015, ADR-024 |
 | [ADR-026](adr/ADR-026-revision-por-bloques.md) | Revisión del usuario por bloques | Accepted | 2026-12-07 | ADR-018, ADR-020, ADR-021 |
 | [ADR-027](adr/ADR-027-compilesdk-37-1.md) | compileSdk 37.1 (versión menor del SDK de Android 17) | Accepted | 2026-12-08 | ADR-002, ADR-006, ADR-010, ADR-016, ADR-020 |
+| [ADR-028](adr/ADR-028-paquete-raiz-de-app.md) | Paquete raíz de `:app` | Accepted | 2026-12-08 | ADR-003 |
 
 ## Documentos
 
 | Documento | Contenido | Estado |
 |-----------|-----------|--------|
 | [koha-opac.md](koha-opac.md) | Referencia de la fuente externa: estructura del OPAC, selectores y fragilidad | Vigente (2026-12-04; sección 6, portadas, 2026-12-07) |
-| [modules.md](modules.md) | Módulos, capas y reglas de dependencia | Vigente (ADR-001 a 013, 015 a 017, 019 a 023, 026); corrección de coherencia, 2026-12-07; revisión por bloques, 2026-12-07; tareas de la base común (B1 a B8), 2026-12-07; compileSdk 37.1 (ADR-027), 2026-12-08; fichero provisional de `:domain` en B2, 2026-12-08 |
-| [contracts.md](contracts.md) | Contratos de dominio (interfaces, modelos, errores) | Vigente (ADR-001, 003, 004, 005, 007, 008, 009, 011, 014, 015, 022, 023), 2026-12-06; `BookId` como `data class` y nombres de ADR-022, 2026-12-07; corrección de coherencia, 2026-12-07 |
+| [modules.md](modules.md) | Módulos, capas y reglas de dependencia | Vigente (ADR-001 a 013, 015 a 017, 019 a 023, 026); corrección de coherencia, 2026-12-07; revisión por bloques, 2026-12-07; tareas de la base común (B1 a B8), 2026-12-07; compileSdk 37.1 (ADR-027), 2026-12-08; fichero provisional de `:domain` en B2, 2026-12-08; `AppInfo` para el User-Agent (B6), 2026-12-08; paquete `data.network`, 2026-12-08; paquete raíz de `:app` (ADR-028), 2026-12-08 |
+| [contracts.md](contracts.md) | Contratos de dominio (interfaces, modelos, errores) | Vigente (ADR-001, 003, 004, 005, 007, 008, 009, 010, 011, 014, 015, 022, 023), 2026-12-06; `BookId` como `data class` y nombres de ADR-022, 2026-12-07; corrección de coherencia, 2026-12-07; contrato `AppInfo` entre `:app` y `:data`, 2026-12-08; paquete `data.network`, 2026-12-08; paquetes de `:app` (ADR-028), 2026-12-08 |
 | [ui-models.md](ui-models.md) | `UIState`, `UIEvent`, `Mutation` y `UIModel` por pantalla | Vigente (ADR-003, 004, 007, 008, 011, 012, 014, 015, 021, 022, 023, 024, 025, 026), 2026-12-07; texto de la ficha no seleccionable en la v1, 2026-12-07; corrección de coherencia, 2026-12-07; borrado del fichero provisional de `:domain` en 7.1, 2026-12-08 |
 | [navigation.md](navigation.md) | Flujos de navegación entre pantallas | Vigente (ADR-002, 004, 008, 015, 022, 025), 2026-12-07 |
-| [conventions.md](conventions.md) | Reglas para developer y reviewer derivadas de ADRs aceptados | Vigente (ADR-001 a ADR-027); corrección de coherencia (timeouts y clave de lista), 2026-12-07; compileSdk 37.1 (ADR-027), 2026-12-08 |
+| [conventions.md](conventions.md) | Reglas para developer y reviewer derivadas de ADRs aceptados | Vigente (ADR-001 a ADR-028); corrección de coherencia (timeouts y clave de lista), 2026-12-07; compileSdk 37.1 (ADR-027), 2026-12-08; `AppInfoModule` de `:app` y `AppInfo` para el User-Agent, 2026-12-08; paquete `data.network`, 2026-12-08; paquete raíz de `:app` (ADR-028), 2026-12-08 |
 
 Cada ADR está en [adr/](adr/) con el formato `ADR-NNN-titulo-corto.md`.

@@ -1,12 +1,12 @@
 # Módulos y capas
 
-Derived from: [ADR-001](adr/ADR-001-fuente-de-datos-catalogo.md), [ADR-002](adr/ADR-002-versiones-base-toolchain.md), [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-005](adr/ADR-005-cliente-http-y-parseo-html.md), [ADR-006](adr/ADR-006-version-kotlin-agp.md), [ADR-007](adr/ADR-007-politica-de-red.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-009](adr/ADR-009-anotaciones-inyeccion-en-domain.md), [ADR-010](adr/ADR-010-data-como-libreria-android.md), [ADR-011](adr/ADR-011-modelo-de-errores.md), [ADR-012](adr/ADR-012-librerias-de-tests-unitarios.md), [ADR-013](adr/ADR-013-criterio-de-seleccion-de-dependencias.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md), [ADR-016](adr/ADR-016-politica-de-parches-de-version.md), [ADR-017](adr/ADR-017-flags-de-gradle-properties.md), [ADR-019](adr/ADR-019-build-de-release.md), [ADR-020](adr/ADR-020-formato-y-analisis-estatico.md), [ADR-021](adr/ADR-021-implementacion-por-pasos.md), [ADR-022](adr/ADR-022-modelos-de-ui-propios.md), [ADR-023](adr/ADR-023-timeouts-por-defecto.md), [ADR-026](adr/ADR-026-revision-por-bloques.md), [ADR-027](adr/ADR-027-compilesdk-37-1.md). Paquetes y contratos: [contracts.md](contracts.md)
+Derived from: [ADR-001](adr/ADR-001-fuente-de-datos-catalogo.md), [ADR-002](adr/ADR-002-versiones-base-toolchain.md), [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-005](adr/ADR-005-cliente-http-y-parseo-html.md), [ADR-006](adr/ADR-006-version-kotlin-agp.md), [ADR-007](adr/ADR-007-politica-de-red.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-009](adr/ADR-009-anotaciones-inyeccion-en-domain.md), [ADR-010](adr/ADR-010-data-como-libreria-android.md), [ADR-011](adr/ADR-011-modelo-de-errores.md), [ADR-012](adr/ADR-012-librerias-de-tests-unitarios.md), [ADR-013](adr/ADR-013-criterio-de-seleccion-de-dependencias.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md), [ADR-016](adr/ADR-016-politica-de-parches-de-version.md), [ADR-017](adr/ADR-017-flags-de-gradle-properties.md), [ADR-019](adr/ADR-019-build-de-release.md), [ADR-020](adr/ADR-020-formato-y-analisis-estatico.md), [ADR-021](adr/ADR-021-implementacion-por-pasos.md), [ADR-022](adr/ADR-022-modelos-de-ui-propios.md), [ADR-023](adr/ADR-023-timeouts-por-defecto.md), [ADR-026](adr/ADR-026-revision-por-bloques.md), [ADR-027](adr/ADR-027-compilesdk-37-1.md), [ADR-028](adr/ADR-028-paquete-raiz-de-app.md). Paquetes y contratos: [contracts.md](contracts.md)
 
 ## Módulos
 
 | Módulo | Tipo | Responsabilidad | Depende de |
 |--------|------|-----------------|------------|
-| `:app` | Android application | Punto de entrada (`Application` con `@HiltAndroidApp`, `MainActivity` con `@AndroidEntryPoint`). Es la raíz del grafo de Hilt; las conexiones viven en el `@Module` de cada módulo (ADR-008). Activa el desugaring NIO (`desugar_jdk_libs_nio` 2.1.5). Release optimizada con `optimization { enable = true }` y firmada con `keystore.properties` si existe; reglas propias en `src/main/keepRules/` (ADR-019). Bloque `lint {}` con `checkDependencies = true` y `warningsAsErrors = true`, que revisa todos los módulos (ADR-020). No contiene pantallas, lógica de negocio ni parseo | `:presentation`, `:domain`, `:data` |
+| `:app` | Android application | Punto de entrada (`Application` con `@HiltAndroidApp`, `MainActivity` con `@AndroidEntryPoint`). Es la raíz del grafo de Hilt; las conexiones viven en el `@Module` de cada módulo (ADR-008). Activa el desugaring NIO (`desugar_jdk_libs_nio` 2.1.5). Release optimizada con `optimization { enable = true }` y firmada con `keystore.properties` si existe; reglas propias en `src/main/keepRules/` (ADR-019). Bloque `lint {}` con `checkDependencies = true` y `warningsAsErrors = true`, que revisa todos los módulos (ADR-020). Aporta `AppInfo` a `:data` (versión de la app y de Android para el User-Agent; `contracts.md`, sección 4). No contiene pantallas, lógica de negocio ni parseo | `:presentation`, `:domain`, `:data` |
 | `:presentation` | Android library (Compose) | Capa de UI: pantallas Compose, ViewModels, `UIState`/`UIEvent`, modelos de UI propios (`UIModel`, ADR-022), tema | `:domain` |
 | `:domain` | Kotlin/JVM | Modelos de dominio, interfaces de repositorio, errores de dominio, casos de uso | Stdlib de Kotlin, `kotlinx-coroutines-core` y `javax.inject` (solo `@Inject`, ADR-009). Aplica el plugin `com.android.lint` de AGP para que Lint lo revise (ADR-020) |
 | `:data` | Android library (ADR-010) | Implementaciones de repositorio y fuentes de datos: remota (OkHttp 5.5.1 + parseo HTML con jsoup 1.24.1) y local (no hay en la v1). `@Module` de Hilt `internal` | `:domain` |
@@ -27,7 +27,9 @@ Base técnica común (ADR-002, con AGP y Kotlin según ADR-006):
   `compileSdk { version = release(37) { minorApiLevel = 1 } }`; targetSdk no admite
   versión menor.
 
-Paquetes: `com.javiervav.librarycatalog.app`, `.presentation`, `.domain` y `.data`.
+Paquetes: `:app` en la raíz `com.javiervav.librarycatalog`, igual que su `namespace` y su
+`applicationId` (ADR-028); `:presentation`, `:domain` y `:data` en
+`com.javiervav.librarycatalog.presentation`, `.domain` y `.data`.
 
 ## Grafo de dependencias
 
@@ -151,7 +153,10 @@ concretos están en `ui-models.md`, y las rutas en `navigation.md`.
 │   ├── remote/        acceso al OPAC: peticiones HTTP + parseo HTML
 │   └── local/         persistencia en el dispositivo (vacío en la v1)
 ├── model/             modelos internos de las fuentes de datos
-└── di/                @Module de Hilt y calificador del dispatcher (ADR-008; contracts.md)
+├── network/           infraestructura de OkHttp común: interceptores y Call.await()
+│                      (internal; no conoce fuentes, parsers ni DTO; contracts.md, sección 1)
+└── di/                @Module de Hilt, calificador del dispatcher (ADR-008) y AppInfo
+                       (público, lo aporta :app; contracts.md, sección 4)
 ```
 
 ## Estructura interna de `:domain`
@@ -183,9 +188,13 @@ Por tipo de pieza, con la misma lógica que `:data` (`contracts.md`, sección 1)
 ```
 datasource/remote/
 ├── CatalogRemoteDataSource       interfaz internal
-├── <implementación>              descarga con OkHttp y llama al parser
-├── Call.await()                  envoltorio suspend y cancelable de OkHttp
+├── <implementación>              descarga con OkHttp (Call.await() de network/) y llama al parser
 └── parsers                       funciones internal puras: HTML (String) -> modelos de model/
+
+network/
+├── LanguageInterceptor           añade language=es-ES (ADR-007)
+├── UserAgentInterceptor          fija el User-Agent (ADR-007)
+└── Call.await()                  envoltorio suspend y cancelable de OkHttp (ADR-005)
 ```
 
 ```mermaid
@@ -200,7 +209,8 @@ graph LR
 1. Un único `OkHttpClient` para toda la app, creado con `@Provides @Singleton` en el
    `@Module` de Hilt de `:data` (ADR-008). Configuración (ADR-007): interceptores de idioma
    (`language=es-ES`) y User-Agent propio; sin timeouts configurados (rigen los de
-   OkHttp, ADR-023); sin reintentos propios, sin cookies y sin caché.
+   OkHttp, ADR-023); sin reintentos propios, sin cookies y sin caché. El `@Provides` del
+   cliente recibe `AppInfo` (aportado por `:app`) y compone el User-Agent.
 2. Los parsers no hacen red, y la descarga no parsea.
 3. El parseo se ejecuta en un `CoroutineDispatcher` recibido por constructor, inyectado con
    su calificador (`Dispatchers.Default`, ADR-008).
@@ -211,15 +221,16 @@ Hilt 2.61 con KSP 2.3.15 (declarado en el `buildscript` raíz). Sin kapt.
 
 | Módulo | Configuración de Hilt | Qué contiene |
 |--------|-----------------------|--------------|
-| `:app` | Plugin de Hilt, KSP con `hilt-compiler`, `hilt-android` | `Application` con `@HiltAndroidApp`; `MainActivity` con `@AndroidEntryPoint`. Sin `@Module` de red ni de datos |
+| `:app` | Plugin de Hilt, KSP con `hilt-compiler`, `hilt-android` | `Application` con `@HiltAndroidApp`; `MainActivity` con `@AndroidEntryPoint`. Sin `@Module` de red ni de datos. Único `@Module`: `AppInfoModule` (`internal`, paquete `di`), con un `@Provides` de `AppInfo` y nada más |
 | `:presentation` | Plugin de Hilt, KSP con `hilt-compiler`, `hilt-android`, `androidx.hilt:hilt-lifecycle-viewmodel-compose` 1.4.0 | ViewModels con `@HiltViewModel` + `@Inject constructor`; obtenidos con `hiltViewModel()` en el composable con estado |
-| `:data` | Plugin de Hilt, KSP con `hilt-compiler`, `hilt-android` (librería Android, ADR-010) | `@Module` `internal` con `@InstallIn(SingletonComponent::class)`: `OkHttpClient` (`@Provides @Singleton`), dispatcher del parseo (`@Provides` + calificador definido en `:data`) y `@Binds` de interfaces a implementaciones |
+| `:data` | Plugin de Hilt, KSP con `hilt-compiler`, `hilt-android` (librería Android, ADR-010) | `@Module` `internal` con `@InstallIn(SingletonComponent::class)`: `OkHttpClient` (`@Provides @Singleton`, recibe `AppInfo`), dispatcher del parseo (`@Provides` + calificador definido en `:data`) y `@Binds` de interfaces a implementaciones |
 | `:domain` | Solo `javax.inject:javax.inject:1`; sin KSP ni compilador de Dagger/Hilt (ADR-009) | Casos de uso con `@Inject constructor`. Sus fábricas las genera Dagger en los módulos que lo consumen |
 
 ```mermaid
 graph LR
     subgraph app[":app"]
         HA["@HiltAndroidApp<br/>(raíz del grafo)"]
+        AI["AppInfoModule<br/>(solo AppInfo)"]
     end
     subgraph presentation[":presentation"]
         VM["@HiltViewModel"]
@@ -236,6 +247,7 @@ graph LR
     VM --> UC
     UC --> Repo
     M -. provee .-> Repo
+    AI -. "AppInfo" .-> M
 ```
 
 ## Tests unitarios
@@ -305,7 +317,7 @@ citados; la vigente es la de `libs.versions.toml` (ADR-016).
 | B3 | Infraestructura de tests | JUnit 4.13.2, `kotlin-test-junit` y `kotlinx-coroutines-test` 1.11.0 donde se usen; plugin `java-test-fixtures` en `:domain` y su consumo en `:presentation` y `:data`; `MainDispatcherRule` en `:presentation/src/test` | Un test mínimo por módulo que demuestre que la infraestructura funciona | 012 |
 | B4 | Inyección de dependencias | Hilt 2.61 + KSP 2.3.15 (en el `buildscript` raíz) en `:app`, `:presentation` y `:data`; `hilt-lifecycle-viewmodel-compose` 1.4.0 en `:presentation`; `Application` con `@HiltAndroidApp` y `MainActivity` con `@AndroidEntryPoint`; `javax.inject` en `:domain`; `@Module` `internal` de `:data` con el calificador y el `@Provides` del dispatcher del parseo | Ninguno (el grafo se comprueba al compilar) | 006, 008, 009 |
 | B5 | `MviViewModel` | Clase base en `presentation/mvi/` (`state`, `onEvent`, `mutate`, reducer en el constructor); dependencias de `androidx.lifecycle` 2.11.1 (`lifecycle-viewmodel`, `lifecycle-runtime-compose`) | Con un ViewModel de prueba en `src/test`: el estado inicial y que `mutate` aplica el reducer | 004 |
-| B6 | Red | OkHttp 5.5.1 y jsoup 1.24.1 en `:data`; desugaring NIO en `:app` (`desugar_jdk_libs_nio` 2.1.5); `OkHttpClient` único con `@Provides @Singleton` (interceptores de idioma y User-Agent, sin cookies ni caché, sin timeouts propios); `Call.await()` | Interceptores sobre una cadena de OkHttp simulada; `Call.await()` (resultado, error y cancelación) con una `Call` falsa | 005, 007, 008, 023 |
+| B6 | Red | OkHttp 5.5.1 y jsoup 1.24.1 en `:data`; desugaring NIO en `:app` (`desugar_jdk_libs_nio` 2.1.5); `OkHttpClient` único con `@Provides @Singleton` (interceptores de idioma y User-Agent, sin cookies ni caché, sin timeouts propios); `AppInfo` en `data.di` y `AppInfoModule` en `:app` que lo aporta (`contracts.md`, sección 4); `Call.await()` | Interceptores sobre una cadena de OkHttp simulada; `Call.await()` (resultado, error y cancelación) con una `Call` falsa | 005, 007, 008, 023 |
 | B7 | Tema | Mover el tema de la plantilla (`app/.../ui/theme/`) a `:presentation/theme` con la paleta fija y la tipografía de `visual-criteria.md` (sin color dinámico); `MainActivity` aplica el tema | Ninguno (UI) | 003, 013; diseño `visual-criteria.md` (Approved) |
 | B8 | Build de release | `optimization { enable = true }` en la release de `:app`; firma con `keystore.properties` si existe; carpeta `src/main/keepRules/`; `.gitignore` con `keystore.properties`, `*.jks` y `*.keystore` | Ninguno (`./gradlew assembleRelease` compila sin clave) | 017, 019 |
 
@@ -322,6 +334,10 @@ citados; la vigente es la de `libs.versions.toml` (ADR-016).
   suprime nada. El paso 1 (Dominio) de búsqueda y resultados (`ui-models.md`, 7.1) lo
   borra en cuanto crea las primeras clases reales de `:domain`. Decidido por el usuario
   el 2026-12-08 (`docs/open-questions.md`, pregunta 27, opción b).
+- **Versiones para el User-Agent (B6):** llegan a `:data` en `AppInfo`, aportado por
+  `AppInfoModule` de `:app` (`contracts.md`, sección 4). Sustituye al mecanismo
+  provisional de B6 con dos `String` con `@Named`. Decidido por el usuario el 2026-12-08
+  (`docs/open-questions.md`, pregunta 29, opción B), sin ADR.
 
 ### Revisión por bloques (ADR-026)
 
