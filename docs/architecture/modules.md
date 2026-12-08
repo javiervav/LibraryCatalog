@@ -6,7 +6,7 @@ Derived from: [ADR-001](adr/ADR-001-fuente-de-datos-catalogo.md), [ADR-002](adr/
 
 | Módulo | Tipo | Responsabilidad | Depende de |
 |--------|------|-----------------|------------|
-| `:app` | Android application | Punto de entrada (`Application` con `@HiltAndroidApp`, `MainActivity` con `@AndroidEntryPoint`). Es la raíz del grafo de Hilt; las conexiones viven en el `@Module` de cada módulo (ADR-008). Activa el desugaring NIO (`desugar_jdk_libs_nio` 2.1.5). Release optimizada con `optimization { enable = true }` y firmada con `keystore.properties` si existe; reglas propias en `src/main/keepRules/` (ADR-019). Bloque `lint {}` con `checkDependencies = true` y `warningsAsErrors = true`, que revisa todos los módulos (ADR-020). Aporta `AppInfo` a `:data` (versión de la app y de Android para el User-Agent; `contracts.md`, sección 4). No contiene pantallas, lógica de negocio ni parseo | `:presentation`, `:domain`, `:data` |
+| `:app` | Android application | Punto de entrada (`LibraryCatalogApplication`, la clase `Application`, con `@HiltAndroidApp`; `MainActivity` con `@AndroidEntryPoint`; ambas en el paquete raíz). Es la raíz del grafo de Hilt; las conexiones viven en el `@Module` de cada módulo (ADR-008). Activa el desugaring NIO (`desugar_jdk_libs_nio` 2.1.5). Release optimizada con `optimization { enable = true }` y firmada con `keystore.properties` si existe; reglas propias en `src/main/keepRules/` (ADR-019). Bloque `lint {}` con `checkDependencies = true` y `warningsAsErrors = true`, que revisa todos los módulos (ADR-020). Aporta `AppInfo` a `:data` (versión de la app y de Android para el User-Agent; `contracts.md`, sección 4). No contiene pantallas, lógica de negocio ni parseo | `:presentation`, `:domain`, `:data` |
 | `:presentation` | Android library (Compose) | Capa de UI: pantallas Compose, ViewModels, `UIState`/`UIEvent`, modelos de UI propios (`UIModel`, ADR-022), tema | `:domain` |
 | `:domain` | Kotlin/JVM | Modelos de dominio, interfaces de repositorio, errores de dominio, casos de uso | Stdlib de Kotlin, `kotlinx-coroutines-core` y `javax.inject` (solo `@Inject`, ADR-009). Aplica el plugin `com.android.lint` de AGP para que Lint lo revise (ADR-020) |
 | `:data` | Android library (ADR-010) | Implementaciones de repositorio y fuentes de datos: remota (OkHttp 5.5.1 + parseo HTML con jsoup 1.24.1) y local (no hay en la v1). `@Module` de Hilt `internal` | `:domain` |
@@ -28,7 +28,8 @@ Base técnica común (ADR-002, con AGP y Kotlin según ADR-006):
   versión menor.
 
 Paquetes: `:app` en la raíz `com.javiervav.librarycatalog`, igual que su `namespace` y su
-`applicationId` (ADR-028); `:presentation`, `:domain` y `:data` en
+`applicationId` (ADR-028), con `LibraryCatalogApplication` y `MainActivity` en la raíz y
+`AppInfoModule` en `di`; `:presentation`, `:domain` y `:data` en
 `com.javiervav.librarycatalog.presentation`, `.domain` y `.data`.
 
 ## Grafo de dependencias
@@ -221,7 +222,7 @@ Hilt 2.61 con KSP 2.3.15 (declarado en el `buildscript` raíz). Sin kapt.
 
 | Módulo | Configuración de Hilt | Qué contiene |
 |--------|-----------------------|--------------|
-| `:app` | Plugin de Hilt, KSP con `hilt-compiler`, `hilt-android` | `Application` con `@HiltAndroidApp`; `MainActivity` con `@AndroidEntryPoint`. Sin `@Module` de red ni de datos. Único `@Module`: `AppInfoModule` (`internal`, paquete `di`), con un `@Provides` de `AppInfo` y nada más |
+| `:app` | Plugin de Hilt, KSP con `hilt-compiler`, `hilt-android` | `LibraryCatalogApplication` (`Application`) con `@HiltAndroidApp`; `MainActivity` con `@AndroidEntryPoint`. Sin `@Module` de red ni de datos. Único `@Module`: `AppInfoModule` (`internal`, paquete `di`), con un `@Provides` de `AppInfo` y nada más |
 | `:presentation` | Plugin de Hilt, KSP con `hilt-compiler`, `hilt-android`, `androidx.hilt:hilt-lifecycle-viewmodel-compose` 1.4.0 | ViewModels con `@HiltViewModel` + `@Inject constructor`; obtenidos con `hiltViewModel()` en el composable con estado |
 | `:data` | Plugin de Hilt, KSP con `hilt-compiler`, `hilt-android` (librería Android, ADR-010) | `@Module` `internal` con `@InstallIn(SingletonComponent::class)`: `OkHttpClient` (`@Provides @Singleton`, recibe `AppInfo`), dispatcher del parseo (`@Provides` + calificador definido en `:data`) y `@Binds` de interfaces a implementaciones |
 | `:domain` | Solo `javax.inject:javax.inject:1`; sin KSP ni compilador de Dagger/Hilt (ADR-009) | Casos de uso con `@Inject constructor`. Sus fábricas las genera Dagger en los módulos que lo consumen |
@@ -338,6 +339,26 @@ citados; la vigente es la de `libs.versions.toml` (ADR-016).
   `AppInfoModule` de `:app` (`contracts.md`, sección 4). Sustituye al mecanismo
   provisional de B6 con dos `String` con `@Named`. Decidido por el usuario el 2026-12-08
   (`docs/open-questions.md`, pregunta 29, opción B), sin ADR.
+- **Sin `app/proguard-rules.pro` (corrección de B8):** el fichero de la plantilla solo
+  tenía comentarios y nada lo referencia (sin `proguardFiles`; ADR-019). Se borra para que
+  nadie escriba reglas en un fichero que no se aplica; las reglas propias van solo en
+  `app/src/main/keepRules/*.keep`. Decidido por el usuario el 2026-12-08, sin ADR (aplica
+  ADR-019).
+- **`build/` ignorado en todos los módulos (corrección de B8):** el `.gitignore` raíz
+  solo ignoraba `/build` (la raíz) y solo `:app` tenía su propio `.gitignore`; el `build/`
+  de `:data`, `:domain` y `:presentation` no estaba ignorado en el repositorio. En el
+  `.gitignore` raíz, `/build` pasa a `build/` (sin ancla: cubre la raíz y cualquier
+  módulo, también los futuros; como la plantilla Android de github/gitignore) y se borra
+  `app/.gitignore`, que queda redundante. No hay `.gitignore` por módulo. Decidido por el
+  usuario el 2026-12-08, sin ADR (higiene del repositorio).
+- **Tarea de corrección de B8 (un solo commit):** borrar `app/proguard-rules.pro`; en el
+  `.gitignore` raíz, cambiar `/build` por `build/` sin tocar el resto de líneas; borrar
+  `app/.gitignore`. Nada más; no tocar `.git/`. Comprobar con
+  `git check-ignore -v app/build data/build domain/build presentation/build` que las
+  cuatro rutas las ignora la regla `build/` del `.gitignore` raíz (no `.git/info/exclude`,
+  que en el ordenador del usuario también las excluye y haría inútil mirar `git status`),
+  y que pasan `./gradlew assembleRelease` (sin clave), los tests unitarios y `./gradlew lint`
+  sin errores ni avisos.
 
 ### Revisión por bloques (ADR-026)
 
