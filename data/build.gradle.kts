@@ -29,4 +29,7 @@ android {
 dependencies {
     implementation(project(":domain"))
 
+    testImplementation(testFixtures(project(":domain")))
+    testImplementation(libs.junit)
+    testImplementation(libs.kotlin.test.junit)
 }
