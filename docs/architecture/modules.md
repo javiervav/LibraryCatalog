@@ -301,7 +301,7 @@ citados; la vigente es la de `libs.versions.toml` (ADR-016).
 | # | Tarea | Contenido | Tests | ADRs |
 |---|-------|-----------|-------|------|
 | B1 | Módulos y toolchain | Versiones base en `libs.versions.toml` (AGP 9.3.3, Gradle 9.6.0, Kotlin 2.4.21, Compose BOM 2026.12.00, AndroidX de la plantilla actualizadas, SDK 37.1/37/26 con compileSdk según ADR-027, Java 17); Kotlin integrado de AGP 9; `gradle.properties` según ADR-017. Crear `:domain` (Kotlin/JVM, con `kotlinx-coroutines-core`), `:data` y `:presentation` (librerías Android) con sus paquetes y las dependencias entre módulos de la tabla "Módulos". Quitar de la plantilla lo que ningún ADR aprueba: dependencias de test instrumentado (`androidx.test.ext:junit`, `espresso-core`, `compose-ui-test-junit4`, `ui-test-manifest`) y los tests de ejemplo | Ninguno (compila) | 002, 003, 006, 010, 013, 017, 027 |
-| B2 | Lint y formato | Bloque `lint {}` en `:app` (`checkDependencies`, `warningsAsErrors`, comprobaciones desactivadas de ADR-016/020); plugin `com.android.lint` en `:domain` | Ninguno (`./gradlew lint` limpio) | 016, 020 |
+| B2 | Lint y formato | Bloque `lint {}` en `:app` (`checkDependencies`, `warningsAsErrors`, comprobaciones desactivadas de ADR-016/020); plugin `com.android.lint` en `:domain`; fichero provisional `domain/.../domain/DomainPlaceholder.kt` (ver nota) en lugar del `.gitkeep` de ese paquete | Ninguno (`./gradlew lint` limpio) | 016, 020 |
 | B3 | Infraestructura de tests | JUnit 4.13.2, `kotlin-test-junit` y `kotlinx-coroutines-test` 1.11.0 donde se usen; plugin `java-test-fixtures` en `:domain` y su consumo en `:presentation` y `:data`; `MainDispatcherRule` en `:presentation/src/test` | Un test mínimo por módulo que demuestre que la infraestructura funciona | 012 |
 | B4 | Inyección de dependencias | Hilt 2.61 + KSP 2.3.15 (en el `buildscript` raíz) en `:app`, `:presentation` y `:data`; `hilt-lifecycle-viewmodel-compose` 1.4.0 en `:presentation`; `Application` con `@HiltAndroidApp` y `MainActivity` con `@AndroidEntryPoint`; `javax.inject` en `:domain`; `@Module` `internal` de `:data` con el calificador y el `@Provides` del dispatcher del parseo | Ninguno (el grafo se comprueba al compilar) | 006, 008, 009 |
 | B5 | `MviViewModel` | Clase base en `presentation/mvi/` (`state`, `onEvent`, `mutate`, reducer en el constructor); dependencias de `androidx.lifecycle` 2.11.1 (`lifecycle-viewmodel`, `lifecycle-runtime-compose`) | Con un ViewModel de prueba en `src/test`: el estado inicial y que `mutate` aplica el reducer | 004 |
@@ -313,6 +313,15 @@ citados; la vigente es la de `libs.versions.toml` (ADR-016).
   de la pantalla de búsqueda, junto con `AppNavKey` y `AppNavigation`.
 - **Hasta B7**, `MainActivity` puede seguir mostrando el contenido de la plantilla; no se
   crean pantallas en la base común.
+- **Fichero provisional de `:domain` (B2):** Lint en `:domain` falla con `LintError`
+  ("No .class files were found") mientras el módulo no tiene clases. B2 crea
+  `domain/src/main/kotlin/com/javiervav/librarycatalog/domain/DomainPlaceholder.kt` con
+  una única declaración `internal object DomainPlaceholder`, sin miembros ni lógica, sin
+  referencias desde ningún sitio y con un comentario que diga por qué existe y cuándo se
+  borra. Sustituye al `.gitkeep` de ese paquete. No se desactiva `LintError` ni se
+  suprime nada. El paso 1 (Dominio) de búsqueda y resultados (`ui-models.md`, 7.1) lo
+  borra en cuanto crea las primeras clases reales de `:domain`. Decidido por el usuario
+  el 2026-12-08 (`docs/open-questions.md`, pregunta 27, opción b).
 
 ### Revisión por bloques (ADR-026)
 
