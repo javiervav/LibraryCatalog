@@ -37,3 +37,6 @@ after fixing the blockers.
 - Never decide architecture or design. If you find a spec problem, report it as a
   question.
 - Never present an assumption as a verified fact.
+- If the documents are silent on a Minor decision (see CLAUDE.md), choose the most
+  conservative option, record it in your report and do not ask. Ask only for Important
+  ones.

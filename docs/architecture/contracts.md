@@ -1,11 +1,15 @@
 # Contratos de dominio y de datos
 
-Derived from: [ADR-001](adr/ADR-001-fuente-de-datos-catalogo.md), [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-005](adr/ADR-005-cliente-http-y-parseo-html.md), [ADR-007](adr/ADR-007-politica-de-red.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-009](adr/ADR-009-anotaciones-inyeccion-en-domain.md), [ADR-011](adr/ADR-011-modelo-de-errores.md), [ADR-014](adr/ADR-014-paginacion-de-resultados.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md), [ADR-022](adr/ADR-022-modelos-de-ui-propios.md), [ADR-023](adr/ADR-023-timeouts-por-defecto.md)
+Derived from: [ADR-001](adr/ADR-001-fuente-de-datos-catalogo.md), [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-005](adr/ADR-005-cliente-http-y-parseo-html.md), [ADR-007](adr/ADR-007-politica-de-red.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-009](adr/ADR-009-anotaciones-inyeccion-en-domain.md), [ADR-010](adr/ADR-010-data-como-libreria-android.md), [ADR-011](adr/ADR-011-modelo-de-errores.md), [ADR-014](adr/ADR-014-paginacion-de-resultados.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md), [ADR-022](adr/ADR-022-modelos-de-ui-propios.md), [ADR-023](adr/ADR-023-timeouts-por-defecto.md), [ADR-028](adr/ADR-028-paquete-raiz-de-app.md)
 
 > **Estado: Vigente.** Aprobado por el usuario el 2026-12-06; `BookId` cambiado a
 > `data class` con aprobación del usuario el 2026-12-07; nombres de modelos y
 > `toModel()` según ADR-022 (Accepted, 2026-12-07). Las decisiones de modelado están en
 > la sección 6 (Registro del debate), que conserva los nombres de cada momento.
+> Contrato `AppInfo` entre `:app` y `:data` (sección 4) añadido con aprobación del
+> usuario el 2026-12-08. Paquete `data.network` documentado según el código existente,
+> a petición del usuario, el 2026-12-08; paquetes de `:app` según ADR-028 (Accepted,
+> 2026-12-08).
 
 El Kotlin de este documento es especificación, no código de producción. Los nombres de
 paquete son relativos a `com.javiervav.librarycatalog`.
@@ -30,16 +34,30 @@ necesiten.
          domain.repository          CatalogRepository
          domain.usecase             SearchBooksUseCase, GetBookDetailUseCase
 :data    data.repository            DefaultCatalogRepository
-         data.datasource.remote     CatalogRemoteDataSource y su implementación, Call.await(),
-                                    parsers, SourceException
+         data.datasource.remote     CatalogRemoteDataSource y su implementación, parsers,
+                                    SourceException
          data.datasource.local      (vacío en la v1)
          data.model                 DTO (SearchPageDto, SearchResultDto, BookDetailDto, ItemDto)
                                     y sus conversiones toModel() (ADR-022)
-         data.di                    @Module de Hilt y calificador del dispatcher (ADR-008)
+         data.network               infraestructura de OkHttp común a todas las fuentes
+                                    remotas: LanguageInterceptor, UserAgentInterceptor y
+                                    Call.await() (ADR-005, ADR-007)
+         data.di                    @Module de Hilt, calificador del dispatcher (ADR-008) y
+                                    AppInfo (único tipo público de :data fuera de los
+                                    contratos de :domain; lo aporta :app)
+:app     (raíz)                     LibraryCatalogApplication (@HiltAndroidApp), MainActivity
+         di                         AppInfoModule (único @Module de :app; sección 4)
 ```
 
 - `data.di` no figura en ADR-003; lo añade este documento para ubicar el `@Module` que
   ADR-008 sitúa en `:data`.
+- `data.network` tampoco figura en ADR-003; lo creó B6 y se documenta tal cual. Contiene
+  solo piezas de OkHttp que no son de ninguna fuente concreta (todas `internal`): los
+  interceptores del `OkHttpClient` único y el envoltorio `Call.await()`. Las fuentes
+  remotas lo usan; `data.network` no conoce fuentes, parsers ni DTO.
+- Paquetes de `:app` (ADR-028): relativos a la raíz `com.javiervav.librarycatalog`, que es
+  a la vez su paquete base, su `namespace` y su `applicationId`. Los de `:domain` y `:data`
+  cuelgan de `.domain` y `.data`.
 - Las áreas futuras (por ejemplo, favoritos) añaden sus ficheros en las mismas carpetas.
 
 ## 2. Común (`:domain`, paquete `domain.common`)
@@ -203,7 +221,51 @@ class GetBookDetailUseCase @Inject constructor(
 
 ## 4. Datos del catálogo (`:data`, internos; paquetes según la sección 1)
 
-Todo lo de esta sección es `internal` y no sale de `:data`.
+Todo lo de esta sección es `internal` y no sale de `:data`, salvo `AppInfo`.
+
+### `AppInfo`: datos de plataforma para el User-Agent (ADR-007, ADR-008, ADR-010)
+Propósito: llevar a `:data` la versión de la app y la de Android, que el User-Agent
+necesita (ADR-007) y que `:data` no puede leer porque no importa `android.*` (ADR-010).
+
+```kotlin
+// data.di, public: :app creates it
+data class AppInfo(
+    /** versionName of the installed app, e.g. "1.0". */
+    val versionName: String,
+    /** Android release, e.g. "16" (Build.VERSION.RELEASE). */
+    val androidVersion: String,
+)
+```
+
+- Es **público** porque `:app` lo construye; es el único tipo público de `:data` aparte
+  de lo que Hilt necesita. No es un modelo de negocio: no lleva sufijo `Model`
+  (ADR-022) ni sale hacia `:domain` o `:presentation`.
+- **Quién lo aporta:** `:app`, con un único `@Provides` en un `@Module` `internal` propio
+  (`AppInfoModule`, paquete `com.javiervav.librarycatalog.di` según ADR-028,
+  `@InstallIn(SingletonComponent::class)`).
+  Lee `versionName` de `PackageManager` (`getPackageInfo(packageName, 0).versionName`) y
+  la versión de Android de `Build.VERSION.RELEASE`. Ese `@Module` no contiene nada más:
+  ni configuración de red, ni `OkHttpClient`, ni interceptores.
+- **Quién lo usa:** solo el `@Provides` del `OkHttpClient` en el `@Module` de `:data`,
+  que compone el User-Agent `LibraryCatalog/{versionName} (Android {versión})` y se lo
+  pasa al interceptor. Ninguna otra clase de `:data` lo recibe.
+- Sin `@Named` ni otros calificadores: el tipo identifica la dependencia.
+- Sin `@Singleton`: se lee una vez al crear el `OkHttpClient`, que ya es `@Singleton`.
+
+```kotlin
+// :app, package com.javiervav.librarycatalog.di (specification)
+@Module
+@InstallIn(SingletonComponent::class)
+internal object AppInfoModule {
+    @Provides
+    fun provideAppInfo(@ApplicationContext context: Context): AppInfo
+}
+
+// :data, data.di (specification)
+@Provides
+@Singleton
+fun provideOkHttpClient(appInfo: AppInfo): OkHttpClient
+```
 
 ### Fuente remota (ADR-005, ADR-007)
 
@@ -383,3 +445,24 @@ internal fun ItemDto.toModel(): BookCopyModel
   usuario. Se completa `totalCount` en el caso límite "búsqueda sin resultados", el
   comentario de `CatalogError.Network` cita ADR-023 para los timeouts y la cabecera añade
   ADR-014, ADR-015 y ADR-023, que el documento ya citaba.
+- 2026-12-08, `AppInfo` (`docs/open-questions.md`, pregunta 29): el User-Agent de ADR-007
+  necesita `versionName` y la versión de Android, que `:data` no puede leer (ADR-010).
+  B6 los aportó de forma provisional con dos `String` con `@Named` desde `:app`.
+  Opciones: A) formalizar los `@Named`; B) un tipo `AppInfo` público en `:data`,
+  aportado por `:app` con un `@Module` propio sin configuración de red; C) `:app`
+  compone la cadena entera del User-Agent. B y C no necesitan ADR (no cambian ADR-008
+  ni ADR-010); abrir `android.os.Build` en `:data` sí lo necesitaría. El usuario elige
+  **B, sin ADR**: contrato tipado y comprobado por el compilador, y el formato del
+  User-Agent sigue en `:data`, junto a la política de red.
+- 2026-12-08, paquetes existentes: el código de B1 a B6 usa dos paquetes que este
+  documento no recogía: `:app` en la raíz `com.javiervav.librarycatalog` (no en `.app`)
+  y `data.network` (interceptores y `Call.await()`, que la sección 1 situaba en
+  `data.datasource.remote`). El usuario pide documentar los paquetes actuales en lugar
+  de mover las clases. `data.network` se documenta sin ADR: ADR-003 no fija un
+  subpaquete para la infraestructura de red, y `data.di` se añadió por la misma vía. El
+  paquete de `:app` **no** se documenta: ADR-003 (Accepted) fija
+  `com.javiervav.librarycatalog.app`, y cambiarlo exige un ADR nuevo que sustituya ese
+  detalle. Queda pendiente de decisión del usuario.
+- 2026-12-08, ADR-028 (Accepted): `:app` usa la raíz `com.javiervav.librarycatalog` como
+  paquete base, igual que su `namespace` y su `applicationId`. Se documentan sus paquetes
+  en la sección 1.

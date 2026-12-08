@@ -1,6 +1,7 @@
 # Criterios visuales
 
-Estado: Approved (2026-12-07). Revisadas la sección 6 (movimiento) y la 8
+Estado: Approved (2026-12-07). La subsección "Roles restantes de Material 3 (ampliación
+2026-12-08)" de la sección 1 fue aprobada por el usuario el 2026-12-08. Revisadas la sección 6 (movimiento) y la 8
 (docs/open-questions.md, entradas 17, 21 y 23-24) y aprobadas de nuevo por el usuario el
 2026-12-07. Paleta azul profundo y fondo blanco. El contraste de los colores
 no está verificado con herramienta: se comprobará al implementar. El HTML de los mockups
@@ -38,6 +39,132 @@ tono suave para separarse del fondo; el tema oscuro no es blanco y su fondo sigu
 
 Estos valores siguen la lógica de tonos de Material 3 (pares con diferencia de tono
 suficiente para 4,5:1), pero **el contraste no está verificado numéricamente todavía**.
+
+### Roles restantes de Material 3 (ampliación 2026-12-08)
+
+**Estado: Approved (2026-12-08).** El usuario aprobó la ampliación y eligió la opción A
+para el botón tonal: en la implementación usa los valores estándar de secondaryContainer
+y onSecondaryContainer de la tabla. Los 11 valores de la tabla anterior no
+cambian. Esta ampliación responde a la entrada [developer] B7 de docs/open-questions.md:
+sin ella, los roles no definidos quedarían con los valores por defecto de Material 3
+(violeta en secondary y tertiary), en conflicto con "un único acento azul".
+
+Criterio: ningún rol queda con el valor por defecto de Material 3, salvo la excepción de los
+roles "Fixed" (ver más abajo). Todos se derivan del
+mismo tono azul (matiz de #0061A4) y de los neutros ya aprobados. Secondary y tertiary son
+grises azulados de croma bajo, no un segundo acento. Los valores los propone el designer;
+los de errorContainer, inverse* y los pares de secondary son los tonos estándar de la
+escala de Material 3 para este matiz (no verificado con la herramienta oficial; sí
+calculado su contraste, ver abajo).
+
+| Rol | Claro | Oscuro | Uso en las pantallas aprobadas |
+|-----|-------|--------|-------------------------------|
+| secondary | #535F70 | #BBC7DB | Texto o icono secundario de componentes M3 |
+| onSecondary | #FFFFFF | #253140 | Sobre secondary |
+| secondaryContainer | #D7E3F8 | #3B4858 | Botón tonal de M3 ("Reintentar" tonal), chips |
+| onSecondaryContainer | #101C2B | #D7E3F8 | Texto sobre secondaryContainer |
+| tertiary | #565E71 | #BFC6DC | Sin uso previsto; gris azulado, no violeta |
+| onTertiary | #FFFFFF | #293041 | Sobre tertiary |
+| tertiaryContainer | #DDE3F4 | #3F4759 | Sin uso previsto |
+| onTertiaryContainer | #131B2A | #DBE2F9 | Sobre tertiaryContainer |
+| onError | #FFFFFF | #690005 | Sobre error (botón o icono relleno de error) |
+| errorContainer | #FFDAD6 | #93000A | Banda o contenedor de error si se usa |
+| onErrorContainer | #410002 | #FFDAD6 | Sobre errorContainer |
+| surfaceVariant | #DFE2EB | #42474E | Campos o componentes M3 que lo usan por defecto |
+| outlineVariant | #C3C7CF | #42474E | Divisores y bordes decorativos |
+| inverseSurface | #2F3033 | #E1E2E8 | Snackbar |
+| inverseOnSurface | #F1F0F4 | #2E3135 | Texto del snackbar |
+| inversePrimary | #9FCAFF | #0061A4 | Acción del snackbar |
+| scrim | #000000 | #000000 | Velo de diálogos y hojas |
+| surfaceTint | #0061A4 | #9FCAFF | Igual que primary |
+| surfaceDim | #D6DBE2 | #111418 | Sin uso previsto |
+| surfaceBright | #FFFFFF | #36393F | Sin uso previsto |
+| surfaceContainerLowest | #FFFFFF | #0C0F13 | Sin uso previsto |
+| surfaceContainerLow | #F4F7FB | #181B1F | Sin uso previsto |
+| surfaceContainerHighest | #DDE2E9 | #32353B | Sin uso previsto |
+
+Notas:
+- surfaceContainer y surfaceContainerHigh siguen siendo los de la tabla aprobada; los
+  nuevos surfaceContainer* mantienen el orden de luminosidad (Lowest < Low < Container <
+  High < Highest en oscuro; al revés en claro).
+- El botón tonal del mockup usa primaryContainer como aproximación web. En Material 3
+  nativo el botón tonal usa secondaryContainer: en claro es casi idéntico (#D7E3F8 frente
+  a #D1E4FF); en oscuro es más gris (#3B4858 frente a #00497D). **Decidido (2026-12-08):
+  opción A**, se mantienen los valores de secondaryContainer de la tabla. La alternativa
+  (copiar los de primaryContainer) queda descartada.
+- Los tonos de esqueleto y los estados deshabilitados no son roles de Material 3 y siguen
+  como están definidos en la sección 5 y en los mockups.
+
+#### Excepción: roles "Fixed" (aceptada por el usuario el 2026-12-08)
+
+Roles afectados (12): primaryFixed, primaryFixedDim, onPrimaryFixed, onPrimaryFixedVariant
+y los equivalentes de secondary y tertiary (secondaryFixed, secondaryFixedDim,
+onSecondaryFixed, onSecondaryFixedVariant, tertiaryFixed, tertiaryFixedDim,
+onTertiaryFixed, onTertiaryFixedVariant).
+
+- **Decisión del usuario:** estos 12 roles quedan con el valor por defecto de Material 3,
+  como excepción al criterio "ningún rol queda por defecto". Motivo: ninguna pantalla
+  aprobada los usa. No se les asigna valor en esta ampliación y no figuran en la tabla.
+- **Si una pantalla futura los usa**, habrá que definirlos (derivados del mismo matiz azul
+  y de los neutros, con su contraste calculado) y que el usuario los apruebe en ese
+  momento. Hasta entonces, ningún diseño debe depender de ellos.
+- **Comprobación hecha (2026-12-08), con las fuentes y límites siguientes:**
+  - Existen en `androidx.compose.material3`: la referencia de `ColorScheme` los lista
+    (los 12) y el constructor completo con roles Fixed figura como añadido en 1.4.0.
+  - Las notas de versión indican que el constructor sin roles Fixed está obsoleto desde
+    1.4.0-alpha15, y la última versión estable que vi publicada es la 1.5.0.
+  - **Verificado por el architect (2026-12-08, docs/open-questions.md):** la Compose BOM
+    2026.12.00 del proyecto resuelve `material3` 1.5.0 (POM oficial de Google Maven), así
+    que los roles Fixed existen en el `ColorScheme` del proyecto.
+  - **Verificado por el architect (2026-12-08):** el tema construye el esquema con
+    `lightColorScheme(...)` y `darkColorScheme(...)` sin pasar ningún rol Fixed. En esas
+    funciones los 12 roles tienen valor por defecto, así que no hace falta valor
+    explícito. Son los tonos de la paleta base de Material 3 (violeta y rosa), iguales en
+    claro y en oscuro, tomados del código fuente de androidx (rama `androidx-main`, no la
+    etiqueta exacta de 1.5.0). No está comprobado que la etiqueta 1.5.0 tenga los mismos
+    valores; no importa mientras ninguna pantalla use estos roles.
+
+#### Contraste calculado (WCAG 2.x, luminancia relativa de sRGB)
+
+Calculado a mano para este documento (sin herramienta automática): redondeo a 2 decimales,
+posible error de ±0,02. Umbrales: texto 4,5:1; iconos y bordes informativos 3:1.
+
+| Par | Claro | Oscuro | Umbral |
+|-----|-------|--------|--------|
+| onSecondary sobre secondary | 6,49 | 7,73 | 4,5 |
+| onSecondaryContainer sobre secondaryContainer | 13,28 | 7,21 | 4,5 |
+| onTertiary sobre tertiary | 6,49 | 7,73 | 4,5 |
+| onTertiaryContainer sobre tertiaryContainer | 13,44 | 7,21 | 4,5 |
+| onError sobre error | 6,46 | 7,72 | 4,5 |
+| onErrorContainer sobre errorContainer | 13,26 | 7,23 | 4,5 |
+| onSurfaceVariant sobre surfaceVariant | 7,23 | 5,51 | 4,5 |
+| inverseOnSurface sobre inverseSurface | 11,63 | 10,12 | 4,5 |
+| inversePrimary sobre inverseSurface (acción del snackbar) | 7,77 | 5,01 | 4,5 |
+| secondary sobre surface (texto) | 6,49 | 10,82 | 4,5 |
+| secondary sobre el peor fondo (surfaceDim claro / surfaceContainerHighest oscuro) | 4,66 | 7,20 | 4,5 |
+| tertiary sobre surface (texto) | 6,49 | 10,84 | 4,5 |
+| primary sobre surfaceContainerHighest | 4,97 | 7,24 | 4,5 |
+| primary sobre surfaceDim (claro) | 4,65 | - | 4,5 |
+| onSurface sobre surfaceContainerHighest | 13,13 | 9,52 | 4,5 |
+| onSurfaceVariant sobre surfaceContainerHighest | 7,19 | 7,24 | 4,5 |
+| error sobre surfaceContainer (tarjeta) | 5,60 | 9,64 | 4,5 |
+| outline sobre surface | 4,49 | 5,83 | 3 |
+| outline sobre surfaceContainerHigh | 3,66 | 4,54 | 3 |
+| outline sobre surfaceContainerHighest | 3,45 | 3,88 | 3 |
+
+Casos que no se miden como texto o icono informativo:
+- outlineVariant (claro #C3C7CF sobre blanco: 1,70; oscuro #42474E sobre surface: 1,97) es
+  decorativo (divisores). No debe transmitir información ni delimitar un campo editable;
+  para eso se usa outline.
+- scrim es un velo, sin texto propio.
+- surfaceTint, surfaceBright y surfaceContainerLowest/Low no llevan texto propio; el texto
+  sobre ellos usa onSurface y onSurfaceVariant, que superan con holgura el umbral porque
+  estos fondos son más claros (claro) o igual de oscuros (oscuro) que los ya medidos.
+  Esta última afirmación es por comparación de luminancia, no un cálculo par por par.
+
+Resultado: todos los pares calculados cumplen 4,5:1 (texto) y 3:1 (iconos y bordes). El
+margen más ajustado es primary sobre surfaceDim claro (4,65) y secondary sobre surfaceDim
+claro (4,66); surfaceDim no se usa en las pantallas aprobadas.
 
 ### Disponibilidad
 

@@ -1,5 +1,5 @@
 # ADR-003: Estructura de módulos y capas
-- Status: Accepted (dependencias de :domain sustituidas por ADR-009; tipo de :data sustituido por ADR-010)
+- Status: Accepted (dependencias de :domain sustituidas por ADR-009; tipo de :data sustituido por ADR-010; paquete de :app sustituido por ADR-028)
 - Date: 2026-12-04
 - Depends on: ADR-001, ADR-002
 

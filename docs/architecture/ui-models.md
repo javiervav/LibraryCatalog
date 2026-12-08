@@ -408,7 +408,7 @@ el reviewer revisa cada paso y el usuario revisa al final del bloque (ADR-026).
 
 | Paso | Contenido | Tests |
 |------|-----------|-------|
-| 1. Dominio | `Outcome`, `CatalogError`, `BookId`, `BookSummaryModel`, `SearchPageModel`; `CatalogRepository` **solo con `searchBooks`**; `SearchBooksUseCase`; en `testFixtures`, `FakeCatalogRepository` (solo búsqueda) y `aBookSummaryModel()` | Caso de uso con el fake |
+| 1. Dominio | `Outcome`, `CatalogError`, `BookId`, `BookSummaryModel`, `SearchPageModel`; `CatalogRepository` **solo con `searchBooks`**; `SearchBooksUseCase`; en `testFixtures`, `FakeCatalogRepository` (solo búsqueda) y `aBookSummaryModel()`; borrar `DomainPlaceholder.kt` (B2, `modules.md`) | Caso de uso con el fake |
 | 2. Parser | `parseSearchResults`, `SearchPageDto`, `SearchResultDto`; HTML real de búsqueda en `src/test/resources` | Parser con HTML real e incompleto (`contracts.md`, casos límite) |
 | 3. Datos | `SearchPageDto.toModel()` y `SearchResultDto.toModel()`; `CatalogRemoteDataSource.search` y su implementación; `DefaultCatalogRepository.searchBooks` (offset, errores); `@Binds` | Conversiones; repositorio con fuente fake |
 | 4. Estado | `common/ErrorUIModel` y su `toUIModel()`; `BookSummaryUIModel`, `SearchUIState`, `NextPageUIState`, `SearchUIEvent`, `SearchMutation`, `SearchUIMapper`, `reduce` | Mappers (tablas 3 y 4.4); reducer (una prueba por fila de la tabla 4.5) |
@@ -474,6 +474,9 @@ usan (ADR-022: dos o más pantallas).
   sección 7 lo recoge.
 - 2026-12-07: la sección 7 remite a la lista de tareas de la base común (B1 a B8) de
   `modules.md`, aprobada por el usuario; el tema visual se crea en B7.
+- 2026-12-08: el paso 1 de 7.1 borra el fichero provisional `DomainPlaceholder.kt` que
+  crea B2 para que Lint funcione en `:domain` sin clases (pregunta 27 de
+  `docs/open-questions.md`, opción b, decidida por el usuario). Sin cambio de decisiones.
 
 ## Fuentes
 

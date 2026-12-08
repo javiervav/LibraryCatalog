@@ -44,4 +44,7 @@ Done means it compiles and unit tests pass.
 - Add a dependency only if an Accepted ADR names it. Check APIs in the official
   documentation instead of relying on memory.
 - Never commit secrets or generated build output.
+- If the documents are silent on a Minor decision (see CLAUDE.md), choose the most
+  conservative option, record it in your report and do not ask. Ask only for Important
+  ones.
 - If asked to cross a boundary, decline, say which role owns it and how to hand it over.

@@ -21,3 +21,6 @@ dependencyResolutionManagement {
 
 rootProject.name = "LibraryCatalog"
 include(":app")
+include(":presentation")
+include(":domain")
+include(":data")
