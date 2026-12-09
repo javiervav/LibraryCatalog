@@ -1,0 +1,182 @@
+package com.javiervav.librarycatalog.data.datasource.remote
+
+import com.javiervav.librarycatalog.data.model.ItemDto
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
+import kotlin.test.assertNull
+import kotlin.test.assertTrue
+import org.jsoup.Jsoup
+
+class BookDetailParserTest {
+
+    private fun fixture(name: String): String =
+        checkNotNull(javaClass.classLoader?.getResourceAsStream(name)) { "Missing $name" }
+            .use { it.readBytes().toString(Charsets.UTF_8) }
+
+    private val realPage get() = fixture("detail-1803751.html")
+
+    private fun minimalPage(
+        title: String? = "<h1 class=\"title\">Un libro</h1>",
+        biblionumber: String? = "<input type=\"hidden\" name=\"biblionumber\" value=\"42\">",
+        body: String = "",
+    ) = "<html><body>${title.orEmpty()}${biblionumber.orEmpty()}$body</body></html>"
+
+    @Test
+    fun `real page gives bibliographic data`() {
+        val detail = parseBookDetail(realPage)
+
+        assertEquals("1803751", detail.biblionumber)
+        assertEquals("Quijote / Salman Rushdie ; traducción del inglés por Javier Calvo", detail.title)
+        assertEquals(listOf("Rushdie, Salman", "Calvo, Javier"), detail.authors)
+        assertEquals(", 2020", detail.rawDate)
+        assertEquals("Barcelona : Seix Barral , 2020", detail.publisher)
+        assertEquals(listOf("978-84-322-3637-2"), detail.isbns)
+        assertTrue(detail.summary.orEmpty().startsWith("Inspirado pola obra de Cervantes"))
+    }
+
+    @Test
+    fun `real page gives every copy in page order`() {
+        val items = parseBookDetail(realPage).items
+
+        assertEquals(13, items.size)
+        assertEquals(
+            ItemDto(
+                homeLibrary = "Negreira – Biblioteca Pública Municipal de Negreira",
+                shelvingLocation = "Sala xeral",
+                callNumber = "N RUS qui",
+                availability = "InStock",
+                statusClass = "available",
+                statusLabel = "Dispoñible",
+                dueDate = null,
+            ),
+            items.first(),
+        )
+    }
+
+    @Test
+    fun `real page copy at the target library is available`() {
+        val item = parseBookDetail(realPage).items
+            .single { it.homeLibrary.contains("Miguel González Garcés") }
+
+        assertEquals("A Coruña – Biblioteca Pública Miguel González Garcés", item.homeLibrary)
+        assertEquals("Sala préstamo", item.shelvingLocation)
+        assertEquals("N RUSH qui", item.callNumber)
+        assertEquals("InStock", item.availability)
+        assertEquals("available", item.statusClass)
+        assertNull(item.dueDate)
+    }
+
+    @Test
+    fun `real page checked out copy has status and due date`() {
+        val item = parseBookDetail(realPage).items.single { it.statusClass == "checkedout" }
+
+        assertEquals("Narón – Biblioteca Pública Municipal de Narón", item.homeLibrary)
+        assertEquals("OutOfStock", item.availability)
+        assertEquals("Prestado", item.statusLabel)
+        assertEquals("05/12/2026", item.dueDate)
+    }
+
+    @Test
+    fun `page without copies table gives empty items`() {
+        val document = Jsoup.parse(realPage)
+        document.select("table#holdingst").remove()
+
+        val detail = parseBookDetail(document.outerHtml())
+
+        assertEquals("1803751", detail.biblionumber)
+        assertTrue(detail.items.isEmpty())
+    }
+
+    @Test
+    fun `page with copies table but no rows gives empty items`() {
+        val document = Jsoup.parse(realPage)
+        document.select("table#holdingst tr[typeof=Offer]").remove()
+
+        assertTrue(parseBookDetail(document.outerHtml()).items.isEmpty())
+    }
+
+    @Test
+    fun `minor data missing gives null or empty fields`() {
+        val detail = parseBookDetail(minimalPage())
+
+        assertEquals("42", detail.biblionumber)
+        assertEquals("Un libro", detail.title)
+        assertTrue(detail.authors.isEmpty())
+        assertNull(detail.rawDate)
+        assertNull(detail.publisher)
+        assertTrue(detail.isbns.isEmpty())
+        assertNull(detail.summary)
+        assertTrue(detail.items.isEmpty())
+    }
+
+    @Test
+    fun `authors fall back to the author line without authority links`() {
+        val detail = parseBookDetail(
+            minimalPage(
+                body = "<h5 class=\"author\"><a href=\"/x\">Rushdie, Salman</a>" +
+                    "<a class=\"authlink\" href=\"/y\">icon</a></h5>",
+            ),
+        )
+
+        assertEquals(listOf("Rushdie, Salman"), detail.authors)
+    }
+
+    @Test
+    fun `biblionumber falls back to the unAPI identifier`() {
+        val detail = parseBookDetail(
+            minimalPage(
+                biblionumber = "<abbr class=\"unapi-id\" title=\"koha:biblionumber:77\"></abbr>",
+            ),
+        )
+
+        assertEquals("77", detail.biblionumber)
+    }
+
+    @Test
+    fun `row without home library is skipped`() {
+        val rows = """
+            <table id="holdingst"><tbody>
+            <tr typeof="Offer"><td class="call_no">X</td></tr>
+            <tr typeof="Offer"><td class="location"><span><span>Lib A</span></span></td></tr>
+            </tbody></table>
+        """.trimIndent()
+
+        val items = parseBookDetail(minimalPage(body = rows)).items
+
+        assertEquals(listOf("Lib A"), items.map { it.homeLibrary })
+        assertNull(items.single().statusClass)
+        assertNull(items.single().availability)
+    }
+
+    @Test
+    fun `empty html throws SourceException`() {
+        assertFailsWith<SourceException> { parseBookDetail("") }
+        assertFailsWith<SourceException> { parseBookDetail("   \n ") }
+    }
+
+    @Test
+    fun `unrelated html throws SourceException`() {
+        assertFailsWith<SourceException> { parseBookDetail("<html><body><p>Hola</p></body></html>") }
+        assertFailsWith<SourceException> { parseBookDetail(fixture("search-quijote.html")) }
+        assertFailsWith<SourceException> { parseBookDetail("not html <<< at all") }
+    }
+
+    @Test
+    fun `page without title throws SourceException`() {
+        assertFailsWith<SourceException> { parseBookDetail(minimalPage(title = null)) }
+        assertFailsWith<SourceException> {
+            parseBookDetail(minimalPage(title = "<h1 class=\"title\">  </h1>"))
+        }
+    }
+
+    @Test
+    fun `page without biblionumber throws SourceException`() {
+        assertFailsWith<SourceException> { parseBookDetail(minimalPage(biblionumber = null)) }
+    }
+
+    @Test
+    fun `truncated real page throws SourceException`() {
+        assertFailsWith<SourceException> { parseBookDetail(realPage.take(500)) }
+    }
+}

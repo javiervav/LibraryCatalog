@@ -86,7 +86,7 @@ private fun isAvailableAtTargetLibrary(row: Element): Boolean =
  * Reads the COinS KEV string. The attribute is double escaped (`&amp;amp;`), so after HTML
  * decoding the separator is a literal `&amp;`. Returns non-blank values per key, URL-decoded.
  */
-private fun parseCoins(kev: String): Map<String, List<String>> =
+internal fun parseCoins(kev: String): Map<String, List<String>> =
     kev.split(KEV_SEPARATOR_REGEX)
         .mapNotNull { pair ->
             val separator = pair.indexOf('=')
