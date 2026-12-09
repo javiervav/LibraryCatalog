@@ -317,8 +317,16 @@ internal fun parseBookDetail(html: String): BookDetailDto
 - `parseSearchResults` omite los resultados sin título o sin `biblionumber`; si la
   página tenía resultados y todos se omiten, lanza `SourceException`. Los datos menores
   ausentes (autor, año, editorial, total) quedan vacíos o `null`.
-- `parseBookDetail` lanza `SourceException` si falta el título. Es el único parser de
-  ficha: lo usan `getBookDetail` y la búsqueda con un único resultado (ADR-030).
+- `parseBookDetail` lanza `SourceException` si falta el título **o el `biblionumber`**.
+  El `biblionumber` se lee de `input[name=biblionumber]` y, si falta, del `title` de
+  `abbr.unapi-id` (`koha:biblionumber:{id}`); si no está en ninguno de los dos, la
+  página es `SourceException` aunque tenga título. Motivo: es un dato crítico (igual
+  que en la lista, sección 5) y su ausencia indica un cambio de plantilla o una página
+  que no es una ficha; `BookDetailDto.biblionumber` no admite `null`. En la búsqueda
+  con un único resultado el `biblionumber` del resultado es el de `Location` (ver
+  arriba), pero la ficha sin `biblionumber` sigue siendo `SourceException`: se usa el
+  mismo parser y la misma regla en los dos caminos. Es el único parser de ficha: lo
+  usan `getBookDetail` y la búsqueda con un único resultado (ADR-030).
 - Selectores según `koha-opac.md`: clases CSS, `schema.org` y COinS antes que textos.
 
 ### DTO
@@ -397,10 +405,22 @@ internal fun BookDetailDto.toSearchResultDto(): SearchResultDto
     biblioteca objetivo, que vive en una única constante `internal`. Hoy es
     `TARGET_LIBRARY_NAME`, privada en `SearchResultsParser.kt`; la usan también
     `parseSearchResults` y esta regla.
-  - "El ejemplar está disponible": exactamente la condición que da
-    `CopyStatusModel.Available` en `ItemDto.toModel()`, a partir de `availability`
-    (`schema.org` InStock) y `statusClass` (`available`), según `koha-opac.md`,
-    sección 5.
+  - "El ejemplar está disponible" (`ItemDto.isAvailable()`): **las dos señales a la
+    vez**, `availability == "InStock"` (token de `schema.org` de
+    `link[property=availability]`) **y** `statusClass == "available"` (clase de
+    `span.item-status`), según `koha-opac.md`, sección 5. Si falta cualquiera de las
+    dos o no coinciden, el ejemplar no está disponible. Es la opción más prudente:
+    nunca muestra "disponible" un ejemplar que no se puede prestar (decidido por el
+    usuario, 2026-12-09, `docs/open-questions.md`).
+  - `ItemDto.toModel()` (7.2, paso 3) devuelve `CopyStatusModel.Available` si y solo si
+    `isAvailable()` es cierto; no repite ni reescribe la condición. Cómo se reparten
+    entre `CheckedOut` y `Unavailable` los ejemplares no disponibles aún no está
+    definido: lo fija el architect antes de empezar 7.2, paso 3.
+  - **Provisional**: la única ficha real guardada (`detail-1803751.html`) solo tiene
+    ejemplares con las dos señales de acuerdo (InStock + `available`, OutOfStock +
+    `checkedout`), así que no distingue esta regla de "una u otra" o de una sola
+    señal. Se revisa cuando haya una ficha guardada con ejemplares no prestables, en
+    tránsito, perdidos o reservados; cambiarla no afecta a `:domain`.
   - Las usan `BookDetailDto.toModel()` (filtro), `ItemDto.toModel()` (estado) y
     `toSearchResultDto()` (disponibilidad), para que la lista y la ficha no discrepen.
 - Supuesto no verificado (ADR-030): "Dispoñible(s) para préstamo" en la lista equivale a
@@ -424,6 +444,8 @@ internal fun BookDetailDto.toSearchResultDto(): SearchResultDto
 | Un resultado sin título o sin `biblionumber` (datos críticos) | Se omite ese resultado; el resto de la página se muestra |
 | Página con resultados pero todos omitidos por faltar datos críticos | `Failure(CatalogError.Source)` (probable cambio de plantilla) |
 | Ficha sin título | `Failure(CatalogError.Source)` |
+| Ficha con título pero sin `biblionumber` (ni en `input[name=biblionumber]` ni en `abbr.unapi-id`) | `Failure(CatalogError.Source)`, también en la búsqueda con un único resultado |
+| Ejemplar con una sola de las dos señales de disponibilidad, o con las dos en desacuerdo | No disponible (regla "ejemplar disponible", sección 4; provisional) |
 | Ficha sin ejemplares de la González Garcés | `copies` vacía; no es error |
 | Ficha que no existe | `Failure(CatalogError.Source)`: Koha 18.11 redirige a `errors/404.pl` (código verificado, ADR-030), y el cliente no sigue redirecciones |
 | Cancelación (nueva búsqueda, salir de la pantalla) | Se relanza `CancellationException`; no es error |
@@ -513,3 +535,13 @@ internal fun BookDetailDto.toSearchResultDto(): SearchResultDto
   página de un resultado (`BookDetailDto.toSearchResultDto()`). Las reglas de biblioteca
   objetivo y de disponibilidad se comparten entre la lista y la ficha. Los contratos de
   `:domain` no cambian.
+- 2026-12-09, regla "ejemplar disponible" (`docs/open-questions.md`, pregunta del
+  developer en el paso 9 de 7.1): la sección 4 no decía cómo se combinan
+  `availability` y `statusClass` y definía la regla de forma circular (por
+  `ItemDto.toModel()`, que aún no existe). Opciones: Y, O o una sola señal; la única
+  ficha real no las distingue. El reviewer recomienda Y por prudencia. El usuario
+  decide: "Mantén Y y pásaselo al architect". Se define la regla de forma explícita
+  (Y), `ItemDto.toModel()` la reutiliza y queda provisional hasta tener una ficha con
+  otros estados. Sin ADR: no cambia dependencias ni contratos de `:domain`. Además, a
+  petición del reviewer, se documenta lo ya implementado: una ficha con título pero
+  sin `biblionumber` es `SourceException` (opción prudente; el dato es crítico).

@@ -189,8 +189,15 @@ normalización.
   - `td.status link[property="availability"][href]`: `http://schema.org/InStock` u
     `http://schema.org/OutOfStock`.
   - `span.item-status.{clase}`: `available` ("Dispoñible") o `checkedout` ("Prestado").
-- Otras clases de estado (no prestable, en tránsito, perdido, reservado…) no se han
-  observado en la muestra. Son un **supuesto pendiente**.
+- En la ficha guardada (`detail-1803751.html`, 13 ejemplares) las dos formas siempre
+  coinciden: 12 `InStock` + `available` y 1 `OutOfStock` + `checkedout`. Con esa muestra
+  no se puede saber si alguna vez discrepan.
+- Regla de la app (decidida por el usuario, 2026-12-09; `contracts.md`, sección 4): un
+  ejemplar está disponible solo si `InStock` **y** `available` a la vez. **Provisional**
+  hasta guardar una ficha con otros estados.
+- Otras clases de estado (no prestable, en tránsito, perdido, reservado…) **nunca se han
+  observado** en la muestra. Son un **supuesto pendiente**: no se sabe qué token de
+  `schema.org` ni qué clase llevan.
 - Textos de estado en JS: `"Prestado"` y `"Prestado ata (%s)"`.
 
 ## 6. Portadas (imágenes de cubierta)
