@@ -1,0 +1,145 @@
+package com.javiervav.librarycatalog.presentation.detail
+
+import com.javiervav.librarycatalog.domain.model.BookCopyModel
+import com.javiervav.librarycatalog.domain.model.CopyStatusModel
+import com.javiervav.librarycatalog.domain.model.aBookDetailModel
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertNull
+import kotlin.test.assertTrue
+
+class DetailUIMapperTest {
+    private fun copy(status: CopyStatusModel) = BookCopyModel(status, "call", "room")
+
+    @Test
+    fun `availableCopies counts only Available copies`() {
+        val ui = aBookDetailModel(
+            copies = listOf(
+                copy(CopyStatusModel.Available),
+                copy(CopyStatusModel.CheckedOut("2026-01-01")),
+                copy(CopyStatusModel.Available),
+                copy(CopyStatusModel.Unavailable("Lost")),
+            ),
+        ).toUIModel()
+
+        assertEquals(2, ui.availableCopies)
+    }
+
+    @Test
+    fun `showCopiesSummary is false with 0 or 1 copies`() {
+        assertFalse(aBookDetailModel(copies = emptyList()).toUIModel().showCopiesSummary)
+        assertFalse(
+            aBookDetailModel(copies = listOf(copy(CopyStatusModel.Available)))
+                .toUIModel().showCopiesSummary,
+        )
+    }
+
+    @Test
+    fun `showCopiesSummary is true with 2 copies even with none available`() {
+        val ui = aBookDetailModel(
+            copies = listOf(
+                copy(CopyStatusModel.CheckedOut(null)),
+                copy(CopyStatusModel.Unavailable("x")),
+            ),
+        ).toUIModel()
+
+        assertTrue(ui.showCopiesSummary)
+        assertEquals(0, ui.availableCopies)
+    }
+
+    @Test
+    fun `showDataSection is true with publisher only`() {
+        val ui = aBookDetailModel(publisher = "P", isbns = emptyList()).toUIModel()
+        assertTrue(ui.showDataSection)
+    }
+
+    @Test
+    fun `showDataSection is true with ISBNs only`() {
+        val ui = aBookDetailModel(publisher = null, isbns = listOf("1")).toUIModel()
+        assertTrue(ui.showDataSection)
+    }
+
+    @Test
+    fun `showDataSection is false without publisher and ISBNs`() {
+        val ui = aBookDetailModel(publisher = null, isbns = emptyList()).toUIModel()
+        assertFalse(ui.showDataSection)
+    }
+
+    @Test
+    fun `Available maps to Available`() {
+        assertEquals(CopyStatusUIModel.Available, CopyStatusModel.Available.toUIModel())
+    }
+
+    @Test
+    fun `CheckedOut keeps the due date, or null`() {
+        assertEquals(
+            CopyStatusUIModel.CheckedOut("12/12/2026"),
+            CopyStatusModel.CheckedOut("12/12/2026").toUIModel(),
+        )
+        assertEquals(
+            CopyStatusUIModel.CheckedOut(null),
+            CopyStatusModel.CheckedOut(null).toUIModel(),
+        )
+    }
+
+    @Test
+    fun `Unavailable maps to Other keeping the label`() {
+        assertEquals(
+            CopyStatusUIModel.Other("En tránsito"),
+            CopyStatusModel.Unavailable("En tránsito").toUIModel(),
+        )
+    }
+
+    @Test
+    fun `fallback Unavailable No disponible maps to Other No disponible unchanged`() {
+        assertEquals(
+            CopyStatusUIModel.Other("No disponible"),
+            CopyStatusModel.Unavailable("No disponible").toUIModel(),
+        )
+    }
+
+    @Test
+    fun `copy keeps call number and location, including nulls`() {
+        val ui = BookCopyModel(CopyStatusModel.Available, null, null).toUIModel()
+
+        assertNull(ui.callNumber)
+        assertNull(ui.location)
+        assertEquals("N AUT", BookCopyModel(CopyStatusModel.Available, "N AUT", "Sala").toUIModel().callNumber)
+    }
+
+    @Test
+    fun `other fields are kept and copies keep their order`() {
+        val book = aBookDetailModel(
+            title = "T",
+            authors = listOf("A", "B", "C"),
+            year = "1999",
+            publisher = "P",
+            isbns = listOf("1", "2"),
+            summary = "S",
+            copies = listOf(
+                BookCopyModel(CopyStatusModel.CheckedOut("d"), "c1", "l1"),
+                BookCopyModel(CopyStatusModel.Available, "c2", "l2"),
+            ),
+        )
+
+        val ui = book.toUIModel()
+
+        assertEquals("T", ui.title)
+        assertEquals(listOf("A", "B", "C"), ui.authors)
+        assertEquals("1999", ui.year)
+        assertEquals("P", ui.publisher)
+        assertEquals(listOf("1", "2"), ui.isbns)
+        assertEquals("S", ui.summary)
+        assertEquals(book.copies.map { it.toUIModel() }, ui.copies)
+        assertEquals(CopyStatusUIModel.CheckedOut("d"), ui.copies[0].status)
+    }
+
+    @Test
+    fun `no copies gives an empty list`() {
+        val ui = aBookDetailModel(copies = emptyList()).toUIModel()
+
+        assertTrue(ui.copies.isEmpty())
+        assertEquals(0, ui.availableCopies)
+    }
+}
