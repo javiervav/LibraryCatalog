@@ -1,0 +1,4944 @@
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<!-- TEMPLATE FILE: opac-detail.tt -->
+
+
+
+
+<html lang="gl" class="no-js">
+<head>
+
+<title>Rede de Bibliotecas de Galicia catálogo &rsaquo; Detalles para: Quijote / Salman Rushdie ; traducción del inglés por Javier Calvo</title>
+
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="author" content="Xercode Media Software S.L.">
+<meta name="generator" content="Koha 18.1103002037" /> <!-- leave this for stats -->
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="shortcut icon" href="/opac-tmpl/bootstrap/images/rbgalicia/favicon.ico" type="image/x-icon" />
+
+ <link href="/opac-tmpl/bootstrap/lib/bootstrap/css/bootstrap.min_18.1103002037.css" rel="stylesheet" type="text/css">
+
+
+<link rel="stylesheet" type="text/css" href="/opac-tmpl/bootstrap/css/font-awesome.min.css" />
+
+
+ <link type="text/css" href="/opac-tmpl/bootstrap/lib/jquery/jquery-ui_18.1103002037.css" rel="stylesheet">
+
+
+
+
+ <link type="text/css" href="/opac-tmpl/bootstrap/css/opac_18.1103002037.css" rel="stylesheet">
+
+
+ 
+ <link rel="stylesheet" type="text/css" href="/opac-tmpl/bootstrap/css/xercode.css" />
+ 
+
+
+<link type="text/css" href="/opac-tmpl/bootstrap/css/print_18.1103002037.css" media="print" rel="stylesheet">
+
+<style>body {
+    background-color: #ffffff;
+    font-family: 'Open Sans', Arial, Helvetica, sans-serif;
+}
+.main {
+    border: 0px;
+}
+.navbar-inverse .navbar-inner {
+    color: #FFFFFF;
+    background: #0165AC;
+    border-color: transparent;
+}
+#members a.logout {
+    color: #FEFB56;
+}
+.dropdown-menu>li>a:hover,
+.dropdown-menu>li>a:focus,
+.dropdown-submenu:hover>a,
+.dropdown-submenu:focus>a {
+    color: #000000;
+    background-color: #C7C7C7;
+    background-image: linear-gradient(to bottom, #FFFFFF, #C7C7C7);
+}
+.btn:hover,
+.btn:focus,
+.btn:active,
+.btn.active,
+.btn.disabled,
+.btn[disabled] {
+    color: #000000;
+    background-color: #625989;
+}
+.btn-success {
+    background-image: linear-gradient(to bottom, #564c80, #564c80);
+}
+.btn-success:hover,
+.btn-success:focus,
+.btn-success:active,
+.btn-success.active,
+.btn-success.disabled,
+.btn-success[disabled] {
+    color: #fff;
+    background-color: #564c80;
+}
+.btn:hover,
+.btn:focus {
+    background-position: 0 0px;
+}
+.mastheadsearch {
+    -webkit-border-radius: 0px;
+    -moz-border-radius: 0px;
+    border-radius: 0px;
+    padding: .8em;
+    margin: 1.5em 0;
+    background: transparent;
+}
+.toolbar {
+    font-size: 100%;
+}
+a.title {
+    font-size: 120%;
+}
+.results_summary {
+    font-size: 100%;
+}
+span.results_summary.materialtype img {
+    width: 1.5em
+}
+#search-facets li li,
+#menu li li {
+    font-size: 100%;
+}
+div.mastheadsearch select {
+    border: 1px solid #CAC8C8;
+    background-color: #e4e4e4;
+    min-width: 164px;
+}
+div.mastheadsearch button#searchsubmit {
+    background-color: #0165AC;
+    background-image: none;
+    margin-left: 2px;
+    border-radius: 2px;
+}
+div.navbar-logo a.a-logo-rbgalicia{
+    display: block;
+    background: url("/opac-tmpl/bootstrap/images/rbgalicia/logo-rbgalicia-large.png") no-repeat scroll 0 0;
+    width: 433px;
+    height: 52px;
+    margin-top: 16px;
+    margin-left: 40px;
+    float: left;
+}
+
+div.navbar-logo a.a-logo-xunta{
+    display: block;
+    background: url("/opac-tmpl/bootstrap/images/rbgalicia/marca-positivo.png") no-repeat scroll 0 0;
+    width: 200px;
+    height: 52px;
+    margin-top: 16px;
+    margin-right: 40px;
+    float:right;
+    background-size: contain;
+}
+
+#opaccredits .logo-xunta-pie img {
+    max-height: 36px;
+}
+
+#moresearches {
+    text-align: center;
+}
+#moresearches li a {
+    color: #000;
+    font-weight: bold;
+}
+div.footer {
+    background: #057eb5;
+    color: #fff;
+}
+div.footer a:link {
+    color: #fff;
+}
+div.footer a:visited {
+    color: #fff;
+}
+div.footer a:hover {
+    color: #fff;
+}
+div.footer hr {
+    height: 0px;
+    padding: 0px;
+    margin: 5px 0px;
+    border-top: 1px solid #111;
+    border-bottom: 1px solid #222;
+}
+div.footer2 {
+    color: #fff;
+    padding: 9px 0
+}
+div.footer2 a:link {
+    color: #fff;
+}
+div.footer2 a:visited {
+    color: #fff;
+}
+div.footer2 a:hover {
+    color: #fff;
+}
+div.footer div.span12 {
+    margin-top: 10px;
+    padding-bottom: 8px;
+}
+div#opaccredits ul {
+    padding: 0;
+    margin: 0 0 0 0;
+}
+div#opaccredits0 {
+    text-align: right;
+}
+div.footer .info-pie li {
+    border-right: 1px solid #fff;
+    display: inline;
+    padding-right: 6px;
+    padding-left: 6px;
+}
+div.footer .info-pie li:first-child {
+    padding-left: 0px;
+}
+div.footer .info-pie li:last-child {
+    border-right: 0px solid #fff;
+}
+div.footer div.logo-galicia img {
+    position: absolute;
+    right: 0px;
+    margin-right: 21px;
+}
+#koha_url a {
+    color: #000;
+}
+div#holds div.please-note {
+    font-size: 1.2em;
+    background-color: rgba(255, 0, 0, 0.52);
+}
+div.memberentryhelp {
+    margin-left: 142px;
+}
+div#views{
+    border-bottom: 0px;
+}
+.logoFeder{
+    background-color: white;
+    padding: 2px;
+}
+span.shelvingloc.incart, span.backto_location {
+    color: red;
+    text-weight: bold;
+}
+@media (max-width: 1390px) {
+    div.mastheadsearch input#translControl1 {
+        width: 24%;
+    }
+}
+@media (max-width: 960px) {
+    div.footer2 {
+        padding-right: 24px;
+    }
+}
+@media (max-width: 769px) {
+    div.navbar-logo a.a-logo-rbgalicia{
+        margin-left: 0px;
+    }
+    div.navbar-logo a.a-logo-xunta{
+        margin-right: 0px;
+    }
+}
+@media (max-width: 744px) {
+    div.footer2 {
+        padding-right: 24px;
+    }
+    div.footer div.info-pie {
+        padding: 11px 11px 11px 11px;
+    }
+    div.footer div.logo-xunta-pie img {
+        margin-left: 18px;
+    }
+    div.footer div.logo-galicia img {
+        position: absolute;
+        right: 0px;
+        margin-right: 26px;
+    }
+    div.footer div.logo-galicia {
+        position: relative;
+        top: -113px;
+    }
+}
+@media (max-width: 699px) {
+    div.footer div.logo-galicia {
+        position: relative;
+        top: -133px;
+    }
+}
+@media (max-width: 450px) {
+    div.navbar-logo a.a-logo-rbgalicia{
+        background: url("/opac-tmpl/bootstrap/images/rbgalicia/logo-rbgalicia-short.png") no-repeat scroll 0 0;
+        width: 54px;
+        margin-left: 10px;
+    }
+    div.navbar-logo a.a-logo-xunta{
+        margin-right: 0px;
+    }
+}
+@media (max-width: 440px) {
+    div.footer div.logo-galicia {
+        position: relative;
+        top: -155px;
+    }
+}
+.ui-autocomplete-loading { background:url('/opac-tmpl/bootstrap/images/loading.gif') no-repeat right center }
+.ui-autocomplete-input {
+width: 630px;
+}
+.librarypulldown .transl1 {
+  width: 10%;
+}
+span#translControl {
+  padding: 5px;
+}div.vex.vex-theme-os {
+  overflow-y: initial !important;
+}
+div.vex-content{
+ width: 800px !important;
+}
+form.vex-dialog-form {
+ height: 250px;
+ overflow-y: auto;
+}
+vex-dialog-buttons {
+  width: 741px;
+}
+.vex.vex-theme-os .vex-close:before {
+    right: 44px !important;
+    top: -26px !important;
+    color: #f5f5f5 !important;
+    font-size: 17px !important;
+    content: "(x)Cerrar" !important;
+    font-family: "Helvetica Neue", sans-serif;
+}
+.vex.vex-theme-os .vex-content{
+    border-top: 20px solid #057eb5 !important;
+}
+.vex.vex-theme-os .vex-close:hover:before, .vex.vex-theme-os .vex-close:active:before {
+ background: transparent !important;
+ color: #CAC8C8 !important;
+}
+
+div.coverimages {
+    width: 136px;
+    height: 211px;
+}
+
+div.searchresults span.results_summary > span.checkedout {
+   color: crimson;
+   display: inline;
+}
+
+div.searchresults span.results_summary > span.unavailable {
+   color: black;
+}
+
+span[id^=qlees-preview],div[id^=qlees-preview]{
+    display: none;
+}
+
+#memberentry_mainaddress > ol > li > label {
+    width: 10em !important;
+}
+
+/* END */
+
+
+/* COMMENTS MODAL */
+@media screen and (min-width: 768px) {
+    #commentspolicymodal {
+        width: 80% !important; /* respsonsive width */
+        margin-left:-40% !important; /* width/2) */
+    }
+}
+@media screen and (min-width: 577px) {
+	#commentspolicymodal .modal-body {
+	    max-height: fit-content;
+	}
+}
+@media only screen and (max-width: 576px) {
+    #commentspolicymodal {
+        max-width: none !important;
+    }
+}
+.rbg-commentspolicy-cards { padding: 18px 20px; }
+.rbg-commentspolicy-cards .rbg-commentspolicy-card {
+  background: #f4f9fc;
+  border: 1px solid #d6e7f1;
+  border-left: 4px solid #057eb5;
+  border-radius: 4px;
+  padding: 18px 20px 16px 20px;
+}
+.rbg-commentspolicy-card {
+  padding: 18px 20px 16px 20px;
+}
+.rbg-commentspolicy-cards .rbg-commentspolicy-card + .rbg-commentspolicy-card { margin-top: 18px; }
+.rbg-commentspolicy-cards .rbg-commentspolicy-card h2 {
+  font-size: 20px;
+  font-weight: 600;
+  color: #057eb5;
+  margin: 0 0 .55em 0;
+  display: flex;
+  align-items: center;
+  gap: .55em;
+}
+.rbg-commentspolicy-cards .rbg-commentspolicy-card p { margin: 0 0 .8em 0; }
+.rbg-commentspolicy-cards .rbg-commentspolicy-card p:last-child { margin-bottom: 0; }
+.rbg-commentspolicy-cards .rbg-commentspolicy-card ul { padding-left: 1.3em; margin: 0; }
+.rbg-commentspolicy-cards .rbg-commentspolicy-card ul li { margin-bottom: .5em; }
+.rbg-commentspolicy-cards .rbg-commentspolicy-card ul li:last-child { margin-bottom: 0; }
+.rbg-commentspolicy-cards .rbg-commentspolicy-card ul li::marker { color: #057eb5; }
+.rbg-commentspolicy-cards .rbg-icon {
+  width: 22px; height: 22px;
+  color: #057eb5;
+  flex: 0 0 22px;
+}
+.rbg-commentspolicy-cards strong.rbg-keyword { color: #057eb5; }
+/* END */
+</style>
+
+<link rel="unapi-server" type="application/xml" title="unAPI" href="https://catalogo-rbgalicia.xunta.gal/cgi-bin/koha/unapi" />
+<link type="text/css" href="/opac-tmpl/bootstrap/css/rbgalicia_18.1103002037.css" rel="stylesheet">
+<link type="text/css" href="/opac-tmpl/bootstrap/css/jquery-confirm.min_18.1103002037.css" rel="stylesheet">
+<link type="text/css" rel="stylesheet" href="/opac-tmpl/bootstrap/css/jquery.rating_18.1103002037.css">
+<!-- Respond.js brings responsive layout behavior to IE < v.9 -->
+<!--[if lt IE 9]>
+ <script src="/opac-tmpl/bootstrap/lib/respond.min.js"></script>
+<![endif]-->
+<script>
+    function _(s) { return s } // dummy function for gettext
+</script>
+<script src="/opac-tmpl/bootstrap/lib/modernizr.min_18.1103002037.js"></script>
+<script type="text/javascript" src="/opac-tmpl/bootstrap/js/qlees.js"></script>
+<script>
+    window.onpageshow = function(event) {
+        if (event.persisted) {
+            window.location.reload()
+        }
+    };
+</script>
+<link rel="stylesheet" type="text/css" href="/opac-tmpl/lib/vex/css/vex.css" />
+<link rel="stylesheet" type="text/css" href="/opac-tmpl/lib/vex/css/vex-theme-os.css" />
+<link rel="stylesheet" type="text/css" href="/opac-tmpl/lib/vex/css/vex-theme-flat-attack.css" />
+<link rel="stylesheet" href="/opac-tmpl/bootstrap/lib/font-awesome/css/font-awesome.min_18.1103002037.css" type="text/css">
+  
+
+
+
+
+
+ 
+
+
+
+<script>
+    var GB_ROOT_DIR = "/opac-tmpl/bootstrap/lib/greybox/";
+</script>
+<script src="/opac-tmpl/bootstrap/lib/greybox/AJS_18.1103002037.js"></script>
+<script src="/opac-tmpl/bootstrap/lib/greybox/AJS_fx_18.1103002037.js"></script>
+<script src="/opac-tmpl/bootstrap/lib/greybox/gb_scripts_18.1103002037.js"></script>
+<link type="text/css" href="/opac-tmpl/bootstrap/lib/greybox/gb_styles_18.1103002037.css" rel="stylesheet">
+
+ <link type="text/css" href="/opac-tmpl/lib/emoji-picker/css/emoji_18.1103002037.css" rel="stylesheet">
+</head>
+
+
+
+ 
+
+
+ 
+
+
+
+
+ 
+
+<body ID="opac-detail" class="branch-default scrollto" >
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=GTM-MXQMXSV"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'GTM-MXQMXSV');
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div id="password-error-modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="password-error-modal-title" aria-hidden="true">
+ <div class="modal-dialog">
+ <div class="modal-content">
+ <div class="modal-header">
+ <button type="button" class="closebtn" data-dismiss="modal" aria-hidden="true">x</button>
+ <h3 id="password-error-modal-title">Non se puido cambiar o contrasinal</h3>
+ </div>
+ <div class="modal-body">
+ <div id="password-error-modal-body">
+ Requisitos do contrasinal: 
+ <ul>
+ <li><i data-id="password-error-min-length" class="fa fa-check" style="color:green"></i> Mínimo 8 caracteres</li>
+ 
+ <li><i data-id="password-error-one-digit" class="fa fa-check" style="color:green"></i> Ao menos un díxito</li>
+ <li><i data-id="password-error-one-lowercase" class="fa fa-check" style="color:green"></i> Ao menos unha letra minúscula</li>
+ <li><i data-id="password-error-one-uppercase" class="fa fa-check" style="color:green"></i> Ao menos unha letra maiúscula</li>
+ <li><i data-id="password-error-one-symbol" class="fa fa-check" style="color:green"></i> Ao menos un carácter especial .,;:-_+&lt;&gt;=?!#$%&amp;*@()[]</li>
+ 
+ <li><i data-id="password-error-match" class="fa fa-check" style="color:green"></i> Os contrasinais coinciden. </li>
+ </ul>
+  </div>
+ </div>
+ <div class="modal-footer">
+ <button type="button" class="btn btn-default cancel" data-dismiss="modal" id="password-error-modal-ok">Ok</button>
+ </div>
+ </div>
+ </div>
+</div>
+
+
+<div id="password-no-email-modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="password-no-email-modal-title" aria-hidden="true">
+ <div class="modal-dialog">
+ <div class="modal-content">
+ <div class="modal-header">
+ <button type="button" class="closebtn" data-dismiss="modal" aria-hidden="true">x</button>
+ <h3 id="password-no-email-modal-title">Non hai un enderezo electrónico para enviar o contrasinal</h3>
+ </div>
+ <div class="modal-body">
+ <div id="password-no-email-modal-body">
+ Podes crear un novo contrasinal ou asignar un enderezo electrónico para o envío do contrasinal. </div>
+ </div>
+ <div class="modal-footer">
+ <button type="button" class="btn btn-default cancel" data-dismiss="modal" id="password-no-email-modal-ok">Ok</button>
+ </div>
+ </div>
+ </div>
+</div>
+
+
+
+<script>
+const password_caps = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+const password_lower = 'abcdefghijklmnopqrstuvwxyz';
+const password_numbers = '0123456789';
+const password_symbols = '.,;:-_+<>=?!#$%&*@()[]';
+const password_chars = password_caps + password_lower + password_numbers + password_symbols;
+const password_length = 8;
+const strong_password = '1';
+
+
+class PasswordChecker {
+
+    get_random_char(chars) {
+        return chars.charAt(Math.floor(Math.random()*chars.length));
+    }
+    
+    generate_password() {
+        let length = password_length;
+        if ( length < 3 ) length = 3;
+        let password = this.get_random_char(password_caps) + 
+                       this.get_random_char(password_lower) + 
+                       this.get_random_char(password_numbers) + 
+                       this.get_random_char(password_symbols);
+
+        for ( var i = 0 ; i < length - 4; i++){
+            password += this.get_random_char(password_chars);
+        }
+        password = password.split('').sort(function(){return 0.5-Math.random()}).join(''); // shuffle
+        return password;
+    }
+
+    checkPasswordSet(controlname, value) {
+        $('i[data-id="' +  controlname +'"]').each( function (i, element) {
+            let control = $(element);
+            if (value) {
+                control.css('color', 'green'); 
+                control.removeClass('fa-times');
+                control.addClass('fa-check');
+            }
+            else {
+                control.css('color', 'red');
+                control.removeClass('fa-check');
+                control.addClass('fa-times');
+            }
+        });
+    }
+
+    checkPassword(newpassword, newpassword2, password_length = 8, showModal = true) {
+        const has_capital = newpassword.match(/[A-Z]/);
+        const has_lower = newpassword.match(/[a-z]/);
+        const has_number = newpassword.match(/[0-9]/);
+        const has_symbol = [...newpassword].some(c => [...password_symbols].includes(c));
+
+        const password_length_ok = newpassword.length >= password_length;
+        const password_match = newpassword == newpassword2;
+        if (strong_password == '0' ) {
+            this.checkPasswordSet('password-error-min-length', password_length_ok);
+            this.checkPasswordSet('password-error-match', password_match);
+            if (!password_length_ok || !password_match) {
+                if (showModal) $("#password-error-modal").modal("show");
+                return false;
+            }
+            return true;
+        }
+
+        this.checkPasswordSet('password-error-min-length', password_length_ok);
+        this.checkPasswordSet('password-error-one-digit', has_number);
+        this.checkPasswordSet('password-error-one-lowercase', has_lower);
+        this.checkPasswordSet('password-error-one-uppercase', has_capital);
+        this.checkPasswordSet('password-error-one-symbol', has_symbol);
+        this.checkPasswordSet('password-error-match', password_match);
+        if ( !has_capital || !has_lower || !has_number || !has_symbol || !password_length_ok || !password_match ) {
+            if (showModal) $("#password-error-modal").modal("show");
+            return false;
+        }
+        return true;
+    }
+    
+}
+</script>
+
+
+<div id="wrap">
+ <div id="header-region" class="noprint">
+ <div class="navbar navbar-inverse navbar-static-top">
+ <div class="navbar-inner">
+ <div class="container-fluid">
+ <h1 id="logo">
+ <a class="brand" href="/cgi-bin/koha/opac-main.pl">
+  Rede de Bibliotecas de Galicia  </a>
+ </h1>
+ 
+ <div id="cartDetails" class="cart-message">O seu carriño está baleiro.</div>
+ 
+ <ul class="nav">
+ 
+ <li>
+ <a href="#" id="cartmenulink" role="button" title="Agrupa os elementos nos que estas interesado">
+ <i id="carticon" class="fa fa-shopping-cart fa-icon-white"></i> <span class="cartlabel">Carriño</span> <span id="basketcount"></span>
+ </a>
+ </li>
+ 
+ 
+ <li class="divider-vertical"></li>
+ 
+ 
+ <li class="dropdown">
+ <a class="dropdown-toggle" data-toggle="dropdown" href="#" id="listsmenu" role="button" title="Amosar listas"><i class="fa fa-list fa-icon-white"></i> <span class="listslabel">Listas</span> <b class="caret"></b></a>
+ <ul aria-labelledby="listsmenu" role="menu" class="dropdown-menu">
+ 
+ <li role="presentation"><a href="/cgi-bin/koha/opac-shelves.pl?op=list&amp;category=2" tabindex="-1" role="menuitem"><strong>Listas públicas</strong></a></li>
+ 
+ 
+ <li role="presentation"><a href="/cgi-bin/koha/opac-shelves.pl?op=view&amp;shelfnumber=26979&amp;sortfield=title" tabindex="-1" role="menuitem">Biblioteca Lugo: Novidades non ficción decembro2026</a></li>
+ 
+ 
+ 
+ <li role="presentation"><a href="/cgi-bin/koha/opac-shelves.pl?op=view&amp;shelfnumber=26982&amp;sortfield=title" tabindex="-1" role="menuitem">BPV ficción decembro 2026</a></li>
+ 
+ 
+ 
+ <li role="presentation"><a href="/cgi-bin/koha/opac-shelves.pl?op=view&amp;shelfnumber=679&amp;sortfield=dateadded" tabindex="-1" role="menuitem">BPC Miguel González Garcés. Novidades Adultos</a></li>
+ 
+ 
+ 
+ <li role="presentation"><a href="/cgi-bin/koha/opac-shelves.pl?op=view&amp;shelfnumber=26733&amp;sortfield=title" tabindex="-1" role="menuitem">Biblioteca Lugo: Novidades non ficción novembro2026</a></li>
+ 
+ 
+ 
+ <li role="presentation"><a href="/cgi-bin/koha/opac-shelves.pl?op=view&amp;shelfnumber=25700&amp;sortfield=title" tabindex="-1" role="menuitem">Biblioteca Lugo. LGTBIQ+ 2026</a></li>
+ 
+ 
+ 
+ <li role="presentation"><a href="/cgi-bin/koha/opac-shelves.pl?op=view&amp;shelfnumber=27015&amp;sortfield=title" tabindex="-1" role="menuitem">Biblioteca Lugo: Novidades ficción decembro2026	</a></li>
+ 
+ 
+ 
+ <li role="presentation"><a href="/cgi-bin/koha/opac-shelves.pl?op=view&amp;shelfnumber=25814&amp;sortfield=title" tabindex="-1" role="menuitem"> Biblioteca Lugo. Novidades Audivisuais: xullo-agosto 2026</a></li>
+ 
+ 
+ 
+ <li role="presentation"><a href="/cgi-bin/koha/opac-shelves.pl?op=view&amp;shelfnumber=20327&amp;sortfield=title" tabindex="-1" role="menuitem">BACCG_BandaDeseñada</a></li>
+ 
+ 
+ 
+ <li role="presentation"><a href="/cgi-bin/koha/opac-shelves.pl?op=view&amp;shelfnumber=26684&amp;sortfield=title" tabindex="-1" role="menuitem">Biblioteca Lugo. Novidades Audivisuais: novembro - decembro 2026</a></li>
+ 
+ 
+ 
+ <li role="presentation"><a href="/cgi-bin/koha/opac-shelves.pl?op=view&amp;shelfnumber=27019&amp;sortfield=title" tabindex="-1" role="menuitem">Biblioteca Rialeda 2026 Novembro</a></li>
+ 
+ 
+ 
+ <li role="presentation"><a href="/cgi-bin/koha/opac-shelves.pl?op=list&amp;category=2" tabindex="-1" role="menuitem" class="listmenulink">Ver todo</a></li>
+ 
+ 
+ <li class="divider" role="presentation"></li>
+ 
+ <li role="presentation"><a href="/cgi-bin/koha/opac-shelves.pl?op=list&amp;category=1" tabindex="-1" role="menuitem"><strong>As súas listas</strong></a></li>
+ 
+ 
+ <li role="presentation"><a href="/cgi-bin/koha/opac-user.pl" tabindex="-1" class="menu-inactive loginModal-trigger" role="menuitem">Ingrese para crear as súas propias listas</a></li>
+ 
+ 
+ 
+ </ul> <!-- / .dropdown-menu -->
+ </li> <!-- / .dropdown -->
+ 
+ </ul> <!-- / .nav -->
+ <div id="listsDetails"></div>
+ 
+ <a id="user-menu-trigger" class="pull-right" href="#"><i class="fa fa-user fa-icon-white"></i> <span class="caret"></span></a>
+ <div id="members">
+ <ul class="nav pull-right">
+
+ 
+
+<li class="dropdown">
+ <a class="dropdown-toggle" data-toggle="dropdown" href="#" id="langmenu" role="button" title="Cambiar idioma"><i class="fa fa-flag fa-icon-white"></i> <span class="langlabel">Idiomas</span> <b class="caret"></b></a>
+ <ul aria-labelledby="langmenu" role="menu" class="dropdown-menu">
+ 
+ 
+ 
+ 
+ 
+ <li role="presentation"><a href="#" tabindex="-1" class="menu-inactive" role="menuitem">Galego&nbsp;<i class="fa fa-check"></i></a></li>
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ <li role="presentation"><a href="/cgi-bin/koha/opac-changelanguage.pl?language=es-ES"  tabindex="-1" role="menuitem">Castellano</a></li>
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ <li role="presentation"><a href="/cgi-bin/koha/opac-changelanguage.pl?language=en"  tabindex="-1" role="menuitem">English</a></li>
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ </ul> <!-- /# .dropdown-menu -->
+</li> <!-- / .dropdown -->
+
+
+
+ 
+ 
+ 
+ <li><a href="/cgi-bin/koha/opac-user.pl" class="login-link loginModal-trigger" role="button" data-toggle="modal">Ingrese na súa conta</a></li>
+ 
+ 
+ 
+ 
+ 
+ <li><p class="navbar-text"><a class="login-link" href="/cgi-bin/koha/opac-search-history.pl" title="Ver o seu historial de buscas">Historial de busca</a> [<a class="logout clearsh" href="/cgi-bin/koha/opac-search-history.pl?action=delete" title="Eliminar historial de buscas">x</a>]</p></li>
+ <li class="divider-vertical"></li>
+ 
+ 
+ 
+ 
+ </ul>
+ </div> <!-- /members -->
+ 
+ </div> <!-- /container-fluid -->
+ </div> <!-- /navbar-inner -->
+ </div> <!-- /navbar -->
+ <div class="navbar-logo clearfix">
+ <a href="http://rbgalicia.xunta.es" target="_blank" class="a-logo-rbgalicia"></a>
+ <a href="http://www.xunta.es" target="_blank" class="a-logo-xunta"></a>
+ </div>
+
+ 
+ </div> <!-- / header-region -->
+
+ <div class="container-fluid">
+ <div class="row-fluid">
+ <div id="opac-main-search">
+ <div class="span12">
+ 
+ 
+ 
+ <div class="mastheadsearch librarypulldown">
+ 
+ 
+ <form name="searchform" method="get" action="/cgi-bin/koha/opac-search.pl" id="searchform" class="form-inline">
+ <label for="masthead_search"> Busca por  </label>
+
+ <select name="idx" id="masthead_search">
+ 
+ <option value="">Palabra clave</option>
+ 
+ 
+ <option value="ti">Título</option>
+ 
+ 
+ <option value="au">Autor</option>
+ 
+ 
+ <option value="su">Materia</option>
+ 
+ 
+ <option value="nb">ISBN</option>
+ 
+ 
+ <option value="se">Series</option>
+ 
+ 
+ 
+ <option value="callnum">Sinatura topográfica</option>
+ 
+ 
+ </select>
+
+ 
+
+ 
+ 
+ <input class="transl1" id="translControl1" name="q" placeholder="Escriba o termo de busca" title="Escriba o termo de busca" type="text" /><span id="translControl">Na biblioteca</span>
+ 
+
+ 
+ 
+ <div class="input-append">
+ <input type="text" id="branch_group_limit_txt" name="branch_group_limit_txt" value="" class="ui-autocomplete-input" autocomplete="off" placeholder=""/>
+ <input type="hidden" id="select_library" name="branch_group_limit" value="" />
+
+ <button type="submit" id="searchsubmit" class="btn btn-primary">Busca</button>
+ </div>
+ <button type="" id="librarieslist" class="btn btn-primary" onclick="getBranches(); return false;">Bibliotecas do catálogo</button>
+ 
+
+ </form>
+ 
+ </div> <!-- / .mastheadsearch -->
+ 
+
+ <div class="row-fluid">
+ <div id="moresearches">
+ <ul>
+ <li><a href="/cgi-bin/koha/opac-search.pl">Busca avanzada</a></li>
+ 
+ <li><a href="/cgi-bin/koha/opac-browser.pl">Explorar por xerarquía</a></li>
+ 
+ <li><a href="/cgi-bin/koha/opac-showreviews.pl">Comentarios recentes</a></li>
+ <li><a href="/cgi-bin/koha/opac-tags.pl">Nube de etiquetas</a></li>
+ 
+ 
+ 
+ <li><a href="/cgi-bin/koha/opac-suggestions.pl">Suxestións de compra</a></li>
+ 
+ </ul>
+ </div> <!-- /#moresearches -->
+ </div> <!-- /.row-fluid -->
+
+ 
+ </div> <!-- /.span10 -->
+ </div> <!-- /.opac-main-search -->
+ </div> <!-- / .row-fluid -->
+ </div> <!-- /.container-fluid -->
+
+ <!-- Login form hidden by default, used for modal window -->
+ <div id="loginModal" class="modal hide" tabindex="-1" role="dialog" aria-labelledby="modalLoginLabel" aria-hidden="true">
+ <div class="modal-header">
+ <button type="button" class="closebtn" data-dismiss="modal" aria-hidden="true">×</button>
+ <h3 id="modalLoginLabel">Ingrese na súa conta</h3>
+ </div>
+ <form action="/cgi-bin/koha/opac-user.pl" method="post" name="auth" id="modalAuth">
+ <input type="hidden" name="has-search-query" id="has-search-query" value="" />
+ <div class="modal-body">
+ 
+ <input type="hidden" name="koha_login_context" value="opac" />
+ <fieldset class="brief">
+ <label for="muserid">Usuario:</label><input type="text" id="muserid" name="userid" />
+ <label for="mpassword">Contrasinal:</label>
+ <div style="display:flex">
+ <input type="password" id="mpassword" name="password" />
+ 
+ <button data-id="loginpassword-button" style="font-size:1.5em;max-height:50px" title="Mostrar contrasinal" type="button"><i class="fa fa-eye"></i></button>
+
+ 
+ <script defer>
+        document.addEventListener('DOMContentLoaded', () => {
+            var login_password_button = $('button[data-id="loginpassword-button"]');
+            login_password_button.on('click',function(e) {
+                e.preventDefault();
+                const cp = document.getElementById("mpassword");
+
+                if (cp) {
+                    cp.type = cp.type == 'password' ? 'text' : 'password';
+                    $(this).html(cp.type == 'password' ? '<i class="fa fa-eye"></i>' : '<i class="fa fa-eye-slash"></i>');
+                }
+
+            });
+
+        });
+    </script>
+
+ </div>
+ 
+ 
+ 
+ <div id="patronregistration-modal" class="patronregistration">
+ <p>Non ten carné de biblioteca? <a href="https://autorexistro-rbgalicia.xunta.gal/" target="_blank">Solicíteo aquí.</a></p>
+ </div>
+ 
+ <p>Esqueceu o seu contrasinal? <a href="https://rexistrorbg.galiciale.gal/cgi-bin/account-remember.pl" target="_blank">Prema aquí</a></p>
+ </fieldset>
+ </div>
+ <div class="modal-footer">
+ <input class="btn btn-primary" type="submit" value="Ingrese" />
+ </div>
+ </form> <!-- /#auth -->
+ </div> <!-- /#modalAuth -->
+
+
+<div class="main">
+ <ul class="breadcrumb">
+ <li><a href="/cgi-bin/koha/opac-main.pl">Inicio</a> <span class="divider">&rsaquo;</span></li>
+ <li><a href="#"><span>Detalles para: </span>Quijote / Salman Rushdie ; traducción del inglés por Javier Calvo</a></li>
+ </ul>
+
+ <div class="container-fluid">
+ <div class="row-fluid">
+ <div class="span9">
+ <div id="catalogue_detail_biblio" class="maincontent">
+
+ <div id="bookcover">
+ 
+ 
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ <span style="block" title="Quijote" class="9788432236372" id="qlees-thumbnail1"></span><br/><a href="#" target="_blank"><span class="9788432236372" id="qlees-preview1" style="block" title="Vista previa"></span></a>
+ 
+ 
+ 
+ 
+
+ </div><!-- / #bookcover -->
+
+ <abbr class="unapi-id" title="koha:biblionumber:1803751"><!-- unAPI --></abbr>
+ 
+ <span class="Z3988" title="ctx_ver=Z39.88-2004&amp;amp;rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Abook&amp;amp;rft.genre=book&amp;amp;rft.btitle=Quijote&amp;amp;rft.isbn=978-84-322-3637-2&amp;amp;rft.issn=&amp;amp;rft.aulast=&amp;amp;rft.aufirst=&amp;amp;rft.au=Rushdie,+Salman&amp;amp;rft.au=Calvo,+Javier+&amp;amp;rft.pub=:+Seix+Barral&amp;amp;rft.date=,+2020&amp;amp;rft.pages="></span>
+ 
+
+ <div id="views">
+ <span class="view current-view"><span id="Normalview">Vista normal</span></span>
+ <span class="view"><a id="MARCview" href="/cgi-bin/koha/opac-MARCdetail.pl?biblionumber=1803751">Vista MARC</a></span>
+ 
+ </div>
+ 
+ 
+
+<h1 class="title">Quijote / Salman Rushdie ; traducción del inglés por Javier Calvo </h1><h5 class="author">por <a href="/cgi-bin/koha/opac-search.pl?q=an:167108">Rushdie, Salman (1947- )</a><a class="authlink" href="/cgi-bin/koha/opac-authoritiesdetail.pl?authid=167108"><img style="vertical-align:middle" height="15" width="15" src="/opac-tmpl/bootstrap/images/filefind.png"></a>; <a href="/cgi-bin/koha/opac-search.pl?q=an:34580">Calvo, Javier  (1973- )<span class="relatorcode"> [tradutor]</span></a><a class="authlink" href="/cgi-bin/koha/opac-authoritiesdetail.pl?authid=34580"><img style="vertical-align:middle" height="15" width="15" src="/opac-tmpl/bootstrap/images/filefind.png"></a>.</h5><span class="results_summary type"><span class="label">Tipo: </span><img src="/opac-tmpl/lib/famfamfam/BK.png" alt="materialTypeLabel" class="materialtype">Libro</span><span class="results_summary series"><span class="label">Series </span><a href="/cgi-bin/koha/opac-search.pl?q=se,phr:%22Biblioteca%20Formentor%20(Seix%20Barral)%22">Biblioteca Formentor (Seix Barral)</a>: </span><span class="results_summary publisher"><span class="label">Editor: </span><span property="location">Barcelona</span> <a href="/cgi-bin/koha/opac-search.pl?q=pb:%22%20Seix%20Barral%22">: Seix Barral</a> , 2020 </span><span class="results_summary edition"><span class="label">Edición: </span>1ª ed.</span><span class="results_summary description"><span class="label">Descrición: </span>527 p.  ; 23 cm.</span><span class="results_summary isbn"><span class="label">ISBN: </span>978-84-322-3637-2.</span><span class="results_summary subjects"><span class="label">Materia(s): </span><a href="/cgi-bin/koha/opac-search.pl?q=an:400382">Novela de aventuras</a><a class="authlink" href="/cgi-bin/koha/opac-authoritiesdetail.pl?authid=400382"><img style="vertical-align:middle" height="15" width="15" src="/opac-tmpl/bootstrap/images/filefind.png"></a> | <a href="/cgi-bin/koha/opac-search.pl?q=an:400382">Novela de aventuras</a><a class="authlink" href="/cgi-bin/koha/opac-authoritiesdetail.pl?authid=400382"><img style="vertical-align:middle" height="15" width="15" src="/opac-tmpl/bootstrap/images/filefind.png"></a> | <a href="/cgi-bin/koha/opac-search.pl?q=an:400388">Novela fantástica</a><a class="authlink" href="/cgi-bin/koha/opac-authoritiesdetail.pl?authid=400388"><img style="vertical-align:middle" height="15" width="15" src="/opac-tmpl/bootstrap/images/filefind.png"></a> | <a href="/cgi-bin/koha/opac-search.pl?q=an:400388">Novela fantástica</a><a class="authlink" href="/cgi-bin/koha/opac-authoritiesdetail.pl?authid=400388"><img style="vertical-align:middle" height="15" width="15" src="/opac-tmpl/bootstrap/images/filefind.png"></a></span><span class="results_summary summary"><span class="label">Resumo: </span>Inspirado pola obra de Cervantes, Sam DuChamp, un escritor mediocre de thrillers de espías, crea o personaxe de Quixote, un vendedor cortés e pasado de moda que vive obsesionado coa televisión e que está namorado platónicamente dunha estrela da pequena pantalla. Xunto co seu fillo (imaxinario) Sancho, Quixote embárcase nunha aventura a través de Estados Unidos para probar que é merecedor da man da súa doncela, enfrontándose con valor aos perigos dunha época en que calquera cousa pode suceder, desde ciberespías rusos ao racismo e mesmo a ameaza do fin do mundo. Mentres tanto, o seu creador, atravesa a súa propia crise de mediana idade e sente a necesidade de probarse a si mesmo. Do mesmo xeito que Cervantes escribiu Don Quixote para satirizar a cultura do seu tempo, Rushdie embarca ao lector nunha viaxe salvaxe por un país ao bordo do colapso moral e espiritual. E coa maxia á que nos ten afeitos nas súas historias, as vidas de DuChamp e Quixote confúndense nunha procura profundamente humana do amor e nun divertido retrato dunha era na que, efectivamente, realidade e ficción son cada vez máis indistinguibles.</span>
+
+
+
+ 
+
+ <!-- This puts the LTFL reviews in, and if TabbedView is not set, puts the remaining content above the Tabs instead of in them -->
+ 
+
+ <!--This grabs all of the lists a bib record appears in -->
+ 
+
+ 
+ <div class="results_summary tags">
+ 
+ <span class="label">Etiquetas desta biblioteca:</span> <span class="notags">Non hai etiquetas desta biblioteca para este título.</span>
+ 
+ 
+ 
+ <span id="login4tags">
+ 
+ <a class="loginModal-trigger" data-toggle="modal" role="button" href="/cgi-bin/koha/opac-user.pl">Para engadir etiquetas ingrese na súa conta do catálogo.</a>
+ 
+ </span>
+ 
+ 
+ </div>
+ 
+
+ 
+
+ 
+ <form method="post" action="/cgi-bin/koha/opac-ratings.pl">
+ <div class="results_summary ratings">
+
+ 
+ 
+ 
+ 
+ <input class="auto-submit-star" type="radio" name="rating" value="1" disabled="disabled" />
+ 
+ 
+ 
+ <input class="auto-submit-star" type="radio" name="rating" value="2" disabled="disabled" />
+ 
+ 
+ 
+ <input class="auto-submit-star" type="radio" name="rating" value="3" disabled="disabled" />
+ 
+ 
+ 
+ <input class="auto-submit-star" type="radio" name="rating" value="4" disabled="disabled" />
+ 
+ 
+ 
+ <input class="auto-submit-star" type="radio" name="rating" value="5" disabled="disabled" />
+ 
+ 
+
+ <!-- define some hidden vars for ratings -->
+
+ <input  type="hidden" name='biblionumber'  value="1803751" />
+ <input  type="hidden" name='rating_value' id='rating_value' value="" />
+
+ &nbsp; <input name="rate_button" type="submit" value="Valóreme" />&nbsp;
+
+ 
+ <span id="rating_value_text"></span>
+ 
+
+ <span id="rating_text">valoración media: 0.0 (0 votos)</span>
+ </div>
+ </form>
+ 
+
+ 
+
+ 
+
+ 
+
+ </div> <!-- / #catalogue_detail_biblio -->
+
+ <div id="bibliodescriptions" class="toptabs">
+ <ul>
+ 
+ <li id="tab_holdings" class="ui-tabs-active">
+ 
+ <a href="#holdings">Exemplares  ( 13 )</a>
+ </li>
+ 
+ 
+ <li id="tab_descriptions"> <a href="#descriptions">Notas de título</a></li>
+ 
+ 
+ 
+
+ 
+
+ 
+
+ 
+ <li id="tab_comments"><a href="#comments">Comentarios ( 0 )</a></li>
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+ </ul>
+
+ 
+
+
+ <div id="holdings">
+ 
+ 
+ <div>
+ 
+ <form action="/cgi-bin/koha/opac-detail.pl" id="itemsearch" name="itemsearch" method="get">
+ <fieldset>
+ <br />
+ <select name="homebranch" id="homebranch" onchange="selecthomebranch()">
+ 
+ <option value="ALL"  selected="selected" >Todas as bibliotecas</option>
+ </select>
+ <input type="hidden" name="biblionumber" value="1803751">
+ <input type="hidden" name="viewallitems" value="1">
+ </fieldset>
+ </form>
+ </div>
+ 
+ 
+ 
+ 
+
+ 
+ 
+ <table class="table table-bordered table-striped" id="holdingst">
+ <thead>
+ <tr>
+ 
+ <th id="item_home_location" data-colname="item_home_location" class="item_location">Biblioteca de orixe</th>
+ 
+ <th id="item_current_location" data-colname="item_current_location" class="item_location">Localización actual</th>
+ 
+ 
+ <th id="item_callnumber" data-colname="item_callnumber" class="call_no">Sinatura</th>
+ 
+ 
+ 
+ <th id="item_copy" data-colname="item_copy" class="copynumber">Número de volume</th>
+ <th id="item_status" data-colname="item_status" class="status">Dispoñibilidade</th>
+ 
+ <th id="item_datedue" data-colname="item_datedue" class="date_due">Data de vencemento</th>
+ <th id="item_barcode" data-colname="item_barcode" class="barcode">Código de barras</th>
+ 
+ <th id="item_holds" data-colname="item_holds">Reserva de exemplares</th>
+ 
+ 
+ <th id="item_itemdata" data-colname="item_itemdata">Datos do exemplar</th>
+ </tr>
+ </thead>
+ <tbody>
+ 
+ 
+ <tr vocab="http://schema.org/" typeof="Offer">
+ 
+
+ 
+ <td class="location" property="seller">
+ <link property="itemOffered" href="#record" />
+ <link property="businessFunction" href="http://purl.org/goodrelations/v1#LeaseOut">
+ <span class="" title="">
+ 
+ <span>Negreira – Biblioteca Pública Municipal de Negreira</span>
+ 
+ </span>
+ <div class="branch-info-tooltip"></div>
+
+ 
+
+ </td>
+ 
+
+ 
+ <td class="location" property="seller">
+ <link property="itemOffered" href="#record" />
+ <link property="businessFunction" href="http://purl.org/goodrelations/v1#LeaseOut">
+ <span class="" title="">
+ 
+ <span>Negreira – Biblioteca Pública Municipal de Negreira</span>
+ 
+ </span>
+ <div class="branch-info-tooltip"></div>
+
+ 
+ <span class="shelvingloc">Sala xeral</span>
+ 
+ 
+
+ </td>
+ 
+
+ 
+
+ 
+
+ <td class="call_no" property="sku">
+ 
+ N RUS   qui
+ 
+ 
+ </td>
+ 
+ 
+ <td class="copynumber"></td>
+ <td class="status">
+ <link property="availability" href="http://schema.org/InStock" />
+
+
+
+
+
+
+
+
+ 
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+ <span class="item-status available">Dispoñible </span>
+
+</td>
+ 
+ <td class="date_due"><span title=""></span></td>
+ <td class="barcode" property="serialNumber">cbm065000014800</td>
+ 
+ <td class="holds_count">
+   
+ 
+ </td>
+ 
+ 
+ <td class="itemdata">
+ <div id="itemdata">
+ 
+ 
+ 
+ 
+ 
+ </div>
+ </td>
+ </tr>
+ 
+ 
+ <tr vocab="http://schema.org/" typeof="Offer">
+ 
+
+ 
+ <td class="location" property="seller">
+ <link property="itemOffered" href="#record" />
+ <link property="businessFunction" href="http://purl.org/goodrelations/v1#LeaseOut">
+ <span class="" title="">
+ 
+ <span>Carballo – Biblioteca Pública Municipal de Carballo Agra de Campos</span>
+ 
+ </span>
+ <div class="branch-info-tooltip"></div>
+
+ 
+
+ </td>
+ 
+
+ 
+ <td class="location" property="seller">
+ <link property="itemOffered" href="#record" />
+ <link property="businessFunction" href="http://purl.org/goodrelations/v1#LeaseOut">
+ <span class="" title="">
+ 
+ <span>Carballo – Biblioteca Pública Municipal de Carballo Agra de Campos</span>
+ 
+ </span>
+ <div class="branch-info-tooltip"></div>
+
+ 
+ <span class="shelvingloc">1º andar</span>
+ 
+ 
+
+ </td>
+ 
+
+ 
+
+ 
+
+ <td class="call_no" property="sku">
+ 
+ N RUS   qui
+ 
+ 
+ </td>
+ 
+ 
+ <td class="copynumber">1</td>
+ <td class="status">
+ <link property="availability" href="http://schema.org/InStock" />
+
+
+
+
+
+
+
+
+ 
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+ <span class="item-status available">Dispoñible </span>
+
+</td>
+ 
+ <td class="date_due"><span title=""></span></td>
+ <td class="barcode" property="serialNumber">CBM021000039017</td>
+ 
+ <td class="holds_count">
+   
+ 
+ </td>
+ 
+ 
+ <td class="itemdata">
+ <div id="itemdata">
+ 
+ 
+ 
+ 
+ 
+ </div>
+ </td>
+ </tr>
+ 
+ 
+ <tr vocab="http://schema.org/" typeof="Offer">
+ 
+
+ 
+ <td class="location" property="seller">
+ <link property="itemOffered" href="#record" />
+ <link property="businessFunction" href="http://purl.org/goodrelations/v1#LeaseOut">
+ <span class="" title="">
+ 
+ <span>Pontevedra – Biblioteca Pública Antonio Odriozola</span>
+ 
+ </span>
+ <div class="branch-info-tooltip"></div>
+
+ 
+
+ </td>
+ 
+
+ 
+ <td class="location" property="seller">
+ <link property="itemOffered" href="#record" />
+ <link property="businessFunction" href="http://purl.org/goodrelations/v1#LeaseOut">
+ <span class="" title="">
+ 
+ <span>Pontevedra – Biblioteca Pública Antonio Odriozola</span>
+ 
+ </span>
+ <div class="branch-info-tooltip"></div>
+
+ 
+ <span class="shelvingloc">2º andar</span>
+ 
+ 
+
+ </td>
+ 
+
+ 
+
+ 
+
+ <td class="call_no" property="sku">
+ 
+ N RUS qui
+ 
+ 
+ </td>
+ 
+ 
+ <td class="copynumber"></td>
+ <td class="status">
+ <link property="availability" href="http://schema.org/InStock" />
+
+
+
+
+
+
+
+
+ 
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+ <span class="item-status available">Dispoñible </span>
+
+</td>
+ 
+ <td class="date_due"><span title=""></span></td>
+ <td class="barcode" property="serialNumber">bp000020560</td>
+ 
+ <td class="holds_count">
+   
+ 
+ </td>
+ 
+ 
+ <td class="itemdata">
+ <div id="itemdata">
+ 
+ 
+ 
+ 
+ 
+ </div>
+ </td>
+ </tr>
+ 
+ 
+ <tr vocab="http://schema.org/" typeof="Offer">
+ 
+
+ 
+ <td class="location" property="seller">
+ <link property="itemOffered" href="#record" />
+ <link property="businessFunction" href="http://purl.org/goodrelations/v1#LeaseOut">
+ <span class="" title="">
+ 
+ <span>Oleiros – Biblioteca Central Rialeda</span>
+ 
+ </span>
+ <div class="branch-info-tooltip"></div>
+
+ 
+
+ </td>
+ 
+
+ 
+ <td class="location" property="seller">
+ <link property="itemOffered" href="#record" />
+ <link property="businessFunction" href="http://purl.org/goodrelations/v1#LeaseOut">
+ <span class="" title="">
+ 
+ <span>Oleiros – Biblioteca Central Rialeda</span>
+ 
+ </span>
+ <div class="branch-info-tooltip"></div>
+
+ 
+ <span class="shelvingloc">Sala préstamo</span>
+ 
+ 
+
+ </td>
+ 
+
+ 
+
+ 
+
+ <td class="call_no" property="sku">
+ 
+ N RUS   qui
+ 
+ 
+ </td>
+ 
+ 
+ <td class="copynumber"></td>
+ <td class="status">
+ <link property="availability" href="http://schema.org/InStock" />
+
+
+
+
+
+
+
+
+ 
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+ <span class="item-status available">Dispoñible </span>
+
+</td>
+ 
+ <td class="date_due"><span title=""></span></td>
+ <td class="barcode" property="serialNumber">col0000225318</td>
+ 
+ <td class="holds_count">
+   
+ 
+ </td>
+ 
+ 
+ <td class="itemdata">
+ <div id="itemdata">
+ 
+ 
+ 
+ 
+ 
+ </div>
+ </td>
+ </tr>
+ 
+ 
+ <tr vocab="http://schema.org/" typeof="Offer">
+ 
+
+ 
+ <td class="location" property="seller">
+ <link property="itemOffered" href="#record" />
+ <link property="businessFunction" href="http://purl.org/goodrelations/v1#LeaseOut">
+ <span class="" title="">
+ 
+ <span>A Pobra do Caramiñal – Biblioteca Pública Municipal da Pobra do Caramiñal</span>
+ 
+ </span>
+ <div class="branch-info-tooltip"></div>
+
+ 
+
+ </td>
+ 
+
+ 
+ <td class="location" property="seller">
+ <link property="itemOffered" href="#record" />
+ <link property="businessFunction" href="http://purl.org/goodrelations/v1#LeaseOut">
+ <span class="" title="">
+ 
+ <span>A Pobra do Caramiñal – Biblioteca Pública Municipal da Pobra do Caramiñal</span>
+ 
+ </span>
+ <div class="branch-info-tooltip"></div>
+
+ 
+ <span class="shelvingloc">Sala xeral</span>
+ 
+ 
+
+ </td>
+ 
+
+ 
+
+ 
+
+ <td class="call_no" property="sku">
+ 
+ N RUS   qui
+ 
+ 
+ </td>
+ 
+ 
+ <td class="copynumber"></td>
+ <td class="status">
+ <link property="availability" href="http://schema.org/InStock" />
+
+
+
+
+
+
+
+
+ 
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+ <span class="item-status available">Dispoñible </span>
+
+</td>
+ 
+ <td class="date_due"><span title=""></span></td>
+ <td class="barcode" property="serialNumber">CBM081000028830</td>
+ 
+ <td class="holds_count">
+   
+ 
+ </td>
+ 
+ 
+ <td class="itemdata">
+ <div id="itemdata">
+ 
+ 
+ 
+ 
+ 
+ </div>
+ </td>
+ </tr>
+ 
+ 
+ <tr vocab="http://schema.org/" typeof="Offer">
+ 
+
+ 
+ <td class="location" property="seller">
+ <link property="itemOffered" href="#record" />
+ <link property="businessFunction" href="http://purl.org/goodrelations/v1#LeaseOut">
+ <span class="" title="">
+ 
+ <span>Ferrol – Biblioteca Municipal Central</span>
+ 
+ </span>
+ <div class="branch-info-tooltip"></div>
+
+ 
+
+ </td>
+ 
+
+ 
+ <td class="location" property="seller">
+ <link property="itemOffered" href="#record" />
+ <link property="businessFunction" href="http://purl.org/goodrelations/v1#LeaseOut">
+ <span class="" title="">
+ 
+ <span>Ferrol – Biblioteca Municipal Central</span>
+ 
+ </span>
+ <div class="branch-info-tooltip"></div>
+
+ 
+ <span class="shelvingloc">Sala préstamo</span>
+ 
+ 
+
+ </td>
+ 
+
+ 
+
+ 
+
+ <td class="call_no" property="sku">
+ 
+ N RUS qui
+ 
+ 
+ </td>
+ 
+ 
+ <td class="copynumber"></td>
+ <td class="status">
+ <link property="availability" href="http://schema.org/InStock" />
+
+
+
+
+
+
+
+
+ 
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+ <span class="item-status available">Dispoñible </span>
+
+</td>
+ 
+ <td class="date_due"><span title=""></span></td>
+ <td class="barcode" property="serialNumber">BF1000021719</td>
+ 
+ <td class="holds_count">
+   
+ 
+ </td>
+ 
+ 
+ <td class="itemdata">
+ <div id="itemdata">
+ 
+ 
+ 
+ 
+ 
+ </div>
+ </td>
+ </tr>
+ 
+ 
+ <tr vocab="http://schema.org/" typeof="Offer">
+ 
+
+ 
+ <td class="location" property="seller">
+ <link property="itemOffered" href="#record" />
+ <link property="businessFunction" href="http://purl.org/goodrelations/v1#LeaseOut">
+ <span class="" title="">
+ 
+ <span>Vigo – Biblioteca Pública Juan Compañel</span>
+ 
+ </span>
+ <div class="branch-info-tooltip"></div>
+
+ 
+
+ </td>
+ 
+
+ 
+ <td class="location" property="seller">
+ <link property="itemOffered" href="#record" />
+ <link property="businessFunction" href="http://purl.org/goodrelations/v1#LeaseOut">
+ <span class="" title="">
+ 
+ <span>Vigo – Biblioteca Pública Juan Compañel</span>
+ 
+ </span>
+ <div class="branch-info-tooltip"></div>
+
+ 
+ <span class="shelvingloc">Sala préstamo</span>
+ 
+ 
+
+ </td>
+ 
+
+ 
+
+ 
+
+ <td class="call_no" property="sku">
+ 
+ N RUS qui
+ 
+ 
+ </td>
+ 
+ 
+ <td class="copynumber"></td>
+ <td class="status">
+ <link property="availability" href="http://schema.org/InStock" />
+
+
+
+
+
+
+
+
+ 
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+ <span class="item-status available">Dispoñible </span>
+
+</td>
+ 
+ <td class="date_due"><span title=""></span></td>
+ <td class="barcode" property="serialNumber">BV000053400</td>
+ 
+ <td class="holds_count">
+   
+ 
+ </td>
+ 
+ 
+ <td class="itemdata">
+ <div id="itemdata">
+ 
+ 
+ 
+ 
+ 
+ </div>
+ </td>
+ </tr>
+ 
+ 
+ <tr vocab="http://schema.org/" typeof="Offer">
+ 
+
+ 
+ <td class="location" property="seller">
+ <link property="itemOffered" href="#record" />
+ <link property="businessFunction" href="http://purl.org/goodrelations/v1#LeaseOut">
+ <span class="" title="">
+ 
+ <span>O Porriño – Biblioteca Pública Municipal do Porriño</span>
+ 
+ </span>
+ <div class="branch-info-tooltip"></div>
+
+ 
+
+ </td>
+ 
+
+ 
+ <td class="location" property="seller">
+ <link property="itemOffered" href="#record" />
+ <link property="businessFunction" href="http://purl.org/goodrelations/v1#LeaseOut">
+ <span class="" title="">
+ 
+ <span>O Porriño – Biblioteca Pública Municipal do Porriño</span>
+ 
+ </span>
+ <div class="branch-info-tooltip"></div>
+
+ 
+ <span class="shelvingloc">Sala xeral</span>
+ 
+ 
+
+ </td>
+ 
+
+ 
+
+ 
+
+ <td class="call_no" property="sku">
+ 
+ 82-3 RUS   qui
+ 
+ 
+ </td>
+ 
+ 
+ <td class="copynumber"></td>
+ <td class="status">
+ <link property="availability" href="http://schema.org/InStock" />
+
+
+
+
+
+
+
+
+ 
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+ <span class="item-status available">Dispoñible </span>
+
+</td>
+ 
+ <td class="date_due"><span title=""></span></td>
+ <td class="barcode" property="serialNumber">PBM055000040290</td>
+ 
+ <td class="holds_count">
+   
+ 
+ </td>
+ 
+ 
+ <td class="itemdata">
+ <div id="itemdata">
+ 
+ 
+ 
+ 
+ 
+ </div>
+ </td>
+ </tr>
+ 
+ 
+ <tr vocab="http://schema.org/" typeof="Offer">
+ 
+
+ 
+ <td class="location" property="seller">
+ <link property="itemOffered" href="#record" />
+ <link property="businessFunction" href="http://purl.org/goodrelations/v1#LeaseOut">
+ <span class="" title="">
+ 
+ <span>A Coruña – Biblioteca Pública Miguel González Garcés</span>
+ 
+ </span>
+ <div class="branch-info-tooltip"></div>
+
+ 
+
+ </td>
+ 
+
+ 
+ <td class="location" property="seller">
+ <link property="itemOffered" href="#record" />
+ <link property="businessFunction" href="http://purl.org/goodrelations/v1#LeaseOut">
+ <span class="" title="">
+ 
+ <span>A Coruña – Biblioteca Pública Miguel González Garcés</span>
+ 
+ </span>
+ <div class="branch-info-tooltip"></div>
+
+ 
+ <span class="shelvingloc">Sala préstamo</span>
+ 
+ 
+
+ </td>
+ 
+
+ 
+
+ 
+
+ <td class="call_no" property="sku">
+ 
+ N RUSH qui
+ 
+ 
+ </td>
+ 
+ 
+ <td class="copynumber"></td>
+ <td class="status">
+ <link property="availability" href="http://schema.org/InStock" />
+
+
+
+
+
+
+
+
+ 
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+ <span class="item-status available">Dispoñible </span>
+
+</td>
+ 
+ <td class="date_due"><span title=""></span></td>
+ <td class="barcode" property="serialNumber">BC000030640</td>
+ 
+ <td class="holds_count">
+   
+ 
+ </td>
+ 
+ 
+ <td class="itemdata">
+ <div id="itemdata">
+ 
+ 
+ 
+ 
+ 
+ </div>
+ </td>
+ </tr>
+ 
+ 
+ <tr vocab="http://schema.org/" typeof="Offer">
+ 
+
+ 
+ <td class="location" property="seller">
+ <link property="itemOffered" href="#record" />
+ <link property="businessFunction" href="http://purl.org/goodrelations/v1#LeaseOut">
+ <span class="" title="">
+ 
+ <span>Santiago de Compostela – Biblioteca Pública Ánxel Casal</span>
+ 
+ </span>
+ <div class="branch-info-tooltip"></div>
+
+ 
+
+ </td>
+ 
+
+ 
+ <td class="location" property="seller">
+ <link property="itemOffered" href="#record" />
+ <link property="businessFunction" href="http://purl.org/goodrelations/v1#LeaseOut">
+ <span class="" title="">
+ 
+ <span>Santiago de Compostela – Biblioteca Pública Ánxel Casal</span>
+ 
+ </span>
+ <div class="branch-info-tooltip"></div>
+
+ 
+ <span class="shelvingloc">2º andar</span>
+ 
+ 
+
+ </td>
+ 
+
+ 
+
+ 
+
+ <td class="call_no" property="sku">
+ 
+ N RUS qui
+ 
+ 
+ </td>
+ 
+ 
+ <td class="copynumber"></td>
+ <td class="status">
+ <link property="availability" href="http://schema.org/InStock" />
+
+
+
+
+
+
+
+
+ 
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+ <span class="item-status available">Dispoñible </span>
+
+</td>
+ 
+ <td class="date_due"><span title=""></span></td>
+ <td class="barcode" property="serialNumber">BS000033978</td>
+ 
+ <td class="holds_count">
+   
+ 
+ </td>
+ 
+ 
+ <td class="itemdata">
+ <div id="itemdata">
+ 
+ 
+ 
+ 
+ 
+ </div>
+ </td>
+ </tr>
+ 
+ 
+ <tr vocab="http://schema.org/" typeof="Offer">
+ 
+
+ 
+ <td class="location" property="seller">
+ <link property="itemOffered" href="#record" />
+ <link property="businessFunction" href="http://purl.org/goodrelations/v1#LeaseOut">
+ <span class="" title="">
+ 
+ <span>Lugo – Biblioteca Pública de Lugo</span>
+ 
+ </span>
+ <div class="branch-info-tooltip"></div>
+
+ 
+
+ </td>
+ 
+
+ 
+ <td class="location" property="seller">
+ <link property="itemOffered" href="#record" />
+ <link property="businessFunction" href="http://purl.org/goodrelations/v1#LeaseOut">
+ <span class="" title="">
+ 
+ <span>Lugo – Biblioteca Pública de Lugo</span>
+ 
+ </span>
+ <div class="branch-info-tooltip"></div>
+
+ 
+ <span class="shelvingloc">Sala préstamo</span>
+ 
+ 
+
+ </td>
+ 
+
+ 
+
+ 
+
+ <td class="call_no" property="sku">
+ 
+ N RUS qui [aventuras]
+ 
+ 
+ </td>
+ 
+ 
+ <td class="copynumber"></td>
+ <td class="status">
+ <link property="availability" href="http://schema.org/InStock" />
+
+
+
+
+
+
+
+
+ 
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+ <span class="item-status available">Dispoñible </span>
+
+</td>
+ 
+ <td class="date_due"><span title=""></span></td>
+ <td class="barcode" property="serialNumber">BL000025641</td>
+ 
+ <td class="holds_count">
+   
+ 
+ </td>
+ 
+ 
+ <td class="itemdata">
+ <div id="itemdata">
+ 
+ 
+ 
+ 
+ 
+ </div>
+ </td>
+ </tr>
+ 
+ 
+ <tr vocab="http://schema.org/" typeof="Offer">
+ 
+
+ 
+ <td class="location" property="seller">
+ <link property="itemOffered" href="#record" />
+ <link property="businessFunction" href="http://purl.org/goodrelations/v1#LeaseOut">
+ <span class="" title="">
+ 
+ <span>Narón – Biblioteca Pública Municipal de Narón</span>
+ 
+ </span>
+ <div class="branch-info-tooltip"></div>
+
+ 
+
+ </td>
+ 
+
+ 
+ <td class="location" property="seller">
+ <link property="itemOffered" href="#record" />
+ <link property="businessFunction" href="http://purl.org/goodrelations/v1#LeaseOut">
+ <span class="" title="">
+ 
+ <span>Narón – Biblioteca Pública Municipal de Narón</span>
+ 
+ </span>
+ <div class="branch-info-tooltip"></div>
+
+ 
+ <span class="shelvingloc">1º andar</span>
+ 
+ 
+
+ </td>
+ 
+
+ 
+
+ 
+
+ <td class="call_no" property="sku">
+ 
+ N RUS   qui
+ 
+ 
+ </td>
+ 
+ 
+ <td class="copynumber"></td>
+ <td class="status">
+ <link property="availability" href="http://schema.org/OutOfStock" />
+
+
+
+
+
+
+
+
+ 
+ 
+
+
+ 
+ 
+ 
+ <span class="item-status checkedout">Prestado</span>
+ 
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</td>
+ 
+ <td class="date_due"><span title="2026-12-05 23:59:00">05/12/2026</span></td>
+ <td class="barcode" property="serialNumber">CBM063000070191</td>
+ 
+ <td class="holds_count">
+   
+ 
+ </td>
+ 
+ 
+ <td class="itemdata">
+ <div id="itemdata">
+ 
+ 
+ 
+ 
+ 
+ </div>
+ </td>
+ </tr>
+ 
+ 
+ <tr vocab="http://schema.org/" typeof="Offer">
+ 
+
+ 
+ <td class="location" property="seller">
+ <link property="itemOffered" href="#record" />
+ <link property="businessFunction" href="http://purl.org/goodrelations/v1#LeaseOut">
+ <span class="" title="">
+ 
+ <span>Barbadás – Biblioteca Pública Municipal de Barbadás</span>
+ 
+ </span>
+ <div class="branch-info-tooltip"></div>
+
+ 
+
+ </td>
+ 
+
+ 
+ <td class="location" property="seller">
+ <link property="itemOffered" href="#record" />
+ <link property="businessFunction" href="http://purl.org/goodrelations/v1#LeaseOut">
+ <span class="" title="">
+ 
+ <span>Barbadás – Biblioteca Pública Municipal de Barbadás</span>
+ 
+ </span>
+ <div class="branch-info-tooltip"></div>
+
+ 
+ <span class="shelvingloc">Sala préstamo</span>
+ 
+ 
+
+ </td>
+ 
+
+ 
+
+ 
+
+ <td class="call_no" property="sku">
+ 
+ 821.1 RUS/qui
+ 
+ 
+ </td>
+ 
+ 
+ <td class="copynumber">1</td>
+ <td class="status">
+ <link property="availability" href="http://schema.org/InStock" />
+
+
+
+
+
+
+
+
+ 
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+ <span class="item-status available">Dispoñible </span>
+
+</td>
+ 
+ <td class="date_due"><span title=""></span></td>
+ <td class="barcode" property="serialNumber">OBM006000014634</td>
+ 
+ <td class="holds_count">
+   
+ 
+ </td>
+ 
+ 
+ <td class="itemdata">
+ <div id="itemdata">
+ 
+ 
+ 
+ 
+ 
+ </div>
+ </td>
+ </tr>
+ 
+ </tbody>
+ </table>
+
+ 
+ 
+ <div id="bib_holds">
+ 
+ <span>Reservas totais: 0</span>
+ 
+ 
+ </div>
+ 
+ 
+ 
+
+ 
+ 
+
+ <br style="clear:both;" />
+ </div> <!-- / #holdings -->
+
+ 
+
+ 
+ <div id="descriptions">
+ <div class="content_set">
+
+ 
+
+ 
+ <div id="marcnotes">
+ 
+ <p>
+ 
+ Inspirado pola obra de Cervantes, Sam DuChamp, un escritor mediocre de thrillers de espías, crea o personaxe de Quixote, un vendedor cortés e pasado de moda que vive obsesionado coa televisión e que está namorado platónicamente dunha estrela da pequena pantalla. Xunto co seu fillo (imaxinario) Sancho, Quixote embárcase nunha aventura a través de Estados Unidos para probar que é merecedor da man da súa doncela, enfrontándose con valor aos perigos dunha época en que calquera cousa pode suceder, desde ciberespías rusos ao racismo e mesmo a ameaza do fin do mundo. Mentres tanto, o seu creador, atravesa a súa propia crise de mediana idade e sente a necesidade de probarse a si mesmo. Do mesmo xeito que Cervantes escribiu Don Quixote para satirizar a cultura do seu tempo, Rushdie embarca ao lector nunha viaxe salvaxe por un país ao bordo do colapso moral e espiritual. E coa maxia á que nos ten afeitos nas súas historias, as vidas de DuChamp e Quixote confúndense nunha procura profundamente humana do amor e nun divertido retrato dunha era na que, efectivamente, realidade e ficción son cada vez máis indistinguibles.
+ 
+ </p>
+ 
+ <p>
+ 
+ Tít. Orix.: Quichotte
+ 
+ </p>
+ 
+ </div>
+ 
+
+ </div>
+ </div> <!-- / #descriptions -->
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+ <div id="comments">
+ <p>Os comentarios publicaranse en canto os aprobe un bibliotecario. <a href="#" id="btn-comments-modal" data-toggle="modal" data-target="#commentspolicymodal"><i class="fa fa-filter"></i> Consulte os criterios de moderación</a></p>
+ <div id="newcomment"></div>
+ 
+ <p>Non hai comentarios sobre este documento.</p>
+ 
+
+ 
+ <div id="addcomment"><a href="/cgi-bin/koha/opac-user.pl">Ingrese na súa conta</a> para facer un comentario.</div>
+ 
+ </div> <!-- / #comments -->
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+ </div> <!-- / #bibliodescriptions -->
+
+ 
+
+ 
+
+ 
+ 
+
+
+
+ </div> <!-- /.span9 -->
+
+ <div class="span3">
+ <div id="ulactioncontainer">
+
+ 
+ <div class="nav_results">
+ <div class="l_Results" style="display:none;">
+ 
+ <a href="#" id="a_listResults"><i class="fa fa-bars"></i> Navegar resultados</a>
+ 
+ <a href="#" class="close_pagination"><i class="fa fa-remove"></i> Pechar</a>
+ </div>
+ <ul class="pg_menu clearfix">
+ <li class="left_results">
+ 
+ <a href="opac-detail.pl?biblionumber=697722" title="Ver: Quijote / "><i class="fa fa-angle-double-left"></i> Anteriores</a>
+ 
+ </li>
+ 
+ <li class="back_results"><a href="opac-search.pl?idx=ti&amp;q=quijote&amp;branch_group_limit=branch%3ABC&amp;limit=branch%3ABC" title="Volver a lista de resultados da busqueda">Volver a resultados</a></li>
+ <li class="right_results">
+ 
+ <a href="opac-detail.pl?biblionumber=527219" title="Ver: El quijote / ">Seguinte <i class="fa fa-angle-double-right"></i></a>
+ 
+ </li>
+ </ul>
+ 
+ <div class="results-pagination">
+ <div class="nav_pages">
+ <ul id="listResults">
+ 
+ 
+ <li class="li_pag_1">
+ 
+ <a class="a_pag" href="opac-detail.pl?biblionumber=697722&query_desc=" id="a_pag_1" title="Ver rexistro"Quijote / "">1</a></li>
+ 
+ 
+ <li class="li_pag_2 highlight">
+ 
+ <a class="a_pag" href="opac-detail.pl?biblionumber=1803751&query_desc=" id="a_pag_2" title="Ver rexistro""">2</a></li>
+ 
+ 
+ <li class="li_pag_3">
+ 
+ <a class="a_pag" href="opac-detail.pl?biblionumber=527219&query_desc=" id="a_pag_3" title="Ver rexistro"El quijote / "">3</a></li>
+ 
+ 
+ <li class="li_pag_4">
+ 
+ <a class="a_pag" href="opac-detail.pl?biblionumber=492216&query_desc=" id="a_pag_4" title="Ver rexistro"Don Quijote ["">4</a></li>
+ 
+ 
+ <li class="li_pag_5">
+ 
+ <a class="a_pag" href="opac-detail.pl?biblionumber=1427045&query_desc=" id="a_pag_5" title="Ver rexistro"El Quijote"">5</a></li>
+ 
+ 
+ <li class="li_pag_6">
+ 
+ <a class="a_pag" href="opac-detail.pl?biblionumber=2103496&query_desc=" id="a_pag_6" title="Ver rexistro"Quijote  "">6</a></li>
+ 
+ 
+ <li class="li_pag_7">
+ 
+ <a class="a_pag" href="opac-detail.pl?biblionumber=588468&query_desc=" id="a_pag_7" title="Ver rexistro"La concepción romántica del ''Quijote&quot;"">7</a></li>
+ 
+ 
+ <li class="li_pag_8">
+ 
+ <a class="a_pag" href="opac-detail.pl?biblionumber=714068&query_desc=" id="a_pag_8" title="Ver rexistro"Sobre el sentido del &quot;Quijote&quot;"">8</a></li>
+ 
+ 
+ <li class="li_pag_9">
+ 
+ <a class="a_pag" href="opac-detail.pl?biblionumber=2181821&query_desc=" id="a_pag_9" title="Ver rexistro"Don Quijote de la Mancha / "">9</a></li>
+ 
+ 
+ <li class="li_pag_10">
+ 
+ <a class="a_pag" href="opac-detail.pl?biblionumber=1207632&query_desc=" id="a_pag_10" title="Ver rexistro"Guía del lector del &quot;Quijote&quot; /"">10</a></li>
+ 
+ 
+ <li class="li_pag_11">
+ 
+ <a class="a_pag" href="opac-detail.pl?biblionumber=561442&query_desc=" id="a_pag_11" title="Ver rexistro"Guía del lector del Quijote "">11</a></li>
+ 
+ 
+ <li class="li_pag_12">
+ 
+ <a class="a_pag" href="opac-detail.pl?biblionumber=740613&query_desc=" id="a_pag_12" title="Ver rexistro"Viaje alrededor de &quot;El Quijote&quot;"">12</a></li>
+ 
+ 
+ <li class="li_pag_13">
+ 
+ <a class="a_pag" href="opac-detail.pl?biblionumber=898880&query_desc=" id="a_pag_13" title="Ver rexistro"Guía - diccionario del Quijote / "">13</a></li>
+ 
+ 
+ <li class="li_pag_14">
+ 
+ <a class="a_pag" href="opac-detail.pl?biblionumber=595698&query_desc=" id="a_pag_14" title="Ver rexistro"La justicia en &quot;El Quijote&quot;"">14</a></li>
+ 
+ 
+ <li class="li_pag_15">
+ 
+ <a class="a_pag" href="opac-detail.pl?biblionumber=492293&query_desc=" id="a_pag_15" title="Ver rexistro"Don Quijote de la Mancha ["">15</a></li>
+ 
+ 
+ <li class="li_pag_16">
+ 
+ <a class="a_pag" href="opac-detail.pl?biblionumber=1031868&query_desc=" id="a_pag_16" title="Ver rexistro"Don Quijote / "">16</a></li>
+ 
+ 
+ <li class="li_pag_17">
+ 
+ <a class="a_pag" href="opac-detail.pl?biblionumber=2133790&query_desc=" id="a_pag_17" title="Ver rexistro"Maldito querido Quijote"">17</a></li>
+ 
+ 
+ <li class="li_pag_18">
+ 
+ <a class="a_pag" href="opac-detail.pl?biblionumber=1957681&query_desc=" id="a_pag_18" title="Ver rexistro"Cervantes y El &quot;Quijote&quot;"">18</a></li>
+ 
+ </ul>
+ </div>
+ <div class="pagination_list">
+ <ul id="ul_pagination_lists">
+ 
+ 
+ <li id="li_pag_1" title="Ir a detalles"><span class="li_pag_index">1</span><a href="opac-detail.pl?biblionumber=697722&amp;query_desc=">Quijote / </a><br> , por Glass, Bryan Jason Lee.</li>
+ 
+ 
+ 
+ <li class="highlight" id="li_pag_2" title="Ir a detalles"><span class="li_pag_index"><i class="fa fa-arrow-left"></i> 2</span><a href="opac-detail.pl?biblionumber=1803751&amp;query_desc=">Quijote</a><br> , por Rushdie, Salman</li>
+ 
+ 
+ 
+ <li id="li_pag_3" title="Ir a detalles"><span class="li_pag_index">3</span><a href="opac-detail.pl?biblionumber=527219&amp;query_desc=">El quijote / </a><br> , por Nabokov, Vladimir </li>
+ 
+ 
+ 
+ <li id="li_pag_4" title="Ir a detalles"><span class="li_pag_index">4</span><a href="opac-detail.pl?biblionumber=492216&amp;query_desc=">Don Quijote [</a><br> </li>
+ 
+ 
+ 
+ <li id="li_pag_5" title="Ir a detalles"><span class="li_pag_index">5</span><a href="opac-detail.pl?biblionumber=1427045&amp;query_desc=">El Quijote</a><br> </li>
+ 
+ 
+ 
+ <li id="li_pag_6" title="Ir a detalles"><span class="li_pag_index">6</span><a href="opac-detail.pl?biblionumber=2103496&amp;query_desc=">Quijote  </a><br> , por Cervantes Saavedra, Miguel de </li>
+ 
+ 
+ 
+ <li id="li_pag_7" title="Ir a detalles"><span class="li_pag_index">7</span><a href="opac-detail.pl?biblionumber=588468&amp;query_desc=">La concepción romántica del ''Quijote&quot;</a><br> , por Close, A. J.</li>
+ 
+ 
+ 
+ <li id="li_pag_8" title="Ir a detalles"><span class="li_pag_index">8</span><a href="opac-detail.pl?biblionumber=714068&amp;query_desc=">Sobre el sentido del &quot;Quijote&quot;</a><br> , por Valera, Juan </li>
+ 
+ 
+ 
+ <li id="li_pag_9" title="Ir a detalles"><span class="li_pag_index">9</span><a href="opac-detail.pl?biblionumber=2181821&amp;query_desc=">Don Quijote de la Mancha / </a><br> , por Cervantes Saavedra, Miguel de (</li>
+ 
+ 
+ 
+ <li id="li_pag_10" title="Ir a detalles"><span class="li_pag_index">10</span><a href="opac-detail.pl?biblionumber=1207632&amp;query_desc=">Guía del lector del &quot;Quijote&quot; /</a><br> , por Madariaga, Salvador de,</li>
+ 
+ 
+ 
+ <li id="li_pag_11" title="Ir a detalles"><span class="li_pag_index">11</span><a href="opac-detail.pl?biblionumber=561442&amp;query_desc=">Guía del lector del Quijote </a><br> , por Madariaga, Salvador de </li>
+ 
+ 
+ 
+ <li id="li_pag_12" title="Ir a detalles"><span class="li_pag_index">12</span><a href="opac-detail.pl?biblionumber=740613&amp;query_desc=">Viaje alrededor de &quot;El Quijote&quot;</a><br> , por Paso, Fernando del</li>
+ 
+ 
+ 
+ <li id="li_pag_13" title="Ir a detalles"><span class="li_pag_index">13</span><a href="opac-detail.pl?biblionumber=898880&amp;query_desc=">Guía - diccionario del Quijote / </a><br> , por Caballero, Justo.</li>
+ 
+ 
+ 
+ <li id="li_pag_14" title="Ir a detalles"><span class="li_pag_index">14</span><a href="opac-detail.pl?biblionumber=595698&amp;query_desc=">La justicia en &quot;El Quijote&quot;</a><br> , por Prat Westerlindh, Carlos</li>
+ 
+ 
+ 
+ <li id="li_pag_15" title="Ir a detalles"><span class="li_pag_index">15</span><a href="opac-detail.pl?biblionumber=492293&amp;query_desc=">Don Quijote de la Mancha [</a><br> , por Cervantes Saavedra, Miguel de (</li>
+ 
+ 
+ 
+ <li id="li_pag_16" title="Ir a detalles"><span class="li_pag_index">16</span><a href="opac-detail.pl?biblionumber=1031868&amp;query_desc=">Don Quijote / </a><br> , por Davis, Rob.</li>
+ 
+ 
+ 
+ <li id="li_pag_17" title="Ir a detalles"><span class="li_pag_index">17</span><a href="opac-detail.pl?biblionumber=2133790&amp;query_desc=">Maldito querido Quijote</a><br> , por García-Clairac, Santiago</li>
+ 
+ 
+ 
+ <li id="li_pag_18" title="Ir a detalles"><span class="li_pag_index">18</span><a href="opac-detail.pl?biblionumber=1957681&amp;query_desc=">Cervantes y El &quot;Quijote&quot;</a><br> , por Cervantes Saavedra, Miguel de </li>
+ 
+ 
+ </ul>
+ </div>
+ </div>
+ 
+ <div class="pagination_footer">
+ <a href="#" class="close_pagination"><i class="fa fa-remove"></i> Pechar</a>
+ </div>
+ </div>
+ 
+
+ 
+
+<ul id="action">
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+ <li><a class="print-large" href="#">Imprimir</a></li>
+
+ 
+ 
+ 
+
+ 
+ 
+ 
+
+ 
+ 
+ <li><a data-biblionumber="1803751" class="addtocart cart1803751 addrecord" href="#">Engadir ao seu carriño</a> <a style="display:none;" data-biblionumber="1803751" class="cartRemove cartR1803751" href="#">(quitar)</a></li>
+ 
+ 
+
+ 
+
+ 
+ 
+ <li>
+ <div id="export">
+ <div class="dropdown">
+ <a id="format" class="dropdown-toggle" data-toggle="dropdown" href="#">Gardar rexistro <b class="caret"></b></a>
+ <ul class="dropdown-menu pull-right" role="menu" aria-labelledby="format">
+ 
+ 
+ <li>
+ <a role="menuitem" href="/cgi-bin/koha/opac-export.pl?op=export&amp;bib=1803751&amp;format=bibtex">
+ BIBTEX  </a>
+ </li>
+ 
+ 
+ 
+ <li><a role="menuitem" href="#" data-toggle="modal" data-target="#exportModal_">Dublin Core</a></li>
+ 
+ 
+ 
+ <li>
+ <a role="menuitem" href="/cgi-bin/koha/opac-export.pl?op=export&amp;bib=1803751&amp;format=marcxml">
+ MARCXML  </a>
+ </li>
+ 
+ 
+ 
+ <li>
+ <a role="menuitem" href="/cgi-bin/koha/opac-export.pl?op=export&amp;bib=1803751&amp;format=marc8">
+ MARC (non-Unicode/MARC-8)  </a>
+ </li>
+ 
+ 
+ 
+ <li>
+ <a role="menuitem" href="/cgi-bin/koha/opac-export.pl?op=export&amp;bib=1803751&amp;format=utf8">
+ MARC (Unicode/UTF-8)  </a>
+ </li>
+ 
+ 
+ 
+ <li>
+ <a role="menuitem" href="/cgi-bin/koha/opac-export.pl?op=export&amp;bib=1803751&amp;format=marcstd">
+ MARC (Unicode/UTF-8, Standard)  </a>
+ </li>
+ 
+ 
+ 
+ <li>
+ <a role="menuitem" href="/cgi-bin/koha/opac-export.pl?op=export&amp;bib=1803751&amp;format=mods">
+ MODS (XML)  </a>
+ </li>
+ 
+ 
+ 
+ <li>
+ <a role="menuitem" href="/cgi-bin/koha/opac-export.pl?op=export&amp;bib=1803751&amp;format=ris">
+ RIS  </a>
+ </li>
+ 
+ 
+ 
+ <li>
+ <a role="menuitem" href="/cgi-bin/koha/opac-export.pl?op=export&amp;bib=1803751&amp;format=isbd">
+ ISBD  </a>
+ </li>
+ 
+ 
+ </ul>
+ </div>
+ </div>
+ </li>
+ 
+
+ 
+ <li>
+ <div id="moresearches_menu">
+ <div class="dropdown">
+ <a id="furthersearches" class="dropdown-toggle" data-toggle="dropdown" href="#">Máis búsquedas <b class="caret"></b></a>
+ <ul class="dropdown-menu pull-right" role="menu" aria-labelledby="furthersearches">
+ <li><a href="#" class="menu-inactive">Busca para este título en:</a></li>
+ <ul>
+<li><a href="http://worldcat.org/search?q=Quijote" target="_blank">Other Libraries (WorldCat)</a></li>
+<li><a href="https://scholar.google.es/scholar?q=Quijote" target="_blank">Other Databases (Google Scholar)</a></li>
+<li><a href="http://www.bookfinder.com/search/?author=Rushdie, Salman&amp;title=Quijote&amp;st=xl&amp;ac=qr" target="_blank">Online Stores (Bookfinder.com)</a></li>
+<li><a href="http://openlibrary.org/search/?author=(Rushdie, Salman)&amp;title=(Quijote)" target="_blank">Open Library (openlibrary.org)</a></li>
+</ul>
+ </ul>
+ </div>
+ </div>
+ </li>
+ 
+</ul>
+
+<!-- Dublin Core Modal Form -->
+<div class="modal hide" id="exportModal_" tabindex="-1" role="dialog" aria-labelledby="exportLabelexportModal_" aria-hidden="true">
+ <div class="modal-header">
+ <button type="button" class="closebtn" data-dismiss="modal" aria-hidden="true">&times;</button>
+ <h3 class="modal-title" id="exportModalLabel">Exportando a Dublin Core...</h3>
+ </div>
+ <form method="get" action="/cgi-bin/koha/opac-export.pl">
+ <div class="modal-body">
+ <fieldset id="dc_fieldset">
+ <input id="input-simple" type="radio" name="format" value="rdfdc">
+ <label class="label_dc" for="input-simple">DC-RDF simple</label>
+ <br>
+ <input id="input-oai" type="radio" name="format" value="oaidc" checked>
+ <label class="label_dc" for="input-oai">OAI-DC</label>
+ <br>
+ <input id="input-srw" type="radio" name="format" value="srwdc">
+ <label class="label_dc" for="input-srw">SRW-DC</label>
+ <br>
+ <input type="hidden" name="op" value="export">
+ <input type="hidden" name="bib" value="1803751">
+ </fieldset>
+ </div>
+ <div class="modal-footer">
+ <button type="submit" class="btn">Exportar</button>
+ <button class="btn btn-link" data-dismiss="modal" aria-hidden="true">Cancelar</button>
+ </div>
+ </form>
+</div>
+
+
+ 
+
+ 
+
+ 
+ <div id="social_networks" class="clearfix">
+ <span>Compartir</span>
+ <div><a href="http://www.facebook.com/sharer.php?u=https://catalogo-rbgalicia.xunta.gal/cgi-bin/koha/opac-detail.pl?biblionumber=1803751&t=Quijote" id="facebook" title="Compartir en Facebook">Facebook</a></div>
+ <div><a href="http://www.linkedin.com/shareArticle?mini=true&url=https://catalogo-rbgalicia.xunta.gal/cgi-bin/koha/opac-detail.pl?biblionumber=1803751&title=Quijote" id="linkedin" title="Compartir en LinkedIn">Compartir en LinkedIn</a></div>
+ <div><a href="http://www.delicious.com/save?url=https%3A%2F%2Fcatalogo-rbgalicia.xunta.gal%2Fcgi-bin%2Fkoha%2Fopac-detail.pl%3Fbiblionumber%3D1803751&title=Quijote" id="delicious" title="Compartir en Delicious">Compartir en Delicious</a></div>
+ <div><a href="mailto:?subject=Quijote&body=Quijote%20(https://catalogo-rbgalicia.xunta.gal/cgi-bin/koha/opac-detail.pl?biblionumber=1803751)" id="email" title="Compartir por email">Correo electrónico</a></div>
+ <div><a id="twitter" href="https://twitter.com/share" class="twitter-share-button" data-count="none" data-text="Quijote" data-lang="gl">Tweet</a></div>
+ </div>
+ 
+ </div> <!-- / .ulactioncontainer -->
+ </div> <!-- / .span4 -->
+ </div> <!-- / .row-fluid -->
+ <div class="row-fluid">
+ 
+
+ 
+
+ 
+ </div> <!-- / .row-fluid -->
+</div> <!-- / .container-fluid -->
+</div> <!-- / .main -->
+
+
+
+
+ 
+ 
+ <div class="container-fluid footer">
+ <div class="row-fluid">
+ <div class="span12">
+ <div id="opaccredits0" class="noprint">
+ <a href="http://www.xunta.gal/feder" target="_blank"><img src="/opac-tmpl/bootstrap/images/rbgalicia/FEDER_gl.png" title="Fondos Feder Europa" alt="Fondos Feder Europa" class="logoFeder" /></a>
+ </div>
+ </div>
+ </div>
+ <div class="row-fluid">
+ <div class="span12">
+ <div id="opaccredits" class="noprint">
+ <div class="span2 logo-xunta-pie">
+    <a href="http://www.xunta.gal" class="xunta" title="Xunta de Galicia" target="_blank">
+        <img src="/opac-tmpl/bootstrap/images/rbgalicia/Xunta-Logo-Negativo.svg" alt="Xunta de Galicia">
+    </a>
+</div>
+
+<div class="span8 info-pie">
+    <div>Xunta de Galicia. Información mantida e publicada na internet pola Axencia para a Modernización Tecnolóxica de Galicia</div>
+    <ul>
+    <li><a href="http://www.xunta.es/oficina-de-rexistro-e-informacion/presentacion" title="Oficina de rexistro e información" target="_blank">Oficina de Rexistro e Información</a></li>
+    <li><a href="http://www.xunta.gal/suxestions-e-queixas" title="Suxestións e queixas">Suxestións e queixas</a></li>
+    <!--<li><a href="http://rbgalicia.xunta.gal/gl/aviso-legal" title="Aviso Legal" target="_blank">Aviso Legal</a></li>-->
+    <li><a href="http://www.xunta.gal/envio-de-consulta-ou-comentario" title="Atendémolo/a" target="_blank">Atendémolo/a</a></li>
+    </ul>
+</div>
+
+<div class="span2 logo-galicia">
+    <a href="http://www.turismo.gal" class="galicia" title="Turismo de Galicia" target="_blank">
+        <img src="/opac-tmpl/bootstrap/images/rbgalicia/galicia.png" alt="Turismo de Galicia">
+    </a>
+</div>
+ </div>
+ </div>
+ </div>
+ </div>
+ 
+
+ 
+ <div class="container-fluid footer2">
+ <div class="row-fluid">
+ <div class="span12">
+ <div id="koha_url" class="clearfix noprint">
+ <p>Coa tecnoloxía 
+ <a class="koha_url" rel="nofollow" href="http://koha-community.org">Koha</a>
+ </p>
+ </div>
+ </div> <!-- /.span12 -->
+ </div> <!-- /.row-fluid -->
+ </div> <!-- /.container-fluid -->
+ 
+
+</div> <!-- / #wrap in masthead.inc -->
+
+
+
+<div class="modal fade large" id="commentspolicymodal" tabindex="-1" role="dialog">
+ <div class="modal-dialog" role="document">
+ <div class="modal-content">
+ <div class="modal-body">
+ <div class="rbg-commentspolicy-cards">
+
+ <div class="rbg-commentspolicy-card">
+ <h2>
+ <svg class="rbg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+ <path d="M21 12a8 8 0 0 1-11.6 7.13L3 20l1-4.4A8 8 0 1 1 21 12z"></path>
+ </svg>
+ <span>Comentarios</span>
+ </h2>
+ <p>Deben ser claros, concisos e cinguirse ao contido da obra. Os criterios para rexeitar os comentarios son os seguintes:</p>
+ <ul>
+ <li>Non axustarse á finalidade dese espazo por incluír publicidade, comentarios ou consultas sobre a biblioteca ou os seus servizos, así como calquera outro contido non relacionado coa obra.</li>
+ <li>Non respectar a dignidade das persoas e o principio de non discriminación con contidos racistas, xenófobos, homófobos, sexistas etc.</li>
+ <li>Non respectar as normas básicas de convivencia ao empregar un ton irrespectuoso cos demais, linguaxe insultante, obsceno, ameazante ou que incite á violencia.</li>
+ <li>Conter datos persoais.</li>
+ </ul>
+ </div>
+
+ <div class="rbg-commentspolicy-card">
+ <h2>
+ <svg class="rbg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+ <path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"></path>
+ <circle cx="7.5" cy="7.5" r="1.3" fill="currentColor" stroke="none"></circle>
+ </svg>
+ <span>Etiquetas</span>
+ </h2>
+ <p>Os criterios para rexeitalas son os mesmos que para os comentarios. No caso das etiquetas, por ser máis concisas e empregarse para agrupalas cos termos introducidos por outras persoas, tamén se rexeitarán <strong class="rbg-keyword">as escritas incorrectamente</strong> (erros ortográficos e palabras inexistentes).</p>
+ </div>
+
+ </div>
+ </div>
+ <div class="modal-footer">
+ <button type="button" class="btn btn-secondary" data-dismiss="modal">Pechar</button>
+ </div>
+ </div>
+ </div>
+</div>
+
+<!-- JavaScript includes -->
+<script src="/opac-tmpl/bootstrap/lib/jquery/jquery_18.1103002037.js"></script>
+<script src="/opac-tmpl/bootstrap/lib/jquery/jquery-ui_18.1103002037.js"></script>
+<script>
+// Resolve name collision between jQuery UI and Twitter Bootstrap
+$.widget.bridge('uitooltip', $.ui.tooltip);
+</script>
+<script src="/opac-tmpl/bootstrap/lib/bootstrap/js/bootstrap.min_18.1103002037.js"></script>
+<script src="/opac-tmpl/bootstrap/lib/fontfaceobserver.min_18.1103002037.js"></script>
+<script src="/opac-tmpl/bootstrap/js/global_18.1103002037.js"></script>
+<script src="/opac-tmpl/bootstrap/lib/jquery/plugins/jquery-confirm.min_18.1103002037.js"></script>
+<script type="text/javascript" src="/opac-tmpl/bootstrap/js/search.js"></script>
+<script>
+    Modernizr.load([
+        // Test need for polyfill
+        {
+            test: window.matchMedia,
+            nope: "/opac-tmpl/bootstrap/lib/media.match.min_18.1103002037.js"
+        },
+        // and then load enquire
+        "/opac-tmpl/bootstrap/lib/enquire.min_18.1103002037.js",
+        "/opac-tmpl/bootstrap/js/script_18.1103002037.js",
+    ]);
+    $(document).ready(function() {
+        var query_xlate = {
+            "kw": _("Palabra clave"),
+            "su": _("Materia"),
+            "su,phr": _("Frase exacta en Materia"),
+            "su-br": _("Materia e termos xenéricos"),
+            "su-na": _("Materia e termos específicos"),
+            "su-rl": _("Materia e termos relacionados"),
+            "ti": _("Título"),
+            "ti,phr": _("Frase exacta en Título"),
+            "se": _("Series"),
+            "se,wrdl": _("Título da serie"),
+            "callnum": _("Sinatura topográfica"),
+            "location": _("Localización en andel"),
+            "au": _("Autor"),
+            "au,phr": _("Autor como frase"),
+            "cpn": _("Nome corporativo"),
+            "cfn": _("Nome de conferencia"),
+            "cfn,phr": _("Frase exacta en Nome de conferencia"),
+            "pn": _("Nome persoal"),
+            "pn,phr": _("Frase exacta en Nome persoal"),
+            "nt": _("Notas/Comentarios"),
+            "curriculum": _("Currículo"),
+            "pb": _("Editor"),
+            "pl": _("Localización de editor"),
+            "sn": _("Número estándar"),
+            "nb": _("ISBN"),
+            "ns": _("ISSN"),
+            "bc": _("Código de barras"),
+            "phr": _("frase"),
+            "branch": _("Biblioteca")
+        };
+        var limit_xlate = {
+            "mc-itype": _("Tipo"),
+            "ln": _("Idioma"),
+            "branch": _("Biblioteca"),
+            "aud": _("Audiencia"),
+            "l-format": _("Formato"),
+            "ctype": _("Tipo de ficheiro"),
+            "yr": _("Ano")
+        };
+        var limit_qualifier_xlate = {
+            "wrdl": "",
+            "phr": "",
+            "rtrn": "",
+            "st-numeric": "",
+            "ge=": ">=",
+            "le=": "<="
+        };
+        //KOHA.Search.init(query_xlate, limit_xlate, limit_qualifier_xlate);
+
+        //KOHA.Search.search_set_select('select[name="idx"]');
+    });
+
+    // Fix for datepicker in a modal
+    $.fn.modal.Constructor.prototype.enforceFocus = function () {};
+</script>
+
+
+<script src="/opac-tmpl/lib/emoji-picker/js/config_18.1103002037.js"></script>
+<script src="/opac-tmpl/lib/emoji-picker/js/util_18.1103002037.js"></script>
+<script src="/opac-tmpl/lib/emoji-picker/js/jquery.emojiarea_18.1103002037.js"></script>
+<script src="/opac-tmpl/lib/emoji-picker/js/emoji-picker_18.1103002037.js"></script>
+
+<script>
+    //<![CDATA[
+    var MSG_CONFIRM_AGAIN = _("Advertencia: Non pode desfacerse. Por favor confirmar novamente")
+    var MSG_DELETE_SEARCH_HISTORY = _("Está seguro de querer eliminar o seu historial de buscas?");
+    var MSG_NO_SUGGESTION_SELECTED = _("Non se seleccionou ningunha proposta");
+    var MSG_SEARCHING = _("Buscando %s...");
+    var MSG_ERROR_SEARCHING_COLLECTION = _("Erro na busca da colección %s");
+    var MSG_NO_RESULTS_FOUND_IN_COLLECTION = _("Non se atoparon resultados na colección %s");
+    var MSG_RESULTS_FOUND_IN_COLLECTION = _("%s resultados atopados na colección %s");
+    var MSG_BY = _("por");
+    var MSG_TYPE = _("Tipo");
+    var MSG_NEXT = _("Seguinte");
+    var MSG_PREVIOUS = _("Anteriores");
+    var MSG_CHECKOUTS = _("Préstamos");
+    var MSG_NO_CHECKOUTS = _("Non hai préstamos");
+    var MSG_CHECK_OUT = _("Prestado");
+    var MSG_CHECK_OUT_CONFIRM = _("Está seguro de querer prestar este exemplar?");
+    var MSG_CHECKED_OUT_UNTIL = _("Prestado ata (%s)");
+    var MSG_CHECK_IN = _("Devolver exemplar");
+    var MSG_CHECK_IN_CONFIRM = _("Está seguro de querer devolver este exemplar?");
+    var MSG_NO_CHECKOUTS = _("Non hai préstamos");
+    var MSG_DOWNLOAD = _("Descargar");
+    var MSG_HOLDS = _("Reservas");
+    var MSG_NO_HOLDS = _("Non hai reservas");
+    var MSG_PLACE_HOLD = _("Facer reserva");
+    var MSG_CANCEL_HOLD = _("Cancelar");
+    var MSG_CANCEL_HOLD_CONFIRM = _("Está seguro de querer cancelar esta reserva?");
+    
+    
+        var MSG_FORMAT_m = "Arquivos de ordenador";
+    
+        var MSG_FORMAT_aa = "Artigos, capítulos etc.";
+    
+        var MSG_FORMAT_g = "Audiovisual";
+    
+        var MSG_FORMAT_ab = "Capítulo";
+    
+        var MSG_FORMAT_k = "Carteis, fotografías etc.";
+    
+        var MSG_FORMAT_o = "Kit";
+    
+        var MSG_FORMAT_am = "Libros";
+    
+        var MSG_FORMAT_t = "Manuscritos";
+    
+        var MSG_FORMAT_e = "Mapas";
+    
+        var MSG_FORMAT_p = "Material mixto";
+    
+        var MSG_FORMAT_c = "Música";
+    
+        var MSG_FORMAT_r = "Obxectos tridimensionais";
+    
+        var MSG_FORMAT_as = "Revistas";
+    
+        var MSG_FORMAT_i = "Sonoro non musical";
+    
+    
+        var MSG_AUDIENCE_d = "Adolescente (14-17)";
+    
+        var MSG_AUDIENCE_e = "Adulto";
+    
+        var MSG_AUDIENCE_f = "Especializado";
+    
+        var MSG_AUDIENCE_c = "Pre-adolescente (9-13)";
+    
+        var MSG_AUDIENCE_a = "Preescolar (0-5)";
+    
+        var MSG_AUDIENCE_b = "Primaria (6-8)";
+    
+        var MSG_AUDIENCE_g = "Xeral";
+    
+        var MSG_AUDIENCE_j = "Xuvenil  (0-15)";
+    
+    
+        var MSG_LANGUAGE_abk = "Abkhaz";
+    
+        var MSG_LANGUAGE_akk = "Acadio";
+    
+        var MSG_LANGUAGE_aze = "Acerbaixano";
+    
+        var MSG_LANGUAGE_ace = "Achinese";
+    
+        var MSG_LANGUAGE_ach = "Acoli";
+    
+        var MSG_LANGUAGE_ada = "Adangme";
+    
+        var MSG_LANGUAGE_ady = "Adygei";
+    
+        var MSG_LANGUAGE_aar = "Afar";
+    
+        var MSG_LANGUAGE_afh = "Afrihili (Artificial language)";
+    
+        var MSG_LANGUAGE_afr = "Afrikáner";
+    
+        var MSG_LANGUAGE_afa = "Afroasiático (Outros)";
+    
+        var MSG_LANGUAGE_aym = "Aimará";
+    
+        var MSG_LANGUAGE_ain = "Ainu";
+    
+        var MSG_LANGUAGE_aka = "Akan";
+    
+        var MSG_LANGUAGE_alb = "Albanés";
+    
+        var MSG_LANGUAGE_ger = "Alemán";
+    
+        var MSG_LANGUAGE_goh = "Alemán antigo (ca. 750-1050)";
+    
+        var MSG_LANGUAGE_gmh = "Alemán medio (ca. 1050-1500)";
+    
+        var MSG_LANGUAGE_gsw = "Alemán suízo";
+    
+        var MSG_LANGUAGE_ale = "Aleut";
+    
+        var MSG_LANGUAGE_alg = "Algonquín (Outros)";
+    
+        var MSG_LANGUAGE_alt = "Altai";
+    
+        var MSG_LANGUAGE_tut = "Altaic (Other)";
+    
+        var MSG_LANGUAGE_ajm = "Alxamía";
+    
+        var MSG_LANGUAGE_amh = "Amárico";
+    
+        var MSG_LANGUAGE_anp = "Angika";
+    
+        var MSG_LANGUAGE_ara = "Arábe";
+    
+        var MSG_LANGUAGE_arg = "Aragonés";
+    
+        var MSG_LANGUAGE_arc = "Arameo";
+    
+        var MSG_LANGUAGE_sam = "Arameo samaritano";
+    
+        var MSG_LANGUAGE_arp = "Arapaho";
+    
+        var MSG_LANGUAGE_arw = "Arawak";
+    
+        var MSG_LANGUAGE_arm = "Armenio";
+    
+        var MSG_LANGUAGE_rup = "Aromanian";
+    
+        var MSG_LANGUAGE_art = "Artificial (Outros)";
+    
+        var MSG_LANGUAGE_asm = "Assamese";
+    
+        var MSG_LANGUAGE_ast = "Asturiano";
+    
+        var MSG_LANGUAGE_ath = "Athapascan (Other)";
+    
+        var MSG_LANGUAGE_aus = "Australiano";
+    
+        var MSG_LANGUAGE_map = "Austronesian (Other)";
+    
+        var MSG_LANGUAGE_ava = "Avaric";
+    
+        var MSG_LANGUAGE_ave = "Avestan";
+    
+        var MSG_LANGUAGE_awa = "Awadhi";
+    
+        var MSG_LANGUAGE_nds = "Baixo alemán";
+    
+        var MSG_LANGUAGE_ban = "Balinés";
+    
+        var MSG_LANGUAGE_bat = "Báltico (Outros)";
+    
+        var MSG_LANGUAGE_bal = "Baluchi";
+    
+        var MSG_LANGUAGE_bam = "Bambara";
+    
+        var MSG_LANGUAGE_bai = "Bamileke languages";
+    
+        var MSG_LANGUAGE_bad = "Banda languages";
+    
+        var MSG_LANGUAGE_bnt = "Bantu (Other)";
+    
+        var MSG_LANGUAGE_bas = "Basa";
+    
+        var MSG_LANGUAGE_bak = "Bashkir";
+    
+        var MSG_LANGUAGE_btk = "Batak";
+    
+        var MSG_LANGUAGE_bej = "Beja";
+    
+        var MSG_LANGUAGE_bem = "Bemba";
+    
+        var MSG_LANGUAGE_ben = "Bengalí";
+    
+        var MSG_LANGUAGE_ber = "Bérber (Outros)";
+    
+        var MSG_LANGUAGE_bho = "Bhojpuri";
+    
+        var MSG_LANGUAGE_bel = "Bielorruso";
+    
+        var MSG_LANGUAGE_bih = "Bihari (Other)";
+    
+        var MSG_LANGUAGE_bik = "Bikol";
+    
+        var MSG_LANGUAGE_byn = "Bilin";
+    
+        var MSG_LANGUAGE_bur = "Birmano";
+    
+        var MSG_LANGUAGE_bis = "Bislama";
+    
+        var MSG_LANGUAGE_zbl = "Blissymbolics";
+    
+        var MSG_LANGUAGE_bos = "Bosnio";
+    
+        var MSG_LANGUAGE_bra = "Braj";
+    
+        var MSG_LANGUAGE_bre = "Bretón";
+    
+        var MSG_LANGUAGE_bug = "Bugis";
+    
+        var MSG_LANGUAGE_bul = "Búlgaro";
+    
+        var MSG_LANGUAGE_bua = "Buriat";
+    
+        var MSG_LANGUAGE_cad = "Caddo";
+    
+        var MSG_LANGUAGE_car = "Carib";
+    
+        var MSG_LANGUAGE_spa = "Castelán";
+    
+        var MSG_LANGUAGE_cat = "Catalán";
+    
+        var MSG_LANGUAGE_cau = "Caucásico (Outros)";
+    
+        var MSG_LANGUAGE_kas = "Caxemira";
+    
+        var MSG_LANGUAGE_ceb = "Cebuano";
+    
+        var MSG_LANGUAGE_cel = "Celta (Outros)";
+    
+        var MSG_LANGUAGE_chg = "Chagatai";
+    
+        var MSG_LANGUAGE_cmc = "Chamic languages";
+    
+        var MSG_LANGUAGE_cha = "Chamorro";
+    
+        var MSG_LANGUAGE_che = "Checheno";
+    
+        var MSG_LANGUAGE_cze = "Checo";
+    
+        var MSG_LANGUAGE_chr = "Cheroqui";
+    
+        var MSG_LANGUAGE_chy = "Cheyene";
+    
+        var MSG_LANGUAGE_chb = "Chibcha";
+    
+        var MSG_LANGUAGE_chi = "Chinés";
+    
+        var MSG_LANGUAGE_chn = "Chinook jargon";
+    
+        var MSG_LANGUAGE_chp = "Chipewyan";
+    
+        var MSG_LANGUAGE_cho = "Choctaw";
+    
+        var MSG_LANGUAGE_chu = "Church Slavic";
+    
+        var MSG_LANGUAGE_chk = "Chuukese";
+    
+        var MSG_LANGUAGE_chv = "Chuvash";
+    
+        var MSG_LANGUAGE_cop = "Copto";
+    
+        var MSG_LANGUAGE_kor = "Coreano";
+    
+        var MSG_LANGUAGE_cor = "Cornish";
+    
+        var MSG_LANGUAGE_cos = "Corso";
+    
+        var MSG_LANGUAGE_cre = "Cree";
+    
+        var MSG_LANGUAGE_mus = "Creek";
+    
+        var MSG_LANGUAGE_hat = "Crioulo francés haitiano";
+    
+        var MSG_LANGUAGE_crp = "Crioulos e Pidgins (Outros)";
+    
+        var MSG_LANGUAGE_cpf = "Crioulos e Pidgins baseados no francés (Outros)";
+    
+        var MSG_LANGUAGE_cpe = "Crioulos e Pidgins baseados no inglés (Outros)";
+    
+        var MSG_LANGUAGE_cpp = "Crioulos e Pidgins baseados no portugués (Outros)";
+    
+        var MSG_LANGUAGE_hrv = "Croata";
+    
+        var MSG_LANGUAGE_scr = "Croata";
+    
+        var MSG_LANGUAGE_cus = "Cushitic (Other)";
+    
+        var MSG_LANGUAGE_dak = "Dakota";
+    
+        var MSG_LANGUAGE_dar = "Dargwa";
+    
+        var MSG_LANGUAGE_day = "Dayak";
+    
+        var MSG_LANGUAGE_del = "Delaware";
+    
+        var MSG_LANGUAGE_dan = "Dinamarqués";
+    
+        var MSG_LANGUAGE_din = "Dinka";
+    
+        var MSG_LANGUAGE_div = "Divehi";
+    
+        var MSG_LANGUAGE_doi = "Dogri";
+    
+        var MSG_LANGUAGE_dgr = "Dogrib";
+    
+        var MSG_LANGUAGE_dra = "Dravidian (Other)";
+    
+        var MSG_LANGUAGE_dua = "Duala";
+    
+        var MSG_LANGUAGE_dyu = "Dyula";
+    
+        var MSG_LANGUAGE_dzo = "Dzongkha";
+    
+        var MSG_LANGUAGE_bin = "Edo";
+    
+        var MSG_LANGUAGE_efi = "Efik";
+    
+        var MSG_LANGUAGE_eka = "Ekajuk";
+    
+        var MSG_LANGUAGE_elx = "Elamite";
+    
+        var MSG_LANGUAGE_myv = "Erzya";
+    
+        var MSG_LANGUAGE_sco = "Escocés ";
+    
+        var MSG_LANGUAGE_gla = "Escocés gaélico";
+    
+        var MSG_LANGUAGE_gae = "Escocés gaélico";
+    
+        var MSG_LANGUAGE_sla = "Eslavo (Outros)";
+    
+        var MSG_LANGUAGE_slo = "Eslovaco";
+    
+        var MSG_LANGUAGE_slv = "Esloveno";
+    
+        var MSG_LANGUAGE_epo = "Esperanto";
+    
+        var MSG_LANGUAGE_esp = "Esperanto";
+    
+        var MSG_LANGUAGE_est = "Estonio";
+    
+        var MSG_LANGUAGE_gez = "Etíope";
+    
+        var MSG_LANGUAGE_eth = "Etíope";
+    
+        var MSG_LANGUAGE_baq = "Éuscaro";
+    
+        var MSG_LANGUAGE_ewe = "Ewe";
+    
+        var MSG_LANGUAGE_ewo = "Ewondo";
+    
+        var MSG_LANGUAGE_egy = "Exipcio";
+    
+        var MSG_LANGUAGE_fat = "Fanti";
+    
+        var MSG_LANGUAGE_fao = "Faroese";
+    
+        var MSG_LANGUAGE_far = "Faroese";
+    
+        var MSG_LANGUAGE_phn = "Fenicio";
+    
+        var MSG_LANGUAGE_fij = "Fijian";
+    
+        var MSG_LANGUAGE_fil = "Filipino";
+    
+        var MSG_LANGUAGE_phi = "Filipino (Outros)";
+    
+        var MSG_LANGUAGE_fin = "Finés";
+    
+        var MSG_LANGUAGE_fiu = "Finno-Ugrian (Other)";
+    
+        var MSG_LANGUAGE_fon = "Fon";
+    
+        var MSG_LANGUAGE_fre = "Francés";
+    
+        var MSG_LANGUAGE_fro = "Francés antigo (ca. 842-1300)";
+    
+        var MSG_LANGUAGE_frm = "Francés medio (ca. 1300-1600)";
+    
+        var MSG_LANGUAGE_fry = "Frisón";
+    
+        var MSG_LANGUAGE_fri = "Frisón";
+    
+        var MSG_LANGUAGE_frs = "Frisón do Leste";
+    
+        var MSG_LANGUAGE_frr = "Frisón do Norte";
+    
+        var MSG_LANGUAGE_fur = "Friulian";
+    
+        var MSG_LANGUAGE_ful = "Fula";
+    
+        var MSG_LANGUAGE_gaa = "Gã";
+    
+        var MSG_LANGUAGE_gag = "Galego";
+    
+        var MSG_LANGUAGE_glg = "Galego";
+    
+        var MSG_LANGUAGE_wel = "Galés";
+    
+        var MSG_LANGUAGE_lug = "Ganda";
+    
+        var MSG_LANGUAGE_gay = "Gayo";
+    
+        var MSG_LANGUAGE_gba = "Gbaya";
+    
+        var MSG_LANGUAGE_gil = "Gilbertese";
+    
+        var MSG_LANGUAGE_gon = "Gondi";
+    
+        var MSG_LANGUAGE_gor = "Gorontalo";
+    
+        var MSG_LANGUAGE_got = "Gótico";
+    
+        var MSG_LANGUAGE_grb = "Grebo";
+    
+        var MSG_LANGUAGE_grc = "Grego antigo (ata 1453)";
+    
+        var MSG_LANGUAGE_gre = "Grego moderno (1453- )";
+    
+        var MSG_LANGUAGE_grn = "Guaraní";
+    
+        var MSG_LANGUAGE_gua = "Guaraní";
+    
+        var MSG_LANGUAGE_guj = "Gujarati";
+    
+        var MSG_LANGUAGE_gwi = "Gwichin";
+    
+        var MSG_LANGUAGE_hai = "Haida";
+    
+        var MSG_LANGUAGE_hau = "Hausa";
+    
+        var MSG_LANGUAGE_haw = "Hawaiano";
+    
+        var MSG_LANGUAGE_heb = "Hebreo";
+    
+        var MSG_LANGUAGE_her = "Herero";
+    
+        var MSG_LANGUAGE_hil = "Hiligaynon";
+    
+        var MSG_LANGUAGE_hin = "Hindi";
+    
+        var MSG_LANGUAGE_hmo = "Hiri Motu";
+    
+        var MSG_LANGUAGE_hit = "Hittite";
+    
+        var MSG_LANGUAGE_hmn = "Hmong";
+    
+        var MSG_LANGUAGE_dut = "Holandés";
+    
+        var MSG_LANGUAGE_dum = "Holandés medio (ca. 1050-1350)";
+    
+        var MSG_LANGUAGE_hun = "Húngaro";
+    
+        var MSG_LANGUAGE_hup = "Hupa";
+    
+        var MSG_LANGUAGE_iba = "Iban";
+    
+        var MSG_LANGUAGE_ido = "Ido";
+    
+        var MSG_LANGUAGE_ibo = "Igbo";
+    
+        var MSG_LANGUAGE_ijo = "Ijo";
+    
+        var MSG_LANGUAGE_ilo = "Iloko";
+    
+        var MSG_LANGUAGE_smn = "Inari Sami";
+    
+        var MSG_LANGUAGE_und = "Indeterminado";
+    
+        var MSG_LANGUAGE_inc = "Índico (Outros)";
+    
+        var MSG_LANGUAGE_cai = "Indio centroamericano  (Outros)";
+    
+        var MSG_LANGUAGE_nai = "Indio norteamericano (Outros)";
+    
+        var MSG_LANGUAGE_sai = "Indio suramericano (Outros)";
+    
+        var MSG_LANGUAGE_ine = "Indoeuropeo (Outros)";
+    
+        var MSG_LANGUAGE_ind = "Indonesio";
+    
+        var MSG_LANGUAGE_eng = "Inglés";
+    
+        var MSG_LANGUAGE_ang = "Inglés antigo (ca. 450-1100)";
+    
+        var MSG_LANGUAGE_enm = "Inglés medio (1100-1500)";
+    
+        var MSG_LANGUAGE_inh = "Ingush";
+    
+        var MSG_LANGUAGE_ina = "Interlingua (Asociación da Lingua Auxiliar Internacional)";
+    
+        var MSG_LANGUAGE_int = "Interlingua (Asociación da Lingua Auxiliar Internacional)";
+    
+        var MSG_LANGUAGE_ile = "Interlingue";
+    
+        var MSG_LANGUAGE_iku = "Inuktitut";
+    
+        var MSG_LANGUAGE_ipk = "Inupiaq";
+    
+        var MSG_LANGUAGE_ira = "Iraní (Outros)";
+    
+        var MSG_LANGUAGE_gle = "Irlandés";
+    
+        var MSG_LANGUAGE_iri = "Irlandés";
+    
+        var MSG_LANGUAGE_sga = "Irlandés antigo (ata 1100)";
+    
+        var MSG_LANGUAGE_mga = "Irlandés medio (ca. 1100-1550)";
+    
+        var MSG_LANGUAGE_iro = "Iroqués (Outros)";
+    
+        var MSG_LANGUAGE_ice = "Islandés";
+    
+        var MSG_LANGUAGE_isl = "Islandés";
+    
+        var MSG_LANGUAGE_ita = "Italiano";
+    
+        var MSG_LANGUAGE_nap = "Italiano napolitano";
+    
+        var MSG_LANGUAGE_scn = "Italiano siciliano";
+    
+        var MSG_LANGUAGE_kbd = "Kabardian";
+    
+        var MSG_LANGUAGE_kab = "Kabyle";
+    
+        var MSG_LANGUAGE_kac = "Kachin";
+    
+        var MSG_LANGUAGE_kal = "Kalâtdlisut";
+    
+        var MSG_LANGUAGE_kam = "Kamba";
+    
+        var MSG_LANGUAGE_kan = "Kannada";
+    
+        var MSG_LANGUAGE_kau = "Kanuri";
+    
+        var MSG_LANGUAGE_kaa = "Kara-Kalpak";
+    
+        var MSG_LANGUAGE_krc = "Karachay-Balkar";
+    
+        var MSG_LANGUAGE_krl = "Karelian";
+    
+        var MSG_LANGUAGE_kar = "Karen languages";
+    
+        var MSG_LANGUAGE_csb = "Kashubian";
+    
+        var MSG_LANGUAGE_kaw = "Kawi";
+    
+        var MSG_LANGUAGE_kaz = "Kazakh";
+    
+        var MSG_LANGUAGE_kha = "Khasi";
+    
+        var MSG_LANGUAGE_khm = "Khmer";
+    
+        var MSG_LANGUAGE_cam = "Khmer";
+    
+        var MSG_LANGUAGE_khi = "Khoisan (Other)";
+    
+        var MSG_LANGUAGE_kho = "Khotanese";
+    
+        var MSG_LANGUAGE_kik = "Kikuyu";
+    
+        var MSG_LANGUAGE_kmb = "Kimbundu";
+    
+        var MSG_LANGUAGE_kin = "Kinyarwanda";
+    
+        var MSG_LANGUAGE_tlh = "Klingon (Artificial language)";
+    
+        var MSG_LANGUAGE_kom = "Komi";
+    
+        var MSG_LANGUAGE_kon = "Kongo";
+    
+        var MSG_LANGUAGE_kok = "Konkani";
+    
+        var MSG_LANGUAGE_kut = "Kootenai";
+    
+        var MSG_LANGUAGE_kos = "Kosraean";
+    
+        var MSG_LANGUAGE_kpe = "Kpelle";
+    
+        var MSG_LANGUAGE_kro = "Kru (Other)";
+    
+        var MSG_LANGUAGE_kua = "Kuanyama";
+    
+        var MSG_LANGUAGE_kum = "Kumyk";
+    
+        var MSG_LANGUAGE_kur = "Kurdo";
+    
+        var MSG_LANGUAGE_kru = "Kurukh";
+    
+        var MSG_LANGUAGE_kus = "Kusaie";
+    
+        var MSG_LANGUAGE_kir = "Kyrgyz";
+    
+        var MSG_LANGUAGE_lad = "Ladino";
+    
+        var MSG_LANGUAGE_lah = "Lahnda";
+    
+        var MSG_LANGUAGE_lam = "Lamba (Zambia and Congo)";
+    
+        var MSG_LANGUAGE_lao = "Lao";
+    
+        var MSG_LANGUAGE_lat = "Latín";
+    
+        var MSG_LANGUAGE_lav = "Letón";
+    
+        var MSG_LANGUAGE_lez = "Lezgian";
+    
+        var MSG_LANGUAGE_lim = "Limburgish";
+    
+        var MSG_LANGUAGE_lin = "Lingala";
+    
+        var MSG_LANGUAGE_sgn = "Lingua de signos";
+    
+        var MSG_LANGUAGE_apa = "Linguas apache";
+    
+        var MSG_LANGUAGE_esk = "Linguas esquimós";
+    
+        var MSG_LANGUAGE_myn = "Linguas maias";
+    
+        var MSG_LANGUAGE_mis = "Linguas misceláneas";
+    
+        var MSG_LANGUAGE_nub = "Linguas nubias ";
+    
+        var MSG_LANGUAGE_oto = "Linguas otomanas";
+    
+        var MSG_LANGUAGE_tup = "Linguas tupí";
+    
+        var MSG_LANGUAGE_lit = "Lituano";
+    
+        var MSG_LANGUAGE_jbo = "Lojban (Artificial language)";
+    
+        var MSG_LANGUAGE_dsb = "Lower Sorbian";
+    
+        var MSG_LANGUAGE_loz = "Lozi";
+    
+        var MSG_LANGUAGE_lub = "Luba-Katanga";
+    
+        var MSG_LANGUAGE_lua = "Luba-Lulua";
+    
+        var MSG_LANGUAGE_lui = "Luiseño";
+    
+        var MSG_LANGUAGE_smj = "Lule Sami";
+    
+        var MSG_LANGUAGE_lun = "Lunda";
+    
+        var MSG_LANGUAGE_luo = "Luo (Kenya and Tanzania)";
+    
+        var MSG_LANGUAGE_lus = "Lushai";
+    
+        var MSG_LANGUAGE_ltz = "Luxemburgués";
+    
+        var MSG_LANGUAGE_mac = "Macedonio";
+    
+        var MSG_LANGUAGE_mad = "Madurese";
+    
+        var MSG_LANGUAGE_mag = "Magahi";
+    
+        var MSG_LANGUAGE_mai = "Maithili";
+    
+        var MSG_LANGUAGE_mak = "Makasar";
+    
+        var MSG_LANGUAGE_mlg = "Malagasy";
+    
+        var MSG_LANGUAGE_mla = "Malagasy";
+    
+        var MSG_LANGUAGE_may = "Malaio";
+    
+        var MSG_LANGUAGE_mal = "Malayalam";
+    
+        var MSG_LANGUAGE_mlt = "Maltés";
+    
+        var MSG_LANGUAGE_mnc = "Manchu";
+    
+        var MSG_LANGUAGE_mdr = "Mandarín";
+    
+        var MSG_LANGUAGE_man = "Mandinga";
+    
+        var MSG_LANGUAGE_mni = "Manipuri";
+    
+        var MSG_LANGUAGE_mno = "Manobo languages";
+    
+        var MSG_LANGUAGE_glv = "Manx";
+    
+        var MSG_LANGUAGE_max = "Manx";
+    
+        var MSG_LANGUAGE_mao = "Maorí";
+    
+        var MSG_LANGUAGE_arn = "Mapuche";
+    
+        var MSG_LANGUAGE_mar = "Marathi";
+    
+        var MSG_LANGUAGE_chm = "Mari";
+    
+        var MSG_LANGUAGE_mah = "Marshallese";
+    
+        var MSG_LANGUAGE_mwr = "Marwari";
+    
+        var MSG_LANGUAGE_mas = "Masai";
+    
+        var MSG_LANGUAGE_men = "Mende";
+    
+        var MSG_LANGUAGE_mic = "Micmac";
+    
+        var MSG_LANGUAGE_min = "Minangkabau";
+    
+        var MSG_LANGUAGE_mwl = "Mirandese";
+    
+        var MSG_LANGUAGE_moh = "Mohawk";
+    
+        var MSG_LANGUAGE_mdf = "Moksha";
+    
+        var MSG_LANGUAGE_mol = "Moldavo";
+    
+        var MSG_LANGUAGE_mkh = "Mon-Khmer (Other)";
+    
+        var MSG_LANGUAGE_lol = "Mongo-Nkundu";
+    
+        var MSG_LANGUAGE_mon = "Mongol";
+    
+        var MSG_LANGUAGE_mos = "Mooré";
+    
+        var MSG_LANGUAGE_mul = "Multilingüe";
+    
+        var MSG_LANGUAGE_mun = "Munda (Other)";
+    
+        var MSG_LANGUAGE_nah = "Nahuatl";
+    
+        var MSG_LANGUAGE_nau = "Nauru";
+    
+        var MSG_LANGUAGE_nav = "Navagho";
+    
+        var MSG_LANGUAGE_nbl = "Ndebele (South Africa)";
+    
+        var MSG_LANGUAGE_nde = "Ndebele (Zimbabwe)";
+    
+        var MSG_LANGUAGE_ndo = "Ndonga";
+    
+        var MSG_LANGUAGE_nep = "Nepalés";
+    
+        var MSG_LANGUAGE_new = "Newari";
+    
+        var MSG_LANGUAGE_nwc = "Newari, Old";
+    
+        var MSG_LANGUAGE_nia = "Nias";
+    
+        var MSG_LANGUAGE_nic = "Niger-Kordofaniano (Outros)";
+    
+        var MSG_LANGUAGE_ssa = "Nilo-Sahariano (Outros)";
+    
+        var MSG_LANGUAGE_niu = "Niuean";
+    
+        var MSG_LANGUAGE_nqo = "NKo";
+    
+        var MSG_LANGUAGE_nog = "Nogai";
+    
+        var MSG_LANGUAGE_non = "Nórdico antigo";
+    
+        var MSG_LANGUAGE_sme = "Northern Sami";
+    
+        var MSG_LANGUAGE_nso = "Northern Sotho";
+    
+        var MSG_LANGUAGE_nor = "Noruegués";
+    
+        var MSG_LANGUAGE_nob = "Noruegués (Bokmål)";
+    
+        var MSG_LANGUAGE_nno = "Noruegués (Nynorsk)";
+    
+        var MSG_LANGUAGE_nym = "Nyamwezi";
+    
+        var MSG_LANGUAGE_nya = "Nyanja";
+    
+        var MSG_LANGUAGE_nyn = "Nyankole";
+    
+        var MSG_LANGUAGE_nyo = "Nyoro";
+    
+        var MSG_LANGUAGE_nzi = "Nzima";
+    
+        var MSG_LANGUAGE_oci = "Occitano (post. 1500)";
+    
+        var MSG_LANGUAGE_lan = "Occitano (post. 1500)";
+    
+        var MSG_LANGUAGE_xal = "Oirat";
+    
+        var MSG_LANGUAGE_oji = "Ojibwa";
+    
+        var MSG_LANGUAGE_ori = "Oriya";
+    
+        var MSG_LANGUAGE_orm = "Oromo";
+    
+        var MSG_LANGUAGE_gal = "Oromo";
+    
+        var MSG_LANGUAGE_osa = "Osage";
+    
+        var MSG_LANGUAGE_oss = "Osético";
+    
+        var MSG_LANGUAGE_pal = "Pahlavi";
+    
+        var MSG_LANGUAGE_pau = "Palauan";
+    
+        var MSG_LANGUAGE_pli = "Pali";
+    
+        var MSG_LANGUAGE_pam = "Pampanga";
+    
+        var MSG_LANGUAGE_fan = "Pamue";
+    
+        var MSG_LANGUAGE_pag = "Pangasinan";
+    
+        var MSG_LANGUAGE_pan = "Panjabi";
+    
+        var MSG_LANGUAGE_pap = "Papiamento";
+    
+        var MSG_LANGUAGE_paa = "Papúa (Outros)";
+    
+        var MSG_LANGUAGE_per = "Persa";
+    
+        var MSG_LANGUAGE_peo = "Persa antigo (ca. 600-400 a. C.)";
+    
+        var MSG_LANGUAGE_pon = "Pohnpeian";
+    
+        var MSG_LANGUAGE_pol = "Polaco";
+    
+        var MSG_LANGUAGE_por = "Portugués";
+    
+        var MSG_LANGUAGE_pra = "Prakrit languages";
+    
+        var MSG_LANGUAGE_pro = "Provenzal (ata 1500)";
+    
+        var MSG_LANGUAGE_pus = "Pushto";
+    
+        var MSG_LANGUAGE_que = "Quechua";
+    
+        var MSG_LANGUAGE_roh = "Raeto-Romance";
+    
+        var MSG_LANGUAGE_raj = "Rajasthani";
+    
+        var MSG_LANGUAGE_rap = "Rapanui";
+    
+        var MSG_LANGUAGE_rar = "Rarotongan";
+    
+        var MSG_LANGUAGE_roa = "Romance (Outros)";
+    
+        var MSG_LANGUAGE_rum = "Romanés";
+    
+        var MSG_LANGUAGE_rom = "Romaní";
+    
+        var MSG_LANGUAGE_run = "Rundi";
+    
+        var MSG_LANGUAGE_rus = "Ruso";
+    
+        var MSG_LANGUAGE_sal = "Salishan languages";
+    
+        var MSG_LANGUAGE_smi = "Sami";
+    
+        var MSG_LANGUAGE_lap = "Sami";
+    
+        var MSG_LANGUAGE_smo = "Samoano";
+    
+        var MSG_LANGUAGE_sao = "Samoano";
+    
+        var MSG_LANGUAGE_sad = "Sandawe";
+    
+        var MSG_LANGUAGE_sag = "Sango (Ubangi Creole)";
+    
+        var MSG_LANGUAGE_san = "Sánscrito";
+    
+        var MSG_LANGUAGE_sat = "Santali";
+    
+        var MSG_LANGUAGE_srd = "Sardo";
+    
+        var MSG_LANGUAGE_sas = "Sasak";
+    
+        var MSG_LANGUAGE_sel = "Selkup";
+    
+        var MSG_LANGUAGE_sem = "Semítico (Outros)";
+    
+        var MSG_LANGUAGE_zxx = "Sen contido lingüístico";
+    
+        var MSG_LANGUAGE_srp = "Serbio";
+    
+        var MSG_LANGUAGE_scc = "Serbio";
+    
+        var MSG_LANGUAGE_srr = "Serer";
+    
+        var MSG_LANGUAGE_shn = "Shan";
+    
+        var MSG_LANGUAGE_sna = "Shona";
+    
+        var MSG_LANGUAGE_sho = "Shona";
+    
+        var MSG_LANGUAGE_iii = "Sichuan Yi";
+    
+        var MSG_LANGUAGE_sid = "Sidamo";
+    
+        var MSG_LANGUAGE_bla = "Siksika";
+    
+        var MSG_LANGUAGE_snd = "Sindhi";
+    
+        var MSG_LANGUAGE_sin = "Sinhalese";
+    
+        var MSG_LANGUAGE_snh = "Sinhalese";
+    
+        var MSG_LANGUAGE_sit = "Sino-Tibetan (Other)";
+    
+        var MSG_LANGUAGE_sio = "Siouan (Other)";
+    
+        var MSG_LANGUAGE_syc = "Sirio";
+    
+        var MSG_LANGUAGE_syr = "Sirio moderno";
+    
+        var MSG_LANGUAGE_sms = "Skolt Sami";
+    
+        var MSG_LANGUAGE_den = "Slavey";
+    
+        var MSG_LANGUAGE_sog = "Sogdian";
+    
+        var MSG_LANGUAGE_som = "Somalí";
+    
+        var MSG_LANGUAGE_son = "Songhai";
+    
+        var MSG_LANGUAGE_snk = "Soninke";
+    
+        var MSG_LANGUAGE_wen = "Sorbian (Other)";
+    
+        var MSG_LANGUAGE_sot = "Sotho";
+    
+        var MSG_LANGUAGE_sso = "Sotho";
+    
+        var MSG_LANGUAGE_sma = "Southern Sami";
+    
+        var MSG_LANGUAGE_srn = "Sranan";
+    
+        var MSG_LANGUAGE_swa = "Suahili";
+    
+        var MSG_LANGUAGE_swe = "Sueco";
+    
+        var MSG_LANGUAGE_suk = "Sukuma";
+    
+        var MSG_LANGUAGE_sux = "Sumerio";
+    
+        var MSG_LANGUAGE_sun = "Sundanese";
+    
+        var MSG_LANGUAGE_sus = "Susu";
+    
+        var MSG_LANGUAGE_ssw = "Swazi";
+    
+        var MSG_LANGUAGE_swz = "Swazi";
+    
+        var MSG_LANGUAGE_tgl = "Tagalo";
+    
+        var MSG_LANGUAGE_tag = "Tagalo";
+    
+        var MSG_LANGUAGE_tah = "Tahitiano";
+    
+        var MSG_LANGUAGE_tai = "Tai (Other)";
+    
+        var MSG_LANGUAGE_tha = "Tailandés";
+    
+        var MSG_LANGUAGE_tgk = "Tajik";
+    
+        var MSG_LANGUAGE_taj = "Tajik";
+    
+        var MSG_LANGUAGE_tmh = "Tamashek";
+    
+        var MSG_LANGUAGE_tam = "Támil";
+    
+        var MSG_LANGUAGE_tat = "Tártaro";
+    
+        var MSG_LANGUAGE_crh = "Tártaro de Crimea ";
+    
+        var MSG_LANGUAGE_tar = "Tatar";
+    
+        var MSG_LANGUAGE_tel = "Telugu";
+    
+        var MSG_LANGUAGE_tem = "Temne";
+    
+        var MSG_LANGUAGE_ter = "Terena";
+    
+        var MSG_LANGUAGE_tet = "Tetum";
+    
+        var MSG_LANGUAGE_tib = "Tibetano";
+    
+        var MSG_LANGUAGE_tig = "Tigré";
+    
+        var MSG_LANGUAGE_tir = "Tigrinya";
+    
+        var MSG_LANGUAGE_tiv = "Tiv";
+    
+        var MSG_LANGUAGE_tli = "Tlingit";
+    
+        var MSG_LANGUAGE_tpi = "Tok Pisin";
+    
+        var MSG_LANGUAGE_tkl = "Tokelauan";
+    
+        var MSG_LANGUAGE_tog = "Tonga (Nyasa)";
+    
+        var MSG_LANGUAGE_ton = "Tongano";
+    
+        var MSG_LANGUAGE_tru = "Truk";
+    
+        var MSG_LANGUAGE_tsi = "Tsimshian";
+    
+        var MSG_LANGUAGE_tso = "Tsonga";
+    
+        var MSG_LANGUAGE_tsn = "Tswana";
+    
+        var MSG_LANGUAGE_tsw = "Tswana";
+    
+        var MSG_LANGUAGE_tum = "Tumbuka";
+    
+        var MSG_LANGUAGE_tur = "Turco";
+    
+        var MSG_LANGUAGE_ota = "Turco otomano";
+    
+        var MSG_LANGUAGE_tuk = "Turkmen";
+    
+        var MSG_LANGUAGE_tvl = "Tuvaluan";
+    
+        var MSG_LANGUAGE_tyv = "Tuvinian";
+    
+        var MSG_LANGUAGE_twi = "Twi";
+    
+        var MSG_LANGUAGE_ukr = "Ucraíno";
+    
+        var MSG_LANGUAGE_udm = "Udmurt";
+    
+        var MSG_LANGUAGE_uga = "Ugarítico";
+    
+        var MSG_LANGUAGE_uig = "Uighur";
+    
+        var MSG_LANGUAGE_umb = "Umbundu";
+    
+        var MSG_LANGUAGE_hsb = "Upper Sorbian";
+    
+        var MSG_LANGUAGE_urd = "Urdú";
+    
+        var MSG_LANGUAGE_uzb = "Uzbeko";
+    
+        var MSG_LANGUAGE_vai = "Vai";
+    
+        var MSG_LANGUAGE_val = "Valenciano";
+    
+        var MSG_LANGUAGE_ven = "Venda";
+    
+        var MSG_LANGUAGE_vie = "Vietnamita";
+    
+        var MSG_LANGUAGE_vol = "Volapük";
+    
+        var MSG_LANGUAGE_vot = "Votic";
+    
+        var MSG_LANGUAGE_wak = "Wakashan languages";
+    
+        var MSG_LANGUAGE_wln = "Walloon";
+    
+        var MSG_LANGUAGE_war = "Waray";
+    
+        var MSG_LANGUAGE_was = "Washoe";
+    
+        var MSG_LANGUAGE_him = "Western Pahari languages";
+    
+        var MSG_LANGUAGE_wal = "Wolayta";
+    
+        var MSG_LANGUAGE_wol = "Wolof";
+    
+        var MSG_LANGUAGE_jpn = "Xaponés";
+    
+        var MSG_LANGUAGE_jav = "Xavanés";
+    
+        var MSG_LANGUAGE_geo = "Xeorxiano";
+    
+        var MSG_LANGUAGE_gem = "Xermánico (Outros)";
+    
+        var MSG_LANGUAGE_xho = "Xhosa";
+    
+        var MSG_LANGUAGE_jrb = "Xudeu-árabe";
+    
+        var MSG_LANGUAGE_jpr = "Xudeu-persa";
+    
+        var MSG_LANGUAGE_sah = "Yakut";
+    
+        var MSG_LANGUAGE_yao = "Yao (Africa)";
+    
+        var MSG_LANGUAGE_yap = "Yapese";
+    
+        var MSG_LANGUAGE_yid = "Yiddish";
+    
+        var MSG_LANGUAGE_yor = "Yoruba";
+    
+        var MSG_LANGUAGE_ypk = "Yupik languages";
+    
+        var MSG_LANGUAGE_znd = "Zande languages";
+    
+        var MSG_LANGUAGE_zap = "Zapotec";
+    
+        var MSG_LANGUAGE_zza = "Zaza";
+    
+        var MSG_LANGUAGE_zen = "Zenaga";
+    
+        var MSG_LANGUAGE_zha = "Zhuang";
+    
+        var MSG_LANGUAGE_zul = "Zulú";
+    
+        var MSG_LANGUAGE_zun = "Zuni";
+    
+    
+        var MSG_GENRE_alb = "Álbums ilustrados";
+    
+        var MSG_GENRE_art = "Arte e espectáculos. Creacións manuais	";
+    
+        var MSG_GENRE_bio = "Biografías";
+    
+        var MSG_GENRE_sci = "Ciencia ficción e terror";
+    
+        var MSG_GENRE_cie = "Ciencias da terra, bioloxía e medio ambiente. Astronomía";
+    
+        var MSG_GENRE_ani = "Cine de animación";
+    
+        var MSG_GENRE_doc = "Cine documental";
+    
+        var MSG_GENRE_mus = "Cine musical";
+    
+        var MSG_GENRE_clas = "Clásicos";
+    
+        var MSG_GENRE_coc = "Cociña e gastronomía";
+    
+        var MSG_GENRE_hum = "Comedia e humor";
+    
+        var MSG_GENRE_com = "Cómic e novela gráfica";
+    
+        var MSG_GENRE_con = "Contos";
+    
+        var MSG_GENRE_dep = "Deportes e xogos";
+    
+        var MSG_GENRE_dra = "Drama";
+    
+        var MSG_GENRE_econ = "Economía e empresa";
+    
+        var MSG_GENRE_enx = "Enxeñaría e industria";
+    
+        var MSG_GENRE_adv = "Fantástico e aventuras";
+    
+        var MSG_GENRE_fic = "Ficción contemporánea";
+    
+        var MSG_GENRE_fis = "Física, química, matemáticas";
+    
+        var MSG_GENRE_hist = "Historia";
+    
+        var MSG_GENRE_his = "Histórico";
+    
+        var MSG_GENRE_igu = "Igualdade";
+    
+        var MSG_GENRE_int = "Intriga e misterio";
+    
+        var MSG_GENRE_lin = "Linguas e estudos literarios";
+    
+        var MSG_GENRE_msc = "Música";
+    
+        var MSG_GENRE_pen = "Pensamento, cultura e educación";
+    
+        var MSG_GENRE_poe = "Poesía";
+    
+        var MSG_GENRE_pol = "Política, dereito e sociedade";
+    
+        var MSG_GENRE_rel = "Relixións e espiritualidade";
+    
+        var MSG_GENRE_roma = "Romántico e erótico";
+    
+        var MSG_GENRE_sau = "Saúde e benestar";
+    
+        var MSG_GENRE_tel = "Series de televisión";
+    
+        var MSG_GENRE_the = "Teatro";
+    
+        var MSG_GENRE_tec = "Tecnoloxía, redes e comunicación";
+    
+        var MSG_GENRE_xeo = "Xeografía e viaxes";
+    
+    var MSG_BULLETIN_NO_CONTENTS = _("Non se atoparon items cos filtros seleccionados");
+    var MSG_BULLETIN_FORMAT_FILTER = _("Formato");
+    var MSG_BULLETIN_AUDIENCE_FILTER = _("Audiencia");
+    var MSG_BULLETIN_LANGUAGE_FILTER = _("Idioma");
+    var MSG_BULLETIN_GENRE_FILTER = _("Xénero");
+    var MSG_BULLETIN_YEAR_FILTER = _("Ano");
+    var MSG_BULLETIN_CONFIRM_TITLE = _("Confirmar");
+    var MSG_BULLETIN_CONFIRM_CONTINUE = _("Continuar");
+    var MSG_BULLETIN_CONFIRM_CANCEL = _("Cancelar");
+    var MSG_BULLETIN_CONFIRM_SUBSCRIBE_TEXT = _("Desexa completar a súa subcripción ao boletín? Os filtros seleccionados neste momento serán gardados coa súa subscripción");
+    var MSG_BULLETIN_CONFIRM_UNSUBSCRIBE_TEXT = _("Desexa completar a baixa de súa subscripción?");
+    MSG_BULLETIN_SELECTPERIODICITY = _("Seleccione periodicidade");
+    MSG_BULLETIN_SELECTPERIODICITY_WEEKLY = _("Semanal");
+    MSG_BULLETIN_SELECTPERIODICITY_MONTHLY = _("Mensual");
+    MSG_BULLETIN_SELECTPERIODICITY_QUARTERLY = _("Trimestral");
+    MSG_BULLETIN_SELECTONLYUPDATES = _("Recibir só cando hai novidades");
+    MSG_YES = _("Sí");
+    MSG_NO = _("Non");
+   
+    
+    
+        var MSG_BASKET_EMPTY = _("O seu carriño está baleiro");
+        var MSG_RECORD_IN_BASKET = _("Este exemplar xa se atopa no seu carriño");
+        var MSG_RECORD_ADDED = _("Este exemplar engadiuse ao seu carriño");
+        var MSG_RECORD_REMOVED = _("Este exemplar eliminouse do seu carriño");
+        var MSG_NRECORDS_ADDED = _(" exemplar(es) engadido(s) o seu carriño");
+        var MSG_NRECORDS_IN_BASKET = _("xa está no seu carriño");
+        var MSG_NO_RECORD_SELECTED = _("Non se seleccionou ningún ítem");
+        var MSG_NO_RECORD_ADDED = _("Non se engadiron ítems o seu carriño");
+        var MSG_CONFIRM_DEL_BASKET = _("Está seguro de querer baleirar o seu carriño?");
+        var MSG_CONFIRM_DEL_RECORDS = _("Está seguro de querer quitar os exemplares seleccionados?");
+        var MSG_ITEM_IN_CART = _("No seu carriño");
+        var MSG_ITEM_NOT_IN_CART = _("Engadir ao seu carriño");
+    
+    
+        var MSG_TAGS_DISABLED = _("Sentímolo, as etiquetas non están habilitadas neste sistema.");
+        var MSG_TAG_ALL_BAD = _("Erro! A súa etiqueta tiña código ilegal. NON se engadiu. Inténteo novamente con texto plano.");
+        var MSG_ILLEGAL_PARAMETER = _("Erro! Parámetro ilegal");
+        var MSG_TAG_SCRUBBED = _("Nota: a súa etiqueta contiña código que se borrou. A etiqueta engadiuse como ");
+        var MSG_ADD_TAG_FAILED = _("Erro! Erro ao engadir etiquetas");
+        var MSG_ADD_TAG_FAILED_NOTE = _("Nota: só pode etiquetar un ítem con determinado termo unha vez. Vexa 'As miñas Etiquetas' para ver as súas etiquetas actuais.");
+        var MSG_DELETE_TAG_FAILED = _("Erro! Non pode eliminar a etiqueta");
+        var MSG_DELETE_TAG_FAILED_NOTE = _("Nota: só pode eliminar as súas propias etiquetas.")
+        var MSG_LOGIN_REQUIRED = _("Debe ingresar na súa conta para engadir etiquetas.");
+        var MSG_TAGS_ADDED = _("Etiquetas engadidas: ");
+        var MSG_TAGS_DELETED = _("Etiquetas engadidas: ");
+        var MSG_TAGS_ERRORS = _("Erros: ");
+        var MSG_MULTI_ADD_TAG_FAILED = _("Non se pudo engadir unha ou máis etiquetas.");
+        var MSG_NO_TAG_SPECIFIED = _("Non se especificou etiqueta.");
+    
+    
+        var MSG_COOKIE_MSG = _("Usamos cookies para proporcionarlle os servizos que vostede solicita no noso sitio. Estos servizos incluen o inicio de sesión de usuario, configuración das preferencias de idioma e elementos de seguridade. Son esenciais para o correcto funcionamento da aplicación");
+        var MSG_COOKIE_BTN = _("Estou de acordo");
+        var MSG_NIF_INFO = _("Por ser un usuario menor de idade non &eacute; obrigatorio cubrir o campo N.I.F./N.I.E., a&iacute;nda que se disp&oacute;n do mesmo deber&iacute;a cubrilo para ser mais f&aacute;cil de recordar o seu nome de usuario. Desexa continuar sen introducir o campo N.I.F./N.I.E.?");
+    $(".print-large").on("click",function(){
+        window.print();
+        return false;
+    });
+    $("#ulactioncontainer > ul > li > a.addtoshelf").on("click",function(){
+        Dopop('opac-addbybiblionumber.pl?biblionumber=1803751');
+        return false;
+    });
+    $("body").on("click", ".addtocart", function(e){
+        e.preventDefault();
+        var biblionumber = $(this).data("biblionumber");
+        addRecord( biblionumber );
+    });
+    $("body").on("click", ".cartRemove", function(e){
+        e.preventDefault();
+        var biblionumber = $(this).data("biblionumber");
+        delSingleRecord( biblionumber );
+    });
+    $(".clearsh").on("click", function(e){
+        e.preventDefault();
+        return confirmDelete(MSG_DELETE_SEARCH_HISTORY);
+    });
+    //]]>
+</script>
+
+
+ <script src="/opac-tmpl/bootstrap/js/basket_18.1103002037.js"></script>
+
+
+<script src="/opac-tmpl/bootstrap/js/tags_18.1103002037.js"></script>
+
+
+
+
+
+
+ <script src="/opac-tmpl/bootstrap/js/localcovers_18.1103002037.js"></script>
+ <script>
+    //<![CDATA[
+    var NO_LOCAL_JACKET = _("Non hai imaxen de cubierta dispoñible");
+    //]]>
+    </script>
+
+
+
+
+
+  <script type="text/javascript">
+$(function() {
+    $("[id^=tnscarousel-]").each(function(){
+        var slider = tns({
+            container: this,
+            controls: true,
+            controlsText: ["<i class=\"fa fa-chevron-left\" aria-hidden=\"true\"></i>","<i class=\"fa fa-chevron-right\" aria-hidden=\"true\"></i>"],
+            items: 6,
+            nav: false,
+            gutter: 7.5,
+            edgePadding: 5,
+            //autoplay: true,
+            slideBy: 'page',
+            autoplayButton: false,
+            autoplayButtonOutput: false,
+            autoplayHoverPause: true,
+            mouseDrag: false,
+            responsive: {
+                1700: {
+                    "items": 6
+                },
+                1600: {
+                    "items": 5
+                },
+                1300: {
+                    "items": 4
+                },
+                1100: {
+                    "items": 3
+                },
+                767: {
+                    "items": 3
+                },
+                575: {
+                    "items": 3
+                },
+                320: {
+                    "items": 2
+                }
+            }
+        });
+        
+        $('#bulletins-container').removeClass('hidden');
+
+        var loadCover = function (info, eventName) {
+          console.log(info.event.type, info.container.id);
+          KOHA.LocalCover.GetCoverFromBibnumber(false);
+        }
+        slider.events.on('indexChanged', loadCover);
+
+    });
+    
+});
+</script>
+
+<script src="/opac-tmpl/bootstrap/lib/jquery/plugins/jquery.cookie.min_18.1103002037.js"></script>
+<script type="text/javascript" src="/opac-tmpl/bootstrap/lib/jquery/plugins/jquery.cookiecuttr.js"></script>
+<script type="text/javascript" src="/opac-tmpl/lib/vex/js/vex.combined.min.js"></script>
+<script type="text/javascript">
+$(document).ready(function() {
+    if($('#searchsubmit').length) {
+        $(document).on("click", '#searchsubmit', function(e) {
+            jQuery.removeCookie("form_serialized", { path: '/'});
+            jQuery.removeCookie("form_serialized_limits", { path: '/'});
+            jQuery.removeCookie("num_paragraph", { path: '/'});
+            jQuery.removeCookie("search_path_code", { path: '/'});
+        });
+    }
+
+    $.cookieCuttr({
+        cookieAnalytics: false,
+        cookieMessage: MSG_COOKIE_MSG,
+
+        cookieDeclineButton: false,
+        cookieOverlayEnabled: true,
+        cookieAcceptButtonText: MSG_COOKIE_BTN
+    });
+
+    $("#branch_group_limit_txt").autocomplete({
+        source: "/cgi-bin/koha/svc/searchcombo.pl",
+        minLength: 3,
+        select: function(event, ui) {
+            $('#select_library').val(ui.item.branchcode);
+        },
+        response: function(event, ui){
+            ui.content.unshift({'label':_('Todas as bibliotecas'),'value':_('Todas as bibliotecas'),'branchcode':''});
+        }
+    });
+
+    $("#branch_group_limit_txt").attr('placeholder',_('Comece a escribir a localidade ou o nome da biblioteca para autocompletar.'));
+    $("#branch_group_limit_txt").focus(
+        function(){
+            $(this).val('');
+            $('#select_library').val(null);
+        }
+    );
+
+    window.emojiPicker = new EmojiPicker({
+      emojiable_selector: '[data-emojiable=true]',
+      assetsPath: '/opac-tmpl/lib/emoji-picker/img/',
+      popupButtonClasses: 'fa fa-smile-o'
+    });
+    window.emojiPicker.discover();
+});
+
+function getBranches(){
+
+    var jqXHR = $.ajax({
+        url         : "/cgi-bin/koha/svc/searchcombo.pl?term=all",
+        type        : "GET",
+        contentType : "application/x-www-form-urlencoded",
+        dataType    : "json",
+        success     : function(data){
+                        var response = JSON.parse(jqXHR.responseText);
+                        var message = "<ul style='list-style-type: none'>";
+                        for (var i = 0;i < response.length;i++) {
+                            message += "<li>";
+                            if (response[i].ingroup == 1){
+                                message += new Array(7).join('&nbsp;') + response[i].branchname;
+                            } else {
+                                message += "<b>"+response[i].branchname+"</b>";
+                            }
+                            message += "</li>";
+                        }
+                        message += "</ul>";
+                        vex.dialog.alert({
+                            message: message,
+                            showCloseButton : true,
+                            buttons: false,
+                            className: 'vex-theme-os',
+                        });
+        },
+    });
+    return true;
+}
+</script>
+
+
+
+
+
+<script src="/opac-tmpl/lib/jquery/plugins/jquery.dataTables.min_18.1103002037.js"></script>
+<script>
+//<![CDATA[
+    var MSG_DT_FIRST = _("Primeiro");
+    var MSG_DT_LAST = _("Último");
+    var MSG_DT_NEXT = _("Seguinte");
+    var MSG_DT_PREVIOUS = _("Anteriores");
+    var MSG_DT_EMPTY_TABLE = _("Non hai datos dispoñibles na táboa");
+    var MSG_DT_INFO = _("Amosando _START_ a _END_ de _TOTAL_");
+    var MSG_DT_INFO_EMPTY = _("Non hai entradas para amosar");
+    var MSG_DT_INFO_FILTERED = _("(filtrado dende _MAX_ entradas totais)");
+    var MSG_DT_LENGTH_MENU = _("Amosar entradas _MENU_");
+    var MSG_DT_LOADING_RECORDS = _("Cargando...");
+    var MSG_DT_PROCESSING = _("Procesando...");
+    var MSG_DT_SEARCH = _("Busca:");
+    var MSG_DT_ZERO_RECORDS = _("Non se atoparon rexistros coincidentes");
+    var CONFIG_EXCLUDE_ARTICLES_FROM_SORT = _("e un de");
+    var MSG_DT_ISSUES_NOT_AVAILABLE = _("Non hai números dispoñibles neste ano");
+//]]>
+</script>
+<script src="/opac-tmpl/bootstrap/js/datatables_18.1103002037.js"></script>
+
+
+
+<script>
+function KohaTable(selector, dt_parameters, columns_settings) {
+    var id = 0;
+    var hidden_ids = [];
+    var included_ids = [];
+    $(columns_settings).each( function() {
+        var named_id = $( 'thead th[data-colname="' + this.columnname + '"]', selector ).index( selector+' th' );
+
+        var used_id = dt_parameters.bKohaColumnsUseNames ? named_id : id;
+        if ( used_id == -1 ) return;
+
+        if ( this['is_hidden'] == "1" ) {
+            hidden_ids.push( used_id );
+        }
+        if ( this['cannot_be_toggled'] == "0" ) {
+            included_ids.push( used_id );
+        }
+        id++;
+    });
+    dt_parameters[ "buttons" ] = [
+        {
+            extend: 'colvis',
+            columns: included_ids,
+            text: _("Visibilidade de columna"),
+        }
+    ];
+    var table = $(selector).dataTable($.extend(true, {}, dataTablesDefaults, dt_parameters));
+
+    $(hidden_ids).each(function(index, value) {
+        table.fnSetColumnVis( value, false );
+    });
+
+    return table;
+}
+
+</script>
+
+
+ <script>!function(d,s,id){var js,fjs=d.getElementsByTagName(s)[0];if(!d.getElementById(id)){js=d.createElement(s);js.id=id;js.src="//platform.twitter.com/widgets.js";fjs.parentNode.insertBefore(js,fjs);}}(document,"script","twitter-wjs");</script>
+
+<script src="/opac-tmpl/bootstrap/lib/jquery/plugins/jquery.rating_18.1103002037.js"></script>
+
+<script src="/opac-tmpl/bootstrap/lib/jquery/plugins/jquery.highlight-3_18.1103002037.js"></script>
+
+<script>
+    
+        var q_array = new Array();  // holds search terms if available
+
+        function highlightOff() {
+            $("#catalogue_detail_biblio").removeHighlight();
+            $(".highlight_toggle").toggle();
+        }
+        function highlightOn() {
+            var x;
+            for (x in q_array) {
+                if ( q_array[x].length > 0 ) {
+                    q_array[x] = q_array[x].replace(/\w*:([\w])/, "$1");
+                    q_array[x] = q_array[x].toLowerCase();
+                    var myStopwords = "and|or|not|y|o|no|non|e|a|la".toLowerCase().split('|');
+                    if( $.inArray(q_array[x], myStopwords) == -1 ) {
+                        $(".title").highlight(q_array[x]);
+                        $(".author").highlight(q_array[x]);
+                        $(".results_summary").highlight(q_array[x]);
+                    }
+                }
+            }
+            $(".highlight_toggle").toggle();
+        }
+    
+
+    function selecthomebranch (){
+        biblionumber = $('input[name=biblionumber]').val();
+        homebranch = $('select[name=homebranch]').val();
+        console.log(biblionumber+' '+homebranch);
+        if (biblionumber !== undefined && homebranch !== undefined){
+            window.location.href = "/cgi-bin/koha/opac-detail.pl?biblionumber=" + biblionumber + "&viewallitems=1" + "&homebranch=" + homebranch;
+        }
+    }
+
+     $(document).ready(function() {
+        $('#bibliodescriptions').tabs();
+        $(".branch-info-tooltip-trigger").uitooltip({
+            position: { my: "left+15 center", at: "right center" },
+            show: 50,
+            hide: 50,
+            content: function(){
+                var element = $(this).next("div");
+                return element.html();
+            }
+        });
+
+        
+            $(".l_Results").show();
+            $("#a_listResults").on("click", function(e){
+                e.preventDefault();
+                $(".results-pagination, .close_pagination, .pg_menu").toggle();
+            });
+
+            $(".close_pagination").on("click", function(e){
+                e.preventDefault();
+                $(".results-pagination, .close_pagination, .pg_menu").toggle();
+            });
+        
+
+        var columns_settings = [{"cannot_be_modified":0,"is_hidden":0,"columnname":"item_itemtype","cannot_be_toggled":0},{"cannot_be_modified":0,"is_hidden":0,"cannot_be_toggled":0,"columnname":"item_current_location"},{"columnname":"item_home_location","cannot_be_toggled":0,"is_hidden":0,"cannot_be_modified":0},{"is_hidden":"1","cannot_be_modified":0,"cannot_be_toggled":0,"columnname":"item_shelving_location"},{"cannot_be_toggled":0,"columnname":"item_ccode","cannot_be_modified":0,"is_hidden":0},{"cannot_be_toggled":0,"columnname":"item_callnumber","cannot_be_modified":0,"is_hidden":0},{"is_hidden":0,"cannot_be_modified":0,"cannot_be_toggled":0,"columnname":"item_enumchron"},{"cannot_be_modified":0,"is_hidden":0,"columnname":"item_url","cannot_be_toggled":0},{"cannot_be_toggled":0,"columnname":"item_copy","is_hidden":0,"cannot_be_modified":0},{"cannot_be_toggled":0,"columnname":"item_status","cannot_be_modified":0,"is_hidden":0},{"columnname":"item_notes","cannot_be_toggled":0,"cannot_be_modified":0,"is_hidden":0},{"cannot_be_modified":0,"is_hidden":0,"columnname":"item_datedue","cannot_be_toggled":0},{"cannot_be_modified":0,"is_hidden":"1","columnname":"item_barcode","cannot_be_toggled":"0"},{"is_hidden":0,"cannot_be_modified":0,"columnname":"item_holds","cannot_be_toggled":0},{"columnname":"item_priority","cannot_be_toggled":0,"cannot_be_modified":0,"is_hidden":0},{"cannot_be_toggled":0,"columnname":"item_coursereserves","cannot_be_modified":0,"is_hidden":0}];
+
+        KohaTable("#holdingst", {
+            dom: '<"clearfix">t',
+            "columnDefs": [
+                { "targets": [ -1 ], "sortable": false, "searchable": false },
+                { "type": "title-string", "targets" : [ "title-string" ] }
+                ],
+            "bKohaColumnsUseNames": true
+        }, columns_settings);
+
+        KohaTable("#otherholdingst", {
+            dom: '<"clearfix">t',
+            "columnDefs": [
+                { "targets": [ -1 ], "sortable": false, "searchable": false },
+                { "type": "title-string", "targets" : [ "title-string" ] }
+                ],
+            "bKohaColumnsUseNames": true
+        }, columns_settings);
+
+        var serial_column_settings = [{"cannot_be_modified":0,"is_hidden":0,"columnname":"serial_serialseq","cannot_be_toggled":0},{"cannot_be_modified":0,"is_hidden":0,"columnname":"serial_publisheddate","cannot_be_toggled":0},{"columnname":"serial_planneddate","cannot_be_toggled":0,"cannot_be_modified":0,"is_hidden":0},{"cannot_be_toggled":0,"columnname":"serial_status","cannot_be_modified":0,"is_hidden":0},{"columnname":"serial_notes","cannot_be_toggled":0,"is_hidden":0,"cannot_be_modified":0}];
+
+        KohaTable("#subscriptionst", {
+            dom: '<"clearfix">t',
+            "sorting": [[ 1, "desc" ]],
+            "columnDefs": [
+                { "type": "title-string", "targets" : [ "title-string" ] }
+                ],
+            "bKohaColumnsUseNames": true
+        }, serial_column_settings);
+
+
+
+        $(".holdingst").dataTable($.extend(true, {}, dataTablesDefaults, {
+            "aoColumns": [
+                null,
+                null,
+                null,
+                
+                null,
+                
+                
+                null,
+                null,
+                
+                { "sType": "title-string" },
+                
+                
+                    null,
+                
+                
+                { "bVisible": false },
+            ]
+        }));
+
+        
+    
+    
+
+    
+    
+        KOHA.LocalCover.GetCoverFromBibnumber(120,'');
+    
+    
+        KOHA.Qlees.GetCoverPreviewFromIsbn('OPAC','','112','','span');
+    
+    
+
+
+
+    // -----------------------------------------------------
+    // star-ratings code
+    // -----------------------------------------------------
+    // hide 'rate' button if javascript enabled
+
+    $('input[name="rate_button"]').remove();
+
+    $(function () {
+      $(".auto-submit-star").rating({
+        cancel: _("Cancelar a clasificación"),
+        callback: function (value, link) {
+
+          // if the new value equals the old value, dont execute callback...
+          // just do nothing!
+          if ($("#rating_value").attr("value") != value) {
+
+            $(function () {
+
+              $.post("/cgi-bin/koha/opac-ratings-ajax.pl", {
+                rating_old_value: $("#rating_value").attr("value"),
+                borrowernumber: "",
+                biblionumber: "1803751",
+                rating_value: value,
+                auth_error: value
+              }, function (data) {
+
+                if (data.auth_status != 'ok') {
+                  window.alert(_("A súa cookie de sesión CGI non é actual. Refresque a páxina e inténteo novamente."));
+                } else {
+                  $("#rating_value").val(data.rating_value);
+
+                  if (data.rating_value) {
+                    $("#rating_value_text").text(_("a súa calificación: %s ").format(data.rating_value));
+                  } else {
+                    $("#rating_value_text").text('');
+                  }
+
+                  $("#rating_text").text(_("valoración media: %s (%s votos)").format(data.rating_avg, data.rating_total));
+
+                }
+              }, "json");
+            });
+          };
+        }
+      });
+    });
+    // -----------------------------------------------------
+
+
+
+
+});
+    
+
+//]]>
+</script>
+
+
+
+
+ <script>
+        //<![CDATA[
+        $(document).ready(function () {
+    $('#subtype_content option').not('[value=""], [value="fic:1"], [value="fic:0"]').remove();
+});
+        //]]>
+    </script>
+
+
+
+<a href="/catalogo/search-index-healthcheck-94837261.html" style='display:none'>login</a></body>
+</html>
+
+
+
+
+
+
+
