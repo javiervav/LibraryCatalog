@@ -10,7 +10,7 @@ biblioteca, idioma, accesibilidad, condiciones de uso del servicio y mantenimien
 
 ## Alcance de la v1
 Incluido:
-- Búsqueda por título.
+- Búsqueda por palabras clave (título, autor, ISBN u otros datos), sin selector de campo.
 - Lista de resultados: título, autor, año y disponibilidad en la Biblioteca González
   Garcés. Número total de resultados cuando el catálogo lo proporcione.
 - Detalle: título, autor, año, editorial, ISBN, resumen y disponibilidad en la
@@ -19,7 +19,7 @@ Incluido:
 - Estados de carga, vacío (sin resultados) y error (sin conexión o fallo del servicio).
 
 Excluido de la v1: favoritos, historial de búsquedas, caché y uso sin conexión,
-selección de biblioteca, búsqueda por autor, ISBN u otros campos.
+selección de biblioteca, selector de campo de búsqueda (título, autor, ISBN).
 
 ## Restricciones
 - Funciona siempre en línea. Sin conexión, muestra un error claro y permite reintentar.
@@ -31,12 +31,12 @@ selección de biblioteca, búsqueda por autor, ISBN u otros campos.
   al architect.
 
 ## Fuentes de datos (a validar por el architect)
-- Búsqueda por título: opac-search.pl (idx=ti, q={query}, branch_group_limit=branch:BC).
+- Búsqueda por palabras clave: opac-search.pl (idx= vacío, q={query}, branch_group_limit=branch:BC).
 - Detalle: opac-detail.pl (biblionumber={id}).
 - Hoy devuelven HTML. Si existen formatos alternativos es una investigación pendiente.
 
 ## Criterios de éxito
-- Un usuario busca un título y llega al detalle de un libro en pocos pasos.
+- Un usuario busca un libro (por título, autor u otros datos) y llega al detalle de un libro en pocos pasos.
 - Los fallos de red o de la fuente se comunican sin bloquear la app.
 
 ## Riesgos

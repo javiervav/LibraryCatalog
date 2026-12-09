@@ -1,6 +1,6 @@
 # Fuente externa: Koha OPAC de la Rede de Bibliotecas de Galicia
 
-Derivado de: [ADR-001](adr/ADR-001-fuente-de-datos-catalogo.md)
+Derivado de: [ADR-001](adr/ADR-001-fuente-de-datos-catalogo.md); [ADR-032](adr/ADR-032-busqueda-por-palabra-clave.md) (índice de búsqueda)
 
 Documento de referencia sobre cómo es la fuente de datos. No contiene decisiones: las
 decisiones están en los ADRs. Cada dato indica si está **verificado** o es un
@@ -11,6 +11,10 @@ y de dos páginas guardadas manualmente por el usuario desde su navegador el 202
 
 - Búsqueda: `opac-search.pl?idx=ti&q=quijote&branch_group_limit=branch:BC`
 - Detalle: `opac-detail.pl?biblionumber=1803751`
+
+Ampliado con otras páginas guardadas por el usuario (sección 4, búsqueda sin resultados,
+2026-12-09; sección 6, portadas, 2026-12-07) y con el código de Koha 18.11 (sección 4,
+búsqueda con un único resultado, y sección 5, redirecciones, 2026-12-09); ver "Fuentes".
 
 El architect no hace peticiones a rutas vetadas por `robots.txt`.
 
@@ -58,7 +62,26 @@ rige por el [ADR-001](adr/ADR-001-fuente-de-datos-catalogo.md).
 ## 4. Búsqueda (`opac-search.pl`)
 
 ### Petición
-- Parámetros de la spec: `idx=ti`, `q={query}`, `branch_group_limit=branch:BC`.
+- Parámetros de la spec: `idx=ti`, `q={query}`, `branch_group_limit=branch:BC`. La app
+  usa `idx=` vacío desde ADR-032 (la spec está pendiente de actualizar por el usuario).
+- Índice (`idx`), verificado 2026-12-09:
+  - El selector "Busca por" de la cabecera (`select[name=idx]#masthead_search`) tiene
+    como primera opción `<option value="">Palabra clave</option>`: la web busca por
+    **palabra clave** con `idx=` vacío. `ti` es solo título.
+  - Con el mismo texto, los índices dan resultados distintos: "frank miller" da 0 con
+    `idx=ti` (la app) y 53 con `idx=` vacío (la web; petición hecha por la sesión
+    principal con `curl`, no por el architect). La palabra clave busca también en autor
+    y otros campos.
+  - En `opac/opac-search.pl` (Koha 18.11.x) la plantilla de la respuesta
+    (`opac-results.tt`) **no depende de `idx`**: `idx` solo pasa al constructor de la
+    consulta y marca la opción del selector (`ms_{idx}`). La estructura del HTML de
+    resultados, sin resultados y la redirección con un único resultado son las mismas.
+    Supuesto: que la plantilla de Xercode no lo cambie.
+  - `no-results.html` (guardada por el usuario) ya es una búsqueda con `idx=` vacío. No
+    hay en `data/src/test/resources` una página guardada de resultados por palabra clave
+    con filas.
+  - Qué índice usa la app: `idx=` vacío, según
+    [ADR-032](adr/ADR-032-busqueda-por-palabra-clave.md) (Accepted, 2026-12-09).
 - El OPAC muestra el límite aplicado como `(homebranch:BC) AND (suppress:0)` en
   `<title>`, así que se filtra por **biblioteca de origen** del ejemplar.
 - Los enlaces internos de paginación usan `limit=branch%3ABC` en lugar de
@@ -78,6 +101,40 @@ rige por el [ADR-001](adr/ADR-001-fuente-de-datos-catalogo.md).
 - Orden por defecto en los enlaces: `sort_by=relevance_dsc`.
 - Un parámetro `count` para cambiar el tamaño de página aparece en el RSS
   (`count=50`). En HTML no está verificado.
+
+### Búsqueda sin resultados (verificado 2026-12-09)
+Fuente: página guardada por el usuario el 2026-12-09
+(`data/src/test/resources/no-results.html`, consulta `asdf` con el límite
+`(homebranch:BC) AND (suppress:0)`).
+- `p#numresults` existe pero está **vacío** (solo espacios).
+- `div#userresults` existe, sin resultados dentro (solo `div#top-pages` vacío).
+- No hay ningún elemento `div.searchresults` ni filas de resultado. El selector
+  `div.searchresults` aparece solo en una regla CSS del `<head>`, no como elemento.
+- El aviso visible está en un bloque aparte, en gallego: `<strong>Non se atoparon
+  resultados!</strong>` dentro de `div.container-fluid.maincontent > div.row-fluid >
+  div.span12`, sin `id` ni clase propios.
+- No aparecen `#noresultsfound` ni `#noresults` (marcadores supuestos antes y
+  descartados).
+- El parser reconoce la búsqueda vacía por estructura, no por texto: `p#numresults`
+  vacío, `div#userresults` presente y ningún `div.searchresults`. Cualquier otra página
+  sin filas se trata como HTML inesperado (error de la fuente, ADR-001;
+  `open-questions.md`, entrada del developer del 2026-12-09).
+
+### Búsqueda con un único resultado (verificado en el código, 2026-12-09)
+Fuente: `opac/opac-search.pl` de Koha, rama 18.11.x (código de la comunidad; el
+comportamiento lo observó el usuario en la app).
+- Si el total es 1 y `format` no es `rss`, `opensearchdescription` ni `atom`, el script
+  **no devuelve la página de resultados**: redirige a
+  `/cgi-bin/koha/opac-detail.pl?biblionumber={id}` y termina. Con la preferencia
+  `BiblioDefaultView` en `isbd` o `marc` redirigiría a `opac-ISBDdetail.pl` u
+  `opac-MARCdetail.pl` (las dos vetadas en `robots.txt`). Hoy redirige a `opac-detail.pl`.
+- Ningún parámetro lo evita en HTML: `offset` y `count` no intervienen.
+- `format=rss2` no redirige, pero el RSS (`opac-opensearch.tt`) no da la disponibilidad
+  por biblioteca.
+- La URL de destino lleva solo `biblionumber`, **sin `language`**. Un cliente que siga la
+  redirección recibe la ficha en gallego (idioma por defecto).
+- Supuesto: que la plantilla de Xercode no haya modificado el script.
+- Cómo lo trata la app: [ADR-030](adr/ADR-030-busqueda-con-un-unico-resultado.md).
 
 ### Estructura de cada resultado (verificado)
 - Contenedor: `div.searchresults`.
@@ -104,6 +161,13 @@ rige por el [ADR-001](adr/ADR-001-fuente-de-datos-catalogo.md).
 - La biblioteca se identifica por **nombre visible**, no por código.
 
 ## 5. Detalle (`opac-detail.pl?biblionumber={id}`)
+
+### Redirecciones (verificado en el código, 2026-12-09)
+Fuente: `opac/opac-detail.pl` de Koha, rama 18.11.x.
+- Registro inexistente, o con todos sus ejemplares ocultos: redirige a
+  `/cgi-bin/koha/errors/404.pl`.
+- Registro suprimido (preferencia `OpacSuppression`): redirige a
+  `/cgi-bin/koha/opac-blocked.pl` o a `errors/404.pl`, según `OpacSuppressionRedirect`.
 
 ### Datos bibliográficos (verificado)
 Están en una línea HTML generada por XSLT:
@@ -144,8 +208,15 @@ normalización.
   - `td.status link[property="availability"][href]`: `http://schema.org/InStock` u
     `http://schema.org/OutOfStock`.
   - `span.item-status.{clase}`: `available` ("Dispoñible") o `checkedout` ("Prestado").
-- Otras clases de estado (no prestable, en tránsito, perdido, reservado…) no se han
-  observado en la muestra. Son un **supuesto pendiente**.
+- En la ficha guardada (`detail-1803751.html`, 13 ejemplares) las dos formas siempre
+  coinciden: 12 `InStock` + `available` y 1 `OutOfStock` + `checkedout`. Con esa muestra
+  no se puede saber si alguna vez discrepan.
+- Regla de la app (decidida por el usuario, 2026-12-09; `contracts.md`, sección 4): un
+  ejemplar está disponible solo si `InStock` **y** `available` a la vez. **Provisional**
+  hasta guardar una ficha con otros estados.
+- Otras clases de estado (no prestable, en tránsito, perdido, reservado…) **nunca se han
+  observado** en la muestra. Son un **supuesto pendiente**: no se sabe qué token de
+  `schema.org` ni qué clase llevan.
 - Textos de estado en JS: `"Prestado"` y `"Prestado ata (%s)"`.
 
 ## 6. Portadas (imágenes de cubierta)
@@ -209,3 +280,9 @@ navegador y lectura de dos scripts estáticos del OPAC (2026-12-07).
 | URLs de imagen copiadas por el usuario desde su navegador (portada local, Qlees y relleno) | 2026-12-07 |
 | https://catalogo-rbgalicia.xunta.gal/opac-tmpl/bootstrap/js/qlees.js (una petición) | 2026-12-07 |
 | https://catalogo-rbgalicia.xunta.gal/opac-tmpl/bootstrap/js/localcovers_18.1103002037.js (dos peticiones) | 2026-12-07 |
+| Página de búsqueda sin resultados guardada por el usuario (`q=asdf`, límite `homebranch:BC`), copia en `data/src/test/resources/no-results.html` | 2026-12-09 |
+| https://git.koha-community.org/Koha-community/Koha/raw/branch/18.11.x/opac/opac-search.pl (redirección con un único resultado) | 2026-12-09 |
+| https://git.koha-community.org/Koha-community/Koha/raw/branch/18.11.x/koha-tmpl/opac-tmpl/bootstrap/en/modules/opac-opensearch.tt (campos del RSS) | 2026-12-09 |
+| https://git.koha-community.org/Koha-community/Koha/raw/branch/18.11.x/opac/opac-detail.pl (redirecciones de la ficha) | 2026-12-09 |
+| https://git.koha-community.org/Koha-community/Koha/raw/branch/18.11.x/opac/opac-search.pl (la plantilla no depende de `idx`) | 2026-12-09 |
+| Búsqueda `idx=&q=frank+miller&branch_group_limit=branch%3ABC&offset=0&language=gl-ES` hecha por la sesión principal con `curl` ("53 resultados."; con `idx=ti`, 0 en la app) | 2026-12-09 |

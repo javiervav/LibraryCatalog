@@ -1,0 +1,17 @@
+<!--
+  Source: Material Icons by Google, icon "close" (style: Filled),
+  https://github.com/google/material-design-icons
+  (src/navigation/close/materialicons/24px.svg).
+  License: Apache License 2.0, https://www.apache.org/licenses/LICENSE-2.0
+  Modified: converted from SVG to Android Vector Drawable; geometry unchanged.
+  See THIRD_PARTY_NOTICES.md at the repository root.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M19,6.41L17.59,5 12,10.59 6.41,5 5,6.41 10.59,12 5,17.59 6.41,19 12,13.41 17.59,19 19,17.59 13.41,12z" />
+</vector>

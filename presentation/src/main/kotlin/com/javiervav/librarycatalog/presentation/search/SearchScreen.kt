@@ -1,0 +1,143 @@
+package com.javiervav.librarycatalog.presentation.search
+
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.text.input.clearText
+import androidx.compose.foundation.text.input.rememberTextFieldState
+import androidx.compose.material3.Scaffold
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.unit.dp
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+
+/** Maximum content width on wide screens (visual-criteria.md, section 8). */
+private val MaxContentWidth = 640.dp
+
+/** Search screen with state: gets its [SearchViewModel] and collects its state. */
+@Composable
+fun SearchScreen(
+    onBookClick: (bookId: String) -> Unit,
+    modifier: Modifier = Modifier,
+    viewModel: SearchViewModel = hiltViewModel(),
+) {
+    val state by viewModel.state.collectAsStateWithLifecycle()
+    SearchScreen(
+        state = state,
+        onEvent = viewModel::onEvent,
+        onBookClick = onBookClick,
+        modifier = modifier,
+    )
+}
+
+/**
+ * Search screen without state. The text of the field and the focus are UI element state kept
+ * here (ADR-024); the field text is only handed to the ViewModel inside [SearchUIEvent.Search].
+ */
+@Composable
+internal fun SearchScreen(
+    state: SearchUIState,
+    onEvent: (SearchUIEvent) -> Unit,
+    onBookClick: (bookId: String) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val textState = rememberTextFieldState()
+    val focusRequester = remember { FocusRequester() }
+    val focusManager = LocalFocusManager.current
+    val keyboardController = LocalSoftwareKeyboardController.current
+
+    // The keyboard is shown on entering the screen in the initial state (design, "Teclado").
+    LaunchedEffect(Unit) {
+        if (state is SearchUIState.Initial) {
+            focusRequester.requestFocus()
+            keyboardController?.show()
+        }
+    }
+
+    val hideKeyboard = {
+        keyboardController?.hide()
+        focusManager.clearFocus()
+    }
+
+    Scaffold(
+        modifier = modifier,
+        contentWindowInsets = WindowInsets.safeDrawing,
+    ) { innerPadding ->
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(innerPadding),
+            contentAlignment = Alignment.TopCenter,
+        ) {
+            Column(modifier = Modifier.widthIn(max = MaxContentWidth).fillMaxSize()) {
+                SearchInputBar(
+                    textState = textState,
+                    focusRequester = focusRequester,
+                    onSearch = {
+                        // Ignored for an empty or blank field (design, "Interacciones").
+                        if (textState.text.isNotBlank()) {
+                            onEvent(SearchUIEvent.Search(textState.text.toString()))
+                            hideKeyboard()
+                        }
+                    },
+                    onClear = {
+                        // Clears only the field; the shown results stay until the next search.
+                        textState.clearText()
+                        focusRequester.requestFocus()
+                        keyboardController?.show()
+                    },
+                )
+                SearchBody(
+                    state = state,
+                    onEvent = onEvent,
+                    onBookClick = onBookClick,
+                    onScrollStarted = { hideKeyboard() },
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun SearchBody(
+    state: SearchUIState,
+    onEvent: (SearchUIEvent) -> Unit,
+    onBookClick: (String) -> Unit,
+    onScrollStarted: () -> Unit,
+) {
+    when (state) {
+        SearchUIState.Initial -> InitialMessage()
+        is SearchUIState.Loading -> SearchSkeleton()
+        is SearchUIState.Results -> {
+            // Created inside this branch so that each new search starts at the top, and kept
+            // across navigation and rotation by the entry's saveable state (ui-models.md, 4.7).
+            val listState = rememberLazyListState()
+            SearchResults(
+                state = state,
+                listState = listState,
+                onBookClick = onBookClick,
+                onLoadNextPage = { onEvent(SearchUIEvent.LoadNextPage) },
+                onRetryNextPage = { onEvent(SearchUIEvent.RetryNextPage) },
+                onScrollStarted = onScrollStarted,
+            )
+        }
+        is SearchUIState.Empty -> EmptyMessage(query = state.query)
+        is SearchUIState.Error -> ErrorMessage(
+            error = state.error,
+            onRetryClick = { onEvent(SearchUIEvent.Retry) },
+        )
+    }
+}

@@ -1,0 +1,205 @@
+package com.javiervav.librarycatalog.data.datasource.remote
+
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
+import kotlin.test.assertFalse
+import kotlin.test.assertNull
+import kotlin.test.assertTrue
+
+class SearchResultsParserTest {
+
+    private fun fixture(name: String): String =
+        checkNotNull(javaClass.classLoader?.getResourceAsStream(name)) { "Missing $name" }
+            .use { it.readBytes().toString(Charsets.UTF_8) }
+
+    @Test
+    fun `real page gives every result with biblionumber and title`() {
+        val page = parseSearchResults(fixture("search-quijote.html"))
+
+        assertEquals(18, page.results.size)
+        assertEquals(page.results.size, page.results.map { it.biblionumber }.toSet().size)
+        assertTrue(page.results.all { it.title.isNotBlank() })
+        assertEquals("697722", page.results.first().biblionumber)
+    }
+
+    @Test
+    fun `real page reads total and next page`() {
+        val page = parseSearchResults(fixture("search-quijote.html"))
+
+        assertEquals(397, page.totalCount)
+        assertTrue(page.hasNextPage)
+    }
+
+    @Test
+    fun `real page first result is not available at the target library`() {
+        val first = parseSearchResults(fixture("search-quijote.html")).results.first()
+
+        assertEquals(
+            listOf("Glass, Bryan Jason Lee.", "Oeming, Michael Avon"),
+            first.authors,
+        )
+        assertEquals("[2005]", first.rawDate)
+        assertFalse(first.availableAtTargetLibrary)
+        assertTrue(first.title.startsWith("Quijote /"))
+    }
+
+    @Test
+    fun `real page second result is available at the target library`() {
+        val second = parseSearchResults(fixture("search-quijote.html")).results[1]
+
+        assertEquals("1803751", second.biblionumber)
+        assertEquals(listOf("Rushdie, Salman", "Calvo, Javier"), second.authors)
+        assertEquals(", 2020", second.rawDate)
+        assertTrue(second.availableAtTargetLibrary)
+    }
+
+    private fun page(
+        rows: String,
+        total: String? = TOTAL_SENTENCE,
+        pagination: String = "",
+    ) = """
+        <html><body>
+        ${total.orEmpty()}
+        $pagination
+        <div class="searchresults"><table class="table">$rows</table></div>
+        </body></html>
+    """.trimIndent()
+
+    private fun row(
+        title: String? = "A title",
+        biblionumber: String? = "42",
+        extra: String = "",
+    ): String {
+        val href = if (biblionumber == null) {
+            "/cgi-bin/koha/opac-detail.pl"
+        } else {
+            "/cgi-bin/koha/opac-detail.pl?biblionumber=$biblionumber"
+        }
+        val link = if (title == null) "" else "<a class=\"title\" href=\"$href\">$title</a>"
+        return "<tr><td class=\"bibliocol\">$link $extra</td></tr>"
+    }
+
+    @Test
+    fun `result without author date or availability has empty minor fields`() {
+        val result = parseSearchResults(page(row())).results.single()
+
+        assertEquals("42", result.biblionumber)
+        assertEquals("A title", result.title)
+        assertEquals(emptyList(), result.authors)
+        assertNull(result.rawDate)
+        assertFalse(result.availableAtTargetLibrary)
+    }
+
+    @Test
+    fun `author link is used when COinS has no author`() {
+        val extra = "<a class=\"author\" href=\"/x\">Cervantes, Miguel de</a>"
+
+        val result = parseSearchResults(page(row(extra = extra))).results.single()
+
+        assertEquals(listOf("Cervantes, Miguel de"), result.authors)
+    }
+
+    @Test
+    fun `results without title or biblionumber are omitted`() {
+        val rows = row(title = null) + row(biblionumber = null) + row(title = "  ") +
+            row("Kept", "7")
+
+        val page = parseSearchResults(page(rows))
+
+        assertEquals(listOf("7"), page.results.map { it.biblionumber })
+    }
+
+    @Test
+    fun `all results omitted is a source error`() {
+        val rows = row(title = null) + row(biblionumber = null)
+
+        assertFailsWith<SourceException> { parseSearchResults(page(rows)) }
+    }
+
+    @Test
+    fun `missing total gives null total and not an error`() {
+        val page = parseSearchResults(page(row(), total = null))
+
+        assertNull(page.totalCount)
+        assertEquals(1, page.results.size)
+    }
+
+    @Test
+    fun `unreadable total gives null total`() {
+        val total = "<p id=\"numresults\"><strong>Sen resultados.</strong></p>"
+
+        assertNull(parseSearchResults(page(row(), total = total)).totalCount)
+    }
+
+    @Test
+    fun `last page has no next page`() {
+        val pagination = """
+            <div class="pagination"><ul>
+            <li><a href="/p?offset=0">&laquo; Anterior</a></li>
+            <li><a href="/p?offset=0">1</a></li>
+            <li class="active"><a href="#">2</a></li>
+            </ul></div>
+        """.trimIndent()
+
+        assertFalse(parseSearchResults(page(row(), pagination = pagination)).hasNextPage)
+    }
+
+    @Test
+    fun `single page without pagination has no next page`() {
+        assertFalse(parseSearchResults(page(row())).hasNextPage)
+    }
+
+    @Test
+    fun `real page without results is an empty page`() {
+        val page = parseSearchResults(fixture("no-results.html"))
+
+        assertEquals(emptyList(), page.results)
+        assertFalse(page.hasNextPage)
+        assertEquals(0, page.totalCount)
+    }
+
+    @Test
+    fun `empty numresults without results container is a source error`() {
+        assertFailsWith<SourceException> {
+            parseSearchResults("<html><body><p id=\"numresults\"></p></body></html>")
+        }
+    }
+
+    @Test
+    fun `empty html is a source error`() {
+        assertFailsWith<SourceException> { parseSearchResults("") }
+    }
+
+    @Test
+    fun `unrelated html is a source error`() {
+        assertFailsWith<SourceException> {
+            parseSearchResults("<html><body><h1>Service unavailable</h1></body></html>")
+        }
+    }
+
+    @Test
+    fun `page with a total but no rows is a source error`() {
+        assertFailsWith<SourceException> {
+            parseSearchResults(
+                "<html><body>$TOTAL_SENTENCE</body></html>",
+            )
+        }
+    }
+
+    private companion object {
+        const val TOTAL_SENTENCE =
+            "<p id=\"numresults\"><strong>A súa busca xerou 3 resultados.</strong></p>"
+    }
+
+    @Test
+    fun `keyword page gives twenty results with biblionumber and title, total and next page`() {
+        val page = parseSearchResults(fixture("search-keyword-frank-miller.html"))
+
+        assertEquals(20, page.results.size)
+        assertEquals(page.results.size, page.results.map { it.biblionumber }.toSet().size)
+        assertTrue(page.results.all { it.biblionumber.isNotBlank() && it.title.isNotBlank() })
+        assertEquals(53, page.totalCount)
+        assertTrue(page.hasNextPage)
+    }
+}

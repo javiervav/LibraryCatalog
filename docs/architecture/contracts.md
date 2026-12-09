@@ -1,6 +1,6 @@
 # Contratos de dominio y de datos
 
-Derived from: [ADR-001](adr/ADR-001-fuente-de-datos-catalogo.md), [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-005](adr/ADR-005-cliente-http-y-parseo-html.md), [ADR-007](adr/ADR-007-politica-de-red.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-009](adr/ADR-009-anotaciones-inyeccion-en-domain.md), [ADR-010](adr/ADR-010-data-como-libreria-android.md), [ADR-011](adr/ADR-011-modelo-de-errores.md), [ADR-014](adr/ADR-014-paginacion-de-resultados.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md), [ADR-022](adr/ADR-022-modelos-de-ui-propios.md), [ADR-023](adr/ADR-023-timeouts-por-defecto.md), [ADR-028](adr/ADR-028-paquete-raiz-de-app.md)
+Derived from: [ADR-001](adr/ADR-001-fuente-de-datos-catalogo.md), [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-005](adr/ADR-005-cliente-http-y-parseo-html.md), [ADR-007](adr/ADR-007-politica-de-red.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-009](adr/ADR-009-anotaciones-inyeccion-en-domain.md), [ADR-010](adr/ADR-010-data-como-libreria-android.md), [ADR-011](adr/ADR-011-modelo-de-errores.md), [ADR-014](adr/ADR-014-paginacion-de-resultados.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md), [ADR-022](adr/ADR-022-modelos-de-ui-propios.md), [ADR-023](adr/ADR-023-timeouts-por-defecto.md), [ADR-028](adr/ADR-028-paquete-raiz-de-app.md), [ADR-030](adr/ADR-030-busqueda-con-un-unico-resultado.md); [ADR-032](adr/ADR-032-busqueda-por-palabra-clave.md)
 
 > **Estado: Vigente.** Aprobado por el usuario el 2026-12-06; `BookId` cambiado a
 > `data class` con aprobación del usuario el 2026-12-07; nombres de modelos y
@@ -9,7 +9,9 @@ Derived from: [ADR-001](adr/ADR-001-fuente-de-datos-catalogo.md), [ADR-003](adr/
 > Contrato `AppInfo` entre `:app` y `:data` (sección 4) añadido con aprobación del
 > usuario el 2026-12-08. Paquete `data.network` documentado según el código existente,
 > a petición del usuario, el 2026-12-08; paquetes de `:app` según ADR-028 (Accepted,
-> 2026-12-08).
+> 2026-12-08). Búsqueda con un único resultado (contratos internos de `:data`, sección 4,
+> y casos límite) según ADR-030 (Accepted, 2026-12-09); los contratos de `:domain` no
+> cambian.
 
 El Kotlin de este documento es especificación, no código de producción. Los nombres de
 paquete son relativos a `com.javiervav.librarycatalog`.
@@ -271,20 +273,41 @@ fun provideOkHttpClient(appInfo: AppInfo): OkHttpClient
 
 ```kotlin
 internal interface CatalogRemoteDataSource {
-    /** Throws IOException (network) or SourceException (HTTP not 2xx, unexpected HTML). */
+    /**
+     * Throws IOException (network) or SourceException (HTTP not 2xx, unexpected HTML).
+     * A redirect to opac-detail.pl (single result, ADR-030) is returned as a page with
+     * that one result.
+     */
     suspend fun search(query: String, offset: Int): SearchPageDto
 
-    /** Throws IOException or SourceException. */
+    /** Throws IOException or SourceException (any 3xx included). */
     suspend fun getBookDetail(biblionumber: String): BookDetailDto
 }
 
 internal class SourceException(message: String, cause: Throwable? = null) : Exception(message, cause)
 ```
 
-- Construye las URL de `opac-search.pl` (`idx=ti`, `q`, `branch_group_limit=branch:BC`,
+- Construye las URL de `opac-search.pl` (`idx`, `q`, `branch_group_limit=branch:BC`,
   `offset`) y `opac-detail.pl` (`biblionumber`). El parámetro `language=es-ES` lo añade el
   interceptor (ADR-007), no la fuente.
-- Respuesta no 2xx: `SourceException`.
+- **Índice de búsqueda ([ADR-032](adr/ADR-032-busqueda-por-palabra-clave.md)):** `idx`
+  va **vacío** (`idx=`, palabra clave), igual que la web del OPAC: no se envía `idx=ti`
+  ni se omite el parámetro. El HTML de respuesta es el mismo (código de
+  Koha 18.11, `koha-opac.md`, sección 4), así que `parseSearchResults` no cambia.
+- El `OkHttpClient` no sigue redirecciones (ADR-030). Respuesta no 2xx, incluida
+  cualquier 3xx: `SourceException`, con una única excepción en `search`:
+- **Búsqueda con un único resultado (ADR-030).** Koha responde 3xx hacia
+  `opac-detail.pl` (`koha-opac.md`, sección 4). Si `search` recibe un 3xx cuyo
+  `Location`, resuelto contra la URL pedida (`response.request.url.resolve(...)`), tiene
+  la ruta `/cgi-bin/koha/opac-detail.pl` y un `biblionumber` no vacío:
+  1. Pide esa ficha por el mismo camino que `getBookDetail(biblionumber)` (URL construida
+     por la fuente; `language` lo añade el interceptor).
+  2. Devuelve `SearchPageDto(results = listOf(detail.toSearchResultDto()),
+     hasNextPage = false, totalCount = 1)`.
+  3. El `biblionumber` es el de `Location`, no uno leído del HTML.
+  Un 3xx sin `Location`, con un `Location` ilegible o hacia otra ruta es
+  `SourceException`. Los errores de la petición de ficha se propagan igual
+  (`IOException` o `SourceException`).
 - Parsea en el dispatcher con calificador `@DefaultDispatcher` (ADR-008).
 
 ### Parsers (ADR-005)
@@ -298,7 +321,16 @@ internal fun parseBookDetail(html: String): BookDetailDto
 - `parseSearchResults` omite los resultados sin título o sin `biblionumber`; si la
   página tenía resultados y todos se omiten, lanza `SourceException`. Los datos menores
   ausentes (autor, año, editorial, total) quedan vacíos o `null`.
-- `parseBookDetail` lanza `SourceException` si falta el título.
+- `parseBookDetail` lanza `SourceException` si falta el título **o el `biblionumber`**.
+  El `biblionumber` se lee de `input[name=biblionumber]` y, si falta, del `title` de
+  `abbr.unapi-id` (`koha:biblionumber:{id}`); si no está en ninguno de los dos, la
+  página es `SourceException` aunque tenga título. Motivo: es un dato crítico (igual
+  que en la lista, sección 5) y su ausencia indica un cambio de plantilla o una página
+  que no es una ficha; `BookDetailDto.biblionumber` no admite `null`. En la búsqueda
+  con un único resultado el `biblionumber` del resultado es el de `Location` (ver
+  arriba), pero la ficha sin `biblionumber` sigue siendo `SourceException`: se usa el
+  mismo parser y la misma regla en los dos caminos. Es el único parser de ficha: lo
+  usan `getBookDetail` y la búsqueda con un único resultado (ADR-030).
 - Selectores según `koha-opac.md`: clases CSS, `schema.org` y COinS antes que textos.
 
 ### DTO
@@ -364,8 +396,39 @@ internal fun SearchPageDto.toModel(): SearchPageModel
 internal fun SearchResultDto.toModel(): BookSummaryModel
 internal fun BookDetailDto.toModel(): BookDetailModel   // keeps only González Garcés items
 internal fun ItemDto.toModel(): BookCopyModel
+
+// data.model, internal and pure: DTO -> DTO for a single-result search (ADR-030)
+internal fun BookDetailDto.toSearchResultDto(): SearchResultDto
 ```
 
+- `toSearchResultDto()` copia `biblionumber`, `title`, `authors` y `rawDate`, y calcula
+  `availableAtTargetLibrary` = algún ejemplar de la biblioteca objetivo está disponible.
+- **Reglas compartidas (ADR-030), definidas una sola vez** en `data.model` (`internal`,
+  puras). Nombres a criterio del developer.
+  - "El ejemplar es de la biblioteca objetivo": compara `homeLibrary` con el nombre de la
+    biblioteca objetivo, que vive en una única constante `internal`. Hoy es
+    `TARGET_LIBRARY_NAME`, privada en `SearchResultsParser.kt`; la usan también
+    `parseSearchResults` y esta regla.
+  - "El ejemplar está disponible" (`ItemDto.isAvailable()`): **las dos señales a la
+    vez**, `availability == "InStock"` (token de `schema.org` de
+    `link[property=availability]`) **y** `statusClass == "available"` (clase de
+    `span.item-status`), según `koha-opac.md`, sección 5. Si falta cualquiera de las
+    dos o no coinciden, el ejemplar no está disponible. Es la opción más prudente:
+    nunca muestra "disponible" un ejemplar que no se puede prestar (decidido por el
+    usuario, 2026-12-09, `docs/open-questions.md`).
+  - `ItemDto.toModel()` (7.2, paso 3) devuelve `CopyStatusModel.Available` si y solo si
+    `isAvailable()` es cierto; no repite ni reescribe la condición. Cómo se reparten
+    entre `CheckedOut` y `Unavailable` los ejemplares no disponibles aún no está
+    definido: lo fija el architect antes de empezar 7.2, paso 3.
+  - **Provisional**: la única ficha real guardada (`detail-1803751.html`) solo tiene
+    ejemplares con las dos señales de acuerdo (InStock + `available`, OutOfStock +
+    `checkedout`), así que no distingue esta regla de "una u otra" o de una sola
+    señal. Se revisa cuando haya una ficha guardada con ejemplares no prestables, en
+    tránsito, perdidos o reservados; cambiarla no afecta a `:domain`.
+  - Las usan `BookDetailDto.toModel()` (filtro), `ItemDto.toModel()` (estado) y
+    `toSearchResultDto()` (disponibilidad), para que la lista y la ficha no discrepen.
+- Supuesto no verificado (ADR-030): "Dispoñible(s) para préstamo" en la lista equivale a
+  esta regla en la ficha.
 - Cada una tiene su test en `:data/src/test`. Si una regla necesita datos externos al
   DTO (por ejemplo, el nombre de la biblioteca objetivo), se pasan como parámetro.
 
@@ -375,6 +438,9 @@ internal fun ItemDto.toModel(): BookCopyModel
 |------|-----------|
 | Texto vacío o solo espacios | El ViewModel no llama al caso de uso; no hay petición. En la UI, el botón de buscar está desactivado (`ui-models.md`) |
 | Búsqueda sin resultados | `Success(SearchPageModel(emptyList(), hasMore = false, totalCount = 0))`, o `totalCount = null` si el total no se puede leer |
+| Texto que coincide con el autor, la materia u otro campo y no con el título (por ejemplo, "frank miller") | Los mismos resultados que la web (`idx=` vacío, ADR-032); con el antiguo `idx=ti` daba 0 |
+| Búsqueda con un único resultado (Koha redirige a `opac-detail.pl`) | Se pide la ficha y se devuelve `Success(SearchPageModel(listOf(libro), hasMore = false, totalCount = 1))` (ADR-030) |
+| Redirección no esperada (cualquier 3xx que no sea la anterior, también en la ficha) | `Failure(CatalogError.Source)` (ADR-030) |
 | Sin conexión o timeout de conexión o de lectura (10 s, valores por defecto de OkHttp, ADR-023) | `Failure(CatalogError.Network)` |
 | HTTP no 2xx (incluido un bloqueo 403/429) | `Failure(CatalogError.Source)` |
 | HTML sin la estructura esperada | `Failure(CatalogError.Source)` |
@@ -383,8 +449,10 @@ internal fun ItemDto.toModel(): BookCopyModel
 | Un resultado sin título o sin `biblionumber` (datos críticos) | Se omite ese resultado; el resto de la página se muestra |
 | Página con resultados pero todos omitidos por faltar datos críticos | `Failure(CatalogError.Source)` (probable cambio de plantilla) |
 | Ficha sin título | `Failure(CatalogError.Source)` |
+| Ficha con título pero sin `biblionumber` (ni en `input[name=biblionumber]` ni en `abbr.unapi-id`) | `Failure(CatalogError.Source)`, también en la búsqueda con un único resultado |
+| Ejemplar con una sola de las dos señales de disponibilidad, o con las dos en desacuerdo | No disponible (regla "ejemplar disponible", sección 4; provisional) |
 | Ficha sin ejemplares de la González Garcés | `copies` vacía; no es error |
-| Ficha que no existe | `Failure(CatalogError.Source)` (respuesta de Koha no verificada) |
+| Ficha que no existe | `Failure(CatalogError.Source)`: Koha 18.11 redirige a `errors/404.pl` (código verificado, ADR-030), y el cliente no sigue redirecciones |
 | Cancelación (nueva búsqueda, salir de la pantalla) | Se relanza `CancellationException`; no es error |
 
 ## 6. Registro del debate
@@ -466,3 +534,24 @@ internal fun ItemDto.toModel(): BookCopyModel
 - 2026-12-08, ADR-028 (Accepted): `:app` usa la raíz `com.javiervav.librarycatalog` como
   paquete base, igual que su `namespace` y su `applicationId`. Se documentan sus paquetes
   en la sección 1.
+- 2026-12-09, ADR-030 (Accepted): una búsqueda con un único resultado hace que Koha
+  redirija a `opac-detail.pl`, y `parseSearchResults` fallaba. El cliente deja de seguir
+  redirecciones. `search` trata esa redirección pidiendo la ficha y devolviendo una
+  página de un resultado (`BookDetailDto.toSearchResultDto()`). Las reglas de biblioteca
+  objetivo y de disponibilidad se comparten entre la lista y la ficha. Los contratos de
+  `:domain` no cambian.
+- 2026-12-09, regla "ejemplar disponible" (`docs/open-questions.md`, pregunta del
+  developer en el paso 9 de 7.1): la sección 4 no decía cómo se combinan
+  `availability` y `statusClass` y definía la regla de forma circular (por
+  `ItemDto.toModel()`, que aún no existe). Opciones: Y, O o una sola señal; la única
+  ficha real no las distingue. El reviewer recomienda Y por prudencia. El usuario
+  decide: "Mantén Y y pásaselo al architect". Se define la regla de forma explícita
+  (Y), `ItemDto.toModel()` la reutiliza y queda provisional hasta tener una ficha con
+  otros estados. Sin ADR: no cambia dependencias ni contratos de `:domain`. Además, a
+  petición del reviewer, se documenta lo ya implementado: una ficha con título pero
+  sin `biblionumber` es `SourceException` (opción prudente; el dato es crítico).
+- 2026-12-09, índice de búsqueda: "frank miller" da 0 resultados en la app (`idx=ti`) y
+  53 en la web (`idx=` vacío, palabra clave). El usuario elige pasar a palabra clave
+  ("Opción 1, pásalo al architect"). Se redacta ADR-032, que el usuario acepta el mismo
+  día ("Acepto el ADR-032, pásalo al architect"). La sección 4 fija `idx=` vacío. Los
+  contratos de `:domain` no cambian.

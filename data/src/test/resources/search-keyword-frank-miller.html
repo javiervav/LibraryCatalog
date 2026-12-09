@@ -1,0 +1,9117 @@
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<!-- TEMPLATE FILE: opac-results.tt -->
+
+
+
+
+<html lang="gl" class="no-js">
+<head>
+
+<title>Rede de Bibliotecas de Galicia catálogo &rsaquo;  Resultados da busqueda  para 'frank miller'&nbsp;con límite(s):&nbsp;'(homebranch:BC) AND (suppress:0)' </title>
+
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="author" content="Xercode Media Software S.L.">
+<meta name="generator" content="Koha 18.1103002037" /> <!-- leave this for stats -->
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="shortcut icon" href="/opac-tmpl/bootstrap/images/rbgalicia/favicon.ico" type="image/x-icon" />
+
+ <link type="text/css" rel="stylesheet" href="/opac-tmpl/bootstrap/lib/bootstrap/css/bootstrap.min_18.1103002037.css">
+
+
+<link rel="stylesheet" type="text/css" href="/opac-tmpl/bootstrap/css/font-awesome.min.css" />
+
+
+ <link href="/opac-tmpl/bootstrap/lib/jquery/jquery-ui_18.1103002037.css" type="text/css" rel="stylesheet">
+
+
+
+
+ <link type="text/css" rel="stylesheet" href="/opac-tmpl/bootstrap/css/opac_18.1103002037.css">
+
+
+ 
+ <link rel="stylesheet" type="text/css" href="/opac-tmpl/bootstrap/css/xercode.css" />
+ 
+
+
+<link media="print" type="text/css" rel="stylesheet" href="/opac-tmpl/bootstrap/css/print_18.1103002037.css">
+
+<style>body {
+    background-color: #ffffff;
+    font-family: 'Open Sans', Arial, Helvetica, sans-serif;
+}
+.main {
+    border: 0px;
+}
+.navbar-inverse .navbar-inner {
+    color: #FFFFFF;
+    background: #0165AC;
+    border-color: transparent;
+}
+#members a.logout {
+    color: #FEFB56;
+}
+.dropdown-menu>li>a:hover,
+.dropdown-menu>li>a:focus,
+.dropdown-submenu:hover>a,
+.dropdown-submenu:focus>a {
+    color: #000000;
+    background-color: #C7C7C7;
+    background-image: linear-gradient(to bottom, #FFFFFF, #C7C7C7);
+}
+.btn:hover,
+.btn:focus,
+.btn:active,
+.btn.active,
+.btn.disabled,
+.btn[disabled] {
+    color: #000000;
+    background-color: #625989;
+}
+.btn-success {
+    background-image: linear-gradient(to bottom, #564c80, #564c80);
+}
+.btn-success:hover,
+.btn-success:focus,
+.btn-success:active,
+.btn-success.active,
+.btn-success.disabled,
+.btn-success[disabled] {
+    color: #fff;
+    background-color: #564c80;
+}
+.btn:hover,
+.btn:focus {
+    background-position: 0 0px;
+}
+.mastheadsearch {
+    -webkit-border-radius: 0px;
+    -moz-border-radius: 0px;
+    border-radius: 0px;
+    padding: .8em;
+    margin: 1.5em 0;
+    background: transparent;
+}
+.toolbar {
+    font-size: 100%;
+}
+a.title {
+    font-size: 120%;
+}
+.results_summary {
+    font-size: 100%;
+}
+span.results_summary.materialtype img {
+    width: 1.5em
+}
+#search-facets li li,
+#menu li li {
+    font-size: 100%;
+}
+div.mastheadsearch select {
+    border: 1px solid #CAC8C8;
+    background-color: #e4e4e4;
+    min-width: 164px;
+}
+div.mastheadsearch button#searchsubmit {
+    background-color: #0165AC;
+    background-image: none;
+    margin-left: 2px;
+    border-radius: 2px;
+}
+div.navbar-logo a.a-logo-rbgalicia{
+    display: block;
+    background: url("/opac-tmpl/bootstrap/images/rbgalicia/logo-rbgalicia-large.png") no-repeat scroll 0 0;
+    width: 433px;
+    height: 52px;
+    margin-top: 16px;
+    margin-left: 40px;
+    float: left;
+}
+
+div.navbar-logo a.a-logo-xunta{
+    display: block;
+    background: url("/opac-tmpl/bootstrap/images/rbgalicia/marca-positivo.png") no-repeat scroll 0 0;
+    width: 200px;
+    height: 52px;
+    margin-top: 16px;
+    margin-right: 40px;
+    float:right;
+    background-size: contain;
+}
+
+#opaccredits .logo-xunta-pie img {
+    max-height: 36px;
+}
+
+#moresearches {
+    text-align: center;
+}
+#moresearches li a {
+    color: #000;
+    font-weight: bold;
+}
+div.footer {
+    background: #057eb5;
+    color: #fff;
+}
+div.footer a:link {
+    color: #fff;
+}
+div.footer a:visited {
+    color: #fff;
+}
+div.footer a:hover {
+    color: #fff;
+}
+div.footer hr {
+    height: 0px;
+    padding: 0px;
+    margin: 5px 0px;
+    border-top: 1px solid #111;
+    border-bottom: 1px solid #222;
+}
+div.footer2 {
+    color: #fff;
+    padding: 9px 0
+}
+div.footer2 a:link {
+    color: #fff;
+}
+div.footer2 a:visited {
+    color: #fff;
+}
+div.footer2 a:hover {
+    color: #fff;
+}
+div.footer div.span12 {
+    margin-top: 10px;
+    padding-bottom: 8px;
+}
+div#opaccredits ul {
+    padding: 0;
+    margin: 0 0 0 0;
+}
+div#opaccredits0 {
+    text-align: right;
+}
+div.footer .info-pie li {
+    border-right: 1px solid #fff;
+    display: inline;
+    padding-right: 6px;
+    padding-left: 6px;
+}
+div.footer .info-pie li:first-child {
+    padding-left: 0px;
+}
+div.footer .info-pie li:last-child {
+    border-right: 0px solid #fff;
+}
+div.footer div.logo-galicia img {
+    position: absolute;
+    right: 0px;
+    margin-right: 21px;
+}
+#koha_url a {
+    color: #000;
+}
+div#holds div.please-note {
+    font-size: 1.2em;
+    background-color: rgba(255, 0, 0, 0.52);
+}
+div.memberentryhelp {
+    margin-left: 142px;
+}
+div#views{
+    border-bottom: 0px;
+}
+.logoFeder{
+    background-color: white;
+    padding: 2px;
+}
+span.shelvingloc.incart, span.backto_location {
+    color: red;
+    text-weight: bold;
+}
+@media (max-width: 1390px) {
+    div.mastheadsearch input#translControl1 {
+        width: 24%;
+    }
+}
+@media (max-width: 960px) {
+    div.footer2 {
+        padding-right: 24px;
+    }
+}
+@media (max-width: 769px) {
+    div.navbar-logo a.a-logo-rbgalicia{
+        margin-left: 0px;
+    }
+    div.navbar-logo a.a-logo-xunta{
+        margin-right: 0px;
+    }
+}
+@media (max-width: 744px) {
+    div.footer2 {
+        padding-right: 24px;
+    }
+    div.footer div.info-pie {
+        padding: 11px 11px 11px 11px;
+    }
+    div.footer div.logo-xunta-pie img {
+        margin-left: 18px;
+    }
+    div.footer div.logo-galicia img {
+        position: absolute;
+        right: 0px;
+        margin-right: 26px;
+    }
+    div.footer div.logo-galicia {
+        position: relative;
+        top: -113px;
+    }
+}
+@media (max-width: 699px) {
+    div.footer div.logo-galicia {
+        position: relative;
+        top: -133px;
+    }
+}
+@media (max-width: 450px) {
+    div.navbar-logo a.a-logo-rbgalicia{
+        background: url("/opac-tmpl/bootstrap/images/rbgalicia/logo-rbgalicia-short.png") no-repeat scroll 0 0;
+        width: 54px;
+        margin-left: 10px;
+    }
+    div.navbar-logo a.a-logo-xunta{
+        margin-right: 0px;
+    }
+}
+@media (max-width: 440px) {
+    div.footer div.logo-galicia {
+        position: relative;
+        top: -155px;
+    }
+}
+.ui-autocomplete-loading { background:url('/opac-tmpl/bootstrap/images/loading.gif') no-repeat right center }
+.ui-autocomplete-input {
+width: 630px;
+}
+.librarypulldown .transl1 {
+  width: 10%;
+}
+span#translControl {
+  padding: 5px;
+}div.vex.vex-theme-os {
+  overflow-y: initial !important;
+}
+div.vex-content{
+ width: 800px !important;
+}
+form.vex-dialog-form {
+ height: 250px;
+ overflow-y: auto;
+}
+vex-dialog-buttons {
+  width: 741px;
+}
+.vex.vex-theme-os .vex-close:before {
+    right: 44px !important;
+    top: -26px !important;
+    color: #f5f5f5 !important;
+    font-size: 17px !important;
+    content: "(x)Cerrar" !important;
+    font-family: "Helvetica Neue", sans-serif;
+}
+.vex.vex-theme-os .vex-content{
+    border-top: 20px solid #057eb5 !important;
+}
+.vex.vex-theme-os .vex-close:hover:before, .vex.vex-theme-os .vex-close:active:before {
+ background: transparent !important;
+ color: #CAC8C8 !important;
+}
+
+div.coverimages {
+    width: 136px;
+    height: 211px;
+}
+
+div.searchresults span.results_summary > span.checkedout {
+   color: crimson;
+   display: inline;
+}
+
+div.searchresults span.results_summary > span.unavailable {
+   color: black;
+}
+
+span[id^=qlees-preview],div[id^=qlees-preview]{
+    display: none;
+}
+
+#memberentry_mainaddress > ol > li > label {
+    width: 10em !important;
+}
+
+/* END */
+
+
+/* COMMENTS MODAL */
+@media screen and (min-width: 768px) {
+    #commentspolicymodal {
+        width: 80% !important; /* respsonsive width */
+        margin-left:-40% !important; /* width/2) */
+    }
+}
+@media screen and (min-width: 577px) {
+	#commentspolicymodal .modal-body {
+	    max-height: fit-content;
+	}
+}
+@media only screen and (max-width: 576px) {
+    #commentspolicymodal {
+        max-width: none !important;
+    }
+}
+.rbg-commentspolicy-cards { padding: 18px 20px; }
+.rbg-commentspolicy-cards .rbg-commentspolicy-card {
+  background: #f4f9fc;
+  border: 1px solid #d6e7f1;
+  border-left: 4px solid #057eb5;
+  border-radius: 4px;
+  padding: 18px 20px 16px 20px;
+}
+.rbg-commentspolicy-card {
+  padding: 18px 20px 16px 20px;
+}
+.rbg-commentspolicy-cards .rbg-commentspolicy-card + .rbg-commentspolicy-card { margin-top: 18px; }
+.rbg-commentspolicy-cards .rbg-commentspolicy-card h2 {
+  font-size: 20px;
+  font-weight: 600;
+  color: #057eb5;
+  margin: 0 0 .55em 0;
+  display: flex;
+  align-items: center;
+  gap: .55em;
+}
+.rbg-commentspolicy-cards .rbg-commentspolicy-card p { margin: 0 0 .8em 0; }
+.rbg-commentspolicy-cards .rbg-commentspolicy-card p:last-child { margin-bottom: 0; }
+.rbg-commentspolicy-cards .rbg-commentspolicy-card ul { padding-left: 1.3em; margin: 0; }
+.rbg-commentspolicy-cards .rbg-commentspolicy-card ul li { margin-bottom: .5em; }
+.rbg-commentspolicy-cards .rbg-commentspolicy-card ul li:last-child { margin-bottom: 0; }
+.rbg-commentspolicy-cards .rbg-commentspolicy-card ul li::marker { color: #057eb5; }
+.rbg-commentspolicy-cards .rbg-icon {
+  width: 22px; height: 22px;
+  color: #057eb5;
+  flex: 0 0 22px;
+}
+.rbg-commentspolicy-cards strong.rbg-keyword { color: #057eb5; }
+/* END */
+</style>
+
+<link rel="unapi-server" type="application/xml" title="unAPI" href="https://catalogo-rbgalicia.xunta.gal/cgi-bin/koha/unapi" />
+<link type="text/css" rel="stylesheet" href="/opac-tmpl/bootstrap/css/rbgalicia_18.1103002037.css">
+<link type="text/css" rel="stylesheet" href="/opac-tmpl/bootstrap/css/jquery-confirm.min_18.1103002037.css">
+
+ <link rel="stylesheet" type="text/css" href="/opac-tmpl/bootstrap/css/jquery.rating_18.1103002037.css">
+ 
+<!-- Respond.js brings responsive layout behavior to IE < v.9 -->
+<!--[if lt IE 9]>
+ <script src="/opac-tmpl/bootstrap/lib/respond.min.js"></script>
+<![endif]-->
+<script>
+    function _(s) { return s } // dummy function for gettext
+</script>
+<script src="/opac-tmpl/bootstrap/lib/modernizr.min_18.1103002037.js"></script>
+<script type="text/javascript" src="/opac-tmpl/bootstrap/js/qlees.js"></script>
+<script>
+    window.onpageshow = function(event) {
+        if (event.persisted) {
+            window.location.reload()
+        }
+    };
+</script>
+<link rel="stylesheet" type="text/css" href="/opac-tmpl/lib/vex/css/vex.css" />
+<link rel="stylesheet" type="text/css" href="/opac-tmpl/lib/vex/css/vex-theme-os.css" />
+<link rel="stylesheet" type="text/css" href="/opac-tmpl/lib/vex/css/vex-theme-flat-attack.css" />
+<link type="text/css" rel="stylesheet" href="/opac-tmpl/bootstrap/lib/font-awesome/css/font-awesome.min_18.1103002037.css">
+  
+
+
+
+
+ 
+
+
+<link href="https://catalogo-rbgalicia.xunta.gal/cgi-bin/koha/opac-search.pl?idx=&q=frank%20miller&limit=branch%3ABC&count=50&sort_by=acqdate_dsc&format=rss2" rel="alternate" title="Rede de Bibliotecas de Galicia Feed RSS da busca" type="application/rss+xml" />
+</head>
+
+
+
+
+ 
+
+
+ 
+
+
+
+
+ 
+
+<body ID="results" class="branch-default scrollto" >
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=GTM-MXQMXSV"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'GTM-MXQMXSV');
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div id="password-error-modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="password-error-modal-title" aria-hidden="true">
+ <div class="modal-dialog">
+ <div class="modal-content">
+ <div class="modal-header">
+ <button type="button" class="closebtn" data-dismiss="modal" aria-hidden="true">x</button>
+ <h3 id="password-error-modal-title">Non se puido cambiar o contrasinal</h3>
+ </div>
+ <div class="modal-body">
+ <div id="password-error-modal-body">
+ Requisitos do contrasinal: 
+ <ul>
+ <li><i data-id="password-error-min-length" class="fa fa-check" style="color:green"></i> Mínimo 8 caracteres</li>
+ 
+ <li><i data-id="password-error-one-digit" class="fa fa-check" style="color:green"></i> Ao menos un díxito</li>
+ <li><i data-id="password-error-one-lowercase" class="fa fa-check" style="color:green"></i> Ao menos unha letra minúscula</li>
+ <li><i data-id="password-error-one-uppercase" class="fa fa-check" style="color:green"></i> Ao menos unha letra maiúscula</li>
+ <li><i data-id="password-error-one-symbol" class="fa fa-check" style="color:green"></i> Ao menos un carácter especial .,;:-_+&lt;&gt;=?!#$%&amp;*@()[]</li>
+ 
+ <li><i data-id="password-error-match" class="fa fa-check" style="color:green"></i> Os contrasinais coinciden. </li>
+ </ul>
+  </div>
+ </div>
+ <div class="modal-footer">
+ <button type="button" class="btn btn-default cancel" data-dismiss="modal" id="password-error-modal-ok">Ok</button>
+ </div>
+ </div>
+ </div>
+</div>
+
+
+<div id="password-no-email-modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="password-no-email-modal-title" aria-hidden="true">
+ <div class="modal-dialog">
+ <div class="modal-content">
+ <div class="modal-header">
+ <button type="button" class="closebtn" data-dismiss="modal" aria-hidden="true">x</button>
+ <h3 id="password-no-email-modal-title">Non hai un enderezo electrónico para enviar o contrasinal</h3>
+ </div>
+ <div class="modal-body">
+ <div id="password-no-email-modal-body">
+ Podes crear un novo contrasinal ou asignar un enderezo electrónico para o envío do contrasinal. </div>
+ </div>
+ <div class="modal-footer">
+ <button type="button" class="btn btn-default cancel" data-dismiss="modal" id="password-no-email-modal-ok">Ok</button>
+ </div>
+ </div>
+ </div>
+</div>
+
+
+
+<script>
+const password_caps = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+const password_lower = 'abcdefghijklmnopqrstuvwxyz';
+const password_numbers = '0123456789';
+const password_symbols = '.,;:-_+<>=?!#$%&*@()[]';
+const password_chars = password_caps + password_lower + password_numbers + password_symbols;
+const password_length = 8;
+const strong_password = '1';
+
+
+class PasswordChecker {
+
+    get_random_char(chars) {
+        return chars.charAt(Math.floor(Math.random()*chars.length));
+    }
+    
+    generate_password() {
+        let length = password_length;
+        if ( length < 3 ) length = 3;
+        let password = this.get_random_char(password_caps) + 
+                       this.get_random_char(password_lower) + 
+                       this.get_random_char(password_numbers) + 
+                       this.get_random_char(password_symbols);
+
+        for ( var i = 0 ; i < length - 4; i++){
+            password += this.get_random_char(password_chars);
+        }
+        password = password.split('').sort(function(){return 0.5-Math.random()}).join(''); // shuffle
+        return password;
+    }
+
+    checkPasswordSet(controlname, value) {
+        $('i[data-id="' +  controlname +'"]').each( function (i, element) {
+            let control = $(element);
+            if (value) {
+                control.css('color', 'green'); 
+                control.removeClass('fa-times');
+                control.addClass('fa-check');
+            }
+            else {
+                control.css('color', 'red');
+                control.removeClass('fa-check');
+                control.addClass('fa-times');
+            }
+        });
+    }
+
+    checkPassword(newpassword, newpassword2, password_length = 8, showModal = true) {
+        const has_capital = newpassword.match(/[A-Z]/);
+        const has_lower = newpassword.match(/[a-z]/);
+        const has_number = newpassword.match(/[0-9]/);
+        const has_symbol = [...newpassword].some(c => [...password_symbols].includes(c));
+
+        const password_length_ok = newpassword.length >= password_length;
+        const password_match = newpassword == newpassword2;
+        if (strong_password == '0' ) {
+            this.checkPasswordSet('password-error-min-length', password_length_ok);
+            this.checkPasswordSet('password-error-match', password_match);
+            if (!password_length_ok || !password_match) {
+                if (showModal) $("#password-error-modal").modal("show");
+                return false;
+            }
+            return true;
+        }
+
+        this.checkPasswordSet('password-error-min-length', password_length_ok);
+        this.checkPasswordSet('password-error-one-digit', has_number);
+        this.checkPasswordSet('password-error-one-lowercase', has_lower);
+        this.checkPasswordSet('password-error-one-uppercase', has_capital);
+        this.checkPasswordSet('password-error-one-symbol', has_symbol);
+        this.checkPasswordSet('password-error-match', password_match);
+        if ( !has_capital || !has_lower || !has_number || !has_symbol || !password_length_ok || !password_match ) {
+            if (showModal) $("#password-error-modal").modal("show");
+            return false;
+        }
+        return true;
+    }
+    
+}
+</script>
+
+
+<div id="wrap">
+ <div id="header-region" class="noprint">
+ <div class="navbar navbar-inverse navbar-static-top">
+ <div class="navbar-inner">
+ <div class="container-fluid">
+ <h1 id="logo">
+ <a class="brand" href="/cgi-bin/koha/opac-main.pl">
+  Rede de Bibliotecas de Galicia  </a>
+ </h1>
+ 
+ <div id="cartDetails" class="cart-message">O seu carriño está baleiro.</div>
+ 
+ <ul class="nav">
+ 
+ <li>
+ <a href="#" id="cartmenulink" role="button" title="Agrupa os elementos nos que estas interesado">
+ <i id="carticon" class="fa fa-shopping-cart fa-icon-white"></i> <span class="cartlabel">Carriño</span> <span id="basketcount"></span>
+ </a>
+ </li>
+ 
+ 
+ <li class="divider-vertical"></li>
+ 
+ 
+ <li class="dropdown">
+ <a class="dropdown-toggle" data-toggle="dropdown" href="#" id="listsmenu" role="button" title="Amosar listas"><i class="fa fa-list fa-icon-white"></i> <span class="listslabel">Listas</span> <b class="caret"></b></a>
+ <ul aria-labelledby="listsmenu" role="menu" class="dropdown-menu">
+ 
+ <li role="presentation"><a href="/cgi-bin/koha/opac-shelves.pl?op=list&amp;category=2" tabindex="-1" role="menuitem"><strong>Listas públicas</strong></a></li>
+ 
+ 
+ <li role="presentation"><a href="/cgi-bin/koha/opac-shelves.pl?op=view&amp;shelfnumber=24717&amp;sortfield=title" tabindex="-1" role="menuitem">Museo Etnolóxico. Novidades bibliográficas 2026</a></li>
+ 
+ 
+ 
+ <li role="presentation"><a href="/cgi-bin/koha/opac-shelves.pl?op=view&amp;shelfnumber=26986&amp;sortfield=title" tabindex="-1" role="menuitem">BPV non ficción decembro 2026</a></li>
+ 
+ 
+ 
+ <li role="presentation"><a href="/cgi-bin/koha/opac-shelves.pl?op=view&amp;shelfnumber=26983&amp;sortfield=title" tabindex="-1" role="menuitem">B P PO Novidades ficción decembro</a></li>
+ 
+ 
+ 
+ <li role="presentation"><a href="/cgi-bin/koha/opac-shelves.pl?op=view&amp;shelfnumber=26982&amp;sortfield=title" tabindex="-1" role="menuitem">BPV ficción decembro 2026</a></li>
+ 
+ 
+ 
+ <li role="presentation"><a href="/cgi-bin/koha/opac-shelves.pl?op=view&amp;shelfnumber=26994&amp;sortfield=title" tabindex="-1" role="menuitem">BPV INFANTIL FICCIÓN DECEMBRO 2026</a></li>
+ 
+ 
+ 
+ <li role="presentation"><a href="/cgi-bin/koha/opac-shelves.pl?op=view&amp;shelfnumber=679&amp;sortfield=dateadded" tabindex="-1" role="menuitem">BPC Miguel González Garcés. Novidades Adultos</a></li>
+ 
+ 
+ 
+ <li role="presentation"><a href="/cgi-bin/koha/opac-shelves.pl?op=view&amp;shelfnumber=26979&amp;sortfield=title" tabindex="-1" role="menuitem">Biblioteca Lugo: Novidades non ficción decembro2026</a></li>
+ 
+ 
+ 
+ <li role="presentation"><a href="/cgi-bin/koha/opac-shelves.pl?op=view&amp;shelfnumber=26733&amp;sortfield=title" tabindex="-1" role="menuitem">Biblioteca Lugo: Novidades non ficción novembro2026</a></li>
+ 
+ 
+ 
+ <li role="presentation"><a href="/cgi-bin/koha/opac-shelves.pl?op=view&amp;shelfnumber=25700&amp;sortfield=title" tabindex="-1" role="menuitem">Biblioteca Lugo. LGTBIQ+ 2026</a></li>
+ 
+ 
+ 
+ <li role="presentation"><a href="/cgi-bin/koha/opac-shelves.pl?op=view&amp;shelfnumber=27015&amp;sortfield=title" tabindex="-1" role="menuitem">Biblioteca Lugo: Novidades ficción decembro2026	</a></li>
+ 
+ 
+ 
+ <li role="presentation"><a href="/cgi-bin/koha/opac-shelves.pl?op=list&amp;category=2" tabindex="-1" role="menuitem" class="listmenulink">Ver todo</a></li>
+ 
+ 
+ <li class="divider" role="presentation"></li>
+ 
+ <li role="presentation"><a href="/cgi-bin/koha/opac-shelves.pl?op=list&amp;category=1" tabindex="-1" role="menuitem"><strong>As súas listas</strong></a></li>
+ 
+ 
+ <li role="presentation"><a href="/cgi-bin/koha/opac-user.pl" tabindex="-1" class="menu-inactive loginModal-trigger" role="menuitem">Ingrese para crear as súas propias listas</a></li>
+ 
+ 
+ 
+ </ul> <!-- / .dropdown-menu -->
+ </li> <!-- / .dropdown -->
+ 
+ </ul> <!-- / .nav -->
+ <div id="listsDetails"></div>
+ 
+ <a id="user-menu-trigger" class="pull-right" href="#"><i class="fa fa-user fa-icon-white"></i> <span class="caret"></span></a>
+ <div id="members">
+ <ul class="nav pull-right">
+
+ 
+
+<li class="dropdown">
+ <a class="dropdown-toggle" data-toggle="dropdown" href="#" id="langmenu" role="button" title="Cambiar idioma"><i class="fa fa-flag fa-icon-white"></i> <span class="langlabel">Idiomas</span> <b class="caret"></b></a>
+ <ul aria-labelledby="langmenu" role="menu" class="dropdown-menu">
+ 
+ 
+ 
+ 
+ 
+ <li role="presentation"><a href="#" tabindex="-1" class="menu-inactive" role="menuitem">Galego&nbsp;<i class="fa fa-check"></i></a></li>
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ <li role="presentation"><a href="/cgi-bin/koha/opac-changelanguage.pl?language=es-ES"  tabindex="-1" role="menuitem">Castellano</a></li>
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ <li role="presentation"><a href="/cgi-bin/koha/opac-changelanguage.pl?language=en"  tabindex="-1" role="menuitem">English</a></li>
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ </ul> <!-- /# .dropdown-menu -->
+</li> <!-- / .dropdown -->
+
+
+
+ 
+ 
+ 
+ <li><a href="/cgi-bin/koha/opac-user.pl" class="login-link loginModal-trigger" role="button" data-toggle="modal">Ingrese na súa conta</a></li>
+ 
+ 
+ 
+ 
+ 
+ <li><p class="navbar-text"><a class="login-link" href="/cgi-bin/koha/opac-search-history.pl" title="Ver o seu historial de buscas">Historial de busca</a> [<a class="logout clearsh" href="/cgi-bin/koha/opac-search-history.pl?action=delete" title="Eliminar historial de buscas">x</a>]</p></li>
+ <li class="divider-vertical"></li>
+ 
+ 
+ 
+ 
+ </ul>
+ </div> <!-- /members -->
+ 
+ </div> <!-- /container-fluid -->
+ </div> <!-- /navbar-inner -->
+ </div> <!-- /navbar -->
+ <div class="navbar-logo clearfix">
+ <a href="http://rbgalicia.xunta.es" target="_blank" class="a-logo-rbgalicia"></a>
+ <a href="http://www.xunta.es" target="_blank" class="a-logo-xunta"></a>
+ </div>
+
+ 
+ </div> <!-- / header-region -->
+
+ <div class="container-fluid">
+ <div class="row-fluid">
+ <div id="opac-main-search">
+ <div class="span12">
+ 
+ 
+ 
+ <div class="mastheadsearch librarypulldown">
+ 
+ 
+ <form name="searchform" method="get" action="/cgi-bin/koha/opac-search.pl" id="searchform" class="form-inline">
+ <label for="masthead_search"> Busca por  </label>
+
+ <select name="idx" id="masthead_search">
+ 
+ <option value="">Palabra clave</option>
+ 
+ 
+ <option value="ti">Título</option>
+ 
+ 
+ <option value="au">Autor</option>
+ 
+ 
+ <option value="su">Materia</option>
+ 
+ 
+ <option value="nb">ISBN</option>
+ 
+ 
+ <option value="se">Series</option>
+ 
+ 
+ 
+ <option value="callnum">Sinatura topográfica</option>
+ 
+ 
+ </select>
+
+ 
+
+ 
+ 
+ <input class="transl1" id="translControl1" name="q" title="Escriba o termo de busca" type="text" value="frank miller" /><span id="translControl"></span>
+ 
+
+ 
+ 
+ <div class="input-append">
+ <input type="text" id="branch_group_limit_txt" name="branch_group_limit_txt" value="A Coruña – Biblioteca Pública Miguel González Garcés" class="ui-autocomplete-input" autocomplete="off" placeholder=""/>
+ <input type="hidden" id="select_library" name="branch_group_limit" value="branch:BC" />
+
+ <button type="submit" id="searchsubmit" class="btn btn-primary">Busca</button>
+ </div>
+ <button type="" id="librarieslist" class="btn btn-primary" onclick="getBranches(); return false;">Bibliotecas do catálogo</button>
+ 
+
+ </form>
+ 
+ </div> <!-- / .mastheadsearch -->
+ 
+
+ <div class="row-fluid">
+ <div id="moresearches">
+ <ul>
+ <li><a href="/cgi-bin/koha/opac-search.pl">Busca avanzada</a></li>
+ 
+ <li><a href="/cgi-bin/koha/opac-browser.pl">Explorar por xerarquía</a></li>
+ 
+ <li><a href="/cgi-bin/koha/opac-showreviews.pl">Comentarios recentes</a></li>
+ <li><a href="/cgi-bin/koha/opac-tags.pl">Nube de etiquetas</a></li>
+ 
+ 
+ 
+ <li><a href="/cgi-bin/koha/opac-suggestions.pl">Suxestións de compra</a></li>
+ 
+ </ul>
+ </div> <!-- /#moresearches -->
+ </div> <!-- /.row-fluid -->
+
+ 
+ </div> <!-- /.span10 -->
+ </div> <!-- /.opac-main-search -->
+ </div> <!-- / .row-fluid -->
+ </div> <!-- /.container-fluid -->
+
+ <!-- Login form hidden by default, used for modal window -->
+ <div id="loginModal" class="modal hide" tabindex="-1" role="dialog" aria-labelledby="modalLoginLabel" aria-hidden="true">
+ <div class="modal-header">
+ <button type="button" class="closebtn" data-dismiss="modal" aria-hidden="true">×</button>
+ <h3 id="modalLoginLabel">Ingrese na súa conta</h3>
+ </div>
+ <form action="/cgi-bin/koha/opac-user.pl" method="post" name="auth" id="modalAuth">
+ <input type="hidden" name="has-search-query" id="has-search-query" value="" />
+ <div class="modal-body">
+ 
+ <input type="hidden" name="koha_login_context" value="opac" />
+ <fieldset class="brief">
+ <label for="muserid">Usuario:</label><input type="text" id="muserid" name="userid" />
+ <label for="mpassword">Contrasinal:</label>
+ <div style="display:flex">
+ <input type="password" id="mpassword" name="password" />
+ 
+ <button data-id="loginpassword-button" style="font-size:1.5em;max-height:50px" title="Mostrar contrasinal" type="button"><i class="fa fa-eye"></i></button>
+
+ 
+ <script defer>
+        document.addEventListener('DOMContentLoaded', () => {
+            var login_password_button = $('button[data-id="loginpassword-button"]');
+            login_password_button.on('click',function(e) {
+                e.preventDefault();
+                const cp = document.getElementById("mpassword");
+
+                if (cp) {
+                    cp.type = cp.type == 'password' ? 'text' : 'password';
+                    $(this).html(cp.type == 'password' ? '<i class="fa fa-eye"></i>' : '<i class="fa fa-eye-slash"></i>');
+                }
+
+            });
+
+        });
+    </script>
+
+ </div>
+ 
+ 
+ 
+ <div id="patronregistration-modal" class="patronregistration">
+ <p>Non ten carné de biblioteca? <a href="https://autorexistro-rbgalicia.xunta.gal/" target="_blank">Solicíteo aquí.</a></p>
+ </div>
+ 
+ <p>Esqueceu o seu contrasinal? <a href="https://rexistrorbg.galiciale.gal/cgi-bin/account-remember.pl" target="_blank">Prema aquí</a></p>
+ </fieldset>
+ </div>
+ <div class="modal-footer">
+ <input class="btn btn-primary" type="submit" value="Ingrese" />
+ </div>
+ </form> <!-- /#auth -->
+ </div> <!-- /#modalAuth -->
+
+
+ <div class="main">
+ <ul class="breadcrumb">
+ <li><a href="/cgi-bin/koha/opac-main.pl">Inicio</a> <span class="divider">&rsaquo;</span></li>
+ <li>
+ 
+ <a href="#">Resultados da busca for ‘<span class="query_desc_xlate">frank miller</span>'&nbsp;con límite(s):&nbsp;'<span class="limit_desc_xlate">(homebranch:BC) AND (suppress:0)</span>'</a>
+ 
+ </li>
+ </ul>
+
+ 
+
+ <div id="maincontent" class="container-fluid">
+ <div class="row-fluid">
+ 
+ <div class="span2">
+ <div id="facetcontainer">
+ <!-- FACETS START -->
+ 
+
+
+ <div id="search-facets">
+ <h4><a href="#" class="menu-collapse-toggle">Refine a súa busqueda</a></h4>
+ <ul class="menu-collapse">
+ <!--<li id="availability_facet"><h5 id="facet-availability">Availability</h5>
+ <ul>
+ <li>
+ 
+ <a href="/cgi-bin/koha/opac-search.pl?idx=&q=frank%20miller&limit=branch%3ABC&amp;sort_by=relevance_dsc&amp;limit=available">Limit to currently available items.</a>
+ 
+ </li>
+ </ul>
+ 
+ </li>-->
+
+ 
+ 
+ <li id="homebranch_id">
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ <h5 id="facet-home-libraries">Bibliotecas de orixen</h5>
+ 
+ 
+ 
+ <ul>
+ 
+ 
+ 
+ 
+ 
+ 
+ <li>
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ <span class="facet-label"><a href="/cgi-bin/koha/opac-search.pl?idx=&q=frank%20miller&limit=branch%3ABC&amp;sort_by=relevance_dsc&limit=homebranch.raw:BC&=" title="BC (53)">A Coruña – Biblioteca Pública Miguel González Garcés</a></span>
+ 
+ 
+ </li>
+ 
+ 
+ <li>
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ <span class="facet-label"><a href="/cgi-bin/koha/opac-search.pl?idx=&q=frank%20miller&limit=branch%3ABC&amp;sort_by=relevance_dsc&limit=homebranch.raw:BL&=" title="BL (19)">Lugo – Biblioteca Pública de Lugo</a></span>
+ 
+ 
+ </li>
+ 
+ 
+ <li>
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ <span class="facet-label"><a href="/cgi-bin/koha/opac-search.pl?idx=&q=frank%20miller&limit=branch%3ABC&amp;sort_by=relevance_dsc&limit=homebranch.raw:BO&=" title="BO (19)">Ourense – Biblioteca Pública de Ourense Nós</a></span>
+ 
+ 
+ </li>
+ 
+ 
+ <li>
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ <span class="facet-label"><a href="/cgi-bin/koha/opac-search.pl?idx=&q=frank%20miller&limit=branch%3ABC&amp;sort_by=relevance_dsc&limit=homebranch.raw:BS&=" title="BS (24)">Santiago de Compostela – Biblioteca Pública Ánxel Casal</a></span>
+ 
+ 
+ </li>
+ 
+ 
+ <li>
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ <span class="facet-label"><a href="/cgi-bin/koha/opac-search.pl?idx=&q=frank%20miller&limit=branch%3ABC&amp;sort_by=relevance_dsc&limit=homebranch.raw:BV&=" title="BV (19)">Vigo – Biblioteca Pública Juan Compañel</a></span>
+ 
+ 
+ </li>
+ 
+ 
+ <li class="showmore">
+ <a href="/cgi-bin/koha/opac-search.pl?idx=&q=frank%20miller&limit=branch%3ABC&amp;sort_by=relevance_dsc&amp;expand=homebranch#homebranch_id">Amosar máis</a>
+ </li>
+ 
+ </ul>
+ </li>
+ 
+ 
+ 
+ <li id="librarygroups_id">
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ <h5 id="facet-language">Grupos de bibliotecas</h5>
+ 
+ 
+ 
+ 
+ 
+ <ul>
+ 
+ 
+ 
+ 
+ 
+ 
+ <li>
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ <span class="facet-label"><a href="/cgi-bin/koha/opac-search.pl?idx=&q=frank%20miller&limit=branch%3ABC&amp;sort_by=relevance_dsc&limit=librarygroups.raw:BPX&=" title="BPX (53)">Bibliotecas Públicas da Xunta de Galicia</a></span>
+ 
+ 
+ </li>
+ 
+ 
+ <li>
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ <span class="facet-label"><a href="/cgi-bin/koha/opac-search.pl?idx=&q=frank%20miller&limit=branch%3ABC&amp;sort_by=relevance_dsc&limit=librarygroups.raw:PI&=" title="PI (53)">Bibliotecas que fan préstamo intrabibliotecario na Rede</a></span>
+ 
+ 
+ </li>
+ 
+ 
+ <li>
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ <span class="facet-label"><a href="/cgi-bin/koha/opac-search.pl?idx=&q=frank%20miller&limit=branch%3ABC&amp;sort_by=relevance_dsc&limit=librarygroups.raw:RBMCBR&=" title="RBMCBR (9)">Cambre-Bibliotecas Públicas Municipais</a></span>
+ 
+ 
+ </li>
+ 
+ 
+ <li>
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ <span class="facet-label"><a href="/cgi-bin/koha/opac-search.pl?idx=&q=frank%20miller&limit=branch%3ABC&amp;sort_by=relevance_dsc&limit=librarygroups.raw:RMF&=" title="RMF (17)">Ferrol-Biblioteca Municipal</a></span>
+ 
+ 
+ </li>
+ 
+ 
+ <li>
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ <span class="facet-label"><a href="/cgi-bin/koha/opac-search.pl?idx=&q=frank%20miller&limit=branch%3ABC&amp;sort_by=relevance_dsc&limit=librarygroups.raw:OLE&=" title="OLE (14)">Oleiros-Bibliotecas Públicas Municipais</a></span>
+ 
+ 
+ </li>
+ 
+ 
+ <li class="showmore">
+ <a href="/cgi-bin/koha/opac-search.pl?idx=&q=frank%20miller&limit=branch%3ABC&amp;sort_by=relevance_dsc&amp;expand=librarygroups#librarygroups_id">Amosar máis</a>
+ </li>
+ 
+ </ul>
+ </li>
+ 
+ 
+ 
+ <li id="au_id">
+ <h5 id="facet-authors">Autores</h5><span class="facet-tip">Ordenado por relevancia</span>
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ <ul>
+ 
+ 
+ 
+ 
+ 
+ 
+ <li>
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ <span class="facet-label"><a href="/cgi-bin/koha/opac-search.pl?idx=&q=frank%20miller&limit=branch%3ABC&amp;sort_by=relevance_dsc&limit=au.raw:Miller%2520Frank&=" title="Miller Frank (29)">Miller Frank</a></span>
+ 
+ 
+ </li>
+ 
+ 
+ <li>
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ <span class="facet-label"><a href="/cgi-bin/koha/opac-search.pl?idx=&q=frank%20miller&limit=branch%3ABC&amp;sort_by=relevance_dsc&limit=au.raw:Varley%2520Lynn&=" title="Varley Lynn (4)">Varley Lynn</a></span>
+ 
+ 
+ </li>
+ 
+ 
+ <li>
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ <span class="facet-label"><a href="/cgi-bin/koha/opac-search.pl?idx=&q=frank%20miller&limit=branch%3ABC&amp;sort_by=relevance_dsc&limit=au.raw:Astaire%2520Fred&=" title="Astaire Fred (3)">Astaire Fred</a></span>
+ 
+ 
+ </li>
+ 
+ 
+ <li>
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ <span class="facet-label"><a href="/cgi-bin/koha/opac-search.pl?idx=&q=frank%20miller&limit=branch%3ABC&amp;sort_by=relevance_dsc&limit=au.raw:Mazzucchelli%2520David&=" title="Mazzucchelli David (3)">Mazzucchelli David</a></span>
+ 
+ 
+ </li>
+ 
+ 
+ <li>
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ <span class="facet-label"><a href="/cgi-bin/koha/opac-search.pl?idx=&q=frank%20miller&limit=branch%3ABC&amp;sort_by=relevance_dsc&limit=au.raw:Bitzer%2520G%2520W&=" title="Bitzer G W (2)">Bitzer G W</a></span>
+ 
+ 
+ </li>
+ 
+ 
+ <li class="showmore">
+ <a href="/cgi-bin/koha/opac-search.pl?idx=&q=frank%20miller&limit=branch%3ABC&amp;sort_by=relevance_dsc&amp;expand=au#au_id">Amosar máis</a>
+ </li>
+ 
+ </ul>
+ </li>
+ 
+ 
+ 
+ <li id="su-to_id">
+ 
+ 
+ 
+ 
+ 
+ <h5 id="facet-topics">Materias</h5><span class="facet-tip">Ordenado por relevancia</span>
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ <ul>
+ 
+ 
+ 
+ 
+ 
+ 
+ <li>
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ <span class="facet-label"><a href="/cgi-bin/koha/opac-search.pl?idx=&q=frank%20miller&limit=branch%3ABC&amp;sort_by=relevance_dsc&limit=su-to.raw:Cine%2520estadounidense&=" title="Cine estadounidense (2)">Cine estadounidense</a></span>
+ 
+ 
+ </li>
+ 
+ 
+ <li>
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ <span class="facet-label"><a href="/cgi-bin/koha/opac-search.pl?idx=&q=frank%20miller&limit=branch%3ABC&amp;sort_by=relevance_dsc&limit=su-to.raw:Jazz&=" title="Jazz (2)">Jazz</a></span>
+ 
+ 
+ </li>
+ 
+ 
+ <li>
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ <span class="facet-label"><a href="/cgi-bin/koha/opac-search.pl?idx=&q=frank%20miller&limit=branch%3ABC&amp;sort_by=relevance_dsc&limit=su-to.raw:Adaptaciones%2520cinematogr%25E1ficas&=" title="Adaptaciones cinematográficas (1)">Adaptaciones cinematográficas</a></span>
+ 
+ 
+ </li>
+ 
+ 
+ <li>
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ <span class="facet-label"><a href="/cgi-bin/koha/opac-search.pl?idx=&q=frank%20miller&limit=branch%3ABC&amp;sort_by=relevance_dsc&limit=su-to.raw:Bolcheviques&=" title="Bolcheviques (1)">Bolcheviques</a></span>
+ 
+ 
+ </li>
+ 
+ 
+ <li>
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ <span class="facet-label"><a href="/cgi-bin/koha/opac-search.pl?idx=&q=frank%20miller&limit=branch%3ABC&amp;sort_by=relevance_dsc&limit=su-to.raw:Cine%2520brit%25E1nico&=" title="Cine británico (1)">Cine británico</a></span>
+ 
+ 
+ </li>
+ 
+ 
+ <li class="showmore">
+ <a href="/cgi-bin/koha/opac-search.pl?idx=&q=frank%20miller&limit=branch%3ABC&amp;sort_by=relevance_dsc&amp;expand=su-to#su-to_id">Amosar máis</a>
+ </li>
+ 
+ </ul>
+ </li>
+ 
+ 
+ 
+ <li id="index-term-genre_id">
+ 
+ 
+ 
+ <h5 id="facet-genre">Xénero</h5><span class="facet-tip">Ordenado por relevancia</span>
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ <ul>
+ 
+ 
+ 
+ 
+ 
+ 
+ <li>
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ <span class="facet-label"><a href="/cgi-bin/koha/opac-search.pl?idx=&q=frank%20miller&limit=branch%3ABC&amp;sort_by=relevance_dsc&limit=index-term-genre.raw:C%25F3mic%2520americano&=" title="Cómic americano (19)">Cómic americano</a></span>
+ 
+ 
+ </li>
+ 
+ 
+ <li>
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ <span class="facet-label"><a href="/cgi-bin/koha/opac-search.pl?idx=&q=frank%20miller&limit=branch%3ABC&amp;sort_by=relevance_dsc&limit=index-term-genre.raw:Cine%2520estadounidense&=" title="Cine estadounidense (15)">Cine estadounidense</a></span>
+ 
+ 
+ </li>
+ 
+ 
+ <li>
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ <span class="facet-label"><a href="/cgi-bin/koha/opac-search.pl?idx=&q=frank%20miller&limit=branch%3ABC&amp;sort_by=relevance_dsc&limit=index-term-genre.raw:C%25F3mic%2520de%2520superh%25E9roes&=" title="Cómic de superhéroes (11)">Cómic de superhéroes</a></span>
+ 
+ 
+ </li>
+ 
+ 
+ <li>
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ <span class="facet-label"><a href="/cgi-bin/koha/opac-search.pl?idx=&q=frank%20miller&limit=branch%3ABC&amp;sort_by=relevance_dsc&limit=index-term-genre.raw:Cine%2520de%2520acci%25F3n&=" title="Cine de acción (6)">Cine de acción</a></span>
+ 
+ 
+ </li>
+ 
+ 
+ <li>
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ <span class="facet-label"><a href="/cgi-bin/koha/opac-search.pl?idx=&q=frank%20miller&limit=branch%3ABC&amp;sort_by=relevance_dsc&limit=index-term-genre.raw:C%25F3mic%2520de%2520superheroes&=" title="Cómic de superheroes (6)">Cómic de superheroes</a></span>
+ 
+ 
+ </li>
+ 
+ 
+ <li class="showmore">
+ <a href="/cgi-bin/koha/opac-search.pl?idx=&q=frank%20miller&limit=branch%3ABC&amp;sort_by=relevance_dsc&amp;expand=index-term-genre#index-term-genre_id">Amosar máis</a>
+ </li>
+ 
+ </ul>
+ </li>
+ 
+ 
+ 
+ <li id="pubdate_id">
+ 
+ 
+ 
+ 
+ <h5 id="facet-yr">Data de publicación</h5>
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ <ul>
+ 
+ 
+ 
+ 
+ 
+ 
+ <li>
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ <span class="facet-label"><a href="/cgi-bin/koha/opac-search.pl?idx=&q=frank%20miller&limit=branch%3ABC&amp;sort_by=relevance_dsc&limit=pubdate.raw:2002&=" title="2002 (5)">2002</a></span>
+ 
+ 
+ </li>
+ 
+ 
+ <li>
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ <span class="facet-label"><a href="/cgi-bin/koha/opac-search.pl?idx=&q=frank%20miller&limit=branch%3ABC&amp;sort_by=relevance_dsc&limit=pubdate.raw:2005&=" title="2005 (8)">2005</a></span>
+ 
+ 
+ </li>
+ 
+ 
+ <li>
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ <span class="facet-label"><a href="/cgi-bin/koha/opac-search.pl?idx=&q=frank%20miller&limit=branch%3ABC&amp;sort_by=relevance_dsc&limit=pubdate.raw:2007&=" title="2007 (4)">2007</a></span>
+ 
+ 
+ </li>
+ 
+ 
+ <li>
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ <span class="facet-label"><a href="/cgi-bin/koha/opac-search.pl?idx=&q=frank%20miller&limit=branch%3ABC&amp;sort_by=relevance_dsc&limit=pubdate.raw:2008&=" title="2008 (8)">2008</a></span>
+ 
+ 
+ </li>
+ 
+ 
+ <li>
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ <span class="facet-label"><a href="/cgi-bin/koha/opac-search.pl?idx=&q=frank%20miller&limit=branch%3ABC&amp;sort_by=relevance_dsc&limit=pubdate.raw:2009&=" title="2009 (6)">2009</a></span>
+ 
+ 
+ </li>
+ 
+ 
+ <li class="showmore">
+ <a href="/cgi-bin/koha/opac-search.pl?idx=&q=frank%20miller&limit=branch%3ABC&amp;sort_by=relevance_dsc&amp;expand=pubdate#pubdate_id">Amosar máis</a>
+ </li>
+ 
+ </ul>
+ </li>
+ 
+ 
+ 
+ <li id="ln_id">
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ <h5 id="facet-language">Idioma</h5><span class="facet-tip">Ordenado por relevancia</span>
+ 
+ 
+ 
+ 
+ 
+ 
+ <ul>
+ 
+ 
+ 
+ 
+ 
+ 
+ <li>
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ <span class="facet-label"><a href="/cgi-bin/koha/opac-search.pl?idx=&q=frank%20miller&limit=branch%3ABC&amp;sort_by=relevance_dsc&limit=ln.raw:spa&=" title="spa (38)">Castelán</a></span>
+ 
+ 
+ </li>
+ 
+ 
+ <li>
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ <span class="facet-label"><a href="/cgi-bin/koha/opac-search.pl?idx=&q=frank%20miller&limit=branch%3ABC&amp;sort_by=relevance_dsc&limit=ln.raw:mul&=" title="mul (7)">Multilingüe</a></span>
+ 
+ 
+ </li>
+ 
+ 
+ <li>
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ <span class="facet-label"><a href="/cgi-bin/koha/opac-search.pl?idx=&q=frank%20miller&limit=branch%3ABC&amp;sort_by=relevance_dsc&limit=ln.raw:eng&=" title="eng (6)">Inglés</a></span>
+ 
+ 
+ </li>
+ 
+ 
+ <li>
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ <span class="facet-label"><a href="/cgi-bin/koha/opac-search.pl?idx=&q=frank%20miller&limit=branch%3ABC&amp;sort_by=relevance_dsc&limit=ln.raw:ger&=" title="ger (1)">Alemán</a></span>
+ 
+ 
+ </li>
+ 
+ 
+ <li>
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ <span class="facet-label"><a href="/cgi-bin/koha/opac-search.pl?idx=&q=frank%20miller&limit=branch%3ABC&amp;sort_by=relevance_dsc&limit=ln.raw:zxx&=" title="zxx (1)">Sen contido lingüístico</a></span>
+ 
+ 
+ </li>
+ 
+ 
+ </ul>
+ </li>
+ 
+ 
+ 
+ <li id="title-series_id">
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ <h5 id="facet-series">Series</h5><span class="facet-tip">Ordenado por relevancia</span>
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ <ul>
+ 
+ 
+ 
+ 
+ 
+ 
+ <li>
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ <span class="facet-label"><a href="/cgi-bin/koha/opac-search.pl?idx=&q=frank%20miller&limit=branch%3ABC&amp;sort_by=relevance_dsc&limit=title-series.raw:Joyas%2520del%2520cine%2520C%25EDrculo%2520Media%2520Direct&=" title="Joyas del cine Círculo Media Direct (5)">Joyas del cine Círculo Media Direct</a></span>
+ 
+ 
+ </li>
+ 
+ 
+ <li>
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ <span class="facet-label"><a href="/cgi-bin/koha/opac-search.pl?idx=&q=frank%20miller&limit=branch%3ABC&amp;sort_by=relevance_dsc&limit=title-series.raw:Colecci%25F3n%2520Obras%2520maestras&=" title="Colección Obras maestras (2)">Colección Obras maestras</a></span>
+ 
+ 
+ </li>
+ 
+ 
+ <li>
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ <span class="facet-label"><a href="/cgi-bin/koha/opac-search.pl?idx=&q=frank%20miller&limit=branch%3ABC&amp;sort_by=relevance_dsc&limit=title-series.raw:Colecci%25F3n%2520Obras%2520maestras%2520Editorial%2520PlanetaDe%2520Agostini&=" title="Colección Obras maestras Editorial PlanetaDe Agostini (2)">Colección Obras maestras Editorial PlanetaDe Agostini</a></span>
+ 
+ 
+ </li>
+ 
+ 
+ <li>
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ <span class="facet-label"><a href="/cgi-bin/koha/opac-search.pl?idx=&q=frank%20miller&limit=branch%3ABC&amp;sort_by=relevance_dsc&limit=title-series.raw:DC&=" title="DC (2)">DC</a></span>
+ 
+ 
+ </li>
+ 
+ 
+ <li>
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ <span class="facet-label"><a href="/cgi-bin/koha/opac-search.pl?idx=&q=frank%20miller&limit=branch%3ABC&amp;sort_by=relevance_dsc&limit=title-series.raw:DC%2520Comics%2520PLaneta%2520deAgostini&=" title="DC Comics PLaneta deAgostini (2)">DC Comics PLaneta deAgostini</a></span>
+ 
+ 
+ </li>
+ 
+ 
+ <li class="showmore">
+ <a href="/cgi-bin/koha/opac-search.pl?idx=&q=frank%20miller&limit=branch%3ABC&amp;sort_by=relevance_dsc&amp;expand=title-series#title-series_id">Amosar máis</a>
+ </li>
+ 
+ </ul>
+ </li>
+ 
+ 
+ 
+ <li id="ta_id">
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ <h5 id="facet-audience">Audiencia</h5><span class="facet-tip">Ordenado por relevancia</span>
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ <ul>
+ 
+ 
+ 
+ 
+ 
+ 
+ <li>
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ <span class="facet-label"><a href="/cgi-bin/koha/opac-search.pl?idx=&q=frank%20miller&limit=branch%3ABC&amp;sort_by=relevance_dsc&limit=ta.raw:e&=" title="e (19)">Adulto</a></span>
+ 
+ 
+ </li>
+ 
+ 
+ <li>
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ <span class="facet-label"><a href="/cgi-bin/koha/opac-search.pl?idx=&q=frank%20miller&limit=branch%3ABC&amp;sort_by=relevance_dsc&limit=ta.raw:g&=" title="g (9)">Xeral</a></span>
+ 
+ 
+ </li>
+ 
+ 
+ <li>
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ <span class="facet-label"><a href="/cgi-bin/koha/opac-search.pl?idx=&q=frank%20miller&limit=branch%3ABC&amp;sort_by=relevance_dsc&limit=ta.raw:b&=" title="b (2)">Primaria (6-8)</a></span>
+ 
+ 
+ </li>
+ 
+ 
+ <li>
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ <span class="facet-label"><a href="/cgi-bin/koha/opac-search.pl?idx=&q=frank%20miller&limit=branch%3ABC&amp;sort_by=relevance_dsc&limit=ta.raw:c&=" title="c (2)">Pre-adolescente (9-13)</a></span>
+ 
+ 
+ </li>
+ 
+ 
+ </ul>
+ </li>
+ 
+ 
+ 
+ <li id="itype_id">
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ <h5 id="facet-itemtypes">Tipos de ítem</h5><span class="facet-tip">Ordenado por relevancia</span>
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ <ul>
+ 
+ 
+ 
+ 
+ 
+ 
+ <li>
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ <span class="facet-label"><a href="/cgi-bin/koha/opac-search.pl?idx=&q=frank%20miller&limit=branch%3ABC&amp;sort_by=relevance_dsc&limit=itype.raw:LPA&=" title="LPA (26)">Libro prestable adultos</a></span>
+ 
+ 
+ </li>
+ 
+ 
+ <li>
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ <span class="facet-label"><a href="/cgi-bin/koha/opac-search.pl?idx=&q=frank%20miller&limit=branch%3ABC&amp;sort_by=relevance_dsc&limit=itype.raw:LP&=" title="LP (20)">Libro prestable</a></span>
+ 
+ 
+ </li>
+ 
+ 
+ <li>
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ <span class="facet-label"><a href="/cgi-bin/koha/opac-search.pl?idx=&q=frank%20miller&limit=branch%3ABC&amp;sort_by=relevance_dsc&limit=itype.raw:VDA&=" title="VDA (19)">Vídeo prestable adultos</a></span>
+ 
+ 
+ </li>
+ 
+ 
+ <li>
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ <span class="facet-label"><a href="/cgi-bin/koha/opac-search.pl?idx=&q=frank%20miller&limit=branch%3ABC&amp;sort_by=relevance_dsc&limit=itype.raw:VD&=" title="VD (17)">Vídeo prestable </a></span>
+ 
+ 
+ </li>
+ 
+ 
+ <li>
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ <span class="facet-label"><a href="/cgi-bin/koha/opac-search.pl?idx=&q=frank%20miller&limit=branch%3ABC&amp;sort_by=relevance_dsc&limit=itype.raw:SO&=" title="SO (8)">Sonoro prestable </a></span>
+ 
+ 
+ </li>
+ 
+ 
+ <li class="showmore">
+ <a href="/cgi-bin/koha/opac-search.pl?idx=&q=frank%20miller&limit=branch%3ABC&amp;sort_by=relevance_dsc&amp;expand=itype#itype_id">Amosar máis</a>
+ </li>
+ 
+ </ul>
+ </li>
+ 
+ 
+ </ul>
+ </div> <!-- / #search-facets -->
+
+ 
+
+
+ <!-- FACETS END -->
+ </div>
+ </div>
+ 
+
+ <div class="span10 maincontent">
+
+ 
+ <p id="numresults">
+ <strong>A súa busca xerou 53 resultados.</strong>
+  <a href="https://catalogo-rbgalicia.xunta.gal/cgi-bin/koha/opac-search.pl?idx=&q=frank%20miller&limit=branch%3ABC&amp;count=50&amp;sort_by=acqdate_dsc&amp;format=rss2" class="rsssearchlink noprint"><img alt="Suscribirse a esta busqueda" class="rsssearchicon" src="/opac-tmpl/bootstrap/images/feed-icon-16x16.png" title="Suscribirse a esta busqueda" /></a>
+ 
+ </p>
+ 
+
+ <div id="userresults">
+ 
+
+ <div id="top-pages">
+ <div class="pagination pagination-small noprint">
+ 
+ <ul>
+ 
+ 
+ 
+ <li class="active"><a href="#">1</a></li>
+ 
+ 
+ 
+ <li><a href="/cgi-bin/koha/opac-search.pl?idx=&q=frank%20miller&limit=branch%3ABC&amp;offset=20&amp;sort_by=relevance_dsc">2</a></li>
+ 
+ 
+ 
+ <li><a href="/cgi-bin/koha/opac-search.pl?idx=&q=frank%20miller&limit=branch%3ABC&amp;offset=40&amp;sort_by=relevance_dsc">3</a></li>
+ 
+ 
+ 
+ <li><a href="/cgi-bin/koha/opac-search.pl?idx=&q=frank%20miller&limit=branch%3ABC&amp;offset=20&amp;sort_by=relevance_dsc">Seguinte &raquo;</a></li>
+ <li><a href="/cgi-bin/koha/opac-search.pl?idx=&q=frank%20miller&limit=branch%3ABC&amp;offset=40&amp;sort_by=relevance_dsc">Último</a></li>
+ 
+ </ul>
+ </div>
+
+</div>
+
+ 
+ 
+ 
+ 
+ 
+
+ <!-- Search Results Table -->
+ 
+
+ <div class="searchresults">
+ <form action="/cgi-bin/koha/opac-search.pl" method="get" name="bookbag_form" id="bookbag_form" class="checkboxed">
+ 
+ 
+ <input type="hidden" name="idx" value=""/>
+ 
+ <input type="hidden" name="q" value="frank miller"/>
+ 
+ 
+ <input type="hidden" name="limit" value="branch:BC"/>
+ 
+ 
+ <input id="multibranchflag" name="multibranchflag" type="hidden" value="branch:BC" />
+
+ <div id="toolbar" class="toolbar clearfix">
+ 
+ <div class="highlight_controls noprint">
+ <a href="#" class="highlight_toggle" id="highlight_toggle_off">De-resaltar</a>
+ <a href="#" class="highlight_toggle" id="highlight_toggle_on">Resaltar</a>
+ </div>
+ 
+ 
+ <div class="sort_by pull-right">
+ <select id="sort_by" class="resort" name="sort_by"> <option value="relevance">Relevancia</option>
+<optgroup label="Popularidade">
+ 
+ <option value="popularity_dsc">Popularidade (maior a menor)</option>
+ 
+ 
+ <option value="popularity_asc">Popularidade (menor a maior)</option>
+ 
+</optgroup>
+<optgroup label="Autor">
+ 
+ <option value="author_az">Autor (A-Z)</option>
+ 
+ 
+ <option value="author_za">Autor (Z-A)</option>
+ 
+</optgroup>
+<optgroup label="Sinatura topográfica">
+ 
+ <option value="call_number_asc">Sinatura topográfica (0-9 a A-Z)</option>
+ 
+ 
+ <option value="call_number_dsc">Sinatura topográfica (Z-A a 9-0)</option>
+ 
+</optgroup>
+<optgroup label="Datas">
+ 
+ <option value="pubdate_dsc">Publicación/Data de Copyright: novos a vellos</option>
+ 
+ 
+ <option value="pubdate_asc">Publicación/Data de Copyright: vellos a novos</option>
+ 
+ 
+ <option value="acqdate_dsc">Data de adquisición: Novos a vellos</option>
+ 
+ 
+ <option value="acqdate_asc">Data de adquisición: Vellos a novos</option>
+ 
+</optgroup>
+<optgroup label="Título">
+ 
+ <option value="title_az">Título (A-Z)</option>
+ 
+ 
+ <option value="title_za">Título (Z-A)</option>
+ 
+</optgroup>
+ </select>
+ <input class="btn btn-small clearfix" id="sortsubmit" type="submit" value="Ir" />
+ </div>
+ 
+ </div> <!-- / #toolbar -->
+
+
+
+ <div id="selections-toolbar" class="toolbar noprint">
+ <!-- checkall, clearall are now needed for placehold -->
+ <span class="checkall"></span>
+ <span class="clearall"></span> <span class="sep">|</span>
+
+ <span class="links">
+ 
+ <span class="addto"></span>
+ 
+ <span id="placehold"><!-- input class="submit" type="submit" value="Place Hold"/ --></span>
+
+ 
+ </span> <!-- / .links -->
+ </div> <!-- / #selections-toolbar -->
+
+ <!-- TABLE RESULTS START -->
+ <table class="table">
+
+ <!-- Actual Search Results -->
+ 
+ <tr>
+ 
+ <td class="select selectcol">
+ 
+ <input type="checkbox" class="cb" id="bib495766" name="biblionumber" value="495766" /> <label for="bib495766"></label>
+ 
+ </td>
+ 
+ <td class="select selectcol">
+ 
+ </td>
+
+ 
+
+ 
+ <td class="bibliocol">
+ <div class="coverimages itemtype_">
+ <a class="p1" href="/cgi-bin/koha/opac-detail.pl?biblionumber=495766">
+ 
+ 
+ 
+
+ 
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+ 
+ <span style="block" title="Eisner-Miller " bib="495766" class="8498144922" id="qlees-thumbnail1"></span>
+ 
+ 
+
+ </a>
+
+ 
+
+ 
+ </div> <!-- div coverimages -->
+ 
+ <!-- COinS / Openurl -->
+ <span class="Z3988" title="ctx_ver=Z39.88-2004&amp;amp;rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Abook&amp;amp;rft.genre=book&amp;amp;rft.btitle=Eisner-Miller+/+&amp;amp;rft.isbn=84-9814-492-2&amp;amp;rft.issn=&amp;amp;rft.aulast=&amp;amp;rft.aufirst=&amp;amp;rft.au=Eisner,+Will&amp;amp;rft.au=Miller,+Frank.&amp;amp;rft.pub=Norma,+&amp;amp;rft.date=2006.&amp;amp;rft.pages="></span>
+ 
+
+ 
+ 
+ 
+ <a class="title" href="/cgi-bin/koha/opac-detail.pl?biblionumber=495766" title="Ver detalles para este título">
+    Eisner-Miller /    entrevista moderada por Charles Brownstein. </a>
+
+ 
+ <div>por <a class="author" href="/cgi-bin/koha/opac-search.pl?q=an:58919" title="Busca traballos deste autor">Eisner, Will</a></div>
+ 
+
+ 
+ <span class="results_summary materialtype">
+ <img alt="Tipo de material" src="/opac-tmpl/bootstrap/materialtypeimg/icons-xercode/BK.png" title="Tipo de material" /> Monografía
+ </span>
+ 
+ 
+ 
+ <span class="results_summary publisher">
+ <span class="label">Publicación:</span>
+ Barcelona :  
+ Norma, 
+ 
+ 2006
+ 
+ </span>
+ 
+
+ 
+ <span class="results_summary physicaldescription">
+ <span class="label">Descrición física:</span>
+  347 p. : 
+  23 cm.
+ </span>
+ 
+
+ 
+
+ 
+
+ <div>
+ <span class="results_summary">
+ 
+ </br>
+ <span class="available"><strong>Dispoñible(s) para préstamo:</strong>
+ 
+ 
+ <span>
+ 
+
+ 
+ A Coruña – Biblioteca Pública Miguel González Garcés
+ 
+
+ 
+  (1) 
+ 
+
+ </span>
+ 
+ 
+ <span>
+ 
+
+ 
+ Lugo – Biblioteca Pública de Lugo
+ 
+
+ 
+  (1) 
+ 
+
+ </span>
+ 
+ 
+ <span>
+ 
+
+ 
+ Ourense – Biblioteca Pública de Ourense Nós
+ 
+
+ 
+  (1) 
+ 
+
+ </span>
+ 
+ 
+ <span>
+ 
+
+ 
+ Pontevedra – Biblioteca Pública Antonio Odriozola
+ 
+
+ 
+  (1) 
+ 
+
+ </span>
+ 
+ 
+ <span>
+ 
+
+ 
+ Santiago de Compostela – Biblioteca Pública Ánxel Casal
+ 
+
+ 
+  (1) 
+ 
+
+ </span>
+ 
+ 
+ <span>
+ 
+
+ 
+ Vigo – Biblioteca Pública Juan Compañel
+ 
+
+ 
+  (1) 
+ 
+
+ </span>
+ 
+ 
+ <span>
+ 
+
+ 
+ Santiago de Compostela – Biblioteca de Galicia
+ 
+
+ 
+  (1) 
+ 
+
+ </span>
+ 
+ 
+ <span>
+ 
+
+ 
+ Ribeira – Biblioteca Pública Municipal de Ribeira
+ 
+
+ 
+  (1) 
+ 
+
+ </span>
+ 
+ </span>
+ 
+
+ <span class="checkedout">
+ 
+ </span>
+ <span class="unavailable">
+ 
+ </br>
+ <strong>Reservado(s) ou consulta en biblioteca (para comprobar o estado, prema no título):</strong>
+ 
+ 
+ Santiago de Compostela – Biblioteca de Galicia
+ 
+ (2)
+ 
+ 
+<!-- TODO: 18.11.x
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+-->
+ </span>
+ </span> <!-- / .results_summary -->
+ </div>
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+ <div class="results_summary ratings">
+ 
+ 
+ 
+ 
+ <input class="star" type="radio"  name="rating-495766" value="1" disabled="disabled"   />
+ 
+ 
+ 
+ <input class="star" type="radio"  name="rating-495766" value="2" disabled="disabled"   />
+ 
+ 
+ 
+ <input class="star" type="radio"  name="rating-495766" value="3" disabled="disabled"   />
+ 
+ 
+ 
+ <input class="star" type="radio"  name="rating-495766" value="4" disabled="disabled"   />
+ 
+ 
+ 
+ <input class="star" type="radio"  name="rating-495766" value="5" disabled="disabled"   />
+ 
+ 
+
+ 
+ <br />
+ 
+ </div> <!-- / .results_summary -->
+ 
+
+ <div class="actions-menu noprint">
+ 
+ 
+ 
+
+ 
+ 
+ 
+
+ 
+ 
+ <span class="actions"><span id="login4tags"><a href="/cgi-bin/koha/opac-user.pl">Ingrese</a> para engadir etiquetas.</span></span>
+ 
+ 
+
+ 
+
+ 
+ 
+ <span class="actions"><a data-biblionumber="495766" class="addtocart cart495766" href="#">Engadir ao seu carriño</a> <a style="display:none;" data-biblionumber="495766" class="cartRemove cartR495766" href="#">(quitar)</a></span>
+ 
+ 
+
+ <div class="8498144922" id="qlees-preview1" style="block" title="Vista previa"></div>
+ </div>
+ </div>
+
+ 
+
+
+
+ </td>
+ </tr>
+ 
+ <tr>
+ 
+ <td class="select selectcol">
+ 
+ <input type="checkbox" class="cb" id="bib610143" name="biblionumber" value="610143" /> <label for="bib610143"></label>
+ 
+ </td>
+ 
+ <td class="select selectcol">
+ 
+ </td>
+
+ 
+
+ 
+ <td class="bibliocol">
+ <div class="coverimages itemtype_">
+ <a class="p1" href="/cgi-bin/koha/opac-detail.pl?biblionumber=610143">
+ 
+ 
+ 
+
+ 
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+ 
+ 
+ <span title="La gran masacre " class="610143" id="local-thumbnail2"></span>
+ 
+ 
+ 
+
+ </a>
+
+ 
+
+ 
+ </div> <!-- div coverimages -->
+ 
+ <!-- COinS / Openurl -->
+ <span class="Z3988" title="ctx_ver=Z39.88-2004&amp;amp;rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Abook&amp;amp;rft.genre=book&amp;amp;rft.btitle=La+gran+masacre+/+&amp;amp;rft.isbn=84-8914-219-9&amp;amp;rft.issn=&amp;amp;rft.aulast=&amp;amp;rft.aufirst=&amp;amp;rft.au=Miller,+Frank.&amp;amp;rft.pub=Norma+Editorial,+&amp;amp;rft.date=[2005]&amp;amp;rft.pages="></span>
+ 
+
+ 
+ 
+ 
+ <a class="title" href="/cgi-bin/koha/opac-detail.pl?biblionumber=610143" title="Ver detalles para este título">
+    La gran masacre /    Frank Miller. </a>
+
+ 
+ <div>por <a class="author" href="/cgi-bin/koha/opac-search.pl?q=an:126482" title="Busca traballos deste autor">Miller, Frank.</a></div>
+ 
+
+ 
+ <span class="results_summary materialtype">
+ <img alt="Tipo de material" src="/opac-tmpl/bootstrap/materialtypeimg/icons-xercode/BK.png" title="Tipo de material" /> Monografía
+ </span>
+ 
+ 
+ 
+ <span class="results_summary publisher">
+ <span class="label">Publicación:</span>
+ Barcelona :  
+ Norma Editorial, 
+ 
+ 2005
+ 
+ </span>
+ 
+
+ 
+ <span class="results_summary physicaldescription">
+ <span class="label">Descrición física:</span>
+  183 p. : 
+  23 cm.
+ </span>
+ 
+
+ 
+
+ 
+
+ <div>
+ <span class="results_summary">
+ 
+ </br>
+ <span class="available"><strong>Dispoñible(s) para préstamo:</strong>
+ 
+ 
+ <span>
+ 
+
+ 
+ A Coruña – Biblioteca Pública Miguel González Garcés
+ 
+
+ 
+  (1) 
+ 
+
+ </span>
+ 
+ </span>
+ 
+
+ <span class="checkedout">
+ 
+ </span>
+ <span class="unavailable">
+ 
+<!-- TODO: 18.11.x
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+-->
+ </span>
+ </span> <!-- / .results_summary -->
+ </div>
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+ <div class="results_summary ratings">
+ 
+ 
+ 
+ 
+ <input class="star" type="radio"  name="rating-610143" value="1" disabled="disabled"   />
+ 
+ 
+ 
+ <input class="star" type="radio"  name="rating-610143" value="2" disabled="disabled"   />
+ 
+ 
+ 
+ <input class="star" type="radio"  name="rating-610143" value="3" disabled="disabled"   />
+ 
+ 
+ 
+ <input class="star" type="radio"  name="rating-610143" value="4" disabled="disabled"   />
+ 
+ 
+ 
+ <input class="star" type="radio"  name="rating-610143" value="5" disabled="disabled"   />
+ 
+ 
+
+ 
+ <br />
+ 
+ </div> <!-- / .results_summary -->
+ 
+
+ <div class="actions-menu noprint">
+ 
+ 
+ 
+
+ 
+ 
+ 
+
+ 
+ 
+ 
+
+ 
+
+ 
+ 
+ <span class="actions"><a data-biblionumber="610143" class="addtocart cart610143" href="#">Engadir ao seu carriño</a> <a style="display:none;" data-biblionumber="610143" class="cartRemove cartR610143" href="#">(quitar)</a></span>
+ 
+ 
+
+ <div class="" id="qlees-preview2" style="block" title="Vista previa"></div>
+ </div>
+ </div>
+
+ 
+
+
+
+ </td>
+ </tr>
+ 
+ <tr>
+ 
+ <td class="select selectcol">
+ 
+ <input type="checkbox" class="cb" id="bib712593" name="biblionumber" value="712593" /> <label for="bib712593"></label>
+ 
+ </td>
+ 
+ <td class="select selectcol">
+ 
+ </td>
+
+ 
+
+ 
+ <td class="bibliocol">
+ <div class="coverimages itemtype_">
+ <a class="p1" href="/cgi-bin/koha/opac-detail.pl?biblionumber=712593">
+ 
+ 
+ 
+
+ 
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+ 
+ <span style="block" title="Sin City " bib="712593" class="8484311511" id="qlees-thumbnail3"></span>
+ 
+ 
+
+ </a>
+
+ 
+
+ 
+ </div> <!-- div coverimages -->
+ 
+ <!-- COinS / Openurl -->
+ <span class="Z3988" title="ctx_ver=Z39.88-2004&amp;amp;rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Abook&amp;amp;rft.genre=book&amp;amp;rft.btitle=Sin+City+/+&amp;amp;rft.isbn=84-8431-151-1&amp;amp;rft.issn=&amp;amp;rft.aulast=&amp;amp;rft.aufirst=&amp;amp;rft.au=Miller,+Frank.&amp;amp;rft.pub=Norma,+&amp;amp;rft.date=2000.&amp;amp;rft.pages="></span>
+ 
+
+ 
+ 
+ 
+ <a class="title" href="/cgi-bin/koha/opac-detail.pl?biblionumber=712593" title="Ver detalles para este título">
+    Sin City /    Frank Miller. </a>
+
+ 
+ <div>por <a class="author" href="/cgi-bin/koha/opac-search.pl?q=an:126482" title="Busca traballos deste autor">Miller, Frank.</a></div>
+ 
+
+ 
+ <span class="results_summary materialtype">
+ <img alt="Tipo de material" src="/opac-tmpl/bootstrap/materialtypeimg/icons-xercode/BK.png" title="Tipo de material" /> Monografía
+ </span>
+ 
+ 
+ 
+ <span class="results_summary publisher">
+ <span class="label">Publicación:</span>
+ Barcelona :  
+ Norma, 
+ 
+ 2000
+ 
+ </span>
+ 
+
+ 
+ <span class="results_summary physicaldescription">
+ <span class="label">Descrición física:</span>
+  [101] h. : 
+  26 cm.
+ </span>
+ 
+
+ 
+
+ 
+
+ <div>
+ <span class="results_summary">
+ 
+ </br>
+ <span class="available"><strong>Dispoñible(s) para préstamo:</strong>
+ 
+ 
+ <span>
+ 
+
+ 
+ A Coruña – Biblioteca Pública Miguel González Garcés
+ 
+
+ 
+  (1) 
+ 
+
+ </span>
+ 
+ 
+ <span>
+ 
+
+ 
+ Teo – Axencia de Lectura Municipal dos Tilos
+ 
+
+ 
+  (1) 
+ 
+
+ </span>
+ 
+ </span>
+ 
+
+ <span class="checkedout">
+ 
+ </span>
+ <span class="unavailable">
+ 
+<!-- TODO: 18.11.x
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+-->
+ </span>
+ </span> <!-- / .results_summary -->
+ </div>
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+ <div class="results_summary ratings">
+ 
+ 
+ 
+ 
+ <input class="star" type="radio"  name="rating-712593" value="1" disabled="disabled"   />
+ 
+ 
+ 
+ <input class="star" type="radio"  name="rating-712593" value="2" disabled="disabled"   />
+ 
+ 
+ 
+ <input class="star" type="radio"  name="rating-712593" value="3" disabled="disabled"   />
+ 
+ 
+ 
+ <input class="star" type="radio"  name="rating-712593" value="4" disabled="disabled"   />
+ 
+ 
+ 
+ <input class="star" type="radio"  name="rating-712593" value="5" disabled="disabled"   />
+ 
+ 
+
+ 
+ <br />
+ 
+ </div> <!-- / .results_summary -->
+ 
+
+ <div class="actions-menu noprint">
+ 
+ 
+ 
+
+ 
+ 
+ 
+
+ 
+ 
+ 
+
+ 
+
+ 
+ 
+ <span class="actions"><a data-biblionumber="712593" class="addtocart cart712593" href="#">Engadir ao seu carriño</a> <a style="display:none;" data-biblionumber="712593" class="cartRemove cartR712593" href="#">(quitar)</a></span>
+ 
+ 
+
+ <div class="8484311511" id="qlees-preview3" style="block" title="Vista previa"></div>
+ </div>
+ </div>
+
+ 
+
+
+
+ </td>
+ </tr>
+ 
+ <tr>
+ 
+ <td class="select selectcol">
+ 
+ <input type="checkbox" class="cb" id="bib712595" name="biblionumber" value="712595" /> <label for="bib712595"></label>
+ 
+ </td>
+ 
+ <td class="select selectcol">
+ 
+ </td>
+
+ 
+
+ 
+ <td class="bibliocol">
+ <div class="coverimages itemtype_">
+ <a class="p1" href="/cgi-bin/koha/opac-detail.pl?biblionumber=712595">
+ 
+ 
+ 
+
+ 
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+ 
+ <span style="block" title="Sin City " bib="712595" class="8498142180" id="qlees-thumbnail4"></span>
+ 
+ 
+
+ </a>
+
+ 
+
+ 
+ </div> <!-- div coverimages -->
+ 
+ <!-- COinS / Openurl -->
+ <span class="Z3988" title="ctx_ver=Z39.88-2004&amp;amp;rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Abook&amp;amp;rft.genre=book&amp;amp;rft.btitle=Sin+City+/+&amp;amp;rft.isbn=84-9814-218-0+(v.2)&amp;amp;rft.issn=&amp;amp;rft.aulast=&amp;amp;rft.aufirst=&amp;amp;rft.au=Miller,+Frank+&amp;amp;rft.pub=Norma+Editorial,+&amp;amp;rft.date=[2005]&amp;amp;rft.pages="></span>
+ 
+
+ 
+ 
+ 
+ <a class="title" href="/cgi-bin/koha/opac-detail.pl?biblionumber=712595" title="Ver detalles para este título">
+    Sin City /    Frank Miller´s. </a>
+
+ 
+ <div>por <a class="author" href="/cgi-bin/koha/opac-search.pl?q=an:126485" title="Busca traballos deste autor">Miller, Frank </a></div>
+ 
+
+ 
+ <span class="results_summary materialtype">
+ <img alt="Tipo de material" src="/opac-tmpl/bootstrap/materialtypeimg/icons-xercode/BK.png" title="Tipo de material" /> Monografía
+ </span>
+ 
+ 
+ 
+ <span class="results_summary publisher">
+ <span class="label">Publicación:</span>
+ [Barcelona] :  
+ Norma Editorial, 
+ 
+ 2005
+ 
+ </span>
+ 
+
+ 
+ <span class="results_summary physicaldescription">
+ <span class="label">Descrición física:</span>
+  V. : 
+  26 cm.
+ </span>
+ 
+
+ 
+
+ 
+
+ <div>
+ <span class="results_summary">
+ 
+ </br>
+ <span class="available"><strong>Dispoñible(s) para préstamo:</strong>
+ 
+ 
+ <span>
+ 
+
+ 
+ A Coruña – Biblioteca Pública Miguel González Garcés
+ 
+
+ 
+  (7) 
+ 
+
+ </span>
+ 
+ 
+ <span>
+ 
+
+ 
+ Santiago de Compostela – Biblioteca Pública Ánxel Casal
+ 
+
+ 
+  (17) 
+ 
+
+ </span>
+ 
+ 
+ <span>
+ 
+
+ 
+ Vigo – Biblioteca Pública Juan Compañel
+ 
+
+ 
+  (6) 
+ 
+
+ </span>
+ 
+ 
+ <span>
+ 
+
+ 
+ Fene – Biblioteca Pública Municipal Xosé María Pérez Parallé
+ 
+
+ 
+  (7) 
+ 
+
+ </span>
+ 
+ 
+ <span>
+ 
+
+ 
+ Cangas – Biblioteca Pública Municipal do Hío
+ 
+
+ 
+  (7) 
+ 
+
+ </span>
+ 
+ </span>
+ 
+
+ <span class="checkedout">
+ 
+ </span>
+ <span class="unavailable">
+ 
+<!-- TODO: 18.11.x
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+-->
+ </span>
+ </span> <!-- / .results_summary -->
+ </div>
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+ <div class="results_summary ratings">
+ 
+ 
+ 
+ 
+ <input class="star" type="radio"  name="rating-712595" value="1" disabled="disabled"   />
+ 
+ 
+ 
+ <input class="star" type="radio"  name="rating-712595" value="2" disabled="disabled"   />
+ 
+ 
+ 
+ <input class="star" type="radio"  name="rating-712595" value="3" disabled="disabled"   />
+ 
+ 
+ 
+ <input class="star" type="radio"  name="rating-712595" value="4" disabled="disabled"   />
+ 
+ 
+ 
+ <input class="star" type="radio"  name="rating-712595" value="5" disabled="disabled"   />
+ 
+ 
+
+ 
+ <br />
+ 
+ </div> <!-- / .results_summary -->
+ 
+
+ <div class="actions-menu noprint">
+ 
+ 
+ 
+
+ 
+ 
+ 
+
+ 
+ 
+ 
+
+ 
+
+ 
+ 
+ <span class="actions"><a data-biblionumber="712595" class="addtocart cart712595" href="#">Engadir ao seu carriño</a> <a style="display:none;" data-biblionumber="712595" class="cartRemove cartR712595" href="#">(quitar)</a></span>
+ 
+ 
+
+ <div class="8498142180" id="qlees-preview4" style="block" title="Vista previa"></div>
+ </div>
+ </div>
+
+ 
+
+
+
+ </td>
+ </tr>
+ 
+ <tr>
+ 
+ <td class="select selectcol">
+ 
+ <input type="checkbox" class="cb" id="bib1220971" name="biblionumber" value="1220971" /> <label for="bib1220971"></label>
+ 
+ </td>
+ 
+ <td class="select selectcol">
+ 
+ </td>
+
+ 
+
+ 
+ <td class="bibliocol">
+ <div class="coverimages itemtype_">
+ <a class="p1" href="/cgi-bin/koha/opac-detail.pl?biblionumber=1220971">
+ 
+ 
+ 
+
+ 
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+ 
+ 
+ <span title="Daredevil" class="1220971" id="local-thumbnail5"></span>
+ 
+ 
+ 
+
+ </a>
+
+ 
+
+ 
+ </div> <!-- div coverimages -->
+ 
+ <!-- COinS / Openurl -->
+ <span class="Z3988" title="ctx_ver=Z39.88-2004&amp;amp;rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Abook&amp;amp;rft.genre=book&amp;amp;rft.btitle=Daredevil:+cazadores&amp;amp;rft.isbn=1130-9091&amp;amp;rft.issn=&amp;amp;rft.aulast=&amp;amp;rft.aufirst=&amp;amp;rft.au=Miller,+Frank+&amp;amp;rft.pub=:+Planeta-DeAgostini&amp;amp;rft.date=,+1997&amp;amp;rft.pages="></span>
+ 
+
+ 
+ 
+ 
+ <a class="title" href="/cgi-bin/koha/opac-detail.pl?biblionumber=1220971" title="Ver detalles para este título">
+    Daredevil   : cazadores  / Frank Miller, guión y lápices </a>
+
+ 
+ <div>por <a class="author" href="/cgi-bin/koha/opac-search.pl?q=an:126485" title="Busca traballos deste autor">Miller, Frank </a></div>
+ 
+
+ 
+ <span class="results_summary materialtype">
+ <img alt="Tipo de material" src="/opac-tmpl/bootstrap/materialtypeimg/icons-xercode/BK.png" title="Tipo de material" /> Monografía
+ </span>
+ 
+ 
+ 
+ <span class="results_summary publisher">
+ <span class="label">Publicación:</span>
+ Barcelona 
+ : Planeta-DeAgostini
+ 
+ 1997
+ 
+ </span>
+ 
+
+ 
+ <span class="results_summary physicaldescription">
+ <span class="label">Descrición física:</span>
+  134 p.
+  ; 27 cm
+ </span>
+ 
+
+ 
+
+ 
+
+ <div>
+ <span class="results_summary">
+ 
+ </br>
+ <span class="available"><strong>Dispoñible(s) para préstamo:</strong>
+ 
+ 
+ <span>
+ 
+
+ 
+ A Coruña – Biblioteca Pública Miguel González Garcés
+ 
+
+ 
+  (1) 
+ 
+
+ </span>
+ 
+ </span>
+ 
+
+ <span class="checkedout">
+ 
+ </span>
+ <span class="unavailable">
+ 
+<!-- TODO: 18.11.x
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+-->
+ </span>
+ </span> <!-- / .results_summary -->
+ </div>
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+ <div class="results_summary ratings">
+ 
+ 
+ 
+ 
+ <input class="star" type="radio"  name="rating-1220971" value="1" disabled="disabled"   />
+ 
+ 
+ 
+ <input class="star" type="radio"  name="rating-1220971" value="2" disabled="disabled"   />
+ 
+ 
+ 
+ <input class="star" type="radio"  name="rating-1220971" value="3" disabled="disabled"   />
+ 
+ 
+ 
+ <input class="star" type="radio"  name="rating-1220971" value="4" disabled="disabled"   />
+ 
+ 
+ 
+ <input class="star" type="radio"  name="rating-1220971" value="5" disabled="disabled"   />
+ 
+ 
+
+ 
+ <br />
+ 
+ </div> <!-- / .results_summary -->
+ 
+
+ <div class="actions-menu noprint">
+ 
+ 
+ 
+
+ 
+ 
+ 
+
+ 
+ 
+ 
+
+ 
+
+ 
+ 
+ <span class="actions"><a data-biblionumber="1220971" class="addtocart cart1220971" href="#">Engadir ao seu carriño</a> <a style="display:none;" data-biblionumber="1220971" class="cartRemove cartR1220971" href="#">(quitar)</a></span>
+ 
+ 
+
+ <div class="" id="qlees-preview5" style="block" title="Vista previa"></div>
+ </div>
+ </div>
+
+ 
+
+
+
+ </td>
+ </tr>
+ 
+ <tr>
+ 
+ <td class="select selectcol">
+ 
+ <input type="checkbox" class="cb" id="bib753114" name="biblionumber" value="753114" /> <label for="bib753114"></label>
+ 
+ </td>
+ 
+ <td class="select selectcol">
+ 
+ </td>
+
+ 
+
+ 
+ <td class="bibliocol">
+ <div class="coverimages itemtype_">
+ <a class="p1" href="/cgi-bin/koha/opac-detail.pl?biblionumber=753114">
+ 
+ 
+ 
+
+ 
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+ 
+ <span style="block" title="Daredevil" bib="753114" class="9788496874213" id="qlees-thumbnail6"></span>
+ 
+ 
+
+ </a>
+
+ 
+
+ 
+ </div> <!-- div coverimages -->
+ 
+ <!-- COinS / Openurl -->
+ <span class="Z3988" title="ctx_ver=Z39.88-2004&amp;amp;rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Abook&amp;amp;rft.genre=book&amp;amp;rft.btitle=Daredevil+:+¡el+hombre+sin+miedo!+/+&amp;amp;rft.isbn=978-84-96874-21-3+(v.1)&amp;amp;rft.issn=&amp;amp;rft.aulast=&amp;amp;rft.aufirst=&amp;amp;rft.au=McKenzie,+Roger.&amp;amp;rft.au=Miller,+Frank.&amp;amp;rft.pub=Panini,+&amp;amp;rft.date=2007.&amp;amp;rft.pages="></span>
+ 
+
+ 
+ 
+ 
+ <a class="title" href="/cgi-bin/koha/opac-detail.pl?biblionumber=753114" title="Ver detalles para este título">
+    Daredevil    : ¡el hombre sin miedo! /  Roger McKenzie, guión ; Frank Miller, dibujo. </a>
+
+ 
+ <div>por <a class="author" href="/cgi-bin/koha/opac-search.pl?q=an:390271" title="Busca traballos deste autor">McKenzie, Roger.</a></div>
+ 
+
+ 
+ <span class="results_summary materialtype">
+ <img alt="Tipo de material" src="/opac-tmpl/bootstrap/materialtypeimg/icons-xercode/BK.png" title="Tipo de material" /> Monografía
+ </span>
+ 
+ 
+ 
+ <span class="results_summary publisher">
+ <span class="label">Publicación:</span>
+ Torroella de Montgrí (Girona) :  
+ Panini, 
+ 
+ 2007
+ 
+ </span>
+ 
+
+ 
+ <span class="results_summary physicaldescription">
+ <span class="label">Descrición física:</span>
+  v. : 
+  27 cm.
+ </span>
+ 
+
+ 
+
+ 
+
+ <div>
+ <span class="results_summary">
+ 
+ </br>
+ <span class="available"><strong>Dispoñible(s) para préstamo:</strong>
+ 
+ 
+ <span>
+ 
+
+ 
+ A Coruña – Biblioteca Pública Miguel González Garcés
+ 
+
+ 
+  (5) 
+ 
+
+ </span>
+ 
+ 
+ <span>
+ 
+
+ 
+ Santiago de Compostela – Biblioteca Pública Ánxel Casal
+ 
+
+ 
+  (2) 
+ 
+
+ </span>
+ 
+ </span>
+ 
+
+ <span class="checkedout">
+ 
+ </span>
+ <span class="unavailable">
+ 
+<!-- TODO: 18.11.x
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+-->
+ </span>
+ </span> <!-- / .results_summary -->
+ </div>
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+ <div class="results_summary ratings">
+ 
+ 
+ 
+ 
+ <input class="star" type="radio"  name="rating-753114" value="1" disabled="disabled"   />
+ 
+ 
+ 
+ <input class="star" type="radio"  name="rating-753114" value="2" disabled="disabled"   />
+ 
+ 
+ 
+ <input class="star" type="radio"  name="rating-753114" value="3" disabled="disabled"   />
+ 
+ 
+ 
+ <input class="star" type="radio"  name="rating-753114" value="4" disabled="disabled"   />
+ 
+ 
+ 
+ <input class="star" type="radio"  name="rating-753114" value="5" disabled="disabled"   />
+ 
+ 
+
+ 
+ <br />
+ 
+ </div> <!-- / .results_summary -->
+ 
+
+ <div class="actions-menu noprint">
+ 
+ 
+ 
+
+ 
+ 
+ 
+
+ 
+ 
+ 
+
+ 
+
+ 
+ 
+ <span class="actions"><a data-biblionumber="753114" class="addtocart cart753114" href="#">Engadir ao seu carriño</a> <a style="display:none;" data-biblionumber="753114" class="cartRemove cartR753114" href="#">(quitar)</a></span>
+ 
+ 
+
+ <div class="9788496874213" id="qlees-preview6" style="block" title="Vista previa"></div>
+ </div>
+ </div>
+
+ 
+
+
+
+ </td>
+ </tr>
+ 
+ <tr>
+ 
+ <td class="select selectcol">
+ 
+ <input type="checkbox" class="cb" id="bib787959" name="biblionumber" value="787959" /> <label for="bib787959"></label>
+ 
+ </td>
+ 
+ <td class="select selectcol">
+ 
+ </td>
+
+ 
+
+ 
+ <td class="bibliocol">
+ <div class="coverimages itemtype_">
+ <a class="p1" href="/cgi-bin/koha/opac-detail.pl?biblionumber=787959">
+ 
+ 
+ 
+
+ 
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+ 
+ <span style="block" title="Hard boiled " bib="787959" class="9788498475135" id="qlees-thumbnail7"></span>
+ 
+ 
+
+ </a>
+
+ 
+
+ 
+ </div> <!-- div coverimages -->
+ 
+ <!-- COinS / Openurl -->
+ <span class="Z3988" title="ctx_ver=Z39.88-2004&amp;amp;rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Abook&amp;amp;rft.genre=book&amp;amp;rft.btitle=Hard+boiled+/+&amp;amp;rft.isbn=978-84-9847-513-5&amp;amp;rft.issn=&amp;amp;rft.aulast=&amp;amp;rft.aufirst=&amp;amp;rft.au=Miller,+Frank+&amp;amp;rft.au=Darrow,+Geof&amp;amp;rft.pub=Norma,+&amp;amp;rft.date=2008.&amp;amp;rft.pages="></span>
+ 
+
+ 
+ 
+ 
+ <a class="title" href="/cgi-bin/koha/opac-detail.pl?biblionumber=787959" title="Ver detalles para este título">
+    Hard boiled /    [guión], Frank Miller ; [dibujo], Geof Darrow. </a>
+
+ 
+ <div>por <a class="author" href="/cgi-bin/koha/opac-search.pl?q=an:126485" title="Busca traballos deste autor">Miller, Frank </a></div>
+ 
+
+ 
+ <span class="results_summary materialtype">
+ <img alt="Tipo de material" src="/opac-tmpl/bootstrap/materialtypeimg/icons-xercode/BK.png" title="Tipo de material" /> Monografía
+ </span>
+ 
+ 
+ 
+ <span class="results_summary publisher">
+ <span class="label">Publicación:</span>
+ Barcelona :  
+ Norma, 
+ 
+ 2008
+ 
+ </span>
+ 
+
+ 
+ <span class="results_summary physicaldescription">
+ <span class="label">Descrición física:</span>
+  128 p. : 
+  31 cm.
+ </span>
+ 
+
+ 
+
+ 
+
+ <div>
+ <span class="results_summary">
+ 
+ </br>
+ <span class="available"><strong>Dispoñible(s) para préstamo:</strong>
+ 
+ 
+ <span>
+ 
+
+ 
+ A Coruña – Biblioteca Pública Miguel González Garcés
+ 
+
+ 
+  (1) 
+ 
+
+ </span>
+ 
+ 
+ <span>
+ 
+
+ 
+ Vigo – Biblioteca Pública Juan Compañel
+ 
+
+ 
+  (1) 
+ 
+
+ </span>
+ 
+ </span>
+ 
+
+ <span class="checkedout">
+ 
+ </span>
+ <span class="unavailable">
+ 
+<!-- TODO: 18.11.x
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+-->
+ </span>
+ </span> <!-- / .results_summary -->
+ </div>
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+ <div class="results_summary ratings">
+ 
+ 
+ 
+ 
+ <input class="star" type="radio"  name="rating-787959" value="1" disabled="disabled"   />
+ 
+ 
+ 
+ <input class="star" type="radio"  name="rating-787959" value="2" disabled="disabled"   />
+ 
+ 
+ 
+ <input class="star" type="radio"  name="rating-787959" value="3" disabled="disabled"   />
+ 
+ 
+ 
+ <input class="star" type="radio"  name="rating-787959" value="4" disabled="disabled"   />
+ 
+ 
+ 
+ <input class="star" type="radio"  name="rating-787959" value="5" disabled="disabled"   />
+ 
+ 
+
+ 
+ <br />
+ 
+ </div> <!-- / .results_summary -->
+ 
+
+ <div class="actions-menu noprint">
+ 
+ 
+ 
+
+ 
+ 
+ 
+
+ 
+ 
+ 
+
+ 
+
+ 
+ 
+ <span class="actions"><a data-biblionumber="787959" class="addtocart cart787959" href="#">Engadir ao seu carriño</a> <a style="display:none;" data-biblionumber="787959" class="cartRemove cartR787959" href="#">(quitar)</a></span>
+ 
+ 
+
+ <div class="9788498475135" id="qlees-preview7" style="block" title="Vista previa"></div>
+ </div>
+ </div>
+
+ 
+
+
+
+ </td>
+ </tr>
+ 
+ <tr>
+ 
+ <td class="select selectcol">
+ 
+ <input type="checkbox" class="cb" id="bib512826" name="biblionumber" value="512826" /> <label for="bib512826"></label>
+ 
+ </td>
+ 
+ <td class="select selectcol">
+ 
+ </td>
+
+ 
+
+ 
+ <td class="bibliocol">
+ <div class="coverimages itemtype_">
+ <a class="p1" href="/cgi-bin/koha/opac-detail.pl?biblionumber=512826">
+ 
+ 
+ 
+
+ 
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+ 
+ <span style="block" title="El señor de la noche contraataca " bib="512826" class="8484315908" id="qlees-thumbnail8"></span>
+ 
+ 
+
+ </a>
+
+ 
+
+ 
+ </div> <!-- div coverimages -->
+ 
+ <!-- COinS / Openurl -->
+ <span class="Z3988" title="ctx_ver=Z39.88-2004&amp;amp;rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Abook&amp;amp;rft.genre=book&amp;amp;rft.btitle=El+señor+de+la+noche+contraataca+/+&amp;amp;rft.isbn=84-8431-590-8&amp;amp;rft.issn=&amp;amp;rft.aulast=&amp;amp;rft.aufirst=&amp;amp;rft.au=Miller,+Frank.&amp;amp;rft.pub=Norma,+&amp;amp;rft.date=2002-2003.&amp;amp;rft.pages="></span>
+ 
+
+ 
+ 
+ 
+ <a class="title" href="/cgi-bin/koha/opac-detail.pl?biblionumber=512826" title="Ver detalles para este título">
+    El señor de la noche contraataca /    guión y dibujo, Frank Miller ; color, Lynn Varley. </a>
+
+ 
+ <div>por <a class="author" href="/cgi-bin/koha/opac-search.pl?q=an:126482" title="Busca traballos deste autor">Miller, Frank.</a></div>
+ 
+
+ 
+ <span class="results_summary materialtype">
+ <img alt="Tipo de material" src="/opac-tmpl/bootstrap/materialtypeimg/icons-xercode/BK.png" title="Tipo de material" /> Monografía
+ </span>
+ 
+ 
+ 
+ <span class="results_summary publisher">
+ <span class="label">Publicación:</span>
+ Barcelona :  
+ Norma, 
+ 
+ 2002
+ 
+ </span>
+ 
+
+ 
+ <span class="results_summary physicaldescription">
+ <span class="label">Descrición física:</span>
+  3 v. : 
+  26 cm.
+ </span>
+ 
+
+ 
+
+ 
+
+ <div>
+ <span class="results_summary">
+ 
+ </br>
+ <span class="available"><strong>Dispoñible(s) para préstamo:</strong>
+ 
+ 
+ <span>
+ 
+
+ 
+ A Coruña – Biblioteca Pública Miguel González Garcés
+ 
+
+ 
+  (3) 
+ 
+
+ </span>
+ 
+ 
+ <span>
+ 
+
+ 
+ Ourense – Biblioteca Pública de Ourense Nós
+ 
+
+ 
+  (3) 
+ 
+
+ </span>
+ 
+ 
+ <span>
+ 
+
+ 
+ Narón – Biblioteca Pública Municipal de Narón
+ 
+
+ 
+  (1) 
+ 
+
+ </span>
+ 
+ </span>
+ 
+
+ <span class="checkedout">
+ 
+ </span>
+ <span class="unavailable">
+ 
+<!-- TODO: 18.11.x
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+-->
+ </span>
+ </span> <!-- / .results_summary -->
+ </div>
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+ <div class="results_summary ratings">
+ 
+ 
+ 
+ 
+ <input class="star" type="radio"  name="rating-512826" value="1" disabled="disabled"   />
+ 
+ 
+ 
+ <input class="star" type="radio"  name="rating-512826" value="2" disabled="disabled"   />
+ 
+ 
+ 
+ <input class="star" type="radio"  name="rating-512826" value="3" disabled="disabled"   />
+ 
+ 
+ 
+ <input class="star" type="radio"  name="rating-512826" value="4" disabled="disabled"   />
+ 
+ 
+ 
+ <input class="star" type="radio"  name="rating-512826" value="5" disabled="disabled"   />
+ 
+ 
+
+ 
+ <br />
+ 
+ </div> <!-- / .results_summary -->
+ 
+
+ <div class="actions-menu noprint">
+ 
+ 
+ 
+
+ 
+ 
+ 
+
+ 
+ 
+ 
+
+ 
+
+ 
+ 
+ <span class="actions"><a data-biblionumber="512826" class="addtocart cart512826" href="#">Engadir ao seu carriño</a> <a style="display:none;" data-biblionumber="512826" class="cartRemove cartR512826" href="#">(quitar)</a></span>
+ 
+ 
+
+ <div class="8484315908" id="qlees-preview8" style="block" title="Vista previa"></div>
+ </div>
+ </div>
+
+ 
+
+
+
+ </td>
+ </tr>
+ 
+ <tr>
+ 
+ <td class="select selectcol">
+ 
+ <input type="checkbox" class="cb" id="bib899894" name="biblionumber" value="899894" /> <label for="bib899894"></label>
+ 
+ </td>
+ 
+ <td class="select selectcol">
+ 
+ </td>
+
+ 
+
+ 
+ <td class="bibliocol">
+ <div class="coverimages itemtype_">
+ <a class="p1" href="/cgi-bin/koha/opac-detail.pl?biblionumber=899894">
+ 
+ 
+ 
+
+ 
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+ 
+ <span style="block" title="Sin city " bib="899894" class="9788467903317" id="qlees-thumbnail9"></span>
+ 
+ 
+
+ </a>
+
+ 
+
+ 
+ </div> <!-- div coverimages -->
+ 
+ <!-- COinS / Openurl -->
+ <span class="Z3988" title="ctx_ver=Z39.88-2004&amp;amp;rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Abook&amp;amp;rft.genre=book&amp;amp;rft.btitle=Sin+city+/+&amp;amp;rft.isbn=978-84-679-0331-7+(v.+1)&amp;amp;rft.issn=&amp;amp;rft.aulast=&amp;amp;rft.aufirst=&amp;amp;rft.au=Miller,+Frank+&amp;amp;rft.pub=Norma,+&amp;amp;rft.date=2010-&amp;amp;rft.pages="></span>
+ 
+
+ 
+ 
+ 
+ <a class="title" href="/cgi-bin/koha/opac-detail.pl?biblionumber=899894" title="Ver detalles para este título">
+    Sin city /    creado, escrito y dibujado por Frank Miller. </a>
+
+ 
+ <div>por <a class="author" href="/cgi-bin/koha/opac-search.pl?q=an:126485" title="Busca traballos deste autor">Miller, Frank </a></div>
+ 
+
+ 
+ <span class="results_summary materialtype">
+ <img alt="Tipo de material" src="/opac-tmpl/bootstrap/materialtypeimg/icons-xercode/BK.png" title="Tipo de material" /> Monografía
+ </span>
+ 
+ 
+ 
+ <span class="results_summary publisher">
+ <span class="label">Publicación:</span>
+ Barcelona :  
+ Norma, 
+ 
+ 2010
+ 
+ </span>
+ 
+
+ 
+ <span class="results_summary physicaldescription">
+ <span class="label">Descrición física:</span>
+  2 v. : 
+  24 cm.
+ </span>
+ 
+
+ 
+
+ 
+
+ <div>
+ <span class="results_summary">
+ 
+ </br>
+ <span class="available"><strong>Dispoñible(s) para préstamo:</strong>
+ 
+ 
+ <span>
+ 
+
+ 
+ A Coruña – Biblioteca Pública Miguel González Garcés
+ 
+
+ 
+  (1) 
+ 
+
+ </span>
+ 
+ 
+ <span>
+ 
+
+ 
+ Lugo – Biblioteca Pública de Lugo
+ 
+
+ 
+  (1) 
+ 
+
+ </span>
+ 
+ 
+ <span>
+ 
+
+ 
+ Ourense – Biblioteca Pública Municipal da Ponte
+ 
+
+ 
+  (2) 
+ 
+
+ </span>
+ 
+ </span>
+ 
+
+ <span class="checkedout">
+ 
+ </span>
+ <span class="unavailable">
+ 
+<!-- TODO: 18.11.x
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+-->
+ </span>
+ </span> <!-- / .results_summary -->
+ </div>
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+ <div class="results_summary ratings">
+ 
+ 
+ 
+ 
+ <input class="star" type="radio"  name="rating-899894" value="1" disabled="disabled"   />
+ 
+ 
+ 
+ <input class="star" type="radio"  name="rating-899894" value="2" disabled="disabled"   />
+ 
+ 
+ 
+ <input class="star" type="radio"  name="rating-899894" value="3" disabled="disabled"   />
+ 
+ 
+ 
+ <input class="star" type="radio"  name="rating-899894" value="4" disabled="disabled"   />
+ 
+ 
+ 
+ <input class="star" type="radio"  name="rating-899894" value="5" disabled="disabled"   />
+ 
+ 
+
+ 
+ <br />
+ 
+ </div> <!-- / .results_summary -->
+ 
+
+ <div class="actions-menu noprint">
+ 
+ 
+ 
+
+ 
+ 
+ 
+
+ 
+ 
+ 
+
+ 
+
+ 
+ 
+ <span class="actions"><a data-biblionumber="899894" class="addtocart cart899894" href="#">Engadir ao seu carriño</a> <a style="display:none;" data-biblionumber="899894" class="cartRemove cartR899894" href="#">(quitar)</a></span>
+ 
+ 
+
+ <div class="9788467903317" id="qlees-preview9" style="block" title="Vista previa"></div>
+ </div>
+ </div>
+
+ 
+
+
+
+ </td>
+ </tr>
+ 
+ <tr>
+ 
+ <td class="select selectcol">
+ 
+ <input type="checkbox" class="cb" id="bib814114" name="biblionumber" value="814114" /> <label for="bib814114"></label>
+ 
+ </td>
+ 
+ <td class="select selectcol">
+ 
+ </td>
+
+ 
+
+ 
+ <td class="bibliocol">
+ <div class="coverimages itemtype_">
+ <a class="p1" href="/cgi-bin/koha/opac-detail.pl?biblionumber=814114">
+ 
+ 
+ 
+
+ 
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+ 
+ <span style="block" title="Big Guy y Rusty el chico robot " bib="814114" class="9788498478501" id="qlees-thumbnail10"></span>
+ 
+ 
+
+ </a>
+
+ 
+
+ 
+ </div> <!-- div coverimages -->
+ 
+ <!-- COinS / Openurl -->
+ <span class="Z3988" title="ctx_ver=Z39.88-2004&amp;amp;rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Abook&amp;amp;rft.genre=book&amp;amp;rft.btitle=Big+Guy+y+Rusty+el+chico+robot+/+&amp;amp;rft.isbn=978-84-9847-850-1&amp;amp;rft.issn=&amp;amp;rft.aulast=&amp;amp;rft.aufirst=&amp;amp;rft.au=Miller,+Frank+&amp;amp;rft.au=Darrow,+Geof&amp;amp;rft.pub=Norma,+&amp;amp;rft.date=2009.&amp;amp;rft.pages="></span>
+ 
+
+ 
+ 
+ 
+ <a class="title" href="/cgi-bin/koha/opac-detail.pl?biblionumber=814114" title="Ver detalles para este título">
+    Big Guy y Rusty el chico robot /    [guión], Frank Miller ; [dibujo], Geof Darrow. </a>
+
+ 
+ <div>por <a class="author" href="/cgi-bin/koha/opac-search.pl?q=an:126485" title="Busca traballos deste autor">Miller, Frank </a></div>
+ 
+
+ 
+ <span class="results_summary materialtype">
+ <img alt="Tipo de material" src="/opac-tmpl/bootstrap/materialtypeimg/icons-xercode/BK.png" title="Tipo de material" /> Monografía
+ </span>
+ 
+ 
+ 
+ <span class="results_summary publisher">
+ <span class="label">Publicación:</span>
+ Barcelona :  
+ Norma, 
+ 
+ 2009
+ 
+ </span>
+ 
+
+ 
+ <span class="results_summary physicaldescription">
+ <span class="label">Descrición física:</span>
+  72 p. : 
+  31 cm.
+ </span>
+ 
+
+ 
+
+ 
+
+ <div>
+ <span class="results_summary">
+ 
+ </br>
+ <span class="available"><strong>Dispoñible(s) para préstamo:</strong>
+ 
+ 
+ <span>
+ 
+
+ 
+ A Coruña – Biblioteca Pública Miguel González Garcés
+ 
+
+ 
+  (1) 
+ 
+
+ </span>
+ 
+ 
+ <span>
+ 
+
+ 
+ Ourense – Biblioteca Pública de Ourense Nós
+ 
+
+ 
+  (1) 
+ 
+
+ </span>
+ 
+ 
+ <span>
+ 
+
+ 
+ Santiago de Compostela – Biblioteca Pública Ánxel Casal
+ 
+
+ 
+  (1) 
+ 
+
+ </span>
+ 
+ 
+ <span>
+ 
+
+ 
+ Vigo – Biblioteca Pública Juan Compañel
+ 
+
+ 
+  (1) 
+ 
+
+ </span>
+ 
+ 
+ <span>
+ 
+
+ 
+ Chantada – Biblioteca Pública Municipal Xoán de Requeixo
+ 
+
+ 
+  (1) 
+ 
+
+ </span>
+ 
+ 
+ <span>
+ 
+
+ 
+ Monterroso – Biblioteca Pública Municipal de Monterroso
+ 
+
+ 
+  (1) 
+ 
+
+ </span>
+ 
+ </span>
+ 
+
+ <span class="checkedout">
+ 
+ </span>
+ <span class="unavailable">
+ 
+<!-- TODO: 18.11.x
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+-->
+ </span>
+ </span> <!-- / .results_summary -->
+ </div>
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+ <div class="results_summary ratings">
+ 
+ 
+ 
+ 
+ <input class="star" type="radio"  name="rating-814114" value="1" disabled="disabled"   />
+ 
+ 
+ 
+ <input class="star" type="radio"  name="rating-814114" value="2" disabled="disabled"   />
+ 
+ 
+ 
+ <input class="star" type="radio"  name="rating-814114" value="3" disabled="disabled"   />
+ 
+ 
+ 
+ <input class="star" type="radio"  name="rating-814114" value="4" disabled="disabled"   />
+ 
+ 
+ 
+ <input class="star" type="radio"  name="rating-814114" value="5" disabled="disabled"   />
+ 
+ 
+
+ 
+ <br />
+ 
+ </div> <!-- / .results_summary -->
+ 
+
+ <div class="actions-menu noprint">
+ 
+ 
+ 
+
+ 
+ 
+ 
+
+ 
+ 
+ 
+
+ 
+
+ 
+ 
+ <span class="actions"><a data-biblionumber="814114" class="addtocart cart814114" href="#">Engadir ao seu carriño</a> <a style="display:none;" data-biblionumber="814114" class="cartRemove cartR814114" href="#">(quitar)</a></span>
+ 
+ 
+
+ <div class="9788498478501" id="qlees-preview10" style="block" title="Vista previa"></div>
+ </div>
+ </div>
+
+ 
+
+
+
+ </td>
+ </tr>
+ 
+ <tr>
+ 
+ <td class="select selectcol">
+ 
+ <input type="checkbox" class="cb" id="bib420571" name="biblionumber" value="420571" /> <label for="bib420571"></label>
+ 
+ </td>
+ 
+ <td class="select selectcol">
+ 
+ </td>
+
+ 
+
+ 
+ <td class="bibliocol">
+ <div class="coverimages itemtype_">
+ <a class="p1" href="/cgi-bin/koha/opac-detail.pl?biblionumber=420571">
+ 
+ 
+ 
+
+ 
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+ 
+ <span style="block" title="300 " bib="420571" class="8484310280" id="qlees-thumbnail11"></span>
+ 
+ 
+
+ </a>
+
+ 
+
+ 
+ </div> <!-- div coverimages -->
+ 
+ <!-- COinS / Openurl -->
+ <span class="Z3988" title="ctx_ver=Z39.88-2004&amp;amp;rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Abook&amp;amp;rft.genre=book&amp;amp;rft.btitle=300+/+&amp;amp;rft.isbn=84-8431-028-0&amp;amp;rft.issn=&amp;amp;rft.aulast=&amp;amp;rft.aufirst=&amp;amp;rft.au=Miller,+Frank.&amp;amp;rft.pub=Norma,+&amp;amp;rft.date=2000.&amp;amp;rft.pages="></span>
+ 
+
+ 
+ 
+ 
+ <a class="title" href="/cgi-bin/koha/opac-detail.pl?biblionumber=420571" title="Ver detalles para este título">
+    300 /    guión y dibujo, Frank Miller ; color, Lynn Varley. </a>
+
+ 
+ <div>por <a class="author" href="/cgi-bin/koha/opac-search.pl?q=an:126482" title="Busca traballos deste autor">Miller, Frank.</a></div>
+ 
+
+ 
+ <span class="results_summary materialtype">
+ <img alt="Tipo de material" src="/opac-tmpl/bootstrap/materialtypeimg/icons-xercode/BK.png" title="Tipo de material" /> Monografía
+ </span>
+ 
+ 
+ 
+ <span class="results_summary publisher">
+ <span class="label">Publicación:</span>
+ Barcelona :  
+ Norma, 
+ 
+ 2000
+ 
+ </span>
+ 
+
+ 
+ <span class="results_summary physicaldescription">
+ <span class="label">Descrición física:</span>
+  [88] p. : 
+  25 x 33 cm.
+ </span>
+ 
+
+ 
+
+ 
+
+ <div>
+ <span class="results_summary">
+ 
+ </br>
+ <span class="available"><strong>Dispoñible(s) para préstamo:</strong>
+ 
+ 
+ <span>
+ 
+
+ 
+ A Coruña – Biblioteca Pública Miguel González Garcés
+ 
+
+ 
+  (1) 
+ 
+
+ </span>
+ 
+ 
+ <span>
+ 
+
+ 
+ Vigo – Biblioteca Pública Juan Compañel
+ 
+
+ 
+  (1) 
+ 
+
+ </span>
+ 
+ 
+ <span>
+ 
+
+ 
+ Boiro – Axencia de Lectura Municipal de Escarabote
+ 
+
+ 
+  (1) 
+ 
+
+ </span>
+ 
+ 
+ <span>
+ 
+
+ 
+ Santiago de Compostela – Biblioteca de Galicia
+ 
+
+ 
+  (2) 
+ 
+
+ </span>
+ 
+ 
+ <span>
+ 
+
+ 
+ Cambre – Biblioteca Pública Municipal Xabier P. Docampo
+ 
+
+ 
+  (1) 
+ 
+
+ </span>
+ 
+ 
+ <span>
+ 
+
+ 
+ Carral – Biblioteca Pública Municipal de Carral
+ 
+
+ 
+  (1) 
+ 
+
+ </span>
+ 
+ 
+ <span>
+ 
+
+ 
+ Tomiño - Biblioteca Pública Municipal Isaura Gómez
+ 
+
+ 
+  (1) 
+ 
+
+ </span>
+ 
+ </span>
+ 
+
+ <span class="checkedout">
+ 
+ </span>
+ <span class="unavailable">
+ 
+<!-- TODO: 18.11.x
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+-->
+ </span>
+ </span> <!-- / .results_summary -->
+ </div>
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+ <div class="results_summary ratings">
+ 
+ 
+ 
+ 
+ <input class="star" type="radio"  name="rating-420571" value="1" disabled="disabled"   />
+ 
+ 
+ 
+ <input class="star" type="radio"  name="rating-420571" value="2" disabled="disabled"   />
+ 
+ 
+ 
+ <input class="star" type="radio"  name="rating-420571" value="3" disabled="disabled"   />
+ 
+ 
+ 
+ <input class="star" type="radio"  name="rating-420571" value="4" disabled="disabled"   />
+ 
+ 
+ 
+ <input class="star" type="radio"  name="rating-420571" value="5" disabled="disabled"   />
+ 
+ 
+
+ 
+ <br />
+ 
+ </div> <!-- / .results_summary -->
+ 
+
+ <div class="actions-menu noprint">
+ 
+ 
+ 
+
+ 
+ 
+ 
+
+ 
+ 
+ 
+
+ 
+
+ 
+ 
+ <span class="actions"><a data-biblionumber="420571" class="addtocart cart420571" href="#">Engadir ao seu carriño</a> <a style="display:none;" data-biblionumber="420571" class="cartRemove cartR420571" href="#">(quitar)</a></span>
+ 
+ 
+
+ <div class="8484310280" id="qlees-preview11" style="block" title="Vista previa"></div>
+ </div>
+ </div>
+
+ 
+
+
+
+ </td>
+ </tr>
+ 
+ <tr>
+ 
+ <td class="select selectcol">
+ 
+ <input type="checkbox" class="cb" id="bib557016" name="biblionumber" value="557016" /> <label for="bib557016"></label>
+ 
+ </td>
+ 
+ <td class="select selectcol">
+ 
+ </td>
+
+ 
+
+ 
+ <td class="bibliocol">
+ <div class="coverimages itemtype_">
+ <a class="p1" href="/cgi-bin/koha/opac-detail.pl?biblionumber=557016">
+ 
+ 
+ 
+
+ 
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+ 
+ <span style="block" title="Give me liberty" bib="557016" class="849814065X" id="qlees-thumbnail12"></span>
+ 
+ 
+
+ </a>
+
+ 
+
+ 
+ </div> <!-- div coverimages -->
+ 
+ <!-- COinS / Openurl -->
+ <span class="Z3988" title="ctx_ver=Z39.88-2004&amp;amp;rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Abook&amp;amp;rft.genre=book&amp;amp;rft.btitle=Give+me+liberty+&amp;amp;rft.isbn=84-9814-065-X&amp;amp;rft.issn=&amp;amp;rft.aulast=&amp;amp;rft.aufirst=&amp;amp;rft.au=Miller,+Frank.&amp;amp;rft.au=Gibbons,+David&amp;amp;rft.pub=Norma,+&amp;amp;rft.date=2005.&amp;amp;rft.pages="></span>
+ 
+
+ 
+ 
+ 
+ <a class="title" href="/cgi-bin/koha/opac-detail.pl?biblionumber=557016" title="Ver detalles para este título">
+    Give me liberty    / Frank Miller ; Dave Gibbons </a>
+
+ 
+ <div>por <a class="author" href="/cgi-bin/koha/opac-search.pl?q=an:126482" title="Busca traballos deste autor">Miller, Frank.</a></div>
+ 
+
+ 
+ <span class="results_summary materialtype">
+ <img alt="Tipo de material" src="/opac-tmpl/bootstrap/materialtypeimg/icons-xercode/BK.png" title="Tipo de material" /> Monografía
+ </span>
+ 
+ 
+ 
+ <span class="results_summary publisher">
+ <span class="label">Publicación:</span>
+ Barcelona :  
+ Norma, 
+ 
+ 2005
+ 
+ </span>
+ 
+
+ 
+ <span class="results_summary physicaldescription">
+ <span class="label">Descrición física:</span>
+  [206] p. : 
+  27 cm.
+ </span>
+ 
+
+ 
+
+ 
+
+ <div>
+ <span class="results_summary">
+ 
+ </br>
+ <span class="available"><strong>Dispoñible(s) para préstamo:</strong>
+ 
+ 
+ <span>
+ 
+
+ 
+ A Coruña – Biblioteca Pública Miguel González Garcés
+ 
+
+ 
+  (1) 
+ 
+
+ </span>
+ 
+ 
+ <span>
+ 
+
+ 
+ Santiago de Compostela – Biblioteca Pública Ánxel Casal
+ 
+
+ 
+  (1) 
+ 
+
+ </span>
+ 
+ 
+ <span>
+ 
+
+ 
+ Boiro – Axencia de Lectura Municipal de Escarabote
+ 
+
+ 
+  (1) 
+ 
+
+ </span>
+ 
+ 
+ <span>
+ 
+
+ 
+ San Sadurniño – Axencia de Lectura Municipal de San Sadurniño
+ 
+
+ 
+  (1) 
+ 
+
+ </span>
+ 
+ 
+ <span>
+ 
+
+ 
+ Vilasantar – Axencia de Lectura de Vilasantar
+ 
+
+ 
+  (1) 
+ 
+
+ </span>
+ 
+ 
+ <span>
+ 
+
+ 
+ Santiago de Compostela – Biblioteca de Galicia
+ 
+
+ 
+  (1) 
+ 
+
+ </span>
+ 
+ 
+ <span>
+ 
+
+ 
+ Bergondo – Axencia de Lectura Municipal de Bergondo
+ 
+
+ 
+  (1) 
+ 
+
+ </span>
+ 
+ 
+ <span>
+ 
+
+ 
+ Cambre – Biblioteca Pública Municipal Xabier P. Docampo
+ 
+
+ 
+  (1) 
+ 
+
+ </span>
+ 
+ 
+ <span>
+ 
+
+ 
+ Cambre – Biblioteca Central María Pita
+ 
+
+ 
+  (1) 
+ 
+
+ </span>
+ 
+ 
+ <span>
+ 
+
+ 
+ Cambre – Biblioteca Pública Municipal Os Templarios
+ 
+
+ 
+  (1) 
+ 
+
+ </span>
+ 
+ 
+ <span>
+ 
+
+ 
+ Cedeira – Biblioteca Pública Municipal López Cortón
+ 
+
+ 
+  (1) 
+ 
+
+ </span>
+ 
+ 
+ <span>
+ 
+
+ 
+ Outes –  Biblioteca Pública Municipal Nicolasa Añón
+ 
+
+ 
+  (1) 
+ 
+
+ </span>
+ 
+ 
+ <span>
+ 
+
+ 
+ A Pobra do Caramiñal – Biblioteca Pública Municipal da Pobra do Caramiñal
+ 
+
+ 
+  (1) 
+ 
+
+ </span>
+ 
+ 
+ <span>
+ 
+
+ 
+ Ponteceso – Biblioteca Pública Municipal de Ponteceso
+ 
+
+ 
+  (1) 
+ 
+
+ </span>
+ 
+ 
+ <span>
+ 
+
+ 
+ Carballo – Biblioteca Pública Municipal Rego da Balsa
+ 
+
+ 
+  (1) 
+ 
+
+ </span>
+ 
+ 
+ <span>
+ 
+
+ 
+ Sober – Biblioteca Pública Municipal de Sober
+ 
+
+ 
+  (1) 
+ 
+
+ </span>
+ 
+ 
+ <span>
+ 
+
+ 
+ Vilalba – Biblioteca Pública Municipal de Vilalba
+ 
+
+ 
+  (1) 
+ 
+
+ </span>
+ 
+ 
+ <span>
+ 
+
+ 
+ Oleiros – Biblioteca Central Rialeda
+ 
+
+ 
+  (1) 
+ 
+
+ </span>
+ 
+ 
+ <span>
+ 
+
+ 
+ Oleiros – Biblioteca Pública Municipal Rosalía de Castro de Santa Cruz
+ 
+
+ 
+  (1) 
+ 
+
+ </span>
+ 
+ </span>
+ 
+
+ <span class="checkedout">
+ 
+ </span>
+ <span class="unavailable">
+ 
+<!-- TODO: 18.11.x
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+-->
+ </span>
+ </span> <!-- / .results_summary -->
+ </div>
+ 
+
+ 
+
+ 
+
+ 
+ <div class="results_summary tags">
+ <span class="label">Etiquetas:</span>
+ <ul>
+ 
+ <li>
+ <a href="/cgi-bin/koha/opac-search.pl?tag=C%C3%B3mic%20norteamericano&amp;q=C%C3%B3mic%20norteamericano">Cómic norteamericano</a>
+ <span class="weight">(91)</span>
+ </li>
+ 
+ </ul>
+ </div>
+ 
+
+ 
+
+ 
+
+ 
+ <div class="results_summary ratings">
+ 
+ 
+ 
+ 
+ <input class="star" type="radio"  name="rating-557016" value="1" disabled="disabled"   />
+ 
+ 
+ 
+ <input class="star" type="radio"  name="rating-557016" value="2" disabled="disabled"   />
+ 
+ 
+ 
+ <input class="star" type="radio"  name="rating-557016" value="3" disabled="disabled"   />
+ 
+ 
+ 
+ <input class="star" type="radio"  name="rating-557016" value="4" disabled="disabled"   />
+ 
+ 
+ 
+ <input class="star" type="radio"  name="rating-557016" value="5" disabled="disabled"   />
+ 
+ 
+
+ 
+ <br />
+ 
+ </div> <!-- / .results_summary -->
+ 
+
+ <div class="actions-menu noprint">
+ 
+ 
+ 
+
+ 
+ 
+ 
+
+ 
+ 
+ 
+
+ 
+
+ 
+ 
+ <span class="actions"><a data-biblionumber="557016" class="addtocart cart557016" href="#">Engadir ao seu carriño</a> <a style="display:none;" data-biblionumber="557016" class="cartRemove cartR557016" href="#">(quitar)</a></span>
+ 
+ 
+
+ <div class="849814065X" id="qlees-preview12" style="block" title="Vista previa"></div>
+ </div>
+ </div>
+
+ 
+
+
+
+ </td>
+ </tr>
+ 
+ <tr>
+ 
+ <td class="select selectcol">
+ 
+ <input type="checkbox" class="cb" id="bib728688" name="biblionumber" value="728688" /> <label for="bib728688"></label>
+ 
+ </td>
+ 
+ <td class="select selectcol">
+ 
+ </td>
+
+ 
+
+ 
+ <td class="bibliocol">
+ <div class="coverimages itemtype_">
+ <a class="p1" href="/cgi-bin/koha/opac-detail.pl?biblionumber=728688">
+ 
+ 
+ 
+
+ 
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+ 
+ <span style="block" title="Toulouse-Lautrec " bib="728688" class="8476301596" id="qlees-thumbnail13"></span>
+ 
+ 
+
+ </a>
+
+ 
+
+ 
+ </div> <!-- div coverimages -->
+ 
+ <!-- COinS / Openurl -->
+ <span class="Z3988" title="ctx_ver=Z39.88-2004&amp;amp;rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Abook&amp;amp;rft.genre=book&amp;amp;rft.btitle=Toulouse-Lautrec+/+&amp;amp;rft.isbn=84-7630-159-6&amp;amp;rft.issn=&amp;amp;rft.aulast=&amp;amp;rft.aufirst=&amp;amp;rft.au=Milner,+Frank.&amp;amp;rft.pub=Libsa,+&amp;amp;rft.date=cop.+1992.&amp;amp;rft.pages="></span>
+ 
+
+ 
+ 
+ 
+ <a class="title" href="/cgi-bin/koha/opac-detail.pl?biblionumber=728688" title="Ver detalles para este título">
+    Toulouse-Lautrec /    Frank Milner; [traducción, Leslie Miller]. </a>
+
+ 
+ <div>por <a class="author" href="/cgi-bin/koha/opac-search.pl?q=an:126743" title="Busca traballos deste autor">Milner, Frank.</a></div>
+ 
+
+ 
+ <span class="results_summary materialtype">
+ <img alt="Tipo de material" src="/opac-tmpl/bootstrap/materialtypeimg/icons-xercode/BK.png" title="Tipo de material" /> Monografía
+ </span>
+ 
+ 
+ 
+ <span class="results_summary publisher">
+ <span class="label">Publicación:</span>
+ Madrid :  
+ Libsa, 
+ 
+ 1992
+ 
+ </span>
+ 
+
+ 
+ <span class="results_summary physicaldescription">
+ <span class="label">Descrición física:</span>
+  176 p. : 
+  37 cm.
+ </span>
+ 
+
+ 
+
+ 
+
+ <div>
+ <span class="results_summary">
+ 
+ </br>
+ <span class="available"><strong>Dispoñible(s) para préstamo:</strong>
+ 
+ 
+ <span>
+ 
+
+ 
+ A Coruña – Biblioteca Pública Miguel González Garcés
+ 
+
+ 
+  (1) 
+ 
+
+ </span>
+ 
+ </span>
+ 
+
+ <span class="checkedout">
+ 
+ </span>
+ <span class="unavailable">
+ 
+ </br>
+ <strong>Reservado(s) ou consulta en biblioteca (para comprobar o estado, prema no título):</strong>
+ 
+ 
+ Lugo – Biblioteca Pública de Lugo
+ 
+ (1)
+ 
+ 
+<!-- TODO: 18.11.x
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+-->
+ </span>
+ </span> <!-- / .results_summary -->
+ </div>
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+ <div class="results_summary ratings">
+ 
+ 
+ 
+ 
+ <input class="star" type="radio"  name="rating-728688" value="1" disabled="disabled"   />
+ 
+ 
+ 
+ <input class="star" type="radio"  name="rating-728688" value="2" disabled="disabled"   />
+ 
+ 
+ 
+ <input class="star" type="radio"  name="rating-728688" value="3" disabled="disabled"   />
+ 
+ 
+ 
+ <input class="star" type="radio"  name="rating-728688" value="4" disabled="disabled"   />
+ 
+ 
+ 
+ <input class="star" type="radio"  name="rating-728688" value="5" disabled="disabled"   />
+ 
+ 
+
+ 
+ <br />
+ 
+ </div> <!-- / .results_summary -->
+ 
+
+ <div class="actions-menu noprint">
+ 
+ 
+ 
+
+ 
+ 
+ 
+
+ 
+ 
+ 
+
+ 
+
+ 
+ 
+ <span class="actions"><a data-biblionumber="728688" class="addtocart cart728688" href="#">Engadir ao seu carriño</a> <a style="display:none;" data-biblionumber="728688" class="cartRemove cartR728688" href="#">(quitar)</a></span>
+ 
+ 
+
+ <div class="8476301596" id="qlees-preview13" style="block" title="Vista previa"></div>
+ </div>
+ </div>
+
+ 
+
+
+
+ </td>
+ </tr>
+ 
+ <tr>
+ 
+ <td class="select selectcol">
+ 
+ <input type="checkbox" class="cb" id="bib445106" name="biblionumber" value="445106" /> <label for="bib445106"></label>
+ 
+ </td>
+ 
+ <td class="select selectcol">
+ 
+ </td>
+
+ 
+
+ 
+ <td class="bibliocol">
+ <div class="coverimages itemtype_">
+ <a class="p1" href="/cgi-bin/koha/opac-detail.pl?biblionumber=445106">
+ 
+ 
+ 
+
+ 
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+ 
+ <span style="block" title="Bad Boy " bib="445106" class="8484311163" id="qlees-thumbnail14"></span>
+ 
+ 
+
+ </a>
+
+ 
+
+ 
+ </div> <!-- div coverimages -->
+ 
+ <!-- COinS / Openurl -->
+ <span class="Z3988" title="ctx_ver=Z39.88-2004&amp;amp;rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Abook&amp;amp;rft.genre=book&amp;amp;rft.btitle=Bad+Boy+/+&amp;amp;rft.isbn=84-8431-116-3&amp;amp;rft.issn=&amp;amp;rft.aulast=&amp;amp;rft.aufirst=&amp;amp;rft.au=Bisley,+Simon&amp;amp;rft.au=Miller,+Frank.&amp;amp;rft.pub=Norma,+&amp;amp;rft.date=2000.&amp;amp;rft.pages="></span>
+ 
+
+ 
+ 
+ 
+ <a class="title" href="/cgi-bin/koha/opac-detail.pl?biblionumber=445106" title="Ver detalles para este título">
+    Bad Boy /    Simon Bisley, dibujo ; Frank Miller, guión  ; Angus McKie, color. </a>
+
+ 
+ <div>por <a class="author" href="/cgi-bin/koha/opac-search.pl?q=an:24945" title="Busca traballos deste autor">Bisley, Simon</a></div>
+ 
+
+ 
+ <span class="results_summary materialtype">
+ <img alt="Tipo de material" src="/opac-tmpl/bootstrap/materialtypeimg/icons-xercode/BK.png" title="Tipo de material" /> Monografía
+ </span>
+ 
+ 
+ 
+ <span class="results_summary publisher">
+ <span class="label">Publicación:</span>
+ Barcelona :  
+ Norma, 
+ 
+ 2000
+ 
+ </span>
+ 
+
+ 
+ <span class="results_summary physicaldescription">
+ <span class="label">Descrición física:</span>
+  [36] p. : 
+  28 cm.
+ </span>
+ 
+
+ 
+
+ 
+
+ <div>
+ <span class="results_summary">
+ 
+ </br>
+ <span class="available"><strong>Dispoñible(s) para préstamo:</strong>
+ 
+ 
+ <span>
+ 
+
+ 
+ A Coruña – Biblioteca Pública Miguel González Garcés
+ 
+
+ 
+  (1) 
+ 
+
+ </span>
+ 
+ 
+ <span>
+ 
+
+ 
+ Sada – Biblioteca Pública Municipal Ramón Suárez Picallo
+ 
+
+ 
+  (1) 
+ 
+
+ </span>
+ 
+ </span>
+ 
+
+ <span class="checkedout">
+ 
+ </span>
+ <span class="unavailable">
+ 
+<!-- TODO: 18.11.x
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+-->
+ </span>
+ </span> <!-- / .results_summary -->
+ </div>
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+ <div class="results_summary ratings">
+ 
+ 
+ 
+ 
+ <input class="star" type="radio"  name="rating-445106" value="1" disabled="disabled"   />
+ 
+ 
+ 
+ <input class="star" type="radio"  name="rating-445106" value="2" disabled="disabled"   />
+ 
+ 
+ 
+ <input class="star" type="radio"  name="rating-445106" value="3" disabled="disabled"   />
+ 
+ 
+ 
+ <input class="star" type="radio"  name="rating-445106" value="4" disabled="disabled"   />
+ 
+ 
+ 
+ <input class="star" type="radio"  name="rating-445106" value="5" disabled="disabled"   />
+ 
+ 
+
+ 
+ <br />
+ 
+ </div> <!-- / .results_summary -->
+ 
+
+ <div class="actions-menu noprint">
+ 
+ 
+ 
+
+ 
+ 
+ 
+
+ 
+ 
+ 
+
+ 
+
+ 
+ 
+ <span class="actions"><a data-biblionumber="445106" class="addtocart cart445106" href="#">Engadir ao seu carriño</a> <a style="display:none;" data-biblionumber="445106" class="cartRemove cartR445106" href="#">(quitar)</a></span>
+ 
+ 
+
+ <div class="8484311163" id="qlees-preview14" style="block" title="Vista previa"></div>
+ </div>
+ </div>
+
+ 
+
+
+
+ </td>
+ </tr>
+ 
+ <tr>
+ 
+ <td class="select selectcol">
+ 
+ <input type="checkbox" class="cb" id="bib1220942" name="biblionumber" value="1220942" /> <label for="bib1220942"></label>
+ 
+ </td>
+ 
+ <td class="select selectcol">
+ 
+ </td>
+
+ 
+
+ 
+ <td class="bibliocol">
+ <div class="coverimages itemtype_">
+ <a class="p1" href="/cgi-bin/koha/opac-detail.pl?biblionumber=1220942">
+ 
+ 
+ 
+
+ 
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+ 
+ 
+ <span title="Daredevil" class="1220942" id="local-thumbnail15"></span>
+ 
+ 
+ 
+
+ </a>
+
+ 
+
+ 
+ </div> <!-- div coverimages -->
+ 
+ <!-- COinS / Openurl -->
+ <span class="Z3988" title="ctx_ver=Z39.88-2004&amp;amp;rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Abook&amp;amp;rft.genre=book&amp;amp;rft.btitle=Daredevil:+Born+again&amp;amp;rft.isbn=1130-9091&amp;amp;rft.issn=&amp;amp;rft.aulast=&amp;amp;rft.aufirst=&amp;amp;rft.au=Miller,+Frank+&amp;amp;rft.au=Mazzucchelli,+David.&amp;amp;rft.pub=:+Planeta-DeAgostini&amp;amp;rft.date=,+[1991]&amp;amp;rft.pages="></span>
+ 
+
+ 
+ 
+ 
+ <a class="title" href="/cgi-bin/koha/opac-detail.pl?biblionumber=1220942" title="Ver detalles para este título">
+    Daredevil   : Born again  / Frank Miller, guión ; David Mazzucchelli, dibujos ; Christie Schelle y Richmond Lewis, color </a>
+
+ 
+ <div>por <a class="author" href="/cgi-bin/koha/opac-search.pl?q=an:126485" title="Busca traballos deste autor">Miller, Frank </a></div>
+ 
+
+ 
+ <span class="results_summary materialtype">
+ <img alt="Tipo de material" src="/opac-tmpl/bootstrap/materialtypeimg/icons-xercode/BK.png" title="Tipo de material" /> Monografía
+ </span>
+ 
+ 
+ 
+ <span class="results_summary publisher">
+ <span class="label">Publicación:</span>
+ Barcelona 
+ : Planeta-DeAgostini
+ 
+ 1991
+ 
+ </span>
+ 
+
+ 
+ <span class="results_summary physicaldescription">
+ <span class="label">Descrición física:</span>
+  175 p.
+  ; 27 cm
+ </span>
+ 
+
+ 
+
+ 
+
+ <div>
+ <span class="results_summary">
+ 
+ </br>
+ <span class="available"><strong>Dispoñible(s) para préstamo:</strong>
+ 
+ 
+ <span>
+ 
+
+ 
+ A Coruña – Biblioteca Pública Miguel González Garcés
+ 
+
+ 
+  (1) 
+ 
+
+ </span>
+ 
+ 
+ <span>
+ 
+
+ 
+ Poio – Biblioteca Pública Municipal de Poio
+ 
+
+ 
+  (1) 
+ 
+
+ </span>
+ 
+ </span>
+ 
+
+ <span class="checkedout">
+ 
+ </span>
+ <span class="unavailable">
+ 
+<!-- TODO: 18.11.x
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+-->
+ </span>
+ </span> <!-- / .results_summary -->
+ </div>
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+ <div class="results_summary ratings">
+ 
+ 
+ 
+ 
+ <input class="star" type="radio"  name="rating-1220942" value="1" disabled="disabled"   />
+ 
+ 
+ 
+ <input class="star" type="radio"  name="rating-1220942" value="2" disabled="disabled"   />
+ 
+ 
+ 
+ <input class="star" type="radio"  name="rating-1220942" value="3" disabled="disabled"   />
+ 
+ 
+ 
+ <input class="star" type="radio"  name="rating-1220942" value="4" disabled="disabled"   />
+ 
+ 
+ 
+ <input class="star" type="radio"  name="rating-1220942" value="5" disabled="disabled"   />
+ 
+ 
+
+ 
+ <br />
+ 
+ </div> <!-- / .results_summary -->
+ 
+
+ <div class="actions-menu noprint">
+ 
+ 
+ 
+
+ 
+ 
+ 
+
+ 
+ 
+ 
+
+ 
+
+ 
+ 
+ <span class="actions"><a data-biblionumber="1220942" class="addtocart cart1220942" href="#">Engadir ao seu carriño</a> <a style="display:none;" data-biblionumber="1220942" class="cartRemove cartR1220942" href="#">(quitar)</a></span>
+ 
+ 
+
+ <div class="" id="qlees-preview15" style="block" title="Vista previa"></div>
+ </div>
+ </div>
+
+ 
+
+
+
+ </td>
+ </tr>
+ 
+ <tr>
+ 
+ <td class="select selectcol">
+ 
+ <input type="checkbox" class="cb" id="bib650234" name="biblionumber" value="650234" /> <label for="bib650234"></label>
+ 
+ </td>
+ 
+ <td class="select selectcol">
+ 
+ </td>
+
+ 
+
+ 
+ <td class="bibliocol">
+ <div class="coverimages itemtype_">
+ <a class="p1" href="/cgi-bin/koha/opac-detail.pl?biblionumber=650234">
+ 
+ 
+ 
+
+ 
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+ 
+ <span style="block" title="Mataría por ella " bib="650234" class="8498142180" id="qlees-thumbnail16"></span>
+ 
+ 
+
+ </a>
+
+ 
+
+ 
+ </div> <!-- div coverimages -->
+ 
+ <!-- COinS / Openurl -->
+ <span class="Z3988" title="ctx_ver=Z39.88-2004&amp;amp;rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Abook&amp;amp;rft.genre=book&amp;amp;rft.btitle=Mataría+por+ella+/+&amp;amp;rft.isbn=84-9814-218-0&amp;amp;rft.issn=&amp;amp;rft.aulast=&amp;amp;rft.aufirst=&amp;amp;rft.au=Miller,+Frank.&amp;amp;rft.pub=Norma,+&amp;amp;rft.date=2005.&amp;amp;rft.pages="></span>
+ 
+
+ 
+ 
+ 
+ <a class="title" href="/cgi-bin/koha/opac-detail.pl?biblionumber=650234" title="Ver detalles para este título">
+    Mataría por ella /    [Frank Miller]. </a>
+
+ 
+ <div>por <a class="author" href="/cgi-bin/koha/opac-search.pl?q=an:126482" title="Busca traballos deste autor">Miller, Frank.</a></div>
+ 
+
+ 
+ <span class="results_summary materialtype">
+ <img alt="Tipo de material" src="/opac-tmpl/bootstrap/materialtypeimg/icons-xercode/BK.png" title="Tipo de material" /> Monografía
+ </span>
+ 
+ 
+ 
+ <span class="results_summary publisher">
+ <span class="label">Publicación:</span>
+ Barcelona :  
+ Norma, 
+ 
+ 2005
+ 
+ </span>
+ 
+
+ 
+ <span class="results_summary physicaldescription">
+ <span class="label">Descrición física:</span>
+  206 p. : 
+  23 cm.
+ </span>
+ 
+
+ 
+
+ 
+
+ <div>
+ <span class="results_summary">
+ 
+ </br>
+ <span class="available"><strong>Dispoñible(s) para préstamo:</strong>
+ 
+ 
+ <span>
+ 
+
+ 
+ Lugo – Biblioteca Pública de Lugo
+ 
+
+ 
+  (1) 
+ 
+
+ </span>
+ 
+ 
+ <span>
+ 
+
+ 
+ Muros – Biblioteca Pública Municipal de Muros
+ 
+
+ 
+  (1) 
+ 
+
+ </span>
+ 
+ 
+ <span>
+ 
+
+ 
+ Soutomaior – Biblioteca Pública Municipal Luis Seoane
+ 
+
+ 
+  (1) 
+ 
+
+ </span>
+ 
+ </span>
+ 
+
+ <span class="checkedout">
+ 
+ </span>
+ <span class="unavailable">
+ 
+<!-- TODO: 18.11.x
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+-->
+ </span>
+ </span> <!-- / .results_summary -->
+ </div>
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+ <div class="results_summary ratings">
+ 
+ 
+ 
+ 
+ <input class="star" type="radio"  name="rating-650234" value="1" disabled="disabled"   />
+ 
+ 
+ 
+ <input class="star" type="radio"  name="rating-650234" value="2" disabled="disabled"   />
+ 
+ 
+ 
+ <input class="star" type="radio"  name="rating-650234" value="3" disabled="disabled"   />
+ 
+ 
+ 
+ <input class="star" type="radio"  name="rating-650234" value="4" disabled="disabled"   />
+ 
+ 
+ 
+ <input class="star" type="radio"  name="rating-650234" value="5" disabled="disabled"   />
+ 
+ 
+
+ 
+ <br />
+ 
+ </div> <!-- / .results_summary -->
+ 
+
+ <div class="actions-menu noprint">
+ 
+ 
+ 
+
+ 
+ 
+ 
+
+ 
+ 
+ 
+
+ 
+
+ 
+ 
+ <span class="actions"><a data-biblionumber="650234" class="addtocart cart650234" href="#">Engadir ao seu carriño</a> <a style="display:none;" data-biblionumber="650234" class="cartRemove cartR650234" href="#">(quitar)</a></span>
+ 
+ 
+
+ <div class="8498142180" id="qlees-preview16" style="block" title="Vista previa"></div>
+ </div>
+ </div>
+
+ 
+
+
+
+ </td>
+ </tr>
+ 
+ <tr>
+ 
+ <td class="select selectcol">
+ 
+ <input type="checkbox" class="cb" id="bib446584" name="biblionumber" value="446584" /> <label for="bib446584"></label>
+ 
+ </td>
+ 
+ <td class="select selectcol">
+ 
+ </td>
+
+ 
+
+ 
+ <td class="bibliocol">
+ <div class="coverimages itemtype_">
+ <a class="p1" href="/cgi-bin/koha/opac-detail.pl?biblionumber=446584">
+ 
+ 
+ 
+
+ 
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+ 
+ <span style="block" title="Batman, año uno " bib="446584" class="8484315061" id="qlees-thumbnail17"></span>
+ 
+ 
+
+ </a>
+
+ 
+
+ 
+ </div> <!-- div coverimages -->
+ 
+ <!-- COinS / Openurl -->
+ <span class="Z3988" title="ctx_ver=Z39.88-2004&amp;amp;rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Abook&amp;amp;rft.genre=book&amp;amp;rft.btitle=Batman,+año+uno+[&amp;amp;rft.isbn=84-8431-506-1&amp;amp;rft.issn=&amp;amp;rft.aulast=&amp;amp;rft.aufirst=&amp;amp;rft.au=Miller,+Frank.&amp;amp;rft.au=Mazzucchelli,+David.&amp;amp;rft.pub=Norma,+&amp;amp;rft.date=2002.&amp;amp;rft.pages="></span>
+ 
+
+ 
+ 
+ 
+ <a class="title" href="/cgi-bin/koha/opac-detail.pl?biblionumber=446584" title="Ver detalles para este título">
+    Batman, año uno [   Cómic] /  Frank Miller, guión ; David Mazzucchelli, dibujo ; Richmond Lewis, color ; [traducción, Ernest Riera]. </a>
+
+ 
+ <div>por <a class="author" href="/cgi-bin/koha/opac-search.pl?q=an:126482" title="Busca traballos deste autor">Miller, Frank.</a></div>
+ 
+
+ 
+ <span class="results_summary materialtype">
+ <img alt="Tipo de material" src="/opac-tmpl/bootstrap/materialtypeimg/icons-xercode/BK.png" title="Tipo de material" /> Monografía
+ </span>
+ 
+ 
+ 
+ <span class="results_summary publisher">
+ <span class="label">Publicación:</span>
+ Barcelona :  
+ Norma, 
+ 
+ 2002
+ 
+ </span>
+ 
+
+ 
+ <span class="results_summary physicaldescription">
+ <span class="label">Descrición física:</span>
+  96 p. : 
+  27 cm.
+ </span>
+ 
+
+ 
+
+ 
+
+ <div>
+ <span class="results_summary">
+ 
+ </br>
+ <span class="available"><strong>Dispoñible(s) para préstamo:</strong>
+ 
+ 
+ <span>
+ 
+
+ 
+ A Coruña – Biblioteca Pública Miguel González Garcés
+ 
+
+ 
+  (1) 
+ 
+
+ </span>
+ 
+ 
+ <span>
+ 
+
+ 
+ Ferrol – Biblioteca Municipal Central
+ 
+
+ 
+  (1) 
+ 
+
+ </span>
+ 
+ 
+ <span>
+ 
+
+ 
+ Lugo – Biblioteca Pública de Lugo
+ 
+
+ 
+  (1) 
+ 
+
+ </span>
+ 
+ </span>
+ 
+
+ <span class="checkedout">
+ 
+ </span>
+ <span class="unavailable">
+ 
+<!-- TODO: 18.11.x
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+-->
+ </span>
+ </span> <!-- / .results_summary -->
+ </div>
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+ <div class="results_summary ratings">
+ 
+ 
+ 
+ 
+ <input class="star" type="radio"  name="rating-446584" value="1" disabled="disabled"   />
+ 
+ 
+ 
+ <input class="star" type="radio"  name="rating-446584" value="2" disabled="disabled"   />
+ 
+ 
+ 
+ <input class="star" type="radio"  name="rating-446584" value="3" disabled="disabled"   />
+ 
+ 
+ 
+ <input class="star" type="radio"  name="rating-446584" value="4" disabled="disabled"   />
+ 
+ 
+ 
+ <input class="star" type="radio"  name="rating-446584" value="5" disabled="disabled"   />
+ 
+ 
+
+ 
+ <br />
+ 
+ </div> <!-- / .results_summary -->
+ 
+
+ <div class="actions-menu noprint">
+ 
+ 
+ 
+
+ 
+ 
+ 
+
+ 
+ 
+ 
+
+ 
+
+ 
+ 
+ <span class="actions"><a data-biblionumber="446584" class="addtocart cart446584" href="#">Engadir ao seu carriño</a> <a style="display:none;" data-biblionumber="446584" class="cartRemove cartR446584" href="#">(quitar)</a></span>
+ 
+ 
+
+ <div class="8484315061" id="qlees-preview17" style="block" title="Vista previa"></div>
+ </div>
+ </div>
+
+ 
+
+
+
+ </td>
+ </tr>
+ 
+ <tr>
+ 
+ <td class="select selectcol">
+ 
+ <input type="checkbox" class="cb" id="bib1038112" name="biblionumber" value="1038112" /> <label for="bib1038112"></label>
+ 
+ </td>
+ 
+ <td class="select selectcol">
+ 
+ </td>
+
+ 
+
+ 
+ <td class="bibliocol">
+ <div class="coverimages itemtype_">
+ <a class="p1" href="/cgi-bin/koha/opac-detail.pl?biblionumber=1038112">
+ 
+ 
+ 
+
+ 
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+ 
+ <span style="block" title="El contraataque del caballero oscuro " bib="1038112" class="9788415520375" id="qlees-thumbnail18"></span>
+ 
+ 
+
+ </a>
+
+ 
+
+ 
+ </div> <!-- div coverimages -->
+ 
+ <!-- COinS / Openurl -->
+ <span class="Z3988" title="ctx_ver=Z39.88-2004&amp;amp;rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Abook&amp;amp;rft.genre=book&amp;amp;rft.btitle=El+contraataque+del+caballero+oscuro+:+grandes+autores+de+Batman+/+&amp;amp;rft.isbn=978-84-15520-37-5&amp;amp;rft.issn=&amp;amp;rft.aulast=&amp;amp;rft.aufirst=&amp;amp;rft.au=Miller,+Frank+&amp;amp;rft.au=Varley,+Lynn&amp;amp;rft.pub=ECC,+&amp;amp;rft.date=2012.&amp;amp;rft.pages="></span>
+ 
+
+ 
+ 
+ 
+ <a class="title" href="/cgi-bin/koha/opac-detail.pl?biblionumber=1038112" title="Ver detalles para este título">
+    El contraataque del caballero oscuro :    grandes autores de Batman /  Frank Miller ; Lynn Varley. </a>
+
+ 
+ <div>por <a class="author" href="/cgi-bin/koha/opac-search.pl?q=an:126485" title="Busca traballos deste autor">Miller, Frank </a></div>
+ 
+
+ 
+ <span class="results_summary materialtype">
+ <img alt="Tipo de material" src="/opac-tmpl/bootstrap/materialtypeimg/icons-xercode/BK.png" title="Tipo de material" /> Monografía
+ </span>
+ 
+ 
+ 
+ <span class="results_summary publisher">
+ <span class="label">Publicación:</span>
+ Barcelona :  
+ ECC, 
+ 
+ 2012
+ 
+ </span>
+ 
+
+ 
+ <span class="results_summary physicaldescription">
+ <span class="label">Descrición física:</span>
+  244 p., [28 p] : 
+  26 cm.
+ </span>
+ 
+
+ 
+
+ 
+
+ <div>
+ <span class="results_summary">
+ 
+ </br>
+ <span class="available"><strong>Dispoñible(s) para préstamo:</strong>
+ 
+ 
+ <span>
+ 
+
+ 
+ Ourense – Biblioteca Pública de Ourense Nós
+ 
+
+ 
+  (1) 
+ 
+
+ </span>
+ 
+ 
+ <span>
+ 
+
+ 
+ Vigo – Biblioteca Pública Juan Compañel
+ 
+
+ 
+  (1) 
+ 
+
+ </span>
+ 
+ </span>
+ 
+
+ <span class="checkedout">
+ 
+ </span>
+ <span class="unavailable">
+ 
+<!-- TODO: 18.11.x
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+-->
+ </span>
+ </span> <!-- / .results_summary -->
+ </div>
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+ <div class="results_summary ratings">
+ 
+ 
+ 
+ 
+ <input class="star" type="radio"  name="rating-1038112" value="1" disabled="disabled"   />
+ 
+ 
+ 
+ <input class="star" type="radio"  name="rating-1038112" value="2" disabled="disabled"   />
+ 
+ 
+ 
+ <input class="star" type="radio"  name="rating-1038112" value="3" disabled="disabled"   />
+ 
+ 
+ 
+ <input class="star" type="radio"  name="rating-1038112" value="4" disabled="disabled"   />
+ 
+ 
+ 
+ <input class="star" type="radio"  name="rating-1038112" value="5" disabled="disabled"   />
+ 
+ 
+
+ 
+ <br />
+ 
+ </div> <!-- / .results_summary -->
+ 
+
+ <div class="actions-menu noprint">
+ 
+ 
+ 
+
+ 
+ 
+ 
+
+ 
+ 
+ 
+
+ 
+
+ 
+ 
+ <span class="actions"><a data-biblionumber="1038112" class="addtocart cart1038112" href="#">Engadir ao seu carriño</a> <a style="display:none;" data-biblionumber="1038112" class="cartRemove cartR1038112" href="#">(quitar)</a></span>
+ 
+ 
+
+ <div class="9788415520375" id="qlees-preview18" style="block" title="Vista previa"></div>
+ </div>
+ </div>
+
+ 
+
+
+
+ </td>
+ </tr>
+ 
+ <tr>
+ 
+ <td class="select selectcol">
+ 
+ <input type="checkbox" class="cb" id="bib649516" name="biblionumber" value="649516" /> <label for="bib649516"></label>
+ 
+ </td>
+ 
+ <td class="select selectcol">
+ 
+ </td>
+
+ 
+
+ 
+ <td class="bibliocol">
+ <div class="coverimages itemtype_">
+ <a class="p1" href="/cgi-bin/koha/opac-detail.pl?biblionumber=649516">
+ 
+ 
+ 
+
+ 
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+ 
+ <span style="block" title="Martha Washington saves the world " bib="649516" class="8498146968" id="qlees-thumbnail19"></span>
+ 
+ 
+
+ </a>
+
+ 
+
+ 
+ </div> <!-- div coverimages -->
+ 
+ <!-- COinS / Openurl -->
+ <span class="Z3988" title="ctx_ver=Z39.88-2004&amp;amp;rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Abook&amp;amp;rft.genre=book&amp;amp;rft.btitle=Martha+Washington+saves+the+world+/+&amp;amp;rft.isbn=84-9814-696-8&amp;amp;rft.issn=&amp;amp;rft.aulast=&amp;amp;rft.aufirst=&amp;amp;rft.au=Miller,+Frank.&amp;amp;rft.au=Gibbons,+Dave&amp;amp;rft.pub=Norma,+&amp;amp;rft.date=[2006]&amp;amp;rft.pages="></span>
+ 
+
+ 
+ 
+ 
+ <a class="title" href="/cgi-bin/koha/opac-detail.pl?biblionumber=649516" title="Ver detalles para este título">
+    Martha Washington saves the world /    Frank Miller, Dave Gibbons. </a>
+
+ 
+ <div>por <a class="author" href="/cgi-bin/koha/opac-search.pl?q=an:126482" title="Busca traballos deste autor">Miller, Frank.</a></div>
+ 
+
+ 
+ <span class="results_summary materialtype">
+ <img alt="Tipo de material" src="/opac-tmpl/bootstrap/materialtypeimg/icons-xercode/BK.png" title="Tipo de material" /> Monografía
+ </span>
+ 
+ 
+ 
+ <span class="results_summary publisher">
+ <span class="label">Publicación:</span>
+ Barcelona :  
+ Norma, 
+ 
+ 2006
+ 
+ </span>
+ 
+
+ 
+ <span class="results_summary physicaldescription">
+ <span class="label">Descrición física:</span>
+  [106] p. : 
+  27 cm.
+ </span>
+ 
+
+ 
+
+ 
+
+ <div>
+ <span class="results_summary">
+ 
+ </br>
+ <span class="available"><strong>Dispoñible(s) para préstamo:</strong>
+ 
+ 
+ <span>
+ 
+
+ 
+ A Coruña – Biblioteca Pública Miguel González Garcés
+ 
+
+ 
+  (1) 
+ 
+
+ </span>
+ 
+ 
+ <span>
+ 
+
+ 
+ Lugo – Biblioteca Pública de Lugo
+ 
+
+ 
+  (1) 
+ 
+
+ </span>
+ 
+ 
+ <span>
+ 
+
+ 
+ Culleredo – Biblioteca Pública Municipal Central González Garcés
+ 
+
+ 
+  (1) 
+ 
+
+ </span>
+ 
+ </span>
+ 
+
+ <span class="checkedout">
+ 
+ </span>
+ <span class="unavailable">
+ 
+<!-- TODO: 18.11.x
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+-->
+ </span>
+ </span> <!-- / .results_summary -->
+ </div>
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+ <div class="results_summary ratings">
+ 
+ 
+ 
+ 
+ <input class="star" type="radio"  name="rating-649516" value="1" disabled="disabled"   />
+ 
+ 
+ 
+ <input class="star" type="radio"  name="rating-649516" value="2" disabled="disabled"   />
+ 
+ 
+ 
+ <input class="star" type="radio"  name="rating-649516" value="3" disabled="disabled"   />
+ 
+ 
+ 
+ <input class="star" type="radio"  name="rating-649516" value="4" disabled="disabled"   />
+ 
+ 
+ 
+ <input class="star" type="radio"  name="rating-649516" value="5" disabled="disabled"   />
+ 
+ 
+
+ 
+ <br />
+ 
+ </div> <!-- / .results_summary -->
+ 
+
+ <div class="actions-menu noprint">
+ 
+ 
+ 
+
+ 
+ 
+ 
+
+ 
+ 
+ 
+
+ 
+
+ 
+ 
+ <span class="actions"><a data-biblionumber="649516" class="addtocart cart649516" href="#">Engadir ao seu carriño</a> <a style="display:none;" data-biblionumber="649516" class="cartRemove cartR649516" href="#">(quitar)</a></span>
+ 
+ 
+
+ <div class="8498146968" id="qlees-preview19" style="block" title="Vista previa"></div>
+ </div>
+ </div>
+
+ 
+
+
+
+ </td>
+ </tr>
+ 
+ <tr>
+ 
+ <td class="select selectcol">
+ 
+ <input type="checkbox" class="cb" id="bib446558" name="biblionumber" value="446558" /> <label for="bib446558"></label>
+ 
+ </td>
+ 
+ <td class="select selectcol">
+ 
+ </td>
+
+ 
+
+ 
+ <td class="bibliocol">
+ <div class="coverimages itemtype_">
+ <a class="p1" href="/cgi-bin/koha/opac-detail.pl?biblionumber=446558">
+ 
+ 
+ 
+
+ 
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+ 
+ <span style="block" title="Batman, el regreso del señor de la noche " bib="446558" class="8484313891" id="qlees-thumbnail20"></span>
+ 
+ 
+
+ </a>
+
+ 
+
+ 
+ </div> <!-- div coverimages -->
+ 
+ <!-- COinS / Openurl -->
+ <span class="Z3988" title="ctx_ver=Z39.88-2004&amp;amp;rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Abook&amp;amp;rft.genre=book&amp;amp;rft.btitle=Batman,+el+regreso+del+señor+de+la+noche+[&amp;amp;rft.isbn=84-8431-389-1&amp;amp;rft.issn=&amp;amp;rft.aulast=&amp;amp;rft.aufirst=&amp;amp;rft.au=Miller,+Frank.&amp;amp;rft.au=Varley,+Lynn&amp;amp;rft.pub=Norma,+&amp;amp;rft.date=2002.&amp;amp;rft.pages="></span>
+ 
+
+ 
+ 
+ 
+ <a class="title" href="/cgi-bin/koha/opac-detail.pl?biblionumber=446558" title="Ver detalles para este título">
+    Batman, el regreso del señor de la noche [   Cómic] /  Frank Miller ; con Klaus Janson y Lynn Varley. </a>
+
+ 
+ <div>por <a class="author" href="/cgi-bin/koha/opac-search.pl?q=an:126482" title="Busca traballos deste autor">Miller, Frank.</a></div>
+ 
+
+ 
+ <span class="results_summary materialtype">
+ <img alt="Tipo de material" src="/opac-tmpl/bootstrap/materialtypeimg/icons-xercode/BK.png" title="Tipo de material" /> Monografía
+ </span>
+ 
+ 
+ 
+ <span class="results_summary publisher">
+ <span class="label">Publicación:</span>
+ Barcelona :  
+ Norma, 
+ 
+ 2002
+ 
+ </span>
+ 
+
+ 
+ <span class="results_summary physicaldescription">
+ <span class="label">Descrición física:</span>
+  220 p. : 
+  27 cm.
+ </span>
+ 
+
+ 
+
+ 
+
+ <div>
+ <span class="results_summary">
+ 
+ </br>
+ <span class="available"><strong>Dispoñible(s) para préstamo:</strong>
+ 
+ 
+ <span>
+ 
+
+ 
+ Lugo – Biblioteca Pública de Lugo
+ 
+
+ 
+  (1) 
+ 
+
+ </span>
+ 
+ 
+ <span>
+ 
+
+ 
+ Silleda – Biblioteca Pública Municipal Daniel Castelao
+ 
+
+ 
+  (1) 
+ 
+
+ </span>
+ 
+ </span>
+ 
+
+ <span class="checkedout">
+ 
+ </span>
+ <span class="unavailable">
+ 
+<!-- TODO: 18.11.x
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+-->
+ </span>
+ </span> <!-- / .results_summary -->
+ </div>
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+ <div class="results_summary ratings">
+ 
+ 
+ 
+ 
+ <input class="star" type="radio"  name="rating-446558" value="1" disabled="disabled"   />
+ 
+ 
+ 
+ <input class="star" type="radio"  name="rating-446558" value="2" disabled="disabled"   />
+ 
+ 
+ 
+ <input class="star" type="radio"  name="rating-446558" value="3" disabled="disabled"   />
+ 
+ 
+ 
+ <input class="star" type="radio"  name="rating-446558" value="4" disabled="disabled"   />
+ 
+ 
+ 
+ <input class="star" type="radio"  name="rating-446558" value="5" disabled="disabled"   />
+ 
+ 
+
+ 
+ <br />
+ 
+ </div> <!-- / .results_summary -->
+ 
+
+ <div class="actions-menu noprint">
+ 
+ 
+ 
+
+ 
+ 
+ 
+
+ 
+ 
+ 
+
+ 
+
+ 
+ 
+ <span class="actions"><a data-biblionumber="446558" class="addtocart cart446558" href="#">Engadir ao seu carriño</a> <a style="display:none;" data-biblionumber="446558" class="cartRemove cartR446558" href="#">(quitar)</a></span>
+ 
+ 
+
+ <div class="8484313891" id="qlees-preview20" style="block" title="Vista previa"></div>
+ </div>
+ </div>
+
+ 
+
+
+
+ </td>
+ </tr>
+ 
+ </table>
+ </form> <!-- / #bookbag_form -->
+
+ <form id="hold_form" name="hold_form" method="get" action="/cgi-bin/koha/opac-reserve.pl">
+ <!-- The value will be set by holdBiblioNums() in basket.js -->
+ <input id="hold_form_biblios" type="hidden" name="biblionumbers" value=""/>
+ </form>
+ </div> <!-- / .searchresults -->
+
+ <div id="bottom-pages">
+ <div class="pagination pagination-small noprint">
+ 
+ <ul>
+ 
+ 
+ 
+ <li class="active"><a href="#">1</a></li>
+ 
+ 
+ 
+ <li><a href="/cgi-bin/koha/opac-search.pl?idx=&q=frank%20miller&limit=branch%3ABC&amp;offset=20&amp;sort_by=relevance_dsc">2</a></li>
+ 
+ 
+ 
+ <li><a href="/cgi-bin/koha/opac-search.pl?idx=&q=frank%20miller&limit=branch%3ABC&amp;offset=40&amp;sort_by=relevance_dsc">3</a></li>
+ 
+ 
+ 
+ <li><a href="/cgi-bin/koha/opac-search.pl?idx=&q=frank%20miller&limit=branch%3ABC&amp;offset=20&amp;sort_by=relevance_dsc">Seguinte &raquo;</a></li>
+ <li><a href="/cgi-bin/koha/opac-search.pl?idx=&q=frank%20miller&limit=branch%3ABC&amp;offset=40&amp;sort_by=relevance_dsc">Último</a></li>
+ 
+ </ul>
+ </div>
+
+</div>
+
+ 
+
+ 
+ </div> <!-- / #userresults -->
+ </div> <!-- /.span10/12 -->
+ </div> <!-- / .row-fluid -->
+ </div> <!-- / .container-fluid -->
+ </div><!-- / .main -->
+
+
+
+
+ 
+ 
+ <div class="container-fluid footer">
+ <div class="row-fluid">
+ <div class="span12">
+ <div id="opaccredits0" class="noprint">
+ <a href="http://www.xunta.gal/feder" target="_blank"><img src="/opac-tmpl/bootstrap/images/rbgalicia/FEDER_gl.png" title="Fondos Feder Europa" alt="Fondos Feder Europa" class="logoFeder" /></a>
+ </div>
+ </div>
+ </div>
+ <div class="row-fluid">
+ <div class="span12">
+ <div id="opaccredits" class="noprint">
+ <div class="span2 logo-xunta-pie">
+    <a href="http://www.xunta.gal" class="xunta" title="Xunta de Galicia" target="_blank">
+        <img src="/opac-tmpl/bootstrap/images/rbgalicia/Xunta-Logo-Negativo.svg" alt="Xunta de Galicia">
+    </a>
+</div>
+
+<div class="span8 info-pie">
+    <div>Xunta de Galicia. Información mantida e publicada na internet pola Axencia para a Modernización Tecnolóxica de Galicia</div>
+    <ul>
+    <li><a href="http://www.xunta.es/oficina-de-rexistro-e-informacion/presentacion" title="Oficina de rexistro e información" target="_blank">Oficina de Rexistro e Información</a></li>
+    <li><a href="http://www.xunta.gal/suxestions-e-queixas" title="Suxestións e queixas">Suxestións e queixas</a></li>
+    <!--<li><a href="http://rbgalicia.xunta.gal/gl/aviso-legal" title="Aviso Legal" target="_blank">Aviso Legal</a></li>-->
+    <li><a href="http://www.xunta.gal/envio-de-consulta-ou-comentario" title="Atendémolo/a" target="_blank">Atendémolo/a</a></li>
+    </ul>
+</div>
+
+<div class="span2 logo-galicia">
+    <a href="http://www.turismo.gal" class="galicia" title="Turismo de Galicia" target="_blank">
+        <img src="/opac-tmpl/bootstrap/images/rbgalicia/galicia.png" alt="Turismo de Galicia">
+    </a>
+</div>
+ </div>
+ </div>
+ </div>
+ </div>
+ 
+
+ 
+ <div class="container-fluid footer2">
+ <div class="row-fluid">
+ <div class="span12">
+ <div id="koha_url" class="clearfix noprint">
+ <p>Coa tecnoloxía 
+ <a class="koha_url" rel="nofollow" href="http://koha-community.org">Koha</a>
+ </p>
+ </div>
+ </div> <!-- /.span12 -->
+ </div> <!-- /.row-fluid -->
+ </div> <!-- /.container-fluid -->
+ 
+
+</div> <!-- / #wrap in masthead.inc -->
+
+
+
+<div class="modal fade large" id="commentspolicymodal" tabindex="-1" role="dialog">
+ <div class="modal-dialog" role="document">
+ <div class="modal-content">
+ <div class="modal-body">
+ <div class="rbg-commentspolicy-cards">
+
+ <div class="rbg-commentspolicy-card">
+ <h2>
+ <svg class="rbg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+ <path d="M21 12a8 8 0 0 1-11.6 7.13L3 20l1-4.4A8 8 0 1 1 21 12z"></path>
+ </svg>
+ <span>Comentarios</span>
+ </h2>
+ <p>Deben ser claros, concisos e cinguirse ao contido da obra. Os criterios para rexeitar os comentarios son os seguintes:</p>
+ <ul>
+ <li>Non axustarse á finalidade dese espazo por incluír publicidade, comentarios ou consultas sobre a biblioteca ou os seus servizos, así como calquera outro contido non relacionado coa obra.</li>
+ <li>Non respectar a dignidade das persoas e o principio de non discriminación con contidos racistas, xenófobos, homófobos, sexistas etc.</li>
+ <li>Non respectar as normas básicas de convivencia ao empregar un ton irrespectuoso cos demais, linguaxe insultante, obsceno, ameazante ou que incite á violencia.</li>
+ <li>Conter datos persoais.</li>
+ </ul>
+ </div>
+
+ <div class="rbg-commentspolicy-card">
+ <h2>
+ <svg class="rbg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+ <path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"></path>
+ <circle cx="7.5" cy="7.5" r="1.3" fill="currentColor" stroke="none"></circle>
+ </svg>
+ <span>Etiquetas</span>
+ </h2>
+ <p>Os criterios para rexeitalas son os mesmos que para os comentarios. No caso das etiquetas, por ser máis concisas e empregarse para agrupalas cos termos introducidos por outras persoas, tamén se rexeitarán <strong class="rbg-keyword">as escritas incorrectamente</strong> (erros ortográficos e palabras inexistentes).</p>
+ </div>
+
+ </div>
+ </div>
+ <div class="modal-footer">
+ <button type="button" class="btn btn-secondary" data-dismiss="modal">Pechar</button>
+ </div>
+ </div>
+ </div>
+</div>
+
+<!-- JavaScript includes -->
+<script src="/opac-tmpl/bootstrap/lib/jquery/jquery_18.1103002037.js"></script>
+<script src="/opac-tmpl/bootstrap/lib/jquery/jquery-ui_18.1103002037.js"></script>
+<script>
+// Resolve name collision between jQuery UI and Twitter Bootstrap
+$.widget.bridge('uitooltip', $.ui.tooltip);
+</script>
+<script src="/opac-tmpl/bootstrap/lib/bootstrap/js/bootstrap.min_18.1103002037.js"></script>
+<script src="/opac-tmpl/bootstrap/lib/fontfaceobserver.min_18.1103002037.js"></script>
+<script src="/opac-tmpl/bootstrap/js/global_18.1103002037.js"></script>
+<script src="/opac-tmpl/bootstrap/lib/jquery/plugins/jquery-confirm.min_18.1103002037.js"></script>
+<script type="text/javascript" src="/opac-tmpl/bootstrap/js/search.js"></script>
+<script>
+    Modernizr.load([
+        // Test need for polyfill
+        {
+            test: window.matchMedia,
+            nope: "/opac-tmpl/bootstrap/lib/media.match.min_18.1103002037.js"
+        },
+        // and then load enquire
+        "/opac-tmpl/bootstrap/lib/enquire.min_18.1103002037.js",
+        "/opac-tmpl/bootstrap/js/script_18.1103002037.js",
+    ]);
+    $(document).ready(function() {
+        var query_xlate = {
+            "kw": _("Palabra clave"),
+            "su": _("Materia"),
+            "su,phr": _("Frase exacta en Materia"),
+            "su-br": _("Materia e termos xenéricos"),
+            "su-na": _("Materia e termos específicos"),
+            "su-rl": _("Materia e termos relacionados"),
+            "ti": _("Título"),
+            "ti,phr": _("Frase exacta en Título"),
+            "se": _("Series"),
+            "se,wrdl": _("Título da serie"),
+            "callnum": _("Sinatura topográfica"),
+            "location": _("Localización en andel"),
+            "au": _("Autor"),
+            "au,phr": _("Autor como frase"),
+            "cpn": _("Nome corporativo"),
+            "cfn": _("Nome de conferencia"),
+            "cfn,phr": _("Frase exacta en Nome de conferencia"),
+            "pn": _("Nome persoal"),
+            "pn,phr": _("Frase exacta en Nome persoal"),
+            "nt": _("Notas/Comentarios"),
+            "curriculum": _("Currículo"),
+            "pb": _("Editor"),
+            "pl": _("Localización de editor"),
+            "sn": _("Número estándar"),
+            "nb": _("ISBN"),
+            "ns": _("ISSN"),
+            "bc": _("Código de barras"),
+            "phr": _("frase"),
+            "branch": _("Biblioteca")
+        };
+        var limit_xlate = {
+            "mc-itype": _("Tipo"),
+            "ln": _("Idioma"),
+            "branch": _("Biblioteca"),
+            "aud": _("Audiencia"),
+            "l-format": _("Formato"),
+            "ctype": _("Tipo de ficheiro"),
+            "yr": _("Ano")
+        };
+        var limit_qualifier_xlate = {
+            "wrdl": "",
+            "phr": "",
+            "rtrn": "",
+            "st-numeric": "",
+            "ge=": ">=",
+            "le=": "<="
+        };
+        //KOHA.Search.init(query_xlate, limit_xlate, limit_qualifier_xlate);
+
+        //KOHA.Search.search_set_select('select[name="idx"]');
+    });
+
+    // Fix for datepicker in a modal
+    $.fn.modal.Constructor.prototype.enforceFocus = function () {};
+</script>
+
+
+<script src="/opac-tmpl/lib/emoji-picker/js/config_18.1103002037.js"></script>
+<script src="/opac-tmpl/lib/emoji-picker/js/util_18.1103002037.js"></script>
+<script src="/opac-tmpl/lib/emoji-picker/js/jquery.emojiarea_18.1103002037.js"></script>
+<script src="/opac-tmpl/lib/emoji-picker/js/emoji-picker_18.1103002037.js"></script>
+
+<script>
+    //<![CDATA[
+    var MSG_CONFIRM_AGAIN = _("Advertencia: Non pode desfacerse. Por favor confirmar novamente")
+    var MSG_DELETE_SEARCH_HISTORY = _("Está seguro de querer eliminar o seu historial de buscas?");
+    var MSG_NO_SUGGESTION_SELECTED = _("Non se seleccionou ningunha proposta");
+    var MSG_SEARCHING = _("Buscando %s...");
+    var MSG_ERROR_SEARCHING_COLLECTION = _("Erro na busca da colección %s");
+    var MSG_NO_RESULTS_FOUND_IN_COLLECTION = _("Non se atoparon resultados na colección %s");
+    var MSG_RESULTS_FOUND_IN_COLLECTION = _("%s resultados atopados na colección %s");
+    var MSG_BY = _("por");
+    var MSG_TYPE = _("Tipo");
+    var MSG_NEXT = _("Seguinte");
+    var MSG_PREVIOUS = _("Anteriores");
+    var MSG_CHECKOUTS = _("Préstamos");
+    var MSG_NO_CHECKOUTS = _("Non hai préstamos");
+    var MSG_CHECK_OUT = _("Prestado");
+    var MSG_CHECK_OUT_CONFIRM = _("Está seguro de querer prestar este exemplar?");
+    var MSG_CHECKED_OUT_UNTIL = _("Prestado ata (%s)");
+    var MSG_CHECK_IN = _("Devolver exemplar");
+    var MSG_CHECK_IN_CONFIRM = _("Está seguro de querer devolver este exemplar?");
+    var MSG_NO_CHECKOUTS = _("Non hai préstamos");
+    var MSG_DOWNLOAD = _("Descargar");
+    var MSG_HOLDS = _("Reservas");
+    var MSG_NO_HOLDS = _("Non hai reservas");
+    var MSG_PLACE_HOLD = _("Facer reserva");
+    var MSG_CANCEL_HOLD = _("Cancelar");
+    var MSG_CANCEL_HOLD_CONFIRM = _("Está seguro de querer cancelar esta reserva?");
+    
+    
+        var MSG_FORMAT_m = "Arquivos de ordenador";
+    
+        var MSG_FORMAT_aa = "Artigos, capítulos etc.";
+    
+        var MSG_FORMAT_g = "Audiovisual";
+    
+        var MSG_FORMAT_ab = "Capítulo";
+    
+        var MSG_FORMAT_k = "Carteis, fotografías etc.";
+    
+        var MSG_FORMAT_o = "Kit";
+    
+        var MSG_FORMAT_am = "Libros";
+    
+        var MSG_FORMAT_t = "Manuscritos";
+    
+        var MSG_FORMAT_e = "Mapas";
+    
+        var MSG_FORMAT_p = "Material mixto";
+    
+        var MSG_FORMAT_c = "Música";
+    
+        var MSG_FORMAT_r = "Obxectos tridimensionais";
+    
+        var MSG_FORMAT_as = "Revistas";
+    
+        var MSG_FORMAT_i = "Sonoro non musical";
+    
+    
+        var MSG_AUDIENCE_d = "Adolescente (14-17)";
+    
+        var MSG_AUDIENCE_e = "Adulto";
+    
+        var MSG_AUDIENCE_f = "Especializado";
+    
+        var MSG_AUDIENCE_c = "Pre-adolescente (9-13)";
+    
+        var MSG_AUDIENCE_a = "Preescolar (0-5)";
+    
+        var MSG_AUDIENCE_b = "Primaria (6-8)";
+    
+        var MSG_AUDIENCE_g = "Xeral";
+    
+        var MSG_AUDIENCE_j = "Xuvenil  (0-15)";
+    
+    
+        var MSG_LANGUAGE_abk = "Abkhaz";
+    
+        var MSG_LANGUAGE_akk = "Acadio";
+    
+        var MSG_LANGUAGE_aze = "Acerbaixano";
+    
+        var MSG_LANGUAGE_ace = "Achinese";
+    
+        var MSG_LANGUAGE_ach = "Acoli";
+    
+        var MSG_LANGUAGE_ada = "Adangme";
+    
+        var MSG_LANGUAGE_ady = "Adygei";
+    
+        var MSG_LANGUAGE_aar = "Afar";
+    
+        var MSG_LANGUAGE_afh = "Afrihili (Artificial language)";
+    
+        var MSG_LANGUAGE_afr = "Afrikáner";
+    
+        var MSG_LANGUAGE_afa = "Afroasiático (Outros)";
+    
+        var MSG_LANGUAGE_aym = "Aimará";
+    
+        var MSG_LANGUAGE_ain = "Ainu";
+    
+        var MSG_LANGUAGE_aka = "Akan";
+    
+        var MSG_LANGUAGE_alb = "Albanés";
+    
+        var MSG_LANGUAGE_ger = "Alemán";
+    
+        var MSG_LANGUAGE_goh = "Alemán antigo (ca. 750-1050)";
+    
+        var MSG_LANGUAGE_gmh = "Alemán medio (ca. 1050-1500)";
+    
+        var MSG_LANGUAGE_gsw = "Alemán suízo";
+    
+        var MSG_LANGUAGE_ale = "Aleut";
+    
+        var MSG_LANGUAGE_alg = "Algonquín (Outros)";
+    
+        var MSG_LANGUAGE_alt = "Altai";
+    
+        var MSG_LANGUAGE_tut = "Altaic (Other)";
+    
+        var MSG_LANGUAGE_ajm = "Alxamía";
+    
+        var MSG_LANGUAGE_amh = "Amárico";
+    
+        var MSG_LANGUAGE_anp = "Angika";
+    
+        var MSG_LANGUAGE_ara = "Arábe";
+    
+        var MSG_LANGUAGE_arg = "Aragonés";
+    
+        var MSG_LANGUAGE_arc = "Arameo";
+    
+        var MSG_LANGUAGE_sam = "Arameo samaritano";
+    
+        var MSG_LANGUAGE_arp = "Arapaho";
+    
+        var MSG_LANGUAGE_arw = "Arawak";
+    
+        var MSG_LANGUAGE_arm = "Armenio";
+    
+        var MSG_LANGUAGE_rup = "Aromanian";
+    
+        var MSG_LANGUAGE_art = "Artificial (Outros)";
+    
+        var MSG_LANGUAGE_asm = "Assamese";
+    
+        var MSG_LANGUAGE_ast = "Asturiano";
+    
+        var MSG_LANGUAGE_ath = "Athapascan (Other)";
+    
+        var MSG_LANGUAGE_aus = "Australiano";
+    
+        var MSG_LANGUAGE_map = "Austronesian (Other)";
+    
+        var MSG_LANGUAGE_ava = "Avaric";
+    
+        var MSG_LANGUAGE_ave = "Avestan";
+    
+        var MSG_LANGUAGE_awa = "Awadhi";
+    
+        var MSG_LANGUAGE_nds = "Baixo alemán";
+    
+        var MSG_LANGUAGE_ban = "Balinés";
+    
+        var MSG_LANGUAGE_bat = "Báltico (Outros)";
+    
+        var MSG_LANGUAGE_bal = "Baluchi";
+    
+        var MSG_LANGUAGE_bam = "Bambara";
+    
+        var MSG_LANGUAGE_bai = "Bamileke languages";
+    
+        var MSG_LANGUAGE_bad = "Banda languages";
+    
+        var MSG_LANGUAGE_bnt = "Bantu (Other)";
+    
+        var MSG_LANGUAGE_bas = "Basa";
+    
+        var MSG_LANGUAGE_bak = "Bashkir";
+    
+        var MSG_LANGUAGE_btk = "Batak";
+    
+        var MSG_LANGUAGE_bej = "Beja";
+    
+        var MSG_LANGUAGE_bem = "Bemba";
+    
+        var MSG_LANGUAGE_ben = "Bengalí";
+    
+        var MSG_LANGUAGE_ber = "Bérber (Outros)";
+    
+        var MSG_LANGUAGE_bho = "Bhojpuri";
+    
+        var MSG_LANGUAGE_bel = "Bielorruso";
+    
+        var MSG_LANGUAGE_bih = "Bihari (Other)";
+    
+        var MSG_LANGUAGE_bik = "Bikol";
+    
+        var MSG_LANGUAGE_byn = "Bilin";
+    
+        var MSG_LANGUAGE_bur = "Birmano";
+    
+        var MSG_LANGUAGE_bis = "Bislama";
+    
+        var MSG_LANGUAGE_zbl = "Blissymbolics";
+    
+        var MSG_LANGUAGE_bos = "Bosnio";
+    
+        var MSG_LANGUAGE_bra = "Braj";
+    
+        var MSG_LANGUAGE_bre = "Bretón";
+    
+        var MSG_LANGUAGE_bug = "Bugis";
+    
+        var MSG_LANGUAGE_bul = "Búlgaro";
+    
+        var MSG_LANGUAGE_bua = "Buriat";
+    
+        var MSG_LANGUAGE_cad = "Caddo";
+    
+        var MSG_LANGUAGE_car = "Carib";
+    
+        var MSG_LANGUAGE_spa = "Castelán";
+    
+        var MSG_LANGUAGE_cat = "Catalán";
+    
+        var MSG_LANGUAGE_cau = "Caucásico (Outros)";
+    
+        var MSG_LANGUAGE_kas = "Caxemira";
+    
+        var MSG_LANGUAGE_ceb = "Cebuano";
+    
+        var MSG_LANGUAGE_cel = "Celta (Outros)";
+    
+        var MSG_LANGUAGE_chg = "Chagatai";
+    
+        var MSG_LANGUAGE_cmc = "Chamic languages";
+    
+        var MSG_LANGUAGE_cha = "Chamorro";
+    
+        var MSG_LANGUAGE_che = "Checheno";
+    
+        var MSG_LANGUAGE_cze = "Checo";
+    
+        var MSG_LANGUAGE_chr = "Cheroqui";
+    
+        var MSG_LANGUAGE_chy = "Cheyene";
+    
+        var MSG_LANGUAGE_chb = "Chibcha";
+    
+        var MSG_LANGUAGE_chi = "Chinés";
+    
+        var MSG_LANGUAGE_chn = "Chinook jargon";
+    
+        var MSG_LANGUAGE_chp = "Chipewyan";
+    
+        var MSG_LANGUAGE_cho = "Choctaw";
+    
+        var MSG_LANGUAGE_chu = "Church Slavic";
+    
+        var MSG_LANGUAGE_chk = "Chuukese";
+    
+        var MSG_LANGUAGE_chv = "Chuvash";
+    
+        var MSG_LANGUAGE_cop = "Copto";
+    
+        var MSG_LANGUAGE_kor = "Coreano";
+    
+        var MSG_LANGUAGE_cor = "Cornish";
+    
+        var MSG_LANGUAGE_cos = "Corso";
+    
+        var MSG_LANGUAGE_cre = "Cree";
+    
+        var MSG_LANGUAGE_mus = "Creek";
+    
+        var MSG_LANGUAGE_hat = "Crioulo francés haitiano";
+    
+        var MSG_LANGUAGE_crp = "Crioulos e Pidgins (Outros)";
+    
+        var MSG_LANGUAGE_cpf = "Crioulos e Pidgins baseados no francés (Outros)";
+    
+        var MSG_LANGUAGE_cpe = "Crioulos e Pidgins baseados no inglés (Outros)";
+    
+        var MSG_LANGUAGE_cpp = "Crioulos e Pidgins baseados no portugués (Outros)";
+    
+        var MSG_LANGUAGE_hrv = "Croata";
+    
+        var MSG_LANGUAGE_scr = "Croata";
+    
+        var MSG_LANGUAGE_cus = "Cushitic (Other)";
+    
+        var MSG_LANGUAGE_dak = "Dakota";
+    
+        var MSG_LANGUAGE_dar = "Dargwa";
+    
+        var MSG_LANGUAGE_day = "Dayak";
+    
+        var MSG_LANGUAGE_del = "Delaware";
+    
+        var MSG_LANGUAGE_dan = "Dinamarqués";
+    
+        var MSG_LANGUAGE_din = "Dinka";
+    
+        var MSG_LANGUAGE_div = "Divehi";
+    
+        var MSG_LANGUAGE_doi = "Dogri";
+    
+        var MSG_LANGUAGE_dgr = "Dogrib";
+    
+        var MSG_LANGUAGE_dra = "Dravidian (Other)";
+    
+        var MSG_LANGUAGE_dua = "Duala";
+    
+        var MSG_LANGUAGE_dyu = "Dyula";
+    
+        var MSG_LANGUAGE_dzo = "Dzongkha";
+    
+        var MSG_LANGUAGE_bin = "Edo";
+    
+        var MSG_LANGUAGE_efi = "Efik";
+    
+        var MSG_LANGUAGE_eka = "Ekajuk";
+    
+        var MSG_LANGUAGE_elx = "Elamite";
+    
+        var MSG_LANGUAGE_myv = "Erzya";
+    
+        var MSG_LANGUAGE_sco = "Escocés ";
+    
+        var MSG_LANGUAGE_gla = "Escocés gaélico";
+    
+        var MSG_LANGUAGE_gae = "Escocés gaélico";
+    
+        var MSG_LANGUAGE_sla = "Eslavo (Outros)";
+    
+        var MSG_LANGUAGE_slo = "Eslovaco";
+    
+        var MSG_LANGUAGE_slv = "Esloveno";
+    
+        var MSG_LANGUAGE_epo = "Esperanto";
+    
+        var MSG_LANGUAGE_esp = "Esperanto";
+    
+        var MSG_LANGUAGE_est = "Estonio";
+    
+        var MSG_LANGUAGE_gez = "Etíope";
+    
+        var MSG_LANGUAGE_eth = "Etíope";
+    
+        var MSG_LANGUAGE_baq = "Éuscaro";
+    
+        var MSG_LANGUAGE_ewe = "Ewe";
+    
+        var MSG_LANGUAGE_ewo = "Ewondo";
+    
+        var MSG_LANGUAGE_egy = "Exipcio";
+    
+        var MSG_LANGUAGE_fat = "Fanti";
+    
+        var MSG_LANGUAGE_fao = "Faroese";
+    
+        var MSG_LANGUAGE_far = "Faroese";
+    
+        var MSG_LANGUAGE_phn = "Fenicio";
+    
+        var MSG_LANGUAGE_fij = "Fijian";
+    
+        var MSG_LANGUAGE_fil = "Filipino";
+    
+        var MSG_LANGUAGE_phi = "Filipino (Outros)";
+    
+        var MSG_LANGUAGE_fin = "Finés";
+    
+        var MSG_LANGUAGE_fiu = "Finno-Ugrian (Other)";
+    
+        var MSG_LANGUAGE_fon = "Fon";
+    
+        var MSG_LANGUAGE_fre = "Francés";
+    
+        var MSG_LANGUAGE_fro = "Francés antigo (ca. 842-1300)";
+    
+        var MSG_LANGUAGE_frm = "Francés medio (ca. 1300-1600)";
+    
+        var MSG_LANGUAGE_fry = "Frisón";
+    
+        var MSG_LANGUAGE_fri = "Frisón";
+    
+        var MSG_LANGUAGE_frs = "Frisón do Leste";
+    
+        var MSG_LANGUAGE_frr = "Frisón do Norte";
+    
+        var MSG_LANGUAGE_fur = "Friulian";
+    
+        var MSG_LANGUAGE_ful = "Fula";
+    
+        var MSG_LANGUAGE_gaa = "Gã";
+    
+        var MSG_LANGUAGE_gag = "Galego";
+    
+        var MSG_LANGUAGE_glg = "Galego";
+    
+        var MSG_LANGUAGE_wel = "Galés";
+    
+        var MSG_LANGUAGE_lug = "Ganda";
+    
+        var MSG_LANGUAGE_gay = "Gayo";
+    
+        var MSG_LANGUAGE_gba = "Gbaya";
+    
+        var MSG_LANGUAGE_gil = "Gilbertese";
+    
+        var MSG_LANGUAGE_gon = "Gondi";
+    
+        var MSG_LANGUAGE_gor = "Gorontalo";
+    
+        var MSG_LANGUAGE_got = "Gótico";
+    
+        var MSG_LANGUAGE_grb = "Grebo";
+    
+        var MSG_LANGUAGE_grc = "Grego antigo (ata 1453)";
+    
+        var MSG_LANGUAGE_gre = "Grego moderno (1453- )";
+    
+        var MSG_LANGUAGE_grn = "Guaraní";
+    
+        var MSG_LANGUAGE_gua = "Guaraní";
+    
+        var MSG_LANGUAGE_guj = "Gujarati";
+    
+        var MSG_LANGUAGE_gwi = "Gwichin";
+    
+        var MSG_LANGUAGE_hai = "Haida";
+    
+        var MSG_LANGUAGE_hau = "Hausa";
+    
+        var MSG_LANGUAGE_haw = "Hawaiano";
+    
+        var MSG_LANGUAGE_heb = "Hebreo";
+    
+        var MSG_LANGUAGE_her = "Herero";
+    
+        var MSG_LANGUAGE_hil = "Hiligaynon";
+    
+        var MSG_LANGUAGE_hin = "Hindi";
+    
+        var MSG_LANGUAGE_hmo = "Hiri Motu";
+    
+        var MSG_LANGUAGE_hit = "Hittite";
+    
+        var MSG_LANGUAGE_hmn = "Hmong";
+    
+        var MSG_LANGUAGE_dut = "Holandés";
+    
+        var MSG_LANGUAGE_dum = "Holandés medio (ca. 1050-1350)";
+    
+        var MSG_LANGUAGE_hun = "Húngaro";
+    
+        var MSG_LANGUAGE_hup = "Hupa";
+    
+        var MSG_LANGUAGE_iba = "Iban";
+    
+        var MSG_LANGUAGE_ido = "Ido";
+    
+        var MSG_LANGUAGE_ibo = "Igbo";
+    
+        var MSG_LANGUAGE_ijo = "Ijo";
+    
+        var MSG_LANGUAGE_ilo = "Iloko";
+    
+        var MSG_LANGUAGE_smn = "Inari Sami";
+    
+        var MSG_LANGUAGE_und = "Indeterminado";
+    
+        var MSG_LANGUAGE_inc = "Índico (Outros)";
+    
+        var MSG_LANGUAGE_cai = "Indio centroamericano  (Outros)";
+    
+        var MSG_LANGUAGE_nai = "Indio norteamericano (Outros)";
+    
+        var MSG_LANGUAGE_sai = "Indio suramericano (Outros)";
+    
+        var MSG_LANGUAGE_ine = "Indoeuropeo (Outros)";
+    
+        var MSG_LANGUAGE_ind = "Indonesio";
+    
+        var MSG_LANGUAGE_eng = "Inglés";
+    
+        var MSG_LANGUAGE_ang = "Inglés antigo (ca. 450-1100)";
+    
+        var MSG_LANGUAGE_enm = "Inglés medio (1100-1500)";
+    
+        var MSG_LANGUAGE_inh = "Ingush";
+    
+        var MSG_LANGUAGE_ina = "Interlingua (Asociación da Lingua Auxiliar Internacional)";
+    
+        var MSG_LANGUAGE_int = "Interlingua (Asociación da Lingua Auxiliar Internacional)";
+    
+        var MSG_LANGUAGE_ile = "Interlingue";
+    
+        var MSG_LANGUAGE_iku = "Inuktitut";
+    
+        var MSG_LANGUAGE_ipk = "Inupiaq";
+    
+        var MSG_LANGUAGE_ira = "Iraní (Outros)";
+    
+        var MSG_LANGUAGE_gle = "Irlandés";
+    
+        var MSG_LANGUAGE_iri = "Irlandés";
+    
+        var MSG_LANGUAGE_sga = "Irlandés antigo (ata 1100)";
+    
+        var MSG_LANGUAGE_mga = "Irlandés medio (ca. 1100-1550)";
+    
+        var MSG_LANGUAGE_iro = "Iroqués (Outros)";
+    
+        var MSG_LANGUAGE_ice = "Islandés";
+    
+        var MSG_LANGUAGE_isl = "Islandés";
+    
+        var MSG_LANGUAGE_ita = "Italiano";
+    
+        var MSG_LANGUAGE_nap = "Italiano napolitano";
+    
+        var MSG_LANGUAGE_scn = "Italiano siciliano";
+    
+        var MSG_LANGUAGE_kbd = "Kabardian";
+    
+        var MSG_LANGUAGE_kab = "Kabyle";
+    
+        var MSG_LANGUAGE_kac = "Kachin";
+    
+        var MSG_LANGUAGE_kal = "Kalâtdlisut";
+    
+        var MSG_LANGUAGE_kam = "Kamba";
+    
+        var MSG_LANGUAGE_kan = "Kannada";
+    
+        var MSG_LANGUAGE_kau = "Kanuri";
+    
+        var MSG_LANGUAGE_kaa = "Kara-Kalpak";
+    
+        var MSG_LANGUAGE_krc = "Karachay-Balkar";
+    
+        var MSG_LANGUAGE_krl = "Karelian";
+    
+        var MSG_LANGUAGE_kar = "Karen languages";
+    
+        var MSG_LANGUAGE_csb = "Kashubian";
+    
+        var MSG_LANGUAGE_kaw = "Kawi";
+    
+        var MSG_LANGUAGE_kaz = "Kazakh";
+    
+        var MSG_LANGUAGE_kha = "Khasi";
+    
+        var MSG_LANGUAGE_khm = "Khmer";
+    
+        var MSG_LANGUAGE_cam = "Khmer";
+    
+        var MSG_LANGUAGE_khi = "Khoisan (Other)";
+    
+        var MSG_LANGUAGE_kho = "Khotanese";
+    
+        var MSG_LANGUAGE_kik = "Kikuyu";
+    
+        var MSG_LANGUAGE_kmb = "Kimbundu";
+    
+        var MSG_LANGUAGE_kin = "Kinyarwanda";
+    
+        var MSG_LANGUAGE_tlh = "Klingon (Artificial language)";
+    
+        var MSG_LANGUAGE_kom = "Komi";
+    
+        var MSG_LANGUAGE_kon = "Kongo";
+    
+        var MSG_LANGUAGE_kok = "Konkani";
+    
+        var MSG_LANGUAGE_kut = "Kootenai";
+    
+        var MSG_LANGUAGE_kos = "Kosraean";
+    
+        var MSG_LANGUAGE_kpe = "Kpelle";
+    
+        var MSG_LANGUAGE_kro = "Kru (Other)";
+    
+        var MSG_LANGUAGE_kua = "Kuanyama";
+    
+        var MSG_LANGUAGE_kum = "Kumyk";
+    
+        var MSG_LANGUAGE_kur = "Kurdo";
+    
+        var MSG_LANGUAGE_kru = "Kurukh";
+    
+        var MSG_LANGUAGE_kus = "Kusaie";
+    
+        var MSG_LANGUAGE_kir = "Kyrgyz";
+    
+        var MSG_LANGUAGE_lad = "Ladino";
+    
+        var MSG_LANGUAGE_lah = "Lahnda";
+    
+        var MSG_LANGUAGE_lam = "Lamba (Zambia and Congo)";
+    
+        var MSG_LANGUAGE_lao = "Lao";
+    
+        var MSG_LANGUAGE_lat = "Latín";
+    
+        var MSG_LANGUAGE_lav = "Letón";
+    
+        var MSG_LANGUAGE_lez = "Lezgian";
+    
+        var MSG_LANGUAGE_lim = "Limburgish";
+    
+        var MSG_LANGUAGE_lin = "Lingala";
+    
+        var MSG_LANGUAGE_sgn = "Lingua de signos";
+    
+        var MSG_LANGUAGE_apa = "Linguas apache";
+    
+        var MSG_LANGUAGE_esk = "Linguas esquimós";
+    
+        var MSG_LANGUAGE_myn = "Linguas maias";
+    
+        var MSG_LANGUAGE_mis = "Linguas misceláneas";
+    
+        var MSG_LANGUAGE_nub = "Linguas nubias ";
+    
+        var MSG_LANGUAGE_oto = "Linguas otomanas";
+    
+        var MSG_LANGUAGE_tup = "Linguas tupí";
+    
+        var MSG_LANGUAGE_lit = "Lituano";
+    
+        var MSG_LANGUAGE_jbo = "Lojban (Artificial language)";
+    
+        var MSG_LANGUAGE_dsb = "Lower Sorbian";
+    
+        var MSG_LANGUAGE_loz = "Lozi";
+    
+        var MSG_LANGUAGE_lub = "Luba-Katanga";
+    
+        var MSG_LANGUAGE_lua = "Luba-Lulua";
+    
+        var MSG_LANGUAGE_lui = "Luiseño";
+    
+        var MSG_LANGUAGE_smj = "Lule Sami";
+    
+        var MSG_LANGUAGE_lun = "Lunda";
+    
+        var MSG_LANGUAGE_luo = "Luo (Kenya and Tanzania)";
+    
+        var MSG_LANGUAGE_lus = "Lushai";
+    
+        var MSG_LANGUAGE_ltz = "Luxemburgués";
+    
+        var MSG_LANGUAGE_mac = "Macedonio";
+    
+        var MSG_LANGUAGE_mad = "Madurese";
+    
+        var MSG_LANGUAGE_mag = "Magahi";
+    
+        var MSG_LANGUAGE_mai = "Maithili";
+    
+        var MSG_LANGUAGE_mak = "Makasar";
+    
+        var MSG_LANGUAGE_mlg = "Malagasy";
+    
+        var MSG_LANGUAGE_mla = "Malagasy";
+    
+        var MSG_LANGUAGE_may = "Malaio";
+    
+        var MSG_LANGUAGE_mal = "Malayalam";
+    
+        var MSG_LANGUAGE_mlt = "Maltés";
+    
+        var MSG_LANGUAGE_mnc = "Manchu";
+    
+        var MSG_LANGUAGE_mdr = "Mandarín";
+    
+        var MSG_LANGUAGE_man = "Mandinga";
+    
+        var MSG_LANGUAGE_mni = "Manipuri";
+    
+        var MSG_LANGUAGE_mno = "Manobo languages";
+    
+        var MSG_LANGUAGE_glv = "Manx";
+    
+        var MSG_LANGUAGE_max = "Manx";
+    
+        var MSG_LANGUAGE_mao = "Maorí";
+    
+        var MSG_LANGUAGE_arn = "Mapuche";
+    
+        var MSG_LANGUAGE_mar = "Marathi";
+    
+        var MSG_LANGUAGE_chm = "Mari";
+    
+        var MSG_LANGUAGE_mah = "Marshallese";
+    
+        var MSG_LANGUAGE_mwr = "Marwari";
+    
+        var MSG_LANGUAGE_mas = "Masai";
+    
+        var MSG_LANGUAGE_men = "Mende";
+    
+        var MSG_LANGUAGE_mic = "Micmac";
+    
+        var MSG_LANGUAGE_min = "Minangkabau";
+    
+        var MSG_LANGUAGE_mwl = "Mirandese";
+    
+        var MSG_LANGUAGE_moh = "Mohawk";
+    
+        var MSG_LANGUAGE_mdf = "Moksha";
+    
+        var MSG_LANGUAGE_mol = "Moldavo";
+    
+        var MSG_LANGUAGE_mkh = "Mon-Khmer (Other)";
+    
+        var MSG_LANGUAGE_lol = "Mongo-Nkundu";
+    
+        var MSG_LANGUAGE_mon = "Mongol";
+    
+        var MSG_LANGUAGE_mos = "Mooré";
+    
+        var MSG_LANGUAGE_mul = "Multilingüe";
+    
+        var MSG_LANGUAGE_mun = "Munda (Other)";
+    
+        var MSG_LANGUAGE_nah = "Nahuatl";
+    
+        var MSG_LANGUAGE_nau = "Nauru";
+    
+        var MSG_LANGUAGE_nav = "Navagho";
+    
+        var MSG_LANGUAGE_nbl = "Ndebele (South Africa)";
+    
+        var MSG_LANGUAGE_nde = "Ndebele (Zimbabwe)";
+    
+        var MSG_LANGUAGE_ndo = "Ndonga";
+    
+        var MSG_LANGUAGE_nep = "Nepalés";
+    
+        var MSG_LANGUAGE_new = "Newari";
+    
+        var MSG_LANGUAGE_nwc = "Newari, Old";
+    
+        var MSG_LANGUAGE_nia = "Nias";
+    
+        var MSG_LANGUAGE_nic = "Niger-Kordofaniano (Outros)";
+    
+        var MSG_LANGUAGE_ssa = "Nilo-Sahariano (Outros)";
+    
+        var MSG_LANGUAGE_niu = "Niuean";
+    
+        var MSG_LANGUAGE_nqo = "NKo";
+    
+        var MSG_LANGUAGE_nog = "Nogai";
+    
+        var MSG_LANGUAGE_non = "Nórdico antigo";
+    
+        var MSG_LANGUAGE_sme = "Northern Sami";
+    
+        var MSG_LANGUAGE_nso = "Northern Sotho";
+    
+        var MSG_LANGUAGE_nor = "Noruegués";
+    
+        var MSG_LANGUAGE_nob = "Noruegués (Bokmål)";
+    
+        var MSG_LANGUAGE_nno = "Noruegués (Nynorsk)";
+    
+        var MSG_LANGUAGE_nym = "Nyamwezi";
+    
+        var MSG_LANGUAGE_nya = "Nyanja";
+    
+        var MSG_LANGUAGE_nyn = "Nyankole";
+    
+        var MSG_LANGUAGE_nyo = "Nyoro";
+    
+        var MSG_LANGUAGE_nzi = "Nzima";
+    
+        var MSG_LANGUAGE_oci = "Occitano (post. 1500)";
+    
+        var MSG_LANGUAGE_lan = "Occitano (post. 1500)";
+    
+        var MSG_LANGUAGE_xal = "Oirat";
+    
+        var MSG_LANGUAGE_oji = "Ojibwa";
+    
+        var MSG_LANGUAGE_ori = "Oriya";
+    
+        var MSG_LANGUAGE_orm = "Oromo";
+    
+        var MSG_LANGUAGE_gal = "Oromo";
+    
+        var MSG_LANGUAGE_osa = "Osage";
+    
+        var MSG_LANGUAGE_oss = "Osético";
+    
+        var MSG_LANGUAGE_pal = "Pahlavi";
+    
+        var MSG_LANGUAGE_pau = "Palauan";
+    
+        var MSG_LANGUAGE_pli = "Pali";
+    
+        var MSG_LANGUAGE_pam = "Pampanga";
+    
+        var MSG_LANGUAGE_fan = "Pamue";
+    
+        var MSG_LANGUAGE_pag = "Pangasinan";
+    
+        var MSG_LANGUAGE_pan = "Panjabi";
+    
+        var MSG_LANGUAGE_pap = "Papiamento";
+    
+        var MSG_LANGUAGE_paa = "Papúa (Outros)";
+    
+        var MSG_LANGUAGE_per = "Persa";
+    
+        var MSG_LANGUAGE_peo = "Persa antigo (ca. 600-400 a. C.)";
+    
+        var MSG_LANGUAGE_pon = "Pohnpeian";
+    
+        var MSG_LANGUAGE_pol = "Polaco";
+    
+        var MSG_LANGUAGE_por = "Portugués";
+    
+        var MSG_LANGUAGE_pra = "Prakrit languages";
+    
+        var MSG_LANGUAGE_pro = "Provenzal (ata 1500)";
+    
+        var MSG_LANGUAGE_pus = "Pushto";
+    
+        var MSG_LANGUAGE_que = "Quechua";
+    
+        var MSG_LANGUAGE_roh = "Raeto-Romance";
+    
+        var MSG_LANGUAGE_raj = "Rajasthani";
+    
+        var MSG_LANGUAGE_rap = "Rapanui";
+    
+        var MSG_LANGUAGE_rar = "Rarotongan";
+    
+        var MSG_LANGUAGE_roa = "Romance (Outros)";
+    
+        var MSG_LANGUAGE_rum = "Romanés";
+    
+        var MSG_LANGUAGE_rom = "Romaní";
+    
+        var MSG_LANGUAGE_run = "Rundi";
+    
+        var MSG_LANGUAGE_rus = "Ruso";
+    
+        var MSG_LANGUAGE_sal = "Salishan languages";
+    
+        var MSG_LANGUAGE_smi = "Sami";
+    
+        var MSG_LANGUAGE_lap = "Sami";
+    
+        var MSG_LANGUAGE_smo = "Samoano";
+    
+        var MSG_LANGUAGE_sao = "Samoano";
+    
+        var MSG_LANGUAGE_sad = "Sandawe";
+    
+        var MSG_LANGUAGE_sag = "Sango (Ubangi Creole)";
+    
+        var MSG_LANGUAGE_san = "Sánscrito";
+    
+        var MSG_LANGUAGE_sat = "Santali";
+    
+        var MSG_LANGUAGE_srd = "Sardo";
+    
+        var MSG_LANGUAGE_sas = "Sasak";
+    
+        var MSG_LANGUAGE_sel = "Selkup";
+    
+        var MSG_LANGUAGE_sem = "Semítico (Outros)";
+    
+        var MSG_LANGUAGE_zxx = "Sen contido lingüístico";
+    
+        var MSG_LANGUAGE_srp = "Serbio";
+    
+        var MSG_LANGUAGE_scc = "Serbio";
+    
+        var MSG_LANGUAGE_srr = "Serer";
+    
+        var MSG_LANGUAGE_shn = "Shan";
+    
+        var MSG_LANGUAGE_sna = "Shona";
+    
+        var MSG_LANGUAGE_sho = "Shona";
+    
+        var MSG_LANGUAGE_iii = "Sichuan Yi";
+    
+        var MSG_LANGUAGE_sid = "Sidamo";
+    
+        var MSG_LANGUAGE_bla = "Siksika";
+    
+        var MSG_LANGUAGE_snd = "Sindhi";
+    
+        var MSG_LANGUAGE_sin = "Sinhalese";
+    
+        var MSG_LANGUAGE_snh = "Sinhalese";
+    
+        var MSG_LANGUAGE_sit = "Sino-Tibetan (Other)";
+    
+        var MSG_LANGUAGE_sio = "Siouan (Other)";
+    
+        var MSG_LANGUAGE_syc = "Sirio";
+    
+        var MSG_LANGUAGE_syr = "Sirio moderno";
+    
+        var MSG_LANGUAGE_sms = "Skolt Sami";
+    
+        var MSG_LANGUAGE_den = "Slavey";
+    
+        var MSG_LANGUAGE_sog = "Sogdian";
+    
+        var MSG_LANGUAGE_som = "Somalí";
+    
+        var MSG_LANGUAGE_son = "Songhai";
+    
+        var MSG_LANGUAGE_snk = "Soninke";
+    
+        var MSG_LANGUAGE_wen = "Sorbian (Other)";
+    
+        var MSG_LANGUAGE_sot = "Sotho";
+    
+        var MSG_LANGUAGE_sso = "Sotho";
+    
+        var MSG_LANGUAGE_sma = "Southern Sami";
+    
+        var MSG_LANGUAGE_srn = "Sranan";
+    
+        var MSG_LANGUAGE_swa = "Suahili";
+    
+        var MSG_LANGUAGE_swe = "Sueco";
+    
+        var MSG_LANGUAGE_suk = "Sukuma";
+    
+        var MSG_LANGUAGE_sux = "Sumerio";
+    
+        var MSG_LANGUAGE_sun = "Sundanese";
+    
+        var MSG_LANGUAGE_sus = "Susu";
+    
+        var MSG_LANGUAGE_ssw = "Swazi";
+    
+        var MSG_LANGUAGE_swz = "Swazi";
+    
+        var MSG_LANGUAGE_tgl = "Tagalo";
+    
+        var MSG_LANGUAGE_tag = "Tagalo";
+    
+        var MSG_LANGUAGE_tah = "Tahitiano";
+    
+        var MSG_LANGUAGE_tai = "Tai (Other)";
+    
+        var MSG_LANGUAGE_tha = "Tailandés";
+    
+        var MSG_LANGUAGE_tgk = "Tajik";
+    
+        var MSG_LANGUAGE_taj = "Tajik";
+    
+        var MSG_LANGUAGE_tmh = "Tamashek";
+    
+        var MSG_LANGUAGE_tam = "Támil";
+    
+        var MSG_LANGUAGE_tat = "Tártaro";
+    
+        var MSG_LANGUAGE_crh = "Tártaro de Crimea ";
+    
+        var MSG_LANGUAGE_tar = "Tatar";
+    
+        var MSG_LANGUAGE_tel = "Telugu";
+    
+        var MSG_LANGUAGE_tem = "Temne";
+    
+        var MSG_LANGUAGE_ter = "Terena";
+    
+        var MSG_LANGUAGE_tet = "Tetum";
+    
+        var MSG_LANGUAGE_tib = "Tibetano";
+    
+        var MSG_LANGUAGE_tig = "Tigré";
+    
+        var MSG_LANGUAGE_tir = "Tigrinya";
+    
+        var MSG_LANGUAGE_tiv = "Tiv";
+    
+        var MSG_LANGUAGE_tli = "Tlingit";
+    
+        var MSG_LANGUAGE_tpi = "Tok Pisin";
+    
+        var MSG_LANGUAGE_tkl = "Tokelauan";
+    
+        var MSG_LANGUAGE_tog = "Tonga (Nyasa)";
+    
+        var MSG_LANGUAGE_ton = "Tongano";
+    
+        var MSG_LANGUAGE_tru = "Truk";
+    
+        var MSG_LANGUAGE_tsi = "Tsimshian";
+    
+        var MSG_LANGUAGE_tso = "Tsonga";
+    
+        var MSG_LANGUAGE_tsn = "Tswana";
+    
+        var MSG_LANGUAGE_tsw = "Tswana";
+    
+        var MSG_LANGUAGE_tum = "Tumbuka";
+    
+        var MSG_LANGUAGE_tur = "Turco";
+    
+        var MSG_LANGUAGE_ota = "Turco otomano";
+    
+        var MSG_LANGUAGE_tuk = "Turkmen";
+    
+        var MSG_LANGUAGE_tvl = "Tuvaluan";
+    
+        var MSG_LANGUAGE_tyv = "Tuvinian";
+    
+        var MSG_LANGUAGE_twi = "Twi";
+    
+        var MSG_LANGUAGE_ukr = "Ucraíno";
+    
+        var MSG_LANGUAGE_udm = "Udmurt";
+    
+        var MSG_LANGUAGE_uga = "Ugarítico";
+    
+        var MSG_LANGUAGE_uig = "Uighur";
+    
+        var MSG_LANGUAGE_umb = "Umbundu";
+    
+        var MSG_LANGUAGE_hsb = "Upper Sorbian";
+    
+        var MSG_LANGUAGE_urd = "Urdú";
+    
+        var MSG_LANGUAGE_uzb = "Uzbeko";
+    
+        var MSG_LANGUAGE_vai = "Vai";
+    
+        var MSG_LANGUAGE_val = "Valenciano";
+    
+        var MSG_LANGUAGE_ven = "Venda";
+    
+        var MSG_LANGUAGE_vie = "Vietnamita";
+    
+        var MSG_LANGUAGE_vol = "Volapük";
+    
+        var MSG_LANGUAGE_vot = "Votic";
+    
+        var MSG_LANGUAGE_wak = "Wakashan languages";
+    
+        var MSG_LANGUAGE_wln = "Walloon";
+    
+        var MSG_LANGUAGE_war = "Waray";
+    
+        var MSG_LANGUAGE_was = "Washoe";
+    
+        var MSG_LANGUAGE_him = "Western Pahari languages";
+    
+        var MSG_LANGUAGE_wal = "Wolayta";
+    
+        var MSG_LANGUAGE_wol = "Wolof";
+    
+        var MSG_LANGUAGE_jpn = "Xaponés";
+    
+        var MSG_LANGUAGE_jav = "Xavanés";
+    
+        var MSG_LANGUAGE_geo = "Xeorxiano";
+    
+        var MSG_LANGUAGE_gem = "Xermánico (Outros)";
+    
+        var MSG_LANGUAGE_xho = "Xhosa";
+    
+        var MSG_LANGUAGE_jrb = "Xudeu-árabe";
+    
+        var MSG_LANGUAGE_jpr = "Xudeu-persa";
+    
+        var MSG_LANGUAGE_sah = "Yakut";
+    
+        var MSG_LANGUAGE_yao = "Yao (Africa)";
+    
+        var MSG_LANGUAGE_yap = "Yapese";
+    
+        var MSG_LANGUAGE_yid = "Yiddish";
+    
+        var MSG_LANGUAGE_yor = "Yoruba";
+    
+        var MSG_LANGUAGE_ypk = "Yupik languages";
+    
+        var MSG_LANGUAGE_znd = "Zande languages";
+    
+        var MSG_LANGUAGE_zap = "Zapotec";
+    
+        var MSG_LANGUAGE_zza = "Zaza";
+    
+        var MSG_LANGUAGE_zen = "Zenaga";
+    
+        var MSG_LANGUAGE_zha = "Zhuang";
+    
+        var MSG_LANGUAGE_zul = "Zulú";
+    
+        var MSG_LANGUAGE_zun = "Zuni";
+    
+    
+        var MSG_GENRE_alb = "Álbums ilustrados";
+    
+        var MSG_GENRE_art = "Arte e espectáculos. Creacións manuais	";
+    
+        var MSG_GENRE_bio = "Biografías";
+    
+        var MSG_GENRE_sci = "Ciencia ficción e terror";
+    
+        var MSG_GENRE_cie = "Ciencias da terra, bioloxía e medio ambiente. Astronomía";
+    
+        var MSG_GENRE_ani = "Cine de animación";
+    
+        var MSG_GENRE_doc = "Cine documental";
+    
+        var MSG_GENRE_mus = "Cine musical";
+    
+        var MSG_GENRE_clas = "Clásicos";
+    
+        var MSG_GENRE_coc = "Cociña e gastronomía";
+    
+        var MSG_GENRE_hum = "Comedia e humor";
+    
+        var MSG_GENRE_com = "Cómic e novela gráfica";
+    
+        var MSG_GENRE_con = "Contos";
+    
+        var MSG_GENRE_dep = "Deportes e xogos";
+    
+        var MSG_GENRE_dra = "Drama";
+    
+        var MSG_GENRE_econ = "Economía e empresa";
+    
+        var MSG_GENRE_enx = "Enxeñaría e industria";
+    
+        var MSG_GENRE_adv = "Fantástico e aventuras";
+    
+        var MSG_GENRE_fic = "Ficción contemporánea";
+    
+        var MSG_GENRE_fis = "Física, química, matemáticas";
+    
+        var MSG_GENRE_hist = "Historia";
+    
+        var MSG_GENRE_his = "Histórico";
+    
+        var MSG_GENRE_igu = "Igualdade";
+    
+        var MSG_GENRE_int = "Intriga e misterio";
+    
+        var MSG_GENRE_lin = "Linguas e estudos literarios";
+    
+        var MSG_GENRE_msc = "Música";
+    
+        var MSG_GENRE_pen = "Pensamento, cultura e educación";
+    
+        var MSG_GENRE_poe = "Poesía";
+    
+        var MSG_GENRE_pol = "Política, dereito e sociedade";
+    
+        var MSG_GENRE_rel = "Relixións e espiritualidade";
+    
+        var MSG_GENRE_roma = "Romántico e erótico";
+    
+        var MSG_GENRE_sau = "Saúde e benestar";
+    
+        var MSG_GENRE_tel = "Series de televisión";
+    
+        var MSG_GENRE_the = "Teatro";
+    
+        var MSG_GENRE_tec = "Tecnoloxía, redes e comunicación";
+    
+        var MSG_GENRE_xeo = "Xeografía e viaxes";
+    
+    var MSG_BULLETIN_NO_CONTENTS = _("Non se atoparon items cos filtros seleccionados");
+    var MSG_BULLETIN_FORMAT_FILTER = _("Formato");
+    var MSG_BULLETIN_AUDIENCE_FILTER = _("Audiencia");
+    var MSG_BULLETIN_LANGUAGE_FILTER = _("Idioma");
+    var MSG_BULLETIN_GENRE_FILTER = _("Xénero");
+    var MSG_BULLETIN_YEAR_FILTER = _("Ano");
+    var MSG_BULLETIN_CONFIRM_TITLE = _("Confirmar");
+    var MSG_BULLETIN_CONFIRM_CONTINUE = _("Continuar");
+    var MSG_BULLETIN_CONFIRM_CANCEL = _("Cancelar");
+    var MSG_BULLETIN_CONFIRM_SUBSCRIBE_TEXT = _("Desexa completar a súa subcripción ao boletín? Os filtros seleccionados neste momento serán gardados coa súa subscripción");
+    var MSG_BULLETIN_CONFIRM_UNSUBSCRIBE_TEXT = _("Desexa completar a baixa de súa subscripción?");
+    MSG_BULLETIN_SELECTPERIODICITY = _("Seleccione periodicidade");
+    MSG_BULLETIN_SELECTPERIODICITY_WEEKLY = _("Semanal");
+    MSG_BULLETIN_SELECTPERIODICITY_MONTHLY = _("Mensual");
+    MSG_BULLETIN_SELECTPERIODICITY_QUARTERLY = _("Trimestral");
+    MSG_BULLETIN_SELECTONLYUPDATES = _("Recibir só cando hai novidades");
+    MSG_YES = _("Sí");
+    MSG_NO = _("Non");
+   
+    
+    
+        var MSG_BASKET_EMPTY = _("O seu carriño está baleiro");
+        var MSG_RECORD_IN_BASKET = _("Este exemplar xa se atopa no seu carriño");
+        var MSG_RECORD_ADDED = _("Este exemplar engadiuse ao seu carriño");
+        var MSG_RECORD_REMOVED = _("Este exemplar eliminouse do seu carriño");
+        var MSG_NRECORDS_ADDED = _(" exemplar(es) engadido(s) o seu carriño");
+        var MSG_NRECORDS_IN_BASKET = _("xa está no seu carriño");
+        var MSG_NO_RECORD_SELECTED = _("Non se seleccionou ningún ítem");
+        var MSG_NO_RECORD_ADDED = _("Non se engadiron ítems o seu carriño");
+        var MSG_CONFIRM_DEL_BASKET = _("Está seguro de querer baleirar o seu carriño?");
+        var MSG_CONFIRM_DEL_RECORDS = _("Está seguro de querer quitar os exemplares seleccionados?");
+        var MSG_ITEM_IN_CART = _("No seu carriño");
+        var MSG_ITEM_NOT_IN_CART = _("Engadir ao seu carriño");
+    
+    
+        var MSG_TAGS_DISABLED = _("Sentímolo, as etiquetas non están habilitadas neste sistema.");
+        var MSG_TAG_ALL_BAD = _("Erro! A súa etiqueta tiña código ilegal. NON se engadiu. Inténteo novamente con texto plano.");
+        var MSG_ILLEGAL_PARAMETER = _("Erro! Parámetro ilegal");
+        var MSG_TAG_SCRUBBED = _("Nota: a súa etiqueta contiña código que se borrou. A etiqueta engadiuse como ");
+        var MSG_ADD_TAG_FAILED = _("Erro! Erro ao engadir etiquetas");
+        var MSG_ADD_TAG_FAILED_NOTE = _("Nota: só pode etiquetar un ítem con determinado termo unha vez. Vexa 'As miñas Etiquetas' para ver as súas etiquetas actuais.");
+        var MSG_DELETE_TAG_FAILED = _("Erro! Non pode eliminar a etiqueta");
+        var MSG_DELETE_TAG_FAILED_NOTE = _("Nota: só pode eliminar as súas propias etiquetas.")
+        var MSG_LOGIN_REQUIRED = _("Debe ingresar na súa conta para engadir etiquetas.");
+        var MSG_TAGS_ADDED = _("Etiquetas engadidas: ");
+        var MSG_TAGS_DELETED = _("Etiquetas engadidas: ");
+        var MSG_TAGS_ERRORS = _("Erros: ");
+        var MSG_MULTI_ADD_TAG_FAILED = _("Non se pudo engadir unha ou máis etiquetas.");
+        var MSG_NO_TAG_SPECIFIED = _("Non se especificou etiqueta.");
+    
+    
+        var MSG_COOKIE_MSG = _("Usamos cookies para proporcionarlle os servizos que vostede solicita no noso sitio. Estos servizos incluen o inicio de sesión de usuario, configuración das preferencias de idioma e elementos de seguridade. Son esenciais para o correcto funcionamento da aplicación");
+        var MSG_COOKIE_BTN = _("Estou de acordo");
+        var MSG_NIF_INFO = _("Por ser un usuario menor de idade non &eacute; obrigatorio cubrir o campo N.I.F./N.I.E., a&iacute;nda que se disp&oacute;n do mesmo deber&iacute;a cubrilo para ser mais f&aacute;cil de recordar o seu nome de usuario. Desexa continuar sen introducir o campo N.I.F./N.I.E.?");
+    $(".print-large").on("click",function(){
+        window.print();
+        return false;
+    });
+    $("#ulactioncontainer > ul > li > a.addtoshelf").on("click",function(){
+        Dopop('opac-addbybiblionumber.pl?biblionumber=');
+        return false;
+    });
+    $("body").on("click", ".addtocart", function(e){
+        e.preventDefault();
+        var biblionumber = $(this).data("biblionumber");
+        addRecord( biblionumber );
+    });
+    $("body").on("click", ".cartRemove", function(e){
+        e.preventDefault();
+        var biblionumber = $(this).data("biblionumber");
+        delSingleRecord( biblionumber );
+    });
+    $(".clearsh").on("click", function(e){
+        e.preventDefault();
+        return confirmDelete(MSG_DELETE_SEARCH_HISTORY);
+    });
+    //]]>
+</script>
+
+
+ <script src="/opac-tmpl/bootstrap/js/basket_18.1103002037.js"></script>
+
+
+<script src="/opac-tmpl/bootstrap/js/tags_18.1103002037.js"></script>
+
+
+
+
+
+
+ <script src="/opac-tmpl/bootstrap/js/localcovers_18.1103002037.js"></script>
+ <script>
+    //<![CDATA[
+    var NO_LOCAL_JACKET = _("Non hai imaxen de cubierta dispoñible");
+    //]]>
+    </script>
+
+
+
+
+
+  <script type="text/javascript">
+$(function() {
+    $("[id^=tnscarousel-]").each(function(){
+        var slider = tns({
+            container: this,
+            controls: true,
+            controlsText: ["<i class=\"fa fa-chevron-left\" aria-hidden=\"true\"></i>","<i class=\"fa fa-chevron-right\" aria-hidden=\"true\"></i>"],
+            items: 6,
+            nav: false,
+            gutter: 7.5,
+            edgePadding: 5,
+            //autoplay: true,
+            slideBy: 'page',
+            autoplayButton: false,
+            autoplayButtonOutput: false,
+            autoplayHoverPause: true,
+            mouseDrag: false,
+            responsive: {
+                1700: {
+                    "items": 6
+                },
+                1600: {
+                    "items": 5
+                },
+                1300: {
+                    "items": 4
+                },
+                1100: {
+                    "items": 3
+                },
+                767: {
+                    "items": 3
+                },
+                575: {
+                    "items": 3
+                },
+                320: {
+                    "items": 2
+                }
+            }
+        });
+        
+        $('#bulletins-container').removeClass('hidden');
+
+        var loadCover = function (info, eventName) {
+          console.log(info.event.type, info.container.id);
+          KOHA.LocalCover.GetCoverFromBibnumber(false);
+        }
+        slider.events.on('indexChanged', loadCover);
+
+    });
+    
+});
+</script>
+
+<script src="/opac-tmpl/bootstrap/lib/jquery/plugins/jquery.cookie.min_18.1103002037.js"></script>
+<script type="text/javascript" src="/opac-tmpl/bootstrap/lib/jquery/plugins/jquery.cookiecuttr.js"></script>
+<script type="text/javascript" src="/opac-tmpl/lib/vex/js/vex.combined.min.js"></script>
+<script type="text/javascript">
+$(document).ready(function() {
+    if($('#searchsubmit').length) {
+        $(document).on("click", '#searchsubmit', function(e) {
+            jQuery.removeCookie("form_serialized", { path: '/'});
+            jQuery.removeCookie("form_serialized_limits", { path: '/'});
+            jQuery.removeCookie("num_paragraph", { path: '/'});
+            jQuery.removeCookie("search_path_code", { path: '/'});
+        });
+    }
+
+    $.cookieCuttr({
+        cookieAnalytics: false,
+        cookieMessage: MSG_COOKIE_MSG,
+
+        cookieDeclineButton: false,
+        cookieOverlayEnabled: true,
+        cookieAcceptButtonText: MSG_COOKIE_BTN
+    });
+
+    $("#branch_group_limit_txt").autocomplete({
+        source: "/cgi-bin/koha/svc/searchcombo.pl",
+        minLength: 3,
+        select: function(event, ui) {
+            $('#select_library').val(ui.item.branchcode);
+        },
+        response: function(event, ui){
+            ui.content.unshift({'label':_('Todas as bibliotecas'),'value':_('Todas as bibliotecas'),'branchcode':''});
+        }
+    });
+
+    $("#branch_group_limit_txt").attr('placeholder',_('Comece a escribir a localidade ou o nome da biblioteca para autocompletar.'));
+    $("#branch_group_limit_txt").focus(
+        function(){
+            $(this).val('');
+            $('#select_library').val(null);
+        }
+    );
+
+    window.emojiPicker = new EmojiPicker({
+      emojiable_selector: '[data-emojiable=true]',
+      assetsPath: '/opac-tmpl/lib/emoji-picker/img/',
+      popupButtonClasses: 'fa fa-smile-o'
+    });
+    window.emojiPicker.discover();
+});
+
+function getBranches(){
+
+    var jqXHR = $.ajax({
+        url         : "/cgi-bin/koha/svc/searchcombo.pl?term=all",
+        type        : "GET",
+        contentType : "application/x-www-form-urlencoded",
+        dataType    : "json",
+        success     : function(data){
+                        var response = JSON.parse(jqXHR.responseText);
+                        var message = "<ul style='list-style-type: none'>";
+                        for (var i = 0;i < response.length;i++) {
+                            message += "<li>";
+                            if (response[i].ingroup == 1){
+                                message += new Array(7).join('&nbsp;') + response[i].branchname;
+                            } else {
+                                message += "<b>"+response[i].branchname+"</b>";
+                            }
+                            message += "</li>";
+                        }
+                        message += "</ul>";
+                        vex.dialog.alert({
+                            message: message,
+                            showCloseButton : true,
+                            buttons: false,
+                            className: 'vex-theme-os',
+                        });
+        },
+    });
+    return true;
+}
+</script>
+
+
+
+
+<script src="/opac-tmpl/bootstrap/lib/jquery/plugins/jquery.rating_18.1103002037.js"></script>
+
+
+<script src="/opac-tmpl/bootstrap/lib/jquery/plugins/jquery.checkboxes.min_18.1103002037.js"></script>
+<script src="/opac-tmpl/bootstrap/js/authtoresults_18.1103002037.js"></script>
+<script src="/opac-tmpl/bootstrap/lib/jquery/plugins/jquery.highlight-3_18.1103002037.js"></script>
+<script>
+//<![CDATA[
+
+function holdMultiple() {
+    var checkedBiblioNums = ""; // Separated by "/"
+    var checkedCount = 0;
+    if(document.bookbag_form.biblionumber.length > 0) {
+        for (var i=0; i < document.bookbag_form.biblionumber.length; i++) {
+            if (document.bookbag_form.biblionumber[i].checked) {
+                checkedBiblioNums += (document.bookbag_form.biblionumber[i].value + "/");
+                checkedCount++;
+            }
+        }
+    }
+
+    if (checkedCount > 0) {
+        holdBiblioNums(checkedBiblioNums);
+    } else {
+        alert(MSG_NO_RECORD_SELECTED);
+    }
+}
+
+function holdBiblioNums(numList) {
+    // numList: biblio numbers separated by "/"
+    $("#hold_form_biblios").attr("value", numList);
+    $("#hold_form").submit();
+}
+
+
+
+
+function enableCheckboxActions(){
+    // Enable/disable controls if checkboxes are checked
+    var checkedBoxes = $(".checkboxed input:checkbox:checked");
+    var controls = $("#selections-toolbar .links a, #selections-toolbar .links input, #selections-toolbar .links select, , #selections-toolbar .links label")
+    if ($(checkedBoxes).size()) {
+      $("#selections").html(_("Cos títulos seleccionados: "));
+      $(controls).removeClass("disabled");
+    } else {
+      $("#selections").html(_("Seleccionar títulos para: "));
+      $(controls).addClass("disabled");
+    }
+}
+
+
+var q_array = new Array();  // holds search terms if available
+
+function highlightOff() {
+    $("td").removeHighlight();
+    $(".highlight_toggle").toggle();
+}
+function highlightOn() {
+    var x;
+    for (x in q_array) {
+        q_array[x] = q_array[x].replace(/\w*:([\w])/, "$1");
+        q_array[x] = q_array[x].toLowerCase();
+        var myStopwords = "and|or|not|y|o|no|non|e|a|la".toLowerCase().split('|');
+        if ( (q_array[x].length > 0) && ($.inArray(q_array[x], myStopwords) == -1) ) {
+            $(".title").highlight(q_array[x]);
+            $(".author").highlight(q_array[x]);
+            $(".results_summary").highlight(q_array[x]);
+        }
+    }
+    $(".highlight_toggle").toggle();
+}
+
+$(document).ready(function(){
+    
+        $('a.title').each(function() {
+            $(this).attr("href", $(this).attr("href") + "&query_desc=frank%20miller");
+        });
+    
+
+    $(".cb").click(function(){
+      enableCheckboxActions();
+    });
+    enableCheckboxActions();
+
+    
+
+    var param1 = "";
+    
+    param1 += "<span id=\"selections\">"+_("Seleccionar títulos para: ")+"</span>";
+    
+
+
+    param1 += "<select class=\"disabled\" name=\"addto\" id=\"addto\"><option>"+_("Engadir a...")+"</option>";
+
+    
+        param1 += "<option value=\"addtocart\">"+_("Carriño")+"<\/option>";
+    
+    
+        
+        
+            param1 += "<optgroup label=\""+_("Listas públicas:")+"\">";
+            
+            
+                
+                    param1 += "<option id=\"s26986\" value=\"addtolist\">BPV non ficción decembro 2026<\/option>";
+                    
+                    
+                
+            
+                
+                    param1 += "<option id=\"s26983\" value=\"addtolist\">B P PO Novidades ficción decembro<\/option>";
+                    
+                    
+                
+            
+                
+                    param1 += "<option id=\"s26982\" value=\"addtolist\">BPV ficción decembro 2026<\/option>";
+                    
+                    
+                
+            
+                
+                    param1 += "<option id=\"s26994\" value=\"addtolist\">BPV INFANTIL FICCIÓN DECEMBRO 2026<\/option>";
+                    
+                    
+                
+            
+                
+                    param1 += "<option id=\"s679\" value=\"addtolist\">BPC Miguel González Garcés. Novidades Adultos<\/option>";
+                    
+                    
+                
+            
+                
+                    param1 += "<option id=\"s26979\" value=\"addtolist\">Biblioteca Lugo: Novidades non ficción decembro2026<\/option>";
+                    
+                    
+                
+            
+                
+                    param1 += "<option id=\"s26733\" value=\"addtolist\">Biblioteca Lugo: Novidades non ficción novembro2026<\/option>";
+                    
+                    
+                
+            
+                
+                    param1 += "<option id=\"s25700\" value=\"addtolist\">Biblioteca Lugo. LGTBIQ+ 2026<\/option>";
+                    
+                    
+                
+            
+                
+                    param1 += "<option id=\"s27015\" value=\"addtolist\">Biblioteca Lugo: Novidades ficción decembro2026	<\/option>";
+                    
+                    
+                
+            
+                
+                    param1 += "<option id=\"s25814\" value=\"addtolist\"> Biblioteca Lugo. Novidades Audivisuais: xullo-agosto 2026<\/option>";
+                    
+                    
+            param1 += "<\/optgroup>";
+        
+        
+            param1 += "<option value=\"morelists\">[ "+_("Máis listas")+" ]<\/option>";
+        
+        param1 +="<option value=\"newlist\">"+_("[Nova lista]")+"<\/option>"
+    
+    param1 += "<\/select> <input type=\"submit\" class=\"btn btn-small\" value=\""+_("Gardar")+"\" />";
+
+
+    $('#sortsubmit').hide();
+    $('.resort').change(function() {
+        $('#bookbag_form').submit();
+    });
+    $("span.clearall").html("<a id=\"CheckNone\" href=\"#\">"+_("Limpar todo")+"<\/a>");
+    $("span.checkall").html("<a id=\"CheckAll\" href=\"#\">"+_("Seleccionar todo")+"<\/a>");
+
+
+    $("span.addto").html(param1);
+
+
+
+    
+        $("#addto").on("change",function(){
+            cartList();
+        });
+        $(".addto").find("input:submit").click(function(){
+            cartList();
+            return false;
+        });
+    
+
+
+    function cartList(){
+        addtoOption = $("#addto").find("option:selected");
+        addtoval = addtoOption.val();
+        if(addtoval == "addtolist"){
+            var shelfnumber = addtoOption.attr("id").replace("s","");
+            if (vShelfAdd()) {
+                Dopop('/cgi-bin/koha/opac-addbybiblionumber.pl?selectedshelf='+shelfnumber+'&' + vShelfAdd());
+            }
+            return false;
+        } else if(addtoval == "newlist"){
+            
+                alert(_("Debe ingresar na súa conta para crear ou engadir a listas"));
+            
+            return false;
+        } else if(addtoval == "morelists"){
+            
+                alert(_("Debe ingresar na súa conta para crear ou engadir a listas"));
+            
+            return false;
+        }
+        if(addtoval == "addtocart" || $("#addto").attr("class") == "addtocart"){
+            addMultiple();
+            return false;
+         }
+    }
+    $("#CheckAll").click(function(){
+        $("#bookbag_form").checkCheckboxes();
+        enableCheckboxActions();
+        return false;
+    });
+    $("#CheckNone").click(function(){
+        $("#bookbag_form").unCheckCheckboxes();
+        enableCheckboxActions();
+        return false;
+    });
+
+
+
+
+    
+        var query_desc_xlate = KOHA.Search.query_xlate("frank miller");
+        $(".query_desc_xlate").text(query_desc_xlate);
+    
+    var query_desc = "frank miller";
+    var querystring = "frank miller";
+    
+        var query_desc = "frank miller";
+        q_array = query_desc.split(" ");
+        // ensure that we don't have "" at the end of the array, which can
+        // break the highlighter
+        while (q_array.length > 0 && q_array[q_array.length-1] == "") {
+            q_array = q_array.splice(0,-1);
+        }
+        highlightOn();
+        $("#highlight_toggle_on" ).hide().click(function() {highlightOn() ;});
+        $("#highlight_toggle_off").show().click(function() {highlightOff();});
+    
+    
+    
+    
+
+
+    
+        var limit_desc_xlate = KOHA.Search.limit_xlate("(homebranch:BC) AND (suppress:0)");
+        $(".limit_desc_xlate").text(limit_desc_xlate);
+    
+
+
+
+
+
+KOHA.LocalCover.GetCoverFromBibnumber('120','188');
+
+
+KOHA.Qlees.GetCoverPreviewFromIsbn('OPAC','','120','188','span');
+
+
+
+$("input.newtag").on('keydown', function(e){
+    if (e.keyCode == 13) { e.preventDefault(); }
+});
+
+});
+//]]>
+</script>
+
+
+ <script>
+        //<![CDATA[
+        $(document).ready(function () {
+    $('#subtype_content option').not('[value=""], [value="fic:1"], [value="fic:0"]').remove();
+});
+        //]]>
+    </script>
+
+
+
+<a href="/catalogo/search-index-healthcheck-94837261.html" style='display:none'>login</a></body>
+</html>
+
+

@@ -1,0 +1,86 @@
+package com.javiervav.librarycatalog.data.datasource.remote
+
+import com.javiervav.librarycatalog.data.di.DefaultDispatcher
+import com.javiervav.librarycatalog.data.model.BookDetailDto
+import com.javiervav.librarycatalog.data.model.SearchPageDto
+import com.javiervav.librarycatalog.data.model.toSearchResultDto
+import com.javiervav.librarycatalog.data.network.await
+import javax.inject.Inject
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.withContext
+import okhttp3.HttpUrl
+import okhttp3.HttpUrl.Companion.toHttpUrl
+import okhttp3.OkHttpClient
+import okhttp3.Request
+import okhttp3.Response
+
+private const val OPAC_BASE_URL = "https://catalogo-rbgalicia.xunta.gal"
+private const val SEARCH_PATH = "cgi-bin/koha/opac-search.pl"
+private const val DETAIL_PATH = "cgi-bin/koha/opac-detail.pl"
+
+/**
+ * Koha OPAC implementation. It only requests `opac-search.pl` or `opac-detail.pl` when called, and the caller does
+ * so on an explicit user action (ADR-001). The `language` parameter is added by the
+ * interceptor (ADR-007).
+ */
+internal class OpacCatalogRemoteDataSource @Inject constructor(
+    private val client: OkHttpClient,
+    @DefaultDispatcher private val dispatcher: CoroutineDispatcher,
+) : CatalogRemoteDataSource {
+
+    override suspend fun search(query: String, offset: Int): SearchPageDto {
+        val request = Request.Builder().url(searchUrl(query, offset)).get().build()
+        val singleResult = client.newCall(request).await().use { response ->
+            if (response.code in 300..399) {
+                return@use singleResultBiblionumber(response)
+                    ?: throw SourceException("Search request redirected unexpectedly (HTTP ${response.code})")
+            }
+            if (!response.isSuccessful) {
+                throw SourceException("Search request failed with HTTP ${response.code}")
+            }
+            val body = response.body
+            return withContext(dispatcher) { parseSearchResults(body.string()) }
+        }
+        // The biblionumber of the result is the one from Location, not the one read from the HTML.
+        val detail = getBookDetail(singleResult).copy(biblionumber = singleResult)
+        return SearchPageDto(
+            results = listOf(detail.toSearchResultDto()),
+            hasNextPage = false,
+            totalCount = 1,
+        )
+    }
+
+    override suspend fun getBookDetail(biblionumber: String): BookDetailDto {
+        val request = Request.Builder().url(detailUrl(biblionumber)).get().build()
+        client.newCall(request).await().use { response ->
+            if (!response.isSuccessful) {
+                throw SourceException("Detail request failed with HTTP ${response.code}")
+            }
+            val body = response.body
+            return withContext(dispatcher) { parseBookDetail(body.string()) }
+        }
+    }
+
+    /** Biblionumber of a redirect to `opac-detail.pl`, or null for any other redirect. */
+    private fun singleResultBiblionumber(response: Response): String? {
+        val location = response.header("Location") ?: return null
+        val target = response.request.url.resolve(location) ?: return null
+        if (target.encodedPath != "/$DETAIL_PATH") return null
+        return target.queryParameter("biblionumber")?.takeIf { it.isNotEmpty() }
+    }
+}
+
+internal fun searchUrl(query: String, offset: Int): HttpUrl =
+    OPAC_BASE_URL.toHttpUrl().newBuilder()
+        .addPathSegments(SEARCH_PATH)
+        .addQueryParameter("idx", "")
+        .addQueryParameter("q", query)
+        .addQueryParameter("branch_group_limit", "branch:BC")
+        .addQueryParameter("offset", offset.toString())
+        .build()
+
+internal fun detailUrl(biblionumber: String): HttpUrl =
+    OPAC_BASE_URL.toHttpUrl().newBuilder()
+        .addPathSegments(DETAIL_PATH)
+        .addQueryParameter("biblionumber", biblionumber)
+        .build()

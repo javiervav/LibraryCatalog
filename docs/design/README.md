@@ -14,7 +14,7 @@ documento pasa a Approved solo cuando el usuario lo confirma de forma explícita
 
 | Pantalla | Estado | Fecha | Documento | Mockup |
 |----------|--------|-------|-----------|--------|
-| Búsqueda y resultados | Approved | 2026-12-07 | [screens/busqueda-y-resultados.md](screens/busqueda-y-resultados.md) | [mockups/busqueda-y-resultados.html](mockups/busqueda-y-resultados.html) |
+| Búsqueda y resultados | Approved (textos de ADR-032 aprobados; palabras del usuario: "Apruebo los tres textos, pásalo al designer") | 2026-12-09 | [screens/busqueda-y-resultados.md](screens/busqueda-y-resultados.md) | [mockups/busqueda-y-resultados.html](mockups/busqueda-y-resultados.html) |
 | Ficha del libro | Approved | 2026-12-07 | [screens/ficha.md](screens/ficha.md) | [mockups/ficha.html](mockups/ficha.html) |
 
 Exploración (no es una pantalla): [mockups/opciones-de-color.html](mockups/opciones-de-color.html),
