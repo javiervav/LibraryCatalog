@@ -7,12 +7,12 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.KeyboardActionHandler
+import androidx.compose.foundation.text.input.TextFieldDecorator
 import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.TextFieldState
-import androidx.compose.foundation.text.input.TextFieldDecorator
-import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -25,7 +25,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import com.javiervav.librarycatalog.presentation.R
@@ -53,7 +55,7 @@ internal fun SearchInputBar(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(
-            imageVector = SearchIcons.Search,
+            imageVector = ImageVector.vectorResource(R.drawable.ic_search),
             contentDescription = null,
             tint = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -84,7 +86,7 @@ internal fun SearchInputBar(
         if (textState.text.isNotEmpty()) {
             IconButton(onClick = onClear) {
                 Icon(
-                    imageVector = SearchIcons.Close,
+                    imageVector = ImageVector.vectorResource(R.drawable.ic_close),
                     contentDescription = stringResource(R.string.search_action_clear),
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -99,7 +101,7 @@ internal fun SearchInputBar(
             ),
         ) {
             Icon(
-                imageVector = SearchIcons.Search,
+                imageVector = ImageVector.vectorResource(R.drawable.ic_search),
                 contentDescription = stringResource(R.string.search_action_search),
             )
         }

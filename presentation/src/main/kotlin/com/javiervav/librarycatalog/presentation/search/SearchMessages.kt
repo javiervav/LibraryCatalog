@@ -18,6 +18,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
@@ -30,7 +31,7 @@ import com.javiervav.librarycatalog.presentation.common.ErrorUIModel
 @Composable
 internal fun InitialMessage(modifier: Modifier = Modifier) {
     CenteredMessage(
-        icon = SearchIcons.Search,
+        icon = ImageVector.vectorResource(R.drawable.ic_search),
         iconTint = MaterialTheme.colorScheme.primary,
         title = stringResource(R.string.search_initial_title),
         text = stringResource(R.string.search_initial_text),
@@ -42,7 +43,7 @@ internal fun InitialMessage(modifier: Modifier = Modifier) {
 @Composable
 internal fun EmptyMessage(query: String, modifier: Modifier = Modifier) {
     CenteredMessage(
-        icon = SearchIcons.Search,
+        icon = ImageVector.vectorResource(R.drawable.ic_search),
         iconTint = MaterialTheme.colorScheme.primary,
         title = stringResource(R.string.search_empty_title),
         text = stringResource(R.string.search_empty_text, query),
@@ -64,7 +65,7 @@ internal fun ErrorMessage(
             R.string.search_error_service_title to R.string.search_error_service_text
     }
     CenteredMessage(
-        icon = SearchIcons.Error,
+        icon = ImageVector.vectorResource(R.drawable.ic_error),
         iconTint = MaterialTheme.colorScheme.error,
         title = stringResource(title),
         text = stringResource(text),

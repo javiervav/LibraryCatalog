@@ -1,7 +1,7 @@
 package com.javiervav.librarycatalog.presentation.search
 
-import androidx.compose.foundation.background
 import androidx.annotation.StringRes
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -31,8 +31,10 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
@@ -188,7 +190,9 @@ private fun Availability(isAvailable: Boolean, text: String, modifier: Modifier 
         horizontalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         Icon(
-            imageVector = if (isAvailable) SearchIcons.CheckCircle else SearchIcons.Block,
+            imageVector = ImageVector.vectorResource(
+                if (isAvailable) R.drawable.ic_check_circle else R.drawable.ic_block,
+            ),
             contentDescription = null,
             modifier = Modifier.size(20.dp),
             tint = color,
@@ -227,7 +231,7 @@ private fun NextPageError(onRetryClick: () -> Unit) {
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             Icon(
-                imageVector = SearchIcons.Error,
+                imageVector = ImageVector.vectorResource(R.drawable.ic_error),
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.error,
             )
