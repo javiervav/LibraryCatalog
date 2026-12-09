@@ -214,6 +214,11 @@ normalización.
 - Regla de la app (decidida por el usuario, 2026-12-09; `contracts.md`, sección 4): un
   ejemplar está disponible solo si `InStock` **y** `available` a la vez. **Provisional**
   hasta guardar una ficha con otros estados.
+- Ejemplar no disponible (decidido por el usuario, 2026-12-09; `contracts.md`,
+  sección 4): "prestado" si y solo si la clase es `checkedout`; cualquier otro, "otro
+  estado" con la etiqueta leída por el parser (`ItemDto.statusLabel`), o
+  "No disponible" si falta o está en blanco.
+  **Provisional** con la misma condición.
 - Otras clases de estado (no prestable, en tránsito, perdido, reservado…) **nunca se han
   observado** en la muestra. Son un **supuesto pendiente**: no se sabe qué token de
   `schema.org` ni qué clase llevan.

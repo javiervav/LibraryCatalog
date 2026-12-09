@@ -179,7 +179,10 @@ sealed interface CopyStatusModel {
     data object Available : CopyStatusModel
     /** dueDate as the OPAC shows it (format not verified), or null if absent. */
     data class CheckedOut(val dueDate: String?) : CopyStatusModel
-    /** Any other status (not for loan, in transit, lost...). Label as the OPAC shows it. */
+    /**
+     * Any other status (not for loan, in transit, lost...). Label as the OPAC shows it,
+     * or "No disponible" if the OPAC gives none (section 4).
+     */
     data class Unavailable(val label: String) : CopyStatusModel
 }
 ```
@@ -417,14 +420,33 @@ internal fun BookDetailDto.toSearchResultDto(): SearchResultDto
     nunca muestra "disponible" un ejemplar que no se puede prestar (decidido por el
     usuario, 2026-12-09, `docs/open-questions.md`).
   - `ItemDto.toModel()` (7.2, paso 3) devuelve `CopyStatusModel.Available` si y solo si
-    `isAvailable()` es cierto; no repite ni reescribe la condición. Cómo se reparten
-    entre `CheckedOut` y `Unavailable` los ejemplares no disponibles aún no está
-    definido: lo fija el architect antes de empezar 7.2, paso 3.
+    `isAvailable()` es cierto; no repite ni reescribe la condición.
+  - **Ejemplares no disponibles** (`isAvailable()` falso), en este orden (decidido por
+    el usuario, 2026-12-09: "Confirmo tu recomendación, pásalo al architect"):
+    1. Si `statusClass == "checkedout"` (comparación exacta, como en
+       `available`): `CopyStatusModel.CheckedOut(dueDate)`, con `dueDate` tal cual si
+       tiene texto y `null` si falta o está en blanco. Da igual el valor de
+       `availability`.
+    2. En cualquier otro caso (otra clase, clase ausente, o `available` sin
+       `InStock`): `CopyStatusModel.Unavailable(label)`, con `label` = `statusLabel`
+       tal cual si tiene texto (sin traducir ni reescribir, `ficha.md`).
+    3. Si `statusLabel` falta o está en blanco: `label = "No disponible"` (texto de
+       reserva aprobado por el usuario, 2026-12-09: "Aprobado "No disponible", relanza
+       el paso 3"). Vive en una única constante `internal` de `data.model` (nombre a
+       criterio del developer); no hay otro texto de reserva. Es la única cadena
+       visible que fija `:data`: va como constante y no como recurso porque
+       `Unavailable.label` es `String` no nulo en `:domain` y `:data` no usa recursos
+       de Android (ADR-010).
+    Como `ficha.md` muestra la etiqueta de "Otro estado" tal cual, el usuario ve
+    "No disponible" con el icono de bloqueo y el tono neutro de ese estado.
   - **Provisional**: la única ficha real guardada (`detail-1803751.html`) solo tiene
     ejemplares con las dos señales de acuerdo (InStock + `available`, OutOfStock +
     `checkedout`), así que no distingue esta regla de "una u otra" o de una sola
     señal. Se revisa cuando haya una ficha guardada con ejemplares no prestables, en
-    tránsito, perdidos o reservados; cambiarla no afecta a `:domain`.
+    tránsito, perdidos o reservados; cambiarla no afecta a `:domain`. El reparto
+    entre `CheckedOut` y `Unavailable` es igual de **provisional** (solo se ha
+    observado OutOfStock + `checkedout`, etiqueta "Prestado", con fecha) y se revisa
+    con la misma condición.
   - Las usan `BookDetailDto.toModel()` (filtro), `ItemDto.toModel()` (estado) y
     `toSearchResultDto()` (disponibilidad), para que la lista y la ficha no discrepen.
 - Supuesto no verificado (ADR-030): "Dispoñible(s) para préstamo" en la lista equivale a
@@ -451,6 +473,8 @@ internal fun BookDetailDto.toSearchResultDto(): SearchResultDto
 | Ficha sin título | `Failure(CatalogError.Source)` |
 | Ficha con título pero sin `biblionumber` (ni en `input[name=biblionumber]` ni en `abbr.unapi-id`) | `Failure(CatalogError.Source)`, también en la búsqueda con un único resultado |
 | Ejemplar con una sola de las dos señales de disponibilidad, o con las dos en desacuerdo | No disponible (regla "ejemplar disponible", sección 4; provisional) |
+| Ejemplar no disponible con `statusClass == "checkedout"` | `CheckedOut(dueDate)`; `dueDate = null` si falta o está en blanco (sección 4; provisional) |
+| Ejemplar no disponible con otra clase o sin clase | `Unavailable(statusLabel)`; si `statusLabel` falta o está en blanco, `Unavailable("No disponible")` (sección 4; provisional) |
 | Ficha sin ejemplares de la González Garcés | `copies` vacía; no es error |
 | Ficha que no existe | `Failure(CatalogError.Source)`: Koha 18.11 redirige a `errors/404.pl` (código verificado, ADR-030), y el cliente no sigue redirecciones |
 | Cancelación (nueva búsqueda, salir de la pantalla) | Se relanza `CancellationException`; no es error |
@@ -555,3 +579,12 @@ internal fun BookDetailDto.toSearchResultDto(): SearchResultDto
   ("Opción 1, pásalo al architect"). Se redacta ADR-032, que el usuario acepta el mismo
   día ("Acepto el ADR-032, pásalo al architect"). La sección 4 fija `idx=` vacío. Los
   contratos de `:domain` no cambian.
+- 2026-12-09, ejemplares no disponibles (`docs/open-questions.md`, pregunta del
+  developer en 7.2, paso 3): la sección 4 no decía cuándo un ejemplar no disponible es
+  `CheckedOut` o `Unavailable`, ni qué etiqueta lleva `Unavailable` sin `statusLabel`.
+  Regla: `CheckedOut(dueDate)` si y solo si `statusClass == "checkedout"` (`dueDate`
+  `null` si falta o está en blanco); el resto, `Unavailable(statusLabel)`, con
+  "No disponible" si falta o está en blanco. Palabras del usuario: "Confirmo tu
+  recomendación, pásalo al architect" (regla) y "Aprobado "No disponible", relanza el
+  paso 3" (texto de reserva). Provisional, como la regla "ejemplar disponible". Sin
+  ADR: no cambia dependencias ni contratos de `:domain`.

@@ -355,7 +355,7 @@ internal fun CopyStatusModel.toUIModel(): CopyStatusUIModel
 | `availableCopies` | Número de ejemplares con estado `Available` |
 | `showCopiesSummary` | `copies.size >= 2` (también con 0 disponibles: "0 de 2") |
 | `showDataSection` | `publisher != null` o `isbns` no vacía |
-| `CopyStatusModel.Available` / `CheckedOut` / `Unavailable` | `Available` / `CheckedOut` / `Other` |
+| `CopyStatusModel.Available` / `CheckedOut` / `Unavailable` | `Available` / `CheckedOut` / `Other`, sin cambiar `dueDate` ni `label` (un `Unavailable("No disponible")` de reserva de `:data` llega como `Other("No disponible")`; `contracts.md`, sección 4) |
 | Resto | Sin cambios |
 
 ### 5.5 Reducer (`DetailReducer.kt`)
@@ -458,7 +458,7 @@ usan (ADR-022: dos o más pantallas).
 |------|-----------|-------|
 | 1. Dominio | `BookDetailModel`, `BookCopyModel`, `CopyStatusModel`; `getBookDetail` en `CatalogRepository` y en el fake; `GetBookDetailUseCase`; `aBookDetailModel()` | Caso de uso con el fake |
 | 2. Parser | Hecho en 7.1, paso 8 (ADR-030). Solo si la ficha necesita más HTML real (por ejemplo, otros estados de ejemplar), se amplían los tests del parser; si no, el paso se omite | Los que se añadan |
-| 3. Datos | `BookDetailDto.toModel()` (filtro de la González Garcés) e `ItemDto.toModel()` (estado de cada ejemplar), usando las reglas compartidas de 7.1, paso 9 (`CopyStatusModel.Available` si y solo si `ItemDto.isAvailable()`; `contracts.md`, sección 4); `DefaultCatalogRepository.getBookDetail`. `CatalogRemoteDataSource.getBookDetail` ya existe (7.1, paso 9) | Conversiones; repositorio con fuente fake |
+| 3. Datos | `BookDetailDto.toModel()` (filtro de la González Garcés) e `ItemDto.toModel()` (estado de cada ejemplar), usando las reglas compartidas de 7.1, paso 9 (`CopyStatusModel.Available` si y solo si `ItemDto.isAvailable()`; `contracts.md`, sección 4). Si no está disponible: `CheckedOut(dueDate)` si y solo si `statusClass == "checkedout"` (`dueDate` `null` si falta o está en blanco); si no, `Unavailable(statusLabel)`, y `Unavailable("No disponible")` si `statusLabel` falta o está en blanco (texto de reserva en una única constante `internal` de `data.model`; `contracts.md`, sección 4). `DefaultCatalogRepository.getBookDetail`. `CatalogRemoteDataSource.getBookDetail` ya existe (7.1, paso 9) | Conversiones, incluidos: disponible; `checkedout` con fecha, sin fecha y con fecha en blanco; `checkedout` con `OutOfStock` y con `availability` ausente; otra clase con etiqueta; clase ausente; `statusLabel` `null` y en blanco (→ "No disponible"); `available` sin `InStock` (→ `Unavailable`); filtro de la González Garcés y orden conservado. Repositorio con fuente fake |
 | 4. Estado | `BookDetailUIModel`, `BookCopyUIModel`, `CopyStatusUIModel`, `DetailUIState`, `DetailUIEvent`, `DetailMutation`, `DetailUIMapper`, `reduce` | Mapper (tabla 5.4); reducer (tabla 5.5) |
 | 5. ViewModel | `DetailViewModel` con `Factory` | Carga al crearse, reintento |
 | 6. Pantalla | `DetailScreen` según el diseño | Ninguno |
