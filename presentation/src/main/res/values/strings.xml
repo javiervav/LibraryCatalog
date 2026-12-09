@@ -34,6 +34,7 @@
     <!-- Detail screen. Texts fixed by docs/design/screens/ficha.md (Spanish). -->
     <string name="detail_action_back">Volver</string>
     <string name="detail_section_copies">Dónde encontrarlo</string>
+    <!-- PluralsCandidate ignored: the summary only shows with 2 or more copies, so the plural form never changes. -->
     <string name="detail_copies_summary" tools:ignore="PluralsCandidate">%1$d de %2$d ejemplares disponibles</string>
     <string name="detail_status_available">Disponible</string>
     <string name="detail_status_checked_out_until">Prestado hasta %1$s</string>

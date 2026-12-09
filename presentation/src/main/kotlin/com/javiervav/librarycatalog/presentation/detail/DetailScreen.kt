@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
@@ -34,7 +35,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.compose.foundation.layout.heightIn
 import com.javiervav.librarycatalog.presentation.R
 import com.javiervav.librarycatalog.presentation.common.ErrorUIModel
 import com.javiervav.librarycatalog.presentation.search.CenteredMessage
@@ -89,7 +89,10 @@ internal fun DetailScreen(
                 DetailTopBar(title = barTitle, onBack = onBack)
                 when (state) {
                     DetailUIState.Loading -> DetailSkeleton()
-                    is DetailUIState.Content -> DetailContent(book = state.book, listState = listState)
+                    is DetailUIState.Content -> DetailContent(
+                        book = state.book,
+                        listState = listState,
+                    )
                     is DetailUIState.Error -> DetailError(
                         error = state.error,
                         onRetryClick = { onEvent(DetailUIEvent.Retry) },

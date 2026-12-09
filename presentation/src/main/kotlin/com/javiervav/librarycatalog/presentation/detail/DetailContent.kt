@@ -22,8 +22,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -137,11 +137,18 @@ private fun SectionTitle(titleRes: Int, modifier: Modifier = Modifier) {
 
 /** One copy: status (icon + text + colour), call number and room, stacked for large fonts. */
 @Composable
-private fun CopyCard(copy: BookCopyUIModel, position: Int, total: Int, modifier: Modifier = Modifier) {
+private fun CopyCard(
+    copy: BookCopyUIModel,
+    position: Int,
+    total: Int,
+    modifier: Modifier = Modifier,
+) {
     val statusText = statusText(copy.status)
-    val callNumberText = copy.callNumber?.let { stringResource(R.string.detail_call_number_spoken, it) }
+    val callNumberText = copy.callNumber
+        ?.let { stringResource(R.string.detail_call_number_spoken, it) }
         ?: stringResource(R.string.detail_call_number_missing)
-    val locationText = copy.location?.let { stringResource(R.string.detail_location_spoken, it) }
+    val locationText = copy.location
+        ?.let { stringResource(R.string.detail_location_spoken, it) }
         ?: stringResource(R.string.detail_location_missing)
     // The card reads as one unit: "Ejemplar 1 de 3. Disponible. Signatura X. Sala Y." (design).
     val description = stringResource(
@@ -193,7 +200,9 @@ private fun CopyCardSurface(modifier: Modifier = Modifier, content: @Composable 
     Card(
         modifier = modifier.fillMaxWidth(),
         shape = RoundedCornerShape(16.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.surfaceContainer,
+        ),
     ) {
         Column(modifier = Modifier.padding(16.dp)) { content() }
     }
@@ -268,7 +277,10 @@ private fun CopyField(label: String, value: String?, missing: String, prominent:
 private fun DataSection(book: BookDetailUIModel) {
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         book.publisher?.let { publisher ->
-            DataItem(label = stringResource(R.string.detail_label_publisher), values = listOf(publisher))
+            DataItem(
+                label = stringResource(R.string.detail_label_publisher),
+                values = listOf(publisher),
+            )
         }
         if (book.isbns.isNotEmpty()) {
             DataItem(label = stringResource(R.string.detail_label_isbn), values = book.isbns)
@@ -314,7 +326,11 @@ private fun Summary(summary: String) {
         // Kept while expanded (after a rotation the clipping is not measured again).
         if (expanded || clipped) {
             val state = stringResource(
-                if (expanded) R.string.detail_summary_expanded else R.string.detail_summary_collapsed,
+                if (expanded) {
+                    R.string.detail_summary_expanded
+                } else {
+                    R.string.detail_summary_collapsed
+                },
             )
             TextButton(
                 onClick = { expanded = !expanded },
@@ -324,7 +340,11 @@ private fun Summary(summary: String) {
             ) {
                 Text(
                     stringResource(
-                        if (expanded) R.string.detail_summary_read_less else R.string.detail_summary_read_more,
+                        if (expanded) {
+                            R.string.detail_summary_read_less
+                        } else {
+                            R.string.detail_summary_read_more
+                        },
                     ),
                 )
             }
