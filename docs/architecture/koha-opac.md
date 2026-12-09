@@ -12,6 +12,9 @@ y de dos páginas guardadas manualmente por el usuario desde su navegador el 202
 - Búsqueda: `opac-search.pl?idx=ti&q=quijote&branch_group_limit=branch:BC`
 - Detalle: `opac-detail.pl?biblionumber=1803751`
 
+Ampliado con otras páginas guardadas por el usuario (sección 4, búsqueda sin resultados,
+2026-12-09; sección 6, portadas, 2026-12-07); ver "Fuentes".
+
 El architect no hace peticiones a rutas vetadas por `robots.txt`.
 
 ## 1. Servidor
@@ -78,6 +81,24 @@ rige por el [ADR-001](adr/ADR-001-fuente-de-datos-catalogo.md).
 - Orden por defecto en los enlaces: `sort_by=relevance_dsc`.
 - Un parámetro `count` para cambiar el tamaño de página aparece en el RSS
   (`count=50`). En HTML no está verificado.
+
+### Búsqueda sin resultados (verificado 2026-12-09)
+Fuente: página guardada por el usuario el 2026-12-09
+(`data/src/test/resources/no-results.html`, consulta `asdf` con el límite
+`(homebranch:BC) AND (suppress:0)`).
+- `p#numresults` existe pero está **vacío** (solo espacios).
+- `div#userresults` existe, sin resultados dentro (solo `div#top-pages` vacío).
+- No hay ningún elemento `div.searchresults` ni filas de resultado. El selector
+  `div.searchresults` aparece solo en una regla CSS del `<head>`, no como elemento.
+- El aviso visible está en un bloque aparte, en gallego: `<strong>Non se atoparon
+  resultados!</strong>` dentro de `div.container-fluid.maincontent > div.row-fluid >
+  div.span12`, sin `id` ni clase propios.
+- No aparecen `#noresultsfound` ni `#noresults` (marcadores supuestos antes y
+  descartados).
+- El parser reconoce la búsqueda vacía por estructura, no por texto: `p#numresults`
+  vacío, `div#userresults` presente y ningún `div.searchresults`. Cualquier otra página
+  sin filas se trata como HTML inesperado (error de la fuente, ADR-001;
+  `open-questions.md`, entrada del developer del 2026-12-09).
 
 ### Estructura de cada resultado (verificado)
 - Contenedor: `div.searchresults`.
@@ -209,3 +230,4 @@ navegador y lectura de dos scripts estáticos del OPAC (2026-12-07).
 | URLs de imagen copiadas por el usuario desde su navegador (portada local, Qlees y relleno) | 2026-12-07 |
 | https://catalogo-rbgalicia.xunta.gal/opac-tmpl/bootstrap/js/qlees.js (una petición) | 2026-12-07 |
 | https://catalogo-rbgalicia.xunta.gal/opac-tmpl/bootstrap/js/localcovers_18.1103002037.js (dos peticiones) | 2026-12-07 |
+| Página de búsqueda sin resultados guardada por el usuario (`q=asdf`, límite `homebranch:BC`), copia en `data/src/test/resources/no-results.html` | 2026-12-09 |

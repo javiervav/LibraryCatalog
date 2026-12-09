@@ -25,6 +25,8 @@ de este documento también aplican; estas son las que más fácilmente se escapa
 | El informe del developer muestra `./gradlew lint` sin errores ni avisos; toda supresión o desactivación lleva comentario con el motivo (si no, bloqueo) | [ADR-020](adr/ADR-020-formato-y-analisis-estatico.md) |
 | Formato según la guía de Kotlin para Android (desviaciones como sugerencia, no bloqueo) | [ADR-020](adr/ADR-020-formato-y-analisis-estatico.md) |
 | Los cambios se limitan al paso encargado; nada de pasos posteriores | [ADR-021](adr/ADR-021-implementacion-por-pasos.md) |
+| Iconos como ficheros Vector Drawable XML en `res/drawable/`; ni `ImageVector.Builder`, ni `addPathNodes`, ni `PathParser` con trazados escritos en código, ni `material-icons-extended`; sin comandos de arco (`A`/`a`) en `android:pathData` (ver "Recursos gráficos (iconos)") | Decisión del usuario, 2026-12-09; [ADR-013](adr/ADR-013-criterio-de-seleccion-de-dependencias.md) |
+| Todo icono o recurso de terceros añadido, cambiado o borrado en el paso lleva, en el mismo commit, su comentario de origen y licencia en el XML y su entrada actualizada en `THIRD_PARTY_NOTICES.md` (ver "Recursos gráficos (iconos)") | Decisión del usuario, 2026-12-09 (`open-questions.md`, opción (a)) |
 
 ## Orden de implementación
 
@@ -131,6 +133,39 @@ de este documento también aplican; estas son las que más fácilmente se escapa
 | El ViewModel decide en `onEvent`, leyendo `state.value`, si una petición procede (por ejemplo, ignora `LoadNextPage` si ya hay una carga en curso o no quedan páginas). Una operación que sustituye a otra cancela el `Job` anterior | Evitar peticiones duplicadas o resultados obsoletos | [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md) |
 | Sin aviso de espera larga ni botón "Cancelar" en la v1: mientras se carga se muestra el esqueleto hasta la respuesta o el error de red. Una petición en curso se cancela al lanzar otra búsqueda o al salir de la pantalla (la entrada sale de la pila y se elimina su ViewModel). No se añaden temporizadores en ViewModels ni en la UI | Simplicidad en una app personal (decidido el 2026-12-07, `open-questions.md`) | [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-007](adr/ADR-007-politica-de-red.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md) |
 | Los campos de texto usan `TextFieldState` creado en la UI con `rememberTextFieldState()`; no se usan campos basados en `String` (`value`/`onValueChange`) ni se guarda `TextFieldState` en el ViewModel. El ViewModel recibe el texto en el `UIEvent` que lo envía (`Search(query)`) y vuelve a validarlo. Un campo que necesite lógica de negocio mientras se escribe requiere un ADR nuevo | API `state` + `onEvent` intacta; el texto sobrevive a rotación y cierre del proceso. Desde Compose 1.13, el `BasicTextField` basado en valor y el `TextField` de Material 2 están obsoletos | [ADR-024](adr/ADR-024-texto-de-busqueda-en-la-ui.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-002](adr/ADR-002-versiones-base-toolchain.md) |
+
+## Recursos gráficos (iconos)
+
+Reglas decididas por el usuario el 2026-12-09, sin ADR propio: no cambian versiones,
+dependencias, contratos ni ADRs aceptados (CLAUDE.md, "Single channel and decision
+classes"). Palabras del usuario: "no tiene sentido hacer los iconos 'a mano', quiero
+meter un svg o lo que corresponda dentro del proyecto". Origen: en el bloque de búsqueda
+y resultados, la lupa dibujada en código con `ImageVector.Builder` + `addPathNodes` se
+veía mal en un dispositivo porque las banderas de los arcos SVG se interpretaban mal; el
+commit `26848e7` la sustituyó por ficheros XML. La acreditación de los iconos de terceros
+la decidió el usuario el mismo día, opción (a) de `open-questions.md` (entrada del
+2026-12-09 sobre la licencia de los iconos), con sus palabras: "Opción (a), y que el
+developer commitee los documentos". Tampoco tiene ADR propio: no añade dependencias ni
+cambia contratos. La pantalla de licencias dentro de la app queda aplazada al ADR de
+distribución que exige [ADR-019](adr/ADR-019-build-de-release.md).
+
+Nombre del fichero: `THIRD_PARTY_NOTICES.md`, no `NOTICE`. En la licencia Apache 2.0
+(sección 4(d)) un fichero `NOTICE` tiene un significado concreto: es el aviso propio de
+una obra, que quien la redistribuya debe conservar. El repositorio no publica un `NOTICE`
+propio y el de origen (`google/material-design-icons`) no tiene ninguno, así que usar ese
+nombre confundiría. `THIRD_PARTY_NOTICES` dice lo que contiene (solo avisos de terceros)
+y `.md` hace que GitHub lo muestre con formato.
+
+| Regla | Motivo | ADR |
+|-------|--------|-----|
+| Todo icono es un fichero de recurso Vector Drawable XML (`res/drawable/ic_<nombre>.xml`) del módulo que lo usa (hoy `:presentation`). Nunca se dibuja en código: ni `ImageVector.Builder`, ni `addPathNodes`, ni `PathParser` ni `Canvas` con trazados escritos a mano | Decisión del usuario (2026-12-09): un icono dibujado a mano en código se veía mal en un dispositivo; un recurso se revisa como fichero y se pinta con el motor estándar | [ADR-003](adr/ADR-003-modulos-y-capas.md) (recursos en el módulo de la UI) |
+| En Compose se cargan con `ImageVector.vectorResource(R.drawable.ic_<nombre>)` o `painterResource(R.drawable.ic_<nombre>)` y se colorean desde Compose (`tint` de `Icon`, con colores del tema). El color del XML no decide el color visible | Los colores salen del tema (diseño aprobado), no del recurso | [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md) (composables sin estado) |
+| No se añade `androidx.compose.material:material-icons-extended`, `material-icons-core` ni ninguna otra librería o plugin de iconos sin un ADR aceptado. Los iconos de un juego externo (por ejemplo, Material Icons, Apache 2.0) se copian como ficheros XML | Sin dependencias nuevas sin ADR; el juego extendido es grande y no hace falta para cinco iconos | [ADR-013](adr/ADR-013-criterio-de-seleccion-de-dependencias.md) |
+| El `android:pathData` de un icono procedente de SVG no usa comandos de arco (`A`/`a`): los arcos se convierten a curvas Bézier cúbicas (`C`/`c`) y la geometría se comprueba contra el original (el mockup aprobado o el SVG de origen). Un icono que traiga arcos se convierte antes de añadirlo | Las banderas de arco (`large-arc`, `sweep`), que el SVG permite escribir juntas y sin separadores, causaron el fallo de dibujo. Precaución: no se ha verificado que el analizador de los XML de Android falle con ellas, pero evitarlas elimina el riesgo | Decisión del usuario, 2026-12-09 |
+| Todo recurso de terceros copiado en el repositorio (hoy, los iconos de Material Icons) tiene una entrada en `THIRD_PARTY_NOTICES.md`, en la raíz del repositorio. Cada entrada indica: recurso (ruta del fichero en el repositorio), origen (proyecto, autor y nombre y estilo del recurso de origen), licencia, enlace (al fichero de origen y a la licencia) y si está modificado (`no` o `sí: <qué se cambió>`). El fichero incluye al final el texto completo de cada licencia citada, copiado sin cambios de su fuente oficial (Apache 2.0: `https://www.apache.org/licenses/LICENSE-2.0.txt`) | Apache 2.0, sección 4(a): quien redistribuye la obra o un derivado entrega una copia de la licencia; publicar el repositorio cuenta como redistribución (supuesto, no asesoramiento legal) | Decisión del usuario, 2026-12-09 (`open-questions.md`, opción (a)) |
+| Cada XML de icono de terceros empieza, antes de `<vector>`, con un comentario en inglés que indica origen (proyecto, nombre y estilo del icono, ruta del SVG de origen), licencia (`Apache License 2.0` y su enlace), cambios (`Modified: converted from SVG to Android Vector Drawable; geometry unchanged.` y, si se convirtieron arcos, `Arcs converted to cubic Bezier curves.`) y una remisión a `THIRD_PARTY_NOTICES.md`. Sin `--` dentro del comentario (no es XML válido) | Apache 2.0, sección 4(b): los ficheros modificados indican de forma visible que se cambiaron; el origen queda junto al recurso | Decisión del usuario, 2026-12-09 (`open-questions.md`, opción (a)) |
+| Al añadir, sustituir, modificar o borrar un icono u otro recurso de terceros, el mismo commit actualiza su comentario de origen y su entrada en `THIRD_PARTY_NOTICES.md` (y añade el texto de una licencia nueva si aparece). Un recurso propio, no copiado de terceros, no lleva entrada | Que el aviso no se quede atrás respecto a los recursos | Decisión del usuario, 2026-12-09 (`open-questions.md`, opción (a)) |
+| No hay pantalla de licencias en la app mientras no se distribuya. Se decidirá en el ADR de distribución que exige ADR-019; una librería para esa pantalla (por ejemplo, AboutLibraries o la de Google Play services) requiere ADR | Hoy no hay distribución del APK; sin dependencias nuevas sin ADR | [ADR-019](adr/ADR-019-build-de-release.md), [ADR-013](adr/ADR-013-criterio-de-seleccion-de-dependencias.md) |
 
 ## Navegación
 
