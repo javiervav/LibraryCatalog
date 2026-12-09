@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Search screen. Texts fixed by docs/design/screens/busqueda-y-resultados.md (Spanish). -->
-    <string name="search_field_placeholder">Buscar por título</string>
+    <string name="search_field_placeholder" tools:ignore="Typos">Buscar por título, autor o ISBN</string>
     <string name="search_action_search">Buscar</string>
     <string name="search_action_clear">Borrar texto</string>
     <string name="search_action_retry">Reintentar</string>
@@ -21,10 +21,10 @@
     <string name="search_result_description_no_meta">%1$s. %2$s.</string>
 
     <string name="search_initial_title">Buscar un libro</string>
-    <string name="search_initial_text">Búsqueda por título en los fondos de la Biblioteca González Garcés.</string>
+    <string name="search_initial_text" tools:ignore="Typos">Búsqueda por título, autor o ISBN en los fondos de la Biblioteca González Garcés.</string>
     <string name="search_loading_announcement">Buscando…</string>
     <string name="search_empty_title">Sin resultados</string>
-    <string name="search_empty_text">No se ha encontrado ningún libro con «%1$s». Probar con otro título o con menos palabras.</string>
+    <string name="search_empty_text">No se ha encontrado ningún libro con «%1$s». Probar con otras palabras o con menos.</string>
     <string name="search_error_no_connection_title">Sin conexión</string>
     <string name="search_error_no_connection_text">No se pudo conectar con el catálogo. Comprobar la conexión e intentar de nuevo.</string>
     <string name="search_error_service_title">El catálogo no responde</string>
