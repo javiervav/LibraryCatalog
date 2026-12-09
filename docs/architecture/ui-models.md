@@ -463,6 +463,56 @@ usan (ADR-022: dos o más pantallas).
 | 5. ViewModel | `DetailViewModel` con `Factory` | Carga al crearse, reintento |
 | 6. Pantalla | `DetailScreen` según el diseño | Ninguno |
 | 7. Navegación | `AppNavKey.Detail(bookId: String)` y su entrada; conectar `onBookClick` y `onBack` | Ninguno |
+| 8. Atrás predictivo con el mismo desvanecimiento | Ver detalle debajo. Solo cambia `presentation/.../navigation/AppNavigation.kt` | Ninguno (ver debajo) |
+
+**Paso 8. Atrás predictivo con el mismo desvanecimiento.** Origen: decisión del usuario
+del 2026-12-09, sin ADR (`docs/open-questions.md`, entrada del 2026-12-09;
+[navigation.md](navigation.md), sección 4, "Atrás predictivo" y "Transición"). Palabras
+del usuario: "Con la flecha de "Atrás", el efecto es correcto, como que se desvanece la
+pantalla. Con el botón de "atrás" del dispositivo es cuando hace efecto raro de reducirse.
+Quiero el primero para ambos escenarios". Depende del paso 7 (hecho).
+
+Contenido, solo en `AppNavigation.kt`:
+1. En el cuerpo de `AppNavigation()`, después de `rememberNavBackStack(Search)` y fuera de
+   `NavDisplay`, obtener la transición de "atrás" por defecto de la librería:
+   `val popTransition = defaultPopTransitionSpec<NavKey>()` (imports
+   `androidx.navigation3.ui.defaultPopTransitionSpec` y
+   `androidx.navigation3.runtime.NavKey`). Se llama fuera de la lambda porque no se ha
+   verificado si la función es `@Composable`; así compila en los dos casos.
+2. Pasar a `NavDisplay` `predictivePopTransitionSpec = { _ -> popTransition(this) }`. El
+   parámetro (borde del gesto, `Int`) se ignora con `_`.
+3. Nada más: no se pasan `transitionSpec` ni `popTransitionSpec` (siguen los de por
+   defecto), no se añaden metadatos de transición a las entradas, no se toca el
+   manifiesto (`enableOnBackInvokedCallback`), ni `onBack`, ni las pantallas, ni
+   dependencias o versiones. No se escribe el fundido a mano
+   (`fadeIn(tween(700)) togetherWith fadeOut(tween(700))`): se reutiliza la función de la
+   librería para que el gesto y la flecha sigan siempre iguales.
+4. Un comentario de una línea en inglés junto al parámetro que explique por qué (el
+   usuario quiere el mismo fundido que la flecha, sin la reducción por defecto).
+
+Si `defaultPopTransitionSpec` no resuelve, no es pública o su tipo no encaja con
+`predictivePopTransitionSpec` en 1.2.2, el developer para y lo anota en
+`docs/open-questions.md`; no escribe el fundido a mano sin consultarlo.
+
+Tests: ninguno nuevo. Es UI y los tests de UI son de una fase posterior
+([navigation.md](navigation.md), sección 5; CLAUDE.md). Comprobaciones del developer:
+`./gradlew` compila, los tests unitarios pasan y `./gradlew lint` sin errores ni avisos.
+
+Comprobación manual del usuario en el dispositivo (la anota en la revisión del bloque):
+
+| # | Configuración | Acción | Resultado esperado |
+|---|--------------|--------|--------------------|
+| 1 | Cualquiera | Abrir una ficha y pulsar la flecha de la barra superior | Fundido, como hasta ahora (referencia) |
+| 2 | Navegación por gestos | Abrir una ficha y deslizar desde el borde izquierdo hasta completar el gesto | Fundido; la ficha **no** se reduce |
+| 3 | Navegación por gestos | Igual, desde el borde derecho | Igual que 2 |
+| 4 | Navegación por gestos | Empezar el gesto, mover despacio y observar; después devolver el dedo al borde y soltar (cancelar) | Mientras se arrastra, la ficha se desvanece sin reducirse; al cancelar, la ficha vuelve entera y se sigue en ella |
+| 5 | Navegación con tres botones | Abrir una ficha y tocar el botón de atrás | Fundido; sin reducción |
+| 6 | Navegación con tres botones (Android 16 o superior) | Mantener pulsado el botón de atrás y soltar | Fundido; sin reducción |
+| 7 | Cualquiera | Tras cada vuelta (2 a 6) | Lista, total y posición del scroll intactos |
+| 8 | Cualquiera | Desde la búsqueda, atrás | Sale de la app con la animación del sistema (no es de la app; no cambia) |
+| 9 | "Quitar animaciones" (Accesibilidad) activado, o "Escala de duración de animador" a "Animación desactivada" (Opciones de desarrollador) | Repetir 1, 2 y 5 | Sin animación (cambio inmediato) o casi inmediato. Si sigue habiendo fundido, se anota en `docs/open-questions.md`; no bloquea el paso |
+
+Si en 2 a 6 se sigue viendo la reducción, el paso no está hecho.
 
 ## 8. Registro del debate
 
@@ -513,6 +563,9 @@ usan (ADR-022: dos o más pantallas).
 - 2026-12-09: ADR-030 (Accepted, búsqueda con un único resultado) añade los pasos 8 y 9
   a 7.1. Adelanta el parser de ficha (7.2, paso 2) y `CatalogRemoteDataSource.getBookDetail`
   (7.2, paso 3). Sin cambios en `UIState`, `UIEvent`, `Mutation` ni `UIModel`.
+- 2026-12-09: paso 8 de 7.2 (atrás predictivo con el mismo fundido que la flecha),
+  decisión del usuario sin ADR (`navigation.md`, sección 4). Sin cambios en `UIState`,
+  `UIEvent`, `Mutation` ni `UIModel`.
 
 ## Fuentes
 

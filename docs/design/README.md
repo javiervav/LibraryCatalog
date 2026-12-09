@@ -7,15 +7,15 @@ documento pasa a Approved solo cuando el usuario lo confirma de forma explícita
 
 | Documento | Estado | Fecha |
 |-----------|--------|-------|
-| [experience.md](experience.md) | Approved | 2026-12-07 |
-| [visual-criteria.md](visual-criteria.md) | Approved (incluye la ampliación de roles de la sección 1, aprobada el 2026-12-08) | 2026-12-08 |
+| [experience.md](experience.md) | Approved (mismo desvanecimiento al volver; palabras del usuario: "Confirmo los tres documentos de diseño"; aprobación anterior 2026-12-07) | 2026-12-09 |
+| [visual-criteria.md](visual-criteria.md) | Approved (mismo desvanecimiento al volver en la sección 6; palabras del usuario: "Confirmo los tres documentos de diseño"; aprobación anterior 2026-12-08, que incluye la ampliación de roles de la sección 1) | 2026-12-09 |
 
 ## Pantallas
 
 | Pantalla | Estado | Fecha | Documento | Mockup |
 |----------|--------|-------|-----------|--------|
 | Búsqueda y resultados | Approved (textos de ADR-032 aprobados; palabras del usuario: "Apruebo los tres textos, pásalo al designer") | 2026-12-09 | [screens/busqueda-y-resultados.md](screens/busqueda-y-resultados.md) | [mockups/busqueda-y-resultados.html](mockups/busqueda-y-resultados.html) |
-| Ficha del libro | Approved | 2026-12-07 | [screens/ficha.md](screens/ficha.md) | [mockups/ficha.html](mockups/ficha.html) |
+| Ficha del libro | Approved (mismo desvanecimiento al volver; palabras del usuario: "Confirmo los tres documentos de diseño"; aprobación anterior 2026-12-07) | 2026-12-09 | [screens/ficha.md](screens/ficha.md) | [mockups/ficha.html](mockups/ficha.html) |
 
 Exploración (no es una pantalla): [mockups/opciones-de-color.html](mockups/opciones-de-color.html),
 cuatro paletas alternativas. Estado: Archivado (2026-12-07). El usuario eligió la 2 (azul
