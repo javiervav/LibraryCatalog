@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Favoritos — mockup (Approved 2026-12-09, tarjeta B3)</title>
+<style>
+  /* Web approximation, not a native Material 3 specification. Colours are provisional. */
+  :root {
+    --surface: #FFFFFF; --on-surface: #1A1C1E; --on-variant: #42474E;
+    --card: #EBEFF5; --bar: #EBEFF5; --outline: #73777F;
+    --primary: #0061A4; --on-primary: #FFFFFF; --primary-container: #D1E4FF;
+    --sec-container: #D7E3F8; --on-sec-container: #101C2B;
+    --ok: #1B6D2F; --error: #BA1A1A;
+    --skel: #D6DCE6; --skel-hi: #E3E8EF; --divider: #C3C7CF;
+  }
+  .dark {
+    --surface: #111418; --on-surface: #E1E2E8; --on-variant: #C2C7CF;
+    --card: #1C2025; --bar: #1C2025; --outline: #8C9199;
+    --primary: #9FCAFF; --on-primary: #003258; --primary-container: #00497D;
+    --sec-container: #3B4858; --on-sec-container: #D7E3F8;
+    --ok: #7FDA8E; --error: #FFB4AB;
+    --skel: #2C323A; --skel-hi: #383F48; --divider: #42474E;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 24px; background: #CFD6D5; font-family: Roboto, "Segoe UI", system-ui, sans-serif; color: #161D1D; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  h2.part { font-size: 16px; margin: 28px 0 0; }
+  .note { font-size: 13px; color: #3F4948; max-width: 760px; margin: 0 0 8px; }
+  .grid { display: flex; flex-wrap: wrap; gap: 24px; margin-top: 16px; align-items: flex-start; }
+  .frame { width: 360px; }
+  .label { font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+  .annot { font-size: 12px; color: #3F4948; margin-top: 6px; }
+  .phone { width: 360px; height: 640px; background: var(--surface); color: var(--on-surface); border-radius: 28px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 2px 10px rgba(0,0,0,.25); position: relative; }
+  .sheet { width: 360px; background: var(--surface); color: var(--on-surface); border-radius: 28px; padding: 16px; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 2px 10px rgba(0,0,0,.25); }
+  .sheet .cap { font-size: 12px; color: var(--on-variant); margin: 8px 0 0; }
+  .status { height: 24px; flex: none; display: flex; justify-content: space-between; padding: 6px 20px 0; font-size: 12px; color: var(--on-variant); }
+  .topbar { flex: none; height: 56px; display: flex; align-items: center; padding: 0 4px 0 16px; gap: 4px; }
+  .topbar.back { padding-left: 4px; }
+  .topbar .t { font-size: 22px; font-weight: 400; flex: 1; }
+  .topbar .sp { flex: 1; }
+  .icon { width: 24px; height: 24px; fill: currentColor; flex: none; }
+  .ibtn { width: 48px; height: 48px; border-radius: 24px; display: grid; place-items: center; color: var(--on-variant); flex: none; }
+  .ibtn.on { color: var(--primary); }
+  .ibtn.nav { color: var(--on-surface); }
+  .ibtn.err { color: var(--error); }
+  .body { flex: 1; overflow: hidden; padding: 0 16px 16px; display: flex; flex-direction: column; gap: 8px; }
+  .count { font-size: 14px; color: var(--on-variant); margin: 0; }
+  /* Favourite card B3 (Approved): title, one two-line block per distinct copy, state line */
+  .card { background: var(--card); border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 8px; }
+  .chead { display: flex; align-items: flex-start; gap: 4px; }
+  .chead h3 { flex: 1; margin: 0; font-size: 16px; line-height: 24px; font-weight: 500; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .chead .ibtn { margin: -12px -12px -12px 0; }
+  .meta { margin: 0; font-size: 14px; line-height: 20px; color: var(--on-variant); }
+  .copies { display: flex; flex-direction: column; gap: 8px; padding-top: 4px; }
+  .c2 { display: flex; flex-direction: column; gap: 2px; }
+  .c2 .r { font-size: 14px; line-height: 20px; color: var(--on-variant); }
+  .c2 .r.s { line-height: 24px; }
+  .c2 .r b { font-size: 18px; font-weight: 500; color: var(--on-surface); white-space: nowrap; }
+  .c2 .r .v { color: var(--on-surface); }
+  .c2 .r i { font-style: italic; }
+  /* Discarded variants (annex C only) */
+  .copy { display: flex; flex-direction: column; gap: 2px; padding-top: 4px; }
+  .k { font-size: 12px; line-height: 16px; color: var(--on-variant); letter-spacing: .4px; }
+  .sig { font-size: 18px; line-height: 24px; font-weight: 500; }
+  .sala { font-size: 14px; line-height: 20px; }
+  .crow { font-size: 14px; line-height: 24px; color: var(--on-variant); }
+  .crow b { font-size: 18px; font-weight: 500; color: var(--on-surface); white-space: nowrap; }
+  .none { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: var(--on-variant); padding-top: 4px; }
+  /* Availability line: state (icon + text) on the left, refresh icon button (48 dp) on the right */
+  .avail { display: flex; align-items: center; gap: 4px; margin: 0 -12px -12px 0; }
+  .avail .st { flex: 1; }
+  .avail.col { align-items: flex-start; flex-direction: column; margin: 0; gap: 0; }
+  .st { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 500; min-height: 24px; }
+  .st .icon { width: 20px; height: 20px; }
+  .st.ok { color: var(--ok); }
+  .st.no, .st.unk { color: var(--on-variant); }
+  .st.err { color: var(--error); }
+  .support { font-size: 14px; color: var(--on-variant); margin: 2px 0 0; }
+  .btn { height: 48px; padding: 0 12px; border-radius: 24px; border: 0; font: 500 14px Roboto, system-ui, sans-serif; display: inline-flex; align-items: center; justify-content: center; }
+  .btn.text { background: transparent; color: var(--primary); margin-left: -12px; }
+  .btn.tonal { background: var(--sec-container); color: var(--on-sec-container); padding: 0 24px; }
+  .spin { width: 24px; height: 24px; border-radius: 50%; border: 3px solid var(--primary-container); border-top-color: var(--primary); animation: spin 1s linear infinite; flex: none; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  /* The loader is progress information, so it keeps turning with "reduce animations" */
+  .navbar { flex: none; height: 80px; background: var(--bar); display: flex; padding: 12px 8px 16px; }
+  .navbar .dest { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 12px; font-weight: 500; color: var(--on-variant); }
+  .navbar .pill { width: 64px; height: 32px; border-radius: 16px; display: grid; place-items: center; }
+  .navbar .dest.sel { color: var(--on-surface); }
+  .navbar .dest.sel .pill { background: var(--sec-container); color: var(--on-sec-container); }
+  .center { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 32px 24px; gap: 12px; }
+  .center .big { width: 48px; height: 48px; color: var(--primary); }
+  .center h3 { margin: 0; font-size: 22px; font-weight: 400; }
+  .center p { margin: 0; font-size: 14px; line-height: 20px; color: var(--on-variant); }
+  /* Ficha */
+  .head h1 { font-size: 24px; line-height: 32px; font-weight: 400; margin: 8px 0 4px; }
+  .head .authors { font-size: 16px; line-height: 24px; margin: 0; }
+  .head .year { font-size: 14px; color: var(--on-variant); margin: 2px 0 0; }
+  h2.sec { font-size: 16px; font-weight: 500; margin: 16px 0 0; }
+  .fcard { background: var(--card); border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+  .fcard .v { font-size: 22px; line-height: 28px; font-weight: 500; }
+  .fcard .v.small { font-size: 16px; line-height: 24px; font-weight: 400; }
+  .searchbar { margin: 8px 16px; height: 56px; border-radius: 28px; background: #E4E8EF; display: flex; align-items: center; padding: 0 4px 0 16px; gap: 8px; color: var(--on-variant); font-size: 16px; }
+  .searchbar .ph { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .searchbar .go { width: 48px; height: 48px; border-radius: 24px; background: #DDE1E8; color: #8B9199; display: grid; place-items: center; }
+  .sk { border-radius: 8px; background: linear-gradient(90deg, var(--skel) 25%, var(--skel-hi) 50%, var(--skel) 75%); background-size: 200% 100%; animation: shimmer 1.4s linear infinite; }
+  @keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+  @media (prefers-reduced-motion: reduce) { .sk { animation: none; background: var(--skel); } }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .zoom { zoom: 1.6; }
+  .tag { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: .5px; padding: 2px 8px; border-radius: 8px; background: #FFE9A8; color: #3A2E00; margin-left: 6px; vertical-align: middle; }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></symbol>
+  <symbol id="i-block" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zM4 12c0-4.42 3.58-8 8-8 1.85 0 3.55.63 4.9 1.69L5.69 16.9A7.902 7.902 0 014 12zm8 8c-1.85 0-3.55-.63-4.9-1.69L18.31 7.1A7.902 7.902 0 0120 12c0 4.42-3.58 8-8 8z"/></symbol>
+  <symbol id="i-error" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><path d="M11 18h2v-2h-2v2zm1-16C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm0-14c-2.21 0-4 1.79-4 4h2c0-1.1.9-2 2-2s2 .9 2 2c0 2-3 1.75-3 5h2c0-2.25 3-2.5 3-5 0-2.21-1.79-4-4-4z"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></symbol>
+  <symbol id="i-fav" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></symbol>
+  <symbol id="i-fav-o" viewBox="0 0 24 24"><path d="M16.5 3c-1.74 0-3.41.81-4.5 2.09C10.91 3.81 9.24 3 7.5 3 4.42 3 2 5.42 2 8.5c0 3.78 3.4 6.86 8.55 11.54L12 21.35l1.45-1.32C18.6 15.36 22 12.28 22 8.5 22 5.42 19.58 3 16.5 3zm-4.4 15.55l-.1.1-.1-.1C7.14 14.24 4 11.39 4 8.5 4 6.5 5.5 5 7.5 5c1.54 0 3.04.99 3.57 2.36h1.87C13.46 5.99 14.96 5 16.5 5c2 0 3.5 1.5 3.5 3.5 0 2.89-3.14 5.74-7.9 10.05z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></symbol>
+</svg>
+
+<h1>Favoritos — Approved (2026-12-09; tarjeta B3: "Apruebo B3, actualiza el spec")</h1>
+<p class="note">Aproximación web, no una especificación nativa de Material 3. Colores provisionales (los de visual-criteria.md). Los libros, signaturas, salas y estados son datos de ejemplo inventados; no proceden del catálogo. Las secciones A y B son el diseño aprobado. La sección C es un anexo con las variantes descartadas, solo como registro.</p>
+
+<h2 class="part">A. Pantalla Favoritos (tarjeta B3: sin autor ni año; signatura y sala en dos líneas)</h2>
+<div class="grid">
+
+  <!-- A1. Ideal -->
+  <div class="frame"><div class="label">A1 Favoritos: estado ideal (tarjetas en distintos estados)</div>
+    <div class="phone">
+      <div class="status"><span>9:41</span><span>●●●</span></div>
+      <div class="topbar"><span class="t">Favoritos</span></div>
+      <div class="body">
+        <p class="count">3 favoritos</p>
+        <article class="card">
+          <div class="chead"><h3>Quichotte</h3><span class="ibtn on" aria-label="Quitar de favoritos, Quichotte"><svg class="icon"><use href="#i-fav"/></svg></span></div>
+          <div class="copies"><div class="c2"><div class="r s">Signatura: <b>N&nbsp;RUSH&nbsp;qui</b></div><div class="r">Sala: <span class="v">Sala préstamo</span></div></div></div>
+          <div class="avail"><span class="st unk"><svg class="icon"><use href="#i-help"/></svg>Disponibilidad sin comprobar</span><span class="ibtn" aria-label="Comprobar disponibilidad, Quichotte"><svg class="icon"><use href="#i-refresh"/></svg></span></div>
+        </article>
+        <article class="card">
+          <div class="chead"><h3>Los pazos de Ulloa</h3><span class="ibtn on"><svg class="icon"><use href="#i-fav"/></svg></span></div>
+          <div class="copies"><div class="c2"><div class="r s">Signatura: <b>N&nbsp;PARD&nbsp;paz</b></div><div class="r">Sala: <span class="v">Sala préstamo</span> · 2 ejemplares</div></div></div>
+          <div class="avail"><span class="st ok"><svg class="icon"><use href="#i-check"/></svg>Disponible</span><span class="ibtn" aria-label="Volver a comprobar disponibilidad, Los pazos de Ulloa"><svg class="icon"><use href="#i-refresh"/></svg></span></div>
+        </article>
+        <article class="card">
+          <div class="chead"><h3>Quijote en Galicia</h3><span class="ibtn on"><svg class="icon"><use href="#i-fav"/></svg></span></div>
+          <div class="copies"><div class="c2"><div class="r s">Signatura: <b>N&nbsp;CERV&nbsp;qui</b></div><div class="r">Sala: <span class="v">Sala préstamo</span></div></div></div>
+          <div class="avail"><span class="st no"><svg class="icon"><use href="#i-block"/></svg>No disponible</span><span class="ibtn"><svg class="icon"><use href="#i-refresh"/></svg></span></div>
+        </article>
+      </div>
+      <div class="navbar">
+        <div class="dest"><span class="pill"><svg class="icon"><use href="#i-search"/></svg></span>Búsqueda</div>
+        <div class="dest sel"><span class="pill"><svg class="icon"><use href="#i-fav"/></svg></span>Favoritos</div>
+      </div>
+    </div>
+    <div class="annot">Barra inferior con el destino activo. Corazón (quitar) arriba a la derecha e icono de actualizar abajo a la derecha, separados. Tarjeta de unos 154 dp con un ejemplar.</div>
+  </div>
+
+  <!-- A2. Card states 1-4 -->
+  <div class="frame"><div class="label">A2 Estados de la tarjeta (1 a 4): sin comprobar, comprobando, disponible, no disponible</div>
+    <div class="sheet">
+      <article class="card">
+        <div class="chead"><h3>Quichotte</h3><span class="ibtn on"><svg class="icon"><use href="#i-fav"/></svg></span></div>
+        <div class="copies"><div class="c2"><div class="r s">Signatura: <b>N&nbsp;RUSH&nbsp;qui</b></div><div class="r">Sala: <span class="v">Sala préstamo</span></div></div></div>
+        <div class="avail"><span class="st unk"><svg class="icon"><use href="#i-help"/></svg>Disponibilidad sin comprobar</span><span class="ibtn" aria-label="Comprobar disponibilidad, Quichotte"><svg class="icon"><use href="#i-refresh"/></svg></span></div>
+      </article>
+      <p class="cap">1 No comprobado (inicial): icono de actualizar</p>
+      <article class="card">
+        <div class="chead"><h3>Quichotte</h3><span class="ibtn on"><svg class="icon"><use href="#i-fav"/></svg></span></div>
+        <div class="copies"><div class="c2"><div class="r s">Signatura: <b>N&nbsp;RUSH&nbsp;qui</b></div><div class="r">Sala: <span class="v">Sala préstamo</span></div></div></div>
+        <div class="avail"><span class="st unk" role="status">Comprobando…</span><span class="ibtn" role="progressbar" aria-label="Comprobando disponibilidad"><span class="spin"></span></span></div>
+      </article>
+      <p class="cap">2 Comprobando: el indicador ocupa el hueco del icono (sin acción; el foco se queda ahí)</p>
+      <article class="card">
+        <div class="chead"><h3>Quichotte</h3><span class="ibtn on"><svg class="icon"><use href="#i-fav"/></svg></span></div>
+        <div class="copies"><div class="c2"><div class="r s">Signatura: <b>N&nbsp;RUSH&nbsp;qui</b></div><div class="r">Sala: <span class="v">Sala préstamo</span></div></div></div>
+        <div class="avail"><span class="st ok"><svg class="icon"><use href="#i-check"/></svg>Disponible</span><span class="ibtn" aria-label="Volver a comprobar disponibilidad, Quichotte"><svg class="icon"><use href="#i-refresh"/></svg></span></div>
+      </article>
+      <p class="cap">3 Disponible (verde + check + texto); el icono de actualizar permanece</p>
+      <article class="card">
+        <div class="chead"><h3>Quichotte</h3><span class="ibtn on"><svg class="icon"><use href="#i-fav"/></svg></span></div>
+        <div class="copies"><div class="c2"><div class="r s">Signatura: <b>N&nbsp;RUSH&nbsp;qui</b></div><div class="r">Sala: <span class="v">Sala préstamo</span></div></div></div>
+        <div class="avail"><span class="st no"><svg class="icon"><use href="#i-block"/></svg>No disponible</span><span class="ibtn" aria-label="Volver a comprobar disponibilidad, Quichotte"><svg class="icon"><use href="#i-refresh"/></svg></span></div>
+      </article>
+      <p class="cap">4 No disponible (tono neutro, no rojo)</p>
+    </div>
+  </div>
+
+  <!-- A3. Errors, gone, no copies -->
+  <div class="frame"><div class="label">A3 Estados de la tarjeta (5 a 8): errores, ya no está, sin ejemplares</div>
+    <div class="sheet">
+      <article class="card">
+        <div class="chead"><h3>Quichotte</h3><span class="ibtn on"><svg class="icon"><use href="#i-fav"/></svg></span></div>
+        <div class="copies"><div class="c2"><div class="r s">Signatura: <b>N&nbsp;RUSH&nbsp;qui</b></div><div class="r">Sala: <span class="v">Sala préstamo</span></div></div></div>
+        <div class="avail" role="alert"><span class="st err"><svg class="icon"><use href="#i-error"/></svg>No se pudo comprobar: sin conexión</span><span class="ibtn err" aria-label="Reintentar comprobar disponibilidad, Quichotte"><svg class="icon"><use href="#i-refresh"/></svg></span></div>
+      </article>
+      <p class="cap">5 Error de red: icono de error + texto + icono de actualizar en color error (reintento)</p>
+      <article class="card">
+        <div class="chead"><h3>Quichotte</h3><span class="ibtn on"><svg class="icon"><use href="#i-fav"/></svg></span></div>
+        <div class="copies"><div class="c2"><div class="r s">Signatura: <b>N&nbsp;RUSH&nbsp;qui</b></div><div class="r">Sala: <span class="v">Sala préstamo</span></div></div></div>
+        <div class="avail" role="alert"><span class="st err"><svg class="icon"><use href="#i-error"/></svg>No se pudo comprobar: el catálogo no responde</span><span class="ibtn err" aria-label="Reintentar comprobar disponibilidad, Quichotte"><svg class="icon"><use href="#i-refresh"/></svg></span></div>
+      </article>
+      <p class="cap">6 Error del servicio</p>
+      <article class="card">
+        <div class="chead"><h3>Cuentos de Nadal (ejemplo)</h3><span class="ibtn on"><svg class="icon"><use href="#i-fav"/></svg></span></div>
+        <div class="copies"><div class="c2"><div class="r s">Signatura: <b>N&nbsp;EJEM&nbsp;cue</b></div><div class="r">Sala: <span class="v">Sala préstamo</span></div></div></div>
+        <div class="avail col"><span class="st no"><svg class="icon"><use href="#i-info"/></svg>Ya no está en el catálogo</span><p class="support">Se puede quitar de favoritos.</p><span class="btn text" style="margin-top:4px">Quitar de favoritos</span></div>
+      </article>
+      <p class="cap">7 Ya no está en el catálogo: sin icono de actualizar; no se borra solo (tono neutro: no es un fallo de la app)</p>
+      <article class="card">
+        <div class="chead"><h3>Libro sin ejemplares (ejemplo)</h3><span class="ibtn on"><svg class="icon"><use href="#i-fav"/></svg></span></div>
+        <div class="none"><svg class="icon" style="width:20px;height:20px"><use href="#i-block"/></svg>Sin ejemplares en la Biblioteca González Garcés</div>
+        <div class="avail"><span class="st no"><svg class="icon"><use href="#i-block"/></svg>No disponible</span><span class="ibtn" aria-label="Volver a comprobar disponibilidad, Libro sin ejemplares"><svg class="icon"><use href="#i-refresh"/></svg></span></div>
+      </article>
+      <p class="cap">8 Comprobado sin ejemplares en la González Garcés (sin estado propio: se deduce de la lista guardada vacía)</p>
+    </div>
+  </div>
+
+  <!-- A4. Copies variants -->
+  <div class="frame"><div class="label">A4 Ejemplares: varios, agrupados y datos incompletos</div>
+    <div class="sheet">
+      <article class="card">
+        <div class="chead"><h3>Miguel de Cervantes: obra selecta con un título muy largo que ocupa dos líneas y se recorta</h3><span class="ibtn on"><svg class="icon"><use href="#i-fav"/></svg></span></div>
+        <div class="copies">
+          <div class="c2"><div class="r s">Signatura: <b>N&nbsp;CERV&nbsp;qui</b></div><div class="r">Sala: <span class="v">Sala préstamo</span> · 3 ejemplares</div></div>
+          <div class="c2"><div class="r s">Signatura: <b>R&nbsp;82-3&nbsp;CERV</b></div><div class="r">Sala: <span class="v">Sala consulta</span></div></div>
+        </div>
+        <div class="avail"><span class="st ok"><svg class="icon"><use href="#i-check"/></svg>Disponible</span><span class="ibtn"><svg class="icon"><use href="#i-refresh"/></svg></span></div>
+      </article>
+      <p class="cap">Ejemplares iguales agrupados; uno distinto aparte (unos 54 dp cada ejemplar distinto).</p>
+      <article class="card">
+        <div class="chead"><h3>Quijote en Galicia</h3><span class="ibtn on"><svg class="icon"><use href="#i-fav"/></svg></span></div>
+        <div class="copies"><div class="c2"><div class="r s"><i>Signatura no indicada</i></div><div class="r"><i>Sala no indicada</i></div></div></div>
+        <div class="avail"><span class="st unk"><svg class="icon"><use href="#i-help"/></svg>Disponibilidad sin comprobar</span><span class="ibtn"><svg class="icon"><use href="#i-refresh"/></svg></span></div>
+      </article>
+      <p class="cap">Signatura y sala ausentes, con aviso.</p>
+      <article class="card">
+        <div class="chead"><h3>Libro con sala sin signatura (ejemplo)</h3><span class="ibtn on"><svg class="icon"><use href="#i-fav"/></svg></span></div>
+        <div class="copies"><div class="c2"><div class="r s"><i>Signatura no indicada</i></div><div class="r">Sala: <span class="v">Sala préstamo</span></div></div></div>
+        <div class="avail"><span class="st unk"><svg class="icon"><use href="#i-help"/></svg>Disponibilidad sin comprobar</span><span class="ibtn"><svg class="icon"><use href="#i-refresh"/></svg></span></div>
+      </article>
+      <p class="cap">Solo falta la signatura.</p>
+    </div>
+  </div>
+
+  <!-- A5. Loading -->
+  <div class="frame"><div class="label">A5 Cargando favoritos (esqueleto)</div>
+    <div class="phone">
+      <div class="status"><span>9:41</span><span>●●●</span></div>
+      <div class="topbar"><span class="t">Favoritos</span></div>
+      <div class="sr" role="status" aria-live="polite">Cargando favoritos…</div>
+      <div class="body" aria-hidden="true">
+        <div class="sk" style="width:22%;height:14px;margin:4px 0"></div>
+        <article class="card"><div class="sk" style="width:58%;height:18px"></div><div class="sk" style="width:46%;height:20px"></div><div class="sk" style="width:36%;height:14px"></div><div class="sk" style="width:48%;height:16px"></div></article>
+        <article class="card"><div class="sk" style="width:66%;height:18px"></div><div class="sk" style="width:42%;height:20px"></div><div class="sk" style="width:36%;height:14px"></div><div class="sk" style="width:48%;height:16px"></div></article>
+        <article class="card"><div class="sk" style="width:50%;height:18px"></div><div class="sk" style="width:44%;height:20px"></div><div class="sk" style="width:36%;height:14px"></div><div class="sk" style="width:48%;height:16px"></div></article>
+      </div>
+      <div class="navbar">
+        <div class="dest"><span class="pill"><svg class="icon"><use href="#i-search"/></svg></span>Búsqueda</div>
+        <div class="dest sel"><span class="pill"><svg class="icon"><use href="#i-fav"/></svg></span>Favoritos</div>
+      </div>
+    </div>
+    <div class="annot">Lo guardado está en el dispositivo: dura un instante; el architect puede omitirlo.</div>
+  </div>
+
+  <!-- A6. Empty -->
+  <div class="frame"><div class="label">A6 Vacío (sin botón)</div>
+    <div class="phone">
+      <div class="status"><span>9:41</span><span>●●●</span></div>
+      <div class="topbar"><span class="t">Favoritos</span></div>
+      <div class="center">
+        <svg class="icon big"><use href="#i-fav-o"/></svg>
+        <h3>Sin favoritos</h3>
+        <p>Los libros se añaden con el corazón de su ficha.</p>
+      </div>
+      <div class="navbar">
+        <div class="dest"><span class="pill"><svg class="icon"><use href="#i-search"/></svg></span>Búsqueda</div>
+        <div class="dest sel"><span class="pill"><svg class="icon"><use href="#i-fav"/></svg></span>Favoritos</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- A7 retirado: snackbar con Deshacer descartado (opción C del usuario). Se conserva la numeración. -->
+
+  <!-- A8. Dark -->
+  <div class="frame"><div class="label">A8 Favoritos, tema oscuro</div>
+    <div class="phone dark">
+      <div class="status"><span>9:41</span><span>●●●</span></div>
+      <div class="topbar"><span class="t">Favoritos</span></div>
+      <div class="body">
+        <p class="count">4 favoritos</p>
+        <article class="card">
+          <div class="chead"><h3>Quichotte</h3><span class="ibtn on"><svg class="icon"><use href="#i-fav"/></svg></span></div>
+          <div class="copies"><div class="c2"><div class="r s">Signatura: <b>N&nbsp;RUSH&nbsp;qui</b></div><div class="r">Sala: <span class="v">Sala préstamo</span></div></div></div>
+          <div class="avail"><span class="st ok"><svg class="icon"><use href="#i-check"/></svg>Disponible</span><span class="ibtn"><svg class="icon"><use href="#i-refresh"/></svg></span></div>
+        </article>
+        <article class="card">
+          <div class="chead"><h3>Los pazos de Ulloa</h3><span class="ibtn on"><svg class="icon"><use href="#i-fav"/></svg></span></div>
+          <div class="copies"><div class="c2"><div class="r s">Signatura: <b>N&nbsp;PARD&nbsp;paz</b></div><div class="r">Sala: <span class="v">Sala préstamo</span></div></div></div>
+          <div class="avail" role="alert"><span class="st err"><svg class="icon"><use href="#i-error"/></svg>No se pudo comprobar: sin conexión</span><span class="ibtn err"><svg class="icon"><use href="#i-refresh"/></svg></span></div>
+        </article>
+        <article class="card">
+          <div class="chead"><h3>Quijote en Galicia</h3><span class="ibtn on"><svg class="icon"><use href="#i-fav"/></svg></span></div>
+          <div class="copies"><div class="c2"><div class="r s">Signatura: <b>N&nbsp;CERV&nbsp;qui</b></div><div class="r">Sala: <span class="v">Sala préstamo</span></div></div></div>
+          <div class="avail"><span class="st unk" role="status">Comprobando…</span><span class="ibtn"><span class="spin"></span></span></div>
+        </article>
+        <article class="card">
+          <div class="chead"><h3>Cuentos de Nadal (ejemplo)</h3><span class="ibtn on"><svg class="icon"><use href="#i-fav"/></svg></span></div>
+          <div class="copies"><div class="c2"><div class="r s">Signatura: <b>N&nbsp;EJEM&nbsp;cue</b></div><div class="r">Sala: <span class="v">Sala préstamo</span></div></div></div>
+          <div class="avail"><span class="st unk"><svg class="icon"><use href="#i-help"/></svg>Disponibilidad sin comprobar</span><span class="ibtn"><svg class="icon"><use href="#i-refresh"/></svg></span></div>
+        </article>
+      </div>
+      <div class="navbar">
+        <div class="dest"><span class="pill"><svg class="icon"><use href="#i-search"/></svg></span>Búsqueda</div>
+        <div class="dest sel"><span class="pill"><svg class="icon"><use href="#i-fav"/></svg></span>Favoritos</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- A9. 200 % approx -->
+  <div class="frame"><div class="label">A9 Fuente grande (aproximación con zoom 160 %)</div>
+    <div class="phone">
+      <div class="status"><span>9:41</span><span>●●●</span></div>
+      <div class="topbar"><span class="t">Favoritos</span></div>
+      <div class="body" style="overflow:hidden">
+        <div class="zoom">
+          <article class="card">
+            <div class="chead"><h3>Quichotte</h3><span class="ibtn on"><svg class="icon"><use href="#i-fav"/></svg></span></div>
+            <div class="copies"><div class="c2"><div class="r s">Signatura: <b>N&nbsp;RUSH&nbsp;qui</b></div><div class="r">Sala: <span class="v">Sala préstamo</span></div></div></div>
+            <div class="avail"><span class="st err"><svg class="icon"><use href="#i-error"/></svg>No se pudo comprobar: el catálogo no responde</span><span class="ibtn err"><svg class="icon"><use href="#i-refresh"/></svg></span></div>
+          </article>
+        </div>
+      </div>
+    </div>
+    <div class="annot">El zoom agranda también iconos y márgenes: solo ilustra que las líneas se parten por palabras (la signatura no se parte) y que el texto de estado se parte junto al icono de actualizar. Verificar con el tamaño de fuente real del sistema.</div>
+  </div>
+
+</div>
+
+<h2 class="part">B. Navegación y ficha (cambios ya aplicados a las pantallas aprobadas, solo ilustrativos)</h2>
+<div class="grid">
+
+  <div class="frame"><div class="label">B1 Pestaña Búsqueda con la barra inferior (estado inicial)</div>
+    <div class="phone">
+      <div class="status"><span>9:41</span><span>●●●</span></div>
+      <div class="searchbar"><svg class="icon"><use href="#i-search"/></svg><span class="ph">Buscar por título, autor o ISBN</span><span class="go"><svg class="icon"><use href="#i-search"/></svg></span></div>
+      <div class="center">
+        <svg class="icon big"><use href="#i-search"/></svg>
+        <h3>Buscar un libro</h3>
+        <p>Búsqueda por título, autor o ISBN en los fondos de la Biblioteca González Garcés.</p>
+      </div>
+      <div class="navbar">
+        <div class="dest sel"><span class="pill"><svg class="icon"><use href="#i-search"/></svg></span>Búsqueda</div>
+        <div class="dest"><span class="pill"><svg class="icon"><use href="#i-fav-o"/></svg></span>Favoritos</div>
+      </div>
+    </div>
+    <div class="annot">En Favoritos el icono es relleno cuando está seleccionado y de contorno si no.</div>
+  </div>
+
+  <div class="frame"><div class="label">B2 Ficha: sin marcar (corazón de contorno), sin barra inferior</div>
+    <div class="phone">
+      <div class="status"><span>9:41</span><span>●●●</span></div>
+      <div class="topbar back"><span class="ibtn nav"><svg class="icon"><use href="#i-back"/></svg></span><span class="sp"></span><span class="ibtn" aria-label="Añadir a favoritos"><svg class="icon"><use href="#i-fav-o"/></svg></span></div>
+      <div class="body">
+        <div class="head"><h1>Quichotte</h1><p class="authors">Salman Rushdie</p><p class="year">2019</p></div>
+        <h2 class="sec">Dónde encontrarlo</h2>
+        <article class="fcard">
+          <span class="st ok"><svg class="icon"><use href="#i-check"/></svg>Disponible</span>
+          <div><div class="k">Signatura</div><div class="v">N RUSH qui</div></div>
+          <div><div class="k">Sala</div><div class="v small">Sala préstamo</div></div>
+        </article>
+      </div>
+    </div>
+    <div class="annot">Autor y año se ven aquí, en la ficha. Corazón en la barra superior, a la derecha. Sin snackbar.</div>
+  </div>
+
+  <div class="frame"><div class="label">B3 Ficha: marcada (corazón relleno, primary)</div>
+    <div class="phone">
+      <div class="status"><span>9:41</span><span>●●●</span></div>
+      <div class="topbar back"><span class="ibtn nav"><svg class="icon"><use href="#i-back"/></svg></span><span class="sp"></span><span class="ibtn on" aria-label="Quitar de favoritos"><svg class="icon"><use href="#i-fav"/></svg></span></div>
+      <div class="body">
+        <div class="head"><h1>Quichotte</h1><p class="authors">Salman Rushdie</p><p class="year">2019</p></div>
+        <h2 class="sec">Dónde encontrarlo</h2>
+        <article class="fcard">
+          <span class="st ok"><svg class="icon"><use href="#i-check"/></svg>Disponible</span>
+          <div><div class="k">Signatura</div><div class="v">N RUSH qui</div></div>
+          <div><div class="k">Sala</div><div class="v small">Sala préstamo</div></div>
+        </article>
+      </div>
+    </div>
+  </div>
+
+  <div class="frame"><div class="label">B4 Ficha cargando: sin corazón</div>
+    <div class="phone">
+      <div class="status"><span>9:41</span><span>●●●</span></div>
+      <div class="topbar back"><span class="ibtn nav"><svg class="icon"><use href="#i-back"/></svg></span></div>
+      <div class="sr" role="status">Cargando ficha…</div>
+      <div class="body" aria-hidden="true">
+        <div class="sk" style="width:62%;height:26px;margin-top:12px"></div>
+        <div class="sk" style="width:40%;height:16px;margin-top:6px"></div>
+        <div class="sk" style="width:14%;height:14px;margin-top:2px"></div>
+        <div class="sk" style="width:44%;height:18px;margin-top:20px"></div>
+        <article class="fcard"><div class="sk" style="width:34%;height:16px"></div><div class="sk" style="width:16%;height:12px"></div><div class="sk" style="width:42%;height:22px"></div></article>
+      </div>
+    </div>
+    <div class="annot">También sin corazón en los errores de la ficha.</div>
+  </div>
+
+  <div class="frame"><div class="label">B5 Ficha: ya no está en el catálogo (estado nuevo)</div>
+    <div class="phone">
+      <div class="status"><span>9:41</span><span>●●●</span></div>
+      <div class="topbar back"><span class="ibtn nav"><svg class="icon"><use href="#i-back"/></svg></span></div>
+      <div class="center" role="alert">
+        <svg class="icon big" style="color:var(--on-variant)"><use href="#i-info"/></svg>
+        <h3>Ya no está en el catálogo</h3>
+        <p>Este libro ya no se encuentra en el catálogo.</p>
+        <span class="btn tonal">Quitar de favoritos</span>
+      </div>
+    </div>
+    <div class="annot">Sin "Reintentar". El botón solo aparece si el libro es favorito.</div>
+  </div>
+
+  <div class="frame"><div class="label">B6 Ficha marcada, tema oscuro</div>
+    <div class="phone dark">
+      <div class="status"><span>9:41</span><span>●●●</span></div>
+      <div class="topbar back"><span class="ibtn nav"><svg class="icon"><use href="#i-back"/></svg></span><span class="sp"></span><span class="ibtn on"><svg class="icon"><use href="#i-fav"/></svg></span></div>
+      <div class="body">
+        <div class="head"><h1>Quichotte</h1><p class="authors">Salman Rushdie</p><p class="year">2019</p></div>
+        <h2 class="sec">Dónde encontrarlo</h2>
+        <article class="fcard">
+          <span class="st ok"><svg class="icon"><use href="#i-check"/></svg>Disponible</span>
+          <div><div class="k">Signatura</div><div class="v">N RUSH qui</div></div>
+          <div><div class="k">Sala</div><div class="v small">Sala préstamo</div></div>
+        </article>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<h2 class="part">C. Anexo (registro, no es diseño vigente): variantes descartadas de la tarjeta, con su altura aproximada</h2>
+<p class="note">Alturas calculadas a mano con los tamaños de este mockup (360 dp de ancho, fuente normal, un ejemplar, título de una línea); no son medidas de un dispositivo. Las etiquetas amarillas no forman parte del diseño. El usuario aprobó B3 el 2026-12-09 ("Apruebo B3, actualiza el spec"). A, B2 y B quedan descartadas.</p>
+<div class="grid">
+
+  <div class="frame"><div class="label">C1 A: descartada (la aprobada antes) <span class="tag">≈ 216 dp</span></div>
+    <div class="sheet">
+      <article class="card">
+        <div class="chead"><h3>Quichotte</h3><span class="ibtn on"><svg class="icon"><use href="#i-fav"/></svg></span></div>
+        <p class="meta">Salman Rushdie · 2019</p>
+        <div class="copy"><div class="k">Signatura</div><div class="sig">N RUSH qui</div><div class="k">Sala</div><div class="sala">Sala préstamo</div></div>
+        <div class="avail"><span class="st unk"><svg class="icon"><use href="#i-help"/></svg>Disponibilidad sin comprobar</span><span class="ibtn"><svg class="icon"><use href="#i-refresh"/></svg></span></div>
+      </article>
+      <p class="cap">Autor y año; signatura y sala en bloques con etiqueta.</p>
+    </div>
+  </div>
+
+  <div class="frame"><div class="label">C2 B2: descartada (combinar, con autor) <span class="tag">≈ 160 dp</span></div>
+    <div class="sheet">
+      <article class="card">
+        <div class="chead"><h3>Quichotte</h3><span class="ibtn on"><svg class="icon"><use href="#i-fav"/></svg></span></div>
+        <p class="meta">Salman Rushdie</p>
+        <div class="copies"><div class="crow">Signatura: <b>N&nbsp;RUSH&nbsp;qui</b> (Sala préstamo)</div></div>
+        <div class="avail"><span class="st unk"><svg class="icon"><use href="#i-help"/></svg>Disponibilidad sin comprobar</span><span class="ibtn"><svg class="icon"><use href="#i-refresh"/></svg></span></div>
+      </article>
+    </div>
+  </div>
+
+  <div class="frame"><div class="label">C3 B: descartada (una línea combinada) <span class="tag">≈ 132 dp</span></div>
+    <div class="sheet">
+      <article class="card">
+        <div class="chead"><h3>Quichotte</h3><span class="ibtn on"><svg class="icon"><use href="#i-fav"/></svg></span></div>
+        <div class="copies"><div class="crow">Signatura: <b>N&nbsp;RUSH&nbsp;qui</b> (Sala préstamo)</div></div>
+        <div class="avail"><span class="st unk"><svg class="icon"><use href="#i-help"/></svg>Disponibilidad sin comprobar</span><span class="ibtn"><svg class="icon"><use href="#i-refresh"/></svg></span></div>
+      </article>
+    </div>
+  </div>
+
+  <div class="frame"><div class="label">C3b B3: APROBADA (la de las secciones A) <span class="tag">≈ 154 dp</span></div>
+    <div class="sheet">
+      <article class="card">
+        <div class="chead"><h3>Quichotte</h3><span class="ibtn on"><svg class="icon"><use href="#i-fav"/></svg></span></div>
+        <div class="copies"><div class="c2"><div class="r s">Signatura: <b>N&nbsp;RUSH&nbsp;qui</b></div><div class="r">Sala: <span class="v">Sala préstamo</span></div></div></div>
+        <div class="avail"><span class="st unk"><svg class="icon"><use href="#i-help"/></svg>Disponibilidad sin comprobar</span><span class="ibtn"><svg class="icon"><use href="#i-refresh"/></svg></span></div>
+      </article>
+      <p class="cap">Unos 62 dp menos que A (cerca del 29 %) y unos 22 dp más que B.</p>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

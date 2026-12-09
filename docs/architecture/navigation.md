@@ -1,14 +1,21 @@
 # Navegación
 
-Derived from: [ADR-002](adr/ADR-002-versiones-base-toolchain.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md), [ADR-022](adr/ADR-022-modelos-de-ui-propios.md), [ADR-025](adr/ADR-025-estado-tras-cierre-del-proceso.md)
+Derived from: [ADR-002](adr/ADR-002-versiones-base-toolchain.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md), [ADR-022](adr/ADR-022-modelos-de-ui-propios.md), [ADR-025](adr/ADR-025-estado-tras-cierre-del-proceso.md); sección 6 además de [ADR-033](adr/ADR-033-datos-de-favoritos-y-peticiones.md), [ADR-035](adr/ADR-035-fuente-unica-de-verdad-de-favoritos.md) y [ADR-036](adr/ADR-036-navegacion-con-pestanas.md)
 
-> **Estado: Vigente.** Aprobado por el usuario el 2026-12-07.
+> **Estado: Vigente.** Aprobado por el usuario el 2026-12-07. La **sección 6** (pestañas
+> Búsqueda y Favoritos, [ADR-036](adr/ADR-036-navegacion-con-pestanas.md), Accepted el
+> 2026-12-09) es el diseño vigente de la navegación y **sustituye a las secciones 1 a 3**
+> (mapa, claves y pila única), que solo describen el código hasta que se implemente el
+> paso F11 (`ui-models.md`, 7.3). La sección 4 (atrás, atrás predictivo, transiciones)
+> sigue vigente y la completa la 6.4. Aprobada la sección 6 por el usuario el 2026-12-09:
+> "Recomendaciones, pásaselo al architect".
 
 El Kotlin de este documento es especificación, no código de producción. Los nombres de
 paquete son relativos a `com.javiervav.librarycatalog.presentation`.
 
-Diseños: [busqueda-y-resultados.md](../design/screens/busqueda-y-resultados.md) y
-[ficha.md](../design/screens/ficha.md). Modelos de cada pantalla:
+Diseños: [busqueda-y-resultados.md](../design/screens/busqueda-y-resultados.md),
+[ficha.md](../design/screens/ficha.md) y [favoritos.md](../design/screens/favoritos.md)
+(sección 1, navegación; Approved 2026-12-09). Modelos de cada pantalla:
 [ui-models.md](ui-models.md). Decisiones de comportamiento: `docs/open-questions.md`
 (preguntas 17, 18 y 21, 2026-12-07; atrás predictivo con el fundido de la flecha,
 2026-12-09).
@@ -191,7 +198,219 @@ Corresponde al paso 7 de cada pantalla ([ui-models.md](ui-models.md), sección 7
 
 Sin tests unitarios: la navegación es UI y sus tests son de una fase posterior (ADR-015).
 
-## 6. Registro
+## 6. Pestañas Búsqueda y Favoritos (ADR-036)
+
+> **Vigente** (2026-12-09). [ADR-036](adr/ADR-036-navegacion-con-pestanas.md), Accepted:
+> una pila por pestaña (punto 1, A) y la barra dentro de cada raíz de pestaña (punto 2,
+> P2). Origen del
+> comportamiento: [favoritos.md](../design/screens/favoritos.md), sección 1, y
+> `docs/open-questions.md`, entrada del designer del 2026-12-09 sobre Favoritos
+> (pregunta 1).
+
+### 6.1 Mapa
+
+```mermaid
+graph LR
+    Open((Abrir la app)) --> Search["Search<br/>pestaña Búsqueda"]
+    Search -- "barra: Favoritos" --> Fav["Favorites<br/>pestaña Favoritos"]
+    Fav -- "barra: Búsqueda, o atrás" --> Search
+    Search -- "onBookClick(bookId)" --> DetailS["Detail(bookId)<br/>en la pila de Búsqueda"]
+    Fav -- "onBookClick(bookId)" --> DetailF["Detail(bookId)<br/>en la pila de Favoritos"]
+    DetailS -- "atrás" --> Search
+    DetailF -- "atrás" --> Fav
+    Search -- "atrás" --> Exit((Salir de la app))
+```
+
+- Dos pilas, una por pestaña, cada una con su raíz: `[Search, …]` y `[Favorites, …]`.
+  La ficha se apila en la pila de la pestaña desde la que se abre.
+- La barra inferior solo se ve en las raíces (`Search`, `Favorites`); la ficha no la
+  tiene. Con el teclado abierto, el teclado la tapa (diseño).
+- Sigue sin haber enlaces profundos, diálogos ni escena lista-detalle.
+
+### 6.2 Claves (`navigation/AppNavKey.kt` y `navigation/TopLevelTab.kt`)
+
+```kotlin
+/** Root of the Favorites tab (ADR-036). */
+@Serializable
+data object Favorites : AppNavKey
+
+/** Top-level tabs, in bar order. Saved with rememberSaveable (an enum is saveable). */
+enum class TopLevelTab(val root: AppNavKey) {
+    SEARCH(Search),
+    FAVORITES(Favorites),
+}
+```
+
+| Clave | Argumentos | Pantalla | Diseño |
+|-------|-----------|----------|--------|
+| `Search` | Ninguno | `SearchScreen` (con la barra) | [busqueda-y-resultados.md](../design/screens/busqueda-y-resultados.md) |
+| `Favorites` | Ninguno | `FavoritesScreen` (con la barra) | [favoritos.md](../design/screens/favoritos.md) |
+| `Detail` | `bookId: String` | `DetailScreen` (sin barra) | [ficha.md](../design/screens/ficha.md) |
+
+`TopLevelTab` es un `enum` y no una `NavKey` guardada con `rememberNavKey` (como hace la
+receta) porque no se ha verificado que `rememberSerializable` y `NavKeySerializer` existan
+en las versiones del proyecto (ADR-036, "No verificado"). Nombres de las constantes a
+criterio del developer.
+
+### 6.3 Pilas, entradas y barra (`navigation/AppNavigation.kt`)
+
+```kotlin
+@Composable
+fun AppNavigation() {
+    val searchStack = rememberNavBackStack(Search)
+    val favoritesStack = rememberNavBackStack(Favorites)
+    var currentTab by rememberSaveable { mutableStateOf(TopLevelTab.SEARCH) }
+    // "Back to top" request per tab (tab tapped again). UI signal, not saved.
+    val scrollToTopRequests = remember { TopLevelTab.entries.associateWith { mutableIntStateOf(0) } }
+    val popTransition = defaultPopTransitionSpec<NavKey>()
+
+    fun currentStack() = if (currentTab == TopLevelTab.SEARCH) searchStack else favoritesStack
+    fun openDetail(bookId: String) { currentStack().add(Detail(bookId)) }
+    fun selectTab(tab: TopLevelTab) {
+        if (tab == currentTab) scrollToTopRequests.getValue(tab).intValue++ else currentTab = tab
+    }
+    // "Exit through home": the root of Favorites goes back to Search; the root of Search
+    // is never reached here (NavDisplay lets the system handle back with one entry).
+    fun goBack() {
+        val stack = currentStack()
+        if (stack.size > 1) stack.removeLastOrNull()
+        else if (currentTab != TopLevelTab.SEARCH) currentTab = TopLevelTab.SEARCH
+    }
+
+    val entryProvider = entryProvider<NavKey> {
+        entry<Search> {
+            TopLevelScaffold(selectedTab = TopLevelTab.SEARCH, onTabClick = ::selectTab) {
+                SearchScreen(
+                    onBookClick = ::openDetail,
+                    scrollToTopRequest = scrollToTopRequests.getValue(TopLevelTab.SEARCH).intValue,
+                )
+            }
+        }
+        entry<Favorites> {
+            TopLevelScaffold(selectedTab = TopLevelTab.FAVORITES, onTabClick = ::selectTab) {
+                FavoritesScreen(
+                    onBookClick = ::openDetail,
+                    scrollToTopRequest = scrollToTopRequests.getValue(TopLevelTab.FAVORITES).intValue,
+                )
+            }
+        }
+        entry<Detail> { key ->
+            val viewModel = hiltViewModel<DetailViewModel, DetailViewModel.Factory> { factory ->
+                factory.create(BookId(key.bookId))
+            }
+            DetailScreen(viewModel = viewModel, onBack = ::goBack)
+        }
+    }
+
+    // One set of decorators per stack (ADR-036): the inactive tab keeps its ViewModels and
+    // saveable state because its keys stay in its own stack.
+    val searchEntries = rememberDecoratedNavEntries(
+        backStack = searchStack,
+        entryDecorators = listOf(
+            rememberSaveableStateHolderNavEntryDecorator(),
+            rememberViewModelStoreNavEntryDecorator(),
+        ),
+        entryProvider = entryProvider,
+    )
+    val favoritesEntries = rememberDecoratedNavEntries(
+        backStack = favoritesStack,
+        entryDecorators = listOf(
+            rememberSaveableStateHolderNavEntryDecorator(),
+            rememberViewModelStoreNavEntryDecorator(),
+        ),
+        entryProvider = entryProvider,
+    )
+
+    NavDisplay(
+        entries = if (currentTab == TopLevelTab.SEARCH) searchEntries else searchEntries + favoritesEntries,
+        onBack = ::goBack,
+        // Same fade as the top-bar arrow (section 4, "Transición"); unchanged by ADR-036.
+        predictivePopTransitionSpec = { _ -> popTransition(this) },
+    )
+}
+```
+
+```kotlin
+// navigation/TopLevelScaffold.kt (internal)
+/**
+ * Scaffold of a tab root: the content plus the Material 3 NavigationBar with both tabs.
+ * Screens do not know about the bar (ADR-036, point 2, P2).
+ */
+@Composable
+internal fun TopLevelScaffold(
+    selectedTab: TopLevelTab,
+    onTabClick: (TopLevelTab) -> Unit,
+    content: @Composable () -> Unit,
+)
+```
+
+- Solo `AppNavigation` toca las pilas y la pestaña activa (ADR-004, ADR-015). Las
+  pantallas reciben callbacks y, las dos raíces, la señal `scrollToTopRequest`.
+- `TopLevelScaffold`: `NavigationBar` de Material 3 con dos `NavigationBarItem`
+  (Búsqueda con `ic_search`; Favoritos con `ic_favorite` si está seleccionada e
+  `ic_favorite_border` si no), etiqueta siempre visible y colores de
+  `visual-criteria.md` (indicador `secondaryContainer` / `onSecondaryContainer`,
+  contenedor `surfaceContainer`). El contenido recibe el relleno del `Scaffold` y lo
+  marca como consumido (`padding(innerPadding)` + `consumeWindowInsets(innerPadding)`),
+  para que el `Scaffold` interno de cada pantalla, que usa `WindowInsets.safeDrawing`, no
+  sume dos veces la barra del sistema ni el teclado. A comprobar en el dispositivo
+  (prueba manual de F11).
+- `scrollToTopRequest` es un contador. La pantalla solo reacciona a los **cambios
+  posteriores** a su entrada en la composición (por ejemplo, `rememberUpdatedState` +
+  `snapshotFlow { … }.drop(1)` dentro de un `LaunchedEffect`), de modo que volver a la
+  pestaña o rotar no mueve la lista. No se usa `SharedFlow` ni `Channel` (como hace la
+  receta oficial) para no introducir un canal de eventos (ADR-004). Si la pantalla no
+  tiene lista (por ejemplo, Búsqueda en estado inicial o Favoritos vacío), no hace nada.
+- Supuesto: con dos pilas no puede haber dos `Detail` con la misma clave visibles a la
+  vez, porque la barra no está en la ficha y no se puede cambiar de pestaña con una
+  ficha abierta. Por eso no hay colisión de `contentKey` en la lista combinada.
+
+### 6.4 Comportamiento
+
+#### Atrás
+
+| Desde | Acción | Resultado |
+|-------|--------|-----------|
+| `Detail` (en cualquier pila) | Flecha, gesto o botón de atrás | Se quita `Detail` de su pila y se vuelve a la raíz de esa pestaña con su estado intacto. Una carga en curso se cancela |
+| `Favorites` (raíz) | Gesto o botón de atrás | La pestaña activa pasa a Búsqueda con su estado intacto. La pila de Favoritos **no** se vacía: su ViewModel y los resultados de comprobación siguen vivos (ADR-033, 3a) |
+| `Search` (raíz) | Gesto o botón de atrás | Sale de la app: con una sola entrada visible `NavDisplay` no intercepta el atrás (verificado en el código de `androidx-main`, ADR-036) |
+
+#### Transiciones
+
+| Navegación | Entradas que recibe `NavDisplay` | Animación |
+|------------|-------------------------------|-----------|
+| Búsqueda → Favoritos (barra) | `[Search]` → `[Search, Favorites]` | `transitionSpec` por defecto: fundido de 700 ms |
+| Favoritos → Búsqueda (barra) | `[Search, Favorites]` → `[Search]` | `popTransitionSpec` por defecto: el mismo fundido |
+| Favoritos → Búsqueda (atrás predictivo) | Igual | `predictivePopTransitionSpec` propio: el mismo fundido (sección 4) |
+| Abrir / cerrar la ficha | Se añade o quita `Detail` al final | Como en la sección 4, sin cambios |
+
+Supuesto no verificado: que `NavDisplay` trata la reducción de `[Search, Favorites]` a
+`[Search]` como "atrás" (por eso `popTransitionSpec`). Da igual para el usuario: las dos
+transiciones son el mismo fundido. Sin movimiento propio entre pestañas (diseño).
+
+#### Teclado de Búsqueda
+Solo se abre la primera vez que la pestaña Búsqueda entra en la composición en estado
+`Initial`, no al volver a ella. Hoy `SearchScreen` lo hace con `LaunchedEffect(Unit)`, que
+se repetiría cada vez que la entrada vuelve a la composición (al volver de Favoritos). Se
+añade en `SearchScreen` un indicador `rememberSaveable` ("teclado ya mostrado") que el
+efecto consulta y pone a `true`. Es estado de elemento de UI, fuera del `UIState`
+(ADR-004). Consecuencia aceptada (Minor): tras un cierre del proceso el indicador se
+restaura y el teclado no se abre solo.
+
+### 6.5 Qué se conserva
+
+| Situación | Búsqueda | Favoritos | Ficha |
+|-----------|----------|-----------|-------|
+| Cambiar de pestaña y volver | Texto, lista, total, página y posición | Lista, posición y resultados de comprobación | No aplica (no hay barra en la ficha) |
+| Abrir una ficha y volver | Todo | Todo | Se descarta |
+| Rotar o plegar | Todo | Todo | Todo; no se repite la carga |
+| Android cierra la app en segundo plano y se vuelve (ADR-025) | Estado inicial con el texto escrito | Lista guardada (de la base de datos) con todo en "no comprobado" (ADR-033, 3a) | Se restaura su pila y la pestaña activa; la ficha se recarga |
+
+### 6.6 Implementación
+Paso F11 de [ui-models.md](ui-models.md), sección 7.3 (último del bloque de favoritos).
+Sin tests unitarios (UI; fase posterior).
+
+## 7. Registro
 
 - 2026-12-07: el architect redacta el borrador a partir de ADR-015, ADR-022 y las
   decisiones del mismo día (preguntas 17, 18 y 21).
@@ -204,6 +423,13 @@ Sin tests unitarios: la navegación es UI y sus tests son de una fase posterior 
   animación por defecto verificada en Navigation 3 1.2.2 y se añade el paso 8 de 7.2 en
   `ui-models.md`. Sustituye a la pregunta 17(b) solo en "sin `predictivePopTransitionSpec`
   propio".
+- 2026-12-09: sección 6 (Proposed), pestañas Búsqueda y Favoritos según la opción
+  recomendada de ADR-036 (Proposed), a partir del diseño de Favoritos aprobado
+  ("Confirmo la recomendada, apruebo el diseño"). Las secciones 1 a 5 siguen vigentes
+  hasta que ADR-036 se acepte.
+- 2026-12-09: ADR-036 Accepted y sección 6 aprobada tal cual; palabras del usuario:
+  "Recomendaciones, pásaselo al architect". La sección 6 sustituye a las secciones 1 a 3
+  (que describen el código hasta el paso F11).
 
 ## Fuentes
 
@@ -220,3 +446,6 @@ Sin tests unitarios: la navegación es UI y sus tests son de una fase posterior 
 | https://developer.android.com/jetpack/androidx/releases/navigation3 | 1.2.2 es la estable más reciente (2026-11-18); las notas de 1.2.1 y 1.2.2 no mencionan cambios en las transiciones; 1.3.0-alpha06 en alfa | 2026-12-09 |
 | https://www.androidauthority.com/android-16-predictive-back-three-button-navigation-3566000 (prensa, no oficial) | Android 16 extiende el atrás predictivo a la navegación con tres botones (vista previa al mantener pulsado atrás) | 2026-12-09 |
 | https://slack-chats.kotlinlang.org/t/505584/in-latest-compose-the-animation-duration-scale-now-affects-t (comunidad, no oficial) | Las animaciones de Compose siguen la escala de duración de animaciones del sistema desde 1.2.0-alpha05 | 2026-12-09 |
+| https://developer.android.com/guide/navigation/navigation-3/recipes/multiple-backstacks | Sección 6: una pila por pestaña, decoradores por pila con `rememberDecoratedNavEntries`, `NavDisplay(entries = …)`, "exit through home", estado de la pestaña inactiva conservado, reselección | 2026-12-09 |
+| https://github.com/androidx/androidx, `navigation3-runtime/.../DecoratedNavEntries.kt` y `navigation3-ui/.../scene/NavigationEventHandler.kt` (rama `androidx-main`) | `onPop` solo al salir la clave de su pila; atrás desactivado con una sola entrada (`previousEntries.isNotEmpty()`) | 2026-12-09 |
+| https://developer.android.com/jetpack/androidx/releases/navigation3 | `rememberDecoratedNavEntries` (1.0.0-alpha09) y `NavDisplay` con entradas decoradas (1.0.0-alpha10), presentes en 1.2.2 | 2026-12-09 |

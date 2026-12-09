@@ -1,7 +1,9 @@
 # Pantalla: Ficha del libro
 
 Estado: Approved (2026-12-09; palabras del usuario: "Confirmo los tres documentos de
-diseño", sobre el mismo desvanecimiento al volver). Aprobada originalmente el 2026-12-07. Revisada para retirar la espera larga y la carga con datos
+diseño", sobre el mismo desvanecimiento al volver). Actualizada el 2026-12-09 por Favoritos
+(corazón y estado 9); palabras del usuario: "Confirmo la recomendada, apruebo el diseño".
+Aprobada originalmente el 2026-12-07. Revisada para retirar la espera larga y la carga con datos
 del resultado (docs/open-questions.md, entradas 18 y 22-24) y para dejar el texto
 seleccionable fuera de la v1 (entrada 25). Aprobada de nuevo por el usuario el 2026-12-07. Paleta azul profundo y fondo blanco.
 Mockup: [ficha.html](../mockups/ficha.html)
@@ -16,8 +18,9 @@ clásico y pestañas).
 
 ## Contenido
 
-Barra superior pequeña con flecha de atrás. Al desplazar, muestra el título del libro. El
-resto, de arriba abajo, en una sola columna con scroll:
+Barra superior pequeña con flecha de atrás y, a la derecha, el **corazón de favorito** (solo
+con la ficha cargada; ver screens/favoritos.md, sección 2). Al desplazar, muestra el título
+del libro. La barra de navegación inferior **no se ve** en la ficha. El resto, de arriba abajo, en una sola columna con scroll:
 
 1. **Cabecera:** título (headlineSmall, sin límite de líneas), autores y año.
 2. **Dónde encontrarlo:**
@@ -72,6 +75,11 @@ Los campos se apilan en vertical (no en columnas) para que aguanten fuentes gran
 | 6 | Error del servicio | Icono, "El catálogo no responde", texto y "Reintentar". Incluye una ficha que no existe (el OPAC no la devuelve; comportamiento no verificado). |
 | 7 | Sin ejemplares | Cabecera y datos con la tarjeta "Sin ejemplares en la Biblioteca González Garcés". |
 | 8 | Datos incompletos | Se omite lo que falta, salvo la signatura y la sala del ejemplar (mockup 9). |
+| 9 | Ya no está en el catálogo | Icono de información, "Ya no está en el catálogo" y "Este libro ya no se encuentra en el catálogo." Sin "Reintentar" y sin corazón. Si el libro es favorito, botón "Quitar de favoritos". Mockup: favoritos.html, B5. |
+
+Los estados 2 (cargando), 5 y 6 (errores) no muestran el corazón. En el estado 1 el corazón
+es de contorno (sin marcar) o relleno en primary (marcado), mockups B2 y B3 de
+favoritos.html.
 
 ## Interacciones
 - **Entrar:** al tocar un resultado de la lista. La petición se lanza al entrar.
@@ -86,7 +94,10 @@ Los campos se apilan en vertical (no en columnas) para que aguanten fuentes gran
 - **Sin texto seleccionable en la v1:** el usuario no necesita copiar ningún dato
   (open-questions.md, entrada 25). Si se retoma, la opción preferida es hacer seleccionables
   solo la signatura, el ISBN y el título, cada uno por separado.
-- No hay acciones de reserva, favoritos ni compartir (fuera de la v1).
+- **Marcar o quitar favorito:** el corazón de la barra superior. Sin confirmación, sin
+  snackbar; el icono refleja lo guardado y el lector de pantalla anuncia el cambio. Añadir
+  guarda la copia de la ficha cargada sin hacer ninguna petición.
+- No hay acciones de reserva ni de compartir (fuera de la v1).
 
 ## Textos (castellano, impersonal)
 
@@ -114,12 +125,21 @@ Los campos se apilan en vertical (no en columnas) para que aguanten fuentes gran
 | Servicio, título | El catálogo no responde |
 | Servicio, texto | El servicio del catálogo ha fallado. Intentar de nuevo en unos minutos. |
 | Reintentar | Reintentar |
+| Corazón sin marcar (descripción) | Añadir a favoritos |
+| Corazón marcado (descripción) | Quitar de favoritos |
+| No está, título | Ya no está en el catálogo |
+| No está, texto | Este libro ya no se encuentra en el catálogo. |
+| No está, botón (solo si es favorito) | Quitar de favoritos |
 
 ## Accesibilidad
 - **TalkBack:** el título es un encabezado. Cada ejemplar se lee como una unidad:
   "Ejemplar 1 de 3. Disponible. Signatura N RUSH qui. Sala Sala préstamo." Las secciones
   ("Dónde encontrarlo", "Datos", "Resumen") son encabezados para navegar entre ellas.
 - "Leer más" anuncia su estado (contraído / expandido).
+- El corazón es un botón de 48 dp con descripción de acción ("Añadir a favoritos" / "Quitar
+  de favoritos"); al cambiar, el lector de pantalla anuncia el nuevo estado. El estado 9 se
+  anuncia con prioridad alta. La forma (contorno / relleno) distingue los estados además del
+  color.
 - La disponibilidad no depende solo del color: icono + texto.
 - Los esqueletos se ocultan a TalkBack y en su lugar se anuncia el estado de carga. Con
   "reducir animaciones" activado, el esqueleto no brilla. Errores con prioridad alta.

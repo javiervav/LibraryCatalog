@@ -1,6 +1,6 @@
 # Módulos y capas
 
-Derived from: [ADR-001](adr/ADR-001-fuente-de-datos-catalogo.md), [ADR-002](adr/ADR-002-versiones-base-toolchain.md), [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-005](adr/ADR-005-cliente-http-y-parseo-html.md), [ADR-006](adr/ADR-006-version-kotlin-agp.md), [ADR-007](adr/ADR-007-politica-de-red.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-009](adr/ADR-009-anotaciones-inyeccion-en-domain.md), [ADR-010](adr/ADR-010-data-como-libreria-android.md), [ADR-011](adr/ADR-011-modelo-de-errores.md), [ADR-012](adr/ADR-012-librerias-de-tests-unitarios.md), [ADR-013](adr/ADR-013-criterio-de-seleccion-de-dependencias.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md), [ADR-016](adr/ADR-016-politica-de-parches-de-version.md), [ADR-017](adr/ADR-017-flags-de-gradle-properties.md), [ADR-019](adr/ADR-019-build-de-release.md), [ADR-020](adr/ADR-020-formato-y-analisis-estatico.md), [ADR-021](adr/ADR-021-implementacion-por-pasos.md), [ADR-022](adr/ADR-022-modelos-de-ui-propios.md), [ADR-023](adr/ADR-023-timeouts-por-defecto.md), [ADR-026](adr/ADR-026-revision-por-bloques.md), [ADR-027](adr/ADR-027-compilesdk-37-1.md), [ADR-028](adr/ADR-028-paquete-raiz-de-app.md), [ADR-029](adr/ADR-029-memoria-del-daemon-de-gradle.md), [ADR-030](adr/ADR-030-busqueda-con-un-unico-resultado.md). Paquetes y contratos: [contracts.md](contracts.md)
+Derived from: [ADR-001](adr/ADR-001-fuente-de-datos-catalogo.md), [ADR-002](adr/ADR-002-versiones-base-toolchain.md), [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-005](adr/ADR-005-cliente-http-y-parseo-html.md), [ADR-006](adr/ADR-006-version-kotlin-agp.md), [ADR-007](adr/ADR-007-politica-de-red.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-009](adr/ADR-009-anotaciones-inyeccion-en-domain.md), [ADR-010](adr/ADR-010-data-como-libreria-android.md), [ADR-011](adr/ADR-011-modelo-de-errores.md), [ADR-012](adr/ADR-012-librerias-de-tests-unitarios.md), [ADR-013](adr/ADR-013-criterio-de-seleccion-de-dependencias.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md), [ADR-016](adr/ADR-016-politica-de-parches-de-version.md), [ADR-017](adr/ADR-017-flags-de-gradle-properties.md), [ADR-019](adr/ADR-019-build-de-release.md), [ADR-020](adr/ADR-020-formato-y-analisis-estatico.md), [ADR-021](adr/ADR-021-implementacion-por-pasos.md), [ADR-022](adr/ADR-022-modelos-de-ui-propios.md), [ADR-023](adr/ADR-023-timeouts-por-defecto.md), [ADR-026](adr/ADR-026-revision-por-bloques.md), [ADR-027](adr/ADR-027-compilesdk-37-1.md), [ADR-028](adr/ADR-028-paquete-raiz-de-app.md), [ADR-029](adr/ADR-029-memoria-del-daemon-de-gradle.md), [ADR-030](adr/ADR-030-busqueda-con-un-unico-resultado.md), [ADR-034](adr/ADR-034-persistencia-local-room-3.md), [ADR-035](adr/ADR-035-fuente-unica-de-verdad-de-favoritos.md); [ADR-036](adr/ADR-036-navegacion-con-pestanas.md). Paquetes y contratos: [contracts.md](contracts.md)
 
 ## Módulos
 
@@ -9,12 +9,16 @@ Derived from: [ADR-001](adr/ADR-001-fuente-de-datos-catalogo.md), [ADR-002](adr/
 | `:app` | Android application | Punto de entrada (`LibraryCatalogApplication`, la clase `Application`, con `@HiltAndroidApp`; `MainActivity` con `@AndroidEntryPoint`; ambas en el paquete raíz). Es la raíz del grafo de Hilt; las conexiones viven en el `@Module` de cada módulo (ADR-008). Activa el desugaring NIO (`desugar_jdk_libs_nio` 2.1.5). Release optimizada con `optimization { enable = true }` y firmada con `keystore.properties` si existe; reglas propias en `src/main/keepRules/` (ADR-019). Bloque `lint {}` con `checkDependencies = true` y `warningsAsErrors = true`, que revisa todos los módulos (ADR-020). Aporta `AppInfo` a `:data` (versión de la app y de Android para el User-Agent; `contracts.md`, sección 4). No contiene pantallas, lógica de negocio ni parseo | `:presentation`, `:domain`, `:data` |
 | `:presentation` | Android library (Compose) | Capa de UI: pantallas Compose, ViewModels, `UIState`/`UIEvent`, modelos de UI propios (`UIModel`, ADR-022), tema | `:domain` |
 | `:domain` | Kotlin/JVM | Modelos de dominio, interfaces de repositorio, errores de dominio, casos de uso | Stdlib de Kotlin, `kotlinx-coroutines-core` y `javax.inject` (solo `@Inject`, ADR-009). Aplica el plugin `com.android.lint` de AGP para que Lint lo revise (ADR-020) |
-| `:data` | Android library (ADR-010) | Implementaciones de repositorio y fuentes de datos: remota (OkHttp 5.5.1 + parseo HTML con jsoup 1.24.1) y local (no hay en la v1). `@Module` de Hilt `internal` | `:domain` |
+| `:data` | Android library (ADR-010) | Implementaciones de repositorio y fuentes de datos: remota (OkHttp 5.5.1 + parseo HTML con jsoup 1.24.1) y local de favoritos (Room 3.0.3 con `AndroidSQLiteDriver`, ADR-034; se crea en el bloque de favoritos). `@Module` de Hilt `internal` | `:domain` |
 
 `:data` es una librería Android (ADR-010), pero no importa nada de `android.*` ni de
 `androidx.*` salvo lo que autorice un ADR (lo comprueba el reviewer). Dagger/Hilt sí se
-permite (ADR-008). Una fuente de datos local (por ejemplo, Room) se decidirá en su propio
-ADR.
+permite (ADR-008). ADR-034 autoriza `androidx.room3.*` y `androidx.sqlite.*` en
+`datasource/local/` y en el `@Module`, y `android.content.Context` solo en el
+`@Provides` que crea la base de datos. Dependencias de Room en `:data`:
+`androidx.room3:room3-runtime` 3.0.3, `room3-compiler` 3.0.3 con `ksp`, plugin
+`androidx.room3` 3.0.3 (`schemaDirectory("$projectDir/schemas")`) y
+`androidx.sqlite:sqlite-framework` 2.7.1 si no llega como transitiva.
 
 Base técnica común (ADR-002, con AGP y Kotlin según ADR-006):
 - AGP 9.3.3 y Gradle 9.6.0 (ADR-006).
@@ -59,7 +63,7 @@ graph LR
     end
     subgraph data[":data"]
         RepoImpl["Implementación de repositorio"] --> Remote["Fuente remota<br/>(HTTP + parseo)"]
-        RepoImpl -.-> Local["Fuente local<br/>(no hay en la v1)"]
+        RepoImpl --> Local["Fuente local<br/>(Room 3, favoritos; ADR-034)"]
     end
     VM --> UC
     RepoImpl -. implementa .-> RepoI
@@ -85,7 +89,8 @@ Las comprueba el reviewer.
 1. Los ViewModels reciben **solo casos de uso** en su constructor. Nunca interfaces de
    repositorio ni clases de `:data`.
 2. Hay un caso de uso por operación de negocio, en `:domain`. En la v1 son
-   `SearchBooksUseCase` y `GetBookDetailUseCase` (firmas en `contracts.md`).
+   `SearchBooksUseCase` y `GetBookDetailUseCase`, más los cinco de favoritos (ADR-035)
+   (firmas en `contracts.md`, secciones 3 y 3b).
 3. Los casos de uso dependen de interfaces de repositorio. No conocen implementaciones.
 4. La caché, la combinación de fuentes y la limitación de peticiones viven en `:data`, no
    en los casos de uso.
@@ -99,7 +104,9 @@ Patrón MVI propio (ADR-004).
 │   └── MviViewModel.kt          clase base de todos los ViewModels de pantalla
 ├── navigation/                  Navigation 3 (ADR-015)
 │   ├── AppNavKey.kt             sealed interface AppNavKey : NavKey; una clave @Serializable por destino
-│   └── AppNavigation.kt         rememberNavBackStack + NavDisplay + entradas; :app solo llama a AppNavigation()
+│   ├── AppNavigation.kt         una pila por pestaña (rememberNavBackStack) + NavDisplay + entradas (ADR-036); :app solo llama a AppNavigation()
+│   ├── TopLevelTab.kt           (ADR-036, paso F11) enum de las pestañas Búsqueda y Favoritos
+│   └── TopLevelScaffold.kt      (ADR-036, paso F11) Scaffold de una raíz de pestaña con la barra inferior
 ├── common/                      UIModel usados por dos o más pantallas (ADR-022)
 │   ├── <Concepto>UIModel.kt     p. ej. ErrorUIModel (público)
 │   └── <Concepto>UIMapper.kt    internal fun <Model>.toUIModel(), puras
@@ -152,7 +159,8 @@ concretos están en `ui-models.md`, y las rutas en `navigation.md`.
 ├── repository/        implementaciones de las interfaces de repositorio de :domain
 ├── datasource/
 │   ├── remote/        acceso al OPAC: peticiones HTTP + parseo HTML
-│   └── local/         persistencia en el dispositivo (vacío en la v1)
+│   └── local/         persistencia en el dispositivo: Room 3 para favoritos (ADR-034;
+│                      vacío hasta el bloque de favoritos)
 ├── model/             modelos internos de las fuentes de datos
 ├── network/           infraestructura de OkHttp común: interceptores y Call.await()
 │                      (internal; no conoce fuentes, parsers ni DTO; contracts.md, sección 1)
@@ -269,8 +277,8 @@ graph LR
 
 | Ubicación | Contenido | Quién lo usa |
 |-----------|-----------|--------------|
-| `:domain/src/testFixtures/kotlin` (plugin `java-test-fixtures`) | `FakeCatalogRepository`; datos de prueba de los modelos de dominio (`aBookSummaryModel()`…) | Tests de `:domain` y, con `testImplementation(testFixtures(project(":domain")))`, de `:presentation` y `:data` |
-| `:data/src/test` | `FakeCatalogRemoteDataSource`, cadena fake de OkHttp, HTML de ejemplo en `resources/` | Solo `:data` |
+| `:domain/src/testFixtures/kotlin` (plugin `java-test-fixtures`) | `FakeCatalogRepository`, `FakeFavoritesRepository` (ADR-035); datos de prueba de los modelos de dominio (`aBookSummaryModel()`, `aFavoriteModel()`…) | Tests de `:domain` y, con `testImplementation(testFixtures(project(":domain")))`, de `:presentation` y `:data` |
+| `:data/src/test` | `FakeCatalogRemoteDataSource`, `FakeFavoritesLocalDataSource` (ADR-034), cadena fake de OkHttp, HTML de ejemplo en `resources/` | Solo `:data` |
 | `:presentation/src/test` | `MainDispatcherRule`, tests de reducer y ViewModel | Solo `:presentation` |
 
 - El consumo de los test fixtures no añade dependencias nuevas entre módulos: `:presentation`
@@ -325,7 +333,9 @@ citados; la vigente es la de `libs.versions.toml` (ADR-016).
 | B8 | Build de release | `optimization { enable = true }` en la release de `:app`; firma con `keystore.properties` si existe; carpeta `src/main/keepRules/`; `.gitignore` con `keystore.properties`, `*.jks` y `*.keystore` | Ninguno (`./gradlew assembleRelease` compila sin clave) | 017, 019 |
 
 - **Fuera de la base común:** las dependencias de navegación (ADR-015) entran en el paso 7
-  de la pantalla de búsqueda, junto con `AppNavKey` y `AppNavigation`.
+  de la pantalla de búsqueda, junto con `AppNavKey` y `AppNavigation`. Las de Room 3
+  (ADR-034) entran en el paso F3 del bloque de favoritos (`ui-models.md`, 7.3); la base
+  común no cambia.
 - **Hasta B7**, `MainActivity` puede seguir mostrando el contenido de la plantilla; no se
   crean pantallas en la base común.
 - **Fichero provisional de `:domain` (B2):** Lint en `:domain` falla con `LintError`
@@ -375,7 +385,9 @@ graph TD
 ```
 
 1. **Bloques:** base común, búsqueda y resultados, y ficha. Una pantalla futura es un
-   bloque nuevo.
+   bloque nuevo: favoritos (rama `feature/favorites`, pasos F1 a F11 de `ui-models.md`,
+   sección 7.3; aprobado el 2026-12-09, sin decisiones pendientes) incluye también los cambios de la ficha y la
+   navegación con pestañas.
 2. **Revisión automática de cada paso:** el reviewer revisa los commits del paso. Solo
    los bloqueos vuelven al developer, como máximo dos vueltas. Desviaciones menores y
    sugerencias se acumulan para el usuario.

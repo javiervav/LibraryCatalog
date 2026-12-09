@@ -1,6 +1,8 @@
 # Criterios visuales
 
-Estado: Approved (2026-12-09). Botón de buscar (sección 5): se mantiene el original
+Estado: Approved (2026-12-09). Ampliado el 2026-12-09 con los componentes y estados de
+Favoritos (secciones 1, 5 y 7); palabras del usuario: "Confirmo la recomendada, apruebo el
+diseño". Botón de buscar (sección 5): se mantiene el original
 (primary / onPrimary), aprobado con las palabras del usuario: "Perdón, me equivoqué de
 opción, déjalo de la forma original. El problema que había es que la lupa en mi
 dispositivo se veia negra, no blanca". Antes, el mismo día: "Confirmo los tres documentos
@@ -180,6 +182,15 @@ claro (4,66); surfaceDim no se usa en las pantallas aprobadas.
 - **Prestado hasta una fecha / otro motivo (ficha):** mismo estilo que "No disponible",
   con el motivo en texto.
 - El rojo (`error`) se reserva para fallos de la app.
+- **Sin comprobar (Favoritos, 2026-12-09):** onSurfaceVariant + icono de interrogación en
+  círculo + texto "Disponibilidad sin comprobar". Estado neutro, no un error.
+- **Comprobando (Favoritos):** indicador circular de 24 dp (primary) + texto
+  "Comprobando…".
+- **Error al comprobar (Favoritos):** color error + icono de error + texto; el icono de
+  actualizar pasa a color error para indicar el reintento.
+- **Ya no está en el catálogo (Favoritos y ficha):** onSurfaceVariant + icono de
+  información + texto; no es un fallo de la app, así que no usa error.
+- Sin colores nuevos: todos son roles ya definidos.
 
 ## 2. Tipografía
 
@@ -222,6 +233,17 @@ claro (4,66); surfaceDim no se usa en las pantallas aprobadas.
 - Indicador de progreso circular pequeño al cargar más resultados.
 - Snackbar y botones tonales o de texto para "Reintentar".
 - Chips o etiquetas pequeñas para la disponibilidad.
+- Barra de navegación inferior de Material 3 (2026-12-09): dos destinos, Búsqueda y
+  Favoritos, siempre con etiqueta. Contenedor surfaceContainer; indicador del destino activo
+  con secondaryContainer y icono onSecondaryContainer; el resto, onSurfaceVariant. Icono de
+  Favoritos relleno si está seleccionado y de contorno si no. Solo en las dos pantallas
+  principales, no en la ficha.
+- Corazón de favorito (2026-12-09): botón de icono de 48 dp. Sin marcar, contorno en
+  onSurfaceVariant; marcado, relleno en primary. Nunca rojo. En la ficha va a la derecha de
+  la barra superior; en la tarjeta de favorito, arriba a la derecha.
+- Icono de actualizar (2026-12-09): botón de icono de 48 dp en onSurfaceVariant (error en el
+  reintento); durante la comprobación se sustituye en su hueco por un indicador circular de
+  24 dp.
 
 ### Botón circular de buscar (original restaurado, 2026-12-09)
 
@@ -270,7 +292,11 @@ sobre #0061A4 daría 2,66). Pendiente para el developer en docs/open-questions.m
 - Nunca información solo por color.
 - Todos los elementos interactivos con descripción para TalkBack; los resultados se leen
   como una unidad (título, autor, año, disponibilidad).
-- Orden de foco lógico: búsqueda, resultados, cargar más.
+- Orden de foco lógico: búsqueda, resultados, cargar más. En una tarjeta de favorito:
+  cuerpo, actualizar, quitar. La barra inferior son pestañas con su estado seleccionado.
+- Los cambios de estado de una comprobación y el quitar un favorito se anuncian al lector
+  de pantalla; el foco no se pierde al cambiar el icono por el indicador ni al quitar una
+  tarjeta (screens/favoritos.md, sección 6).
 - Mensajes de carga y error anunciados al lector de pantalla.
 - Compatible con tamaño de fuente y de pantalla ampliados.
 

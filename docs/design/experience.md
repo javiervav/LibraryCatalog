@@ -1,6 +1,8 @@
 # Experiencia
 
-Estado: Approved (2026-12-09). Revisado el principio 4 y la navegación
+Estado: Approved (2026-12-09). Navegación y teclado actualizados el 2026-12-09 por la
+pantalla de Favoritos; palabras del usuario: "Confirmo la recomendada, apruebo el diseño"
+(screens/favoritos.md, sección 10). Revisado el principio 4 y la navegación
 (docs/open-questions.md, entradas 17, 22-24) y aprobado de nuevo por el usuario el
 2026-12-07. Aprobada el 2026-12-09 la unificación del efecto de volver (mismo
 desvanecimiento con la flecha y con el atrás del sistema); palabras del usuario:
@@ -39,9 +41,14 @@ desvanecimiento con la flecha y con el atrás del sistema); palabras del usuario
 
 ## Navegación
 
-- Estructura de dos niveles: **Búsqueda y resultados** → **Ficha**. Sin barra de
-  navegación inferior (solo hay un área en la v1).
-- Volver desde la ficha regresa a los resultados en el mismo punto, con la lista ya
+- Dos niveles. Primer nivel: dos pestañas, **Búsqueda** y **Favoritos**, con una barra de
+  navegación inferior (se abre en Búsqueda). Segundo nivel: la **Ficha**, que se abre desde
+  cualquiera de las dos y **no muestra la barra**.
+- Cambiar de pestaña conserva el estado de cada una (la búsqueda con su lista y posición;
+  Favoritos con los resultados de comprobación). Volver a tocar la pestaña activa lleva la
+  lista al principio. Atrás en Favoritos vuelve a Búsqueda; atrás en Búsqueda sale de la
+  app. Viabilidad técnica y detalles: pendientes del architect (open-questions.md).
+- Volver desde la ficha regresa a la pestaña de origen en el mismo punto, con la lista ya
   cargada (viable según el architect). Si Android cierra la app en segundo plano, la
   búsqueda vuelve al estado inicial conservando el texto escrito; la lista se pierde.
 - El gesto de atrás del sistema y el botón de atrás de la barra superior hacen lo mismo y
@@ -56,5 +63,8 @@ desvanecimiento con la flecha y con el atrás del sistema); palabras del usuario
 - Respuesta inmediata al toque (estados pulsado y foco visibles).
 - Transición entre resultados y ficha: la del sistema de navegación por defecto, sin
   movimiento propio (ver visual-criteria.md, movimiento).
-- El teclado se muestra al entrar en la búsqueda y se oculta al lanzarla o al desplazar la
-  lista.
+- El teclado se muestra al abrir la app en el estado inicial de la búsqueda (no al volver a
+  la pestaña Búsqueda desde Favoritos) y se oculta al lanzarla o al desplazar la lista.
+- Favoritos: lo guardado se ve siempre, también sin conexión. La disponibilidad empieza
+  "sin comprobar" (estado neutro, no un error) y solo se consulta cuando la persona lo pide,
+  libro a libro. Quitar un favorito es inmediato, sin confirmación ni deshacer.

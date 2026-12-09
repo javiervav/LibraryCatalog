@@ -1,6 +1,8 @@
 # Pantalla: Búsqueda y resultados
 
-Estado: Approved (2026-12-09). Botón de buscar: se mantiene el original (primary /
+Estado: Approved (2026-12-09). Actualizada el 2026-12-09 por Favoritos (barra inferior,
+teclado solo al abrir la app); palabras del usuario: "Confirmo la recomendada, apruebo el
+diseño". Botón de buscar: se mantiene el original (primary /
 onPrimary), con las palabras del usuario: "Perdón, me equivoqué de opción, déjalo de la
 forma original. El problema que había es que la lupa en mi dispositivo se veia negra, no
 blanca". Aprobada el 2026-12-07 (revisada para retirar la espera
@@ -42,6 +44,9 @@ De arriba abajo:
    - Disponibilidad en la Biblioteca González Garcés: "Disponible" o "No disponible", con
      icono.
 4. **Pie de lista** (solo con scroll infinito): indicador de carga o error con reintento.
+5. **Barra de navegación inferior** (Búsqueda activa, Favoritos): esta pantalla es la
+   pestaña Búsqueda. Ver screens/favoritos.md, sección 1. Las tarjetas **no llevan icono de
+   favorito**: se marca solo desde la ficha.
 
 ### Reglas de presentación de datos
 - **Autores** (lista): se muestra el primero. Si hay más de uno, "Primer autor y otros".
@@ -92,8 +97,11 @@ Notas:
   mantienen (viable según el architect, pregunta 17(c)).
 - **Scroll infinito:** al acercarse al final se carga la siguiente página de 20. No hay
   botón de "cargar más" salvo el reintento tras un error.
-- **Teclado:** se muestra al entrar en la pantalla en el estado inicial. Se oculta al
-  buscar y al desplazar la lista.
+- **Teclado:** se muestra al abrir la app en el estado inicial, no al volver a la pestaña
+  desde Favoritos. Se oculta al buscar y al desplazar la lista. Con el teclado abierto, la
+  barra inferior queda tapada por él.
+- **Cambiar de pestaña:** conserva el texto, la lista y la posición. Volver a tocar
+  Búsqueda lleva la lista al principio.
 - **Hay petición solo por acción de la persona usuaria** (buscar, cargar más al
   desplazarse, reintentar).
 

@@ -7,15 +7,23 @@ documento pasa a Approved solo cuando el usuario lo confirma de forma explícita
 
 | Documento | Estado | Fecha |
 |-----------|--------|-------|
-| [experience.md](experience.md) | Approved (mismo desvanecimiento al volver; palabras del usuario: "Confirmo los tres documentos de diseño"; aprobación anterior 2026-12-07) | 2026-12-09 |
-| [visual-criteria.md](visual-criteria.md) | Approved (botón de buscar original primary/onPrimary, sección 5; palabras del usuario: "Perdón, me equivoqué de opción, déjalo de la forma original. El problema que había es que la lupa en mi dispositivo se veia negra, no blanca". Aprobaciones anteriores: 2026-12-09, "Confirmo los tres documentos de diseño"; 2026-12-08, ampliación de roles de la sección 1) | 2026-12-09 |
+| [experience.md](experience.md) | Approved (navegación con pestañas y teclado, 2026-12-09; palabras del usuario: "Confirmo la recomendada, apruebo el diseño". Antes: mismo desvanecimiento al volver; palabras del usuario: "Confirmo los tres documentos de diseño"; aprobación anterior 2026-12-07) | 2026-12-09 |
+| [visual-criteria.md](visual-criteria.md) | Approved (componentes y estados de Favoritos, 2026-12-09; palabras del usuario: "Confirmo la recomendada, apruebo el diseño". Antes: botón de buscar original primary/onPrimary, sección 5; palabras del usuario: "Perdón, me equivoqué de opción, déjalo de la forma original. El problema que había es que la lupa en mi dispositivo se veia negra, no blanca". Aprobaciones anteriores: 2026-12-09, "Confirmo los tres documentos de diseño"; 2026-12-08, ampliación de roles de la sección 1) | 2026-12-09 |
 
 ## Pantallas
 
 | Pantalla | Estado | Fecha | Documento | Mockup |
 |----------|--------|-------|-----------|--------|
-| Búsqueda y resultados | Approved (botón de buscar original primary/onPrimary; palabras del usuario: "Perdón, me equivoqué de opción, déjalo de la forma original. El problema que había es que la lupa en mi dispositivo se veia negra, no blanca". Aprobación anterior: 2026-12-09, textos de ADR-032, "Apruebo los tres textos, pásalo al designer") | 2026-12-09 | [screens/busqueda-y-resultados.md](screens/busqueda-y-resultados.md) | [mockups/busqueda-y-resultados.html](mockups/busqueda-y-resultados.html) |
-| Ficha del libro | Approved (mismo desvanecimiento al volver; palabras del usuario: "Confirmo los tres documentos de diseño"; aprobación anterior 2026-12-07) | 2026-12-09 | [screens/ficha.md](screens/ficha.md) | [mockups/ficha.html](mockups/ficha.html) |
+| Búsqueda y resultados | Approved (barra inferior y teclado, 2026-12-09; palabras del usuario: "Confirmo la recomendada, apruebo el diseño". Antes: botón de buscar original primary/onPrimary; palabras del usuario: "Perdón, me equivoqué de opción, déjalo de la forma original. El problema que había es que la lupa en mi dispositivo se veia negra, no blanca". Aprobación anterior: 2026-12-09, textos de ADR-032, "Apruebo los tres textos, pásalo al designer") | 2026-12-09 | [screens/busqueda-y-resultados.md](screens/busqueda-y-resultados.md) | [mockups/busqueda-y-resultados.html](mockups/busqueda-y-resultados.html) |
+| Ficha del libro | Approved (corazón de favorito y estado 9 "Ya no está en el catálogo" añadidos el 2026-12-09; palabras del usuario: "Confirmo la recomendada, apruebo el diseño". Aprobaciones anteriores: 2026-12-09, "Confirmo los tres documentos de diseño"; 2026-12-07) | 2026-12-09 | [screens/ficha.md](screens/ficha.md) | [mockups/ficha.html](mockups/ficha.html) |
+| Favoritos (y navegación Búsqueda / Favoritos) | Approved (palabras del usuario: "Confirmo la recomendada, apruebo el diseño"), **con la tarjeta B3 aprobada el 2026-12-09**: sin autor ni año y con signatura y sala en dos líneas (screens/favoritos.md, sección 3). Palabras del usuario: "Apruebo B3, actualiza el spec. No va a haber ejemplares con el mismo título. Actualiza tú las specs" (la sesión principal actualiza `docs/product/spec.md`). Antes había pedido: "Escojo la opción C3, pero quiero probar con Signatura y Sala en dos líneas. De la siguiente manera: Signatura: N RUSH qui / Sala: Sala Préstamo". Las variantes A, B2 y B quedan descartadas, como registro en la sección 11 y en el anexo C del mockup | 2026-12-09 | [screens/favoritos.md](screens/favoritos.md) | [mockups/favoritos.html](mockups/favoritos.html) |
+
+El 2026-12-09, con la aprobación de Favoritos ("Confirmo la recomendada, apruebo el
+diseño"), se aplicaron los cambios de screens/favoritos.md, sección 10, en experience.md
+(navegación con pestañas, teclado), visual-criteria.md (barra inferior, corazón, icono de
+actualizar, estados de comprobación), screens/busqueda-y-resultados.md (barra inferior,
+teclado) y screens/ficha.md (corazón, estado 9). Los cuatro siguen Approved y los dos
+mockups (búsqueda y ficha) se actualizaron.
 
 Exploración (no es una pantalla): [mockups/opciones-de-color.html](mockups/opciones-de-color.html),
 cuatro paletas alternativas. Estado: Archivado (2026-12-07). El usuario eligió la 2 (azul
@@ -27,7 +35,7 @@ opciones A-D de color del botón de buscar. Estado: Archivado (2026-12-09). El u
 eligió la B y la revirtió el mismo día (se mantiene el original primary/onPrimary); se
 conserva como registro, no es una referencia vigente.
 
-Pantallas previstas (sin empezar): ninguna. Pantallas anchas y horizontal: sin diseño
+Pantallas previstas (sin empezar): ninguna. Revisión de Favoritos (2026-12-09): el usuario descartó "Deshacer", la confirmación al quitar y el botón "Buscar un libro" del vacío. Pantallas anchas y horizontal: sin diseño
 específico por decisión del usuario (2026-12-07); solo un ancho máximo centrado (ver
 visual-criteria.md, sección 8).
 

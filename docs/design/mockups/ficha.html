@@ -68,6 +68,12 @@
   .sk { border-radius: 8px; background: linear-gradient(90deg, var(--skel) 25%, var(--skel-hi) 50%, var(--skel) 75%); background-size: 200% 100%; animation: shimmer 1.4s linear infinite; }
   @keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
   @media (prefers-reduced-motion: reduce) { .sk { animation: none; background: var(--skel); } }
+  .topbar .t { flex: 1; }
+  .topbar .sp { flex: 1; }
+  .ibtn.fav { color: var(--on-variant); }
+  .ibtn.fav.on { color: var(--primary); }
+  .btn.tonal { background: #D7E3F8; color: #101C2B; padding: 0 24px; }
+  .dark .btn.tonal { background: #3B4858; color: #D7E3F8; }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .loadrow { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 48px 0; font-size: 14px; color: var(--on-variant); }
 </style>
@@ -79,6 +85,9 @@
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></symbol>
   <symbol id="i-block" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zM4 12c0-4.42 3.58-8 8-8 1.85 0 3.55.63 4.9 1.69L5.69 16.9A7.902 7.902 0 014 12zm8 8c-1.85 0-3.55-.63-4.9-1.69L18.31 7.1A7.902 7.902 0 0120 12c0 4.42-3.58 8-8 8z"/></symbol>
   <symbol id="i-error" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></symbol>
+  <symbol id="i-fav" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></symbol>
+  <symbol id="i-fav-o" viewBox="0 0 24 24"><path d="M16.5 3c-1.74 0-3.41.81-4.5 2.09C10.91 3.81 9.24 3 7.5 3 4.42 3 2 5.42 2 8.5c0 3.78 3.4 6.86 8.55 11.54L12 21.35l1.45-1.32C18.6 15.36 22 12.28 22 8.5 22 5.42 19.58 3 16.5 3zm-4.4 15.55l-.1.1-.1-.1C7.14 14.24 4 11.39 4 8.5 4 6.5 5.5 5 7.5 5c1.54 0 3.04.99 3.57 2.36h1.87C13.46 5.99 14.96 5 16.5 5c2 0 3.5 1.5 3.5 3.5 0 2.89-3.14 5.74-7.9 10.05z"/></symbol>
   <symbol id="i-book" viewBox="0 0 24 24"><path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z"/></symbol>
 </svg>
 
@@ -91,7 +100,7 @@
   <div class="frame"><div class="label">1 Ficha completa: parte superior (estado ideal)</div>
     <div class="phone">
       <div class="status"><span>9:41</span><span>●●●</span></div>
-      <div class="topbar"><span class="ibtn" aria-label="Volver"><svg class="icon"><use href="#i-back"/></svg></span></div>
+      <div class="topbar"><span class="ibtn" aria-label="Volver"><svg class="icon"><use href="#i-back"/></svg></span><span class="sp"></span><span class="ibtn fav" aria-label="Añadir a favoritos"><svg class="icon"><use href="#i-fav-o"/></svg></span></div>
       <div class="body">
         <div class="head">
           <h1>Quichotte</h1>
@@ -119,7 +128,7 @@
   <div class="frame"><div class="label">2 Ficha completa: al desplazar (datos y resumen)</div>
     <div class="phone">
       <div class="status"><span>9:41</span><span>●●●</span></div>
-      <div class="topbar"><span class="ibtn"><svg class="icon"><use href="#i-back"/></svg></span><span class="t">Quichotte</span></div>
+      <div class="topbar"><span class="ibtn"><svg class="icon"><use href="#i-back"/></svg></span><span class="t">Quichotte</span><span class="ibtn fav on" aria-label="Quitar de favoritos"><svg class="icon"><use href="#i-fav"/></svg></span></div>
       <div class="body">
         <article class="card">
           <span class="st no"><svg class="icon"><use href="#i-block"/></svg>Excluido de préstamo</span>
@@ -251,6 +260,21 @@
         </article>
       </div>
     </div>
+  </div>
+
+  <!-- 11. Ya no está en el catálogo (añadido 2026-12-09 con Favoritos) -->
+  <div class="frame"><div class="label">11 Ya no está en el catálogo (estado 9)</div>
+    <div class="phone">
+      <div class="status"><span>9:41</span><span>●●●</span></div>
+      <div class="topbar"><span class="ibtn"><svg class="icon"><use href="#i-back"/></svg></span></div>
+      <div class="center" role="alert">
+        <svg class="icon big" style="color:var(--on-variant)"><use href="#i-info"/></svg>
+        <h3>Ya no está en el catálogo</h3>
+        <p>Este libro ya no se encuentra en el catálogo.</p>
+        <span class="btn tonal">Quitar de favoritos</span>
+      </div>
+    </div>
+    <div class="annot">Sin "Reintentar" ni corazón. El botón solo aparece si el libro es favorito.</div>
   </div>
 
 </div>

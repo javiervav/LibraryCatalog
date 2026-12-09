@@ -16,13 +16,25 @@ Incluido:
 - Detalle: título, autor, año, editorial, ISBN, resumen y disponibilidad en la
   Biblioteca González Garcés. Para cada ejemplar de esa biblioteca: estado (disponible,
   prestado hasta una fecha u otro motivo), signatura y sala.
+- Favoritos:
+  - Se añade o quita un libro desde su ficha. También se quita desde la pestaña Favoritos.
+    En la lista de resultados no hay icono de favorito.
+  - La pantalla principal alterna entre Búsqueda y Favoritos.
+  - Cada favorito muestra el título y, para cada ejemplar de la Biblioteca González
+    Garcés, la signatura y la sala. El autor y el año se ven en la ficha.
+  - La disponibilidad no se comprueba al abrir la pestaña. Cada favorito empieza en
+    "no comprobado" y tiene una acción "Comprobar disponibilidad" que consulta solo ese
+    libro y muestra si está disponible o no. El resultado se mantiene hasta cerrar la app.
+  - Si un libro ya no está en el catálogo, se indica; el favorito no se borra solo.
 - Estados de carga, vacío (sin resultados) y error (sin conexión o fallo del servicio).
 
-Excluido de la v1: favoritos, historial de búsquedas, caché y uso sin conexión,
-selección de biblioteca, selector de campo de búsqueda (título, autor, ISBN).
+Excluido de la v1: historial de búsquedas, caché de búsquedas y fichas, uso sin conexión
+(salvo ver los datos guardados de los favoritos), selección de biblioteca, selector de
+campo de búsqueda (título, autor, ISBN).
 
 ## Restricciones
-- Funciona siempre en línea. Sin conexión, muestra un error claro y permite reintentar.
+- Funciona en línea. Sin conexión, muestra un error claro y permite reintentar; solo los
+  datos guardados de los favoritos se ven sin conexión.
 - La búsqueda se limita a los fondos de la Biblioteca González Garcés y la
   disponibilidad se muestra para esa biblioteca.
 - Interfaz solo en castellano. El contenido del catálogo se muestra tal como lo

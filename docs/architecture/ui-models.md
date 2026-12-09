@@ -1,9 +1,15 @@
 # Modelos de UI: UIState, UIEvent, Mutation y UIModel por pantalla
 
-Derived from: [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-007](adr/ADR-007-politica-de-red.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-011](adr/ADR-011-modelo-de-errores.md), [ADR-012](adr/ADR-012-librerias-de-tests-unitarios.md), [ADR-014](adr/ADR-014-paginacion-de-resultados.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md), [ADR-021](adr/ADR-021-implementacion-por-pasos.md), [ADR-022](adr/ADR-022-modelos-de-ui-propios.md), [ADR-023](adr/ADR-023-timeouts-por-defecto.md), [ADR-024](adr/ADR-024-texto-de-busqueda-en-la-ui.md), [ADR-025](adr/ADR-025-estado-tras-cierre-del-proceso.md), [ADR-026](adr/ADR-026-revision-por-bloques.md), [ADR-030](adr/ADR-030-busqueda-con-un-unico-resultado.md) (solo sección 7), [ADR-032](adr/ADR-032-busqueda-por-palabra-clave.md) (solo sección 7.1, pasos 10 y 11)
+Derived from: [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-007](adr/ADR-007-politica-de-red.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-011](adr/ADR-011-modelo-de-errores.md), [ADR-012](adr/ADR-012-librerias-de-tests-unitarios.md), [ADR-014](adr/ADR-014-paginacion-de-resultados.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md), [ADR-021](adr/ADR-021-implementacion-por-pasos.md), [ADR-022](adr/ADR-022-modelos-de-ui-propios.md), [ADR-023](adr/ADR-023-timeouts-por-defecto.md), [ADR-024](adr/ADR-024-texto-de-busqueda-en-la-ui.md), [ADR-025](adr/ADR-025-estado-tras-cierre-del-proceso.md), [ADR-026](adr/ADR-026-revision-por-bloques.md), [ADR-030](adr/ADR-030-busqueda-con-un-unico-resultado.md) (solo sección 7), [ADR-032](adr/ADR-032-busqueda-por-palabra-clave.md) (solo sección 7.1, pasos 10 y 11); [ADR-033](adr/ADR-033-datos-de-favoritos-y-peticiones.md), [ADR-034](adr/ADR-034-persistencia-local-room-3.md) y [ADR-035](adr/ADR-035-fuente-unica-de-verdad-de-favoritos.md) (secciones 3, 5b, 5c y 7.3); [ADR-036](adr/ADR-036-navegacion-con-pestanas.md) (solo 7.3, paso F11)
 
 > **Estado: Vigente.** Aprobado por el usuario el 2026-12-07. Las decisiones están en la
 > sección 8 (Registro del debate).
+>
+> **Bloque de favoritos (secciones 5b, 5c y 7.3, y la fila `NotFound` de la sección 3):
+> Vigente.** Aprobado por el usuario el 2026-12-09, palabras: "Recomendaciones, pásaselo
+> al architect". La sección 5c se ajustó el mismo día a la tarjeta B3 del diseño
+> (Approved: "Apruebo B3, actualiza el spec. No va a haber ejemplares con el mismo título.
+> Actualiza tú las specs").
 
 El Kotlin de este documento es especificación, no código de producción. Los nombres de
 paquete son relativos a `com.javiervav.librarycatalog.presentation`. Los modelos de
@@ -71,6 +77,7 @@ internal fun CatalogError.toUIModel(): ErrorUIModel
 |----------------|----------------|
 | `Network` | `NoConnection` |
 | `Source` | `ServiceUnavailable` |
+| `NotFound` (ADR-033; paso F1) | `ServiceUnavailable`. Solo para que el `when` siga siendo exhaustivo: la búsqueda nunca recibe `NotFound` (`contracts.md`, sección 3) y la ficha y Favoritos lo tratan antes de llamar a este mapper (secciones 5b y 5c). `ErrorUIModel` no gana un caso nuevo |
 
 ## 4. Pantalla de búsqueda y resultados (paquete `search`)
 
@@ -388,6 +395,342 @@ class DetailViewModel @AssistedInject constructor(
   sobrevive); al salir de la pila se cancela (pregunta 17(c)).
 - `Retry` procede solo en `Error`: emite `LoadStarted` y repite la carga.
 
+## 5b. Ficha: favorito y "ya no está en el catálogo" (bloque de favoritos)
+
+Origen: [ficha.md](../design/screens/ficha.md) (corazón en la barra superior y estado 9;
+Approved 2026-12-09) y [favoritos.md](../design/screens/favoritos.md), sección 2;
+ADR-033 (solo se añade desde una ficha cargada, sin petición; `NotFound`) y ADR-035 (el
+icono refleja la base de datos, sin estado optimista). Sustituye a las secciones 5.1 a 5.6
+cuando se implementen los pasos F8 a F10; hasta entonces rigen aquellas.
+
+### 5b.1 UIState (`DetailUIState.kt`)
+
+El "es favorito" llega de un `Flow` independiente de la carga y puede emitir mientras la
+ficha carga, falla o no existe; el estado 9 necesita saberlo sin ficha cargada
+(pregunta 3 del designer). Por eso el estado deja de ser una jerarquía sellada en la raíz
+y pasa a una clase con dos partes: la carga (sellada, como antes) y el favorito.
+
+```kotlin
+data class DetailUIState(
+    val load: DetailLoadUIState = DetailLoadUIState.Loading,
+    /** From ObserveIsFavoriteUseCase. null until its first value: heart and button hidden. */
+    val isFavorite: Boolean? = null,
+)
+
+sealed interface DetailLoadUIState {
+    /** Design state 2. Initial state: the load starts when the ViewModel is created. */
+    data object Loading : DetailLoadUIState
+    /** Design states 1, 7 (no copies) and 8 (missing data). */
+    data class Content(val book: BookDetailUIModel) : DetailLoadUIState
+    /** Design state 9 (new): the record no longer exists (CatalogError.NotFound). */
+    data object NotFound : DetailLoadUIState
+    /** Design states 5 and 6. */
+    data class Error(val error: ErrorUIModel) : DetailLoadUIState
+}
+```
+
+`BookDetailUIModel`, `BookCopyUIModel` y `CopyStatusUIModel` no cambian (sección 5.1).
+
+| Estado del diseño | `DetailUIState` | Corazón (barra) | "Quitar de favoritos" |
+|-------------------|-----------------|-----------------|------------------------|
+| 1, 7, 8 | `load = Content` | Visible si `isFavorite != null`: contorno con `false`, relleno con `true` | No |
+| 2. Cargando | `load = Loading` | No | No |
+| 5, 6. Errores | `load = Error` | No | No |
+| 9. Ya no está en el catálogo | `load = NotFound` | No | Solo si `isFavorite == true` |
+
+### 5b.2 UIEvent (`DetailUIEvent.kt`)
+
+```kotlin
+sealed interface DetailUIEvent {
+    /** "Reintentar" on design states 5 and 6. */
+    data object Retry : DetailUIEvent
+    /** Heart while the book is not a favorite (design state 1). */
+    data object AddFavorite : DetailUIEvent
+    /** Heart while the book is a favorite, or "Quitar de favoritos" (design state 9). */
+    data object RemoveFavorite : DetailUIEvent
+}
+```
+
+Añadir y quitar son eventos distintos, no un "alternar" (ADR-035, `conventions.md`).
+
+### 5b.3 Mutation (`DetailMutation.kt`)
+
+```kotlin
+sealed interface DetailMutation {
+    data object LoadStarted : DetailMutation
+    data class Loaded(val book: BookDetailModel) : DetailMutation
+    data class Failed(val error: CatalogError) : DetailMutation
+    data class FavoriteChanged(val isFavorite: Boolean) : DetailMutation
+}
+```
+
+### 5b.4 Reducer (`DetailReducer.kt`)
+
+| Mutation | Estado de partida | Estado resultante |
+|----------|-------------------|-------------------|
+| `LoadStarted` | Cualquiera | `load = Loading`; `isFavorite` sin cambios |
+| `Loaded(book)` | Cualquiera | `load = Content(book.toUIModel())` |
+| `Failed(NotFound)` | Cualquiera | `load = NotFound` |
+| `Failed(e)`, `e` no es `NotFound` | Cualquiera | `load = Error(e.toUIModel())` |
+| `FavoriteChanged(v)` | Cualquiera | `isFavorite = v`; `load` sin cambios |
+
+El mapper `DetailUIMapper` no cambia (tabla 5.4).
+
+### 5b.5 ViewModel (`DetailViewModel.kt`)
+
+```kotlin
+@HiltViewModel(assistedFactory = DetailViewModel.Factory::class)
+class DetailViewModel @AssistedInject constructor(
+    @Assisted private val bookId: BookId,
+    private val getBookDetail: GetBookDetailUseCase,
+    observeIsFavorite: ObserveIsFavoriteUseCase,
+    private val addFavorite: AddFavoriteUseCase,
+    private val removeFavorite: RemoveFavoriteUseCase,
+) : MviViewModel<DetailUIState, DetailUIEvent, DetailMutation>(DetailUIState(), ::reduce) {
+
+    /**
+     * Last detail loaded with success: input of AddFavoriteUseCase (ADR-033: adding makes
+     * no request). Not screen state: the UI never sees it and the reducer never reads it.
+     */
+    private var loadedBook: BookDetailModel? = null
+
+    @AssistedFactory
+    interface Factory {
+        fun create(bookId: BookId): DetailViewModel
+    }
+}
+```
+
+- `init`: recoge `observeIsFavorite(bookId)` en `viewModelScope` y emite
+  `FavoriteChanged` con cada valor (`conventions.md`, favoritos: siempre, también
+  mientras carga o con `NotFound`; respuesta a la pregunta 3 del designer); después
+  lanza la carga como hoy.
+- La carga guarda `loadedBook` justo antes de emitir `Loaded` y lo pone a `null` al
+  empezar una carga.
+
+| Evento | Procede si | Acción |
+|--------|-----------|--------|
+| `Retry` | `load` es `Error` | Como hoy: `LoadStarted` y repite la carga |
+| `AddFavorite` | `load` es `Content`, `isFavorite == false` y `loadedBook != null` | `addFavorite(loadedBook)` |
+| `RemoveFavorite` | `isFavorite == true` y `load` es `Content` o `NotFound` | `removeFavorite(bookId)` |
+
+- Sin estado optimista: el icono cambia cuando el `Flow` emite (ADR-035).
+- Las escrituras se lanzan en `viewModelScope` dentro de `withContext(NonCancellable)`,
+  para que un toque seguido de "atrás" inmediato no cancele la escritura a medias al
+  borrarse el ViewModel. Decisión Minor del architect (2026-12-09), reversible con una
+  línea.
+
+**Decidido (2026-12-09): `loadedBook` en un campo privado del ViewModel** (opción a).
+Palabras del usuario: "Recomendaciones, pásaselo al architect". Alternativas descartadas:
+(b) llevar el `BookDetailModel` en el `UIState`, que rompe ADR-022; (c) que
+`AddFavoriteUseCase` reciba solo `BookId` y `:data` recuerde la última ficha (caché que
+la spec excluye y cambio de contrato público). Es la única excepción al "todo el dato de
+pantalla vive en el `UIState`": un campo privado con el último `BookDetailModel` cargado,
+que solo se usa como entrada de `AddFavoriteUseCase` (`conventions.md`, Capa de UI).
+
+### 5b.6 Notas para la pantalla (paso F10)
+
+- Corazón: `IconButton` de 48 dp a la derecha de la barra superior (`DetailTopBar`), solo
+  con `load = Content` e `isFavorite != null`. `ic_favorite_border` en
+  `onSurfaceVariant` si no es favorito; `ic_favorite` en `primary` si lo es. Descripción
+  de acción "Añadir a favoritos" / "Quitar de favoritos" y anuncio del cambio de estado
+  (textos y anuncios: [ficha.md](../design/screens/ficha.md), Textos y Accesibilidad).
+- Estado 9: `CenteredMessage` con `ic_info` en tono neutro, título y texto de la ficha,
+  sin "Reintentar"; botón "Quitar de favoritos" (48 dp) solo con `isFavorite == true`.
+  Se anuncia con prioridad alta (`LiveRegionMode.Assertive`).
+- Al quitar desde el estado 9 el botón desaparece cuando el `Flow` emite `false`; la
+  pantalla sigue en el estado 9.
+
+## 5c. Pantalla de Favoritos (paquete `favorites`; bloque de favoritos)
+
+Origen: [favoritos.md](../design/screens/favoritos.md) (Approved 2026-12-09, tarjeta
+**B3**: título y, por ejemplar distinto, "Signatura: …" y "Sala: …"; **sin autor ni
+año**, que se ven en la ficha); ADR-033
+(sin peticiones al abrir; "Comprobar disponibilidad" por elemento; resultados solo en el
+estado de la pantalla, subpunto 3a) y ADR-035 (lista desde el `Flow` de la base de datos).
+
+### 5c.1 UIModel y UIState (`FavoritesUIState.kt`)
+
+```kotlin
+/** Card B3: no authors and no year (design, 2026-12-09). */
+data class FavoriteUIModel(
+    val id: String,
+    val title: String,
+    val shelfMarks: List<ShelfMarkGroupUIModel>,    // empty = "Sin ejemplares en la Biblioteca…"
+    val check: AvailabilityCheckUIModel,
+)
+
+/** Identical copies (same call number and same room) shown as one two-line block. */
+data class ShelfMarkGroupUIModel(
+    val callNumber: String?,                        // null = "Signatura no indicada"
+    val location: String?,                          // null = "Sala no indicada"
+    val copies: Int,                                // >= 1; "· {n} ejemplares" only if >= 2
+)
+
+/** Design table "Estados de la comprobación de disponibilidad". */
+sealed interface AvailabilityCheckUIModel {
+    /** Row 1. Initial state of every favorite. */
+    data object NotChecked : AvailabilityCheckUIModel
+    /** Row 2. The refresh icon becomes a progress indicator; taps are ignored. */
+    data object Checking : AvailabilityCheckUIModel
+    /** Row 3. */
+    data object Available : AvailabilityCheckUIModel
+    /** Rows 4 and 8 (row 8 when shelfMarks is empty; no state of its own). */
+    data object Unavailable : AvailabilityCheckUIModel
+    /** Rows 5 and 6. */
+    data class Failed(val error: ErrorUIModel) : AvailabilityCheckUIModel
+    /** Row 7. No refresh icon; "Quitar de favoritos" button. */
+    data object NotInCatalog : AvailabilityCheckUIModel
+}
+
+sealed interface FavoritesUIState {
+    /** Design state 2 (skeleton) until the first value of the Flow. */
+    data object Loading : FavoritesUIState
+    /** Design state 3. */
+    data object Empty : FavoritesUIState
+    /** Design state 1. Never empty; the count line is favorites.size. Most recent first. */
+    data class Content(val favorites: List<FavoriteUIModel>) : FavoritesUIState
+}
+```
+
+| Estado del diseño | `FavoritesUIState` |
+|-------------------|--------------------|
+| 1. Ideal | `Content` (cada tarjeta con su `check`) |
+| 2. Cargando | `Loading` |
+| 3. Vacío | `Empty` |
+| 4. Sin conexión | No es un estado de pantalla: `Failed(NoConnection)` en la tarjeta que se comprueba |
+| 5. Error al leer los datos guardados | No se modela: los fallos de la base de datos no son errores de negocio (`contracts.md`, sección 3b) |
+
+### 5c.2 UIEvent (`FavoritesUIEvent.kt`)
+
+```kotlin
+sealed interface FavoritesUIEvent {
+    /** Refresh icon of a card: check, check again or retry (one request per tap). */
+    data class CheckAvailability(val id: String) : FavoritesUIEvent
+    /** Heart of a card, or "Quitar de favoritos" (row 7). Instant, no confirmation. */
+    data class Remove(val id: String) : FavoritesUIEvent
+}
+```
+
+Callbacks de navegación: `onBookClick: (String) -> Unit` (tocar la tarjeta abre la
+ficha). Parámetro de la raíz de pestaña: `scrollToTopRequest: Int = 0`
+([navigation.md](navigation.md), sección 6.3; lo conecta el paso F11).
+
+### 5c.3 Mutation (`FavoritesMutation.kt`)
+
+```kotlin
+sealed interface FavoritesMutation {
+    data class FavoritesLoaded(val favorites: List<FavoriteModel>) : FavoritesMutation
+    data class CheckStarted(val id: BookId) : FavoritesMutation
+    data class CheckFinished(val id: BookId, val result: Outcome<Boolean, CatalogError>) : FavoritesMutation
+}
+```
+
+### 5c.4 UIMapper (`FavoritesUIMapper.kt`)
+
+```kotlin
+internal fun FavoriteModel.toUIModel(check: AvailabilityCheckUIModel): FavoriteUIModel
+internal fun List<ShelfMarkModel>.toGroupUIModels(): List<ShelfMarkGroupUIModel>
+internal fun Outcome<Boolean, CatalogError>.toCheckUIModel(): AvailabilityCheckUIModel
+```
+
+| Campo o entrada | Regla |
+|-----------------|-------|
+| `id` | `id.value` |
+| `title` | Sin cambios |
+| `authors`, `year` de `FavoriteModel` | Se guardan (ADR-033, opción A del 2026-12-09) pero no se usan: la tarjeta B3 no los muestra ni los lee TalkBack |
+| `shelfMarks` | Se agrupan los elementos con igual `callNumber` **e** igual `location` (`null` igual a `null`), en el orden de su primera aparición; `copies` = número de elementos del grupo. Lista vacía → lista vacía |
+| `Success(true)` | `Available` |
+| `Success(false)` | `Unavailable` |
+| `Failure(NotFound)` | `NotInCatalog` |
+| `Failure(Network)` / `Failure(Source)` | `Failed(error.toUIModel())` (`NoConnection` / `ServiceUnavailable`) |
+
+### 5c.5 Reducer (`FavoritesReducer.kt`)
+
+| Mutation | Estado de partida | Estado resultante |
+|----------|-------------------|-------------------|
+| `FavoritesLoaded(list)` | Cualquiera | `Empty` si `list` está vacía; si no, `Content(list.map { it.toUIModel(check = <check anterior del mismo id en Content> ?: NotChecked) })` en el orden recibido. Los resultados de los favoritos que ya no están se descartan |
+| `CheckStarted(id)` | `Content` con ese id | Su `check` pasa a `Checking` |
+| `CheckFinished(id, result)` | `Content` con ese id | Su `check` pasa a `result.toCheckUIModel()` |
+| `CheckStarted` / `CheckFinished` | Cualquier otro (el favorito se quitó mientras se comprobaba) | Sin cambios |
+
+Respuesta a la pregunta 4 del designer: el orden entre `CheckFinished` y la nueva emisión
+del `Flow` (con las signaturas actualizadas por `checkAvailability`) **no está
+garantizado**: Room avisa del cambio de tablas de forma asíncrona. Da igual para el
+resultado final: el reducer conserva el `check` por id en cada emisión y la fila 8 ("sin
+ejemplares") sale de `shelfMarks` vacía, sin estado propio. Como mucho, durante un
+instante se ve "No disponible" con las signaturas antiguas hasta que llega la emisión.
+
+### 5c.6 ViewModel (`FavoritesViewModel.kt`)
+
+```kotlin
+@HiltViewModel
+class FavoritesViewModel @Inject constructor(
+    observeFavorites: ObserveFavoritesUseCase,
+    private val checkFavoriteAvailability: CheckFavoriteAvailabilityUseCase,
+    private val removeFavorite: RemoveFavoriteUseCase,
+) : MviViewModel<FavoritesUIState, FavoritesUIEvent, FavoritesMutation>(FavoritesUIState.Loading, ::reduce)
+```
+
+- `init`: recoge `observeFavorites()` en `viewModelScope` y emite `FavoritesLoaded` con
+  cada valor. **Ninguna petición al crearse** (ADR-033).
+
+| Evento | Procede si | Acción |
+|--------|-----------|--------|
+| `CheckAvailability(id)` | `Content` contiene `id` y su `check` no es `Checking` ni `NotInCatalog` | `CheckStarted`; en una corrutina propia, `checkFavoriteAvailability(BookId(id))` y `CheckFinished` con el resultado |
+| `Remove(id)` | `Content` contiene `id` | `removeFavorite(BookId(id))`; la tarjeta desaparece cuando el `Flow` emite |
+
+- Cada comprobación es independiente: varias tarjetas a la vez; una segunda pulsación
+  sobre la misma mientras está en `Checking` se ignora (ADR-033). Quitar un favorito no
+  cancela su comprobación; el resultado se ignora en el reducer.
+- Los resultados viven mientras vive el ViewModel: cambio de pestaña, ficha y vuelta, y
+  rotación (con ADR-036, el ViewModel de la pestaña inactiva sigue vivo); se pierden al
+  cerrar la app o tras el cierre del proceso (ADR-033, 3a).
+
+### 5c.7 Notas para la pantalla (paso F7)
+
+- **Esqueleto (pregunta 6 del designer):** sí hay un instante observable: el `Flow` de
+  Room ejecuta la consulta fuera del hilo principal y su primer valor llega después de la
+  primera composición (supuesto razonable sobre Room 3, no medido; la primera vez incluye
+  abrir la base de datos). Se mantiene el estado 2 del diseño con el esqueleto y el
+  anuncio "Cargando favoritos…". Sin temporizadores para retrasarlo u ocultarlo
+  (`conventions.md`, Capa de UI). Si en el dispositivo se ve un parpadeo molesto, se
+  vuelve a plantear al designer.
+- `LazyListState` con `rememberLazyListState()` dentro de la rama `Content`; cada tarjeta
+  con `key = { it.id }` (`conventions.md`, Navegación).
+- `scrollToTopRequest`: reacciona solo a cambios posteriores a la entrada en la
+  composición y lleva la lista al elemento 0 ([navigation.md](navigation.md), 6.3).
+- Recuento "N favoritos" / "1 favorito" con `pluralStringResource`.
+- **Ejemplares (tarjeta B3):** por cada `ShelfMarkGroupUIModel`, dos líneas, con 2 dp
+  entre ellas y 8 dp entre grupos, sin divisores:
+  - "Signatura: {signatura}": "Signatura:" en 14 sp `onSurfaceVariant` y el valor en
+    18 sp, peso medio, sin partirse (los espacios de la signatura se sustituyen por
+    espacios no separables, U+00A0, al componer el texto en la UI).
+  - "Sala: {sala}": "Sala:" en 14 sp `onSurfaceVariant` y el valor en 14 sp `onSurface`,
+    sin paréntesis; con `copies >= 2` se añade al final " · {n} ejemplares"
+    (`pluralStringResource`).
+  - Si falta la signatura o la sala, su línea es "Signatura no indicada" / "Sala no
+    indicada" en cursiva y `onSurfaceVariant`, sin los dos puntos.
+  - Lista vacía: "Sin ejemplares en la Biblioteca González Garcés" con el icono de
+    bloqueo en tono neutro (como hoy en la ficha).
+  - TalkBack: "Signatura {signatura}. Sala {sala}." (sin los dos puntos; sin autor ni
+    año). Textos y tamaños exactos: [favoritos.md](../design/screens/favoritos.md),
+    tarjeta B3 y "Textos".
+- Tarjeta: tocar el cuerpo llama a `onBookClick(id)`; el corazón y el icono de actualizar
+  son elementos propios con foco (orden: cuerpo, actualizar, quitar). En `Checking`, el
+  icono se sustituye en su hueco de 48 dp por un indicador circular de 24 dp sin acción.
+  En `Failed`, el icono de actualizar va en color `error`. En `NotInCatalog`, sin icono de
+  actualizar y con el botón de texto "Quitar de favoritos".
+- **Accesibilidad al quitar y al terminar una comprobación** (pregunta 2 del designer):
+  es lógica de UI, compatible con ADR-004 (no entra en el `UIState` ni hay evento de
+  confirmación). El anuncio "Quitado de favoritos" y el del resultado se hacen con
+  semántica de región activa (`liveRegion`, `Polite`; errores `Assertive`), no con
+  `View.announceForAccessibility`, que AOSP marca como obsoleta (versión exacta no
+  verificada). Mover el foco a la tarjeta siguiente (o a la anterior, o al título) se
+  hace en la pantalla recordando el índice de la tarjeta quitada y pidiendo el foco
+  cuando la lista cambia. Mecanismo y textos hablados a criterio del developer
+  (decisiones Minor).
+
 ## 6. D2: `BookId` y la inyección asistida (decidido)
 
 ADR-015 pasa el identificador al ViewModel de la ficha con la inyección asistida de
@@ -603,6 +946,60 @@ Comprobación manual del usuario en el dispositivo (la anota en la revisión del
 
 Si en 2 a 6 se sigue viendo la reducción, el paso no está hecho.
 
+### 7.3 Favoritos (bloque `feature/favorites`)
+
+Bloque nuevo (ADR-026), rama `feature/favorites`. Origen: diseño de Favoritos con la
+tarjeta B3 y cambios en la ficha y la búsqueda (Approved, 2026-12-09); ADR-033, ADR-034,
+ADR-035 y ADR-036 (Accepted). Contratos: `contracts.md`, secciones 3, 3b, 4b y 5. Modelos:
+secciones 3, 5b y 5c de este documento. Navegación: [navigation.md](navigation.md),
+sección 6. Aprobado por el usuario el 2026-12-09 ("Recomendaciones, pásaselo al
+architect").
+
+**Requisitos antes de empezar el bloque:**
+- Ninguna decisión pendiente. `FavoriteModel` sigue guardando autores y año (opción A,
+  palabras del usuario: "A, y haz tú el commit de los documentos", 2026-12-09): F1, F3 y
+  F4 se hacen tal como están, y el mapper de la tarjeta B3 los ignora (5c.4).
+- Sin HTML nuevo del OPAC: el bloque no tiene paso de parser (los parsers no cambian).
+  `NotFound` se prueba con respuestas 3xx simuladas, como ADR-030.
+
+**Orden.** De la capa más baja a la más alta (ADR-021). La navegación con pestañas va la
+última porque su entrada necesita `FavoritesScreen` (F7). La ficha
+(F8 a F10) va después de Favoritos porque comparte sus iconos (F7). Los iconos no son un
+paso propio: un recurso sin usar haría fallar `./gradlew lint` (`UnusedResources` es un
+aviso de Lint activado por defecto y ADR-020 trata los avisos como errores; no
+comprobado en este proyecto), así que cada icono entra en el paso que lo usa, con su
+comentario de origen y su entrada en `THIRD_PARTY_NOTICES.md` en el mismo commit
+(`conventions.md`, "Recursos gráficos (iconos)").
+
+| Paso | Contenido | Tests |
+|------|-----------|-------|
+| F1. Dominio de favoritos y `NotFound` | `:domain`: `CatalogError.NotFound` (con su KDoc de `contracts.md`); `FavoriteModel`, `ShelfMarkModel`; `FavoritesRepository`; `ObserveFavoritesUseCase`, `ObserveIsFavoriteUseCase`, `AddFavoriteUseCase`, `RemoveFavoriteUseCase`, `CheckFavoriteAvailabilityUseCase` (`contracts.md`, 3b). `testFixtures`: `FakeFavoritesRepository` (`MutableStateFlow`, resultado de `checkAvailability` configurable, registro de llamadas) y `aFavoriteModel()`. En `:presentation`, **solo** la fila `NotFound → ServiceUnavailable` de `common/ErrorUIMapper.kt` (sección 3), para que el `when` exhaustivo compile; nada más de `:presentation` | Cada caso de uso con el fake (reenvío y emisiones del `Flow`); fila `NotFound` del mapper |
+| F2. `NotFound` en la fuente remota | `:data`: `NotFoundException` `internal` en `data.datasource.remote`. En `getBookDetail`, un 3xx cuyo `Location`, resuelto contra la URL pedida, tiene la ruta `/cgi-bin/koha/errors/404.pl` lanza `NotFoundException`; cualquier otro 3xx o no 2xx sigue siendo `SourceException` (ADR-030, ADR-033). En `search`, si la ficha del único resultado lanza `NotFoundException`, se convierte en `SourceException` (`searchBooks` nunca devuelve `NotFound`). `outcomeOf` traduce `NotFoundException` → `CatalogError.NotFound` (función compartida, sección 4 de `contracts.md`) | Fuente: 3xx a `errors/404.pl` con `Location` absoluto y relativo (→ `NotFoundException`); 3xx a otra ruta y sin `Location` (→ `SourceException`); búsqueda con un único resultado cuya ficha redirige a `errors/404.pl` (→ `SourceException`). Repositorio: `getBookDetail` → `Failure(NotFound)`. Sin peticiones reales |
+| F3. Persistencia local (Room 3) | `:data`, según ADR-034 y `contracts.md` 4b: versiones en `libs.versions.toml` (`room3-runtime` y `room3-compiler` 3.0.3; plugin `androidx.room3` 3.0.3; `androidx.sqlite:sqlite-framework` 2.7.1 solo si no llega como transitiva, y se anota en el informe); `ksp` con `room3-compiler`; `schemaDirectory("$projectDir/schemas")`. En `data.datasource.local`: entidades de las tres tablas, relación `FavoriteWithShelfMarks` (con autores), DAO, base de datos (versión 1, esquema exportado), `FavoritesLocalDataSource` y su implementación. En el `@Module`: `@Provides @Singleton` de la base de datos (`Room.databaseBuilder` con `@ApplicationContext` y `setDriver(AndroidSQLiteDriver())`), `@Provides` del DAO y `@Binds` de la fuente local. Conversiones puras `internal`: `BookDetailModel` → entidad (ejemplares → signatura y sala, mismo orden) y entidad → `FavoriteModel` (ADR-022). JSON del esquema subido | Conversiones (orden de autores y de signaturas, nulos, lista vacía). El DAO sin tests (ADR-034) |
+| F4. Repositorios | `DefaultFavoritesRepository` y su `@Binds` (`contracts.md` 4b). `DefaultCatalogRepository` recibe `FavoritesLocalDataSource` y, tras cargar con éxito una ficha, llama a `replaceShelfMarksIfFavorite` con sus ejemplares de la González Garcés (sin petición extra); `searchBooks` no toca la fuente local. `FakeFavoritesLocalDataSource` en `:data/src/test` | Los de `contracts.md`, 4b ("Tests"): añadir, quitar, comprobar (disponible, no disponible, sin ejemplares, `Network`, `Source`, `NotFound`), signaturas solo si sigue siendo favorito; `getBookDetail` actualiza las signaturas de un favorito y no crea uno nuevo; `searchBooks` no llama a la fuente local. Los tests existentes de `DefaultCatalogRepository` se adaptan al constructor nuevo |
+| F5. Estado de Favoritos | `FavoriteUIModel`, `ShelfMarkGroupUIModel`, `AvailabilityCheckUIModel`, `FavoritesUIState`, `FavoritesUIEvent`, `FavoritesMutation`, `FavoritesUIMapper`, `reduce` (sección 5c) | Mapper (una prueba por fila de 5c.4, incluida la agrupación: iguales, distintos, nulos, no consecutivos); reducer (una prueba por fila de 5c.5, incluidos conservar el `check` al volver a emitir, descartar el de un favorito quitado e ignorar `CheckFinished` de un id ausente) |
+| F6. ViewModel de Favoritos | `FavoritesViewModel` (5c.6) | `Loading` inicial; emisión vacía → `Empty`; con datos → `Content`; **ninguna** llamada a `checkAvailability` al crearse; comprobar → `Checking` y resultado; segunda pulsación en `Checking` ignorada; dos tarjetas a la vez; `NotFound` → `NotInCatalog` y sin nueva comprobación; quitar llama al caso de uso y la tarjeta desaparece al emitir el fake; quitar durante una comprobación no la resucita |
+| F7. Pantalla de Favoritos | `FavoritesScreen` (con y sin estado) según [favoritos.md](../design/screens/favoritos.md): barra superior "Favoritos", recuento, tarjetas B3 (título y ejemplares en dos líneas, sin autor ni año; 5c.7), estados de comprobación, vacío, esqueleto y accesibilidad (5c.7); parámetro `scrollToTopRequest: Int = 0`. Cadenas en `strings.xml` (sección "Textos" del diseño, sin las de las pestañas). Iconos nuevos, usados en esta pantalla: `ic_favorite`, `ic_favorite_border`, `ic_help_outline`, `ic_info`, `ic_refresh` (Material Icons, estilo Filled `materialicons/24px.svg`; ninguno tiene arcos, verificado 2026-12-09), cada uno con su comentario de origen y licencia y su entrada en `THIRD_PARTY_NOTICES.md` en el mismo commit. Sin conectar a la navegación | Ninguno (UI) |
+| F8. Estado de la ficha | `DetailUIState` y `DetailLoadUIState`, `DetailUIEvent` (`AddFavorite`, `RemoveFavorite`), `DetailMutation.FavoriteChanged`, filas nuevas del reducer (5b.1 a 5b.4). Adaptación **mecánica** de `DetailViewModel` y `DetailScreen` a la forma nueva del estado (`state.load`), sin comportamiento nuevo: los eventos nuevos se ignoran en el ViewModel y `NotFound` se muestra por ahora como el error del servicio (hasta F10) | Reducer: una prueba por fila de 5b.4 (incluido que `FavoriteChanged` no toca `load` y que `LoadStarted` no toca `isFavorite`). Los tests existentes del reducer y del ViewModel se adaptan a la forma nueva |
+| F9. ViewModel de la ficha | `DetailViewModel` con los casos de uso de favoritos, el campo privado `loadedBook` (decidido, 5b.5) y la tabla de 5b.5 | Recoge `observeIsFavorite` desde el principio (también en `Loading` y con `NotFound`); `AddFavorite` solo con `Content` y no favorito, y pasa el `BookDetailModel` cargado sin pedir nada más; `RemoveFavorite` en `Content` y en `NotFound`; eventos ignorados fuera de esas condiciones; `Failed(NotFound)` → `load = NotFound` |
+| F10. Pantalla de la ficha | Corazón en `DetailTopBar` y estado 9 con su botón (5b.6), según [ficha.md](../design/screens/ficha.md). Cadenas nuevas de la ficha. Usa los iconos de F7 (ningún icono nuevo) | Ninguno (UI) |
+| F11. Navegación con pestañas (ADR-036) | [navigation.md](navigation.md), sección 6: clave `Favorites`, `TopLevelTab`, `TopLevelScaffold` con la barra, `AppNavigation` con dos pilas, `onBookClick` de las dos raíces, atrás y reselección; en `SearchScreen`, el indicador `rememberSaveable` del teclado y el parámetro `scrollToTopRequest` (lleva la lista de resultados al principio). Cadenas de las pestañas ("Búsqueda", "Favoritos"). Ningún icono nuevo | Ninguno (UI). Comprobación manual del usuario (tabla debajo) |
+
+Comprobación manual del paso F11 (la anota el usuario en la revisión del bloque):
+
+| # | Acción | Resultado esperado |
+|---|--------|--------------------|
+| 1 | Abrir la app | Pestaña Búsqueda, barra inferior visible, teclado abierto |
+| 2 | Buscar, desplazar la lista, ir a Favoritos y volver con la barra | La lista, el total, la posición y el texto siguen igual; el teclado **no** se abre |
+| 3 | En Favoritos, comprobar la disponibilidad de una tarjeta, ir a Búsqueda y volver | El resultado de la comprobación sigue ahí |
+| 4 | Abrir una ficha desde Búsqueda y desde Favoritos; volver con la flecha, con el gesto y con el botón | Sin barra en la ficha; vuelve a la pestaña de origen con su estado; mismo fundido que hoy |
+| 5 | En la raíz de Favoritos, atrás (gesto y botón) | Va a Búsqueda con su estado; desde ahí, tocar Favoritos conserva sus resultados |
+| 6 | En la raíz de Búsqueda, atrás | Sale de la app |
+| 7 | Tocar la pestaña activa con la lista desplazada (en las dos) | La lista vuelve al principio. Volver a la pestaña o rotar **no** la mueve |
+| 8 | Rotar en cada pestaña y en una ficha abierta desde Favoritos | Todo se conserva |
+| 9 | Con el teclado abierto en Búsqueda | El teclado tapa la barra; el contenido no queda con hueco doble encima del teclado ni encima de la barra |
+| 10 | Cambiar de pestaña varias veces | Fundido sin movimiento propio. Anotar si la barra parpadea o se atenúa a mitad del fundido (punto 2 de ADR-036) |
+
 ## 8. Registro del debate
 
 - 2026-12-07: el architect redacta el borrador a partir de los diseños aprobados y de las
@@ -663,6 +1060,27 @@ Si en 2 a 6 se sigue viendo la reducción, el paso no está hecho.
   `filledIconButtonColors` sin `containerColor` toma el color de contenido del contexto
   (`onBackground`), no `onPrimary`. Sin cambios en `UIState`, `UIEvent`, `Mutation`,
   `UIModel` ni en el tema.
+- 2026-12-09, bloque de favoritos (Proposed, pendiente de aprobación del usuario): el
+  architect redacta las secciones 5b (ficha con favorito y `NotFound`), 5c (pantalla de
+  Favoritos) y 7.3 (pasos F1 a F11), y la fila `NotFound` de la sección 3, a partir del
+  diseño aprobado ("Confirmo la recomendada, apruebo el diseño") y de ADR-033 a 035;
+  F11 depende de ADR-036 (Proposed). `DetailUIState` deja de ser sellado en la raíz para
+  llevar `isFavorite` junto a la carga. Pendiente del usuario: `loadedBook` (5b.5).
+  Decisiones Minor del architect: escrituras de la ficha con `NonCancellable`;
+  agrupación de signaturas iguales en el orden de primera aparición; `NotFound` →
+  `ServiceUnavailable` en el mapper común; iconos dentro de los pasos que los usan; la
+  navegación con pestañas como último paso del bloque.
+- 2026-12-09: el usuario acepta las tres recomendaciones ("Recomendaciones, pásaselo al
+  architect"): ADR-036 Accepted (A + P2), `loadedBook` como campo privado (5b.5) y
+  secciones 3, 5b, 5c y 7.3 aprobadas tal cual. Mismo día, tarjeta B3 aprobada en el
+  diseño ("Apruebo B3, actualiza el spec. No va a haber ejemplares con el mismo título.
+  Actualiza tú las specs"): `FavoriteUIModel` pierde `firstAuthor`, `hasMoreAuthors` y
+  `year`; 5c.7 recoge las dos líneas por ejemplar. Los pasos F1 a F11 no cambian de
+  número ni de orden; F5 y F7 se ajustan a B3. Pendiente del usuario: si `FavoriteModel`
+  sigue guardando autores y año.
+- 2026-12-09: `FavoriteModel` sigue guardando autores y año (opción A); palabras del
+  usuario: "A, y haz tú el commit de los documentos". Sin ADR ni cambios de contrato; F1
+  desbloqueado. No queda ninguna decisión pendiente en el bloque.
 
 ## Fuentes
 
@@ -674,4 +1092,7 @@ Si en 2 a 6 se sigue viendo la reducción, el paso no está hecho.
 | https://developer.android.com/reference/kotlin/androidx/compose/foundation/text/selection/SelectionContainer.composable | Comportamiento indefinido con listas perezosas dentro de `SelectionContainer` para elementos no compuestos | 2026-12-07 |
 | https://slack-chats.kotlinlang.org/t/12904057 y https://slack-chats.kotlinlang.org/t/496510 (comunidad, no oficial) | Dagger no admite inyectar clases `value` | 2026-12-07 |
 | Código de `material3` en androidx-main (`Ripple.kt`, `tokens/StateLayerTokens.kt`, `IconButton.kt`; android.googlesource.com) | El ripple sin color propio usa `LocalContentColor`; opacidad de pulsado `StateLayerTokens.PressedOpacity = 0.1f`; `FilledIconButton` pasa `colors.contentColor(enabled)` a su `Surface`. No verificado en el código: que `Surface` publique ese color en `LocalContentColor` y use `ripple()` (comportamiento conocido de Material 3, supuesto); se comprueba en el dispositivo (paso 12 de 7.1, prueba 3). Rama `androidx-main`, no la etiqueta exacta del BOM `2026.12.00` | 2026-12-09 |
+| https://raw.githubusercontent.com/google/material-design-icons/master/src/action/favorite/materialicons/24px.svg, `action/favorite_border`, `action/help_outline`, `action/info` y `navigation/refresh` (mismo patrón de ruta) | Trazados de los cinco iconos nuevos de F7; ninguno usa comandos de arco (`A`/`a`) | 2026-12-09 |
+| https://gitlab.e.foundation/e/os/android_frameworks_base/-/commit/6f6a513b4d896394d938753587f52ca88cf88680 (réplica de AOSP de un tercero, no oficial) | `View#announceForAccessibility` y `TYPE_ANNOUNCEMENT` marcados como obsoletos; alternativa: regiones activas. Versión de Android no verificada | 2026-12-09 |
+| https://developer.android.com/guide/navigation/navigation-3/recipes/multiple-backstacks | El estado de la pestaña inactiva se conserva (sección 5c.6, con ADR-036) | 2026-12-09 |
 | Código de `material3` en androidx-main (`IconButton.kt` / `IconButtonDefaults`, `ColorScheme.kt`, `ContentColor.kt`, `Scaffold.kt`; android.googlesource.com) | `filledIconButtonColors(containerColor = Color.Unspecified, contentColor = contentColorFor(containerColor), ...)` aplicado con `copy` sobre los colores por defecto; `ColorScheme.contentColorFor` devuelve `Color.Unspecified` si el fondo no es un rol y el `contentColorFor` componible lo sustituye por `LocalContentColor.current`; `LocalContentColor` vale `Color.Black` por defecto; `Scaffold` usa `background` y `contentColorFor(background)` en su `Surface`. Rama `androidx-main`, no la etiqueta exacta del BOM `2026.12.00` (supuesto: mismo comportamiento) | 2026-12-09 |

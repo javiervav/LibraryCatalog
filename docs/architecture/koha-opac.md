@@ -168,6 +168,10 @@ Fuente: `opac/opac-detail.pl` de Koha, rama 18.11.x.
   `/cgi-bin/koha/errors/404.pl`.
 - Registro suprimido (preferencia `OpacSuppression`): redirige a
   `/cgi-bin/koha/opac-blocked.pl` o a `errors/404.pl`, según `OpacSuppressionRedirect`.
+- Cómo lo trata la app: la redirección a `errors/404.pl` es "ya no está en el catálogo"
+  (`CatalogError.NotFound`, [ADR-033](adr/ADR-033-datos-de-favoritos-y-peticiones.md));
+  cualquier otra, error de la fuente (ADR-030). Supuesto: un registro suprimido que
+  redirige a `errors/404.pl` también se muestra como "ya no está en el catálogo".
 
 ### Datos bibliográficos (verificado)
 Están en una línea HTML generada por XSLT:

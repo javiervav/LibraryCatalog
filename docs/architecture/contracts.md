@@ -1,6 +1,6 @@
 # Contratos de dominio y de datos
 
-Derived from: [ADR-001](adr/ADR-001-fuente-de-datos-catalogo.md), [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-005](adr/ADR-005-cliente-http-y-parseo-html.md), [ADR-007](adr/ADR-007-politica-de-red.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-009](adr/ADR-009-anotaciones-inyeccion-en-domain.md), [ADR-010](adr/ADR-010-data-como-libreria-android.md), [ADR-011](adr/ADR-011-modelo-de-errores.md), [ADR-014](adr/ADR-014-paginacion-de-resultados.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md), [ADR-022](adr/ADR-022-modelos-de-ui-propios.md), [ADR-023](adr/ADR-023-timeouts-por-defecto.md), [ADR-028](adr/ADR-028-paquete-raiz-de-app.md), [ADR-030](adr/ADR-030-busqueda-con-un-unico-resultado.md); [ADR-032](adr/ADR-032-busqueda-por-palabra-clave.md)
+Derived from: [ADR-001](adr/ADR-001-fuente-de-datos-catalogo.md), [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-005](adr/ADR-005-cliente-http-y-parseo-html.md), [ADR-007](adr/ADR-007-politica-de-red.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-009](adr/ADR-009-anotaciones-inyeccion-en-domain.md), [ADR-010](adr/ADR-010-data-como-libreria-android.md), [ADR-011](adr/ADR-011-modelo-de-errores.md), [ADR-014](adr/ADR-014-paginacion-de-resultados.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md), [ADR-022](adr/ADR-022-modelos-de-ui-propios.md), [ADR-023](adr/ADR-023-timeouts-por-defecto.md), [ADR-028](adr/ADR-028-paquete-raiz-de-app.md), [ADR-030](adr/ADR-030-busqueda-con-un-unico-resultado.md); [ADR-032](adr/ADR-032-busqueda-por-palabra-clave.md); [ADR-033](adr/ADR-033-datos-de-favoritos-y-peticiones.md), [ADR-034](adr/ADR-034-persistencia-local-room-3.md), [ADR-035](adr/ADR-035-fuente-unica-de-verdad-de-favoritos.md)
 
 > **Estado: Vigente.** Aprobado por el usuario el 2026-12-06; `BookId` cambiado a
 > `data class` con aprobación del usuario el 2026-12-07; nombres de modelos y
@@ -31,14 +31,16 @@ necesiten.
 ```
 :domain  domain.common              Outcome
          domain.model               BookId, BookSummaryModel, SearchPageModel, BookDetailModel,
-                                    BookCopyModel, CopyStatusModel
+                                    BookCopyModel, CopyStatusModel, FavoriteModel, ShelfMarkModel
          domain.error               CatalogError
-         domain.repository          CatalogRepository
-         domain.usecase             SearchBooksUseCase, GetBookDetailUseCase
-:data    data.repository            DefaultCatalogRepository
+         domain.repository          CatalogRepository, FavoritesRepository
+         domain.usecase             SearchBooksUseCase, GetBookDetailUseCase, casos de uso de
+                                    favoritos (sección 3b)
+:data    data.repository            DefaultCatalogRepository, DefaultFavoritesRepository
          data.datasource.remote     CatalogRemoteDataSource y su implementación, parsers,
-                                    SourceException
-         data.datasource.local      (vacío en la v1)
+                                    SourceException, NotFoundException
+         data.datasource.local      Room 3: base de datos, DAO, entidades,
+                                    FavoritesLocalDataSource y su implementación (sección 4b)
          data.model                 DTO (SearchPageDto, SearchResultDto, BookDetailDto, ItemDto)
                                     y sus conversiones toModel() (ADR-022)
          data.network               infraestructura de OkHttp común a todas las fuentes
@@ -86,8 +88,15 @@ sealed interface CatalogError {
     data object Network : CatalogError
     /** HTTP not 2xx or unexpected HTML (ADR-001/ADR-005). Shown as "fallo del servicio". */
     data object Source : CatalogError
+    /** The record no longer exists: opac-detail.pl redirects to errors/404.pl (ADR-033). */
+    data object NotFound : CatalogError
 }
 ```
+
+- `NotFound` solo lo produce `getBookDetail` (ficha y "Comprobar disponibilidad" de
+  favoritos), nunca `searchBooks` (ADR-033). Qué ve el usuario: estado 9 de
+  `ficha.md` y fila 7 de la tabla de comprobación de `favoritos.md` (diseños Approved,
+  2026-12-09); modelos en `ui-models.md`, secciones 3, 5b y 5c.
 
 ### `BookId`
 Propósito: identificador de un registro del catálogo (el `biblionumber` de Koha).
@@ -224,6 +233,98 @@ class GetBookDetailUseCase @Inject constructor(
 
 - En la v1 solo reenvían al repositorio (coste aceptado en ADR-003).
 
+## 3b. Dominio de favoritos (`:domain`; ADR-033, ADR-035)
+
+Paquetes según la sección 1: modelos en `domain.model`, repositorio en
+`domain.repository`, casos de uso en `domain.usecase`. Los errores son los de
+`CatalogError` (sección 3): no hay un error propio de favoritos.
+
+### `FavoriteModel` y `ShelfMarkModel`
+Propósito: la copia guardada de un favorito (ADR-033): lo que se ve siempre, también sin
+conexión. **No** lleva disponibilidad ni fechas.
+
+```kotlin
+data class FavoriteModel(
+    val id: BookId,
+    val title: String,
+    val authors: List<String>,         // may be empty
+    val year: String?,
+    /** González Garcés copies as of the last detail load; may be empty. */
+    val shelfMarks: List<ShelfMarkModel>,
+)
+
+/** Where a copy is: call number and room, without status (ADR-033). */
+data class ShelfMarkModel(
+    val callNumber: String?,
+    val location: String?,
+)
+```
+
+- `shelfMarks` conserva el orden de `BookDetailModel.copies`. Cómo se muestran varias
+  signaturas iguales o ninguna lo decide el designer.
+
+### `FavoritesRepository`
+
+```kotlin
+interface FavoritesRepository {
+    /** Emits the full list again on every change. Most recently added first. */
+    fun observeFavorites(): Flow<List<FavoriteModel>>
+
+    fun observeIsFavorite(id: BookId): Flow<Boolean>
+
+    /** Saves a copy of a loaded detail. Idempotent: if already saved, nothing changes. */
+    suspend fun addFavorite(book: BookDetailModel)
+
+    /** Idempotent: removing a missing favorite does nothing. */
+    suspend fun removeFavorite(id: BookId)
+
+    /**
+     * One request to opac-detail.pl (ADR-033). Main-safe.
+     * Success: true if any González Garcés copy is available ("copy is available" rule,
+     * section 4); false otherwise, also with no copies. Updates the stored shelf marks
+     * if the book is still a favorite.
+     * Failure: Network, Source or NotFound; the stored copy does not change.
+     */
+    suspend fun checkAvailability(id: BookId): Outcome<Boolean, CatalogError>
+}
+```
+
+- Orden de la lista: **el último añadido primero**, confirmado por el diseño aprobado
+  (`favoritos.md`, "Orden de la lista", 2026-12-09); cambiarlo es una línea en la
+  consulta.
+- Ninguna operación local devuelve `Outcome`: los fallos de la base de datos no son
+  errores de negocio (ADR-011) y se propagan como cualquier excepción inesperada.
+
+### Casos de uso (ADR-003, ADR-009, ADR-035)
+
+```kotlin
+class ObserveFavoritesUseCase @Inject constructor(private val repository: FavoritesRepository) {
+    operator fun invoke(): Flow<List<FavoriteModel>>
+}
+
+class ObserveIsFavoriteUseCase @Inject constructor(private val repository: FavoritesRepository) {
+    operator fun invoke(id: BookId): Flow<Boolean>
+}
+
+class AddFavoriteUseCase @Inject constructor(private val repository: FavoritesRepository) {
+    suspend operator fun invoke(book: BookDetailModel)
+}
+
+class RemoveFavoriteUseCase @Inject constructor(private val repository: FavoritesRepository) {
+    suspend operator fun invoke(id: BookId)
+}
+
+class CheckFavoriteAvailabilityUseCase @Inject constructor(private val repository: FavoritesRepository) {
+    suspend operator fun invoke(id: BookId): Outcome<Boolean, CatalogError>
+}
+```
+
+- Solo reenvían al repositorio (coste aceptado en ADR-003 y ADR-035).
+- Añadir y quitar son operaciones separadas e idempotentes, no un "alternar": dos
+  pulsaciones seguidas no se anulan por carrera (ADR-035).
+- `AddFavoriteUseCase` recibe el `BookDetailModel` ya cargado: añadir no hace ninguna
+  petición (ADR-033).
+
 ## 4. Datos del catálogo (`:data`, internos; paquetes según la sección 1)
 
 Todo lo de esta sección es `internal` y no sale de `:data`, salvo `AppInfo`.
@@ -283,12 +384,26 @@ internal interface CatalogRemoteDataSource {
      */
     suspend fun search(query: String, offset: Int): SearchPageDto
 
-    /** Throws IOException or SourceException (any 3xx included). */
+    /**
+     * Throws IOException, NotFoundException (3xx to /cgi-bin/koha/errors/404.pl,
+     * ADR-033) or SourceException (any other 3xx included).
+     */
     suspend fun getBookDetail(biblionumber: String): BookDetailDto
 }
 
 internal class SourceException(message: String, cause: Throwable? = null) : Exception(message, cause)
+
+/** The OPAC redirected the detail request to errors/404.pl (ADR-033). */
+internal class NotFoundException(message: String) : Exception(message)
 ```
+
+- **Registro inexistente (ADR-033).** Si `getBookDetail` recibe un 3xx cuyo `Location`,
+  resuelto contra la URL pedida, tiene la ruta `/cgi-bin/koha/errors/404.pl`, lanza
+  `NotFoundException`. Cualquier otro 3xx sigue siendo `SourceException` (ADR-030),
+  incluido `opac-blocked.pl`. En `search`, la ficha pedida tras la redirección de un
+  único resultado (ADR-030) no convierte nada: si esa ficha da `NotFoundException`, la
+  búsqueda la trata como `SourceException`, porque `searchBooks` nunca devuelve
+  `NotFound`.
 
 - Construye las URL de `opac-search.pl` (`idx`, `q`, `branch_group_limit=branch:BC`,
   `offset`) y `opac-detail.pl` (`biblionumber`). El parámetro `language=es-ES` lo añade el
@@ -298,7 +413,9 @@ internal class SourceException(message: String, cause: Throwable? = null) : Exce
   ni se omite el parámetro. El HTML de respuesta es el mismo (código de
   Koha 18.11, `koha-opac.md`, sección 4), así que `parseSearchResults` no cambia.
 - El `OkHttpClient` no sigue redirecciones (ADR-030). Respuesta no 2xx, incluida
-  cualquier 3xx: `SourceException`, con una única excepción en `search`:
+  cualquier 3xx: `SourceException`, con dos excepciones: la redirección a
+  `errors/404.pl` en `getBookDetail` (`NotFoundException`, ADR-033, más abajo) y esta
+  de `search`:
 - **Búsqueda con un único resultado (ADR-030).** Koha responde 3xx hacia
   `opac-detail.pl` (`koha-opac.md`, sección 4). Si `search` recibe un 3xx cuyo
   `Location`, resuelto contra la URL pedida (`response.request.url.resolve(...)`), tiene
@@ -385,7 +502,8 @@ internal class DefaultCatalogRepository @Inject constructor(
 
 - Convierte excepciones en `Outcome` con una función auxiliar `internal` (ADR-011):
   `CancellationException` se relanza; `IOException` → `CatalogError.Network`;
-  `SourceException` → `CatalogError.Source`.
+  `SourceException` → `CatalogError.Source`; `NotFoundException` →
+  `CatalogError.NotFound` (solo en `getBookDetail`, ADR-033).
 - Calcula `offset = page * 20` (tamaño de página del OPAC).
 - Filtra los ejemplares de la Biblioteca González Garcés y convierte DTO en modelos de
   dominio (normalización del año, estado de cada ejemplar) con las funciones de
@@ -454,6 +572,89 @@ internal fun BookDetailDto.toSearchResultDto(): SearchResultDto
 - Cada una tiene su test en `:data/src/test`. Si una regla necesita datos externos al
   DTO (por ejemplo, el nombre de la biblioteca objetivo), se pasan como parámetro.
 
+## 4b. Datos de favoritos (`:data`, internos; ADR-033, ADR-034, ADR-035)
+
+Todo `internal`. Room 3 solo en `data.datasource.local` y en el `@Module` (ADR-034).
+
+### Fuente local
+
+```kotlin
+// data.datasource.local
+internal interface FavoritesLocalDataSource {
+    /** Most recently added first. Emits again on every change. */
+    fun observeAll(): Flow<List<FavoriteWithShelfMarks>>
+    fun observeIsFavorite(biblionumber: String): Flow<Boolean>
+    /** Insert-or-ignore: an existing favorite keeps its data and its position. */
+    suspend fun insert(favorite: FavoriteWithShelfMarks)
+    suspend fun delete(biblionumber: String)
+    /** Replaces the shelf marks only if the favorite exists; otherwise does nothing. */
+    suspend fun replaceShelfMarksIfFavorite(biblionumber: String, shelfMarks: List<ShelfMarkEntity>)
+}
+```
+
+- Esquema (versión 1; nombres de tablas y columnas a criterio del developer):
+  - `favorites`: `biblionumber` (clave primaria), `title`, `year` (nulo) y un orden de
+    inserción que no cambia al actualizar (por ejemplo, una columna creciente asignada al
+    insertar). El insert-or-ignore no lo altera.
+  - `favorite_authors`: `biblionumber`, posición y nombre.
+  - `favorite_shelf_marks`: `biblionumber`, posición, `callNumber` (nulo) y `location`
+    (nulo).
+  - Las dos tablas hijas con clave foránea a `favorites` y borrado en cascada. Autores y
+    signaturas en tablas propias, no en una columna con separador ni en JSON (evita
+    `kotlinx-serialization-json`, que no está aprobada).
+  - `replaceShelfMarksIfFavorite` y `insert` son transacciones únicas.
+- `FavoriteWithShelfMarks` (entidad con sus relaciones) y `ShelfMarkEntity` viven en
+  `data.datasource.local` y no salen de `:data` (ADR-003). Nombres a criterio del
+  developer.
+
+### Repositorio
+
+```kotlin
+// data.repository
+internal class DefaultFavoritesRepository @Inject constructor(
+    private val local: FavoritesLocalDataSource,
+    private val remote: CatalogRemoteDataSource,
+) : FavoritesRepository
+```
+
+- `addFavorite(book)`: convierte `BookDetailModel` a entidad (`copies` →
+  `ShelfMarkEntity` con `callNumber` y `location`, mismo orden) y llama a `insert`.
+- `checkAvailability(id)`: `remote.getBookDetail(id.value)`; filtra los ejemplares de la
+  biblioteca objetivo y calcula la disponibilidad con las **reglas compartidas** de la
+  sección 4 (no las repite); llama a `replaceShelfMarksIfFavorite` (lista vacía si no
+  hay ejemplares) y devuelve `Success(disponible)`. Excepciones a `CatalogError` con la
+  misma función auxiliar que `DefaultCatalogRepository` (sección 4), incluida
+  `NotFoundException` → `NotFound`.
+- Conversiones entidad → dominio (`toModel()`, ADR-022) en `data.datasource.local` o
+  `data.model`, `internal` y puras, con su test.
+
+### Cambio en `DefaultCatalogRepository` (ADR-033, ADR-035)
+
+```kotlin
+internal class DefaultCatalogRepository @Inject constructor(
+    private val remote: CatalogRemoteDataSource,
+    private val favoritesLocal: FavoritesLocalDataSource,
+) : CatalogRepository
+```
+
+- Tras cargar con éxito una ficha, llama a `favoritesLocal.replaceShelfMarksIfFavorite`
+  con sus ejemplares de la González Garcés, sin petición extra. Si el libro no es
+  favorito, no cambia nada. `searchBooks` no toca la fuente local.
+
+### Inyección (ADR-008, ADR-034)
+- En el `@Module` de `:data`: `@Provides @Singleton` de la base de datos
+  (`Room.databaseBuilder` con `@ApplicationContext` y `setDriver(AndroidSQLiteDriver())`),
+  `@Provides` del DAO y `@Binds` de `FavoritesLocalDataSource` y `FavoritesRepository`.
+
+### Tests (ADR-012)
+- `:domain/src/testFixtures`: `FakeFavoritesRepository` (con `MutableStateFlow`,
+  resultado de `checkAvailability` configurable) y `aFavoriteModel()`.
+- `:data/src/test`: `FakeFavoritesLocalDataSource`; tests de `DefaultFavoritesRepository`
+  (añadir, quitar, comprobar con disponible, no disponible, sin ejemplares, `Network`,
+  `Source`, `NotFound`, y que las signaturas solo se actualizan si sigue siendo
+  favorito) y del cambio en `DefaultCatalogRepository`. El DAO no tiene tests unitarios
+  (ADR-034).
+
 ## 5. Casos límite
 
 | Caso | Resultado |
@@ -476,8 +677,15 @@ internal fun BookDetailDto.toSearchResultDto(): SearchResultDto
 | Ejemplar no disponible con `statusClass == "checkedout"` | `CheckedOut(dueDate)`; `dueDate = null` si falta o está en blanco (sección 4; provisional) |
 | Ejemplar no disponible con otra clase o sin clase | `Unavailable(statusLabel)`; si `statusLabel` falta o está en blanco, `Unavailable("No disponible")` (sección 4; provisional) |
 | Ficha sin ejemplares de la González Garcés | `copies` vacía; no es error |
-| Ficha que no existe | `Failure(CatalogError.Source)`: Koha 18.11 redirige a `errors/404.pl` (código verificado, ADR-030), y el cliente no sigue redirecciones |
+| Ficha que no existe | `Failure(CatalogError.NotFound)`: Koha 18.11 redirige a `errors/404.pl` (código verificado, ADR-030) y la fuente lo reconoce (ADR-033). Antes de ADR-033 era `Source` |
+| Búsqueda con un único resultado cuya ficha redirige a `errors/404.pl` | `Failure(CatalogError.Source)`: `searchBooks` nunca devuelve `NotFound` (ADR-033) |
 | Cancelación (nueva búsqueda, salir de la pantalla) | Se relanza `CancellationException`; no es error |
+| Añadir un favorito que ya existe | Nada cambia (ni datos ni posición) (ADR-035) |
+| Quitar un favorito que no existe | Nada cambia (ADR-035) |
+| Comprobar un favorito sin ejemplares de la González Garcés | `Success(false)`; las signaturas guardadas pasan a lista vacía (ADR-033) |
+| Comprobar un favorito que se quita mientras la petición está en curso | Devuelve el resultado; no lo vuelve a crear (`replaceShelfMarksIfFavorite`) |
+| Comprobar un favorito que ya no está en el catálogo | `Failure(CatalogError.NotFound)`; el favorito no se borra (ADR-033) |
+| Abrir la ficha de un favorito | Sus signaturas guardadas se sustituyen por las de la ficha, sin petición extra (ADR-033) |
 
 ## 6. Registro del debate
 
@@ -588,3 +796,25 @@ internal fun BookDetailDto.toSearchResultDto(): SearchResultDto
   recomendación, pásalo al architect" (regla) y "Aprobado "No disponible", relanza el
   paso 3" (texto de reserva). Provisional, como la regla "ejemplar disponible". Sin
   ADR: no cambia dependencias ni contratos de `:domain`.
+- 2026-12-09, ADR-033 (Accepted; palabras del usuario: "Sí, marca ADR-033 como
+  Accepted"): `CatalogError` gana `NotFound` para una ficha que redirige a
+  `errors/404.pl`; `NotFoundException` interna en `:data`. Solo lo produce
+  `getBookDetail`. **Pendiente:** (1) resuelto el mismo día, ver la entrada siguiente; (2) el
+  `when` exhaustivo sobre `CatalogError` en los mappers de `:presentation` deja de
+  compilar al añadir `NotFound`. Qué ve el usuario con `NotFound` en la ficha lo decide
+  el designer (`docs/open-questions.md`); el paso del developer que añade `NotFound`
+  se define en `ui-models.md` con el plan del bloque de favoritos.
+- 2026-12-09, ADR-034 y ADR-035 (Accepted; palabras del usuario: "Sí, marca ADR-034 como
+  Accepted" y "Sí, marca ADR-035 como Accepted"): secciones 3b (dominio de favoritos) y
+  4b (datos de favoritos) y casos límite de favoritos. Decisiones menores del architect,
+  reversibles con una línea: nombres `ShelfMarkModel` y `shelfMarks`; orden "el último
+  añadido primero" a falta de diseño; autores y signaturas en tablas propias.
+- 2026-12-09, diseño de Favoritos aprobado ("Confirmo la recomendada, apruebo el
+  diseño"): se actualizan dos notas, sin cambiar ninguna firma. El orden "el último
+  añadido primero" queda confirmado por el diseño. El pendiente (2) de la entrada de
+  ADR-033 se resuelve en `ui-models.md`: el mapper común trata `NotFound` en el paso F1
+  y la ficha lo muestra como estado propio (secciones 3 y 5b, 7.3; aprobadas por el
+  usuario el mismo día).
+- 2026-12-09, tarjeta B3 del diseño (sin autor ni año en Favoritos): `FavoriteModel`
+  **no cambia**: sigue con `authors` y `year` (ADR-033). Decidido por el usuario, opción
+  A: "A, y haz tú el commit de los documentos".

@@ -48,6 +48,14 @@
   .avail .icon { width: 20px; height: 20px; }
   .avail.ok { color: var(--ok); }
   .avail.no { color: var(--on-variant); }
+  /* Bottom navigation bar (added 2026-12-09 with Favoritos; see favoritos.html) */
+  .navbar { flex: none; height: 80px; background: #EBEFF5; display: flex; padding: 12px 8px 16px; }
+  .dark .navbar { background: #1C2025; }
+  .navbar .dest { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 12px; font-weight: 500; color: var(--on-variant); }
+  .navbar .pill { width: 64px; height: 32px; border-radius: 16px; display: grid; place-items: center; }
+  .navbar .dest.sel { color: var(--on-surface); }
+  .navbar .dest.sel .pill { background: #D7E3F8; color: #101C2B; }
+  .dark .navbar .dest.sel .pill { background: #3B4858; color: #D7E3F8; }
   .center { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 32px 48px; gap: 12px; }
   .center .big { width: 48px; height: 48px; color: var(--primary); }
   .center .big.err { color: var(--error); }
@@ -89,13 +97,15 @@
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-search" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></symbol>
+  <symbol id="i-fav" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></symbol>
+  <symbol id="i-fav-o" viewBox="0 0 24 24"><path d="M16.5 3c-1.74 0-3.41.81-4.5 2.09C10.91 3.81 9.24 3 7.5 3 4.42 3 2 5.42 2 8.5c0 3.78 3.4 6.86 8.55 11.54L12 21.35l1.45-1.32C18.6 15.36 22 12.28 22 8.5 22 5.42 19.58 3 16.5 3zm-4.4 15.55l-.1.1-.1-.1C7.14 14.24 4 11.39 4 8.5 4 6.5 5.5 5 7.5 5c1.54 0 3.04.99 3.57 2.36h1.87C13.46 5.99 14.96 5 16.5 5c2 0 3.5 1.5 3.5 3.5 0 2.89-3.14 5.74-7.9 10.05z"/></symbol>
   <symbol id="i-close" viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></symbol>
   <symbol id="i-block" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zM4 12c0-4.42 3.58-8 8-8 1.85 0 3.55.63 4.9 1.69L5.69 16.9A7.902 7.902 0 014 12zm8 8c-1.85 0-3.55-.63-4.9-1.69L18.31 7.1A7.902 7.902 0 0120 12c0 4.42-3.58 8-8 8z"/></symbol>
   <symbol id="i-error" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></symbol>
 </svg>
 
-<h1>Búsqueda y resultados — Approved (revisión aprobada 2026-12-07, paleta azul profundo con fondo blanco; botón de buscar original primary/onPrimary, restaurado 2026-12-09)</h1>
+<h1>Búsqueda y resultados — Approved (revisión aprobada 2026-12-07, paleta azul profundo con fondo blanco; botón de buscar original primary/onPrimary, restaurado 2026-12-09; barra inferior añadida el 2026-12-09 en 1.1 y 1.4)</h1>
 <p class="note">Aproximación web, no una especificación nativa de Material 3. Colores provisionales. Los libros, autores y cifras son datos de ejemplo inventados para ilustrar el diseño; no proceden del catálogo.</p>
 
 <h2>Botón de buscar: original (restaurado 2026-12-09)</h2>
@@ -125,6 +135,10 @@
         <svg class="icon big"><use href="#i-search"/></svg>
         <h3>Buscar un libro</h3>
         <p>Búsqueda por título, autor o ISBN en los fondos de la Biblioteca González Garcés.</p>
+      </div>
+      <div class="navbar">
+        <div class="dest sel"><span class="pill"><svg class="icon"><use href="#i-search"/></svg></span>Búsqueda</div>
+        <div class="dest"><span class="pill"><svg class="icon"><use href="#i-fav-o"/></svg></span>Favoritos</div>
       </div>
     </div>
   </div>
@@ -163,8 +177,12 @@
         <article class="card"><h3>O Quixote en galego</h3><p class="meta">Miguel de Cervantes Saavedra · 1996</p><span class="avail ok"><svg class="icon"><use href="#i-check"/></svg>Disponible</span></article>
         <article class="card"><h3>El Quijote contado a los niños</h3><p class="meta">Ana María Matute</p><span class="avail ok"><svg class="icon"><use href="#i-check"/></svg>Disponible</span></article>
       </div>
+      <div class="navbar">
+        <div class="dest sel"><span class="pill"><svg class="icon"><use href="#i-search"/></svg></span>Búsqueda</div>
+        <div class="dest"><span class="pill"><svg class="icon"><use href="#i-fav-o"/></svg></span>Favoritos</div>
+      </div>
     </div>
-    <div class="annot">Cuarto resultado: sin año, por lo que solo aparece el autor.</div>
+    <div class="annot">Barra de navegación inferior añadida el 2026-12-09 (Favoritos); sin icono de favorito en las tarjetas. Cuarto resultado: sin año, por lo que solo aparece el autor.</div>
   </div>
 
   <!-- 5. Sin total -->

@@ -1,5 +1,5 @@
 # ADR-010: `:data` como librería Android
-- Status: Accepted
+- Status: Accepted (imports permitidos en `:data` ampliados por ADR-034)
 - Date: 2026-12-05
 - Depends on: ADR-002, ADR-003, ADR-005, ADR-006, ADR-008
 
