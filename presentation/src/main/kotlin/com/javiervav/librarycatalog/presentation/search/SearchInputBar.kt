@@ -99,6 +99,8 @@ internal fun SearchInputBar(
             onClick = onSearch,
             enabled = canSearch,
             colors = IconButtonDefaults.filledIconButtonColors(
+                containerColor = MaterialTheme.colorScheme.secondary,
+                contentColor = MaterialTheme.colorScheme.onSecondary,
                 disabledContainerColor = disabledContainerColor(),
                 disabledContentColor = disabledContentColor(),
             ),
@@ -106,6 +108,11 @@ internal fun SearchInputBar(
             Icon(
                 imageVector = ImageVector.vectorResource(R.drawable.ic_search),
                 contentDescription = stringResource(R.string.search_action_search),
+                tint = if (canSearch) {
+                    MaterialTheme.colorScheme.onSecondary
+                } else {
+                    disabledContentColor()
+                },
             )
         }
     }
