@@ -61,6 +61,7 @@ private fun summaryText(document: Document, kind: String): String? {
 }
 
 private fun parseItem(row: Element): ItemDto? {
+    // The first td.location is "Biblioteca de orixe" (home library); the second is the current location.
     val locations = row.select("td.location")
     val homeLibrary = locations.firstOrNull()
         ?.let { it.selectFirst("span span") ?: it.selectFirst("span") }

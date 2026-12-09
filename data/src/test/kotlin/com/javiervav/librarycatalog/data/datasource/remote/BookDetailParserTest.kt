@@ -150,6 +150,21 @@ class BookDetailParserTest {
     }
 
     @Test
+    fun `home library is the first td location when the current location differs`() {
+        val rows = """
+            <table id="holdingst"><tr typeof="Offer">
+              <td class="location"><span><span>Home Lib</span></span></td>
+              <td class="location"><span><span>Current Lib</span></span><span class="shelvingloc">Sala</span></td>
+            </tr></table>
+        """.trimIndent()
+
+        val item = parseBookDetail(minimalPage(body = rows)).items.single()
+
+        assertEquals("Home Lib", item.homeLibrary)
+        assertEquals("Sala", item.shelvingLocation)
+    }
+
+    @Test
     fun `empty html throws SourceException`() {
         assertFailsWith<SourceException> { parseBookDetail("") }
         assertFailsWith<SourceException> { parseBookDetail("   \n ") }
