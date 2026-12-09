@@ -13,7 +13,8 @@ y de dos páginas guardadas manualmente por el usuario desde su navegador el 202
 - Detalle: `opac-detail.pl?biblionumber=1803751`
 
 Ampliado con otras páginas guardadas por el usuario (sección 4, búsqueda sin resultados,
-2026-12-09; sección 6, portadas, 2026-12-07); ver "Fuentes".
+2026-12-09; sección 6, portadas, 2026-12-07) y con el código de Koha 18.11 (sección 4,
+búsqueda con un único resultado, y sección 5, redirecciones, 2026-12-09); ver "Fuentes".
 
 El architect no hace peticiones a rutas vetadas por `robots.txt`.
 
@@ -100,6 +101,22 @@ Fuente: página guardada por el usuario el 2026-12-09
   sin filas se trata como HTML inesperado (error de la fuente, ADR-001;
   `open-questions.md`, entrada del developer del 2026-12-09).
 
+### Búsqueda con un único resultado (verificado en el código, 2026-12-09)
+Fuente: `opac/opac-search.pl` de Koha, rama 18.11.x (código de la comunidad; el
+comportamiento lo observó el usuario en la app).
+- Si el total es 1 y `format` no es `rss`, `opensearchdescription` ni `atom`, el script
+  **no devuelve la página de resultados**: redirige a
+  `/cgi-bin/koha/opac-detail.pl?biblionumber={id}` y termina. Con la preferencia
+  `BiblioDefaultView` en `isbd` o `marc` redirigiría a `opac-ISBDdetail.pl` u
+  `opac-MARCdetail.pl` (las dos vetadas en `robots.txt`). Hoy redirige a `opac-detail.pl`.
+- Ningún parámetro lo evita en HTML: `offset` y `count` no intervienen.
+- `format=rss2` no redirige, pero el RSS (`opac-opensearch.tt`) no da la disponibilidad
+  por biblioteca.
+- La URL de destino lleva solo `biblionumber`, **sin `language`**. Un cliente que siga la
+  redirección recibe la ficha en gallego (idioma por defecto).
+- Supuesto: que la plantilla de Xercode no haya modificado el script.
+- Cómo lo trata la app: [ADR-030](adr/ADR-030-busqueda-con-un-unico-resultado.md).
+
 ### Estructura de cada resultado (verificado)
 - Contenedor: `div.searchresults`.
 - Título y enlace: `a.title[href="/cgi-bin/koha/opac-detail.pl?biblionumber={id}"]`. El
@@ -125,6 +142,13 @@ Fuente: página guardada por el usuario el 2026-12-09
 - La biblioteca se identifica por **nombre visible**, no por código.
 
 ## 5. Detalle (`opac-detail.pl?biblionumber={id}`)
+
+### Redirecciones (verificado en el código, 2026-12-09)
+Fuente: `opac/opac-detail.pl` de Koha, rama 18.11.x.
+- Registro inexistente, o con todos sus ejemplares ocultos: redirige a
+  `/cgi-bin/koha/errors/404.pl`.
+- Registro suprimido (preferencia `OpacSuppression`): redirige a
+  `/cgi-bin/koha/opac-blocked.pl` o a `errors/404.pl`, según `OpacSuppressionRedirect`.
 
 ### Datos bibliográficos (verificado)
 Están en una línea HTML generada por XSLT:
@@ -231,3 +255,6 @@ navegador y lectura de dos scripts estáticos del OPAC (2026-12-07).
 | https://catalogo-rbgalicia.xunta.gal/opac-tmpl/bootstrap/js/qlees.js (una petición) | 2026-12-07 |
 | https://catalogo-rbgalicia.xunta.gal/opac-tmpl/bootstrap/js/localcovers_18.1103002037.js (dos peticiones) | 2026-12-07 |
 | Página de búsqueda sin resultados guardada por el usuario (`q=asdf`, límite `homebranch:BC`), copia en `data/src/test/resources/no-results.html` | 2026-12-09 |
+| https://git.koha-community.org/Koha-community/Koha/raw/branch/18.11.x/opac/opac-search.pl (redirección con un único resultado) | 2026-12-09 |
+| https://git.koha-community.org/Koha-community/Koha/raw/branch/18.11.x/koha-tmpl/opac-tmpl/bootstrap/en/modules/opac-opensearch.tt (campos del RSS) | 2026-12-09 |
+| https://git.koha-community.org/Koha-community/Koha/raw/branch/18.11.x/opac/opac-detail.pl (redirecciones de la ficha) | 2026-12-09 |

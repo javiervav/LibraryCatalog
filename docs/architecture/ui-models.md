@@ -1,6 +1,6 @@
 # Modelos de UI: UIState, UIEvent, Mutation y UIModel por pantalla
 
-Derived from: [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-007](adr/ADR-007-politica-de-red.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-011](adr/ADR-011-modelo-de-errores.md), [ADR-012](adr/ADR-012-librerias-de-tests-unitarios.md), [ADR-014](adr/ADR-014-paginacion-de-resultados.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md), [ADR-021](adr/ADR-021-implementacion-por-pasos.md), [ADR-022](adr/ADR-022-modelos-de-ui-propios.md), [ADR-023](adr/ADR-023-timeouts-por-defecto.md), [ADR-024](adr/ADR-024-texto-de-busqueda-en-la-ui.md), [ADR-025](adr/ADR-025-estado-tras-cierre-del-proceso.md), [ADR-026](adr/ADR-026-revision-por-bloques.md)
+Derived from: [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-007](adr/ADR-007-politica-de-red.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-011](adr/ADR-011-modelo-de-errores.md), [ADR-012](adr/ADR-012-librerias-de-tests-unitarios.md), [ADR-014](adr/ADR-014-paginacion-de-resultados.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md), [ADR-021](adr/ADR-021-implementacion-por-pasos.md), [ADR-022](adr/ADR-022-modelos-de-ui-propios.md), [ADR-023](adr/ADR-023-timeouts-por-defecto.md), [ADR-024](adr/ADR-024-texto-de-busqueda-en-la-ui.md), [ADR-025](adr/ADR-025-estado-tras-cierre-del-proceso.md), [ADR-026](adr/ADR-026-revision-por-bloques.md), [ADR-030](adr/ADR-030-busqueda-con-un-unico-resultado.md) (solo sección 7)
 
 > **Estado: Vigente.** Aprobado por el usuario el 2026-12-07. Las decisiones están en la
 > sección 8 (Registro del debate).
@@ -415,6 +415,12 @@ el reviewer revisa cada paso y el usuario revisa al final del bloque (ADR-026).
 | 5. ViewModel | `SearchViewModel` | Flujo de eventos de la tabla 4.6; una búsqueda nueva cancela la anterior y la carga de página en curso |
 | 6. Pantalla | `SearchScreen` (con y sin estado) según el diseño | Ninguno |
 | 7. Navegación | `AppNavKey.Search` como destino inicial y su entrada en `AppNavigation`; `onBookClick` sin destino todavía (se conecta en 7.2, paso 7) | Ninguno |
+| 8. Parser de ficha (ADR-030) | `parseBookDetail`, `BookDetailDto`, `ItemDto` (adelantado desde 7.2, paso 2); HTML real `data/src/test/resources/detail-1803751.html` | Parser con HTML real, sin ejemplares e incompleto (`contracts.md`, casos límite) |
+| 9. Un único resultado (ADR-030) | `followRedirects(false)` en el `OkHttpClient`; constante `internal` única con el nombre de la biblioteca objetivo (sale de `SearchResultsParser.kt`); reglas compartidas "ejemplar de la biblioteca objetivo" y "ejemplar disponible" sobre `ItemDto`; `BookDetailDto.toSearchResultDto()`; `CatalogRemoteDataSource.getBookDetail` y su implementación; en `search`, tratamiento del 3xx hacia `opac-detail.pl` y `SourceException` para cualquier otro 3xx (`contracts.md`, sección 4) | Reglas compartidas; `toSearchResultDto()`; fuente con respuestas 3xx simuladas (hacia la ficha, hacia otra ruta, sin `Location`) y la ficha pedida con `language`, sin peticiones reales al OPAC |
+
+Los pasos 8 y 9 se añaden con ADR-030 (2026-12-09), después de implementados los pasos 1
+a 7. No cambian `:domain` ni `:presentation`: una búsqueda con un resultado llega como
+una página de un elemento.
 
 `ErrorUIModel` va a `common/` desde el principio porque las dos pantallas aprobadas lo
 usan (ADR-022: dos o más pantallas).
@@ -424,8 +430,8 @@ usan (ADR-022: dos o más pantallas).
 | Paso | Contenido | Tests |
 |------|-----------|-------|
 | 1. Dominio | `BookDetailModel`, `BookCopyModel`, `CopyStatusModel`; `getBookDetail` en `CatalogRepository` y en el fake; `GetBookDetailUseCase`; `aBookDetailModel()` | Caso de uso con el fake |
-| 2. Parser | `parseBookDetail`, `BookDetailDto`, `ItemDto`; HTML real de fichas | Parser con HTML real, sin ejemplares e incompleto |
-| 3. Datos | `BookDetailDto.toModel()` (filtro de la González Garcés) e `ItemDto.toModel()` (estado de cada ejemplar); `CatalogRemoteDataSource.getBookDetail` y su implementación; `DefaultCatalogRepository.getBookDetail` | Conversiones; repositorio con fuente fake |
+| 2. Parser | Hecho en 7.1, paso 8 (ADR-030). Solo si la ficha necesita más HTML real (por ejemplo, otros estados de ejemplar), se amplían los tests del parser; si no, el paso se omite | Los que se añadan |
+| 3. Datos | `BookDetailDto.toModel()` (filtro de la González Garcés) e `ItemDto.toModel()` (estado de cada ejemplar), usando las reglas compartidas de 7.1, paso 9; `DefaultCatalogRepository.getBookDetail`. `CatalogRemoteDataSource.getBookDetail` ya existe (7.1, paso 9) | Conversiones; repositorio con fuente fake |
 | 4. Estado | `BookDetailUIModel`, `BookCopyUIModel`, `CopyStatusUIModel`, `DetailUIState`, `DetailUIEvent`, `DetailMutation`, `DetailUIMapper`, `reduce` | Mapper (tabla 5.4); reducer (tabla 5.5) |
 | 5. ViewModel | `DetailViewModel` con `Factory` | Carga al crearse, reintento |
 | 6. Pantalla | `DetailScreen` según el diseño | Ninguno |
@@ -477,6 +483,9 @@ usan (ADR-022: dos o más pantallas).
 - 2026-12-08: el paso 1 de 7.1 borra el fichero provisional `DomainPlaceholder.kt` que
   crea B2 para que Lint funcione en `:domain` sin clases (pregunta 27 de
   `docs/open-questions.md`, opción b, decidida por el usuario). Sin cambio de decisiones.
+- 2026-12-09: ADR-030 (Accepted, búsqueda con un único resultado) añade los pasos 8 y 9
+  a 7.1. Adelanta el parser de ficha (7.2, paso 2) y `CatalogRemoteDataSource.getBookDetail`
+  (7.2, paso 3). Sin cambios en `UIState`, `UIEvent`, `Mutation` ni `UIModel`.
 
 ## Fuentes
 

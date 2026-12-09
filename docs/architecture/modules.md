@@ -1,6 +1,6 @@
 # Módulos y capas
 
-Derived from: [ADR-001](adr/ADR-001-fuente-de-datos-catalogo.md), [ADR-002](adr/ADR-002-versiones-base-toolchain.md), [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-005](adr/ADR-005-cliente-http-y-parseo-html.md), [ADR-006](adr/ADR-006-version-kotlin-agp.md), [ADR-007](adr/ADR-007-politica-de-red.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-009](adr/ADR-009-anotaciones-inyeccion-en-domain.md), [ADR-010](adr/ADR-010-data-como-libreria-android.md), [ADR-011](adr/ADR-011-modelo-de-errores.md), [ADR-012](adr/ADR-012-librerias-de-tests-unitarios.md), [ADR-013](adr/ADR-013-criterio-de-seleccion-de-dependencias.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md), [ADR-016](adr/ADR-016-politica-de-parches-de-version.md), [ADR-017](adr/ADR-017-flags-de-gradle-properties.md), [ADR-019](adr/ADR-019-build-de-release.md), [ADR-020](adr/ADR-020-formato-y-analisis-estatico.md), [ADR-021](adr/ADR-021-implementacion-por-pasos.md), [ADR-022](adr/ADR-022-modelos-de-ui-propios.md), [ADR-023](adr/ADR-023-timeouts-por-defecto.md), [ADR-026](adr/ADR-026-revision-por-bloques.md), [ADR-027](adr/ADR-027-compilesdk-37-1.md), [ADR-028](adr/ADR-028-paquete-raiz-de-app.md), [ADR-029](adr/ADR-029-memoria-del-daemon-de-gradle.md). Paquetes y contratos: [contracts.md](contracts.md)
+Derived from: [ADR-001](adr/ADR-001-fuente-de-datos-catalogo.md), [ADR-002](adr/ADR-002-versiones-base-toolchain.md), [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-005](adr/ADR-005-cliente-http-y-parseo-html.md), [ADR-006](adr/ADR-006-version-kotlin-agp.md), [ADR-007](adr/ADR-007-politica-de-red.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-009](adr/ADR-009-anotaciones-inyeccion-en-domain.md), [ADR-010](adr/ADR-010-data-como-libreria-android.md), [ADR-011](adr/ADR-011-modelo-de-errores.md), [ADR-012](adr/ADR-012-librerias-de-tests-unitarios.md), [ADR-013](adr/ADR-013-criterio-de-seleccion-de-dependencias.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md), [ADR-016](adr/ADR-016-politica-de-parches-de-version.md), [ADR-017](adr/ADR-017-flags-de-gradle-properties.md), [ADR-019](adr/ADR-019-build-de-release.md), [ADR-020](adr/ADR-020-formato-y-analisis-estatico.md), [ADR-021](adr/ADR-021-implementacion-por-pasos.md), [ADR-022](adr/ADR-022-modelos-de-ui-propios.md), [ADR-023](adr/ADR-023-timeouts-por-defecto.md), [ADR-026](adr/ADR-026-revision-por-bloques.md), [ADR-027](adr/ADR-027-compilesdk-37-1.md), [ADR-028](adr/ADR-028-paquete-raiz-de-app.md), [ADR-029](adr/ADR-029-memoria-del-daemon-de-gradle.md), [ADR-030](adr/ADR-030-busqueda-con-un-unico-resultado.md). Paquetes y contratos: [contracts.md](contracts.md)
 
 ## Módulos
 
@@ -201,7 +201,7 @@ network/
 ```mermaid
 graph LR
     Repo["Repositorio"] --> DS["Fuente remota"]
-    DS -- "Call.await()" --> OkHttp["OkHttpClient único<br/>interceptores: idioma, User-Agent<br/>timeouts por defecto (ADR-023)"]
+    DS -- "Call.await()" --> OkHttp["OkHttpClient único<br/>interceptores: idioma, User-Agent<br/>timeouts por defecto (ADR-023)<br/>sin seguir redirecciones (ADR-030)"]
     OkHttp --> OPAC[("OPAC")]
     DS -- "HTML (String)" --> P["Parser jsoup<br/>(función pura)"]
     P -- "modelo de model/" --> DS
@@ -210,8 +210,10 @@ graph LR
 1. Un único `OkHttpClient` para toda la app, creado con `@Provides @Singleton` en el
    `@Module` de Hilt de `:data` (ADR-008). Configuración (ADR-007): interceptores de idioma
    (`language=es-ES`) y User-Agent propio; sin timeouts configurados (rigen los de
-   OkHttp, ADR-023); sin reintentos propios, sin cookies y sin caché. El `@Provides` del
-   cliente recibe `AppInfo` (aportado por `:app`) y compone el User-Agent.
+   OkHttp, ADR-023); sin reintentos propios, sin cookies y sin caché. No sigue
+   redirecciones (`followRedirects(false)`, ADR-030): la fuente remota trata a mano la de
+   una búsqueda con un único resultado y cualquier otra es error de la fuente. El
+   `@Provides` del cliente recibe `AppInfo` (aportado por `:app`) y compone el User-Agent.
 2. Los parsers no hacen red, y la descarga no parsea.
 3. El parseo se ejecuta en un `CoroutineDispatcher` recibido por constructor, inyectado con
    su calificador (`Dispatchers.Default`, ADR-008).
