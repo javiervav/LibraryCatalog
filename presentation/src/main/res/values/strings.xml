@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Search screen. Texts fixed by docs/design/screens/busqueda-y-resultados.md (Spanish). -->
+    <string name="search_field_placeholder">Buscar por título</string>
+    <string name="search_action_search">Buscar</string>
+    <string name="search_action_clear">Borrar texto</string>
+    <string name="search_action_retry">Reintentar</string>
+    <string name="search_action_open_detail">Abrir ficha</string>
+
+    <plurals name="search_total_results">
+        <item quantity="one">%d resultado</item>
+        <item quantity="other">%d resultados</item>
+    </plurals>
+
+    <string name="search_available">Disponible</string>
+    <string name="search_unavailable">No disponible</string>
+    <string name="search_author_and_others">%1$s y otros</string>
+    <string name="search_author_year">%1$s · %2$s</string>
+    <string name="search_result_description">%1$s. %2$s. %3$s.</string>
+    <string name="search_result_description_no_meta">%1$s. %2$s.</string>
+
+    <string name="search_initial_title">Buscar un libro</string>
+    <string name="search_initial_text">Búsqueda por título en los fondos de la Biblioteca González Garcés.</string>
+    <string name="search_loading_announcement">Buscando…</string>
+    <string name="search_empty_title">Sin resultados</string>
+    <string name="search_empty_text">No se ha encontrado ningún libro con «%1$s». Probar con otro título o con menos palabras.</string>
+    <string name="search_error_no_connection_title">Sin conexión</string>
+    <string name="search_error_no_connection_text">No se pudo conectar con el catálogo. Comprobar la conexión e intentar de nuevo.</string>
+    <string name="search_error_service_title">El catálogo no responde</string>
+    <string name="search_error_service_text">El servicio del catálogo ha fallado. Intentar de nuevo en unos minutos.</string>
+    <string name="search_next_page_error">No se pudieron cargar más resultados</string>
+</resources>
