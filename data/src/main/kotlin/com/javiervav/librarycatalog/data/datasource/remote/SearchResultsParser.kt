@@ -2,16 +2,11 @@ package com.javiervav.librarycatalog.data.datasource.remote
 
 import com.javiervav.librarycatalog.data.model.SearchPageDto
 import com.javiervav.librarycatalog.data.model.SearchResultDto
+import com.javiervav.librarycatalog.data.model.TARGET_LIBRARY_NAME
 import java.net.URLDecoder
 import org.jsoup.Jsoup
 import org.jsoup.nodes.Document
 import org.jsoup.nodes.Element
-
-/**
- * Visible name fragment that identifies the target library (Biblioteca Pública Miguel González
- * Garcés) in the availability block. The list only exposes names, not codes (koha-opac.md).
- */
-private const val TARGET_LIBRARY_NAME = "Miguel González Garcés"
 
 private val BIBLIONUMBER_REGEX = Regex("""[?&]biblionumber=([^&#\s]+)""")
 private val TOTAL_REGEX = Regex("""\d+(?:[.,]\d{3})*""")

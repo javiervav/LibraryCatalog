@@ -2,6 +2,7 @@ package com.javiervav.librarycatalog.data.repository
 
 import com.javiervav.librarycatalog.data.datasource.remote.CatalogRemoteDataSource
 import com.javiervav.librarycatalog.data.datasource.remote.SourceException
+import com.javiervav.librarycatalog.data.model.BookDetailDto
 import com.javiervav.librarycatalog.data.model.SearchPageDto
 import com.javiervav.librarycatalog.data.model.SearchResultDto
 import com.javiervav.librarycatalog.domain.common.Outcome
@@ -22,6 +23,9 @@ class DefaultCatalogRepositoryTest {
             calls += query to offset
             return behavior()
         }
+
+        override suspend fun getBookDetail(biblionumber: String): BookDetailDto =
+            throw UnsupportedOperationException("Not used by the search tests")
     }
 
     private val page = SearchPageDto(

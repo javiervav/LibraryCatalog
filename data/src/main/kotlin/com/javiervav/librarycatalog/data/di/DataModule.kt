@@ -22,7 +22,7 @@ internal object DataModule {
 
     /**
      * The single HTTP client of the app (ADR-007, ADR-023): language and User-Agent
-     * interceptors, no cookies, no cache and no timeouts of its own (OkHttp defaults).
+     * interceptors, no cookies, no cache, no redirects (ADR-030) and no timeouts of its own (OkHttp defaults).
      * The app and Android versions arrive in [AppInfo], supplied by `:app` (`:data` must not use
      * `android.*`, ADR-010).
      */
@@ -32,6 +32,7 @@ internal object DataModule {
         OkHttpClient.Builder()
             .cookieJar(CookieJar.NO_COOKIES)
             .cache(null)
+            .followRedirects(false)
             .addInterceptor(LanguageInterceptor)
             .addInterceptor(UserAgentInterceptor(UserAgentInterceptor.format(appInfo.versionName, appInfo.androidVersion)))
             .build()
