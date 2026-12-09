@@ -22,9 +22,8 @@ internal class DefaultCatalogRepository @Inject constructor(
     override suspend fun searchBooks(query: String, page: Int): Outcome<SearchPageModel, CatalogError> =
         outcomeOf { remote.search(query, offset = page * PAGE_SIZE).toModel() }
 
-    // Provisional stub: implemented in 7.2, step 3.
     override suspend fun getBookDetail(id: BookId): Outcome<BookDetailModel, CatalogError> =
-        TODO("7.2, step 3")
+        outcomeOf { remote.getBookDetail(id.value).toModel() }
 }
 
 /**
