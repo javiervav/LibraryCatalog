@@ -13,3 +13,29 @@ fun aBookSummaryModel(
     year = year,
     isAvailable = isAvailable,
 )
+
+fun aBookDetailModel(
+    id: BookId = BookId("1"),
+    title: String = "A title",
+    authors: List<String> = listOf("An Author"),
+    year: String? = "2020",
+    publisher: String? = "A Publisher",
+    isbns: List<String> = listOf("9781234567890"),
+    summary: String? = "A summary.",
+    copies: List<BookCopyModel> = listOf(
+        BookCopyModel(
+            status = CopyStatusModel.Available,
+            callNumber = "N AUT tit",
+            location = "Sala préstamo",
+        ),
+    ),
+): BookDetailModel = BookDetailModel(
+    id = id,
+    title = title,
+    authors = authors,
+    year = year,
+    publisher = publisher,
+    isbns = isbns,
+    summary = summary,
+    copies = copies,
+)
