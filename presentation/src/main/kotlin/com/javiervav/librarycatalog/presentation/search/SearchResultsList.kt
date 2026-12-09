@@ -1,6 +1,7 @@
 package com.javiervav.librarycatalog.presentation.search
 
 import androidx.compose.foundation.background
+import androidx.annotation.StringRes
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -114,13 +115,14 @@ internal fun SearchResults(
 
 @Composable
 private fun BookCard(book: BookSummaryUIModel, onClick: () -> Unit, modifier: Modifier = Modifier) {
-    val authorLine = authorYearLine(book)
+    val authorLine = authorYearLine(book, R.string.search_author_year)
+    val spokenAuthorLine = authorYearLine(book, R.string.search_author_year_spoken)
     val availability = stringResource(
         if (book.isAvailable) R.string.search_available else R.string.search_unavailable,
     )
     // The card reads as one unit: "Title. Author, year. Availability." (design, "Accesibilidad").
-    val description = if (authorLine != null) {
-        stringResource(R.string.search_result_description, book.title, authorLine, availability)
+    val description = if (spokenAuthorLine != null) {
+        stringResource(R.string.search_result_description, book.title, spokenAuthorLine, availability)
     } else {
         stringResource(R.string.search_result_description_no_meta, book.title, availability)
     }
@@ -160,14 +162,17 @@ private fun BookCard(book: BookSummaryUIModel, onClick: () -> Unit, modifier: Mo
     }
 }
 
-/** "Author · year", "Author y otros · year"; a missing part leaves no separator or gap. */
+/**
+ * "Author · year" or "Author y otros · year" when [joinRes] is the visual line; the spoken line uses
+ * "Author, year". A missing part leaves no separator or gap.
+ */
 @Composable
-private fun authorYearLine(book: BookSummaryUIModel): String? {
+private fun authorYearLine(book: BookSummaryUIModel, @StringRes joinRes: Int): String? {
     val author = book.firstAuthor?.let {
         if (book.hasMoreAuthors) stringResource(R.string.search_author_and_others, it) else it
     }
     return when {
-        author != null && book.year != null -> stringResource(R.string.search_author_year, author, book.year)
+        author != null && book.year != null -> stringResource(joinRes, author, book.year)
         author != null -> author
         else -> book.year
     }

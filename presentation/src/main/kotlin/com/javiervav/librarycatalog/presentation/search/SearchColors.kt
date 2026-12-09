@@ -20,3 +20,14 @@ internal fun skeletonColor(): Color = if (isSystemInDarkTheme()) Color(0xFF2C323
 @ReadOnlyComposable
 internal fun skeletonHighlightColor(): Color =
     if (isSystemInDarkTheme()) Color(0xFF383F48) else Color(0xFFE3E8EF)
+
+// Disabled state of the search button (visual-criteria.md, section 5; mockup --disabled-bg/--disabled-fg).
+@Composable
+@ReadOnlyComposable
+internal fun disabledContainerColor(): Color =
+    if (isSystemInDarkTheme()) Color(0xFF2F343A) else Color(0xFFDDE1E8)
+
+@Composable
+@ReadOnlyComposable
+internal fun disabledContentColor(): Color =
+    if (isSystemInDarkTheme()) Color(0xFF6F757D) else Color(0xFF8B9199)

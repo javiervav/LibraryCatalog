@@ -16,6 +16,7 @@
     <string name="search_unavailable">No disponible</string>
     <string name="search_author_and_others">%1$s y otros</string>
     <string name="search_author_year">%1$s · %2$s</string>
+    <string name="search_author_year_spoken">%1$s, %2$s</string>
     <string name="search_result_description">%1$s. %2$s. %3$s.</string>
     <string name="search_result_description_no_meta">%1$s. %2$s.</string>
 

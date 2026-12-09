@@ -16,6 +16,7 @@ import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -64,7 +65,7 @@ internal fun SearchInputBar(
                 .focusRequester(focusRequester),
             textStyle = MaterialTheme.typography.bodyLarge.copy(color = MaterialTheme.colorScheme.onSurface),
             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-            onKeyboardAction = KeyboardActionHandler { if (canSearch) onSearch() },
+            onKeyboardAction = KeyboardActionHandler { onSearch() },
             lineLimits = TextFieldLineLimits.SingleLine,
             cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
             decorator = TextFieldDecorator { innerTextField ->
@@ -89,7 +90,14 @@ internal fun SearchInputBar(
                 )
             }
         }
-        FilledIconButton(onClick = onSearch, enabled = canSearch) {
+        FilledIconButton(
+            onClick = onSearch,
+            enabled = canSearch,
+            colors = IconButtonDefaults.filledIconButtonColors(
+                disabledContainerColor = disabledContainerColor(),
+                disabledContentColor = disabledContentColor(),
+            ),
+        ) {
             Icon(
                 imageVector = SearchIcons.Search,
                 contentDescription = stringResource(R.string.search_action_search),
