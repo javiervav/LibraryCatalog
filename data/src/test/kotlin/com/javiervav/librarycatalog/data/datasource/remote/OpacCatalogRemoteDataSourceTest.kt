@@ -57,6 +57,30 @@ class OpacCatalogRemoteDataSourceTest {
     private val detailPage get() = fixture("detail-1803751.html")
 
     @Test
+    fun `searchUrl sends an empty idx for keyword search`() {
+        val url = searchUrl("frank miller", 0)
+
+        assertEquals(listOf(""), url.queryParameterValues("idx"))
+        assertTrue(url.encodedQuery.orEmpty().split("&").contains("idx="))
+        assertEquals("frank miller", url.queryParameter("q"))
+        assertEquals("branch:BC", url.queryParameter("branch_group_limit"))
+        assertEquals("0", url.queryParameter("offset"))
+        assertFalse(url.queryParameterValues("idx").contains("ti"))
+    }
+
+    @Test
+    fun `search request after the language interceptor keeps empty idx and adds language`() = runTest {
+        val harness = Harness(listOf(Canned(200, body = fixture("search-keyword-frank-miller.html"))))
+
+        harness.source.search("frank miller", 0)
+
+        val url = harness.requests.single().url
+        assertEquals(listOf(""), url.queryParameterValues("idx"))
+        assertTrue(url.encodedQuery.orEmpty().split("&").contains("idx="))
+        assertEquals("es-ES", url.queryParameter("language"))
+    }
+
+    @Test
     fun `the app client does not follow redirects`() {
         assertFalse(DataModule.provideOkHttpClient(AppInfo("1.0", "16")).followRedirects)
     }

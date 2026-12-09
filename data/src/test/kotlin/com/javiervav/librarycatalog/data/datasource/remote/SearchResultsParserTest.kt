@@ -191,4 +191,15 @@ class SearchResultsParserTest {
         const val TOTAL_SENTENCE =
             "<p id=\"numresults\"><strong>A súa busca xerou 3 resultados.</strong></p>"
     }
+
+    @Test
+    fun `keyword page gives twenty results with biblionumber and title, total and next page`() {
+        val page = parseSearchResults(fixture("search-keyword-frank-miller.html"))
+
+        assertEquals(20, page.results.size)
+        assertEquals(page.results.size, page.results.map { it.biblionumber }.toSet().size)
+        assertTrue(page.results.all { it.biblionumber.isNotBlank() && it.title.isNotBlank() })
+        assertEquals(53, page.totalCount)
+        assertTrue(page.hasNextPage)
+    }
 }

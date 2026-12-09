@@ -73,7 +73,7 @@ internal class OpacCatalogRemoteDataSource @Inject constructor(
 internal fun searchUrl(query: String, offset: Int): HttpUrl =
     OPAC_BASE_URL.toHttpUrl().newBuilder()
         .addPathSegments(SEARCH_PATH)
-        .addQueryParameter("idx", "ti")
+        .addQueryParameter("idx", "")
         .addQueryParameter("q", query)
         .addQueryParameter("branch_group_limit", "branch:BC")
         .addQueryParameter("offset", offset.toString())
