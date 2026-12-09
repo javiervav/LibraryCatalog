@@ -449,6 +449,95 @@ strings". Depende del paso 10 (hecho).
 |------|-----------|-------|
 | 11. Textos (ADR-032) | En `presentation/src/main/res/values/strings.xml`, solo estos tres valores (los nombres de recurso no cambian): `search_field_placeholder` = `Buscar por título, autor o ISBN`; `search_initial_text` = `Búsqueda por título, autor o ISBN en los fondos de la Biblioteca González Garcés.`; `search_empty_text` = `No se ha encontrado ningún libro con «%1$s». Probar con otras palabras o con menos.` (se conserva el marcador `%1$s` y las comillas angulares «»). El diseño admite que el marcador se trunque con elipsis si no cabe (línea 29 del diseño): el `Text` del marcador en `SearchInputBar.kt` lleva `maxLines = 1` y `overflow = TextOverflow.Ellipsis` si aún no los tiene (hoy no los tiene, leído 2026-12-09). Nada más cambia: ni `:data`, ni `:domain`, ni el estado, ni otras cadenas | Sin tests nuevos: ningún test unitario usa estas cadenas ni `R.string` (verificado 2026-12-09) y los tests de UI son de una fase posterior (CLAUDE.md). Comprobaciones: `./gradlew` compila, los tests unitarios pasan y `./gradlew lint` sin errores ni avisos (en particular, sin avisos de formato de `search_empty_text`). Comprobación manual que el developer anota en su informe si la hace: el marcador en una línea, con elipsis en un ancho estrecho o con fuente al 200 % |
 
+**Paso 12. Color del botón de buscar: se mantiene `primary`; botón e icono con color
+explícito.** Origen: diseño
+[busqueda-y-resultados.md](../design/screens/busqueda-y-resultados.md) y
+[visual-criteria.md](../design/visual-criteria.md) (sección 5, "Botón circular de
+buscar"): fondo `primary` e icono `onPrimary`, el color original. Palabras del usuario
+(2026-12-09): "Perdón, me equivoqué de opción, déjalo de la forma original. El problema
+que había es que la lupa en mi dispositivo se veia negra, no blanca". Sin ADR: corrige un
+componente para que pinte los roles que el tema ya tiene; no cambia dependencias,
+versiones, contratos ni el tema. Rama: commits directos sobre `main`, sin pull request
+("al ser algo pequeño, quiero los commits en main y push directo sin pull request"); nadie
+hace push hasta que el usuario lo pruebe ("Quiero hacer la prueba antes de que hagas
+push").
+
+Historia: la primera versión de este paso (opción B, fondo `secondary` e icono
+`onSecondary`) se implementó en el commit `d83fd31`, local en `main` y sin push. El
+usuario la revierte: la opción B fue un error al elegir. No se reescribe la historia: el
+developer hace un commit nuevo encima de `d83fd31`.
+
+**Causa del icono negro (análisis del architect, 2026-12-09).**
+
+- Verificado en el código del proyecto: en el tema claro, `onPrimary` es `0xFFFFFFFF`
+  (`theme/Color.kt`); el tema no tiene color dinámico (`theme/Theme.kt`). El tema **no** es
+  la causa y no cambia.
+- Verificado en el código del proyecto: `res/drawable/ic_search.xml` tiene
+  `android:fillColor="#FF000000"`. `Icon` aplica su `tint` como filtro de color y tapa ese
+  negro; si el `tint` fuese `Color.Unspecified`, se vería el negro del XML. No es el caso:
+  el `Icon` del botón usa el `tint` por defecto (`LocalContentColor.current`).
+- Verificado en el código de `material3` (rama `androidx-main`, no la etiqueta exacta del
+  BOM `2026.12.00`): `filledIconButtonColors(containerColor = Color.Unspecified,
+  contentColor = contentColorFor(containerColor), ...)`. Con `containerColor` sin pasar,
+  `ColorScheme.contentColorFor(Color.Unspecified)` devuelve `Color.Unspecified` y el
+  `contentColorFor` componible lo sustituye por `LocalContentColor.current` **del sitio de
+  la llamada**, no por `onPrimary`. Después, `copy(...)` conserva el fondo por defecto
+  (`primary`) porque el fondo vino sin especificar, pero toma ese color de contenido. En
+  `SearchInputBar`, dentro del `Scaffold` de `SearchScreen` (sin `containerColor` propio),
+  `LocalContentColor` es `contentColorFor(background)` = `onBackground`: `#1A1C1E` en claro
+  y `#E1E2E8` en oscuro.
+- Supuesto, no verificado (el architect no puede ejecutar `git show`): que el código de
+  `d83fd31^` llamaba a `filledIconButtonColors` solo con `disabledContainerColor` y
+  `disabledContentColor`, sin `containerColor` ni `contentColor`. Lo apoyan la versión
+  anterior de este paso ("los dos últimos, como ahora") y el contraste que midió el
+  designer en la captura, unos 2,7:1, que coincide con `#1A1C1E` sobre `#0061A4`. Con ese
+  código, el botón sale azul `primary` con la lupa casi negra en claro y la lupa clara
+  sobre azul claro en oscuro. El developer confirma o desmiente el supuesto en su informe,
+  citando las líneas del botón de `git show d83fd31^:presentation/src/main/kotlin/com/javiervav/librarycatalog/presentation/search/SearchInputBar.kt`.
+
+Arreglo: pasar `containerColor` **y** `contentColor` juntos, así el color de contenido no
+depende del contexto, y fijar el `tint` del icono de forma explícita.
+
+| Paso | Contenido | Tests |
+|------|-----------|-------|
+| 12. Color del botón de buscar (`primary`, color explícito) | Solo `presentation/.../search/SearchInputBar.kt`, en el `FilledIconButton` de buscar, en un commit nuevo encima de `d83fd31` (ver detalle debajo) | Ninguno (ver debajo) |
+
+Contenido, solo en el `FilledIconButton` de `SearchInputBar.kt`:
+1. `colors = IconButtonDefaults.filledIconButtonColors(...)` con los cuatro argumentos:
+   `containerColor = MaterialTheme.colorScheme.primary`,
+   `contentColor = MaterialTheme.colorScheme.onPrimary`,
+   `disabledContainerColor = disabledContainerColor()` y
+   `disabledContentColor = disabledContentColor()` (los dos últimos, como ahora).
+2. Icono con color explícito: el `Icon` de dentro del botón lleva
+   `tint = if (canSearch) MaterialTheme.colorScheme.onPrimary else disabledContentColor()`.
+   Se usa `canSearch`, el mismo valor que se pasa a `enabled`. No se deja el `tint` por
+   defecto.
+3. Pulsado: sin código propio. El ripple de Material 3 usa el color de contenido del
+   botón (ahora `onPrimary`) con opacidad de pulsado `0.1f`. No se añaden `indication`,
+   `interactionSource`, `LocalRippleConfiguration` ni colores de pulsado a mano.
+4. Nada más. No cambian: `Color.kt`, `Theme.kt`, `SearchColors.kt`, `ic_search.xml` (su
+   `fillColor` negro no se ve con `tint`; los demás iconos tienen el mismo patrón y no se
+   tocan), el tamaño, la forma y el área táctil del botón, el `contentDescription`,
+   `enabled`, `onClick`, la lupa de la izquierda, el botón de borrar, el cursor, las
+   cadenas, los demás componentes con `primary`, `:data`, `:domain`, dependencias ni
+   versiones. Tras el cambio, `SearchInputBar.kt` no usa `secondary` ni `onSecondary`.
+
+Tests: ninguno nuevo. Es UI y los tests de UI son de una fase posterior (CLAUDE.md).
+Comprobaciones del developer: `./gradlew` compila, los tests unitarios pasan y
+`./gradlew lint` sin errores ni avisos. El informe incluye la confirmación del supuesto
+sobre `d83fd31^` (arriba).
+
+Comprobación manual del usuario en el dispositivo, antes del push:
+
+| # | Configuración | Acción | Resultado esperado |
+|---|--------------|--------|--------------------|
+| 1 | Tema claro | Escribir texto | Botón azul `#0061A4` con lupa **blanca** `#FFFFFF` (no negra) |
+| 2 | Tema oscuro | Escribir texto | Botón azul claro `#9FCAFF` con lupa azul muy oscura `#003258` (no clara) |
+| 3 | Claro y oscuro | Mantener pulsado el botón con texto | Ligero cambio del fondo (claro, aprox. `#1A71AD`; oscuro, aprox. `#8FBBEE`); la lupa no cambia de color |
+| 4 | Claro y oscuro | Campo vacío | Botón desactivado como hasta ahora (`#DDE1E8` / `#8B9199` claro, `#2F343A` / `#6F757D` oscuro) |
+| 5 | Claro y oscuro | Escribir y borrar el texto | La lupa pasa de desactivada a blanca (claro) u oscura (oscuro) y vuelve, sin quedarse en otro color |
+| 6 | Cualquiera | Revisar la lupa de la izquierda, el cursor, "Reintentar", "Leer más", el progreso y el icono del estado inicial | Sin cambios respecto a antes de `d83fd31` |
+
 `ErrorUIModel` va a `common/` desde el principio porque las dos pantallas aprobadas lo
 usan (ADR-022: dos o más pantallas).
 
@@ -566,6 +655,14 @@ Si en 2 a 6 se sigue viendo la reducción, el paso no está hecho.
 - 2026-12-09: paso 8 de 7.2 (atrás predictivo con el mismo fundido que la flecha),
   decisión del usuario sin ADR (`navigation.md`, sección 4). Sin cambios en `UIState`,
   `UIEvent`, `Mutation` ni `UIModel`.
+- 2026-12-09: paso 12 de 7.1, botón de buscar en `secondary`/`onSecondary` (opción B del
+  diseño); implementado en `d83fd31`.
+- 2026-12-09: paso 12 de 7.1 redefinido por decisión del usuario ("Perdón, me equivoqué
+  de opción, déjalo de la forma original..."): el botón vuelve a `primary`/`onPrimary`
+  con `containerColor`, `contentColor` y `tint` explícitos. Causa del icono negro:
+  `filledIconButtonColors` sin `containerColor` toma el color de contenido del contexto
+  (`onBackground`), no `onPrimary`. Sin cambios en `UIState`, `UIEvent`, `Mutation`,
+  `UIModel` ni en el tema.
 
 ## Fuentes
 
@@ -576,3 +673,5 @@ Si en 2 a 6 se sigue viendo la reducción, el paso no está hecho.
 | https://developer.android.com/develop/ui/compose/text/user-interactions | El texto no es seleccionable por defecto; `SelectionContainer` lo habilita y `DisableSelection` excluye partes | 2026-12-07 |
 | https://developer.android.com/reference/kotlin/androidx/compose/foundation/text/selection/SelectionContainer.composable | Comportamiento indefinido con listas perezosas dentro de `SelectionContainer` para elementos no compuestos | 2026-12-07 |
 | https://slack-chats.kotlinlang.org/t/12904057 y https://slack-chats.kotlinlang.org/t/496510 (comunidad, no oficial) | Dagger no admite inyectar clases `value` | 2026-12-07 |
+| Código de `material3` en androidx-main (`Ripple.kt`, `tokens/StateLayerTokens.kt`, `IconButton.kt`; android.googlesource.com) | El ripple sin color propio usa `LocalContentColor`; opacidad de pulsado `StateLayerTokens.PressedOpacity = 0.1f`; `FilledIconButton` pasa `colors.contentColor(enabled)` a su `Surface`. No verificado en el código: que `Surface` publique ese color en `LocalContentColor` y use `ripple()` (comportamiento conocido de Material 3, supuesto); se comprueba en el dispositivo (paso 12 de 7.1, prueba 3). Rama `androidx-main`, no la etiqueta exacta del BOM `2026.12.00` | 2026-12-09 |
+| Código de `material3` en androidx-main (`IconButton.kt` / `IconButtonDefaults`, `ColorScheme.kt`, `ContentColor.kt`, `Scaffold.kt`; android.googlesource.com) | `filledIconButtonColors(containerColor = Color.Unspecified, contentColor = contentColorFor(containerColor), ...)` aplicado con `copy` sobre los colores por defecto; `ColorScheme.contentColorFor` devuelve `Color.Unspecified` si el fondo no es un rol y el `contentColorFor` componible lo sustituye por `LocalContentColor.current`; `LocalContentColor` vale `Color.Black` por defecto; `Scaffold` usa `background` y `contentColorFor(background)` en su `Surface`. Rama `androidx-main`, no la etiqueta exacta del BOM `2026.12.00` (supuesto: mismo comportamiento) | 2026-12-09 |

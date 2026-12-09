@@ -1,7 +1,10 @@
 # Criterios visuales
 
-Estado: Approved (2026-12-09; palabras del usuario: "Confirmo los tres documentos de
-diseño", sobre el mismo desvanecimiento al volver de la sección 6). Aprobada originalmente
+Estado: Approved (2026-12-09). Botón de buscar (sección 5): se mantiene el original
+(primary / onPrimary), aprobado con las palabras del usuario: "Perdón, me equivoqué de
+opción, déjalo de la forma original. El problema que había es que la lupa en mi
+dispositivo se veia negra, no blanca". Antes, el mismo día: "Confirmo los tres documentos
+de diseño", sobre el mismo desvanecimiento al volver de la sección 6. Aprobada originalmente
 el 2026-12-07. La subsección "Roles restantes de Material 3 (ampliación
 2026-12-08)" de la sección 1 fue aprobada por el usuario el 2026-12-08. Revisadas la sección 6 (movimiento) y la 8
 (docs/open-questions.md, entradas 17, 21 y 23-24) y aprobadas de nuevo por el usuario el
@@ -219,6 +222,31 @@ claro (4,66); surfaceDim no se usa en las pantallas aprobadas.
 - Indicador de progreso circular pequeño al cargar más resultados.
 - Snackbar y botones tonales o de texto para "Reintentar".
 - Chips o etiquetas pequeñas para la disponibilidad.
+
+### Botón circular de buscar (original restaurado, 2026-12-09)
+
+**Decisión del usuario (2026-12-09), palabras: "Perdón, me equivoqué de opción, déjalo de
+la forma original. El problema que había es que la lupa en mi dispositivo se veia negra,
+no blanca".** Nota de historia: ese mismo día se había elegido la opción B (secondary
+gris azulado, "Opción B") y se revirtió a petición del usuario porque fue un error de
+elección; el problema real era el icono oscuro, no el azul. La comparación de opciones
+queda archivada en [opciones-boton-busqueda.html](mockups/opciones-boton-busqueda.html).
+Rige el botón original: relleno primary con icono onPrimary.
+
+| Estado | Fondo, claro | Icono, claro | Fondo, oscuro | Icono, oscuro |
+|--------|--------------|--------------|---------------|---------------|
+| Activado | primary #0061A4 | onPrimary #FFFFFF | primary #9FCAFF | onPrimary #003258 |
+| Pulsado | primary con capa del 10 % de onPrimary | onPrimary #FFFFFF | primary con capa del 10 % de onPrimary | onPrimary #003258 |
+| Desactivado | #DDE1E8 | #8B9199 | #2F343A | #6F757D |
+
+Contraste del icono sobre el fondo activado, a mano (sin herramienta): unos 6,47 en claro
+y unos 7,75 en oscuro. El desactivado está exento de contraste (2,42 en claro). El área
+táctil es de 48 dp.
+
+**Regla explícita:** el color del icono debe fijarse de forma explícita a onPrimary (claro
+#FFFFFF, oscuro #003258) y nunca dejarse al color de contenido por defecto. En una captura
+del 2026-12-09 la lupa se veía negra sobre el azul en lugar de blanca (un icono #1A1C1E
+sobre #0061A4 daría 2,66). Pendiente para el developer en docs/open-questions.md.
 
 ## 6. Movimiento
 

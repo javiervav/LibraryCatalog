@@ -73,6 +73,16 @@
   @media (prefers-reduced-motion: reduce) { .sk { animation: none; background: var(--skel); } }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .annot { font-size: 12px; color: #3F4948; margin-top: 6px; }
+  /* Search button: original, primary / onPrimary (restored 2026-12-09; icon colour explicit). */
+  :root { --on-primary-btn: #FFFFFF; }
+  .dark { --on-primary-btn: #003258; }
+  .go { background: var(--primary); color: var(--on-primary-btn); }
+  .go .icon { fill: var(--on-primary-btn); }
+  .go.off { background: var(--disabled-bg); color: var(--disabled-fg); }
+  .go.off .icon { fill: var(--disabled-fg); }
+  .go.press { background-image: linear-gradient(rgba(255,255,255,.10), rgba(255,255,255,.10)); }
+  .dark .go.press { background-image: linear-gradient(rgba(0,50,88,.10), rgba(0,50,88,.10)); }
+  .mini { height: 140px; justify-content: flex-start; }
 </style>
 </head>
 <body>
@@ -85,9 +95,23 @@
   <symbol id="i-error" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></symbol>
 </svg>
 
-<h1>Búsqueda y resultados — Approved (revisión aprobada 2026-12-07, paleta azul profundo con fondo blanco)</h1>
+<h1>Búsqueda y resultados — Approved (revisión aprobada 2026-12-07, paleta azul profundo con fondo blanco; botón de buscar original primary/onPrimary, restaurado 2026-12-09)</h1>
 <p class="note">Aproximación web, no una especificación nativa de Material 3. Colores provisionales. Los libros, autores y cifras son datos de ejemplo inventados para ilustrar el diseño; no proceden del catálogo.</p>
 
+<h2>Botón de buscar: original (restaurado 2026-12-09)</h2>
+<p class="note">Fondo primary e icono onPrimary, fijado de forma explícita (claro #0061A4 / #FFFFFF; oscuro #9FCAFF / #003258). Activado, pulsado y desactivado, en claro y oscuro. Valores en visual-criteria.md (sección 5). La opción B se eligió y se revirtió el mismo día; ver opciones-boton-busqueda.html (archivo).</p>
+<div class="grid">
+  <div class="frame"><div class="label">Claro: activado, pulsado, desactivado</div>
+    <div class="phone mini">
+      <div class="search"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><span class="q">batman</span><span class="ibtn"><svg class="icon"><use href="#i-close"/></svg></span><span class="ibtn go"><svg class="icon"><use href="#i-search"/></svg></span></div>
+      <div class="search"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><span class="q">batman</span><span class="ibtn"><svg class="icon"><use href="#i-close"/></svg></span><span class="ibtn go press"><svg class="icon"><use href="#i-search"/></svg></span></div>
+      <div class="search"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><span class="ph">Buscar por título, autor o ISBN</span><span class="ibtn go off"><svg class="icon"><use href="#i-search"/></svg></span></div></div></div>
+  <div class="frame"><div class="label">Oscuro: activado, pulsado, desactivado</div>
+    <div class="phone mini dark">
+      <div class="search"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><span class="q">batman</span><span class="ibtn"><svg class="icon"><use href="#i-close"/></svg></span><span class="ibtn go"><svg class="icon"><use href="#i-search"/></svg></span></div>
+      <div class="search"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><span class="q">batman</span><span class="ibtn"><svg class="icon"><use href="#i-close"/></svg></span><span class="ibtn go press"><svg class="icon"><use href="#i-search"/></svg></span></div>
+      <div class="search"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><span class="ph">Buscar por título, autor o ISBN</span><span class="ibtn go off"><svg class="icon"><use href="#i-search"/></svg></span></div></div></div>
+</div>
 <h2>Barra de búsqueda siempre visible</h2>
 <div class="grid">
 

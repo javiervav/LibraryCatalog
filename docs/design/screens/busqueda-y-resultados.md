@@ -1,6 +1,9 @@
 # Pantalla: Búsqueda y resultados
 
-Estado: Approved (2026-12-09). Aprobada el 2026-12-07 (revisada para retirar la espera
+Estado: Approved (2026-12-09). Botón de buscar: se mantiene el original (primary /
+onPrimary), con las palabras del usuario: "Perdón, me equivoqué de opción, déjalo de la
+forma original. El problema que había es que la lupa en mi dispositivo se veia negra, no
+blanca". Aprobada el 2026-12-07 (revisada para retirar la espera
 larga y recoger la conservación de la lista, open-questions.md, entradas 22-24) y
 actualizada el 2026-12-09 por ADR-032 (búsqueda por palabra clave): el usuario aprobó los
 tres textos nuevos con sus palabras: "Apruebo los tres textos, pásalo al designer". Se
@@ -28,7 +31,9 @@ De arriba abajo:
    - Campo de texto con marcador "Buscar por título, autor o ISBN" (antes "Buscar por
      título"; se admite elipsis si no cabe).
    - Botón de borrar (X), visible solo si hay texto.
-   - Botón de buscar a la derecha, relleno de color primario.
+   - Botón de buscar a la derecha, circular, relleno primary (azul) con icono onPrimary
+     (blanco en claro, #003258 en oscuro), fijado de forma explícita. Valores por estado
+     en visual-criteria.md, sección 5.
 2. **Total de resultados** (solo si se conoce): "124 resultados" o "1 resultado". Texto
    pequeño en color secundario, sobre la lista. Si el total falta, la línea no aparece.
 3. **Lista de resultados** (tarjetas tonales, 16 dp de esquina), cada una con:
@@ -128,7 +133,8 @@ Notas:
 - Con fuente al 200 %: títulos y textos pasan a más líneas, nada se corta; el título puede
   superar las 2 líneas si el sistema lo exige (a verificar en el mockup).
 - Contraste, estimación manual aproximada (pendiente de verificar con herramienta):
-  color primario (#0061A4) sobre blanco ≈ 6,5:1; verde "Disponible" sobre la tarjeta clara
+  color primario (#0061A4) sobre blanco ≈ 6,5:1; icono del botón de buscar sobre su fondo
+  unos 6,47:1 en claro y unos 7,75:1 en oscuro; verde "Disponible" sobre la tarjeta clara
   (#EBEFF5) ≈ 5,6:1.
   El resto de pares no está verificado. El botón de buscar desactivado queda exento de
   contraste por ser un control desactivado, pero debe distinguirse del activo por forma

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Opciones de color del botón de buscar — ARCHIVADO (elegida la B, 2026-12-09)</title>
+<style>
+  /* PROPOSAL, Draft 2026-12-09. Nothing here is approved. Web approximation, not a native Material 3 spec. */
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 24px; background: #CFD6D5; font-family: Roboto, "Segoe UI", system-ui, sans-serif; color: #161D1D; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  .note { font-size: 13px; color: #3F4948; max-width: 820px; margin: 0 0 8px; }
+  .opts { display: flex; flex-wrap: wrap; gap: 20px; margin-top: 16px; }
+  .opt { width: 340px; background: #F4F6F6; border-radius: 16px; padding: 16px; }
+  .opt h2 { font-size: 17px; margin: 0 0 2px; }
+  .opt .rec { color: #0B5B2A; font-weight: 600; font-size: 12px; }
+  .opt .desc { font-size: 13px; margin: 4px 0 10px; color: #3F4948; }
+  table.hex { width: 100%; border-collapse: collapse; font-size: 12px; margin-bottom: 10px; }
+  table.hex th, table.hex td { text-align: left; padding: 3px 4px; border-bottom: 1px solid #D9DEDE; vertical-align: top; }
+  table.hex th { font-weight: 600; color: #3F4948; }
+  .sw { display: inline-block; width: 11px; height: 11px; border-radius: 50%; border: 1px solid #0006; vertical-align: -1px; margin-right: 4px; }
+  .theme { border-radius: 14px; padding: 10px; margin-bottom: 10px;
+    --surface: #FFFFFF; --on-surface: #1A1C1E; --on-variant: #42474E; --bar: #E4E8EF; --dis-bg: #DDE1E8; --dis-fg: #8B9199; }
+  .theme.dark { --surface: #111418; --on-surface: #E1E2E8; --on-variant: #C2C7CF; --bar: #272A30; --dis-bg: #2F343A; --dis-fg: #6F757D; }
+  .theme { background: var(--surface); color: var(--on-surface); }
+  .tl { font-size: 11px; color: var(--on-variant); margin: 0 0 6px; }
+  .st { font-size: 11px; color: var(--on-variant); margin: 6px 0 2px; }
+  .search { height: 56px; background: var(--bar); border-radius: 28px; display: flex; align-items: center; padding: 0 4px 0 16px; gap: 8px; }
+  .q { flex: 1; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ph { flex: 1; font-size: 14px; color: var(--on-variant); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .icon { width: 24px; height: 24px; fill: currentColor; flex: none; }
+  .ibtn { width: 48px; height: 48px; border-radius: 24px; display: grid; place-items: center; color: var(--on-variant); }
+  .go { background: var(--bg); color: var(--fg); }
+  .go.press { background-image: linear-gradient(var(--ov), var(--ov)); }
+  .go.off { background: var(--dis-bg); color: var(--dis-fg); }
+  /* Option colours (light / dark) */
+  .cur  { --bg:#0061A4; --fg:#FFFFFF; --ov:rgba(255,255,255,.10); }
+  .cur .dark  { --bg:#9FCAFF; --fg:#003258; --ov:rgba(0,50,88,.10); }
+  .oa   { --bg:#D1E4FF; --fg:#001D36; --ov:rgba(0,29,54,.10); }
+  .oa .dark   { --bg:#00497D; --fg:#D1E4FF; --ov:rgba(209,228,255,.10); }
+  .ob   { --bg:#535F70; --fg:#FFFFFF; --ov:rgba(255,255,255,.10); }
+  .ob .dark   { --bg:#BBC7DB; --fg:#253140; --ov:rgba(37,49,64,.10); }
+  .oc   { --bg:transparent; --fg:#0061A4; --ov:rgba(0,97,164,.10); }
+  .oc .dark   { --bg:transparent; --fg:#9FCAFF; --ov:rgba(159,202,255,.10); }
+  .oc .go.press { background-image: none; background-color: var(--ov); }
+  .oc .go.off { background: transparent; }
+  .od   { --bg:#2F3033; --fg:#F1F0F4; --ov:rgba(241,240,244,.10); }
+  .od .dark   { --bg:#E1E2E8; --fg:#2E3135; --ov:rgba(46,49,53,.10); }
+  .cur h2 { color: #555; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="s" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></symbol>
+  <symbol id="x" viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></symbol>
+</svg>
+
+<h1>Botón de buscar: opciones de color (ARCHIVADO: la opción B se eligió el 2026-12-09 y se revirtió el mismo día; se mantiene el botón original primary/onPrimary)</h1>
+<p class="note"><strong>Nota:</strong> el usuario eligió la B ("Opción B") por error y la revirtió el mismo día con estas palabras: "Perdón, me equivoqué de opción, déjalo de la forma original. El problema que había es que la lupa en mi dispositivo se veia negra, no blanca". Rige el original (primary #0061A4 / onPrimary #FFFFFF en claro; #9FCAFF / #003258 en oscuro), no ninguna de estas opciones. Se conserva solo como registro.</p>
+<p class="note">Cada tarjeta muestra la barra de búsqueda en claro y en oscuro, con el botón activado, pulsado y desactivado. El estado desactivado es el mismo en todas las opciones (exento de contraste). Contrastes calculados a mano (WCAG 2.x, ±0,02), umbral 4,5:1 para el icono. "Fondo/barra" es la silueta del botón frente a la barra (#E4E8EF claro, #272A30 oscuro). Aproximación web, no una especificación nativa de Material 3. Registro de la decisión: se eligió la opción B; las demás quedan descartadas. La referencia vigente es visual-criteria.md.</p>
+
+<div class="opts">
+
+<!-- ACTUAL -->
+<div class="opt cur"><h2>Actual (aprobado 2026-12-07)</h2>
+  <p class="desc">primary con onPrimary. El que no gusta. Referencia.</p>
+  <table class="hex"><tr><th></th><th>Fondo</th><th>Icono</th></tr>
+   <tr><td>Claro</td><td><span class="sw" style="background:#0061A4"></span>#0061A4</td><td><span class="sw" style="background:#FFF"></span>#FFFFFF</td></tr>
+   <tr><td>Oscuro</td><td><span class="sw" style="background:#9FCAFF"></span>#9FCAFF</td><td><span class="sw" style="background:#003258"></span>#003258</td></tr>
+   <tr><td colspan="3">Icono/fondo: 6,47 claro, 7,75 oscuro. Fondo/barra: 5,26 y 8,47.</td></tr></table>
+  <div class="theme"><p class="tl">Claro</p>
+    <div class="search"><svg class="icon" style="color:var(--on-variant)"><use href="#s"/></svg><span class="q">batman</span><span class="ibtn"><svg class="icon"><use href="#x"/></svg></span><span class="ibtn go"><svg class="icon"><use href="#s"/></svg></span></div>
+    <p class="st">Pulsado / desactivado</p>
+    <div class="search"><svg class="icon" style="color:var(--on-variant)"><use href="#s"/></svg><span class="q">batman</span><span class="ibtn"><svg class="icon"><use href="#x"/></svg></span><span class="ibtn go press"><svg class="icon"><use href="#s"/></svg></span></div>
+    <div class="search" style="margin-top:6px"><svg class="icon" style="color:var(--on-variant)"><use href="#s"/></svg><span class="ph">Buscar por título, autor o ISBN</span><span class="ibtn go off"><svg class="icon"><use href="#s"/></svg></span></div></div>
+  <div class="theme dark"><p class="tl">Oscuro</p>
+    <div class="search"><svg class="icon" style="color:var(--on-variant)"><use href="#s"/></svg><span class="q">batman</span><span class="ibtn"><svg class="icon"><use href="#x"/></svg></span><span class="ibtn go"><svg class="icon"><use href="#s"/></svg></span></div>
+    <p class="st">Pulsado / desactivado</p>
+    <div class="search"><svg class="icon" style="color:var(--on-variant)"><use href="#s"/></svg><span class="q">batman</span><span class="ibtn"><svg class="icon"><use href="#x"/></svg></span><span class="ibtn go press"><svg class="icon"><use href="#s"/></svg></span></div>
+    <div class="search" style="margin-top:6px"><svg class="icon" style="color:var(--on-variant)"><use href="#s"/></svg><span class="ph">Buscar por título, autor o ISBN</span><span class="ibtn go off"><svg class="icon"><use href="#s"/></svg></span></div></div>
+</div>
+
+<!-- A -->
+<div class="opt oa"><h2>Opción A. Tonal azul claro</h2>
+  <p class="desc">primaryContainer con onPrimaryContainer. La más suave; mismo azul pero pálido. La silueta casi no se ve: el botón se reconoce por el icono.</p>
+  <table class="hex"><tr><th></th><th>Fondo</th><th>Icono</th></tr>
+   <tr><td>Claro</td><td><span class="sw" style="background:#D1E4FF"></span>#D1E4FF</td><td><span class="sw" style="background:#001D36"></span>#001D36</td></tr>
+   <tr><td>Oscuro</td><td><span class="sw" style="background:#00497D"></span>#00497D</td><td><span class="sw" style="background:#D1E4FF"></span>#D1E4FF</td></tr>
+   <tr><td colspan="3">Icono/fondo: 13,23 claro, 7,23 oscuro. Fondo/barra: 1,05 y 1,54. Pulsado: 9,9 y 5,82.</td></tr></table>
+  <div class="theme"><p class="tl">Claro</p>
+    <div class="search"><svg class="icon" style="color:var(--on-variant)"><use href="#s"/></svg><span class="q">batman</span><span class="ibtn"><svg class="icon"><use href="#x"/></svg></span><span class="ibtn go"><svg class="icon"><use href="#s"/></svg></span></div>
+    <p class="st">Pulsado / desactivado</p>
+    <div class="search"><svg class="icon" style="color:var(--on-variant)"><use href="#s"/></svg><span class="q">batman</span><span class="ibtn"><svg class="icon"><use href="#x"/></svg></span><span class="ibtn go press"><svg class="icon"><use href="#s"/></svg></span></div>
+    <div class="search" style="margin-top:6px"><svg class="icon" style="color:var(--on-variant)"><use href="#s"/></svg><span class="ph">Buscar por título, autor o ISBN</span><span class="ibtn go off"><svg class="icon"><use href="#s"/></svg></span></div></div>
+  <div class="theme dark"><p class="tl">Oscuro</p>
+    <div class="search"><svg class="icon" style="color:var(--on-variant)"><use href="#s"/></svg><span class="q">batman</span><span class="ibtn"><svg class="icon"><use href="#x"/></svg></span><span class="ibtn go"><svg class="icon"><use href="#s"/></svg></span></div>
+    <p class="st">Pulsado / desactivado</p>
+    <div class="search"><svg class="icon" style="color:var(--on-variant)"><use href="#s"/></svg><span class="q">batman</span><span class="ibtn"><svg class="icon"><use href="#x"/></svg></span><span class="ibtn go press"><svg class="icon"><use href="#s"/></svg></span></div>
+    <div class="search" style="margin-top:6px"><svg class="icon" style="color:var(--on-variant)"><use href="#s"/></svg><span class="ph">Buscar por título, autor o ISBN</span><span class="ibtn go off"><svg class="icon"><use href="#s"/></svg></span></div></div>
+</div>
+
+<!-- B -->
+<div class="opt ob"><h2>Opción B. Gris azulado</h2><span class="rec">Recomendada por el designer</span>
+  <p class="desc">secondary con onSecondary. Botón claramente visible, sereno y fácil de distinguir del desactivado. Deja el azul para los textos y los botones de error.</p>
+  <table class="hex"><tr><th></th><th>Fondo</th><th>Icono</th></tr>
+   <tr><td>Claro</td><td><span class="sw" style="background:#535F70"></span>#535F70</td><td><span class="sw" style="background:#FFF"></span>#FFFFFF</td></tr>
+   <tr><td>Oscuro</td><td><span class="sw" style="background:#BBC7DB"></span>#BBC7DB</td><td><span class="sw" style="background:#253140"></span>#253140</td></tr>
+   <tr><td colspan="3">Icono/fondo: 6,49 claro, 7,72 oscuro. Fondo/barra: 5,28 y 8,42. Pulsado: 5,10 y 6,58.</td></tr></table>
+  <div class="theme"><p class="tl">Claro</p>
+    <div class="search"><svg class="icon" style="color:var(--on-variant)"><use href="#s"/></svg><span class="q">batman</span><span class="ibtn"><svg class="icon"><use href="#x"/></svg></span><span class="ibtn go"><svg class="icon"><use href="#s"/></svg></span></div>
+    <p class="st">Pulsado / desactivado</p>
+    <div class="search"><svg class="icon" style="color:var(--on-variant)"><use href="#s"/></svg><span class="q">batman</span><span class="ibtn"><svg class="icon"><use href="#x"/></svg></span><span class="ibtn go press"><svg class="icon"><use href="#s"/></svg></span></div>
+    <div class="search" style="margin-top:6px"><svg class="icon" style="color:var(--on-variant)"><use href="#s"/></svg><span class="ph">Buscar por título, autor o ISBN</span><span class="ibtn go off"><svg class="icon"><use href="#s"/></svg></span></div></div>
+  <div class="theme dark"><p class="tl">Oscuro</p>
+    <div class="search"><svg class="icon" style="color:var(--on-variant)"><use href="#s"/></svg><span class="q">batman</span><span class="ibtn"><svg class="icon"><use href="#x"/></svg></span><span class="ibtn go"><svg class="icon"><use href="#s"/></svg></span></div>
+    <p class="st">Pulsado / desactivado</p>
+    <div class="search"><svg class="icon" style="color:var(--on-variant)"><use href="#s"/></svg><span class="q">batman</span><span class="ibtn"><svg class="icon"><use href="#x"/></svg></span><span class="ibtn go press"><svg class="icon"><use href="#s"/></svg></span></div>
+    <div class="search" style="margin-top:6px"><svg class="icon" style="color:var(--on-variant)"><use href="#s"/></svg><span class="ph">Buscar por título, autor o ISBN</span><span class="ibtn go off"><svg class="icon"><use href="#s"/></svg></span></div></div>
+</div>
+
+<!-- C -->
+<div class="opt oc"><h2>Opción C. Sin círculo</h2>
+  <p class="desc">Solo el icono en primary sobre la barra; al pulsar aparece una capa circular. La más discreta, pero repite la lupa de la izquierda y no parece un botón.</p>
+  <table class="hex"><tr><th></th><th>Fondo</th><th>Icono</th></tr>
+   <tr><td>Claro</td><td>sin fondo</td><td><span class="sw" style="background:#0061A4"></span>#0061A4</td></tr>
+   <tr><td>Oscuro</td><td>sin fondo</td><td><span class="sw" style="background:#9FCAFF"></span>#9FCAFF</td></tr>
+   <tr><td colspan="3">Icono/barra: 5,26 claro, 8,47 oscuro.</td></tr></table>
+  <div class="theme"><p class="tl">Claro</p>
+    <div class="search"><svg class="icon" style="color:var(--on-variant)"><use href="#s"/></svg><span class="q">batman</span><span class="ibtn"><svg class="icon"><use href="#x"/></svg></span><span class="ibtn go"><svg class="icon"><use href="#s"/></svg></span></div>
+    <p class="st">Pulsado / desactivado</p>
+    <div class="search"><svg class="icon" style="color:var(--on-variant)"><use href="#s"/></svg><span class="q">batman</span><span class="ibtn"><svg class="icon"><use href="#x"/></svg></span><span class="ibtn go press"><svg class="icon"><use href="#s"/></svg></span></div>
+    <div class="search" style="margin-top:6px"><svg class="icon" style="color:var(--on-variant)"><use href="#s"/></svg><span class="ph">Buscar por título, autor o ISBN</span><span class="ibtn go off"><svg class="icon"><use href="#s"/></svg></span></div></div>
+  <div class="theme dark"><p class="tl">Oscuro</p>
+    <div class="search"><svg class="icon" style="color:var(--on-variant)"><use href="#s"/></svg><span class="q">batman</span><span class="ibtn"><svg class="icon"><use href="#x"/></svg></span><span class="ibtn go"><svg class="icon"><use href="#s"/></svg></span></div>
+    <p class="st">Pulsado / desactivado</p>
+    <div class="search"><svg class="icon" style="color:var(--on-variant)"><use href="#s"/></svg><span class="q">batman</span><span class="ibtn"><svg class="icon"><use href="#x"/></svg></span><span class="ibtn go press"><svg class="icon"><use href="#s"/></svg></span></div>
+    <div class="search" style="margin-top:6px"><svg class="icon" style="color:var(--on-variant)"><use href="#s"/></svg><span class="ph">Buscar por título, autor o ISBN</span><span class="ibtn go off"><svg class="icon"><use href="#s"/></svg></span></div></div>
+</div>
+
+<!-- D -->
+<div class="opt od"><h2>Opción D. Grafito neutro</h2>
+  <p class="desc">inverseSurface con inverseOnSurface. Sin azul: un círculo casi negro en claro y claro en oscuro. Muy legible, pero es el que más destaca por contraste (no por color).</p>
+  <table class="hex"><tr><th></th><th>Fondo</th><th>Icono</th></tr>
+   <tr><td>Claro</td><td><span class="sw" style="background:#2F3033"></span>#2F3033</td><td><span class="sw" style="background:#F1F0F4"></span>#F1F0F4</td></tr>
+   <tr><td>Oscuro</td><td><span class="sw" style="background:#E1E2E8"></span>#E1E2E8</td><td><span class="sw" style="background:#2E3135"></span>#2E3135</td></tr>
+   <tr><td colspan="3">Icono/fondo: 11,63 claro, 10,12 oscuro. Fondo/barra: 10,75 y 11,13. Pulsado: no calculado.</td></tr></table>
+  <div class="theme"><p class="tl">Claro</p>
+    <div class="search"><svg class="icon" style="color:var(--on-variant)"><use href="#s"/></svg><span class="q">batman</span><span class="ibtn"><svg class="icon"><use href="#x"/></svg></span><span class="ibtn go"><svg class="icon"><use href="#s"/></svg></span></div>
+    <p class="st">Pulsado / desactivado</p>
+    <div class="search"><svg class="icon" style="color:var(--on-variant)"><use href="#s"/></svg><span class="q">batman</span><span class="ibtn"><svg class="icon"><use href="#x"/></svg></span><span class="ibtn go press"><svg class="icon"><use href="#s"/></svg></span></div>
+    <div class="search" style="margin-top:6px"><svg class="icon" style="color:var(--on-variant)"><use href="#s"/></svg><span class="ph">Buscar por título, autor o ISBN</span><span class="ibtn go off"><svg class="icon"><use href="#s"/></svg></span></div></div>
+  <div class="theme dark"><p class="tl">Oscuro</p>
+    <div class="search"><svg class="icon" style="color:var(--on-variant)"><use href="#s"/></svg><span class="q">batman</span><span class="ibtn"><svg class="icon"><use href="#x"/></svg></span><span class="ibtn go"><svg class="icon"><use href="#s"/></svg></span></div>
+    <p class="st">Pulsado / desactivado</p>
+    <div class="search"><svg class="icon" style="color:var(--on-variant)"><use href="#s"/></svg><span class="q">batman</span><span class="ibtn"><svg class="icon"><use href="#x"/></svg></span><span class="ibtn go press"><svg class="icon"><use href="#s"/></svg></span></div>
+    <div class="search" style="margin-top:6px"><svg class="icon" style="color:var(--on-variant)"><use href="#s"/></svg><span class="ph">Buscar por título, autor o ISBN</span><span class="ibtn go off"><svg class="icon"><use href="#s"/></svg></span></div></div>
+</div>
+
+</div>
+</body>
+</html>
