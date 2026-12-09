@@ -1,3 +1,11 @@
+<!--
+  Source: Material Icons by Google, icon "search" (style: Filled),
+  https://github.com/google/material-design-icons
+  (src/action/search/materialicons/24px.svg).
+  License: Apache License 2.0, https://www.apache.org/licenses/LICENSE-2.0
+  Modified: converted from SVG to Android Vector Drawable; geometry unchanged.
+  See THIRD_PARTY_NOTICES.md at the repository root.
+-->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp"
     android:height="24dp"
