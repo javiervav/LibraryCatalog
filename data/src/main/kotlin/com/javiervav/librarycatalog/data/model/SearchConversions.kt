@@ -20,7 +20,7 @@ internal fun SearchResultDto.toModel(): BookSummaryModel = BookSummaryModel(
 )
 
 /** Removes ISBD punctuation around a date (", 2020" -> "2020"). Blank gives null. */
-private fun normalizeYear(rawDate: String): String? =
+internal fun normalizeYear(rawDate: String): String? =
     rawDate.trim { it.isWhitespace() || it in ISBD_PUNCTUATION }.ifEmpty { null }
 
 private const val ISBD_PUNCTUATION = ",.;:/"

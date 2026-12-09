@@ -5,6 +5,8 @@ import com.javiervav.librarycatalog.data.datasource.remote.SourceException
 import com.javiervav.librarycatalog.data.model.toModel
 import com.javiervav.librarycatalog.domain.common.Outcome
 import com.javiervav.librarycatalog.domain.error.CatalogError
+import com.javiervav.librarycatalog.domain.model.BookDetailModel
+import com.javiervav.librarycatalog.domain.model.BookId
 import com.javiervav.librarycatalog.domain.model.SearchPageModel
 import com.javiervav.librarycatalog.domain.repository.CatalogRepository
 import java.io.IOException
@@ -19,6 +21,9 @@ internal class DefaultCatalogRepository @Inject constructor(
 
     override suspend fun searchBooks(query: String, page: Int): Outcome<SearchPageModel, CatalogError> =
         outcomeOf { remote.search(query, offset = page * PAGE_SIZE).toModel() }
+
+    override suspend fun getBookDetail(id: BookId): Outcome<BookDetailModel, CatalogError> =
+        outcomeOf { remote.getBookDetail(id.value).toModel() }
 }
 
 /**

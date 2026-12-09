@@ -1,8 +1,10 @@
 # Experiencia
 
-Estado: Approved (2026-12-07). Revisado el principio 4 y la navegación
+Estado: Approved (2026-12-09). Revisado el principio 4 y la navegación
 (docs/open-questions.md, entradas 17, 22-24) y aprobado de nuevo por el usuario el
-2026-12-07.
+2026-12-07. Aprobada el 2026-12-09 la unificación del efecto de volver (mismo
+desvanecimiento con la flecha y con el atrás del sistema); palabras del usuario:
+"Confirmo los tres documentos de diseño".
 
 ## Principios
 
@@ -42,8 +44,9 @@ Estado: Approved (2026-12-07). Revisado el principio 4 y la navegación
 - Volver desde la ficha regresa a los resultados en el mismo punto, con la lista ya
   cargada (viable según el architect). Si Android cierra la app en segundo plano, la
   búsqueda vuelve al estado inicial conservando el texto escrito; la lista se pierde.
-- El gesto de atrás del sistema y el botón de atrás de la barra superior hacen lo mismo.
-  Volver cancela cualquier petición en curso.
+- El gesto de atrás del sistema y el botón de atrás de la barra superior hacen lo mismo y
+  con el mismo efecto visual: un desvanecimiento, sin la animación predictiva que reduce
+  la pantalla. Volver cancela cualquier petición en curso.
 - Una nueva búsqueda sustituye a la anterior y cancela la que estuviera en curso.
 - Las peticiones solo se lanzan por una acción de la persona usuaria (buscar, abrir una
   ficha, cargar más, reintentar).

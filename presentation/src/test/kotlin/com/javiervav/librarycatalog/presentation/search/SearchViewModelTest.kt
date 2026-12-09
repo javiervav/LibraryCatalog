@@ -2,6 +2,7 @@ package com.javiervav.librarycatalog.presentation.search
 
 import com.javiervav.librarycatalog.domain.common.Outcome
 import com.javiervav.librarycatalog.domain.error.CatalogError
+import com.javiervav.librarycatalog.domain.model.BookDetailModel
 import com.javiervav.librarycatalog.domain.model.BookId
 import com.javiervav.librarycatalog.domain.model.SearchPageModel
 import com.javiervav.librarycatalog.domain.model.aBookSummaryModel
@@ -32,6 +33,9 @@ class SearchViewModelTest {
             calls += call
             return call.result.await()
         }
+
+        override suspend fun getBookDetail(id: BookId): Outcome<BookDetailModel, CatalogError> =
+            error("Not used by the search tests")
     }
 
     private val repository = ControlledRepository()

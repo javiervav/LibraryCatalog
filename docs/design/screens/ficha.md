@@ -1,6 +1,7 @@
 # Pantalla: Ficha del libro
 
-Estado: Approved (2026-12-07). Revisada para retirar la espera larga y la carga con datos
+Estado: Approved (2026-12-09; palabras del usuario: "Confirmo los tres documentos de
+diseño", sobre el mismo desvanecimiento al volver). Aprobada originalmente el 2026-12-07. Revisada para retirar la espera larga y la carga con datos
 del resultado (docs/open-questions.md, entradas 18 y 22-24) y para dejar el texto
 seleccionable fuera de la v1 (entrada 25). Aprobada de nuevo por el usuario el 2026-12-07. Paleta azul profundo y fondo blanco.
 Mockup: [ficha.html](../mockups/ficha.html)
@@ -76,7 +77,8 @@ Los campos se apilan en vertical (no en columnas) para que aguanten fuentes gran
 - **Entrar:** al tocar un resultado de la lista. La petición se lanza al entrar.
 - **Atrás** (flecha o gesto del sistema): vuelve a los resultados con la lista y la
   posición conservadas (viable según el architect, pregunta 17(c)). Si hay una petición en
-  curso, se cancela. La ficha se abre con la transición por defecto del sistema de
+  curso, se cancela. Al volver se aplica el mismo desvanecimiento con la flecha y con el
+  gesto o botón del sistema (sin animación predictiva que reduce la pantalla). La ficha se abre con la transición por defecto del sistema de
   navegación, sin transición de contenedor propia.
 - **Rotar la pantalla** conserva la ficha abierta.
 - **Reintentar:** repite la petición de la ficha.

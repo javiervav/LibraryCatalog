@@ -3,10 +3,13 @@ package com.javiervav.librarycatalog.data.repository
 import com.javiervav.librarycatalog.data.datasource.remote.CatalogRemoteDataSource
 import com.javiervav.librarycatalog.data.datasource.remote.SourceException
 import com.javiervav.librarycatalog.data.model.BookDetailDto
+import com.javiervav.librarycatalog.data.model.ItemDto
 import com.javiervav.librarycatalog.data.model.SearchPageDto
 import com.javiervav.librarycatalog.data.model.SearchResultDto
 import com.javiervav.librarycatalog.domain.common.Outcome
 import com.javiervav.librarycatalog.domain.error.CatalogError
+import com.javiervav.librarycatalog.domain.model.BookId
+import com.javiervav.librarycatalog.domain.model.CopyStatusModel
 import java.io.IOException
 import kotlin.coroutines.cancellation.CancellationException
 import kotlin.test.Test
@@ -16,16 +19,22 @@ import kotlinx.coroutines.test.runTest
 
 class DefaultCatalogRepositoryTest {
 
-    private class FakeRemote(var behavior: () -> SearchPageDto) : CatalogRemoteDataSource {
+    private class FakeRemote(
+        var detailBehavior: () -> BookDetailDto = { throw UnsupportedOperationException("Not used by the search tests") },
+        var behavior: () -> SearchPageDto,
+    ) : CatalogRemoteDataSource {
         val calls = mutableListOf<Pair<String, Int>>()
+        val detailCalls = mutableListOf<String>()
 
         override suspend fun search(query: String, offset: Int): SearchPageDto {
             calls += query to offset
             return behavior()
         }
 
-        override suspend fun getBookDetail(biblionumber: String): BookDetailDto =
-            throw UnsupportedOperationException("Not used by the search tests")
+        override suspend fun getBookDetail(biblionumber: String): BookDetailDto {
+            detailCalls += biblionumber
+            return detailBehavior()
+        }
     }
 
     private val page = SearchPageDto(
@@ -77,5 +86,56 @@ class DefaultCatalogRepositoryTest {
         val repository = DefaultCatalogRepository(FakeRemote { throw CancellationException("cancelled") })
 
         assertFailsWith<CancellationException> { repository.searchBooks("a", 0) }
+    }
+
+    private fun detailDto() = BookDetailDto(
+        biblionumber = "9",
+        title = "Title",
+        authors = listOf("Author"),
+        rawDate = ", 2020",
+        publisher = "Publisher",
+        isbns = listOf("1"),
+        summary = null,
+        items = listOf(
+            ItemDto("Town – Miguel González Garcés", "Sala", "N A", "InStock", "available", "Dispoñible", null),
+            ItemDto("Other library", "Sala", "N B", "InStock", "available", "Dispoñible", null),
+        ),
+    )
+
+    @Test
+    fun `detail success converts and asks for the biblionumber`() = runTest {
+        val remote = FakeRemote(detailBehavior = { detailDto() }) { page }
+
+        val outcome = DefaultCatalogRepository(remote).getBookDetail(BookId("9"))
+
+        val value = (outcome as Outcome.Success).value
+        assertEquals(listOf("9"), remote.detailCalls)
+        assertEquals(BookId("9"), value.id)
+        assertEquals("2020", value.year)
+        assertEquals(1, value.copies.size)
+        assertEquals(CopyStatusModel.Available, value.copies.single().status)
+    }
+
+    @Test
+    fun `detail IOException is Network`() = runTest {
+        val repository = DefaultCatalogRepository(FakeRemote(detailBehavior = { throw IOException("down") }) { page })
+
+        assertEquals(Outcome.Failure(CatalogError.Network), repository.getBookDetail(BookId("9")))
+    }
+
+    @Test
+    fun `detail SourceException is Source`() = runTest {
+        val repository = DefaultCatalogRepository(FakeRemote(detailBehavior = { throw SourceException("bad") }) { page })
+
+        assertEquals(Outcome.Failure(CatalogError.Source), repository.getBookDetail(BookId("9")))
+    }
+
+    @Test
+    fun `detail cancellation is rethrown`() = runTest {
+        val repository = DefaultCatalogRepository(
+            FakeRemote(detailBehavior = { throw CancellationException("cancelled") }) { page },
+        )
+
+        assertFailsWith<CancellationException> { repository.getBookDetail(BookId("9")) }
     }
 }

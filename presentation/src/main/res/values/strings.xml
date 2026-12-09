@@ -30,4 +30,37 @@
     <string name="search_error_service_title">El catálogo no responde</string>
     <string name="search_error_service_text">El servicio del catálogo ha fallado. Intentar de nuevo en unos minutos.</string>
     <string name="search_next_page_error">No se pudieron cargar más resultados</string>
+
+    <!-- Detail screen. Texts fixed by docs/design/screens/ficha.md (Spanish). -->
+    <string name="detail_action_back">Volver</string>
+    <string name="detail_section_copies">Dónde encontrarlo</string>
+    <!-- PluralsCandidate ignored: the summary only shows with 2 or more copies, so the plural form never changes. -->
+    <string name="detail_copies_summary" tools:ignore="PluralsCandidate">%1$d de %2$d ejemplares disponibles</string>
+    <string name="detail_status_available">Disponible</string>
+    <string name="detail_status_checked_out_until">Prestado hasta %1$s</string>
+    <string name="detail_status_checked_out">Prestado</string>
+    <string name="detail_label_call_number">Signatura</string>
+    <string name="detail_label_location">Sala</string>
+    <string name="detail_call_number_missing">Signatura no indicada</string>
+    <string name="detail_location_missing">Sala no indicada</string>
+    <string name="detail_no_copies">Sin ejemplares en la Biblioteca González Garcés</string>
+    <string name="detail_section_data">Datos</string>
+    <string name="detail_label_publisher">Editorial</string>
+    <string name="detail_label_isbn">ISBN</string>
+    <string name="detail_section_summary">Resumen</string>
+    <string name="detail_summary_read_more">Leer más</string>
+    <string name="detail_summary_read_less">Leer menos</string>
+    <string name="detail_loading_announcement">Cargando ficha…</string>
+    <string name="detail_error_no_connection_title">Sin conexión</string>
+    <string name="detail_error_no_connection_text">No se pudo conectar con el catálogo. Comprobar la conexión e intentar de nuevo.</string>
+    <string name="detail_error_service_title">El catálogo no responde</string>
+    <string name="detail_error_service_text">El servicio del catálogo ha fallado. Intentar de nuevo en unos minutos.</string>
+    <string name="detail_action_retry">Reintentar</string>
+
+    <!-- Spoken forms (design, "Accesibilidad"): not visible texts. -->
+    <string name="detail_copy_description">Ejemplar %1$d de %2$d. %3$s. %4$s. %5$s.</string>
+    <string name="detail_call_number_spoken">Signatura %1$s</string>
+    <string name="detail_location_spoken">Sala %1$s</string>
+    <string name="detail_summary_collapsed">Contraído</string>
+    <string name="detail_summary_expanded">Expandido</string>
 </resources>

@@ -1,6 +1,8 @@
 # Criterios visuales
 
-Estado: Approved (2026-12-07). La subsección "Roles restantes de Material 3 (ampliación
+Estado: Approved (2026-12-09; palabras del usuario: "Confirmo los tres documentos de
+diseño", sobre el mismo desvanecimiento al volver de la sección 6). Aprobada originalmente
+el 2026-12-07. La subsección "Roles restantes de Material 3 (ampliación
 2026-12-08)" de la sección 1 fue aprobada por el usuario el 2026-12-08. Revisadas la sección 6 (movimiento) y la 8
 (docs/open-questions.md, entradas 17, 21 y 23-24) y aprobadas de nuevo por el usuario el
 2026-12-07. Paleta azul profundo y fondo blanco. El contraste de los colores
@@ -223,7 +225,10 @@ claro (4,66); surfaceDim no se usa en las pantallas aprobadas.
 - Transición entre resultado y ficha: la que ofrece por defecto la navegación (Navigation 3),
   sin transición de contenedor propia (decidido el 2026-12-07, pregunta 17(b)). No se
   diseña movimiento propio para ella.
-- Atrás predictivo de Android cuando el sistema lo ofrezca.
+- Volver desde la ficha usa siempre el mismo desvanecimiento (fundido de la pantalla), tanto
+  con la flecha de la barra superior como con el botón o gesto de atrás del sistema. No se
+  usa la animación predictiva de Android que reduce la pantalla (decidido el 2026-12-09, a
+  petición del usuario).
 - Respetar "reducir animaciones" del sistema: esqueletos sin brillo. Si la transición por
   defecto lo respeta no está verificado; el architect lo comprobará al implementar.
 - Esqueletos: brillo de unos 1,4 s en bucle, sin parada, hasta que llega la respuesta o el

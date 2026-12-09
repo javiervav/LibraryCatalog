@@ -1,0 +1,173 @@
+package com.javiervav.librarycatalog.data.model
+
+import com.javiervav.librarycatalog.data.datasource.remote.parseBookDetail
+import com.javiervav.librarycatalog.domain.model.BookCopyModel
+import com.javiervav.librarycatalog.domain.model.BookId
+import com.javiervav.librarycatalog.domain.model.CopyStatusModel
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertNull
+
+class BookDetailConversionsTest {
+
+    private fun item(
+        availability: String? = "OutOfStock",
+        statusClass: String? = "checkedout",
+        statusLabel: String? = "Prestado",
+        dueDate: String? = "05/12/2026",
+        homeLibrary: String = "A Coruña – Biblioteca Pública Miguel González Garcés",
+        callNumber: String? = "N RUSH qui",
+        location: String? = "Sala préstamo",
+    ) = ItemDto(homeLibrary, location, callNumber, availability, statusClass, statusLabel, dueDate)
+
+    private fun status(item: ItemDto) = item.toModel().status
+
+    @Test
+    fun `available copy`() {
+        val model = item("InStock", "available", "Dispoñible", null).toModel()
+
+        assertEquals(BookCopyModel(CopyStatusModel.Available, "N RUSH qui", "Sala préstamo"), model)
+    }
+
+    @Test
+    fun `checkedout with due date`() {
+        assertEquals(CopyStatusModel.CheckedOut("05/12/2026"), status(item()))
+    }
+
+    @Test
+    fun `checkedout without due date`() {
+        assertEquals(CopyStatusModel.CheckedOut(null), status(item(dueDate = null)))
+    }
+
+    @Test
+    fun `checkedout with blank due date`() {
+        assertEquals(CopyStatusModel.CheckedOut(null), status(item(dueDate = "  ")))
+    }
+
+    @Test
+    fun `checkedout with InStock is still checked out`() {
+        assertEquals(CopyStatusModel.CheckedOut("05/12/2026"), status(item(availability = "InStock")))
+    }
+
+    @Test
+    fun `checkedout with absent availability`() {
+        assertEquals(CopyStatusModel.CheckedOut("05/12/2026"), status(item(availability = null)))
+    }
+
+    @Test
+    fun `other class with label`() {
+        assertEquals(
+            CopyStatusModel.Unavailable("En tránsito"),
+            status(item(statusClass = "intransit", statusLabel = "En tránsito")),
+        )
+    }
+
+    @Test
+    fun `absent class with label`() {
+        assertEquals(CopyStatusModel.Unavailable("Perdido"), status(item(statusClass = null, statusLabel = "Perdido")))
+    }
+
+    @Test
+    fun `null label gives the fallback`() {
+        assertEquals(
+            CopyStatusModel.Unavailable("No disponible"),
+            status(item(statusClass = "lost", statusLabel = null)),
+        )
+        assertEquals(UNAVAILABLE_FALLBACK_LABEL, "No disponible")
+    }
+
+    @Test
+    fun `blank label gives the fallback`() {
+        assertEquals(
+            CopyStatusModel.Unavailable("No disponible"),
+            status(item(statusClass = null, statusLabel = " ")),
+        )
+    }
+
+    @Test
+    fun `available class without InStock is Unavailable`() {
+        assertEquals(
+            CopyStatusModel.Unavailable("Dispoñible"),
+            status(item(availability = "OutOfStock", statusClass = "available", statusLabel = "Dispoñible", dueDate = null)),
+        )
+        assertEquals(
+            CopyStatusModel.Unavailable("Dispoñible"),
+            status(item(availability = null, statusClass = "available", statusLabel = "Dispoñible", dueDate = null)),
+        )
+    }
+
+    @Test
+    fun `InStock without available class is Unavailable`() {
+        assertEquals(
+            CopyStatusModel.Unavailable("Prestado"),
+            status(item(availability = "InStock", statusClass = null)),
+        )
+    }
+
+    @Test
+    fun `detail keeps only target library copies in original order`() {
+        val dto = BookDetailDto(
+            biblionumber = "42",
+            title = "Title",
+            authors = listOf("A"),
+            rawDate = ", 2020.",
+            publisher = "P",
+            isbns = listOf("1", "2"),
+            summary = "S",
+            items = listOf(
+                item(homeLibrary = "Other", callNumber = "X"),
+                item("InStock", "available", "Dispoñible", null, callNumber = "first"),
+                item(homeLibrary = "Another", callNumber = "Y"),
+                item(callNumber = "second"),
+            ),
+        )
+
+        val model = dto.toModel()
+
+        assertEquals(BookId("42"), model.id)
+        assertEquals("Title", model.title)
+        assertEquals(listOf("A"), model.authors)
+        assertEquals("2020", model.year)
+        assertEquals("P", model.publisher)
+        assertEquals(listOf("1", "2"), model.isbns)
+        assertEquals("S", model.summary)
+        assertEquals(listOf("first", "second"), model.copies.map { it.callNumber })
+    }
+
+    @Test
+    fun `no copies at the target library gives empty list`() {
+        val dto = BookDetailDto("1", "T", emptyList(), null, null, emptyList(), null, listOf(item(homeLibrary = "Other")))
+
+        val model = dto.toModel()
+
+        assertEquals(emptyList(), model.copies)
+        assertNull(model.year)
+    }
+
+    @Test
+    fun `real page gives one available copy at the target library`() {
+        val html = checkNotNull(javaClass.classLoader?.getResourceAsStream("detail-1803751.html"))
+            .use { it.readBytes().toString(Charsets.UTF_8) }
+
+        val dto = parseBookDetail(html)
+        val model = dto.toModel()
+
+        assertEquals(13, dto.items.size)
+        assertEquals(12, dto.items.count { it.isAvailable() })
+        assertEquals("2020", model.year)
+        assertEquals(
+            listOf(BookCopyModel(CopyStatusModel.Available, "N RUSH qui", "Sala préstamo")),
+            model.copies,
+        )
+    }
+
+    @Test
+    fun `real page checked out copy keeps its due date`() {
+        val html = checkNotNull(javaClass.classLoader?.getResourceAsStream("detail-1803751.html"))
+            .use { it.readBytes().toString(Charsets.UTF_8) }
+
+        val checkedOut = parseBookDetail(html).items.single { !it.isAvailable() }
+
+        assertEquals(CopyStatusModel.CheckedOut(checkedOut.dueDate), checkedOut.toModel().status)
+    }
+}

@@ -1,0 +1,18 @@
+<!--
+  Source: Material Icons by Google, icon "arrow_back" (style: Filled),
+  https://github.com/google/material-design-icons
+  (src/navigation/arrow_back/materialicons/24px.svg).
+  License: Apache License 2.0, https://www.apache.org/licenses/LICENSE-2.0
+  Modified: converted from SVG to Android Vector Drawable; geometry unchanged.
+  See THIRD_PARTY_NOTICES.md at the repository root.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:autoMirrored="true"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M20,11H7.83l5.59,-5.59L12,4l-8,8 8,8 1.41,-1.41L7.83,13H20v-2z" />
+</vector>

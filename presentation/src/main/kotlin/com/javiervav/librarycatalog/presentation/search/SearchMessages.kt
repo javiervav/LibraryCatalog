@@ -81,7 +81,7 @@ internal fun ErrorMessage(
 }
 
 @Composable
-private fun CenteredMessage(
+internal fun CenteredMessage(
     icon: ImageVector,
     iconTint: Color,
     title: String,

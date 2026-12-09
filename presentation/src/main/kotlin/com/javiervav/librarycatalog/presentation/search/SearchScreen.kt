@@ -25,7 +25,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
 /** Maximum content width on wide screens (visual-criteria.md, section 8). */
-private val MaxContentWidth = 640.dp
+internal val MaxContentWidth = 640.dp
 
 /** Search screen with state: gets its [SearchViewModel] and collects its state. */
 @Composable
