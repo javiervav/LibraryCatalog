@@ -1,6 +1,6 @@
 # Contratos de dominio y de datos
 
-Derived from: [ADR-001](adr/ADR-001-fuente-de-datos-catalogo.md), [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-005](adr/ADR-005-cliente-http-y-parseo-html.md), [ADR-007](adr/ADR-007-politica-de-red.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-009](adr/ADR-009-anotaciones-inyeccion-en-domain.md), [ADR-010](adr/ADR-010-data-como-libreria-android.md), [ADR-011](adr/ADR-011-modelo-de-errores.md), [ADR-014](adr/ADR-014-paginacion-de-resultados.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md), [ADR-022](adr/ADR-022-modelos-de-ui-propios.md), [ADR-023](adr/ADR-023-timeouts-por-defecto.md), [ADR-028](adr/ADR-028-paquete-raiz-de-app.md), [ADR-030](adr/ADR-030-busqueda-con-un-unico-resultado.md)
+Derived from: [ADR-001](adr/ADR-001-fuente-de-datos-catalogo.md), [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-005](adr/ADR-005-cliente-http-y-parseo-html.md), [ADR-007](adr/ADR-007-politica-de-red.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-009](adr/ADR-009-anotaciones-inyeccion-en-domain.md), [ADR-010](adr/ADR-010-data-como-libreria-android.md), [ADR-011](adr/ADR-011-modelo-de-errores.md), [ADR-014](adr/ADR-014-paginacion-de-resultados.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md), [ADR-022](adr/ADR-022-modelos-de-ui-propios.md), [ADR-023](adr/ADR-023-timeouts-por-defecto.md), [ADR-028](adr/ADR-028-paquete-raiz-de-app.md), [ADR-030](adr/ADR-030-busqueda-con-un-unico-resultado.md); [ADR-032](adr/ADR-032-busqueda-por-palabra-clave.md)
 
 > **Estado: Vigente.** Aprobado por el usuario el 2026-12-06; `BookId` cambiado a
 > `data class` con aprobación del usuario el 2026-12-07; nombres de modelos y
@@ -287,9 +287,13 @@ internal interface CatalogRemoteDataSource {
 internal class SourceException(message: String, cause: Throwable? = null) : Exception(message, cause)
 ```
 
-- Construye las URL de `opac-search.pl` (`idx=ti`, `q`, `branch_group_limit=branch:BC`,
+- Construye las URL de `opac-search.pl` (`idx`, `q`, `branch_group_limit=branch:BC`,
   `offset`) y `opac-detail.pl` (`biblionumber`). El parámetro `language=es-ES` lo añade el
   interceptor (ADR-007), no la fuente.
+- **Índice de búsqueda ([ADR-032](adr/ADR-032-busqueda-por-palabra-clave.md)):** `idx`
+  va **vacío** (`idx=`, palabra clave), igual que la web del OPAC: no se envía `idx=ti`
+  ni se omite el parámetro. El HTML de respuesta es el mismo (código de
+  Koha 18.11, `koha-opac.md`, sección 4), así que `parseSearchResults` no cambia.
 - El `OkHttpClient` no sigue redirecciones (ADR-030). Respuesta no 2xx, incluida
   cualquier 3xx: `SourceException`, con una única excepción en `search`:
 - **Búsqueda con un único resultado (ADR-030).** Koha responde 3xx hacia
@@ -434,6 +438,7 @@ internal fun BookDetailDto.toSearchResultDto(): SearchResultDto
 |------|-----------|
 | Texto vacío o solo espacios | El ViewModel no llama al caso de uso; no hay petición. En la UI, el botón de buscar está desactivado (`ui-models.md`) |
 | Búsqueda sin resultados | `Success(SearchPageModel(emptyList(), hasMore = false, totalCount = 0))`, o `totalCount = null` si el total no se puede leer |
+| Texto que coincide con el autor, la materia u otro campo y no con el título (por ejemplo, "frank miller") | Los mismos resultados que la web (`idx=` vacío, ADR-032); con el antiguo `idx=ti` daba 0 |
 | Búsqueda con un único resultado (Koha redirige a `opac-detail.pl`) | Se pide la ficha y se devuelve `Success(SearchPageModel(listOf(libro), hasMore = false, totalCount = 1))` (ADR-030) |
 | Redirección no esperada (cualquier 3xx que no sea la anterior, también en la ficha) | `Failure(CatalogError.Source)` (ADR-030) |
 | Sin conexión o timeout de conexión o de lectura (10 s, valores por defecto de OkHttp, ADR-023) | `Failure(CatalogError.Network)` |
@@ -545,3 +550,8 @@ internal fun BookDetailDto.toSearchResultDto(): SearchResultDto
   otros estados. Sin ADR: no cambia dependencias ni contratos de `:domain`. Además, a
   petición del reviewer, se documenta lo ya implementado: una ficha con título pero
   sin `biblionumber` es `SourceException` (opción prudente; el dato es crítico).
+- 2026-12-09, índice de búsqueda: "frank miller" da 0 resultados en la app (`idx=ti`) y
+  53 en la web (`idx=` vacío, palabra clave). El usuario elige pasar a palabra clave
+  ("Opción 1, pásalo al architect"). Se redacta ADR-032, que el usuario acepta el mismo
+  día ("Acepto el ADR-032, pásalo al architect"). La sección 4 fija `idx=` vacío. Los
+  contratos de `:domain` no cambian.

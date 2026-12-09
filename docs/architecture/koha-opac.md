@@ -1,6 +1,6 @@
 # Fuente externa: Koha OPAC de la Rede de Bibliotecas de Galicia
 
-Derivado de: [ADR-001](adr/ADR-001-fuente-de-datos-catalogo.md)
+Derivado de: [ADR-001](adr/ADR-001-fuente-de-datos-catalogo.md); [ADR-032](adr/ADR-032-busqueda-por-palabra-clave.md) (índice de búsqueda)
 
 Documento de referencia sobre cómo es la fuente de datos. No contiene decisiones: las
 decisiones están en los ADRs. Cada dato indica si está **verificado** o es un
@@ -62,7 +62,26 @@ rige por el [ADR-001](adr/ADR-001-fuente-de-datos-catalogo.md).
 ## 4. Búsqueda (`opac-search.pl`)
 
 ### Petición
-- Parámetros de la spec: `idx=ti`, `q={query}`, `branch_group_limit=branch:BC`.
+- Parámetros de la spec: `idx=ti`, `q={query}`, `branch_group_limit=branch:BC`. La app
+  usa `idx=` vacío desde ADR-032 (la spec está pendiente de actualizar por el usuario).
+- Índice (`idx`), verificado 2026-12-09:
+  - El selector "Busca por" de la cabecera (`select[name=idx]#masthead_search`) tiene
+    como primera opción `<option value="">Palabra clave</option>`: la web busca por
+    **palabra clave** con `idx=` vacío. `ti` es solo título.
+  - Con el mismo texto, los índices dan resultados distintos: "frank miller" da 0 con
+    `idx=ti` (la app) y 53 con `idx=` vacío (la web; petición hecha por la sesión
+    principal con `curl`, no por el architect). La palabra clave busca también en autor
+    y otros campos.
+  - En `opac/opac-search.pl` (Koha 18.11.x) la plantilla de la respuesta
+    (`opac-results.tt`) **no depende de `idx`**: `idx` solo pasa al constructor de la
+    consulta y marca la opción del selector (`ms_{idx}`). La estructura del HTML de
+    resultados, sin resultados y la redirección con un único resultado son las mismas.
+    Supuesto: que la plantilla de Xercode no lo cambie.
+  - `no-results.html` (guardada por el usuario) ya es una búsqueda con `idx=` vacío. No
+    hay en `data/src/test/resources` una página guardada de resultados por palabra clave
+    con filas.
+  - Qué índice usa la app: `idx=` vacío, según
+    [ADR-032](adr/ADR-032-busqueda-por-palabra-clave.md) (Accepted, 2026-12-09).
 - El OPAC muestra el límite aplicado como `(homebranch:BC) AND (suppress:0)` en
   `<title>`, así que se filtra por **biblioteca de origen** del ejemplar.
 - Los enlaces internos de paginación usan `limit=branch%3ABC` en lugar de
@@ -265,3 +284,5 @@ navegador y lectura de dos scripts estáticos del OPAC (2026-12-07).
 | https://git.koha-community.org/Koha-community/Koha/raw/branch/18.11.x/opac/opac-search.pl (redirección con un único resultado) | 2026-12-09 |
 | https://git.koha-community.org/Koha-community/Koha/raw/branch/18.11.x/koha-tmpl/opac-tmpl/bootstrap/en/modules/opac-opensearch.tt (campos del RSS) | 2026-12-09 |
 | https://git.koha-community.org/Koha-community/Koha/raw/branch/18.11.x/opac/opac-detail.pl (redirecciones de la ficha) | 2026-12-09 |
+| https://git.koha-community.org/Koha-community/Koha/raw/branch/18.11.x/opac/opac-search.pl (la plantilla no depende de `idx`) | 2026-12-09 |
+| Búsqueda `idx=&q=frank+miller&branch_group_limit=branch%3ABC&offset=0&language=gl-ES` hecha por la sesión principal con `curl` ("53 resultados."; con `idx=ti`, 0 en la app) | 2026-12-09 |

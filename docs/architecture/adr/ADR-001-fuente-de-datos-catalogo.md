@@ -1,5 +1,5 @@
 # ADR-001: Fuente de datos del catálogo
-- Status: Accepted
+- Status: Accepted (búsqueda solo por título sustituida por ADR-032)
 - Date: 2026-12-04
 - Depends on: —
 

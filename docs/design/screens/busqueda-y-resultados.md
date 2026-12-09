@@ -1,12 +1,17 @@
 # Pantalla: Búsqueda y resultados
 
-Estado: Approved (2026-12-07). Revisada para retirar la espera larga y recoger la
-conservación de la lista (docs/open-questions.md, entradas 22-24) y aprobada de nuevo por
-el usuario el 2026-12-07. Paleta azul profundo y fondo blanco.
+Estado: Approved (2026-12-09). Aprobada el 2026-12-07 (revisada para retirar la espera
+larga y recoger la conservación de la lista, open-questions.md, entradas 22-24) y
+actualizada el 2026-12-09 por ADR-032 (búsqueda por palabra clave): el usuario aprobó los
+tres textos nuevos con sus palabras: "Apruebo los tres textos, pásalo al designer". Se
+acepta que el marcador pueda truncarse con elipsis en pantallas estrechas o con fuente
+grande (fallback no necesario: "Buscar en el catálogo"). Paleta azul profundo y fondo
+blanco.
 Mockup: [busqueda-y-resultados.html](../mockups/busqueda-y-resultados.html)
 
 ## Propósito
-Buscar un libro por título en los fondos de la Biblioteca González Garcés y elegir un
+Buscar un libro por palabras clave (título, autor, ISBN u otros datos; sin selector de
+campo) en los fondos de la Biblioteca González Garcés y elegir un
 resultado para ver su ficha.
 
 ## Decisión: comportamiento de la barra de búsqueda
@@ -20,7 +25,8 @@ simple y predecible, y corregir la consulta cuesta un solo toque.
 De arriba abajo:
 1. **Barra de búsqueda** (forma de píldora, 56 dp de alto):
    - Icono de búsqueda a la izquierda.
-   - Campo de texto con marcador "Buscar por título".
+   - Campo de texto con marcador "Buscar por título, autor o ISBN" (antes "Buscar por
+     título"; se admite elipsis si no cabe).
    - Botón de borrar (X), visible solo si hay texto.
    - Botón de buscar a la derecha, relleno de color primario.
 2. **Total de resultados** (solo si se conoce): "124 resultados" o "1 resultado". Texto
@@ -46,14 +52,14 @@ De arriba abajo:
 
 | # | Estado | Qué ve la persona usuaria |
 |---|--------|---------------------------|
-| 1 | Inicial | Barra vacía y botón de buscar desactivado. Centrado: icono, "Buscar un libro" y "Búsqueda por título en los fondos de la Biblioteca González Garcés." |
+| 1 | Inicial | Barra vacía y botón de buscar desactivado. Centrado: icono, "Buscar un libro" y "Búsqueda por título, autor o ISBN en los fondos de la Biblioteca González Garcés." |
 | 2 | Cargando (primera búsqueda) | Esqueleto: 5 tarjetas fantasma con la forma de un resultado (barras para título, autor y disponibilidad) y un brillo suave animado. Se mantiene, sin cambios, hasta que llega la respuesta o el error. Sin texto visible; los lectores de pantalla oyen "Buscando…". Los controles de la barra siguen activos: lanzar otra búsqueda cancela la que está en curso. |
 | 3 | (Retirado) | Antes: espera larga con aviso y "Cancelar". Eliminado el 2026-12-07 (open-questions.md, entradas 22-23). Se conserva el número para no alterar las referencias. |
 | 4 | Resultados | Total (si existe) y lista de tarjetas. |
 | 5 | Resultados sin total | Igual que 4, sin la línea del total ni hueco. |
 | 6 | Cargando más | Al acercarse al final, indicador circular pequeño centrado debajo de la última tarjeta. |
 | 7 | Error al cargar más | Tras la última tarjeta: icono de error, "No se pudieron cargar más resultados" y botón "Reintentar". La lista cargada se conserva. La carga automática se detiene hasta pulsar "Reintentar". |
-| 8 | Sin resultados | Icono, "Sin resultados" y "No se ha encontrado ningún libro con «texto». Probar con otro título o con menos palabras." |
+| 8 | Sin resultados | Icono, "Sin resultados" y "No se ha encontrado ningún libro con «texto». Probar con otras palabras o con menos." |
 | 9 | Error sin conexión | Icono de error, "Sin conexión", "No se pudo conectar con el catálogo. Comprobar la conexión e intentar de nuevo." y botón "Reintentar". |
 | 10 | Error del servicio | Icono de error, "El catálogo no responde", "El servicio del catálogo ha fallado. Intentar de nuevo en unos minutos." y botón "Reintentar". |
 
@@ -90,7 +96,7 @@ Notas:
 
 | Elemento | Texto |
 |----------|-------|
-| Marcador del campo | Buscar por título |
+| Marcador del campo | Buscar por título, autor o ISBN |
 | Botón de buscar (descripción) | Buscar |
 | Botón de borrar (descripción) | Borrar texto |
 | Total | 124 resultados / 1 resultado |
@@ -98,10 +104,10 @@ Notas:
 | No disponible | No disponible |
 | Autores (varios) | {Primer autor} y otros |
 | Inicial, título | Buscar un libro |
-| Inicial, texto | Búsqueda por título en los fondos de la Biblioteca González Garcés. |
+| Inicial, texto | Búsqueda por título, autor o ISBN en los fondos de la Biblioteca González Garcés. |
 | Cargando (solo anuncio para lector de pantalla, no visible) | Buscando… |
 | Vacío, título | Sin resultados |
-| Vacío, texto | No se ha encontrado ningún libro con «{texto}». Probar con otro título o con menos palabras. |
+| Vacío, texto | No se ha encontrado ningún libro con «{texto}». Probar con otras palabras o con menos. |
 | Sin conexión, título | Sin conexión |
 | Sin conexión, texto | No se pudo conectar con el catálogo. Comprobar la conexión e intentar de nuevo. |
 | Servicio, título | El catálogo no responde |
