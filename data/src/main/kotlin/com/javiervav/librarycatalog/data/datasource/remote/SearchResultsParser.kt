@@ -29,9 +29,7 @@ internal fun parseSearchResults(html: String): SearchPageDto {
     val rows = document.select("div.searchresults td.bibliocol")
 
     if (rows.isEmpty()) {
-        val isEmptyResultPage = totalCount == 0 ||
-            document.selectFirst("#noresultsfound, #noresults") != null
-        if (!isEmptyResultPage) {
+        if (!isEmptySearchPage(document)) {
             throw SourceException("Search page without the expected results structure")
         }
         return SearchPageDto(results = emptyList(), hasNextPage = false, totalCount = 0)
@@ -46,6 +44,18 @@ internal fun parseSearchResults(html: String): SearchPageDto {
         hasNextPage = hasNextPage(document),
         totalCount = totalCount,
     )
+}
+
+/**
+ * An empty search (real page saved by the user, no-results.html) has the results container
+ * `#userresults`, an empty `#numresults` paragraph and no `div.searchresults` table. All three
+ * are required so that a broken or unrelated page is not mistaken for an empty search.
+ */
+private fun isEmptySearchPage(document: Document): Boolean {
+    val numResults = document.selectFirst("p#numresults") ?: return false
+    return numResults.text().isBlank() &&
+        document.selectFirst("div#userresults") != null &&
+        document.selectFirst("div.searchresults") == null
 }
 
 private fun parseResult(row: Element): SearchResultDto? {

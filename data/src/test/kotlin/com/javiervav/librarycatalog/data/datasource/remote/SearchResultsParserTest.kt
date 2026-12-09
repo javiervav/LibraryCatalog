@@ -151,14 +151,8 @@ class SearchResultsParserTest {
     }
 
     @Test
-    fun `search without results is an empty page`() {
-        val html = """
-            <html><body>
-            <div id="noresultsfound">Non se atoparon resultados</div>
-            </body></html>
-        """.trimIndent()
-
-        val page = parseSearchResults(html)
+    fun `real page without results is an empty page`() {
+        val page = parseSearchResults(fixture("no-results.html"))
 
         assertEquals(emptyList(), page.results)
         assertFalse(page.hasNextPage)
@@ -166,14 +160,10 @@ class SearchResultsParserTest {
     }
 
     @Test
-    fun `zero total without rows is an empty page`() {
-        val total = "<p id=\"numresults\"><strong>A súa busca xerou 0 resultados.</strong></p>"
-        val html = "<html><body>$total<div class=\"searchresults\"></div></body></html>"
-
-        val page = parseSearchResults(html)
-
-        assertEquals(emptyList(), page.results)
-        assertEquals(0, page.totalCount)
+    fun `empty numresults without results container is a source error`() {
+        assertFailsWith<SourceException> {
+            parseSearchResults("<html><body><p id=\"numresults\"></p></body></html>")
+        }
     }
 
     @Test
