@@ -93,7 +93,7 @@ internal fun SearchSkeleton(modifier: Modifier = Modifier) {
 }
 
 @Composable
-private fun SkeletonBar(widthFraction: Float, height: Dp, progress: State<Float>) {
+internal fun SkeletonBar(widthFraction: Float, height: Dp, progress: State<Float>) {
     val base = skeletonColor()
     val highlight = skeletonHighlightColor()
     Box(
@@ -117,7 +117,7 @@ private fun SkeletonBar(widthFraction: Float, height: Dp, progress: State<Float>
 
 /** Shimmer position, 0 to 1, looping; fixed at 0 (no highlight on screen) with animations off. */
 @Composable
-private fun rememberShimmerProgress(): State<Float> {
+internal fun rememberShimmerProgress(): State<Float> {
     val context = LocalContext.current
     val animationsEnabled = remember {
         Settings.Global.getFloat(context.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) != 0f
