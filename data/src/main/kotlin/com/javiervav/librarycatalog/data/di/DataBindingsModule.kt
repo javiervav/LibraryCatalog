@@ -1,0 +1,21 @@
+package com.javiervav.librarycatalog.data.di
+
+import com.javiervav.librarycatalog.data.datasource.remote.CatalogRemoteDataSource
+import com.javiervav.librarycatalog.data.datasource.remote.OpacCatalogRemoteDataSource
+import com.javiervav.librarycatalog.data.repository.DefaultCatalogRepository
+import com.javiervav.librarycatalog.domain.repository.CatalogRepository
+import dagger.Binds
+import dagger.Module
+import dagger.hilt.InstallIn
+import dagger.hilt.components.SingletonComponent
+
+@Module
+@InstallIn(SingletonComponent::class)
+internal abstract class DataBindingsModule {
+
+    @Binds
+    abstract fun bindCatalogRepository(impl: DefaultCatalogRepository): CatalogRepository
+
+    @Binds
+    abstract fun bindCatalogRemoteDataSource(impl: OpacCatalogRemoteDataSource): CatalogRemoteDataSource
+}
