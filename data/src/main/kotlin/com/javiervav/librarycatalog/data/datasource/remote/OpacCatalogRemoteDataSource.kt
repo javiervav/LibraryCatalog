@@ -17,6 +17,7 @@ import okhttp3.Response
 private const val OPAC_BASE_URL = "https://catalogo-rbgalicia.xunta.gal"
 private const val SEARCH_PATH = "cgi-bin/koha/opac-search.pl"
 private const val DETAIL_PATH = "cgi-bin/koha/opac-detail.pl"
+private const val NOT_FOUND_PATH = "/cgi-bin/koha/errors/404.pl"
 
 /**
  * Koha OPAC implementation. It only requests `opac-search.pl` or `opac-detail.pl` when called, and the caller does
@@ -42,7 +43,12 @@ internal class OpacCatalogRemoteDataSource @Inject constructor(
             return withContext(dispatcher) { parseSearchResults(body.string()) }
         }
         // The biblionumber of the result is the one from Location, not the one read from the HTML.
-        val detail = getBookDetail(singleResult).copy(biblionumber = singleResult)
+        // searchBooks never returns NotFound (ADR-033): a missing record here is an unexpected response.
+        val detail = try {
+            getBookDetail(singleResult)
+        } catch (_: NotFoundException) {
+            throw SourceException("Single search result redirected to the not-found page")
+        }.copy(biblionumber = singleResult)
         return SearchPageDto(
             results = listOf(detail.toSearchResultDto()),
             hasNextPage = false,
@@ -53,12 +59,22 @@ internal class OpacCatalogRemoteDataSource @Inject constructor(
     override suspend fun getBookDetail(biblionumber: String): BookDetailDto {
         val request = Request.Builder().url(detailUrl(biblionumber)).get().build()
         client.newCall(request).await().use { response ->
+            if (response.code in 300..399 && redirectsToNotFound(response)) {
+                throw NotFoundException("Detail request redirected to the not-found page")
+            }
             if (!response.isSuccessful) {
                 throw SourceException("Detail request failed with HTTP ${response.code}")
             }
             val body = response.body
             return withContext(dispatcher) { parseBookDetail(body.string()) }
         }
+    }
+
+    /** True if `Location`, resolved against the requested URL, has the path of `errors/404.pl` (ADR-033). */
+    private fun redirectsToNotFound(response: Response): Boolean {
+        val location = response.header("Location") ?: return false
+        val target = response.request.url.resolve(location) ?: return false
+        return target.encodedPath == NOT_FOUND_PATH
     }
 
     /** Biblionumber of a redirect to `opac-detail.pl`, or null for any other redirect. */

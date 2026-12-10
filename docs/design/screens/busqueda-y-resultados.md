@@ -138,8 +138,11 @@ Notas:
 - La disponibilidad nunca depende solo del color: icono + texto.
 - Áreas táctiles de 48 dp como mínimo: botones de la barra, tarjetas y
   "Reintentar".
-- Con fuente al 200 %: títulos y textos pasan a más líneas, nada se corta; el título puede
-  superar las 2 líneas si el sistema lo exige (a verificar en el mockup).
+- Con fuente al 200 %: los textos pasan a más líneas y nada se corta, salvo el título de la
+  tarjeta, que se limita a 2 líneas con elipsis también con fuente grande. El título
+  completo está en la ficha y TalkBack lo lee entero. (Aclaración del 2026-12-10, no un
+  cambio de comportamiento: el código ya lo hace. Palabras del usuario: "A, y sigue con F8
+  mientras tanto".)
 - Contraste, estimación manual aproximada (pendiente de verificar con herramienta):
   color primario (#0061A4) sobre blanco ≈ 6,5:1; icono del botón de buscar sobre su fondo
   unos 6,47:1 en claro y unos 7,75:1 en oscuro; verde "Disponible" sobre la tarjeta clara

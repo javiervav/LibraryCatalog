@@ -1,11 +1,16 @@
 plugins {
     alias(libs.plugins.android.library)
     alias(libs.plugins.hilt)
+    alias(libs.plugins.androidx.room3)
     id("com.google.devtools.ksp")
 }
 
 kotlin {
     jvmToolchain(17)
+}
+
+room3 {
+    schemaDirectory("$projectDir/schemas")
 }
 
 android {
@@ -36,6 +41,9 @@ dependencies {
 
     implementation(libs.hilt.android)
     ksp(libs.hilt.compiler)
+
+    implementation(libs.room3.runtime)
+    ksp(libs.room3.compiler)
 
     testImplementation(testFixtures(project(":domain")))
     testImplementation(libs.junit)

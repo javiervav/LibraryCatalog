@@ -1,6 +1,8 @@
 package com.javiervav.librarycatalog.data.repository
 
+import com.javiervav.librarycatalog.data.datasource.local.FakeFavoritesLocalDataSource
 import com.javiervav.librarycatalog.data.datasource.remote.CatalogRemoteDataSource
+import com.javiervav.librarycatalog.data.datasource.remote.NotFoundException
 import com.javiervav.librarycatalog.data.datasource.remote.SourceException
 import com.javiervav.librarycatalog.data.model.BookDetailDto
 import com.javiervav.librarycatalog.data.model.ItemDto
@@ -45,7 +47,7 @@ class DefaultCatalogRepositoryTest {
 
     @Test
     fun `success converts the page to the domain model`() = runTest {
-        val repository = DefaultCatalogRepository(FakeRemote { page })
+        val repository = DefaultCatalogRepository(FakeRemote { page }, FakeFavoritesLocalDataSource())
 
         val outcome = repository.searchBooks("quijote", 0)
 
@@ -59,7 +61,7 @@ class DefaultCatalogRepositoryTest {
     @Test
     fun `offset is page times 20`() = runTest {
         val remote = FakeRemote { page }
-        val repository = DefaultCatalogRepository(remote)
+        val repository = DefaultCatalogRepository(remote, FakeFavoritesLocalDataSource())
 
         repository.searchBooks("a", 0)
         repository.searchBooks("a", 3)
@@ -69,21 +71,21 @@ class DefaultCatalogRepositoryTest {
 
     @Test
     fun `IOException is Network`() = runTest {
-        val repository = DefaultCatalogRepository(FakeRemote { throw IOException("down") })
+        val repository = DefaultCatalogRepository(FakeRemote { throw IOException("down") }, FakeFavoritesLocalDataSource())
 
         assertEquals(Outcome.Failure(CatalogError.Network), repository.searchBooks("a", 0))
     }
 
     @Test
     fun `SourceException is Source`() = runTest {
-        val repository = DefaultCatalogRepository(FakeRemote { throw SourceException("bad") })
+        val repository = DefaultCatalogRepository(FakeRemote { throw SourceException("bad") }, FakeFavoritesLocalDataSource())
 
         assertEquals(Outcome.Failure(CatalogError.Source), repository.searchBooks("a", 0))
     }
 
     @Test
     fun `cancellation is rethrown`() = runTest {
-        val repository = DefaultCatalogRepository(FakeRemote { throw CancellationException("cancelled") })
+        val repository = DefaultCatalogRepository(FakeRemote { throw CancellationException("cancelled") }, FakeFavoritesLocalDataSource())
 
         assertFailsWith<CancellationException> { repository.searchBooks("a", 0) }
     }
@@ -106,7 +108,7 @@ class DefaultCatalogRepositoryTest {
     fun `detail success converts and asks for the biblionumber`() = runTest {
         val remote = FakeRemote(detailBehavior = { detailDto() }) { page }
 
-        val outcome = DefaultCatalogRepository(remote).getBookDetail(BookId("9"))
+        val outcome = DefaultCatalogRepository(remote, FakeFavoritesLocalDataSource()).getBookDetail(BookId("9"))
 
         val value = (outcome as Outcome.Success).value
         assertEquals(listOf("9"), remote.detailCalls)
@@ -118,24 +120,77 @@ class DefaultCatalogRepositoryTest {
 
     @Test
     fun `detail IOException is Network`() = runTest {
-        val repository = DefaultCatalogRepository(FakeRemote(detailBehavior = { throw IOException("down") }) { page })
+        val repository = DefaultCatalogRepository(
+            FakeRemote(detailBehavior = { throw IOException("down") }) { page },
+            FakeFavoritesLocalDataSource(),
+        )
 
         assertEquals(Outcome.Failure(CatalogError.Network), repository.getBookDetail(BookId("9")))
     }
 
     @Test
     fun `detail SourceException is Source`() = runTest {
-        val repository = DefaultCatalogRepository(FakeRemote(detailBehavior = { throw SourceException("bad") }) { page })
+        val repository = DefaultCatalogRepository(
+            FakeRemote(detailBehavior = { throw SourceException("bad") }) { page },
+            FakeFavoritesLocalDataSource(),
+        )
 
         assertEquals(Outcome.Failure(CatalogError.Source), repository.getBookDetail(BookId("9")))
+    }
+
+    @Test
+    fun `detail NotFoundException is NotFound`() = runTest {
+        val repository = DefaultCatalogRepository(
+            FakeRemote(detailBehavior = { throw NotFoundException("gone") }) { page },
+            FakeFavoritesLocalDataSource(),
+        )
+
+        assertEquals(Outcome.Failure(CatalogError.NotFound), repository.getBookDetail(BookId("9")))
     }
 
     @Test
     fun `detail cancellation is rethrown`() = runTest {
         val repository = DefaultCatalogRepository(
             FakeRemote(detailBehavior = { throw CancellationException("cancelled") }) { page },
+            FakeFavoritesLocalDataSource(),
         )
 
         assertFailsWith<CancellationException> { repository.getBookDetail(BookId("9")) }
+    }
+
+    @Test
+    fun `detail success refreshes the shelf marks of a favorite without creating one`() = runTest {
+        val local = FakeFavoritesLocalDataSource()
+        val remote = FakeRemote(detailBehavior = { detailDto() }) { page }
+        val repository = DefaultCatalogRepository(remote, local)
+
+        repository.getBookDetail(BookId("9"))
+
+        assertEquals(1, remote.detailCalls.size)
+        assertEquals(listOf("9"), local.replaceCalls.map { it.first })
+        assertEquals(listOf("N A"), local.replaceCalls.single().second.map { it.callNumber })
+        assertEquals(0, local.stored.size)
+    }
+
+    @Test
+    fun `detail failure does not touch the local source`() = runTest {
+        val local = FakeFavoritesLocalDataSource()
+        val repository = DefaultCatalogRepository(
+            FakeRemote(detailBehavior = { throw IOException("down") }) { page },
+            local,
+        )
+
+        repository.getBookDetail(BookId("9"))
+
+        assertEquals(emptyList(), local.replaceCalls)
+    }
+
+    @Test
+    fun `search does not touch the local source`() = runTest {
+        val local = FakeFavoritesLocalDataSource()
+
+        DefaultCatalogRepository(FakeRemote { page }, local).searchBooks("a", 0)
+
+        assertEquals(emptyList(), local.replaceCalls)
     }
 }

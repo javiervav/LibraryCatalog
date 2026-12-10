@@ -9,4 +9,6 @@ sealed interface DetailMutation {
     data class Loaded(val book: BookDetailModel) : DetailMutation
 
     data class Failed(val error: CatalogError) : DetailMutation
+
+    data class FavoriteChanged(val isFavorite: Boolean) : DetailMutation
 }

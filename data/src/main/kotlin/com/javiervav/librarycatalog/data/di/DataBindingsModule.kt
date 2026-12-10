@@ -1,9 +1,13 @@
 package com.javiervav.librarycatalog.data.di
 
+import com.javiervav.librarycatalog.data.datasource.local.FavoritesLocalDataSource
+import com.javiervav.librarycatalog.data.datasource.local.RoomFavoritesLocalDataSource
 import com.javiervav.librarycatalog.data.datasource.remote.CatalogRemoteDataSource
 import com.javiervav.librarycatalog.data.datasource.remote.OpacCatalogRemoteDataSource
 import com.javiervav.librarycatalog.data.repository.DefaultCatalogRepository
+import com.javiervav.librarycatalog.data.repository.DefaultFavoritesRepository
 import com.javiervav.librarycatalog.domain.repository.CatalogRepository
+import com.javiervav.librarycatalog.domain.repository.FavoritesRepository
 import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn
@@ -18,4 +22,10 @@ internal abstract class DataBindingsModule {
 
     @Binds
     abstract fun bindCatalogRemoteDataSource(impl: OpacCatalogRemoteDataSource): CatalogRemoteDataSource
+
+    @Binds
+    abstract fun bindFavoritesLocalDataSource(impl: RoomFavoritesLocalDataSource): FavoritesLocalDataSource
+
+    @Binds
+    abstract fun bindFavoritesRepository(impl: DefaultFavoritesRepository): FavoritesRepository
 }

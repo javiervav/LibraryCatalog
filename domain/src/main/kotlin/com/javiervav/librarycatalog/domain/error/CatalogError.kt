@@ -6,4 +6,7 @@ sealed interface CatalogError {
 
     /** HTTP not 2xx or unexpected HTML (ADR-001/ADR-005). Shown as "fallo del servicio". */
     data object Source : CatalogError
+
+    /** The record no longer exists: opac-detail.pl redirects to errors/404.pl (ADR-033). */
+    data object NotFound : CatalogError
 }

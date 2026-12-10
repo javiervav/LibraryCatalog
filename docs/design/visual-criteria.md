@@ -1,6 +1,8 @@
 # Criterios visuales
 
-Estado: Approved (2026-12-09). Ampliado el 2026-12-09 con los componentes y estados de
+Estado: Approved (2026-12-09). Tarjeta levantada y movimiento al reordenar favoritos
+(secciones 5 y 6) añadidos el 2026-12-10; palabras del usuario: "Apruebo el diseño de
+reordenar, pásaselo al designer". Ampliado el 2026-12-09 con los componentes y estados de
 Favoritos (secciones 1, 5 y 7); palabras del usuario: "Confirmo la recomendada, apruebo el
 diseño". Botón de buscar (sección 5): se mantiene el original
 (primary / onPrimary), aprobado con las palabras del usuario: "Perdón, me equivoqué de
@@ -202,7 +204,10 @@ claro (4,66); surfaceDim no se usa en las pantallas aprobadas.
   - Etiquetas de estado y signatura: labelLarge.
   - Resumen: bodyLarge, interlineado cómodo.
 - Debe verse bien hasta el 200 % de tamaño de fuente: nada se corta, el texto pasa a más
-  líneas.
+  líneas. Única excepción: el título de las tarjetas de la lista de resultados y de
+  Favoritos, que se limita a 2 líneas con elipsis a cualquier tamaño de fuente (el completo
+  está en la ficha y TalkBack lo lee entero). Aclaración del 2026-12-10, no un cambio de
+  comportamiento.
 - La signatura (ej. "N RUSH qui") se muestra en un estilo destacado y sin partir si es
   posible, porque la persona la copia o la memoriza para buscar en la estantería.
 
@@ -238,12 +243,27 @@ claro (4,66); surfaceDim no se usa en las pantallas aprobadas.
   con secondaryContainer y icono onSecondaryContainer; el resto, onSurfaceVariant. Icono de
   Favoritos relleno si está seleccionado y de contorno si no. Solo en las dos pantallas
   principales, no en la ficha.
+  **Color de la etiqueta (fijado 2026-12-10):** destino seleccionado, `onSurface`; destino
+  no seleccionado, `onSurfaceVariant` (icono y etiqueta). La etiqueta va debajo del
+  indicador, no encima, así que su fondo es el contenedor `surfaceContainer`. Contraste
+  (cálculo a mano, ±0,02): onSurface sobre surfaceContainer 14,81 claro / 12,67 oscuro;
+  onSurfaceVariant sobre surfaceContainer 8,11 claro / 9,64 oscuro; umbral 4,5. Sobre el
+  indicador la etiqueta no se superpone nunca; solo como referencia, onSurface sobre
+  secondaryContainer da 13,21 / 7,21. Etiqueta de 12 sp, peso medio.
 - Corazón de favorito (2026-12-09): botón de icono de 48 dp. Sin marcar, contorno en
   onSurfaceVariant; marcado, relleno en primary. Nunca rojo. En la ficha va a la derecha de
   la barra superior; en la tarjeta de favorito, arriba a la derecha.
 - Icono de actualizar (2026-12-09): botón de icono de 48 dp en onSurfaceVariant (error en el
   reintento); durante la comprobación se sustituye en su hueco por un indicador circular de
-  24 dp.
+  24 dp. Solo en la tarjeta de favorito de un solo bloque de ejemplar.
+- Tarjeta de favorito de varios bloques (2026-12-10): línea de resto "y N ejemplares más"
+  (14 sp, onSurfaceVariant, 20 dp) y pie "Ver disponibilidad en la ficha" con flecha de 20 dp
+  (14 sp, peso medio, onSurfaceVariant). El pie no es un botón: sin área táctil ni foco
+  propios. Sin colores nuevos.
+
+- Tarjeta levantada al reordenar (Favoritos, 2026-12-10): fondo surfaceContainerHigh, escala
+  103 % y sombra suave; las demás tarjetas se apartan y queda un hueco con borde discontinuo
+  outline de 16 dp de esquina. Sin colores nuevos.
 
 ### Botón circular de buscar (original restaurado, 2026-12-09)
 
@@ -284,6 +304,10 @@ sobre #0061A4 daría 2,66). Pendiente para el developer en docs/open-questions.m
 - Esqueletos: brillo de unos 1,4 s en bucle, sin parada, hasta que llega la respuesta o el
   error. Los esqueletos se ocultan a los lectores de pantalla y se anuncia el estado de
   carga en su lugar.
+- Reordenar favoritos (2026-12-10): al levantar y al soltar hay respuesta háptica; las
+  tarjetas se apartan y se asientan en unos 150-200 ms. Con "reducir animaciones" saltan sin
+  desplazamiento ni escala (el háptico y el hueco se mantienen). El soporte de háptico y de
+  "reducir animaciones" no está verificado; lo comprobará el architect al implementar.
 
 ## 7. Accesibilidad
 

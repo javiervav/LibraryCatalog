@@ -14,4 +14,9 @@ class ErrorUIMapperTest {
     fun `Source maps to ServiceUnavailable`() {
         assertEquals(ErrorUIModel.ServiceUnavailable, CatalogError.Source.toUIModel())
     }
+
+    @Test
+    fun `NotFound maps to ServiceUnavailable`() {
+        assertEquals(ErrorUIModel.ServiceUnavailable, CatalogError.NotFound.toUIModel())
+    }
 }

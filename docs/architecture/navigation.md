@@ -5,8 +5,10 @@ Derived from: [ADR-002](adr/ADR-002-versiones-base-toolchain.md), [ADR-004](adr/
 > **Estado: Vigente.** Aprobado por el usuario el 2026-12-07. La **sección 6** (pestañas
 > Búsqueda y Favoritos, [ADR-036](adr/ADR-036-navegacion-con-pestanas.md), Accepted el
 > 2026-12-09) es el diseño vigente de la navegación y **sustituye a las secciones 1 a 3**
-> (mapa, claves y pila única), que solo describen el código hasta que se implemente el
-> paso F11 (`ui-models.md`, 7.3). La sección 4 (atrás, atrás predictivo, transiciones)
+> (mapa, claves y pila única). El paso F11 (`ui-models.md`, 7.3) ya está implementado
+> (commit `50d6bdc`, rama `feature/favorites`): las secciones 1 a 3 **ya no describen el
+> código actual**; se conservan solo como registro de la navegación anterior a las
+> pestañas y no deben usarse como referencia. La sección 4 (atrás, atrás predictivo, transiciones)
 > sigue vigente y la completa la 6.4. Aprobada la sección 6 por el usuario el 2026-12-09:
 > "Recomendaciones, pásaselo al architect".
 
@@ -430,6 +432,10 @@ Sin tests unitarios (UI; fase posterior).
 - 2026-12-09: ADR-036 Accepted y sección 6 aprobada tal cual; palabras del usuario:
   "Recomendaciones, pásaselo al architect". La sección 6 sustituye a las secciones 1 a 3
   (que describen el código hasta el paso F11).
+- 2026-12-10: aclaración sin cambio de decisiones. El paso F11 está implementado
+  (`50d6bdc`, rama `feature/favorites`, sin fusionar en `main`), así que las secciones 1 a
+  3 ya no describen el código de esa rama; quedan como registro histórico. En `main`, hasta
+  que se fusione el bloque, el código sigue teniendo una sola pila.
 
 ## Fuentes
 

@@ -1,6 +1,6 @@
 # Modelos de UI: UIState, UIEvent, Mutation y UIModel por pantalla
 
-Derived from: [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-007](adr/ADR-007-politica-de-red.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-011](adr/ADR-011-modelo-de-errores.md), [ADR-012](adr/ADR-012-librerias-de-tests-unitarios.md), [ADR-014](adr/ADR-014-paginacion-de-resultados.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md), [ADR-021](adr/ADR-021-implementacion-por-pasos.md), [ADR-022](adr/ADR-022-modelos-de-ui-propios.md), [ADR-023](adr/ADR-023-timeouts-por-defecto.md), [ADR-024](adr/ADR-024-texto-de-busqueda-en-la-ui.md), [ADR-025](adr/ADR-025-estado-tras-cierre-del-proceso.md), [ADR-026](adr/ADR-026-revision-por-bloques.md), [ADR-030](adr/ADR-030-busqueda-con-un-unico-resultado.md) (solo sección 7), [ADR-032](adr/ADR-032-busqueda-por-palabra-clave.md) (solo sección 7.1, pasos 10 y 11); [ADR-033](adr/ADR-033-datos-de-favoritos-y-peticiones.md), [ADR-034](adr/ADR-034-persistencia-local-room-3.md) y [ADR-035](adr/ADR-035-fuente-unica-de-verdad-de-favoritos.md) (secciones 3, 5b, 5c y 7.3); [ADR-036](adr/ADR-036-navegacion-con-pestanas.md) (solo 7.3, paso F11)
+Derived from: [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-007](adr/ADR-007-politica-de-red.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-011](adr/ADR-011-modelo-de-errores.md), [ADR-012](adr/ADR-012-librerias-de-tests-unitarios.md), [ADR-014](adr/ADR-014-paginacion-de-resultados.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md), [ADR-021](adr/ADR-021-implementacion-por-pasos.md), [ADR-022](adr/ADR-022-modelos-de-ui-propios.md), [ADR-023](adr/ADR-023-timeouts-por-defecto.md), [ADR-024](adr/ADR-024-texto-de-busqueda-en-la-ui.md), [ADR-025](adr/ADR-025-estado-tras-cierre-del-proceso.md), [ADR-026](adr/ADR-026-revision-por-bloques.md), [ADR-030](adr/ADR-030-busqueda-con-un-unico-resultado.md) (solo sección 7), [ADR-032](adr/ADR-032-busqueda-por-palabra-clave.md) (solo sección 7.1, pasos 10 y 11); [ADR-033](adr/ADR-033-datos-de-favoritos-y-peticiones.md), [ADR-034](adr/ADR-034-persistencia-local-room-3.md) y [ADR-035](adr/ADR-035-fuente-unica-de-verdad-de-favoritos.md) (secciones 3, 5b, 5c y 7.3); [ADR-036](adr/ADR-036-navegacion-con-pestanas.md) (solo 7.3, paso F11); [ADR-037](adr/ADR-037-orden-manual-de-favoritos.md), [ADR-038](adr/ADR-038-arrastre-para-reordenar.md) y [ADR-039](adr/ADR-039-orden-provisional-en-la-pantalla.md) (solo las partes de reordenar de 5c.2 y 5c.6, la sección 5c.8 y la 7.4); [ADR-040](adr/ADR-040-comprobacion-solo-en-favoritos-de-un-bloque.md) (tarjeta de un bloque y de varios bloques en 5c.1 y 5c.4 a 5c.8, y la sección 7.5)
 
 > **Estado: Vigente.** Aprobado por el usuario el 2026-12-07. Las decisiones están en la
 > sección 8 (Registro del debate).
@@ -10,6 +10,14 @@ Derived from: [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-004](adr/ADR-004-g
 > al architect". La sección 5c se ajustó el mismo día a la tarjeta B3 del diseño
 > (Approved: "Apruebo B3, actualiza el spec. No va a haber ejemplares con el mismo título.
 > Actualiza tú las specs").
+>
+> **Reordenar favoritos (evento `Reorder` en 5c.2 y 5c.6, sección 5c.8 y sección 7.4):
+> Vigente.** ADR-037 a ADR-039 aceptados por el usuario el 2026-12-10, palabras:
+> "Recomendaciones"; rama: "Apila el bloque sobre feature/favorites".
+>
+> **Tarjeta de un bloque y de varios bloques (5c.1, 5c.4 a 5c.8 y sección 7.5):
+> Vigente.** ADR-040 aceptado por el usuario el 2026-12-10, palabras: "Recomendadas las
+> dos" (ADR-040 con la opción A y la rama `feature/favorites-copies`).
 
 El Kotlin de este documento es especificación, no código de producción. Los nombres de
 paquete son relativos a `com.javiervav.librarycatalog.presentation`. Los modelos de
@@ -543,22 +551,50 @@ que solo se usa como entrada de `AddFavoriteUseCase` (`conventions.md`, Capa de 
 
 ## 5c. Pantalla de Favoritos (paquete `favorites`; bloque de favoritos)
 
-Origen: [favoritos.md](../design/screens/favoritos.md) (Approved 2026-12-09, tarjeta
-**B3**: título y, por ejemplar distinto, "Signatura: …" y "Sala: …"; **sin autor ni
-año**, que se ven en la ficha); ADR-033
-(sin peticiones al abrir; "Comprobar disponibilidad" por elemento; resultados solo en el
-estado de la pantalla, subpunto 3a) y ADR-035 (lista desde el `Flow` de la base de datos).
+Origen: [favoritos.md](../design/screens/favoritos.md).
+- Tarjeta **B3**, Approved 2026-12-09: título, "Signatura: …" y "Sala: …", **sin autor ni
+  año** (se ven en la ficha).
+- Tarjeta híbrida, Approved 2026-12-10 (secciones 3, 5, 6, 7, 12 y 14; "Recomendadas las
+  tres, apruebo el diseño"): las tarjetas de **un solo bloque** son la B3 con su
+  comprobación; las de **varios bloques** muestran el primer bloque, "y {M} ejemplares más"
+  y el pie "Ver disponibilidad en la ficha", sin comprobación. Un **bloque** es un grupo
+  de ejemplares con la misma signatura y la misma sala.
+
+ADRs:
+- ADR-033: sin peticiones al abrir; resultados solo en el estado de la pantalla
+  (subpunto 3a). Sustituido en parte por ADR-040: "Comprobar disponibilidad" solo en las
+  tarjetas de un bloque, y el resultado se descarta cuando la tarjeta pasa a varios
+  bloques.
+- ADR-035: la lista sale del `Flow` de la base de datos.
+
+La clase de la tarjeta y M se calculan en `:presentation` (mapper, 5c.4). No cambian
+`:domain`, `:data`, `contracts.md` (firmas), el esquema ni lo que se guarda: se siguen
+guardando todos los ejemplares (ADR-033).
 
 ### 5c.1 UIModel y UIState (`FavoritesUIState.kt`)
 
 ```kotlin
-/** Card B3: no authors and no year (design, 2026-12-09). */
+/** Card B3 (no authors, no year). Its class depends on the saved copies (design, sections 3 and 14; ADR-040). */
 data class FavoriteUIModel(
     val id: String,
     val title: String,
-    val shelfMarks: List<ShelfMarkGroupUIModel>,    // empty = "Sin ejemplares en la Biblioteca…"
-    val check: AvailabilityCheckUIModel,
+    val copies: FavoriteCopiesUIModel,
 )
+
+/** A block = saved copies with the same call number and the same room. */
+sealed interface FavoriteCopiesUIModel {
+    /** One block or no copies: full B3 card with its availability check. */
+    data class SingleBlock(
+        val group: ShelfMarkGroupUIModel?,          // null = "Sin ejemplares en la Biblioteca…"
+        val check: AvailabilityCheckUIModel,
+    ) : FavoriteCopiesUIModel
+
+    /** Two or more distinct blocks: first block, "y {moreCopies} ejemplares más" and the footer. No check. */
+    data class MultipleBlocks(
+        val first: ShelfMarkGroupUIModel,
+        val moreCopies: Int,                        // >= 1: saved copies that are not in `first`
+    ) : FavoriteCopiesUIModel
+}
 
 /** Identical copies (same call number and same room) shown as one two-line block. */
 data class ShelfMarkGroupUIModel(
@@ -567,15 +603,15 @@ data class ShelfMarkGroupUIModel(
     val copies: Int,                                // >= 1; "· {n} ejemplares" only if >= 2
 )
 
-/** Design table "Estados de la comprobación de disponibilidad". */
+/** Design table "Estados de la comprobación de disponibilidad". Single-block cards only. */
 sealed interface AvailabilityCheckUIModel {
-    /** Row 1. Initial state of every favorite. */
+    /** Row 1. Initial state of every single-block card. */
     data object NotChecked : AvailabilityCheckUIModel
     /** Row 2. The refresh icon becomes a progress indicator; taps are ignored. */
     data object Checking : AvailabilityCheckUIModel
     /** Row 3. */
     data object Available : AvailabilityCheckUIModel
-    /** Rows 4 and 8 (row 8 when shelfMarks is empty; no state of its own). */
+    /** Rows 4 and 8 (row 8 when SingleBlock.group is null; no state of its own). */
     data object Unavailable : AvailabilityCheckUIModel
     /** Rows 5 and 6. */
     data class Failed(val error: ErrorUIModel) : AvailabilityCheckUIModel
@@ -595,20 +631,25 @@ sealed interface FavoritesUIState {
 
 | Estado del diseño | `FavoritesUIState` |
 |-------------------|--------------------|
-| 1. Ideal | `Content` (cada tarjeta con su `check`) |
+| 1. Ideal | `Content`. Las tarjetas `SingleBlock` llevan su `check`; las `MultipleBlocks` no tienen ninguno |
 | 2. Cargando | `Loading` |
 | 3. Vacío | `Empty` |
-| 4. Sin conexión | No es un estado de pantalla: `Failed(NoConnection)` en la tarjeta que se comprueba |
+| 4. Sin conexión | No es un estado de pantalla: `Failed(NoConnection)` en la tarjeta de un bloque que se comprueba |
 | 5. Error al leer los datos guardados | No se modela: los fallos de la base de datos no son errores de negocio (`contracts.md`, sección 3b) |
 
 ### 5c.2 UIEvent (`FavoritesUIEvent.kt`)
 
 ```kotlin
 sealed interface FavoritesUIEvent {
-    /** Refresh icon of a card: check, check again or retry (one request per tap). */
+    /** Refresh icon of a single-block card: check, check again or retry (one request per tap). */
     data class CheckAvailability(val id: String) : FavoritesUIEvent
     /** Heart of a card, or "Quitar de favoritos" (row 7). Instant, no confirmation. */
     data class Remove(val id: String) : FavoritesUIEvent
+    /**
+     * ADR-039: a drag was dropped in a new slot. Full list as shown, top first.
+     * Sent once per gesture; never on cancel or when dropped in the original slot.
+     */
+    data class Reorder(val orderedIds: List<String>) : FavoritesUIEvent
 }
 ```
 
@@ -629,8 +670,10 @@ sealed interface FavoritesMutation {
 ### 5c.4 UIMapper (`FavoritesUIMapper.kt`)
 
 ```kotlin
+/** [check] is used only if the card has one block; a multiple-block card has none. */
 internal fun FavoriteModel.toUIModel(check: AvailabilityCheckUIModel): FavoriteUIModel
 internal fun List<ShelfMarkModel>.toGroupUIModels(): List<ShelfMarkGroupUIModel>
+internal fun List<ShelfMarkModel>.toCopiesUIModel(check: AvailabilityCheckUIModel): FavoriteCopiesUIModel
 internal fun Outcome<Boolean, CatalogError>.toCheckUIModel(): AvailabilityCheckUIModel
 ```
 
@@ -639,27 +682,107 @@ internal fun Outcome<Boolean, CatalogError>.toCheckUIModel(): AvailabilityCheckU
 | `id` | `id.value` |
 | `title` | Sin cambios |
 | `authors`, `year` de `FavoriteModel` | Se guardan (ADR-033, opción A del 2026-12-09) pero no se usan: la tarjeta B3 no los muestra ni los lee TalkBack |
-| `shelfMarks` | Se agrupan los elementos con igual `callNumber` **e** igual `location` (`null` igual a `null`), en el orden de su primera aparición; `copies` = número de elementos del grupo. Lista vacía → lista vacía |
+| Agrupado (`toGroupUIModels`) | Se agrupan los elementos con igual `callNumber` **e** igual `location` (`null` igual a `null`), en el orden de su primera aparición; `copies` = número de elementos del grupo. Lista vacía → lista vacía |
+| Clase (`toCopiesUIModel`, ADR-040) | Con `groups = shelfMarks.toGroupUIModels()`: si `groups` está vacía, `SingleBlock(null, check)`; si tiene un grupo, `SingleBlock(groups[0], check)`; si tiene dos o más, `MultipleBlocks(groups[0], moreCopies)` |
+| Primer bloque | `groups[0]`: el grupo del **primer ejemplar guardado**, con todos sus ejemplares iguales, también los que no estén seguidos. Si le falta la signatura o la sala, se muestra así: no se busca "el primero con signatura" (diseño 14.3) |
+| M (`moreCopies`) | `shelfMarks.size - groups[0].copies`: ejemplares guardados que no están en el primer bloque. Siempre ≥ 1 en `MultipleBlocks` |
 | `Success(true)` | `Available` |
 | `Success(false)` | `Unavailable` |
 | `Failure(NotFound)` | `NotInCatalog` |
 | `Failure(Network)` / `Failure(Source)` | `Failed(error.toUIModel())` (`NoConnection` / `ServiceUnavailable`) |
 
+Ejemplos de clase y M (A, B y C son pares signatura y sala distintos; `n` = `copies`):
+
+| `shelfMarks` guardadas (en orden) | Resultado | Texto |
+|-----------------------------------|-----------|-------|
+| `[]` | `SingleBlock(null, check)` | "Sin ejemplares en la Biblioteca González Garcés" y comprobación |
+| `[A]` | `SingleBlock(A n=1, check)` | Signatura y sala, sin recuento; comprobación |
+| `[A, A, A]` | `SingleBlock(A n=3, check)` | "Sala: … · 3 ejemplares"; comprobación |
+| `[A, B]` | `MultipleBlocks(A n=1, 1)` | "y 1 ejemplar más" |
+| `[A, A, B]` | `MultipleBlocks(A n=2, 1)` | "Sala: … · 2 ejemplares" y "y 1 ejemplar más" (diseño 14.4.6) |
+| `[A, B, A]` | `MultipleBlocks(A n=2, 1)` | Igual que el anterior (agrupado no consecutivo) |
+| `[B, A, A]` | `MultipleBlocks(B n=1, 2)` | Se ve B; "y 2 ejemplares más" |
+| `[A, B, C]` | `MultipleBlocks(A n=1, 2)` | "y 2 ejemplares más" |
+| 38 ejemplares distintos (Mortadelo) | `MultipleBlocks(primero n=1, 37)` | "y 37 ejemplares más" |
+| `[(null, null), A]` | `MultipleBlocks((null, null) n=1, 1)` | "Signatura no indicada" / "Sala no indicada" y "y 1 ejemplar más" |
+| `[("N RUSH qui", "Sala préstamo"), ("N RUSH qui", "Depósito")]` | `MultipleBlocks(primero n=1, 1)` | Misma signatura y distinta sala: dos bloques |
+
+**Orden guardado (qué bloque es el primero).** Verificado en el código (2026-12-10):
+- `favorite_shelf_marks` tiene la columna `position` (clave primaria con `biblionumber`).
+  Al guardar se escribe el índice del ejemplar en `BookDetailModel.copies`, y al leer se
+  ordena por `position` (`FavoriteConversions.kt`). No hay `ORDER BY` en SQL: lo hace la
+  conversión.
+- `copies` sigue el orden del documento HTML de la ficha (`BookDetailParser.kt`), filtrado
+  por la biblioteca de origen.
+- Por tanto, el orden es **estable dentro de la app**. Solo cambia cuando la ficha o una
+  comprobación reescriben la lista entera (`replaceShelfMarksIfFavorite`).
+- **Entre cargas** depende del OPAC. En Koha 18.11, la ficha sale de `GetItemsInfo`, con
+  `ORDER BY home.branchname, items.enumchron, LPAD(items.copynumber, 8, '0'),
+  items.dateaccessioned DESC`, y `opac-detail.pl` no reordena (salvo
+  `HighlightOwnItemsOnOPAC`, que solo afecta a un usuario identificado). Verificado en el
+  código de la comunidad, no en la instancia, que usa una plantilla propia.
+- Es un orden determinista mientras la biblioteca no añada, quite o renumere ejemplares.
+  Con empates en todas las columnas, el orden lo decide la base de datos de Koha, sin
+  garantía.
+- El usuario dijo que la signatura mostrada da igual ("Una cualquiera, da igual"), así que
+  no se añade ninguna regla de orden. La clase y M no dependen del orden, solo del
+  conjunto de ejemplares.
+
 ### 5c.5 Reducer (`FavoritesReducer.kt`)
 
 | Mutation | Estado de partida | Estado resultante |
 |----------|-------------------|-------------------|
-| `FavoritesLoaded(list)` | Cualquiera | `Empty` si `list` está vacía; si no, `Content(list.map { it.toUIModel(check = <check anterior del mismo id en Content> ?: NotChecked) })` en el orden recibido. Los resultados de los favoritos que ya no están se descartan |
-| `CheckStarted(id)` | `Content` con ese id | Su `check` pasa a `Checking` |
-| `CheckFinished(id, result)` | `Content` con ese id | Su `check` pasa a `result.toCheckUIModel()` |
-| `CheckStarted` / `CheckFinished` | Cualquier otro (el favorito se quitó mientras se comprobaba) | Sin cambios |
+| `FavoritesLoaded(list)` | Cualquiera | `Empty` si `list` está vacía; si no, `Content(list.map { it.toUIModel(check = <check anterior> ?: NotChecked) })` en el orden recibido. `<check anterior>` es el `check` de la tarjeta con el mismo id en el `Content` anterior **solo si esa tarjeta era `SingleBlock`**; si era `MultipleBlocks` o no existía, `null`. Si la tarjeta nueva es `MultipleBlocks`, el `check` no se usa. Los resultados de los favoritos que ya no están se descartan |
+| `CheckStarted(id)` | `Content` con ese id y tarjeta `SingleBlock` | Su `check` pasa a `Checking` |
+| `CheckFinished(id, result)` | `Content` con ese id, tarjeta `SingleBlock` **y `check == Checking`** | Su `check` pasa a `result.toCheckUIModel()` |
+| `CheckStarted` / `CheckFinished` | Cualquier otro: el favorito se quitó, la tarjeta es `MultipleBlocks` o (solo `CheckFinished`) su `check` no es `Checking` | Sin cambios |
+
+Cambio de clase en una emisión (ADR-040):
+
+| Cambio | `check` antes | `check` después |
+|--------|---------------|-----------------|
+| Un bloque → un bloque (por ejemplo, la ficha cambia la sala) | Cualquiera, también `Checking` | El mismo |
+| Un bloque → varios | Cualquiera | Ninguno: se descarta. Un `CheckFinished` posterior se ignora |
+| Varios → un bloque | — | `NotChecked`. Un `CheckFinished` de una comprobación anterior se ignora (la tarjeta no está en `Checking`) |
+| Varios → varios | — | — |
 
 Respuesta a la pregunta 4 del designer: el orden entre `CheckFinished` y la nueva emisión
 del `Flow` (con las signaturas actualizadas por `checkAvailability`) **no está
-garantizado**: Room avisa del cambio de tablas de forma asíncrona. Da igual para el
-resultado final: el reducer conserva el `check` por id en cada emisión y la fila 8 ("sin
-ejemplares") sale de `shelfMarks` vacía, sin estado propio. Como mucho, durante un
-instante se ve "No disponible" con las signaturas antiguas hasta que llega la emisión.
+garantizado**: Room avisa del cambio de tablas de forma asíncrona. Mientras la tarjeta
+sigue siendo de un bloque, da igual para el resultado final: el reducer conserva el
+`check` por id en cada emisión, y la fila 8 ("sin ejemplares") sale de `group == null`,
+sin estado propio. Como mucho, durante un instante se ve "No disponible" con las
+signaturas antiguas hasta que llega la emisión.
+
+**Qué escribe las signaturas** (sin cambios en `:data`). Las escriben la ficha al cargar y
+cada comprobación. Las dos reescriben la lista entera con lo que acaba de dar el OPAC, así
+que gana la última escritura, y las dos son una foto completa. Una comprobación ignorada
+por cambio de clase **sí** ha hecho su petición y su escritura. No se cancela: la petición
+ya se hizo, y su escritura es tan válida como la de la ficha.
+
+**Una comprobación que descubre más bloques (ADR-040).** El usuario pulsa el icono de
+actualizar en una tarjeta de un bloque, y la ficha del OPAC trae dos o más bloques
+distintos. La comprobación reescribe las signaturas guardadas, el `Flow` emite y la
+tarjeta pasa a `MultipleBlocks`. Comportamiento exacto, según qué llegue antes:
+- **Primero la emisión:** la tarjeta pasa de `SingleBlock(…, Checking)` a
+  `MultipleBlocks`. El indicador de carga desaparece y la tarjeta muestra el primer
+  bloque, "y {M} ejemplares más" y "Ver disponibilidad en la ficha". El `CheckFinished`
+  que llega después se ignora, porque la tarjeta no es `SingleBlock`.
+- **Primero el resultado:** durante un instante la tarjeta de un bloque muestra
+  "Disponible" o "No disponible". La emisión llega a continuación y lo descarta, como en
+  el caso anterior.
+- En los dos órdenes, el estado final es una tarjeta `MultipleBlocks` **sin resultado**.
+  Solo puede ocurrir con un `Success`. Con `Network`, `Source` o `NotFound` la copia
+  guardada no cambia (ADR-033), así que no hay emisión, la tarjeta sigue en un bloque y
+  muestra su error o "Ya no está en el catálogo".
+- Si el resultado llegó primero, la región activa de la tarjeta de un bloque puede
+  anunciarlo antes del cambio. Es aceptable y no se añade código para evitarlo (decisión
+  Minor, sin ampliar TalkBack).
+
+**Caso límite aceptado (ADR-040).** La tarjeta pasa a varios, vuelve a un bloque con la
+primera comprobación aún en vuelo y el usuario pulsa otra vez. El primer resultado se
+aplica a la segunda `Checking` y el segundo lo sustituye al llegar. Los dos son consultas
+recién hechas a una tarjeta de un bloque.
 
 ### 5c.6 ViewModel (`FavoritesViewModel.kt`)
 
@@ -677,15 +800,18 @@ class FavoritesViewModel @Inject constructor(
 
 | Evento | Procede si | Acción |
 |--------|-----------|--------|
-| `CheckAvailability(id)` | `Content` contiene `id` y su `check` no es `Checking` ni `NotInCatalog` | `CheckStarted`; en una corrutina propia, `checkFavoriteAvailability(BookId(id))` y `CheckFinished` con el resultado |
+| `CheckAvailability(id)` | `Content` contiene `id`, su tarjeta es `SingleBlock` (ADR-040) y su `check` no es `Checking` ni `NotInCatalog` | `CheckStarted`; en una corrutina propia, `checkFavoriteAvailability(BookId(id))` y `CheckFinished` con el resultado. La UI nunca lo envía desde una tarjeta `MultipleBlocks`; la condición es una defensa |
 | `Remove(id)` | `Content` contiene `id` | `removeFavorite(BookId(id))`; la tarjeta desaparece cuando el `Flow` emite |
+| `Reorder(orderedIds)` (ADR-039) | `Content` y `favorites.arrangedBy(orderedIds).map { it.id }` distinto de `favorites.map { it.id }` | En una corrutina, `withContext(NonCancellable) { reorderFavorites(orderedIds.map(::BookId)) }`. **Ninguna `Mutation`**: el orden cambia cuando el `Flow` emite (ADR-035). El constructor recibe además `ReorderFavoritesUseCase` |
 
 - Cada comprobación es independiente: varias tarjetas a la vez; una segunda pulsación
   sobre la misma mientras está en `Checking` se ignora (ADR-033). Quitar un favorito no
-  cancela su comprobación; el resultado se ignora en el reducer.
+  cancela su comprobación; el resultado se ignora en el reducer. Lo mismo vale si la
+  tarjeta cambia de clase: no se guardan ni se cancelan `Job` (ADR-040).
 - Los resultados viven mientras vive el ViewModel: cambio de pestaña, ficha y vuelta, y
-  rotación (con ADR-036, el ViewModel de la pestaña inactiva sigue vivo); se pierden al
-  cerrar la app o tras el cierre del proceso (ADR-033, 3a).
+  rotación (con ADR-036, el ViewModel de la pestaña inactiva sigue vivo). Se pierden al
+  cerrar la app o tras el cierre del proceso (ADR-033, 3a), y también cuando la tarjeta
+  pasa a varios bloques (ADR-040, 5c.5).
 
 ### 5c.7 Notas para la pantalla (paso F7)
 
@@ -701,8 +827,12 @@ class FavoritesViewModel @Inject constructor(
 - `scrollToTopRequest`: reacciona solo a cambios posteriores a la entrada en la
   composición y lleva la lista al elemento 0 ([navigation.md](navigation.md), 6.3).
 - Recuento "N favoritos" / "1 favorito" con `pluralStringResource`.
-- **Ejemplares (tarjeta B3):** por cada `ShelfMarkGroupUIModel`, dos líneas, con 2 dp
-  entre ellas y 8 dp entre grupos, sin divisores:
+- **Título de la tarjeta:** `titleMedium`, **máximo 2 líneas con elipsis a cualquier
+  tamaño de fuente**, también al 200 %. Lo decidió el usuario el 2026-12-10 (opción A),
+  y lo recogen `favoritos.md` y `visual-criteria.md`. El título completo se ve en la
+  ficha. El código de F7 ya lo cumple (`maxLines = 2`, `TextOverflow.Ellipsis`).
+- **Bloque de ejemplares (tarjeta B3):** el `group` de `SingleBlock` o el `first` de
+  `MultipleBlocks` se pinta con dos líneas, con 2 dp entre ellas y sin divisores:
   - "Signatura: {signatura}": "Signatura:" en 14 sp `onSurfaceVariant` y el valor en
     18 sp, peso medio, sin partirse (los espacios de la signatura se sustituyen por
     espacios no separables, U+00A0, al componer el texto en la UI).
@@ -711,16 +841,61 @@ class FavoritesViewModel @Inject constructor(
     (`pluralStringResource`).
   - Si falta la signatura o la sala, su línea es "Signatura no indicada" / "Sala no
     indicada" en cursiva y `onSurfaceVariant`, sin los dos puntos.
-  - Lista vacía: "Sin ejemplares en la Biblioteca González Garcés" con el icono de
-    bloqueo en tono neutro (como hoy en la ficha).
+  - `SingleBlock` con `group == null`: "Sin ejemplares en la Biblioteca González Garcés"
+    con el icono de bloqueo en tono neutro (como hoy en la ficha).
   - TalkBack: "Signatura {signatura}. Sala {sala}." (sin los dos puntos; sin autor ni
     año). Textos y tamaños exactos: [favoritos.md](../design/screens/favoritos.md),
     tarjeta B3 y "Textos".
-- Tarjeta: tocar el cuerpo llama a `onBookClick(id)`; el corazón y el icono de actualizar
-  son elementos propios con foco (orden: cuerpo, actualizar, quitar). En `Checking`, el
-  icono se sustituye en su hueco de 48 dp por un indicador circular de 24 dp sin acción.
-  En `Failed`, el icono de actualizar va en color `error`. En `NotInCatalog`, sin icono de
-  actualizar y con el botón de texto "Quitar de favoritos".
+- **Tarjeta `SingleBlock`:** tocar el cuerpo llama a `onBookClick(id)`. El corazón y el
+  icono de actualizar son elementos propios con foco (orden: cuerpo, actualizar,
+  quitar).
+  - En `Checking`, el icono se sustituye en su hueco de 48 dp por un indicador circular
+    de 24 dp sin acción.
+  - En `Failed`, el icono de actualizar va en color `error`.
+  - En `NotInCatalog`, sin icono de actualizar y con el botón de texto "Quitar de
+    favoritos".
+- **Tarjeta `MultipleBlocks`** (ADR-040; diseño, secciones 3 y 14), de arriba abajo, con
+  el relleno de 16 dp de siempre:
+  1. **Cabecera:** el título y el corazón, igual que en la otra clase.
+  2. **Primer bloque** (`first`): las dos líneas de arriba, con " · {n} ejemplares" si
+     `first.copies >= 2` y las faltas en cursiva.
+  3. **Línea de resto:** "y {M} ejemplares más" / "y 1 ejemplar más", 2 dp bajo la sala.
+     14 sp en `onSurfaceVariant`, línea de 20 dp. Sin icono ni área táctil.
+  4. **Pie:** "Ver disponibilidad en la ficha" y, a su derecha, la flecha
+     `ic_chevron_right` de 20 dp en `onSurfaceVariant`. Texto de 14 sp, peso medio,
+     `onSurfaceVariant`, una línea de 20 dp.
+     - **No es un botón**: sin `clickable`, sin foco ni semántica propios (como el resto
+       del contenido, con `clearAndSetSemantics {}`).
+     - Tocarlo es tocar el cuerpo, que llama a `onBookClick(id)`.
+  5. **Sin** línea de disponibilidad, icono de actualizar, indicador ni región activa de
+     resultado.
+
+  Más detalles de la tarjeta `MultipleBlocks`:
+  - Foco: cuerpo y corazón.
+  - Lectura hablada del cuerpo: la de la sección 6 del diseño ("Mortadelo. Signatura …,
+    sala …. Y 37 ejemplares más. Ver disponibilidad en la ficha."). Los textos hablados
+    son decisión Minor del developer y no se amplían.
+  - Alto aproximado: 166 dp. No crece con el número de ejemplares.
+- **Cambio de clase en pantalla:** cuando el `UIState` trae otra clase para el mismo id,
+  la tarjeta se redibuja con la clase nueva, sin animación propia. La `key` de la lista
+  sigue siendo el id.
+- **Textos nuevos** (`strings.xml` de `:presentation`, en castellano, como el resto;
+  nombres Minor):
+  - `<plurals>` con `one` = "y %d ejemplar más" y `other` = "y %d ejemplares más". Se
+    usa con `pluralStringResource(id, m, m)`, igual que `favorites_count` y
+    `favorites_copies_suffix`, que solo declaran `one` y `other` y hoy pasan
+    `./gradlew lint`.
+  - Una `<string>` con "Ver disponibilidad en la ficha".
+
+  Los `UIModel` llevan el número, no el texto (ADR-022).
+- **Icono nuevo** `ic_chevron_right`: Material Icons, `navigation/chevron_right`, estilo
+  Filled `materialicons/24px.svg`. El trazado no tiene arcos (verificado el 2026-12-10).
+  Lleva su comentario de origen y licencia y su entrada en `THIRD_PARTY_NOTICES.md` en el
+  mismo commit (`conventions.md`, "Recursos gráficos").
+- **Recursos que quedan sin uso.** Con un bloque como máximo en la tarjeta de un bloque,
+  la lectura numerada por ejemplar (hoy `favorites_copy_numbered`, "ejemplar {n}: …") deja
+  de usarse. Si queda sin referencias, se borra en el mismo commit, porque Lint marca
+  `UnusedResources` y ADR-020 trata los avisos como errores.
 - **Accesibilidad al quitar y al terminar una comprobación** (pregunta 2 del designer):
   es lógica de UI, compatible con ADR-004 (no entra en el `UIState` ni hay evento de
   confirmación). El anuncio "Quitado de favoritos" y el del resultado se hacen con
@@ -730,6 +905,109 @@ class FavoritesViewModel @Inject constructor(
   hace en la pantalla recordando el índice de la tarjeta quitada y pidiendo el foco
   cuando la lista cambia. Mecanismo y textos hablados a criterio del developer
   (decisiones Minor).
+
+### 5c.8 Reordenar arrastrando (ADR-037, ADR-038 y ADR-039, Accepted 2026-12-10; pasos R3 a R5)
+
+Origen: [favoritos.md](../design/screens/favoritos.md), sección 12 (Approved
+2026-12-10); `visual-criteria.md`, secciones 5 y 6. Sin nada para TalkBack, teclado ni
+switch (indicación del usuario: "No tengas en cuenta Talkback").
+
+**Qué no cambia al reordenar:** `FavoritesUIState`, `FavoriteUIModel`,
+`FavoritesMutation` y el reducer. El arrastre es estado de elemento de UI (ADR-039). El `UIState` sigue siendo la
+base de datos (ADR-035).
+
+**Funciones puras** (paquete `favorites`, `internal`, con tests; fichero a criterio del
+developer):
+
+```kotlin
+/**
+ * Cards in the order of [ids]: cards whose id is not in [ids] first, in their current order;
+ * then the cards of [ids], in that order. Ids with no card are ignored; a repeated id counts
+ * once. Same rule as mergeOrder in :data (ADR-037). The models (and their check) are not copied.
+ */
+internal fun List<FavoriteUIModel>.arrangedBy(ids: List<String>): List<FavoriteUIModel>
+
+/** One visible item as the drag sees it: viewport coordinates in px. */
+internal data class DragItemBounds(val id: String, val top: Float, val bottom: Float)
+
+/**
+ * Id of the neighbour to swap with, or null: the nearest visible item in the direction of
+ * movement whose centre the dragged card's centre has crossed (design 12.2).
+ */
+internal fun swapTarget(
+    draggedId: String,
+    draggedTop: Float,
+    draggedBottom: Float,
+    movingDown: Boolean,
+    visible: List<DragItemBounds>,
+): String?
+
+/**
+ * Autoscroll per frame in px, negative = up. 0 when no edge of the dragged card is inside
+ * a band of [bandPx] at the top or bottom of the viewport; grows linearly up to [maxPx]
+ * at the edge (design 12.2: about 72 dp, faster the closer to the edge).
+ */
+internal fun autoscrollDelta(
+    draggedTop: Float,
+    draggedBottom: Float,
+    viewportStart: Float,
+    viewportEnd: Float,
+    bandPx: Float,
+    maxPx: Float,
+): Float
+```
+
+**Estado en la pantalla** (`remember`, **no** `rememberSaveable`; una clase de estado
+propia de la pantalla, con el nombre que elija el developer):
+- arrastre en curso: id arrastrado, desplazamiento vertical en píxeles y orden
+  provisional de ids;
+- `pendingOrder: List<String>?`: el orden enviado al soltar.
+
+**Reglas:**
+
+| # | Situación | Comportamiento |
+|---|-----------|----------------|
+| 1 | Qué se pinta | `state.favorites.arrangedBy(orden)`. El orden es el provisional durante el arrastre, `pendingOrder` después de soltar, o el del `UIState` si no hay ninguno. Los `check` salen siempre del `UIState`, así que viajan con su tarjeta y se actualizan en su sitio. Si una tarjeta cambia de clase durante un arrastre (porque termina una comprobación o porque una ficha abierta en la otra pestaña termina de cargar), se redibuja en su sitio con su clase nueva y el arrastre sigue: el id no cambia. Puede cambiar de alto, como ya acepta el diseño 12.3 (ADR-040) |
+| 2 | Cuándo se puede arrastrar | Solo en `Content` con 2 o más favoritos, sin otro arrastre en curso y **sin `pendingOrder`** (no se inicia un segundo arrastre hasta que la base de datos tiene el orden del anterior, regla 8). Con uno, la pulsación larga no hace nada (sin elevación ni háptico). En `Loading` y en `Empty`, nada |
+| 3 | Inicio | La pulsación larga (tiempo del sistema) sobre la capa del cuerpo de la tarjeta, la que ya lleva el `clickable`. Los botones de la tarjeta quedan encima y conservan su toque. En `SingleBlock` son el corazón y el icono de actualizar (o el botón "Quitar de favoritos" de la fila 7). En `MultipleBlocks` es **solo el corazón**: la línea de resto y el pie son cuerpo, así que la pulsación larga sobre ellos inicia el arrastre (ADR-040). Si el dedo se mueve antes del tiempo, es desplazamiento normal de la lista. Háptico `LongPress` |
+| 4 | Intercambio | Con `swapTarget`, al mover la tarjeta. El primer elemento se trata como en el ejemplo de AOSP (ADR-038) para que la lista no salte |
+| 5 | Autodesplazamiento | Con `autoscrollDelta`, franja de 72 dp. Valor máximo en el borde: unos 10 dp por fotograma (decisión Minor del architect, no cambia el diseño aprobado; se ajusta en la revisión del bloque si se ve lento o brusco). La franja inferior es el final del viewport de la `LazyColumn`, que ya termina sobre la barra de navegación |
+| 6 | Soltar | Si el orden provisional es distinto del inicial: `pendingOrder = orden`, se envía `Reorder(orden)` y suena el háptico `GestureEnd`. Si es igual: no se envía nada y suena el háptico igualmente (el gesto terminó; decisión Minor del architect, no cambia el diseño aprobado). La tarjeta baja a su hueco (unos 150 ms) |
+| 7 | Cancelación (`onDragCancel`, salir de la composición, rotar, cambiar de pestaña, también tocando una pestaña con un segundo dedo) | Se descarta el arrastre sin enviar nada y vuelve el orden anterior. Sin háptico. La barra de pestañas no se toca (ADR-036 no cambia): el cambio de pestaña con un segundo dedo cuenta como una interrupción del sistema (diseño 12.2). Decisión Minor del architect, no cambia el diseño aprobado |
+| 8 | Fin de `pendingOrder` | Se descarta cuando `state.favorites.map { it.id }` es igual a `state.favorites.arrangedBy(pendingOrder).map { it.id }`, es decir, cuando la base de datos ya tiene el orden. La comprobación se evalúa **cada vez que cambia cualquiera de los dos**: la lista del `UIState` **o** `pendingOrder` (también en el momento de fijarlo al soltar). Así no se queda atascado si el `UIState` ya tiene ese orden cuando se suelta (por ejemplo, porque el `Flow` emitió antes o porque el ViewModel ignora un `Reorder` sin cambios). Mecanismo a criterio del developer (por ejemplo, un efecto con las dos claves). Si se rota entre soltar y la emisión, se pierde: durante un instante se ve el orden antiguo y luego llega el nuevo (aceptado) |
+| 9 | El id arrastrado desaparece del `UIState` | Se cancela el arrastre (regla 7). No debería pasar desde esta pantalla |
+| 10 | Pulsación larga y soltar sin mover | **No abre la ficha.** El `clickable` del cuerpo no debe disparar `onBookClick` cuando la pulsación larga ya inició el arrastre. Mecanismo a criterio del developer (por ejemplo, consumir los eventos del puntero desde el inicio del arrastre) |
+| 11 | Toques durante el arrastre, la bajada y `pendingOrder` | En tres momentos la pantalla ignora, en **todas** las tarjetas, `onBookClick` y los botones que tenga cada una: el corazón siempre, y el icono de actualizar (o el botón "Quitar de favoritos" de la fila 7) solo en `SingleBlock` (ADR-040). Los tres momentos son: (a) mientras hay un arrastre, por ejemplo con un segundo dedo; (b) durante la bajada al soltar (unos 150 ms, regla 6); (c) mientras exista `pendingOrder`, hasta que se descarta (regla 8; dura una emisión de la base de datos). Los iconos de la tarjeta arrastrada se atenúan durante el arrastre, como pide el diseño; los de las demás no cambian de aspecto, y en (b) y (c) ninguno cambia de aspecto. (a) y (b): decisión Minor del architect, no cambia el diseño aprobado (`docs/open-questions.md`, entrada del 2026-12-10, punto 1; (b) es lo que ya hace R5). (c): decisión del usuario del 2026-12-10, transmitida literalmente por la sesión principal: "Las decisiones important aprueba lo recomendado.." |
+| 12 | `scrollToTopRequest` durante un arrastre | Se ignora (no puede ocurrir con un solo dedo) |
+
+**Aspecto** (valores de `favoritos.md` 12.2 y `visual-criteria.md` 5 y 6):
+- **Tarjeta levantada:**
+  - fondo `surfaceContainerHigh` en lugar de `surfaceContainer`, escala 1.03 y una sombra
+    suave de 6 dp de elevación (decisión Minor del architect, no cambia el diseño
+    aprobado; se ajusta en la revisión del bloque);
+  - `zIndex` por encima de las demás;
+  - se desplaza con `graphicsLayer { translationY }`;
+  - se atenúan sus botones: el corazón y, en `SingleBlock`, el icono de actualizar (o
+    "Quitar de favoritos"). En `MultipleBlocks`, solo el corazón. La flecha del pie no es
+    un botón y no se atenúa (ADR-040).
+- **Hueco:** borde discontinuo `outline` con 16 dp de esquina, del alto real de la
+  tarjeta, dibujado en el sitio de la tarjeta arrastrada dentro de la lista (por
+  ejemplo, `drawBehind` con `PathEffect.dashPathEffect`). Sin colores nuevos.
+- **Las demás tarjetas:** `Modifier.animateItem(fadeInSpec = null, fadeOutSpec = null,
+  placementSpec = tween(~180 ms))`, **solo mientras hay arrastre o `pendingOrder`**. Fuera
+  de eso, `placementSpec = null`, para que quitar y añadir sigan siendo instantáneos
+  (diseño aprobado de F7). La tarjeta arrastrada no anima su colocación mientras se
+  arrastra.
+- **Movimiento reducido** (ADR-038):
+  - `animateItem` y la bajada al soltar siguen `MotionDurationScale` sin código propio;
+  - si `ValueAnimator.areAnimatorsEnabled()` es `false`, no hay escala ni sombra;
+  - el hueco, el fondo más claro y los hápticos se mantienen.
+
+  El valor se lee al empezar cada arrastre.
+
+**Con la tarjeta de varios bloques (ADR-040)**, dos comprobaciones manuales de R5 (7.4)
+cambian: la 6 pasa a ser "Pulsación larga sobre el corazón (y sobre el icono de actualizar
+en una tarjeta de un bloque)", y la 8 solo aplica a tarjetas de un bloque.
 
 ## 6. D2: `BookId` y la inyección asistida (decidido)
 
@@ -979,6 +1257,7 @@ comentario de origen y su entrada en `THIRD_PARTY_NOTICES.md` en el mismo commit
 | F4. Repositorios | `DefaultFavoritesRepository` y su `@Binds` (`contracts.md` 4b). `DefaultCatalogRepository` recibe `FavoritesLocalDataSource` y, tras cargar con éxito una ficha, llama a `replaceShelfMarksIfFavorite` con sus ejemplares de la González Garcés (sin petición extra); `searchBooks` no toca la fuente local. `FakeFavoritesLocalDataSource` en `:data/src/test` | Los de `contracts.md`, 4b ("Tests"): añadir, quitar, comprobar (disponible, no disponible, sin ejemplares, `Network`, `Source`, `NotFound`), signaturas solo si sigue siendo favorito; `getBookDetail` actualiza las signaturas de un favorito y no crea uno nuevo; `searchBooks` no llama a la fuente local. Los tests existentes de `DefaultCatalogRepository` se adaptan al constructor nuevo |
 | F5. Estado de Favoritos | `FavoriteUIModel`, `ShelfMarkGroupUIModel`, `AvailabilityCheckUIModel`, `FavoritesUIState`, `FavoritesUIEvent`, `FavoritesMutation`, `FavoritesUIMapper`, `reduce` (sección 5c) | Mapper (una prueba por fila de 5c.4, incluida la agrupación: iguales, distintos, nulos, no consecutivos); reducer (una prueba por fila de 5c.5, incluidos conservar el `check` al volver a emitir, descartar el de un favorito quitado e ignorar `CheckFinished` de un id ausente) |
 | F6. ViewModel de Favoritos | `FavoritesViewModel` (5c.6) | `Loading` inicial; emisión vacía → `Empty`; con datos → `Content`; **ninguna** llamada a `checkAvailability` al crearse; comprobar → `Checking` y resultado; segunda pulsación en `Checking` ignorada; dos tarjetas a la vez; `NotFound` → `NotInCatalog` y sin nueva comprobación; quitar llama al caso de uso y la tarjeta desaparece al emitir el fake; quitar durante una comprobación no la resucita |
+| F6b. Corrutinas como `api` en `:domain` | Un solo commit, solo `domain/build.gradle.kts`: `implementation(libs.kotlinx.coroutines.core)` pasa a `api(libs.kotlinx.coroutines.core)` (`modules.md`, regla 7). Nada más: ni versiones, ni catálogo, ni otros módulos (`:presentation` no añade la dependencia; `:data` conserva su `implementation`), ni `testFixturesImplementation`. Si `api` no resolviera en `:domain` (módulo Kotlin/JVM con `java-test-fixtures`), el developer para y lo anota en `docs/open-questions.md` | Ninguno nuevo. Criterio de aceptación: `./gradlew` compila, los tests unitarios pasan y `./gradlew lint` sin errores ni avisos; con `./gradlew :presentation:dependencyInsight --configuration debugCompileClasspath --dependency kotlinx-coroutines-core` y lo mismo en `:data`, ambos resuelven `kotlinx-coroutines-core` **1.11.0** (la del catálogo); el informe incluye esa salida |
 | F7. Pantalla de Favoritos | `FavoritesScreen` (con y sin estado) según [favoritos.md](../design/screens/favoritos.md): barra superior "Favoritos", recuento, tarjetas B3 (título y ejemplares en dos líneas, sin autor ni año; 5c.7), estados de comprobación, vacío, esqueleto y accesibilidad (5c.7); parámetro `scrollToTopRequest: Int = 0`. Cadenas en `strings.xml` (sección "Textos" del diseño, sin las de las pestañas). Iconos nuevos, usados en esta pantalla: `ic_favorite`, `ic_favorite_border`, `ic_help_outline`, `ic_info`, `ic_refresh` (Material Icons, estilo Filled `materialicons/24px.svg`; ninguno tiene arcos, verificado 2026-12-09), cada uno con su comentario de origen y licencia y su entrada en `THIRD_PARTY_NOTICES.md` en el mismo commit. Sin conectar a la navegación | Ninguno (UI) |
 | F8. Estado de la ficha | `DetailUIState` y `DetailLoadUIState`, `DetailUIEvent` (`AddFavorite`, `RemoveFavorite`), `DetailMutation.FavoriteChanged`, filas nuevas del reducer (5b.1 a 5b.4). Adaptación **mecánica** de `DetailViewModel` y `DetailScreen` a la forma nueva del estado (`state.load`), sin comportamiento nuevo: los eventos nuevos se ignoran en el ViewModel y `NotFound` se muestra por ahora como el error del servicio (hasta F10) | Reducer: una prueba por fila de 5b.4 (incluido que `FavoriteChanged` no toca `load` y que `LoadStarted` no toca `isFavorite`). Los tests existentes del reducer y del ViewModel se adaptan a la forma nueva |
 | F9. ViewModel de la ficha | `DetailViewModel` con los casos de uso de favoritos, el campo privado `loadedBook` (decidido, 5b.5) y la tabla de 5b.5 | Recoge `observeIsFavorite` desde el principio (también en `Loading` y con `NotFound`); `AddFavorite` solo con `Content` y no favorito, y pasa el `BookDetailModel` cargado sin pedir nada más; `RemoveFavorite` en `Content` y en `NotFound`; eventos ignorados fuera de esas condiciones; `Failed(NotFound)` → `load = NotFound` |
@@ -999,6 +1278,114 @@ Comprobación manual del paso F11 (la anota el usuario en la revisión del bloqu
 | 8 | Rotar en cada pestaña y en una ficha abierta desde Favoritos | Todo se conserva |
 | 9 | Con el teclado abierto en Búsqueda | El teclado tapa la barra; el contenido no queda con hueco doble encima del teclado ni encima de la barra |
 | 10 | Cambiar de pestaña varias veces | Fundido sin movimiento propio. Anotar si la barra parpadea o se atenúa a mitad del fundido (punto 2 de ADR-036) |
+
+### 7.4 Reordenar favoritos (bloque `feature/favorites-reorder`)
+
+**Estado: Vigente (2026-12-10).** ADR-037, ADR-038 y ADR-039 Accepted; palabras del
+usuario: "Recomendaciones". Sin decisiones pendientes: R1 puede empezar. Origen:
+diseño de reordenar (Approved, 2026-12-10: "Apruebo el diseño de reordenar, pásaselo al
+designer"). Contratos: `contracts.md`, subsecciones "Reordenar" de 3b y 4b. Modelos:
+5c.2, 5c.6 y 5c.8 de este documento.
+
+**Rama y código del que depende.** Es un bloque nuevo (ADR-026). Necesita el código del
+bloque de favoritos, que está en `feature/favorites` (F1 a F11 y F6b; último commit
+`50d6bdc`) y todavía **no está en `main`**:
+- `FavoriteEntity`, `FavoritesDao`, `FavoritesLocalDataSource` y su implementación con
+  Room (F3);
+- `FavoritesRepository`, `DefaultFavoritesRepository` y los fakes de los dos (F1 y F4);
+- `FavoritesUIEvent`, `FavoritesViewModel` y sus tests (F5 y F6);
+- `FavoritesScreen` y `FavoriteCard` (F7);
+- la navegación con pestañas (F11): un cambio de pestaña durante el arrastre debe
+  cancelarlo.
+
+**Rama (decidida por el usuario: "Apila el bloque sobre feature/favorites"):**
+`feature/favorites-reorder`, creada por la sesión principal encima de `feature/favorites`
+en `50d6bdc`. Los pasos R1 a R5 parten de ese código. Si `feature/favorites` se fusiona
+en `main` antes de terminar el bloque, la rama se rebasa sobre `main` sin cambios en los
+pasos. La PR del bloque se abre contra `main` cuando esté fusionada la de favoritos.
+
+**Requisitos antes de empezar:** cumplidos (ADR aceptados, sección vigente). Sin HTML
+nuevo del OPAC: no hay paso de parser. Sin iconos ni cadenas nuevas: el diseño
+no añade textos (12.6). Sin dependencias nuevas.
+
+**Orden.** De la capa más baja a la más alta (ADR-021). R1 no toca `:domain`. R2 añade el
+método al contrato y lo implementa en `:data` en el mismo commit, para que todo compile.
+R4 (funciones puras del gesto) va antes de la pantalla para revisarlo por separado.
+
+| Paso | Contenido | Criterios de aceptación | Tests |
+|------|-----------|-------------------------|-------|
+| R1. Orden en la fuente local | `:data`, `data.datasource.local`: `mergeOrder` (pura, `internal`); en el DAO, la consulta de ids por `addedOrder DESC`, el `UPDATE` de la clave y la `@Transaction` `reorder` (`contracts.md` 4b, "Reordenar en la fuente local"); `FavoritesLocalDataSource.reorder` y su implementación con Room; `FakeFavoritesLocalDataSource.reorder` (con `mergeOrder`). KDoc de `FavoriteEntity.addedOrder` y de `observeAll` según ADR-037 | Base de datos en la **versión 1**; el JSON del esquema exportado **no cambia** (`git diff` vacío en `data/schemas/`); ninguna migración; sin escrituras si el orden no cambia | `mergeOrder`: mismo orden; subir; bajar; mover al principio y al final; id desconocido; id repetido; guardado ausente en la petición (arriba, en su orden); dos ausentes (arriba, en su orden); `current` vacío; `requested` vacío (orden actual sin cambios). El DAO sin tests (ADR-034) |
+| R2. Dominio y repositorio | `:domain`: `FavoritesRepository.reorderFavorites` y el KDoc nuevo de `observeFavorites`; `ReorderFavoritesUseCase`; `FakeFavoritesRepository.reorderFavorites` (aplica la regla y registra llamadas). `:data`: `DefaultFavoritesRepository.reorderFavorites` → `local.reorder(ids.map { it.value })` | `./gradlew` compila con la interfaz nueva implementada en el mismo commit; ningún otro cambio de firma en `:domain` | Caso de uso: reenvía la lista en orden. Repositorio con `FakeFavoritesLocalDataSource`: reenvía los ids como `String` en orden y la lista observada sale en el orden nuevo. Fake de dominio: el orden emitido cumple la regla (lo usa R3) |
+| R3. Evento, orden en la UI y ViewModel | `FavoritesUIEvent.Reorder`; `arrangedBy` (5c.8); `FavoritesViewModel` con `ReorderFavoritesUseCase` y la fila `Reorder` de 5c.6 | Ninguna `Mutation` nueva; reducer sin cambios; escritura en `withContext(NonCancellable)` | `arrangedBy`: las mismas reglas que `mergeOrder` y que conserva los `check` de cada modelo. ViewModel: `Reorder` llama al caso de uso con los `BookId` en orden; ignorado fuera de `Content` y con el mismo orden; el `UIState` no cambia hasta que el fake emite; tras la emisión, los `check` siguen con su id (también `Checking`); un `CheckFinished` que llega después de reordenar actualiza la tarjeta correcta. Los tests existentes del ViewModel se adaptan al constructor nuevo |
+| R4. Cálculo del gesto | `DragItemBounds`, `swapTarget` y `autoscrollDelta` (5c.8), puras e `internal` en `favorites` | Sin Compose en estas funciones (solo tipos de Kotlin) | `swapTarget`: no hay intercambio antes de cruzar el centro y sí al cruzarlo, hacia abajo y hacia arriba; vecinas de alto distinto; la arrastrada no es su propia vecina; sin vecina en el sentido del movimiento → `null`. `autoscrollDelta`: 0 fuera de las franjas; signo negativo arriba y positivo abajo; máximo en el borde; lineal dentro de la franja; tarjeta más alta que el viewport (gana el borde más cercano) |
+| R5. Pantalla | `FavoritesScreen` y `FavoriteCard` según 5c.8 y `favoritos.md` 12: el gesto en la capa del cuerpo, la tarjeta levantada, el hueco, `animateItem` solo durante el arrastre o con `pendingOrder`, el autodesplazamiento, la bajada al soltar, los hápticos, el movimiento reducido, los toques de todas las tarjetas ignorados durante el arrastre, durante la bajada al soltar y mientras exista `pendingOrder` (regla 11), ningún arrastre nuevo mientras exista `pendingOrder` (regla 2) y la reconciliación de `pendingOrder` reevaluada al fijarlo y al cambiar la lista (regla 8). Si el código se inspira en la demo de AOSP, lo cita en un comentario (ADR-038) | Las reglas 1 a 12 de 5c.8; quitar y añadir siguen siendo instantáneos (sin animación de colocación fuera del arrastre); sin cadenas ni iconos nuevos; `./gradlew lint` sin avisos | Ninguno (UI). Comprobación manual del usuario (tabla debajo) |
+
+Comprobación manual del paso R5 (la anota el usuario en la revisión del bloque):
+
+| # | Acción | Resultado esperado |
+|---|--------|--------------------|
+| 1 | Con 3 o más favoritos, pulsación larga en el cuerpo de una tarjeta | Se levanta (más clara, 103 %, sombra) con háptico; queda el hueco con borde discontinuo |
+| 2 | Arrastrar hacia abajo y hacia arriba | Las vecinas se apartan al cruzar su centro; movimiento corto |
+| 3 | Soltar en otro sitio, cerrar la app del todo y abrirla | El orden nuevo se mantiene |
+| 4 | Soltar en el hueco original | Nada cambia; no se abre la ficha |
+| 5 | Pulsación larga y soltar sin mover | No se abre la ficha |
+| 6 | Pulsación larga sobre el corazón o el icono de actualizar | No se levanta nada; el icono hace su acción normal |
+| 7 | Arrastrar hasta el borde superior o inferior con la lista larga (o con fuente al 200 %) | Autodesplazamiento, más rápido cerca del borde; la franja inferior termina sobre la barra |
+| 8 | Comprobar la disponibilidad de una tarjeta y arrastrarla (o arrastrar otra) mientras comprueba | El resultado aparece en la tarjeta correcta, también tras soltar |
+| 9 | Rotar con una tarjeta levantada | La lista vuelve al orden anterior; no se guarda (al reabrir la app, orden anterior) |
+| 10 | Con un solo favorito, pulsación larga | No pasa nada (sin háptico) |
+| 11 | Reordenar y después añadir un favorito desde una ficha | El nuevo aparece arriba; el resto conserva el orden manual |
+| 12 | Quitar un favorito (sin arrastrar) | Desaparece al instante, como antes (sin animación nueva) |
+| 13 | Con "Quitar animaciones" activado en el sistema | Sin escala ni desplazamiento animado; hueco y hápticos se mantienen |
+| 14 | Tocar con un segundo dedo un corazón o una tarjeta mientras se arrastra | No hace nada |
+
+### 7.5 Tarjeta de favorito con varios ejemplares (bloque `feature/favorites-copies`)
+
+**Estado: Vigente (2026-12-10).** ADR-040 Accepted (opción A) y rama decidida por el
+usuario, palabras: "Recomendadas las dos". Sin decisiones pendientes: U1 puede empezar.
+Origen: diseño de la tarjeta híbrida (Approved, 2026-12-10: "Recomendadas las tres,
+apruebo el diseño"), [favoritos.md](../design/screens/favoritos.md), secciones 3, 5, 6, 7,
+12 y 14. Modelos: 5c.1, 5c.4, 5c.5, 5c.6, 5c.7 y 5c.8.
+
+**Rama (decidida por el usuario).** Es un bloque nuevo (ADR-026), con la rama
+`feature/favorites-copies` apilada sobre la última versión de
+`feature/favorites-reorder`. La crea la sesión principal.
+- Necesita el código de los dos bloques anteriores: el modelo, el reducer y el ViewModel
+  de `feature/favorites`, y la tarjeta con `liftProgress` y las reglas 3 y 11 de R5 en
+  `feature/favorites-reorder`.
+- Si esas ramas se fusionan antes en `main`, se rebasa sobre `main` sin cambiar los pasos.
+- La PR se abre contra `main` cuando estén fusionadas las anteriores.
+**Requisitos antes de empezar:** cumplidos (ADR-040 Accepted, diseño Approved).
+- Sin HTML nuevo del OPAC (no hay paso de parser), sin dependencias nuevas y sin cambios en
+  `:domain` ni en `:data`.
+- En U2, un icono nuevo (`ic_chevron_right`) y cadenas nuevas: la línea de resto, el pie
+  y, si hace falta, la lectura hablada.
+
+**Orden.** U1 es la lógica pura con sus tests. U2 es la pantalla. U1 deja la app
+compilando y funcionando: adapta la tarjeta de forma mecánica, sin la línea de resto ni
+el pie, que llegan en U2. El usuario solo ve el bloque al final (ADR-026).
+
+| Paso | Contenido | Criterios de aceptación | Tests |
+|------|-----------|-------------------------|-------|
+| U1. Modelo, mapper, reducer y ViewModel | `FavoriteUIModel` con `copies: FavoriteCopiesUIModel` (`SingleBlock`, `MultipleBlocks`); `toCopiesUIModel` y `toUIModel` (5c.4); filas del reducer de 5c.5; condición nueva de `CheckAvailability` en `FavoritesViewModel` (5c.6). Adaptación **mecánica** de `FavoriteCard` y `FavoritesScreen` a la forma nueva: `SingleBlock` se pinta exactamente como hoy (con `group` o "Sin ejemplares"); `MultipleBlocks`, por ahora, solo con la cabecera y el primer bloque, sin línea de disponibilidad (provisional, se completa en U2). Los tests que construyen `FavoriteUIModel` se adaptan (por ejemplo, con un ayudante de test) | Sin cambios en `:domain`, `:data`, `contracts.md` ni el esquema. Ninguna `Mutation` ni `UIEvent` nuevos. `arrangedBy` y las reglas 1 a 12 de 5c.8 siguen funcionando. Sin cadenas ni iconos nuevos. **Comprobación que descubre más bloques** (5c.5): si el `Flow` emite la lista nueva antes del resultado, la tarjeta pasa de `SingleBlock(…, Checking)` a `MultipleBlocks` y el `CheckFinished` posterior no cambia nada. Si el resultado llega antes, se aplica a la tarjeta de un bloque y la emisión siguiente lo descarta. En los dos órdenes, el estado final es `MultipleBlocks` sin resultado, y no se hace ni se cancela ninguna petición extra | **Mapper**: una prueba por fila de la tabla de ejemplos de 5c.4 (vacía, uno, idénticos, dos distintos, primer bloque agrupado, no consecutivos, primer bloque con un ejemplar, tres distintos, signatura y sala nulas en el primero, misma signatura con distinta sala) y que `check` se ignora en `MultipleBlocks`. **Reducer**: un bloque → un bloque conserva el `check` (también `Checking`); un bloque → varios lo descarta; varios → un bloque da `NotChecked`; `CheckStarted` sobre `MultipleBlocks` no cambia nada; `CheckFinished` sobre `MultipleBlocks` no cambia nada; `CheckFinished` sobre `SingleBlock` en `NotChecked` no cambia nada (secuencia: `CheckStarted`, emisión a varios, emisión a un bloque, `CheckFinished` → `NotChecked`); comprobación que descubre más bloques, con dos pruebas: (i) `CheckStarted`, después `FavoritesLoaded` con dos bloques y después `CheckFinished(Success(true))` → `MultipleBlocks` sin `check`; (ii) `CheckStarted`, después `CheckFinished(Success(true))` → `Available`, y después `FavoritesLoaded` con dos bloques → `MultipleBlocks` sin `check`. **ViewModel**: `CheckAvailability` sobre una tarjeta de varios bloques no llama al caso de uso. Los tests existentes del reducer que aplicaban `CheckFinished` sin `CheckStarted` se adaptan a la regla nueva |
+| U2. Tarjeta de varios bloques | `FavoriteCard` para `MultipleBlocks` según 5c.7: primer bloque, línea de resto, pie con `ic_chevron_right` (comentario de origen y licencia, y entrada en `THIRD_PARTY_NOTICES.md` en el mismo commit), sin línea de disponibilidad, foco en el cuerpo y el corazón, y lectura hablada del diseño (sección 6). Cadenas en `strings.xml`: el `<plurals>` de la línea de resto, el pie y la lectura hablada nueva si hace falta. Se borran los recursos que queden sin uso (`favorites_copy_numbered`, si es el caso). Reordenar según 5c.8 (reglas 1, 3 y 11, y "Aspecto"): zonas fuera de la pulsación larga y atenuado según la clase | Textos exactos de [favoritos.md](../design/screens/favoritos.md), sección 5. El pie no es `clickable` ni tiene foco propio. Cuando el `UIState` cambia la clase de una tarjeta (también la que se está comprobando: el indicador de carga desaparece y aparecen el primer bloque, la línea de resto y el pie), se redibuja en su sitio sin animación propia y sin anuncio nuevo, también durante un arrastre. `./gradlew lint` sin avisos (`UnusedResources` incluido). La tarjeta de un bloque no cambia de aspecto | Ninguno de UI. Si la lectura hablada o los textos se construyen con una función pura nueva (como las de `FavoritesText.kt`), lleva su test |
+
+Comprobación manual del bloque (la anota el usuario en la revisión del bloque):
+
+| # | Acción | Resultado esperado |
+|---|--------|--------------------|
+| 1 | Favorito con un solo ejemplar (por ejemplo, "Quichotte") | Tarjeta como hoy: signatura, sala, "Disponibilidad sin comprobar" e icono de actualizar |
+| 2 | Favorito con varios ejemplares distintos (por ejemplo, "Mortadelo / [Francisco Ibáñez]") | Solo la primera signatura con su sala, "y {M} ejemplares más" y "Ver disponibilidad en la ficha" con la flecha; sin icono de actualizar ni estado. Unos 166 dp de alto |
+| 3 | Tocar la línea de resto o el pie de la tarjeta del paso 2 | Se abre la ficha (como al tocar el cuerpo) |
+| 4 | Pulsación larga sobre el pie o la línea de resto | Se levanta la tarjeta (arrastre); solo el corazón se atenúa |
+| 5 | Pulsación larga sobre el corazón de una tarjeta de varios bloques | No se levanta; el corazón hace su acción normal |
+| 6 | Cambio de clase. (a) Comprobar una tarjeta de un bloque, abrir su ficha y volver a Favoritos. (b) Pulsar el icono de actualizar de una tarjeta de un bloque cuyo libro tenga ya más bloques en el catálogo | (a) Si la ficha trae más bloques, la tarjeta pasa a varios bloques sin resultado; si no, conserva el resultado. (b) Tras el indicador de carga, la tarjeta pasa a varios bloques con "Ver disponibilidad en la ficha" y sin resultado. Puede verse un instante "Disponible" o "No disponible" antes del cambio |
+| 7 | Quitar un favorito de varios bloques con el corazón | Desaparece al instante, como los demás |
+| 8 | Fuente al 200 % | La línea de resto y el pie pasan a varias líneas sin cortarse; el título sigue a 2 líneas |
+
+La comprobación 6 depende de que exista en el catálogo un libro cuyos ejemplares cambien
+respecto a lo guardado. Si no se puede reproducir, se anota como no probada y la cubren
+los tests del reducer de U1.
 
 ## 8. Registro del debate
 
@@ -1081,6 +1468,92 @@ Comprobación manual del paso F11 (la anota el usuario en la revisión del bloqu
 - 2026-12-09: `FavoriteModel` sigue guardando autores y año (opción A); palabras del
   usuario: "A, y haz tú el commit de los documentos". Sin ADR ni cambios de contrato; F1
   desbloqueado. No queda ninguna decisión pendiente en el bloque.
+- 2026-12-10, revisión de F6: `Flow` en la API pública de `:domain` llegaba a
+  `:presentation` solo por transitividad de AndroidX (1.9.0). Palabras del usuario:
+  "Opción B, es la que recomiendas, no?". Se añade la tarea F6b (corrutinas como `api` en
+  `:domain`), entre F6 y F7. Sin cambios en modelos ni en el resto de pasos.
+- 2026-12-10: 5c.7 recoge que el título de la tarjeta se limita a 2 líneas con elipsis a
+  cualquier tamaño de fuente (decisión del usuario, opción A; ya en el diseño). El código
+  de F7 ya lo cumple.
+- 2026-12-10, reordenar favoritos (Proposed, pendiente del usuario): a partir del diseño
+  aprobado ("Apruebo el diseño de reordenar, pásaselo al designer"), el architect
+  propone:
+  - ADR-037: `addedOrder` como clave de posición, sin migración, y
+    `reorderFavorites(orderedIds)`;
+  - ADR-038: arrastre con código propio sobre Foundation, sin librería;
+  - ADR-039: orden provisional en la pantalla, fuera del `UIState`.
+
+  Se añaden el evento `Reorder` (5c.2), su fila en 5c.6, la sección 5c.8 y el bloque
+  7.4 (R1 a R5). Decisiones Minor del architect:
+  - animación de colocación solo durante el arrastre;
+  - los toques en todas las tarjetas se ignoran durante el arrastre;
+  - háptico también al soltar en el hueco original;
+  - hápticos `LongPress` y `GestureEnd`;
+  - el movimiento reducido se lee al empezar cada arrastre.
+- 2026-12-10: ADR-037, ADR-038 y ADR-039 Accepted. Palabras del usuario, transmitidas
+  literalmente por la sesión principal: "Recomendaciones" y, para la rama, "Apila el
+  bloque sobre feature/favorites". Quitadas las marcas Proposed de 5c.2, 5c.6, 5c.8 y
+  7.4. El usuario no contestó las cuatro preguntas al designer, así que quedan como
+  decisiones Minor del architect que no cambian el diseño aprobado:
+  - se ignoran los toques en todas las tarjetas durante un arrastre (regla 11);
+  - tocar una pestaña con un segundo dedo cancela el arrastre sin guardar y no cambia la
+    navegación (regla 7);
+  - sombra de 6 dp y autodesplazamiento máximo de unos 10 dp por fotograma;
+  - háptico también al soltar en el hueco original (regla 6).
+
+  No queda ninguna decisión pendiente en el bloque.
+- 2026-12-10, revisión de R5 (commit `a4ea622`): la fila R5 de 7.4 hablaba de toques
+  ignorados "durante el arrastre y `pendingOrder`" y la regla 11 de 5c.8 solo del
+  arrastre. Decisión Important del usuario, transmitida literalmente por la sesión
+  principal: "Las decisiones important aprueba lo recomendado..". Cambios, sin ADR nuevo
+  (es detalle de pantalla dentro de ADR-039; ninguna firma ni contrato cambia):
+  - regla 11: los toques de todas las tarjetas se ignoran durante el arrastre, durante
+    la bajada al soltar y mientras exista `pendingOrder`;
+  - regla 2: no se inicia un segundo arrastre mientras exista `pendingOrder` (ya lo hace
+    R5);
+  - regla 8: la reconciliación se evalúa también al fijar `pendingOrder`, no solo cuando
+    cambia la lista del `UIState`;
+  - fila R5 de 7.4 alineada con las tres reglas.
+
+  Para el developer: tarea nueva sobre R5 (ignorar los toques mientras exista
+  `pendingOrder` y comprobar la regla 8 al fijarlo).
+- 2026-12-10, tarjeta híbrida de Favoritos (Proposed, pendiente del usuario). Diseño
+  aprobado; palabras del usuario, transmitidas literalmente por la sesión principal:
+  "Recomendadas las tres, apruebo el diseño". Antes había dicho: "1. Sólo las de varios
+  ejemplares. 2. Una cualquiera, da igual. 3. No". La petición original: "Busco por
+  "mortadelo" y añado a favoritos "Mortadelo / [Francisco Ibañez]"... Como esa obra es una
+  colección de muchos títulos, en la pantalla de favoritos me aparecen muchas signaturas.
+  No quiero ver todas las signaturas, queda mal." y "Quiero que sólo aparezca una
+  signatura. Además no tiene sentido el botón de comprobar disponibilidad, ya que no lo
+  comprueba individualmente para cada signatura."
+
+  El architect propone ADR-040 (Proposed, Option A). Sustituye en parte a ADR-033: la
+  comprobación por elemento pasa a existir solo en las tarjetas de un bloque, y el
+  resultado también se descarta al pasar a varios bloques. Añade la sección 5c.9 y el
+  bloque 7.5 (U1 y U2, rama propuesta `feature/favorites-copies`, apilada sobre
+  `feature/favorites-reorder`).
+
+  Decisiones Minor del architect:
+  - la clase y M se calculan en el mapper, sin tocar `:domain` ni `:data`;
+  - `CheckFinished` solo se aplica en `Checking`;
+  - las comprobaciones ignoradas no se cancelan;
+  - los nombres `FavoriteCopiesUIModel`, `SingleBlock` y `MultipleBlocks`;
+  - plurales de Android con `one` y `other`.
+
+  Orden de los ejemplares guardados: es estable en la app (columna `position`, verificado)
+  y entre cargas depende del orden de Koha 18.11 (verificado en el código de la
+  comunidad, no en la instancia). No hace falta ninguna decisión, porque el usuario dijo
+  que la signatura da igual.
+- 2026-12-10: ADR-040 Accepted con la opción A, y rama `feature/favorites-copies` apilada
+  sobre `feature/favorites-reorder`. Palabras del usuario, transmitidas literalmente por
+  la sesión principal: "Recomendadas las dos".
+  - La sección 5c.9 se integra en 5c.1 (modelo), 5c.4 (mapper, ejemplos y orden
+    guardado), 5c.5 (reducer, cambio de clase y comprobación que descubre más bloques),
+    5c.6, 5c.7 (tarjeta de varios bloques, textos e icono) y 5c.8 (reglas 1, 3 y 11, y
+    "Aspecto"), y se retira.
+  - El bloque 7.5 pasa a Vigente, con criterios y tests explícitos del caso "la
+    comprobación descubre más bloques" en U1 y U2 y en la comprobación manual 6.
+  - Sin decisiones pendientes: U1 puede empezar.
 
 ## Fuentes
 

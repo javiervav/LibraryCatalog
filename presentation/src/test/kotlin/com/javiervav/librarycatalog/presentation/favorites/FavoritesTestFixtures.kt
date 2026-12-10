@@ -1,0 +1,15 @@
+package com.javiervav.librarycatalog.presentation.favorites
+
+import kotlin.test.assertIs
+
+/** Single-block card with no copies by default (ui-models.md, 5c.1). */
+internal fun aSingleBlockCard(
+    id: String,
+    title: String = id,
+    check: AvailabilityCheckUIModel = AvailabilityCheckUIModel.NotChecked,
+    group: ShelfMarkGroupUIModel? = null,
+) = FavoriteUIModel(id = id, title = title, copies = FavoriteCopiesUIModel.SingleBlock(group, check))
+
+/** The check of a single-block card; fails the test if the card has several blocks. */
+internal val FavoriteUIModel.check: AvailabilityCheckUIModel
+    get() = assertIs<FavoriteCopiesUIModel.SingleBlock>(copies).check

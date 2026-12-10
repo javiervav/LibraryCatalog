@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Favoritos: modelo híbrido (un ejemplar / varios ejemplares) — mockup (Approved 2026-12-10)</title>
+<style>
+  /* Web approximation, not a native Material 3 specification. Colours are those of visual-criteria.md. */
+  :root {
+    --surface: #FFFFFF; --on-surface: #1A1C1E; --on-variant: #42474E;
+    --card: #EBEFF5; --card-hi: #E4E8EF; --bar: #EBEFF5; --outline: #73777F;
+    --primary: #0061A4; --ok: #1B6D2F; --error: #BA1A1A;
+    --sec-container: #D7E3F8; --on-sec-container: #101C2B;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 24px; background: #CFD6D5; font-family: Roboto, "Segoe UI", system-ui, sans-serif; color: #161D1D; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  h2.part { font-size: 16px; margin: 32px 0 0; }
+  .note { font-size: 13px; color: #3F4948; max-width: 880px; margin: 0 0 8px; }
+  .grid { display: flex; flex-wrap: wrap; gap: 24px; margin-top: 16px; align-items: flex-start; }
+  .frame { width: 360px; }
+  .label { font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+  .annot { font-size: 12px; color: #3F4948; margin-top: 6px; }
+  .phone { width: 360px; height: 640px; background: var(--surface); color: var(--on-surface); border-radius: 28px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 2px 10px rgba(0,0,0,.25); position: relative; }
+  .sheet { width: 360px; background: var(--surface); color: var(--on-surface); border-radius: 28px; padding: 16px; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 2px 10px rgba(0,0,0,.25); }
+  .sheet .cap { font-size: 12px; color: var(--on-variant); margin: 8px 0 0; }
+  .status { height: 24px; flex: none; display: flex; justify-content: space-between; padding: 6px 20px 0; font-size: 12px; color: var(--on-variant); }
+  .topbar { flex: none; height: 56px; display: flex; align-items: center; padding: 0 4px 0 16px; gap: 4px; }
+  .topbar .t { font-size: 22px; flex: 1; }
+  .icon { width: 24px; height: 24px; fill: currentColor; flex: none; }
+  .ibtn { width: 48px; height: 48px; border-radius: 24px; display: grid; place-items: center; color: var(--on-variant); flex: none; }
+  .ibtn.on { color: var(--primary); }
+  .ibtn.err { color: var(--error); }
+  .body { flex: 1; overflow: hidden; padding: 0 16px 16px; display: flex; flex-direction: column; gap: 8px; position: relative; }
+  .count { font-size: 14px; color: var(--on-variant); margin: 0; }
+  .card { background: var(--card); border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 8px; flex: none; }
+  .card.lift { background: var(--card-hi); transform: scale(1.03); box-shadow: 0 10px 24px rgba(0,0,0,.30); position: relative; z-index: 3; }
+  .card.lift .ibtn { opacity: .6; }
+  .slot { border: 2px dashed var(--outline); border-radius: 16px; flex: none; }
+  .chead { display: flex; align-items: flex-start; gap: 4px; }
+  .chead h3 { flex: 1; margin: 0; font-size: 16px; line-height: 24px; font-weight: 500; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .chead .ibtn { margin: -12px -12px -12px 0; }
+  .copies { display: flex; flex-direction: column; gap: 2px; padding-top: 4px; }
+  .copies .r { font-size: 14px; line-height: 20px; color: var(--on-variant); }
+  .copies .r.s { line-height: 24px; }
+  .copies .r b { font-size: 18px; font-weight: 500; color: var(--on-surface); white-space: nowrap; }
+  .copies .r .v { color: var(--on-surface); }
+  .copies .r i { font-style: italic; }
+  /* Single-block card (B3, approved): status row with refresh icon */
+  .avail { display: flex; align-items: center; gap: 4px; margin: 0 -12px -12px 0; }
+  .avail .st { flex: 1; }
+  .avail.col { align-items: flex-start; flex-direction: column; margin: 0; gap: 0; }
+  .st { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 500; min-height: 24px; }
+  .st .icon { width: 20px; height: 20px; }
+  .st.ok { color: var(--ok); }
+  .st.no, .st.unk { color: var(--on-variant); }
+  .st.err { color: var(--error); }
+  .support { font-size: 14px; color: var(--on-variant); margin: 2px 0 0; }
+  .btn.text { height: 48px; padding: 0 12px; margin: 4px 0 0 -12px; display: inline-flex; align-items: center; color: var(--primary); font: 500 14px Roboto, system-ui, sans-serif; }
+  /* Proposed: multi-block card footer. Not a button: the whole card opens the ficha. */
+  .go { display: flex; align-items: center; gap: 4px; margin-top: 4px; font-size: 14px; line-height: 20px; font-weight: 500; color: var(--on-variant); }
+  .go span { flex: 1; }
+  .go .icon { width: 20px; height: 20px; }
+  .go.link { color: var(--primary); }
+  .none { display: flex; align-items: center; gap: 6px; font-size: 14px; color: var(--on-variant); padding-top: 4px; }
+  .none .icon { width: 20px; height: 20px; }
+  .navbar { flex: none; height: 80px; background: var(--bar); display: flex; padding: 12px 8px 16px; }
+  .navbar .dest { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 12px; font-weight: 500; color: var(--on-variant); }
+  .navbar .pill { width: 64px; height: 32px; border-radius: 16px; display: grid; place-items: center; }
+  .navbar .dest.sel { color: var(--on-surface); }
+  .navbar .dest.sel .pill { background: var(--sec-container); color: var(--on-sec-container); }
+  .zoom { zoom: 1.6; }
+  .tag { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: .5px; padding: 2px 8px; border-radius: 8px; background: #FFE9A8; color: #3A2E00; margin-left: 6px; vertical-align: middle; }
+  .tag.ask { background: #FFD0C8; color: #5A1208; }
+  .nf { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; padding: 32px 16px; }
+  .nf .icon { width: 48px; height: 48px; color: var(--on-variant); }
+  .nf h4 { margin: 0; font-size: 22px; font-weight: 400; }
+  .nf p { margin: 0; font-size: 14px; color: var(--on-variant); }
+  .nf .btn { margin-top: 8px; height: 40px; padding: 0 24px; display: inline-flex; align-items: center; border-radius: 20px; color: var(--primary); font-weight: 500; font-size: 14px; }
+  .arrow { align-self: center; font-size: 12px; color: var(--on-variant); }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></symbol>
+  <symbol id="i-block" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zM4 12c0-4.42 3.58-8 8-8 1.85 0 3.55.63 4.9 1.69L5.69 16.9A7.902 7.902 0 014 12zm8 8c-1.85 0-3.55-.63-4.9-1.69L18.31 7.1A7.902 7.902 0 0120 12c0 4.42-3.58 8-8 8z"/></symbol>
+  <symbol id="i-error" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><path d="M11 18h2v-2h-2v2zm1-16C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm0-14c-2.21 0-4 1.79-4 4h2c0-1.1.9-2 2-2s2 .9 2 2c0 2-3 1.75-3 5h2c0-2.25 3-2.5 3-5 0-2.21-1.79-4-4-4z"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></symbol>
+  <symbol id="i-fav" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></symbol>
+</svg>
+
+<h1>Favoritos: modelo híbrido — Approved (2026-12-10)</h1>
+<p class="note">Aproximación web, no una especificación nativa de Material 3. <strong>APROBADO el 2026-12-10</strong> ("Recomendadas las tres, apruebo el diseño"; favoritos.md, sección 14). Las etiquetas "a confirmar" quedan resueltas: la línea "y N ejemplares más" está aprobada. Respuestas del usuario: "1. Sólo las de varios ejemplares. 2. Una cualquiera, da igual. 3. No". Modelo: la tarjeta con <b>un solo bloque</b> de ejemplar (uno, o varios idénticos agrupados) es la B3 aprobada con su icono de actualizar y sus estados; la tarjeta con <b>varios bloques distintos</b> (misma o distinta signatura o sala) muestra una sola signatura, una línea de resto y el pie "Ver disponibilidad en la ficha", sin icono ni estados. Lo que no dijo el usuario va marcado en rojo claro ("a confirmar"). Los datos son de ejemplo (Mortadelo, de la captura del usuario; el total de 38 no se conoce). Las alturas son cálculos a mano (360 dp, fuente normal, título de una línea). Las etiquetas de color no forman parte del diseño.</p>
+
+<!-- ============ A ============ -->
+<h2 class="part">A. La pantalla con el modelo híbrido</h2>
+<div class="grid">
+
+  <div class="frame"><div class="label">A1 Favoritos con las dos clases de tarjeta</div>
+    <div class="phone">
+      <div class="status"><span>9:41</span><span>●●●</span></div>
+      <div class="topbar"><span class="t">Favoritos</span></div>
+      <div class="body">
+        <p class="count">3 favoritos</p>
+        <article class="card">
+          <div class="chead"><h3>Mortadelo / [Francisco Ibáñez].</h3><span class="ibtn on"><svg class="icon"><use href="#i-fav"/></svg></span></div>
+          <div class="copies">
+            <div class="r s">Signatura: <b>COM&nbsp;IBA&nbsp;mor&nbsp;29&nbsp;[amarelo]</b></div>
+            <div class="r">Sala: <span class="v">Infantil e Xuvenil</span></div>
+            <div class="r">y 37 ejemplares más <span class="tag ask">a confirmar</span></div>
+          </div>
+          <div class="go"><span>Ver disponibilidad en la ficha</span><svg class="icon"><use href="#i-chev"/></svg></div>
+        </article>
+        <article class="card">
+          <div class="chead"><h3>Quichotte</h3><span class="ibtn on"><svg class="icon"><use href="#i-fav"/></svg></span></div>
+          <div class="copies"><div class="r s">Signatura: <b>N&nbsp;RUSH&nbsp;qui</b></div><div class="r">Sala: <span class="v">Sala préstamo</span></div></div>
+          <div class="avail"><span class="st ok"><svg class="icon"><use href="#i-check"/></svg>Disponible</span><span class="ibtn"><svg class="icon"><use href="#i-refresh"/></svg></span></div>
+        </article>
+        <article class="card">
+          <div class="chead"><h3>Los pazos de Ulloa</h3><span class="ibtn on"><svg class="icon"><use href="#i-fav"/></svg></span></div>
+          <div class="copies"><div class="r s">Signatura: <b>N&nbsp;PARD&nbsp;paz</b></div><div class="r">Sala: <span class="v">Sala préstamo</span> · 2 ejemplares</div></div>
+          <div class="avail"><span class="st unk"><svg class="icon"><use href="#i-help"/></svg>Disponibilidad sin comprobar</span><span class="ibtn"><svg class="icon"><use href="#i-refresh"/></svg></span></div>
+        </article>
+      </div>
+      <div class="navbar">
+        <div class="dest"><span class="pill"><svg class="icon"><use href="#i-search"/></svg></span>Búsqueda</div>
+        <div class="dest sel"><span class="pill"><svg class="icon"><use href="#i-fav"/></svg></span>Favoritos</div>
+      </div>
+    </div>
+    <div class="annot">Mortadelo (varios bloques distintos): unos 166 dp, sin icono de actualizar. Quichotte (un ejemplar) y Los pazos de Ulloa (2 ejemplares idénticos = un solo bloque, con "· 2 ejemplares"): como la B3 aprobada, unos 154 dp, con su comprobación. El pie de las tarjetas de varios no es un botón: toda la tarjeta, salvo el corazón, abre la ficha.</div>
+  </div>
+
+  <div class="frame"><div class="label">A2 Tarjeta de varios bloques: casos</div>
+    <div class="sheet">
+      <article class="card">
+        <div class="chead"><h3>Obra en dos tomos (ejemplo)</h3><span class="ibtn on"><svg class="icon"><use href="#i-fav"/></svg></span></div>
+        <div class="copies"><div class="r s">Signatura: <b>N&nbsp;EJEM&nbsp;obr&nbsp;1</b></div><div class="r">Sala: <span class="v">Sala préstamo</span></div><div class="r">y 1 ejemplar más</div></div>
+        <div class="go"><span>Ver disponibilidad en la ficha</span><svg class="icon"><use href="#i-chev"/></svg></div>
+      </article>
+      <p class="cap">2 bloques distintos: se ve el primero y "y 1 ejemplar más" (≈ 166 dp).</p>
+      <article class="card">
+        <div class="chead"><h3>Obra, primer tomo con dos copias (ejemplo)</h3><span class="ibtn on"><svg class="icon"><use href="#i-fav"/></svg></span></div>
+        <div class="copies"><div class="r s">Signatura: <b>N&nbsp;EJEM&nbsp;obr&nbsp;1</b></div><div class="r">Sala: <span class="v">Sala préstamo</span> · 2 ejemplares</div><div class="r">y 1 ejemplar más</div></div>
+        <div class="go"><span>Ver disponibilidad en la ficha</span><svg class="icon"><use href="#i-chev"/></svg></div>
+      </article>
+      <p class="cap">El primer bloque conserva su "· 2 ejemplares"; la línea de resto cuenta solo los ejemplares de los demás bloques (aquí 1).</p>
+      <article class="card">
+        <div class="chead"><h3>Libro con datos incompletos</h3><span class="ibtn on"><svg class="icon"><use href="#i-fav"/></svg></span></div>
+        <div class="copies"><div class="r s"><i>Signatura no indicada</i></div><div class="r"><i>Sala no indicada</i></div><div class="r">y 1 ejemplar más</div></div>
+        <div class="go"><span>Ver disponibilidad en la ficha</span><svg class="icon"><use href="#i-chev"/></svg></div>
+      </article>
+      <p class="cap">Se muestra el primero tal cual, aunque le falten datos (no se busca "el primero con signatura").</p>
+    </div>
+  </div>
+
+  <div class="frame"><div class="label">A3 Un solo bloque (B3 aprobada, sin cambios)</div>
+    <div class="sheet">
+      <article class="card">
+        <div class="chead"><h3>Quichotte</h3><span class="ibtn on"><svg class="icon"><use href="#i-fav"/></svg></span></div>
+        <div class="copies"><div class="r s">Signatura: <b>N&nbsp;RUSH&nbsp;qui</b></div><div class="r">Sala: <span class="v">Sala préstamo</span></div></div>
+        <div class="avail"><span class="st unk"><svg class="icon"><use href="#i-help"/></svg>Disponibilidad sin comprobar</span><span class="ibtn"><svg class="icon"><use href="#i-refresh"/></svg></span></div>
+      </article>
+      <p class="cap">Sin comprobar.</p>
+      <article class="card">
+        <div class="chead"><h3>Quichotte</h3><span class="ibtn on"><svg class="icon"><use href="#i-fav"/></svg></span></div>
+        <div class="copies"><div class="r s">Signatura: <b>N&nbsp;RUSH&nbsp;qui</b></div><div class="r">Sala: <span class="v">Sala préstamo</span></div></div>
+        <div class="avail"><span class="st err"><svg class="icon"><use href="#i-error"/></svg>No se pudo comprobar: sin conexión</span><span class="ibtn err"><svg class="icon"><use href="#i-refresh"/></svg></span></div>
+      </article>
+      <p class="cap">Error de red.</p>
+      <article class="card">
+        <div class="chead"><h3>Quichotte</h3><span class="ibtn on"><svg class="icon"><use href="#i-fav"/></svg></span></div>
+        <div class="copies"><div class="r s">Signatura: <b>N&nbsp;RUSH&nbsp;qui</b></div><div class="r">Sala: <span class="v">Sala préstamo</span></div></div>
+        <div class="avail col"><span class="st no"><svg class="icon"><use href="#i-info"/></svg>Ya no está en el catálogo</span><p class="support">Se puede quitar de favoritos.</p><span class="btn text">Quitar de favoritos</span></div>
+      </article>
+      <p class="cap">"Ya no está en el catálogo": solo se ve así en las tarjetas de un solo bloque. En las de varios, solo al abrir la ficha (apartado C).</p>
+      <article class="card">
+        <div class="chead"><h3>Libro sin ejemplares guardados</h3><span class="ibtn on"><svg class="icon"><use href="#i-fav"/></svg></span></div>
+        <div class="none"><svg class="icon"><use href="#i-block"/></svg>Sin ejemplares en la Biblioteca González Garcés</div>
+        <div class="avail"><span class="st unk"><svg class="icon"><use href="#i-help"/></svg>Disponibilidad sin comprobar</span><span class="ibtn"><svg class="icon"><use href="#i-refresh"/></svg></span></div>
+      </article>
+      <p class="cap">Sin ejemplares: cuenta como "un solo bloque" (no hay varios), así que conserva su comprobación.</p>
+    </div>
+  </div>
+
+  <div class="frame"><div class="label">A4 Fuente al 160 % (aprox.)</div>
+    <div class="sheet" style="padding:0;background:transparent;box-shadow:none"><div class="zoom" style="width:360px">
+      <div class="sheet" style="width:360px">
+        <article class="card">
+          <div class="chead"><h3>Mortadelo / [Francisco Ibáñez].</h3><span class="ibtn on"><svg class="icon"><use href="#i-fav"/></svg></span></div>
+          <div class="copies">
+            <div class="r s">Signatura: <b>COM&nbsp;IBA&nbsp;mor&nbsp;29&nbsp;[amarelo]</b></div>
+            <div class="r">Sala: <span class="v">Infantil e Xuvenil</span></div>
+            <div class="r">y 37 ejemplares más</div>
+          </div>
+          <div class="go"><span>Ver disponibilidad en la ficha</span><svg class="icon"><use href="#i-chev"/></svg></div>
+        </article>
+      </div>
+    </div></div>
+    <div class="annot">Con fuente grande el pie pasa a dos líneas y nada se corta. La signatura no se parte, como hoy (visual-criteria.md, sección 2).</div>
+  </div>
+</div>
+
+<!-- ============ B ============ -->
+<h2 class="part">B. El texto y el estilo del pie (tarjetas de varios bloques)</h2>
+<p class="note">Ninguna línea es un botón con área propia. Recomendado: B2.</p>
+<div class="grid">
+  <div class="frame"><div class="label">B1 Texto del usuario</div>
+    <div class="sheet">
+      <article class="card">
+        <div class="chead"><h3>Mortadelo / [Francisco Ibáñez].</h3><span class="ibtn on"><svg class="icon"><use href="#i-fav"/></svg></span></div>
+        <div class="copies"><div class="r s">Signatura: <b>COM&nbsp;IBA&nbsp;mor&nbsp;29</b></div><div class="r">Sala: <span class="v">Infantil e Xuvenil</span></div><div class="r">y 37 ejemplares más</div></div>
+        <div class="go"><span>Ir al detalle para comprobar disponibilidad</span><svg class="icon"><use href="#i-chev"/></svg></div>
+      </article>
+      <p class="cap">44 caracteres: a 360 dp pasa casi seguro a dos líneas (estimación). La app dice "ficha", no "detalle".</p>
+    </div>
+  </div>
+  <div class="frame"><div class="label">B2 Recomendado <span class="tag">recomendado</span></div>
+    <div class="sheet">
+      <article class="card">
+        <div class="chead"><h3>Mortadelo / [Francisco Ibáñez].</h3><span class="ibtn on"><svg class="icon"><use href="#i-fav"/></svg></span></div>
+        <div class="copies"><div class="r s">Signatura: <b>COM&nbsp;IBA&nbsp;mor&nbsp;29</b></div><div class="r">Sala: <span class="v">Infantil e Xuvenil</span></div><div class="r">y 37 ejemplares más</div></div>
+        <div class="go"><span>Ver disponibilidad en la ficha</span><svg class="icon"><use href="#i-chev"/></svg></div>
+      </article>
+      <p class="cap">30 caracteres, una línea. onSurfaceVariant, 14 sp, peso medio, flecha de 20 dp.</p>
+    </div>
+  </div>
+  <div class="frame"><div class="label">B3 En color primary</div>
+    <div class="sheet">
+      <article class="card">
+        <div class="chead"><h3>Mortadelo / [Francisco Ibáñez].</h3><span class="ibtn on"><svg class="icon"><use href="#i-fav"/></svg></span></div>
+        <div class="copies"><div class="r s">Signatura: <b>COM&nbsp;IBA&nbsp;mor&nbsp;29</b></div><div class="r">Sala: <span class="v">Infantil e Xuvenil</span></div><div class="r">y 37 ejemplares más</div></div>
+        <div class="go link"><span>Ver disponibilidad en la ficha</span><svg class="icon"><use href="#i-chev"/></svg></div>
+      </article>
+      <p class="cap">Se lee más como enlace, pero compite con el corazón y parece un botón aparte. No recomendado.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============ C ============ -->
+<h2 class="part">C. "Ya no está en el catálogo": dónde se ve según la tarjeta</h2>
+<div class="grid">
+  <div class="frame"><div class="label">C1 Tarjeta de varios bloques: solo al abrir la ficha</div>
+    <div class="sheet">
+      <div class="topbar" style="height:48px;padding:0"><span class="ibtn"><svg class="icon"><use href="#i-back"/></svg></span></div>
+      <div class="nf"><svg class="icon"><use href="#i-info"/></svg><h4>Ya no está en el catálogo</h4><p>Este libro ya no se encuentra en el catálogo.</p><span class="btn">Quitar de favoritos</span></div>
+      <p class="cap">Ficha, estado 9 (aprobado, sin cambios). La tarjeta de varios bloques no tiene comprobación y por tanto no puede mostrarlo. Con un solo bloque se ve en la propia tarjeta (A3).</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============ D ============ -->
+<h2 class="part">D. Un favorito que cambia de clase</h2>
+<p class="note">La ficha actualiza los ejemplares guardados al cargar (ADR-033). Si la biblioteca añade o quita ejemplares, el favorito puede pasar de un bloque a varios, o al revés, al volver de la ficha. Propuesta (Minor): al pasar a varios bloques se descarta cualquier resultado de comprobación que tuviera; si vuelve a un bloque, aparece "sin comprobar".</p>
+<div class="grid">
+  <div class="frame"><div class="label">D1 Antes y después de volver de la ficha</div>
+    <div class="sheet">
+      <article class="card">
+        <div class="chead"><h3>Quichotte</h3><span class="ibtn on"><svg class="icon"><use href="#i-fav"/></svg></span></div>
+        <div class="copies"><div class="r s">Signatura: <b>N&nbsp;RUSH&nbsp;qui</b></div><div class="r">Sala: <span class="v">Sala préstamo</span></div></div>
+        <div class="avail"><span class="st ok"><svg class="icon"><use href="#i-check"/></svg>Disponible</span><span class="ibtn"><svg class="icon"><use href="#i-refresh"/></svg></span></div>
+      </article>
+      <div class="arrow">▼ la ficha encuentra un segundo ejemplar en otra sala</div>
+      <article class="card">
+        <div class="chead"><h3>Quichotte</h3><span class="ibtn on"><svg class="icon"><use href="#i-fav"/></svg></span></div>
+        <div class="copies"><div class="r s">Signatura: <b>N&nbsp;RUSH&nbsp;qui</b></div><div class="r">Sala: <span class="v">Sala préstamo</span></div><div class="r">y 1 ejemplar más</div></div>
+        <div class="go"><span>Ver disponibilidad en la ficha</span><svg class="icon"><use href="#i-chev"/></svg></div>
+      </article>
+      <p class="cap">El "Disponible" anterior ya no se muestra (no se sabría a qué ejemplar se refiere). La tarjeta cambia de alto, como pasa hoy al cambiar el número de ejemplares.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============ E ============ -->
+<h2 class="part">E. Reordenar: qué se atenúa según la clase</h2>
+<div class="grid">
+  <div class="frame"><div class="label">E1 Levantar una tarjeta de varios bloques y una de un solo bloque</div>
+    <div class="phone">
+      <div class="status"><span>9:41</span><span>●●●</span></div>
+      <div class="topbar"><span class="t">Favoritos</span></div>
+      <div class="body">
+        <p class="count">3 favoritos</p>
+        <div class="slot" style="height:166px"></div>
+        <article class="card">
+          <div class="chead"><h3>Quichotte</h3><span class="ibtn on"><svg class="icon"><use href="#i-fav"/></svg></span></div>
+          <div class="copies"><div class="r s">Signatura: <b>N&nbsp;RUSH&nbsp;qui</b></div><div class="r">Sala: <span class="v">Sala préstamo</span></div></div>
+          <div class="avail"><span class="st ok"><svg class="icon"><use href="#i-check"/></svg>Disponible</span><span class="ibtn"><svg class="icon"><use href="#i-refresh"/></svg></span></div>
+        </article>
+        <article class="card lift" style="position:absolute;left:16px;right:16px;top:150px">
+          <div class="chead"><h3>Mortadelo / [Francisco Ibáñez].</h3><span class="ibtn on"><svg class="icon"><use href="#i-fav"/></svg></span></div>
+          <div class="copies"><div class="r s">Signatura: <b>COM&nbsp;IBA&nbsp;mor&nbsp;29&nbsp;[amarelo]</b></div><div class="r">Sala: <span class="v">Infantil e Xuvenil</span></div><div class="r">y 37 ejemplares más</div></div>
+          <div class="go"><span>Ver disponibilidad en la ficha</span><svg class="icon"><use href="#i-chev"/></svg></div>
+        </article>
+      </div>
+    </div>
+    <div class="annot">Varios bloques: solo el corazón se atenúa (no hay icono de actualizar). Un solo bloque (no dibujada levantada): el corazón y el icono de actualizar, como en la sección 12. Regla común: se atenúan los botones de la tarjeta, sean uno o dos. La flecha del pie no es un botón. En las de varios bloques desaparece el cambio de alto por un resultado que llega durante el arrastre.</div>
+  </div>
+</div>
+
+</body>
+</html>

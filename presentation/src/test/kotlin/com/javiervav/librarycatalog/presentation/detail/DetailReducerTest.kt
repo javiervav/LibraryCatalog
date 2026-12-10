@@ -9,25 +9,50 @@ import kotlin.test.assertEquals
 class DetailReducerTest {
     private val book = aBookDetailModel()
 
-    private val allStates = listOf(
-        DetailUIState.Loading,
-        DetailUIState.Content(aBookDetailModel(title = "old").toUIModel()),
-        DetailUIState.Error(ErrorUIModel.NoConnection),
+    private val loads = listOf(
+        DetailLoadUIState.Loading,
+        DetailLoadUIState.Content(aBookDetailModel(title = "old").toUIModel()),
+        DetailLoadUIState.NotFound,
+        DetailLoadUIState.Error(ErrorUIModel.NoConnection),
     )
 
+    /** Every load state combined with every favorite value. */
+    private val allStates = loads.flatMap { load ->
+        listOf(null, false, true).map { DetailUIState(load = load, isFavorite = it) }
+    }
+
     @Test
-    fun `LoadStarted gives Loading from any state`() {
+    fun `initial state is Loading with unknown favorite`() {
+        assertEquals(DetailLoadUIState.Loading, DetailUIState().load)
+        assertEquals(null, DetailUIState().isFavorite)
+    }
+
+    @Test
+    fun `LoadStarted gives Loading from any state and keeps isFavorite`() {
         allStates.forEach {
-            assertEquals(DetailUIState.Loading, reduce(it, DetailMutation.LoadStarted))
+            assertEquals(
+                it.copy(load = DetailLoadUIState.Loading),
+                reduce(it, DetailMutation.LoadStarted),
+            )
         }
     }
 
     @Test
-    fun `Loaded gives Content from any state`() {
+    fun `Loaded gives Content from any state and keeps isFavorite`() {
         allStates.forEach {
             assertEquals(
-                DetailUIState.Content(book.toUIModel()),
+                it.copy(load = DetailLoadUIState.Content(book.toUIModel())),
                 reduce(it, DetailMutation.Loaded(book)),
+            )
+        }
+    }
+
+    @Test
+    fun `Failed with NotFound gives NotFound from any state and keeps isFavorite`() {
+        allStates.forEach {
+            assertEquals(
+                it.copy(load = DetailLoadUIState.NotFound),
+                reduce(it, DetailMutation.Failed(CatalogError.NotFound)),
             )
         }
     }
@@ -36,7 +61,7 @@ class DetailReducerTest {
     fun `Failed with Network gives Error NoConnection from any state`() {
         allStates.forEach {
             assertEquals(
-                DetailUIState.Error(ErrorUIModel.NoConnection),
+                it.copy(load = DetailLoadUIState.Error(ErrorUIModel.NoConnection)),
                 reduce(it, DetailMutation.Failed(CatalogError.Network)),
             )
         }
@@ -46,9 +71,21 @@ class DetailReducerTest {
     fun `Failed with Source gives Error ServiceUnavailable from any state`() {
         allStates.forEach {
             assertEquals(
-                DetailUIState.Error(ErrorUIModel.ServiceUnavailable),
+                it.copy(load = DetailLoadUIState.Error(ErrorUIModel.ServiceUnavailable)),
                 reduce(it, DetailMutation.Failed(CatalogError.Source)),
             )
+        }
+    }
+
+    @Test
+    fun `FavoriteChanged sets isFavorite from any state and leaves load untouched`() {
+        allStates.forEach { state ->
+            listOf(true, false).forEach { value ->
+                assertEquals(
+                    state.copy(isFavorite = value),
+                    reduce(state, DetailMutation.FavoriteChanged(value)),
+                )
+            }
         }
     }
 }

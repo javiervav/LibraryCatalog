@@ -1,0 +1,140 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 1,
+    "identityHash": "d89798911b34187036e88430a43e1fb9",
+    "entities": [
+      {
+        "tableName": "favorites",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`biblionumber` TEXT NOT NULL, `title` TEXT NOT NULL, `year` TEXT, `addedOrder` INTEGER NOT NULL, PRIMARY KEY(`biblionumber`))",
+        "fields": [
+          {
+            "fieldPath": "biblionumber",
+            "columnName": "biblionumber",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "title",
+            "columnName": "title",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "year",
+            "columnName": "year",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "addedOrder",
+            "columnName": "addedOrder",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "biblionumber"
+          ]
+        }
+      },
+      {
+        "tableName": "favorite_authors",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`biblionumber` TEXT NOT NULL, `position` INTEGER NOT NULL, `name` TEXT NOT NULL, PRIMARY KEY(`biblionumber`, `position`), FOREIGN KEY(`biblionumber`) REFERENCES `favorites`(`biblionumber`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "biblionumber",
+            "columnName": "biblionumber",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "position",
+            "columnName": "position",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "name",
+            "columnName": "name",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "biblionumber",
+            "position"
+          ]
+        },
+        "foreignKeys": [
+          {
+            "table": "favorites",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "biblionumber"
+            ],
+            "referencedColumns": [
+              "biblionumber"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "favorite_shelf_marks",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`biblionumber` TEXT NOT NULL, `position` INTEGER NOT NULL, `callNumber` TEXT, `location` TEXT, PRIMARY KEY(`biblionumber`, `position`), FOREIGN KEY(`biblionumber`) REFERENCES `favorites`(`biblionumber`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "biblionumber",
+            "columnName": "biblionumber",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "position",
+            "columnName": "position",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "callNumber",
+            "columnName": "callNumber",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "location",
+            "columnName": "location",
+            "affinity": "TEXT"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "biblionumber",
+            "position"
+          ]
+        },
+        "foreignKeys": [
+          {
+            "table": "favorites",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "biblionumber"
+            ],
+            "referencedColumns": [
+              "biblionumber"
+            ]
+          }
+        ]
+      }
+    ],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'd89798911b34187036e88430a43e1fb9')"
+    ]
+  }
+}

@@ -37,13 +37,22 @@ sealed interface CopyStatusUIModel {
     data class Other(val label: String) : CopyStatusUIModel
 }
 
-sealed interface DetailUIState {
+data class DetailUIState(
+    val load: DetailLoadUIState = DetailLoadUIState.Loading,
+    /** From ObserveIsFavoriteUseCase. null until its first value: heart and button hidden. */
+    val isFavorite: Boolean? = null,
+)
+
+sealed interface DetailLoadUIState {
     /** Design state 2. Initial state: the load starts when the ViewModel is created. */
-    data object Loading : DetailUIState
+    data object Loading : DetailLoadUIState
 
     /** Design states 1, 7 (no copies) and 8 (missing data). */
-    data class Content(val book: BookDetailUIModel) : DetailUIState
+    data class Content(val book: BookDetailUIModel) : DetailLoadUIState
 
-    /** Design states 5 and 6 (including a record that does not exist). */
-    data class Error(val error: ErrorUIModel) : DetailUIState
+    /** Design state 9: the record no longer exists (CatalogError.NotFound). */
+    data object NotFound : DetailLoadUIState
+
+    /** Design states 5 and 6. */
+    data class Error(val error: ErrorUIModel) : DetailLoadUIState
 }

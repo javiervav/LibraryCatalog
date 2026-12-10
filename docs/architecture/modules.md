@@ -1,6 +1,6 @@
 # Módulos y capas
 
-Derived from: [ADR-001](adr/ADR-001-fuente-de-datos-catalogo.md), [ADR-002](adr/ADR-002-versiones-base-toolchain.md), [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-005](adr/ADR-005-cliente-http-y-parseo-html.md), [ADR-006](adr/ADR-006-version-kotlin-agp.md), [ADR-007](adr/ADR-007-politica-de-red.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-009](adr/ADR-009-anotaciones-inyeccion-en-domain.md), [ADR-010](adr/ADR-010-data-como-libreria-android.md), [ADR-011](adr/ADR-011-modelo-de-errores.md), [ADR-012](adr/ADR-012-librerias-de-tests-unitarios.md), [ADR-013](adr/ADR-013-criterio-de-seleccion-de-dependencias.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md), [ADR-016](adr/ADR-016-politica-de-parches-de-version.md), [ADR-017](adr/ADR-017-flags-de-gradle-properties.md), [ADR-019](adr/ADR-019-build-de-release.md), [ADR-020](adr/ADR-020-formato-y-analisis-estatico.md), [ADR-021](adr/ADR-021-implementacion-por-pasos.md), [ADR-022](adr/ADR-022-modelos-de-ui-propios.md), [ADR-023](adr/ADR-023-timeouts-por-defecto.md), [ADR-026](adr/ADR-026-revision-por-bloques.md), [ADR-027](adr/ADR-027-compilesdk-37-1.md), [ADR-028](adr/ADR-028-paquete-raiz-de-app.md), [ADR-029](adr/ADR-029-memoria-del-daemon-de-gradle.md), [ADR-030](adr/ADR-030-busqueda-con-un-unico-resultado.md), [ADR-034](adr/ADR-034-persistencia-local-room-3.md), [ADR-035](adr/ADR-035-fuente-unica-de-verdad-de-favoritos.md); [ADR-036](adr/ADR-036-navegacion-con-pestanas.md). Paquetes y contratos: [contracts.md](contracts.md)
+Derived from: [ADR-001](adr/ADR-001-fuente-de-datos-catalogo.md), [ADR-002](adr/ADR-002-versiones-base-toolchain.md), [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-005](adr/ADR-005-cliente-http-y-parseo-html.md), [ADR-006](adr/ADR-006-version-kotlin-agp.md), [ADR-007](adr/ADR-007-politica-de-red.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-009](adr/ADR-009-anotaciones-inyeccion-en-domain.md), [ADR-010](adr/ADR-010-data-como-libreria-android.md), [ADR-011](adr/ADR-011-modelo-de-errores.md), [ADR-012](adr/ADR-012-librerias-de-tests-unitarios.md), [ADR-013](adr/ADR-013-criterio-de-seleccion-de-dependencias.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md), [ADR-016](adr/ADR-016-politica-de-parches-de-version.md), [ADR-017](adr/ADR-017-flags-de-gradle-properties.md), [ADR-019](adr/ADR-019-build-de-release.md), [ADR-020](adr/ADR-020-formato-y-analisis-estatico.md), [ADR-021](adr/ADR-021-implementacion-por-pasos.md), [ADR-022](adr/ADR-022-modelos-de-ui-propios.md), [ADR-023](adr/ADR-023-timeouts-por-defecto.md), [ADR-026](adr/ADR-026-revision-por-bloques.md), [ADR-027](adr/ADR-027-compilesdk-37-1.md), [ADR-028](adr/ADR-028-paquete-raiz-de-app.md), [ADR-029](adr/ADR-029-memoria-del-daemon-de-gradle.md), [ADR-030](adr/ADR-030-busqueda-con-un-unico-resultado.md), [ADR-034](adr/ADR-034-persistencia-local-room-3.md), [ADR-035](adr/ADR-035-fuente-unica-de-verdad-de-favoritos.md); [ADR-036](adr/ADR-036-navegacion-con-pestanas.md); [ADR-037](adr/ADR-037-orden-manual-de-favoritos.md) a [ADR-039](adr/ADR-039-orden-provisional-en-la-pantalla.md) (solo la lista de bloques). Paquetes y contratos: [contracts.md](contracts.md)
 
 ## Módulos
 
@@ -82,6 +82,14 @@ Las impone Gradle.
 5. No hay ciclos.
 6. Las dependencias se declaran con `implementation`. `api` solo si un tipo forma parte de
    la API pública de otro módulo y está justificado.
+7. Única `api` hoy: `:domain` declara `api(libs.kotlinx.coroutines.core)`, porque su API
+   pública (`FavoritesRepository` y los casos de uso `Observe…`) expone `Flow`. Así
+   `:presentation` y `:data` compilan contra la versión del catálogo (1.11.0) y no
+   contra la que llegue por transitividad de AndroidX. `:presentation` no declara
+   `kotlinx-coroutines-core` (sí `kotlinx-coroutines-test` en test); `:data` puede seguir
+   declarándolo con `implementation`, porque lo usa directamente. Decisión del usuario,
+   2026-12-10 ("Opción B, es la que recomiendas, no?"), sin ADR: no añade dependencias
+   ni versiones. Tarea F6b (`ui-models.md`, 7.3).
 
 ## Reglas de capas
 Las comprueba el reviewer.
@@ -387,7 +395,14 @@ graph TD
 1. **Bloques:** base común, búsqueda y resultados, y ficha. Una pantalla futura es un
    bloque nuevo: favoritos (rama `feature/favorites`, pasos F1 a F11 de `ui-models.md`,
    sección 7.3; aprobado el 2026-12-09, sin decisiones pendientes) incluye también los cambios de la ficha y la
-   navegación con pestañas.
+   navegación con pestañas. Reordenar favoritos (rama `feature/favorites-reorder`,
+   apilada sobre `feature/favorites` por decisión del usuario; pasos R1 a R5 de
+   `ui-models.md`, sección 7.4; ADR-037 a ADR-039, Accepted el 2026-12-10, sin decisiones
+   pendientes). No añade módulos, paquetes ni dependencias. Tarjeta de favorito con varios
+   ejemplares (rama `feature/favorites-copies`, apilada sobre `feature/favorites-reorder`
+   por decisión del usuario; pasos U1 y U2 de `ui-models.md`, sección 7.5; ADR-040,
+   Accepted el 2026-12-10, sin decisiones pendientes): solo `:presentation`, sin
+   módulos, paquetes ni dependencias nuevos.
 2. **Revisión automática de cada paso:** el reviewer revisa los commits del paso. Solo
    los bloqueos vuelven al developer, como máximo dos vueltas. Desviaciones menores y
    sugerencias se acumulan para el usuario.
