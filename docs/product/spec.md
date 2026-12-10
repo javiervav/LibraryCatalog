@@ -26,6 +26,9 @@ Incluido:
     "no comprobado" y tiene una acción "Comprobar disponibilidad" que consulta solo ese
     libro y muestra si está disponible o no. El resultado se mantiene hasta cerrar la app.
   - Si un libro ya no está en el catálogo, se indica; el favorito no se borra solo.
+  - Se pueden reordenar los favoritos: con una pulsación larga sobre uno y arrastrándolo
+    arriba o abajo. El orden se guarda y se mantiene al cerrar la app. Los favoritos
+    nuevos se añaden arriba. No hay acción de deshacer el reordenado.
 - Estados de carga, vacío (sin resultados) y error (sin conexión o fallo del servicio).
 
 Excluido de la v1: historial de búsquedas, caché de búsquedas y fichas, uso sin conexión

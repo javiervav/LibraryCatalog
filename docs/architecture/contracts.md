@@ -1,6 +1,6 @@
 # Contratos de dominio y de datos
 
-Derived from: [ADR-001](adr/ADR-001-fuente-de-datos-catalogo.md), [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-005](adr/ADR-005-cliente-http-y-parseo-html.md), [ADR-007](adr/ADR-007-politica-de-red.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-009](adr/ADR-009-anotaciones-inyeccion-en-domain.md), [ADR-010](adr/ADR-010-data-como-libreria-android.md), [ADR-011](adr/ADR-011-modelo-de-errores.md), [ADR-014](adr/ADR-014-paginacion-de-resultados.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md), [ADR-022](adr/ADR-022-modelos-de-ui-propios.md), [ADR-023](adr/ADR-023-timeouts-por-defecto.md), [ADR-028](adr/ADR-028-paquete-raiz-de-app.md), [ADR-030](adr/ADR-030-busqueda-con-un-unico-resultado.md); [ADR-032](adr/ADR-032-busqueda-por-palabra-clave.md); [ADR-033](adr/ADR-033-datos-de-favoritos-y-peticiones.md), [ADR-034](adr/ADR-034-persistencia-local-room-3.md), [ADR-035](adr/ADR-035-fuente-unica-de-verdad-de-favoritos.md)
+Derived from: [ADR-001](adr/ADR-001-fuente-de-datos-catalogo.md), [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-005](adr/ADR-005-cliente-http-y-parseo-html.md), [ADR-007](adr/ADR-007-politica-de-red.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-009](adr/ADR-009-anotaciones-inyeccion-en-domain.md), [ADR-010](adr/ADR-010-data-como-libreria-android.md), [ADR-011](adr/ADR-011-modelo-de-errores.md), [ADR-014](adr/ADR-014-paginacion-de-resultados.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md), [ADR-022](adr/ADR-022-modelos-de-ui-propios.md), [ADR-023](adr/ADR-023-timeouts-por-defecto.md), [ADR-028](adr/ADR-028-paquete-raiz-de-app.md), [ADR-030](adr/ADR-030-busqueda-con-un-unico-resultado.md); [ADR-032](adr/ADR-032-busqueda-por-palabra-clave.md); [ADR-033](adr/ADR-033-datos-de-favoritos-y-peticiones.md), [ADR-034](adr/ADR-034-persistencia-local-room-3.md), [ADR-035](adr/ADR-035-fuente-unica-de-verdad-de-favoritos.md), [ADR-037](adr/ADR-037-orden-manual-de-favoritos.md)
 
 > **Estado: Vigente.** Aprobado por el usuario el 2026-12-06; `BookId` cambiado a
 > `data class` con aprobación del usuario el 2026-12-07; nombres de modelos y
@@ -11,7 +11,8 @@ Derived from: [ADR-001](adr/ADR-001-fuente-de-datos-catalogo.md), [ADR-003](adr/
 > a petición del usuario, el 2026-12-08; paquetes de `:app` según ADR-028 (Accepted,
 > 2026-12-08). Búsqueda con un único resultado (contratos internos de `:data`, sección 4,
 > y casos límite) según ADR-030 (Accepted, 2026-12-09); los contratos de `:domain` no
-> cambian.
+> cambian. Reordenar favoritos (`reorderFavorites`, secciones 3b y 4b) según ADR-037
+> (Accepted, 2026-12-10).
 
 El Kotlin de este documento es especificación, no código de producción. Los nombres de
 paquete son relativos a `com.javiervav.librarycatalog`.
@@ -267,7 +268,7 @@ data class ShelfMarkModel(
 
 ```kotlin
 interface FavoritesRepository {
-    /** Emits the full list again on every change. Most recently added first. */
+    /** Emits the full list again on every change. Saved order: manual order, new favorites on top. */
     fun observeFavorites(): Flow<List<FavoriteModel>>
 
     fun observeIsFavorite(id: BookId): Flow<Boolean>
@@ -286,12 +287,24 @@ interface FavoritesRepository {
      * Failure: Network, Source or NotFound; the stored copy does not change.
      */
     suspend fun checkAvailability(id: BookId): Outcome<Boolean, CatalogError>
+
+    /**
+     * Saves the manual order (ADR-037). [orderedIds] is the full list as shown, top first.
+     * Ids that are not saved are ignored. Saved favorites missing from [orderedIds]
+     * (added meanwhile) stay on top, in their current order. One transaction; no request.
+     * If the resulting order equals the stored one, nothing is written.
+     */
+    suspend fun reorderFavorites(orderedIds: List<BookId>)
 }
 ```
 
-- Orden de la lista: **el último añadido primero**, confirmado por el diseño aprobado
-  (`favoritos.md`, "Orden de la lista", 2026-12-09); cambiarlo es una línea en la
-  consulta.
+- **Orden de la lista** (ADR-037; diseño `favoritos.md`, secciones 3 y 12, Approved
+  2026-12-10):
+  - se respeta el orden manual guardado;
+  - un favorito nuevo, o uno quitado y vuelto a añadir, entra arriba;
+  - el resto conserva su orden.
+
+  Antes de ADR-037 era "el último añadido primero" (diseño del 2026-12-09).
 - Ninguna operación local devuelve `Outcome`: los fallos de la base de datos no son
   errores de negocio (ADR-011) y se propagan como cualquier excepción inesperada.
 
@@ -317,6 +330,10 @@ class RemoveFavoriteUseCase @Inject constructor(private val repository: Favorite
 class CheckFavoriteAvailabilityUseCase @Inject constructor(private val repository: FavoritesRepository) {
     suspend operator fun invoke(id: BookId): Outcome<Boolean, CatalogError>
 }
+
+class ReorderFavoritesUseCase @Inject constructor(private val repository: FavoritesRepository) {
+    suspend operator fun invoke(orderedIds: List<BookId>)
+}
 ```
 
 - Solo reenvían al repositorio (coste aceptado en ADR-003 y ADR-035).
@@ -324,6 +341,17 @@ class CheckFavoriteAvailabilityUseCase @Inject constructor(private val repositor
   pulsaciones seguidas no se anulan por carrera (ADR-035).
 - `AddFavoriteUseCase` recibe el `BookDetailModel` ya cargado: añadir no hace ninguna
   petición (ADR-033).
+
+### Reordenar favoritos ([ADR-037](adr/ADR-037-orden-manual-de-favoritos.md), Accepted 2026-12-10)
+
+`reorderFavorites` y `ReorderFavoritesUseCase` están en las firmas de arriba. Los
+implementan los pasos R1 y R2 de `ui-models.md` 7.4.
+
+- `ReorderFavoritesUseCase` solo reenvía (ADR-003). Sin `Outcome` (fallo de base de
+  datos, no de negocio; ADR-011).
+- `FakeFavoritesRepository` gana `reorderFavorites`. Aplica la misma regla sobre su
+  `MutableStateFlow` (los ausentes en la petición, arriba en su orden; los ids
+  desconocidos se ignoran) y registra las llamadas.
 
 ## 4. Datos del catálogo (`:data`, internos; paquetes según la sección 1)
 
@@ -581,7 +609,7 @@ Todo `internal`. Room 3 solo en `data.datasource.local` y en el `@Module` (ADR-0
 ```kotlin
 // data.datasource.local
 internal interface FavoritesLocalDataSource {
-    /** Most recently added first. Emits again on every change. */
+    /** Saved order (position key descending): manual order, new favorites on top. Emits again on every change. */
     fun observeAll(): Flow<List<FavoriteWithShelfMarks>>
     fun observeIsFavorite(biblionumber: String): Flow<Boolean>
     /** Insert-or-ignore: an existing favorite keeps its data and its position. */
@@ -589,23 +617,65 @@ internal interface FavoritesLocalDataSource {
     suspend fun delete(biblionumber: String)
     /** Replaces the shelf marks only if the favorite exists; otherwise does nothing. */
     suspend fun replaceShelfMarksIfFavorite(biblionumber: String, shelfMarks: List<ShelfMarkEntity>)
+    /** Rewrites the position key in one transaction (ADR-037). See mergeOrder. */
+    suspend fun reorder(orderedIds: List<String>)
 }
 ```
 
 - Esquema (versión 1; nombres de tablas y columnas a criterio del developer):
-  - `favorites`: `biblionumber` (clave primaria), `title`, `year` (nulo) y un orden de
-    inserción que no cambia al actualizar (por ejemplo, una columna creciente asignada al
-    insertar). El insert-or-ignore no lo altera.
+  - `favorites`: `biblionumber` (clave primaria), `title`, `year` (nulo) y la clave de
+    posición `addedOrder` (ADR-037; ver "Reordenar en la fuente local"). El
+    insert-or-ignore no la altera.
   - `favorite_authors`: `biblionumber`, posición y nombre.
   - `favorite_shelf_marks`: `biblionumber`, posición, `callNumber` (nulo) y `location`
     (nulo).
   - Las dos tablas hijas con clave foránea a `favorites` y borrado en cascada. Autores y
     signaturas en tablas propias, no en una columna con separador ni en JSON (evita
     `kotlinx-serialization-json`, que no está aprobada).
-  - `replaceShelfMarksIfFavorite` y `insert` son transacciones únicas.
+  - `replaceShelfMarksIfFavorite`, `insert` y `reorder` son transacciones únicas.
 - `FavoriteWithShelfMarks` (entidad con sus relaciones) y `ShelfMarkEntity` viven en
   `data.datasource.local` y no salen de `:data` (ADR-003). Nombres a criterio del
   developer.
+
+#### Reordenar en la fuente local ([ADR-037](adr/ADR-037-orden-manual-de-favoritos.md), Accepted 2026-12-10)
+
+`reorder` está en la interfaz de arriba. Función pura de la regla:
+
+```kotlin
+// data.datasource.local
+/**
+ * Final order, top first: saved ids missing from [requested] first (current order), then the
+ * ids of [requested] that are saved, in the requested order. Unknown ids are ignored;
+ * a repeated id counts once (first occurrence). Pure.
+ */
+internal fun mergeOrder(current: List<String>, requested: List<String>): List<String>
+```
+
+- **Esquema sin cambios** (versión 1; el JSON exportado no cambia). La columna
+  `addedOrder` pasa a ser la **clave de posición**:
+  - cuanto mayor, más arriba;
+  - `insert` sigue usando `MAX + 1` (lo nuevo, arriba);
+  - `reorder` la reescribe con n…1.
+
+  Antes de ADR-037 la columna era "un orden de inserción que no cambia al actualizar".
+  El nombre ya no describe su uso: lo explican el KDoc de la entidad y este documento.
+  Renombrar solo la propiedad Kotlin con `@ColumnInfo(name = "addedOrder")` queda a
+  criterio del developer, siempre que el JSON no cambie.
+- **DAO:** una `@Transaction` hace cuatro cosas:
+  - lee los ids con `ORDER BY addedOrder DESC`;
+  - calcula `mergeOrder`;
+  - si el resultado es igual al orden leído, no escribe (no hay emisión);
+  - si no, actualiza la clave de cada id (`UPDATE ... WHERE biblionumber = :id`).
+  
+  `replaceShelfMarksIfFavorite` no toca la clave.
+- **Repositorio:** `reorderFavorites(ids)` llama a `local.reorder(ids.map { it.value })`.
+- **Tests:**
+  - `mergeOrder`, una prueba por regla: el mismo orden, mover arriba y abajo, id
+    desconocido, id repetido, guardado ausente en la petición (va arriba), lista vacía;
+  - el repositorio reenvía los ids en orden.
+
+  `FakeFavoritesLocalDataSource.reorder` usa `mergeOrder`. El DAO sigue sin tests
+  (ADR-034).
 
 ### Repositorio
 
@@ -686,6 +756,10 @@ internal class DefaultCatalogRepository @Inject constructor(
 | Comprobar un favorito que se quita mientras la petición está en curso | Devuelve el resultado; no lo vuelve a crear (`replaceShelfMarksIfFavorite`) |
 | Comprobar un favorito que ya no está en el catálogo | `Failure(CatalogError.NotFound)`; el favorito no se borra (ADR-033) |
 | Abrir la ficha de un favorito | Sus signaturas guardadas se sustituyen por las de la ficha, sin petición extra (ADR-033) |
+| Reordenar con el mismo orden guardado (ADR-037) | No se escribe nada; el `Flow` no emite |
+| Reordenar con un id que ya no está guardado (ADR-037) | Se ignora ese id; el resto se ordena como se pidió |
+| Reordenar mientras se añade un favorito en otro sitio (ADR-037) | El nuevo queda arriba (por `mergeOrder` si entró antes; por `MAX + 1` si entró después); las escrituras no se mezclan (un escritor en SQLite) |
+| Añadir tras reordenar (ADR-037) | Entra arriba; el orden manual del resto no cambia |
 
 ## 6. Registro del debate
 
@@ -818,3 +892,17 @@ internal class DefaultCatalogRepository @Inject constructor(
 - 2026-12-09, tarjeta B3 del diseño (sin autor ni año en Favoritos): `FavoriteModel`
   **no cambia**: sigue con `authors` y `year` (ADR-033). Decidido por el usuario, opción
   A: "A, y haz tú el commit de los documentos".
+- 2026-12-10, reordenar favoritos (Proposed, pendiente del usuario): con el diseño
+  aprobado ("Apruebo el diseño de reordenar, pásaselo al designer"), el architect
+  propone ADR-037:
+  - reutilizar `addedOrder` como clave de posición, sin migración;
+  - `reorderFavorites(orderedIds)` con la regla `mergeOrder`.
+
+  Subsecciones nuevas en 3b y 4b y cuatro casos límite, todas marcadas como Proposed.
+  Nada del contrato vigente cambia hasta que se acepte.
+- 2026-12-10: ADR-037 Accepted. Palabras del usuario, transmitidas literalmente por la
+  sesión principal: "Recomendaciones". Se integran en el contrato vigente
+  `reorderFavorites`, `ReorderFavoritesUseCase`, `FavoritesLocalDataSource.reorder` y
+  `mergeOrder`; cambian el KDoc del orden de `observeFavorites` y `observeAll` y la nota
+  del esquema (`addedOrder` como clave de posición, sin cambio de esquema). Quitadas las
+  marcas Proposed.

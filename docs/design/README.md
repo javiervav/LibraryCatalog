@@ -18,6 +18,26 @@ documento pasa a Approved solo cuando el usuario lo confirma de forma explícita
 | Ficha del libro | Approved (corazón de favorito y estado 9 "Ya no está en el catálogo" añadidos el 2026-12-09; palabras del usuario: "Confirmo la recomendada, apruebo el diseño". Aprobaciones anteriores: 2026-12-09, "Confirmo los tres documentos de diseño"; 2026-12-07) | 2026-12-09 | [screens/ficha.md](screens/ficha.md) | [mockups/ficha.html](mockups/ficha.html) |
 | Favoritos (y navegación Búsqueda / Favoritos) | Approved (palabras del usuario: "Confirmo la recomendada, apruebo el diseño"), **con la tarjeta B3 aprobada el 2026-12-09**: sin autor ni año y con signatura y sala en dos líneas (screens/favoritos.md, sección 3). Palabras del usuario: "Apruebo B3, actualiza el spec. No va a haber ejemplares con el mismo título. Actualiza tú las specs" (la sesión principal actualiza `docs/product/spec.md`). Antes había pedido: "Escojo la opción C3, pero quiero probar con Signatura y Sala en dos líneas. De la siguiente manera: Signatura: N RUSH qui / Sala: Sala Préstamo". Las variantes A, B2 y B quedan descartadas, como registro en la sección 11 y en el anexo C del mockup | 2026-12-09 | [screens/favoritos.md](screens/favoritos.md) | [mockups/favoritos.html](mockups/favoritos.html) |
 
+**Reordenar favoritos arrastrando: Approved (2026-12-10).** Palabras del usuario: "Apruebo el
+diseño de reordenar, pásaselo al designer". Se aplicaron los cambios de
+screens/favoritos.md, sección 12.7, en favoritos.md (orden de la lista, tarjeta,
+interacciones, fuera de la v1), experience.md ("Sensación de uso") y visual-criteria.md
+(secciones 5 y 6); los tres siguen Approved. busqueda-y-resultados.md y ficha.md no cambian.
+Diseño en
+[screens/favoritos.md](screens/favoritos.md), sección 12, con mockup
+[mockups/favoritos-reordenar.html](mockups/favoritos-reordenar.html). Historia: palabras del usuario: "Quiero otra funcionalidad sobre los favoritos, que se
+puedan reordenar. Quiero decir, que pueda hacer long click sobre un elemento y deslizarlo
+arriba o abajo." y "No tengas en cuenta Talkback" (la propuesta no diseña nada para
+TalkBack). Decisiones del usuario del 2026-12-10: "Quiero que si reordeno algo, ese
+reordenado se mantenga aunque cierre la app" y "A y sin deshacer, prepara tú la viñeta del
+spec" (pulsación larga sin asa ni modo; orden guardado; los nuevos entran arriba; sin
+deshacer; la spec ya está actualizada).
+
+Aclaración del 2026-12-10 (Búsqueda y resultados, Favoritos y visual-criteria.md siguen
+Approved; no cambia el comportamiento, el código ya lo hace): el título de la tarjeta se
+limita a 2 líneas con elipsis también con fuente grande; el completo está en la ficha y
+TalkBack lo lee entero. Palabras del usuario: "A, y sigue con F8 mientras tanto".
+
 El 2026-12-09, con la aprobación de Favoritos ("Confirmo la recomendada, apruebo el
 diseño"), se aplicaron los cambios de screens/favoritos.md, sección 10, en experience.md
 (navegación con pestañas, teclado), visual-criteria.md (barra inferior, corazón, icono de

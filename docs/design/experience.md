@@ -1,6 +1,7 @@
 # Experiencia
 
-Estado: Approved (2026-12-09). Navegación y teclado actualizados el 2026-12-09 por la
+Estado: Approved (2026-12-09). Reordenar favoritos añadido el 2026-12-10; palabras del
+usuario: "Apruebo el diseño de reordenar, pásaselo al designer". Navegación y teclado actualizados el 2026-12-09 por la
 pantalla de Favoritos; palabras del usuario: "Confirmo la recomendada, apruebo el diseño"
 (screens/favoritos.md, sección 10). Revisado el principio 4 y la navegación
 (docs/open-questions.md, entradas 17, 22-24) y aprobado de nuevo por el usuario el
@@ -68,3 +69,7 @@ desvanecimiento con la flecha y con el atrás del sistema); palabras del usuario
 - Favoritos: lo guardado se ve siempre, también sin conexión. La disponibilidad empieza
   "sin comprobar" (estado neutro, no un error) y solo se consulta cuando la persona lo pide,
   libro a libro. Quitar un favorito es inmediato, sin confirmación ni deshacer.
+- Favoritos, reordenar: una pulsación larga sobre una tarjeta la levanta (con un toque
+  háptico) y se puede arrastrar arriba o abajo; el orden se guarda al soltar y se conserva
+  al cerrar la app, y los favoritos nuevos entran arriba. Sin asas, sin modo de edición y
+  sin deshacer.
