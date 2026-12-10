@@ -65,7 +65,8 @@ segundo nivel (se entra y se vuelve), igual que hoy.
 - Dos destinos: **Búsqueda** (icono lupa) y **Favoritos** (icono corazón; relleno cuando
   está seleccionado, contorno si no). Siempre con etiqueta de texto. Indicador del destino
   activo con los roles estándar de M3 (secondaryContainer / onSecondaryContainer); contenedor
-  de la barra en surfaceContainer.
+  de la barra en surfaceContainer. Etiqueta: `onSurface` si el destino está seleccionado y
+  `onSurfaceVariant` si no (fijado el 2026-12-10; contrastes en visual-criteria.md, sección 5).
 - Se abre en **Búsqueda** (la tarea principal; principio 1).
 - Cambiar de pestaña **conserva el estado de cada una**: la búsqueda (texto, lista y
   posición) y los resultados de "Comprobar disponibilidad" de Favoritos (ADR-033, 3a). Viabilidad

@@ -33,6 +33,12 @@ reordenado se mantenga aunque cierre la app" y "A y sin deshacer, prepara tú la
 spec" (pulsación larga sin asa ni modo; orden guardado; los nuevos entran arriba; sin
 deshacer; la spec ya está actualizada).
 
+Precisión del 2026-12-10 (barra de navegación inferior; visual-criteria.md, sección 5, y
+screens/favoritos.md, sección 3): la etiqueta del destino seleccionado usa `onSurface` y la
+del no seleccionado `onSurfaceVariant`, ambas sobre `surfaceContainer`. Es lo que ya hacen
+los mockups y el código; no cambia el aspecto. Palabras del usuario: "Las decisiones
+important aprueba lo recomendado..". Los documentos siguen Approved.
+
 Aclaración del 2026-12-10 (Búsqueda y resultados, Favoritos y visual-criteria.md siguen
 Approved; no cambia el comportamiento, el código ya lo hace): el título de la tarjeta se
 limita a 2 líneas con elipsis también con fuente grande; el completo está en la ficha y

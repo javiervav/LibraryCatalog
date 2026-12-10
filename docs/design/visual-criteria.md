@@ -243,6 +243,13 @@ claro (4,66); surfaceDim no se usa en las pantallas aprobadas.
   con secondaryContainer y icono onSecondaryContainer; el resto, onSurfaceVariant. Icono de
   Favoritos relleno si está seleccionado y de contorno si no. Solo en las dos pantallas
   principales, no en la ficha.
+  **Color de la etiqueta (fijado 2026-12-10):** destino seleccionado, `onSurface`; destino
+  no seleccionado, `onSurfaceVariant` (icono y etiqueta). La etiqueta va debajo del
+  indicador, no encima, así que su fondo es el contenedor `surfaceContainer`. Contraste
+  (cálculo a mano, ±0,02): onSurface sobre surfaceContainer 14,81 claro / 12,67 oscuro;
+  onSurfaceVariant sobre surfaceContainer 8,11 claro / 9,64 oscuro; umbral 4,5. Sobre el
+  indicador la etiqueta no se superpone nunca; solo como referencia, onSurface sobre
+  secondaryContainer da 13,21 / 7,21. Etiqueta de 12 sp, peso medio.
 - Corazón de favorito (2026-12-09): botón de icono de 48 dp. Sin marcar, contorno en
   onSurfaceVariant; marcado, relleno en primary. Nunca rojo. En la ficha va a la derecha de
   la barra superior; en la tarjeta de favorito, arriba a la derecha.
