@@ -249,8 +249,9 @@ private fun FavoritesList(
             .collect { if (!reorder.isDragActive) listState.scrollToItem(0) }
     }
 
-    // Rules 8 and 9: drop the pending order once the state has it; cancel if the card vanished.
-    LaunchedEffect(favorites) { reorder.onFavoritesChanged(favorites) }
+    // Rules 8 and 9: drop the pending order once the state has it (checked also when it is set on
+    // drop); cancel if the card vanished or fewer than two favorites are left.
+    LaunchedEffect(favorites, reorder.pendingOrder) { reorder.onFavoritesChanged(favorites) }
 
     val density = LocalDensity.current
     val bandPx = with(density) { AutoscrollBand.toPx() }
@@ -278,6 +279,7 @@ private fun FavoritesList(
     }
     val haptic = LocalHapticFeedback.current
     val currentDisplayedIds by rememberUpdatedState(displayed.map { it.id })
+    val currentOnReorder by rememberUpdatedState(onReorder)
 
     Column(modifier = modifier.fillMaxWidth()) {
         Text(
@@ -310,7 +312,7 @@ private fun FavoritesList(
                             if (reorder.draggedId == id && reorder.isDragging) {
                                 val newOrder = reorder.release()
                                 haptic.performHapticFeedback(HapticFeedbackType.GestureEnd)
-                                if (newOrder != null) onReorder(newOrder)
+                                if (newOrder != null) currentOnReorder(newOrder)
                             }
                         },
                         onDragCancel = { if (reorder.draggedId == id && reorder.isDragging) reorder.cancel() },
@@ -339,10 +341,10 @@ private fun FavoritesList(
                     val effects = reorder.liftEffects
                     FavoriteCard(
                         favorite = favorite,
-                        // Rule 11: during a drag every tap of every card is ignored.
-                        onClick = { if (!reorder.isDragActive) onBookClick(id) },
-                        onRefreshClick = { if (!reorder.isDragActive) onRefreshClick(id) },
-                        onRemoveClick = { if (!reorder.isDragActive) onRemoveClick(id) },
+                        // Rule 11: during a drag, its settle and while an order is pending, every tap is ignored.
+                        onClick = { if (reorder.tapsEnabled) onBookClick(id) },
+                        onRefreshClick = { if (reorder.tapsEnabled) onRefreshClick(id) },
+                        onRemoveClick = { if (reorder.tapsEnabled) onRemoveClick(id) },
                         modifier = if (isDragged) {
                             Modifier.graphicsLayer {
                                 translationY = reorder.offset * reorder.lift

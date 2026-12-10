@@ -110,4 +110,12 @@ class FavoritesReorderTest {
         assertTrue(shouldPinScroll(firstVisibleIndex = 4, draggedIndex = 5, targetIndex = 4))
         assertFalse(shouldPinScroll(firstVisibleIndex = 0, draggedIndex = 1, targetIndex = 2))
     }
+
+    @Test
+    fun `taps are enabled only with no drag and no pending order`() {
+        assertTrue(tapsEnabled(isDragActive = false, hasPendingOrder = false))
+        assertFalse(tapsEnabled(isDragActive = true, hasPendingOrder = false))
+        assertFalse(tapsEnabled(isDragActive = false, hasPendingOrder = true))
+        assertFalse(tapsEnabled(isDragActive = true, hasPendingOrder = true))
+    }
 }

@@ -18,6 +18,13 @@ internal fun canDrag(
 ): Boolean = favoritesCount >= 2 && !hasPendingOrder && (draggedId == null || draggedId == cardId)
 
 /**
+ * Rule 11: taps on every card (open the detail, refresh, heart / remove) are ignored while a drag
+ * is active (finger down or settling) and while an order is still pending.
+ */
+internal fun tapsEnabled(isDragActive: Boolean, hasPendingOrder: Boolean): Boolean =
+    !isDragActive && !hasPendingOrder
+
+/**
  * Rule 8: the pending order is over when the ids of the state already are in that order, that is,
  * when the database has emitted it.
  */

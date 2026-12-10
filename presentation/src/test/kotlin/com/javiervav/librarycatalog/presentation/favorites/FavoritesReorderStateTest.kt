@@ -162,4 +162,36 @@ class FavoritesReorderStateTest {
         assertEquals("a", state.draggedId)
         assertTrue(state.isDragging)
     }
+
+    @Test
+    fun `taps are ignored while dragging, settling and with a pending order`() {
+        val state = started()
+        assertFalse(state.tapsEnabled)
+        state.applySwap(listOf("b", "a", "c"), newOffset = 0f)
+        state.release()
+        assertFalse(state.tapsEnabled)
+        state.finishSettle()
+        assertFalse(state.tapsEnabled)
+        state.onFavoritesChanged(listOf("b", "a", "c").map(::card))
+        assertTrue(state.tapsEnabled)
+    }
+
+    @Test
+    fun `pending order is dropped when the state already has it as it is set`() {
+        val state = started()
+        state.applySwap(listOf("b", "a", "c"), newOffset = 0f)
+        state.release()
+        state.finishSettle()
+        // The effect runs again when pendingOrder is set: the state already holds that order.
+        state.onFavoritesChanged(listOf("b", "a", "c").map(::card))
+        assertNull(state.pendingOrder)
+    }
+
+    @Test
+    fun `the drag is cancelled when fewer than two favorites are left`() {
+        val state = started()
+        state.onFavoritesChanged(listOf(card("a")))
+        assertNull(state.draggedId)
+        assertNull(state.displayOrder)
+    }
 }

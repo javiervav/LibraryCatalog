@@ -48,6 +48,9 @@ internal class FavoritesReorderState {
     /** A drag is on, including the settle after the drop: taps are ignored (rule 11). */
     val isDragActive: Boolean get() = draggedId != null
 
+    /** Rule 11: false during a drag, its settle and while an order is pending. */
+    val tapsEnabled: Boolean get() = tapsEnabled(isDragActive, pendingOrder != null)
+
     /** The finger is still down. */
     val isDragging: Boolean get() = draggedId != null && !released
 
@@ -107,11 +110,14 @@ internal class FavoritesReorderState {
         if (draggedId != null) clearDrag()
     }
 
-    /** Rules 8 and 9: reconcile with a new list from the UIState. */
+    /**
+     * Rules 8 and 9: reconcile with the list of the UIState. Called when that list changes and
+     * when [pendingOrder] is set. A drag is also cancelled if fewer than two favorites are left.
+     */
     fun onFavoritesChanged(favorites: List<FavoriteUIModel>) {
         pendingOrder?.let { if (pendingOrderReached(favorites, it)) pendingOrder = null }
         val id = draggedId ?: return
-        if (favorites.none { it.id == id }) cancel()
+        if (favorites.size < 2 || favorites.none { it.id == id }) cancel()
     }
 
     private fun clearDrag() {
