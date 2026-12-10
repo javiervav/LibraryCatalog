@@ -1,6 +1,7 @@
 package com.javiervav.librarycatalog.data.repository
 
 import com.javiervav.librarycatalog.data.datasource.remote.CatalogRemoteDataSource
+import com.javiervav.librarycatalog.data.datasource.remote.NotFoundException
 import com.javiervav.librarycatalog.data.datasource.remote.SourceException
 import com.javiervav.librarycatalog.data.model.toModel
 import com.javiervav.librarycatalog.domain.common.Outcome
@@ -37,4 +38,6 @@ internal inline fun <T> outcomeOf(block: () -> T): Outcome<T, CatalogError> =
         Outcome.Failure(CatalogError.Network)
     } catch (_: SourceException) {
         Outcome.Failure(CatalogError.Source)
+    } catch (_: NotFoundException) {
+        Outcome.Failure(CatalogError.NotFound)
     }

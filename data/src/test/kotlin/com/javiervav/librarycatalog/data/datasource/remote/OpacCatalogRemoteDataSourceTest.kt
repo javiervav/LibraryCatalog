@@ -192,15 +192,45 @@ class OpacCatalogRemoteDataSourceTest {
     }
 
     @Test
-    fun `getBookDetail treats any 3xx as SourceException`() = runTest {
+    fun `getBookDetail treats any other 3xx or non 2xx as SourceException`() = runTest {
         for (canned in listOf(
-            Canned(302, location = "/cgi-bin/koha/errors/404.pl"),
+            Canned(302, location = "/cgi-bin/koha/opac-blocked.pl"),
             Canned(302, location = "/cgi-bin/koha/opac-detail.pl?biblionumber=1"),
             Canned(302),
             Canned(404),
         )) {
             assertFailsWith<SourceException> { Harness(listOf(canned)).source.getBookDetail("1") }
         }
+    }
+
+    @Test
+    fun `getBookDetail redirect to errors 404 with absolute Location is NotFoundException`() = runTest {
+        val location = "https://catalogo-rbgalicia.xunta.gal/cgi-bin/koha/errors/404.pl"
+        assertFailsWith<NotFoundException> {
+            Harness(listOf(Canned(302, location = location))).source.getBookDetail("1")
+        }
+    }
+
+    @Test
+    fun `getBookDetail redirect to errors 404 with relative Location is NotFoundException`() = runTest {
+        for (location in listOf("/cgi-bin/koha/errors/404.pl", "errors/404.pl", "/cgi-bin/koha/errors/404.pl?x=1")) {
+            assertFailsWith<NotFoundException> {
+                Harness(listOf(Canned(301, location = location))).source.getBookDetail("1")
+            }
+        }
+    }
+
+    @Test
+    fun `search with a single result whose detail redirects to errors 404 is a SourceException`() = runTest {
+        val harness = Harness(
+            listOf(
+                Canned(302, location = "/cgi-bin/koha/opac-detail.pl?biblionumber=9"),
+                Canned(302, location = "/cgi-bin/koha/errors/404.pl"),
+            ),
+        )
+
+        assertFailsWith<SourceException> { harness.source.search("q", 0) }
+        assertEquals(2, harness.requests.size)
     }
 
     @Test

@@ -1,6 +1,7 @@
 package com.javiervav.librarycatalog.data.repository
 
 import com.javiervav.librarycatalog.data.datasource.remote.CatalogRemoteDataSource
+import com.javiervav.librarycatalog.data.datasource.remote.NotFoundException
 import com.javiervav.librarycatalog.data.datasource.remote.SourceException
 import com.javiervav.librarycatalog.data.model.BookDetailDto
 import com.javiervav.librarycatalog.data.model.ItemDto
@@ -128,6 +129,13 @@ class DefaultCatalogRepositoryTest {
         val repository = DefaultCatalogRepository(FakeRemote(detailBehavior = { throw SourceException("bad") }) { page })
 
         assertEquals(Outcome.Failure(CatalogError.Source), repository.getBookDetail(BookId("9")))
+    }
+
+    @Test
+    fun `detail NotFoundException is NotFound`() = runTest {
+        val repository = DefaultCatalogRepository(FakeRemote(detailBehavior = { throw NotFoundException("gone") }) { page })
+
+        assertEquals(Outcome.Failure(CatalogError.NotFound), repository.getBookDetail(BookId("9")))
     }
 
     @Test
