@@ -1,5 +1,7 @@
 package com.javiervav.librarycatalog.data.repository
 
+import com.javiervav.librarycatalog.data.datasource.local.FavoritesLocalDataSource
+import com.javiervav.librarycatalog.data.datasource.local.toShelfMarkEntities
 import com.javiervav.librarycatalog.data.datasource.remote.CatalogRemoteDataSource
 import com.javiervav.librarycatalog.data.datasource.remote.NotFoundException
 import com.javiervav.librarycatalog.data.datasource.remote.SourceException
@@ -18,13 +20,19 @@ internal const val PAGE_SIZE = 20
 
 internal class DefaultCatalogRepository @Inject constructor(
     private val remote: CatalogRemoteDataSource,
+    private val favoritesLocal: FavoritesLocalDataSource,
 ) : CatalogRepository {
 
     override suspend fun searchBooks(query: String, page: Int): Outcome<SearchPageModel, CatalogError> =
         outcomeOf { remote.search(query, offset = page * PAGE_SIZE).toModel() }
 
     override suspend fun getBookDetail(id: BookId): Outcome<BookDetailModel, CatalogError> =
-        outcomeOf { remote.getBookDetail(id.value).toModel() }
+        outcomeOf {
+            val detail = remote.getBookDetail(id.value).toModel()
+            // Refreshes the stored shelf marks if the book is a favorite; no extra request (ADR-033, ADR-035).
+            favoritesLocal.replaceShelfMarksIfFavorite(id.value, detail.copies.toShelfMarkEntities(id.value))
+            detail
+        }
 }
 
 /**
