@@ -39,3 +39,19 @@ fun aBookDetailModel(
     summary = summary,
     copies = copies,
 )
+
+fun aFavoriteModel(
+    id: BookId = BookId("1"),
+    title: String = "A title",
+    authors: List<String> = listOf("An Author"),
+    year: String? = "2020",
+    shelfMarks: List<ShelfMarkModel> = listOf(
+        ShelfMarkModel(callNumber = "N AUT tit", location = "Sala préstamo"),
+    ),
+): FavoriteModel = FavoriteModel(
+    id = id,
+    title = title,
+    authors = authors,
+    year = year,
+    shelfMarks = shelfMarks,
+)
