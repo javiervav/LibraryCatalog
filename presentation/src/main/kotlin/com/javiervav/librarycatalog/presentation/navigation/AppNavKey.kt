@@ -14,3 +14,7 @@ data object Search : AppNavKey
 /** Book detail. [bookId] is `BookId.value` as a String (ADR-015, ADR-022). */
 @Serializable
 data class Detail(val bookId: String) : AppNavKey
+
+/** Root of the Favorites tab (ADR-036). */
+@Serializable
+data object Favorites : AppNavKey

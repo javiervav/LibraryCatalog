@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Bottom navigation bar. Tab names fixed by docs/design/screens/favoritos.md (Spanish). -->
+    <string name="nav_tab_search" tools:ignore="Typos">Búsqueda</string>
+    <string name="nav_tab_favorites">Favoritos</string>
+
     <!-- Search screen. Texts fixed by docs/design/screens/busqueda-y-resultados.md (Spanish). -->
     <string name="search_field_placeholder" tools:ignore="Typos">Buscar por título, autor o ISBN</string>
     <string name="search_action_search">Buscar</string>
