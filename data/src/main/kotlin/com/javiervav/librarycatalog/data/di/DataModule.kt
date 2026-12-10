@@ -1,10 +1,16 @@
 package com.javiervav.librarycatalog.data.di
 
+import android.content.Context
+import androidx.room3.Room
+import androidx.sqlite.driver.AndroidSQLiteDriver
+import com.javiervav.librarycatalog.data.datasource.local.FavoritesDao
+import com.javiervav.librarycatalog.data.datasource.local.FavoritesDatabase
 import com.javiervav.librarycatalog.data.network.LanguageInterceptor
 import com.javiervav.librarycatalog.data.network.UserAgentInterceptor
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
+import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
 import javax.inject.Singleton
 import kotlinx.coroutines.CoroutineDispatcher
@@ -36,4 +42,15 @@ internal object DataModule {
             .addInterceptor(LanguageInterceptor)
             .addInterceptor(UserAgentInterceptor(UserAgentInterceptor.format(appInfo.versionName, appInfo.androidVersion)))
             .build()
+
+    /** The favorites database (ADR-034): system SQLite through [AndroidSQLiteDriver]; no destructive migrations. */
+    @Provides
+    @Singleton
+    fun provideFavoritesDatabase(@ApplicationContext context: Context): FavoritesDatabase =
+        Room.databaseBuilder<FavoritesDatabase>(context, "favorites.db")
+            .setDriver(AndroidSQLiteDriver())
+            .build()
+
+    @Provides
+    fun provideFavoritesDao(database: FavoritesDatabase): FavoritesDao = database.favoritesDao()
 }

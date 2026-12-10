@@ -1,5 +1,7 @@
 package com.javiervav.librarycatalog.data.di
 
+import com.javiervav.librarycatalog.data.datasource.local.FavoritesLocalDataSource
+import com.javiervav.librarycatalog.data.datasource.local.RoomFavoritesLocalDataSource
 import com.javiervav.librarycatalog.data.datasource.remote.CatalogRemoteDataSource
 import com.javiervav.librarycatalog.data.datasource.remote.OpacCatalogRemoteDataSource
 import com.javiervav.librarycatalog.data.repository.DefaultCatalogRepository
@@ -18,4 +20,7 @@ internal abstract class DataBindingsModule {
 
     @Binds
     abstract fun bindCatalogRemoteDataSource(impl: OpacCatalogRemoteDataSource): CatalogRemoteDataSource
+
+    @Binds
+    abstract fun bindFavoritesLocalDataSource(impl: RoomFavoritesLocalDataSource): FavoritesLocalDataSource
 }
