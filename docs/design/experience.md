@@ -68,7 +68,10 @@ desvanecimiento con la flecha y con el atrás del sistema); palabras del usuario
   la pestaña Búsqueda desde Favoritos) y se oculta al lanzarla o al desplazar la lista.
 - Favoritos: lo guardado se ve siempre, también sin conexión. La disponibilidad empieza
   "sin comprobar" (estado neutro, no un error) y solo se consulta cuando la persona lo pide,
-  libro a libro. Quitar un favorito es inmediato, sin confirmación ni deshacer.
+  libro a libro, desde la lista en los favoritos con un solo bloque de ejemplar (uno, o
+  varios idénticos). Con varios ejemplares distintos la tarjeta muestra solo la primera
+  signatura, cuántos ejemplares más hay y un pie "Ver disponibilidad en la ficha": se mira en
+  la ficha (aprobado el 2026-12-10). Quitar un favorito es inmediato, sin confirmación ni deshacer.
 - Favoritos, reordenar: una pulsación larga sobre una tarjeta la levanta (con un toque
   háptico) y se puede arrastrar arriba o abajo; el orden se guarda al soltar y se conserva
   al cerrar la app, y los favoritos nuevos entran arriba. Sin asas, sin modo de edición y

@@ -1,6 +1,8 @@
 # Pantalla: Favoritos (y navegación Búsqueda / Favoritos)
 
-Estado: **Approved (2026-12-09)**; reordenar (sección 12) **Approved (2026-12-10)** con las
+Estado: **Approved (2026-12-09)**; tarjeta híbrida (sección 14, integrada en las secciones 3,
+5, 6, 7 y 12) **Approved (2026-12-10)** con las palabras del usuario: "Recomendadas las tres,
+apruebo el diseño"; reordenar (sección 12) **Approved (2026-12-10)** con las
 palabras del usuario: "Apruebo el diseño de reordenar, pásaselo al designer". La tarjeta es la **B3** (sin autor ni año; signatura y
 sala en dos líneas), aprobada el 2026-12-09 con las palabras del usuario: "Apruebo B3,
 actualiza el spec. No va a haber ejemplares con el mismo título. Actualiza tú las specs"
@@ -38,12 +40,15 @@ si hay un ejemplar disponible, libro a libro.
 - Se marca y desmarca solo desde la ficha; se quita también desde Favoritos. **En la lista
   de resultados no hay icono** (la parte de la entrada 45 que pedía icono en la lista está
   obsoleta).
-- Cada favorito: título y signatura y sala de cada ejemplar de la González Garcés (varios
-  o ninguno). Autor y año se quitaron de la tarjeta el 2026-12-09 por decisión del usuario,
+- Cada favorito: título y signatura y sala de sus ejemplares de la González Garcés; con
+  varios ejemplares distintos, solo la primera signatura con su sala y el recuento del resto
+  (aprobado el 2026-12-10, sección 14; el texto de la spec lo actualiza el usuario). Autor y año se quitaron de la tarjeta el 2026-12-09 por decisión del usuario,
   que actualiza la spec (la spec original los incluía).
 - La disponibilidad no se comprueba al abrir la pestaña: empieza en "no comprobado" y la
   acción "Comprobar disponibilidad" consulta solo ese libro. El resultado se mantiene hasta
-  cerrar la app. Si el libro ya no está, se indica y no se borra solo.
+  cerrar la app. Si el libro ya no está, se indica y no se borra solo. Esto vale para las
+  tarjetas de un solo bloque de ejemplar; en las de varios bloques la disponibilidad se mira
+  en la ficha y "Ya no está" se ve al abrirla (sección 3).
 - Los datos guardados se ven sin conexión.
 
 ---
@@ -147,11 +152,19 @@ libro recién añadido "desaparece" entre los demás).
 Versión B3 (Approved, 2026-12-09). **Sin autor ni año**: se ven en la ficha. Altura
 aproximada con un ejemplar y título de una línea: unos 154 dp (cálculo a mano).
 
+**Dos clases de tarjeta (Approved, 2026-12-10, sección 14).** Un *bloque* es un grupo de
+ejemplares con la misma signatura y la misma sala.
+- **Un solo bloque** (un ejemplar, varios idénticos agrupados, o ninguno): la tarjeta completa
+  que describe esta sección, con su comprobación de disponibilidad.
+- **Varios bloques** (dos o más bloques distintos tras agrupar los idénticos): solo el primero
+  en el orden guardado, "y {M} ejemplares más" y un pie que lleva a la ficha, sin icono de
+  actualizar ni estados de disponibilidad (apartado "Tarjeta de varios bloques", más abajo).
+
 De arriba abajo, relleno de 16 dp:
 1. **Fila de cabecera:** título (titleMedium, máximo 2 líneas con elipsis) y, a la derecha,
    el botón corazón relleno (primary) para **quitar de favoritos** (48 dp).
 2. **Ejemplares guardados** (de la González Garcés; ver abajo).
-3. **Línea de disponibilidad:** a la izquierda el estado (icono + texto) y, a la derecha,
+3. **Línea de disponibilidad** (solo en la tarjeta de un solo bloque): a la izquierda el estado (icono + texto) y, a la derecha,
    un **icono de actualizar** de 48 dp (sin texto) que comprueba la disponibilidad de ese
    libro. Sin botón de texto.
 
@@ -159,20 +172,21 @@ Tocar la tarjeta (fuera de los dos botones) **abre la ficha**; la ficha actualiz
 signaturas guardadas al cargar (ADR-033). El resultado de "Comprobar disponibilidad" de la
 tarjeta no cambia por abrir la ficha (solo lo cambia su propia acción).
 
-La **pulsación larga** sobre el cuerpo de la tarjeta (no sobre el corazón ni sobre el icono
-de actualizar) inicia el reordenado (sección 12).
+La **pulsación larga** sobre el cuerpo de la tarjeta (no sobre el corazón ni, en la tarjeta
+de un solo bloque, sobre el icono de actualizar) inicia el reordenado (sección 12).
 
 #### Ejemplares: varias signaturas o ninguna
-- Un bloque por ejemplar distinto, en el orden guardado, con **dos líneas**:
+- Un bloque (el único en la tarjeta de un solo bloque; el primero del orden guardado en la de
+  varios bloques) con **dos líneas**:
   - "Signatura: **N RUSH qui**": "Signatura:" en 14 sp onSurfaceVariant y la signatura en
     18 sp, peso medio, sin partir (espacios no separables); línea de 24 dp.
   - "Sala: Sala préstamo": "Sala:" en 14 sp onSurfaceVariant y el valor en 14 sp onSurface;
     línea de 20 dp. Sin paréntesis.
-  - 2 dp entre las dos líneas y 8 dp entre ejemplares distintos, sin divisores. Los valores
+  - 2 dp entre las dos líneas, sin divisores. Los valores
     no se alinean entre filas (una columna fija de etiquetas no aguanta fuentes grandes).
 - **Ejemplares idénticos** (misma signatura y misma sala) se agrupan en un solo bloque con
   "· 3 ejemplares" al final de la línea de la sala: "Sala: Sala préstamo · 3 ejemplares".
-  Ejemplares distintos se muestran por separado, sin límite. Con un solo ejemplar no se
+  Con ejemplares distintos solo se muestra el primer bloque (apartado siguiente). Con un solo ejemplar no se
   muestra recuento.
 - **Signatura o sala ausentes:** "Signatura no indicada" / "Sala no indicada" en cursiva y
   onSurfaceVariant, cada una en su línea y sin dos puntos.
@@ -180,8 +194,30 @@ de actualizar) inicia el reordenado (sección 12).
   Garcés" con icono de bloqueo y tono neutro (mismo texto que la ficha). No es un error.
 - El texto de la tarjeta se muestra siempre desde lo guardado, sin conexión también.
 
+#### Tarjeta de varios bloques (Approved, 2026-12-10)
+Cabecera y corazón como en la de un solo bloque. Después, de arriba abajo:
+1. **Primer bloque** en el orden guardado (el del OPAC y el de la ficha), con el formato de
+   arriba ("Signatura: **N RUSH qui**" / "Sala: Sala préstamo", con "· 2 ejemplares" si ese
+   bloque tiene más de uno). Si le falta la signatura o la sala, "Signatura no indicada" /
+   "Sala no indicada" (cursiva), sin buscar "el primero con signatura". Qué signatura se ve es
+   indiferente para el usuario: se usa la primera (decisión Minor).
+2. **Línea de resto:** "y {M} ejemplares más" ("y 1 ejemplar más" con M = 1), 14 sp
+   `onSurfaceVariant`, línea de 20 dp, 2 dp bajo la sala. M = ejemplares guardados que no están
+   en el primer bloque. Sin icono ni área táctil. Siempre aparece (por definición hay otro
+   bloque).
+3. **Pie:** "Ver disponibilidad en la ficha" + flecha de 20 dp, 14 sp peso medio,
+   `onSurfaceVariant`, una línea de 20 dp. **No es un botón**: sin área táctil ni foco propios;
+   toda la tarjeta (salvo el corazón) abre la ficha. Sin icono de actualizar, sin estados de
+   disponibilidad y sin "Ya no está" en la tarjeta (se ve al abrir la ficha, estado 9).
+- Altura: unos 166 dp (cálculo a mano, 360 dp, título de una línea); no crece con el número de
+  ejemplares.
+- **Cambio de clase:** cuando la ficha actualiza los ejemplares guardados y un favorito pasa de
+  un bloque a varios (o al revés), se descarta el resultado de comprobación que tuviera y se
+  ignora una comprobación en curso; al volver a un bloque aparece "Disponibilidad sin
+  comprobar" (decisión Minor aceptada por el usuario).
+
 #### Estados de la comprobación de disponibilidad
-Cada tarjeta tiene su propio estado; varias pueden comprobarse a la vez; mientras una se
+**Solo en la tarjeta de un solo bloque.** Cada tarjeta tiene su propio estado; varias pueden comprobarse a la vez; mientras una se
 comprueba, su acción no está disponible (ADR-033).
 
 Secuencia pedida por el usuario: icono de actualizar, al pulsarlo un indicador de carga y
@@ -233,10 +269,10 @@ aparece en su sitio al pulsarlo.
 ### Estados de la pantalla
 | # | Estado | Qué ve la persona usuaria |
 |---|--------|---------------------------|
-| 1 | Ideal | Recuento y tarjetas, cada una en su estado de comprobación. |
+| 1 | Ideal | Recuento y tarjetas; las de un solo bloque, cada una en su estado de comprobación. |
 | 2 | Cargando | Esqueleto: 3 tarjetas fantasma con la forma de un favorito, con brillo suave (mismo estilo que búsqueda y ficha); anuncio "Cargando favoritos…". Lo guardado está en el dispositivo, así que dura un instante; el architect puede omitirlo si la primera carga es inmediata. |
 | 3 | Vacío | Icono de corazón de contorno, "Sin favoritos" y "Los libros se añaden con el corazón de su ficha." Sin botón (decisión del usuario); la pestaña Búsqueda está en la barra inferior. |
-| 4 | Sin conexión | **No es un estado de la pantalla**: lo guardado se ve. Solo falla la acción de cada tarjeta (estado 5 de la tabla de comprobación). Sin banner. |
+| 4 | Sin conexión | **No es un estado de la pantalla**: lo guardado se ve. Solo falla la acción de cada tarjeta de un solo bloque (estado 5 de la tabla de comprobación). Sin banner. |
 | 5 | Error al leer los datos guardados | No se diseña: los fallos de la base de datos no son errores de negocio (contracts.md, sección 3b). |
 
 ---
@@ -272,6 +308,8 @@ actualizar (esquina inferior derecha), y ambos tienen 48 dp.
 | Línea de signatura | Signatura: {signatura} |
 | Línea de sala | Sala: {sala} |
 | Ejemplares iguales (al final de la línea de sala) | · 3 ejemplares |
+| Resto de ejemplares (tarjeta de varios bloques) | y {M} ejemplares más / y 1 ejemplar más |
+| Pie (tarjeta de varios bloques) | Ver disponibilidad en la ficha |
 | Signatura ausente | Signatura no indicada |
 | Sala ausente | Sala no indicada |
 | Sin ejemplares | Sin ejemplares en la Biblioteca González Garcés |
@@ -300,9 +338,9 @@ actualizar (esquina inferior derecha), y ambos tienen 48 dp.
 ## 6. Accesibilidad (decisiones propias, Minor)
 - **Tarjeta:** el cuerpo se lee como una unidad: "Quichotte. Signatura N RUSH qui. Sala
   Sala préstamo. Disponibilidad sin comprobar." (sin los dos puntos; autor y año no están en
-  la tarjeta y no se leen). Acción: "Abrir ficha". Con varios ejemplares: "Ejemplar 1: …; ejemplar 2: …"; agrupados: "3 ejemplares,
+  la tarjeta y no se leen). Acción: "Abrir ficha". Tarjeta de varios bloques: "Mortadelo. Signatura COM IBA mor 29, sala Infantil e Xuvenil. Y 37 ejemplares más. Ver disponibilidad en la ficha."; agrupados: "3 ejemplares,
   signatura …, sala …".
-- **Icono de actualizar (sin texto, Minor):** área táctil de 48 × 48 dp; descripción de
+- **Icono de actualizar (sin texto, Minor; solo en la tarjeta de un solo bloque):** área táctil de 48 × 48 dp; descripción de
   contenido con el verbo y el título del libro, que cambia con el estado ("Comprobar
   disponibilidad, Quichotte" / "Volver a comprobar disponibilidad, Quichotte" / "Reintentar
   comprobar disponibilidad, Quichotte"), para que no haya varios iguales en la lista. Su
@@ -315,8 +353,8 @@ actualizar (esquina inferior derecha), y ambos tienen 48 dp.
 - **Al terminar:** el texto de estado ("Disponible", "No disponible", "No se pudo
   comprobar: …") se anuncia como región activa (cortés; los errores con prioridad alta) y el
   foco vuelve al icono de actualizar, ya con su descripción nueva.
-- Los dos iconos de la tarjeta (actualizar y corazón) son elementos propios con foco, orden:
-  cuerpo, actualizar, quitar. El corazón dice "Quitar de favoritos, Quichotte".
+- Los dos iconos de la tarjeta de un solo bloque (actualizar y corazón) son elementos propios con foco, orden:
+  cuerpo, actualizar, quitar (en la de varios bloques: cuerpo y quitar; el pie no tiene foco propio). El corazón dice "Quitar de favoritos, Quichotte".
 - Barra inferior: cada destino con rol de pestaña y su estado seleccionado.
 - Corazón de la ficha: con descripción de acción ("Añadir..." / "Quitar de favoritos").
 - Disponibilidad: nunca solo color (icono + texto en todos los estados).
@@ -339,7 +377,7 @@ actualizar (esquina inferior derecha), y ambos tienen 48 dp.
 - **Cambiar de pestaña:** barra inferior; conserva el estado de cada pestaña.
 - **Tocar la tarjeta:** abre la ficha; atrás vuelve a Favoritos con la lista y los
   resultados de comprobación conservados.
-- **Icono de actualizar** (comprobar, volver a comprobar, reintentar): una petición solo de
+- **Icono de actualizar** (solo en la tarjeta de un solo bloque; comprobar, volver a comprobar, reintentar): una petición solo de
   ese libro por pulsación; ninguna automática (ADR-001, ADR-007). Al pulsarlo se
   convierte en indicador de carga y luego aparece el resultado.
 - **Pulsación larga y arrastrar:** reordena el favorito; se guarda al soltar; sin deshacer
@@ -347,6 +385,8 @@ actualizar (esquina inferior derecha), y ambos tienen 48 dp.
 - **Corazón de la tarjeta:** quita el favorito al instante, sin confirmación ni deshacer.
 - **"Quitar de favoritos" (libro que ya no está):** igual que el corazón.
 - **Rotar:** conserva lista, posición y resultados de comprobación.
+- **Tarjeta de varios bloques:** tocarla (salvo el corazón) abre la ficha, donde se ve la
+  disponibilidad; no hay comprobación ni resultado en la tarjeta.
 
 ## 8. Qué se ha dejado fuera
 - Icono de favorito en la lista de resultados (la spec lo excluye).
@@ -567,7 +607,8 @@ cambia. Consecuencia asumida: el gesto no se descubre solo.
   que se cumpla ese tiempo, es un desplazamiento normal de la lista, no un arrastre.
 - **Qué se levanta:** la tarjeta pasa a un fondo un escalón más claro (surfaceContainerHigh,
   coherente con "superficies tonales en lugar de sombras"), escala 103 % y una sombra suave;
-  sus iconos se atenúan y no responden al toque mientras se arrastra.
+  sus botones (el corazón y, en la tarjeta de un solo bloque, el icono de actualizar) se
+  atenúan y no responden al toque mientras se arrastra.
 - **Arrastrar:** la tarjeta sigue al dedo **solo en vertical**. Las demás se apartan con un
   movimiento corto (unos 150-200 ms) y se deja un **hueco con borde discontinuo** (outline,
   16 dp de esquina) del alto de la tarjeta arrastrada, que marca el destino. La tarjeta
@@ -587,10 +628,12 @@ cambia. Consecuencia asumida: el gesto no se descubre solo.
 
 ### 12.3 Convivencia con la tarjeta actual
 - **Tocar** (pulsación corta) sigue abriendo la ficha; el icono de actualizar y el corazón
-  conservan su toque. La pulsación larga solo se reconoce fuera de esos dos iconos de 48 dp.
-- **Tarjeta con varios ejemplares:** es una sola tarjeta de más alto; el hueco usa su alto
+  conservan su toque. La pulsación larga solo se reconoce fuera de los iconos de 48 dp (dos en la tarjeta de un
+  solo bloque; solo el corazón en la de varios bloques; el pie no es un botón).
+- **Tarjeta de varios bloques:** mide unos 166 dp como máximo (no crece con el número de
+  ejemplares), así que el arrastre no necesita un autodesplazamiento largo; el hueco usa su alto
   real y se mueve entera.
-- **Comprobaciones en curso:** se puede arrastrar una tarjeta que está "Comprobando…" y se
+- **Comprobaciones en curso** (solo tarjetas de un solo bloque): se puede arrastrar una tarjeta que está "Comprobando…" y se
   pueden arrastrar otras mientras alguna comprueba. El resultado de cada comprobación
   (disponible, no disponible, error) viaja con su tarjeta; si llega durante el arrastre, la
   línea de estado cambia en su sitio (la tarjeta puede variar de alto; es poco frecuente y
@@ -662,3 +705,444 @@ hablada: fuera de esta propuesta por indicación del usuario.)
 - Deshacer: snackbar "Deshacer" tras reordenar. Descartado por el usuario ("sin deshacer").
 - TalkBack y alternativa de teclado o switch: no se diseñan (indicación del usuario: "No
   tengas en cuenta Talkback").
+
+---
+
+## 13. Registro: tarjeta con muchos ejemplares (descartada, 2026-12-10)
+
+> **Descartada: sustituida por la sección 14 (Approved).** El usuario no eligió A, B ni C:
+> pidió una cuarta cosa y aprobó la sección 14. Se conserva solo como registro.
+
+Estado: **descartada** (antes Proposed). Nada de esta sección está vigente; la sección 3 (tarjeta B3) sigue
+vigente hasta que el usuario decida. Mockup:
+[favoritos-ejemplares.html](../mockups/favoritos-ejemplares.html).
+
+Origen: petición del usuario, palabras literales: "He encontrado una cosa que quiero
+cambiar. Busco por "mortadelo" y añado a favoritos "Mortadelo / [Francisco Ibañez]" (Es el
+que aparece en segundo lugar). Como esa obra es una colección de muchos títulos, en la
+pantalla de favoritos me aparecen muchas signaturas. No quiero ver todas las signaturas,
+queda mal."
+
+### 13.1 Qué dice hoy el diseño
+La sección 3 ("Ejemplares: varios o ninguna") dice: "Ejemplares distintos se muestran por
+separado, **sin límite**". Solo hay una regla de agrupado de ejemplares idénticos. No hay
+tope: cada ejemplar distinto añade unos 54 dp, así que una obra con 38 volúmenes mide unos
+2.150 dp (más de tres pantallas) y empuja al resto de favoritos fuera de vista. El diseño
+no previó colecciones; la respuesta del usuario "No va a haber ejemplares con el mismo
+título" cubría libros distintos con el mismo título, no una obra con muchos volúmenes.
+
+### 13.2 Para qué sirve la signatura aquí
+La signatura sirve para encontrar el ejemplar en la estantería. En una colección, las
+signaturas solo se diferencian en el número de volumen ("COM IBA mor 29", "mor 28"…) y la
+sala es la misma: con decenas de volúmenes, la persona no necesita las 38 a la vez; le
+basta con saber dónde está la colección (signatura base y sala) y, cuando quiera un
+volumen concreto, ir a la ficha. No se propone derivar la signatura base recortando el
+número (no es un dato verificado ni se puede fiar de su formato).
+
+### 13.3 Opciones
+
+| | Qué se ve | Altura de la tarjeta (38 ejemplares) | Pros | Contras |
+|---|-----------|------------------------------------|------|---------|
+| **A (recomendada)** | Los 3 primeros ejemplares distintos y, debajo, "y 35 ejemplares más en la ficha" | unos 290 dp | Sigue sirviendo para localizar la colección sin conexión; sin interacción nueva; los casos de 1 a 4 ejemplares no cambian; la altura queda acotada, también para arrastrar | Hay que elegir el orden y el número (N); la persona no ve qué volúmenes faltan hasta abrir la ficha |
+| B | Solo "38 ejemplares · signaturas en la ficha", sin ninguna signatura | unos 132 dp | La más baja y limpia | La tarjeta deja de servir para localizar el libro sin conexión (la ficha necesita red); salto brusco en el umbral (con 4 ejemplares hay signaturas y con 5 no) |
+| C | Como A, con un botón "Ver los 38 ejemplares" que despliega el resto en la tarjeta | plegada unos 318 dp; desplegada unos 2.200 dp | Todo está al alcance sin salir de la lista | Vuelve el problema al desplegar; tres zonas con acción en una tarjeta (tocar abre la ficha, el botón despliega, el icono comprueba); el estado desplegado hay que conservarlo al rotar y al cambiar de pestaña; con una tarjeta desplegada el arrastre (sección 12) se vuelve impracticable (autodesplazamiento largo) o exige plegar al levantar; el botón de 48 dp añade unos 28 dp más |
+
+Descartadas sin mockup:
+- **Agrupar por sala:** en el caso real todos los volúmenes están en la misma sala, así que
+  no reduce nada y además pierde la signatura.
+- **Solo las disponibles:** la disponibilidad no se guarda ni se comprueba al abrir la
+  pestaña (ADR-033), así que no hay dato para filtrar; sería un cambio de producto.
+- **Elegir qué signaturas se ven:** exige una acción de configuración por favorito; fuera de
+  alcance.
+
+### 13.4 Opinión del designer
+- **Recomiendo A con N = 3.** Resuelve la queja con el cambio más pequeño y mantiene la
+  utilidad principal de la tarjeta (dónde está, también sin conexión). N = 3 deja intactos
+  los casos de 1 a 3 ejemplares, que son los normales según el usuario. Con N = 2 una
+  tarjeta de 3 ejemplares ya llevaría línea de resto (mockup A4): se cambia el caso normal
+  para ahorrar 54 dp.
+- **Orden: el guardado**, que es el del OPAC y el de la ficha. Es el único criterio sin
+  inventar datos. El inconveniente es que no se puede garantizar que los tres primeros sean
+  los "más útiles"; en la captura aparecen de mayor a menor número de volumen, pero no es un
+  dato verificado que el OPAC lo devuelva siempre así.
+- **Umbral:** el tope solo actúa a partir de 5 ejemplares distintos. Con 4 se ven los 4: una
+  línea "y 1 ejemplar más" ocuparía casi lo mismo que el ejemplar que oculta y obliga a abrir
+  la ficha por una sola signatura. Con 3 o menos, no hay línea.
+- **El tope se aplica después de agrupar** los ejemplares idénticos (un bloque "· 3
+  ejemplares" cuenta como un solo bloque), y la línea de resto cuenta **ejemplares**, no
+  bloques ("y 35 ejemplares más en la ficha").
+- **B** es defendible si el usuario prioriza la limpieza sobre la utilidad sin conexión.
+- **C** no se recomienda: la interacción extra no compensa y choca con reordenar.
+- La línea de resto **no es un botón**: tocar la tarjeta ya abre la ficha. Así se evita una
+  segunda acción en la tarjeta y el conflicto con la pulsación larga de reordenar.
+
+### 13.5 Definición de la opción A (si se aprueba)
+- **Cuándo:** ejemplares distintos (tras agrupar) > 4. Se ven los 3 primeros, en el orden
+  guardado, con el mismo formato de dos líneas de la sección 3.
+- **Línea de resto:** texto de 14 sp en `onSurfaceVariant`, línea de 20 dp, 8 dp bajo el
+  último bloque. Sin icono, sin chevron, sin color de acento, sin área táctil propia.
+- **Texto:** "y {M} ejemplares más en la ficha", con M = ejemplares totales menos los de los
+  bloques visibles (cuentan los repetidos de los bloques agrupados). Con M = 1 no se llega
+  nunca (el umbral exige al menos 5 bloques, así que M ≥ 2).
+- **Altura aproximada:** 3 bloques (162 dp) + línea (28 dp) sobre la base de la tarjeta:
+  unos 290 dp en el peor caso; antes crecía sin límite.
+- **Resto de la tarjeta sin cambios:** cabecera, corazón, línea de estado, icono de
+  actualizar, estados de comprobación, "Ya no está en el catálogo", sin ejemplares,
+  reordenar (la tarjeta levantada y su hueco miden unos 290 dp como máximo; mockup A6).
+- **Fuente al 200 %:** la línea pasa a varias líneas; nada se corta.
+- **Lectura hablada (Minor, sin consultar):** "…ejemplar 3: …; y 35 ejemplares más."
+
+### 13.6 Qué afecta a otros documentos (si se aprueba A)
+- **ficha.md:** sin cambios en esta propuesta. La ficha ya muestra una tarjeta por ejemplar
+  y el resumen "N de M ejemplares disponibles", así que con 38 ejemplares mide más de dos
+  pantallas. No se cambia sin que el usuario lo pida (decisión 3 abajo).
+- **Datos guardados:** con A y con C se siguen guardando todos los ejemplares (ADR-033
+  guarda signatura y sala de cada uno): el tope es solo de presentación y la ficha los
+  actualiza al cargar. Con B bastaría un recuento, pero seguirían guardándose las
+  signaturas para no perder nada; no hace falta cambiar el esquema.
+- **Architect (ui-models.md 5c y contracts.md):** la presentación de `FavoriteUIModel` debe
+  recibir el tope y un recuento de ejemplares ocultos (A) o solo el recuento (B); el cálculo
+  se haría después del agrupado de ejemplares idénticos que ya existe. El tope es una
+  constante (en A, 3 visibles y umbral de 5 bloques). Para C además haría falta un estado
+  "desplegado" por favorito en el estado de la pantalla, conservado al rotar. Ver
+  open-questions.md (entrada del designer del 2026-12-10).
+- **Spec (propiedad del usuario):** la línea "para cada ejemplar de la Biblioteca González
+  Garcés, la signatura y la sala" tendría que matizar que, con muchos ejemplares, la
+  tarjeta muestra solo los primeros y el recuento del resto. No la toca el designer.
+
+---
+
+## 14. Tarjeta híbrida: un ejemplar como hoy, varios con una sola signatura (Approved, 2026-12-10)
+
+Estado: **Approved (2026-12-10)**. Palabras del usuario: "Recomendadas las tres, apruebo el
+diseño". Ya está integrada en el cuerpo de las secciones 3, 5, 6, 7 y 12, que describen el
+comportamiento vigente; esta sección queda como razonamiento y registro de decisiones.
+**Sustituye a la sección 13** (descartada).
+Mockup: [favoritos-una-signatura.html](../mockups/favoritos-una-signatura.html).
+
+Origen, palabras literales del usuario. Petición: "Quiero que sólo aparezca una signatura.
+Además no tiene sentido el botón de comprobar disponibilidad, ya que no lo comprueba
+individualmente para cada signatura. Que ponga algo como "Ir al detalle para comprobar
+disponibilidad", o lo que proponga el designer y tú." Respuestas a las tres decisiones de la
+propuesta anterior (registro en la sección 15): "1. Sólo las de varios ejemplares. 2. Una
+cualquiera, da igual. 3. No".
+
+### 14.1 Interpretación (confirmada por el usuario al aprobar)
+- (1) Modelo **híbrido**: la tarjeta con un solo ejemplar se queda como la B3 aprobada
+  (signatura, sala, icono de actualizar, estados de disponibilidad, "Ya no está en el
+  catálogo"); la de varios ejemplares usa la propuesta nueva.
+- (2) La signatura de las de varios es indiferente para el usuario: se usa **la primera del orden
+  guardado** (decisión Minor del designer: es lo único que no inventa datos).
+- (3) No se conserva ningún resultado de disponibilidad en las tarjetas de varios: solo se
+  comprueba en la ficha.
+- **Lo que el usuario no había dicho** (la línea "y {M} ejemplares más" y la definición de
+  "varios") lo aprobó con "Recomendadas las tres" (14.5).
+
+### 14.2 Qué cuenta como "varios ejemplares"
+Regla propuesta y más conservadora: **varios = dos o más bloques distintos tras agrupar los
+idénticos** (misma signatura y misma sala = un bloque; ya es la regla de la sección 3). Todo lo
+demás es "un solo bloque": un ejemplar, varios ejemplares idénticos agrupados, y sin
+ejemplares.
+- **Por qué esta y no "más de un ejemplar guardado sin agrupar":** es el menor cambio sobre lo
+  aprobado y la queja del usuario no se aplica a ese caso. Con ejemplares idénticos la
+  signatura mostrada sí vale para todos ("Sala: Sala préstamo · 2 ejemplares"), así que la
+  comprobación por libro es exacta y la tarjeta es la B3 de hoy.
+- **El agrupado "· 3 ejemplares" sigue** en las tarjetas de un solo bloque, y también en el
+  primer bloque de una tarjeta de varios (ver 14.3).
+- **Alternativa (a):** varios = más de un ejemplar guardado, aunque sean idénticos. Regla
+  más simple de explicar ("más de un ejemplar"), pero quita la comprobación a libros cuya
+  tarjeta no tiene el defecto que motivó el cambio. No la recomiendo.
+- **Sin ejemplares** (lista guardada vacía): un solo bloque, conserva la comprobación.
+
+### 14.3 La tarjeta de varios bloques
+De arriba abajo, relleno de 16 dp (cabecera y corazón sin cambios):
+1. **Primer bloque** en el orden guardado, con el formato de la sección 3: "Signatura:
+   **N RUSH qui**" y "Sala: Sala préstamo" (con "· 2 ejemplares" si ese bloque tiene más de
+   uno). Si le falta la signatura o la sala: "Signatura no indicada" / "Sala no indicada"
+   (cursiva), sin buscar "el primero con signatura".
+2. **Línea de resto** (aprobada): "y {M} ejemplares más" ("y 1 ejemplar
+   más" con M = 1), 14 sp `onSurfaceVariant`, línea de 20 dp, 2 dp bajo la sala. M = ejemplares
+   guardados que no están en el primer bloque. Siempre aparece en una tarjeta de varios (por
+   definición hay al menos un bloque más). Sin icono ni área táctil. Motivo: la signatura
+   sirve para localizar el libro, y en una colección una sola, sin más, parece "el libro".
+   Alternativa: sin línea (más limpia; riesgo de error).
+3. **Pie:** "Ver disponibilidad en la ficha" + flecha de 20 dp, 14 sp peso medio,
+   `onSurfaceVariant`, una línea de 20 dp. **No es un botón:** sin área táctil ni foco propios.
+   El texto del usuario ("Ir al detalle para comprobar disponibilidad", 44 caracteres)
+   pasaría casi seguro a dos líneas a 360 dp (estimación) y usa "detalle" (la app dice
+   "ficha"); se cambia sin más efecto si lo prefiere. Estilo discreto (mockup B2); en color
+   primary (B3) no se recomienda.
+4. **Sin icono de actualizar, sin estado de disponibilidad, sin "Ya no está".**
+
+Toda la tarjeta (salvo el corazón) abre la ficha, como hoy. La pulsación larga inicia el
+reordenado. Altura (cálculo a mano, 360 dp, título de una línea): unos 166 dp
+(antes: más de 2.000 dp con 38 ejemplares). La tarjeta de un solo bloque no cambia (unos 154 dp).
+
+### 14.4 Incoherencias del modelo híbrido (el usuario debe conocerlas)
+1. **"Ya no está en el catálogo" depende de la clase de tarjeta.** En un solo bloque se ve en la
+   tarjeta tras comprobar; en varios, solo al abrir la ficha (estado 9, ya aprobado). Tampoco
+   hay error de red ni resultado de disponibilidad en las de varios. Propuesta (Minor): se
+   acepta; el pie dice dónde se mira.
+2. **Un favorito puede cambiar de clase** cuando la ficha actualiza sus ejemplares (ADR-033):
+   de un bloque a varios, o al revés. Propuesta (Minor, conservadora): al pasar a varios se
+   **descarta** el resultado de comprobación que tuviera, y si vuelve a un bloque aparece "sin
+   comprobar". Es lo único que no engaña (el "Disponible" anterior no diría a qué ejemplar se
+   refiere). Revertible con una línea; lo decide el architect cómo se implementa. Una
+   comprobación en curso cuando la tarjeta cambia de clase: su resultado se ignora.
+3. **Reordenar:** el icono atenuado depende de la clase. Un solo bloque: corazón e icono de
+   actualizar (como la sección 12). Varios: solo el corazón. Regla común: se atenúan los
+   botones de la tarjeta. Propuesta (Minor).
+4. **Aspecto desigual en la lista:** unas tarjetas con línea de estado de 48 dp y otras con un
+   pie de una línea; dos alturas características. Se acepta; es el coste del híbrido.
+5. **Una persona puede no saber que en las de varios no hay comprobación en la lista.** El
+   pie lo dice ("Ver disponibilidad en la ficha"). Sin más pista.
+6. **Reglas del texto de ejemplares con dos formas** ("· 2 ejemplares" dentro del bloque y "y M
+   ejemplares más" debajo) en la misma tarjeta, p. ej. un primer bloque con 2 copias idénticas y
+   otro bloque con 1: "Sala: X · 2 ejemplares" y "y 1 ejemplar más". Es correcto, pero algo
+   denso. Si molesta, es la razón para preferir una regla única (decisión 2).
+
+### 14.5 Decisiones del usuario (resueltas: "Recomendadas las tres, apruebo el diseño")
+1. **Línea "y {M} ejemplares más"** (no la mencionó). Recomendación: **sí**. Consecuencia:
+   unos 22 dp más por tarjeta de varios; sin ella, una signatura suelta en una colección
+   puede inducir a error.
+2. **Qué cuenta como "varios".** Recomendación: **bloques distintos tras agrupar** (14.2).
+   Consecuencia: dos ejemplares idénticos mantienen la comprobación. Alternativa: más de un
+   ejemplar guardado aunque sean idénticos (todas esas tarjetas pierden la comprobación).
+3. **Incoherencias 14.4.2 y 14.4.1** (descartar el resultado al cambiar de clase; "Ya no está"
+   solo en la ficha en las de varios). Recomendación: **aceptarlas como están**. Consecuencia:
+   un favorito puede perder su "Disponible" tras abrir la ficha si cambia de clase.
+Texto exacto del pie, estilo del pie y regla de atenuado al reordenar: Minor del designer.
+
+### 14.6 Qué cambia en los documentos aprobados (aplicado el 2026-12-10)
+Mucho menos que con "todas las tarjetas": la comprobación por tarjeta y sus estados se quedan
+(solo para un bloque).
+- **favoritos.md:** sección 3, "Tarjeta de favorito" (añadir la tarjeta de varios bloques y la
+  regla de 14.2); "Ejemplares: varias signaturas o ninguna" (el "sin límite" y "ejemplares
+  distintos se muestran por separado" pasan a: con varios bloques, solo el primero y la línea de
+  resto); "Estados de la comprobación" y la acción (precisar "solo tarjetas de un bloque");
+  sección 5 (textos nuevos: "y {M} ejemplares más", "Ver disponibilidad en la ficha");
+  sección 6 (lectura de la tarjeta: "Ejemplar 1: …; ejemplar 2" pasa a signatura del primero,
+  "y M ejemplares más"); sección 7 (la tarjeta de varios no tiene icono de actualizar);
+  sección 12.2 y 12.3 (el icono atenuado y las zonas excluidas de la pulsación larga dependen
+  de la clase); sección 13 (descartada).
+- **experience.md:** "Sensación de uso", Favoritos: "se consulta solo cuando la persona lo
+  pide, libro a libro" pasa a "...desde la lista para los libros con un solo ejemplar; con varios,
+  en la ficha". Principio 7 y navegación: sin cambios.
+- **visual-criteria.md:** sección 5 (nuevo: pie con flecha y línea de resto; el icono de
+  actualizar se queda). Secciones 1 y 7: sin cambios. Sin colores nuevos.
+- **ficha.md:** sin cambios. Pasa a ser el único sitio para comprobar la disponibilidad de los
+  libros con varios ejemplares y para descubrir allí "Ya no está".
+- **Spec (propiedad del usuario; propuesta de texto, el designer no toca el fichero).**
+  Sustituir las líneas 23-24 y 25-28 por:
+  > - Cada favorito muestra el título y la signatura y la sala de sus ejemplares en la
+  >   Biblioteca González Garcés. Si tiene varios ejemplares distintos, solo se muestra la
+  >   primera signatura con su sala y cuántos ejemplares más hay. El autor y el año se ven en
+  >   la ficha.
+  > - La disponibilidad no se comprueba al abrir la pestaña. En los favoritos con un solo
+  >   ejemplar (o varios iguales) empieza en "no comprobado" y tiene una acción "Comprobar
+  >   disponibilidad" que consulta solo ese libro. El resultado se mantiene hasta cerrar la
+  >   app. En los favoritos con varios ejemplares distintos no hay esa acción: la tarjeta lleva
+  >   a la ficha, donde se ve la disponibilidad de cada ejemplar.
+  > - Si un libro ya no está en el catálogo, se indica al comprobarlo (un ejemplar) o al
+  >   abrir su ficha; el favorito no se borra solo.
+  (La viñeta de la línea 25-28 mantiene su significado para los favoritos de un solo
+  ejemplar.)
+
+### 14.7 Para el architect (sin decidir)
+Se queda: la comprobación por tarjeta, `CheckFinished`, `Checking`/`Available` y demás
+estados, el evento de refrescar y sus iconos, para las tarjetas de un solo bloque. Cambia o
+es nuevo: (1) decidir la clase de la tarjeta (bloques distintos tras agrupar) y presentar solo
+el primer bloque y el recuento M de los demás; (2) el estado de comprobación de una tarjeta
+debe descartarse o ignorarse cuando cambia de clase (y una comprobación en curso); (3) reordenar
+(ui-models.md 5c.8): zonas ignoradas y atenuadas según la clase; (4) el orden guardado de los
+ejemplares define qué signatura se ve: no está verificado que sea estable. Ver open-questions.md.
+
+---
+
+## 15. Registro: propuesta «para todas las tarjetas» (descartada por el usuario, 2026-12-10)
+
+Esta es la versión anterior de la sección 14, que aplicaba una sola signatura y quitaba la
+comprobación en **todas** las tarjetas. El usuario respondió "1. Sólo las de varios
+ejemplares", así que ya no es una propuesta. Se conserva como registro; los apartados «14.x»
+de abajo conservan su numeración original y **no** se refieren a la sección 14 vigente.
+
+Origen: respuesta del usuario a la sección 13, palabras literales: "Quiero que sólo aparezca
+una signatura. Además no tiene sentido el botón de comprobar disponibilidad, ya que no lo
+comprueba individualmente para cada signatura. Que ponga algo como "Ir al detalle para
+comprobar disponibilidad", o lo que proponga el designer y tú."
+
+### 14.1 Cómo interpreto la petición (y qué queda ambiguo)
+- (a) La tarjeta muestra **una** signatura con su sala, nunca varias.
+- (b) Se quita el icono de actualizar y, en su lugar, un texto lleva a la ficha para comprobar.
+- **Ambiguo, no decidido por el designer:** (1) si esto vale para **todas** las tarjetas o solo
+  para las de varios ejemplares (decisión 1 de 14.7); (2) cuál es "la" signatura (14.3);
+  (3) si se indica que hay más ejemplares (14.3); (4) qué pasa con el último resultado de
+  disponibilidad, que el usuario no menciona (14.5). La propuesta supone, mientras no
+  responda, la lectura más amplia (todas las tarjetas), marcada como recomendación.
+
+### 14.2 La tarjeta (propuesta)
+De arriba abajo, relleno de 16 dp, sin cambios en cabecera ni en el corazón:
+1. **Cabecera:** título (titleMedium, máximo 2 líneas con elipsis) y corazón de quitar (48 dp).
+2. **Un ejemplar:** "Signatura: **N RUSH qui**" (14 sp onSurfaceVariant + 18 sp peso medio, sin
+   partir) y "Sala: Sala préstamo" (14 sp), como en B3.
+3. **Línea de resto** (solo si hay más ejemplares; 14.3): "y 37 ejemplares más", 14 sp,
+   onSurfaceVariant, línea de 20 dp, 2 dp bajo la sala. Sin icono ni área táctil.
+4. **Pie:** "Ver disponibilidad en la ficha" + flecha (chevron) de 20 dp, 14 sp peso medio, en
+   `onSurfaceVariant`, 4 dp sobre el relleno inferior, una línea de 20 dp.
+
+**Toda la tarjeta (salvo el corazón) abre la ficha**, como hoy. El pie **no es un botón**: no
+tiene área táctil propia, no recibe foco aparte y no cambia de color al pulsar distinto del
+resto de la tarjeta. Solo dice adónde lleva y qué se encuentra allí. La pulsación larga sigue
+iniciando el reordenado y solo se excluye sobre el corazón.
+
+**Texto del pie.** Recomendado: **"Ver disponibilidad en la ficha"** (30 caracteres; cabe en
+una línea a 360 dp). El texto del usuario, "Ir al detalle para comprobar disponibilidad" (44),
+pasa casi seguro a dos líneas a 360 dp (estimación, no medido) y usa "detalle", palabra que
+la app no usa en sus textos (usa "ficha": "el corazón de su ficha"). Si el usuario prefiere
+su texto o "Comprobar disponibilidad en la ficha", se cambia sin más efecto. Estilo:
+secundario y discreto (mockup B2); alternativa en color primary (B3), no recomendada: llena
+la lista de líneas azules, compite con el corazón y parece un botón aparte.
+
+**Alturas** (cálculo a mano, 360 dp, fuente normal, título de una línea): un ejemplar, unos
+140 dp (antes 154 dp con el icono de actualizar de 48 dp); con línea de resto, unos 166 dp
+(Mortadelo: antes más de 2.000 dp). El máximo ya no depende del número de ejemplares.
+
+### 14.3 Qué signatura se muestra y qué se dice del resto
+
+**Qué signatura.** Opciones:
+| | Criterio | Pros | Contras |
+|---|----------|------|---------|
+| **A (recomendada)** | La **primera en el orden guardado** (el del OPAC y el de la ficha) | Único criterio sin inventar datos ni interpretar el formato; coincide con lo que verá arriba en la ficha; estable mientras la ficha no actualice lo guardado | Es arbitraria para la persona: en Mortadelo sale "mor 29 [amarelo]", no la más baja; no hay garantía de que el OPAC devuelva siempre el mismo orden (dato no verificado) |
+| B | La de menor número de volumen | Predecible para colecciones | Exige leer el número al final de la signatura: formato no verificado y distinto entre obras ("[amarelo]", sin número…). Inventaría una regla frágil. No se recomienda |
+| C | La primera del orden guardado **solo si todas coinciden**; si no, ninguna | Nunca enseña una signatura que no sirve para todos | Es la opción B de la sección 13: la tarjeta deja de servir para localizar el libro sin conexión |
+
+**Qué se dice del resto: recomiendo indicar siempre que hay más.** La signatura sirve para
+localizar el libro en la estantería. En una colección, una sola signatura sin más contexto
+induce a error: parece que el libro es ese volumen. Una línea "y 37 ejemplares más" lo evita
+a un coste de unos 22 dp. Alternativas: (i) **nada** (la tarjeta más limpia; riesgo de error en
+colecciones y en obras con signaturas distintas por edición), (ii) **"+37"** más corto pero
+menos claro para un lector de pantalla y para quien no lo entiende de un vistazo.
+
+**Regla de la línea de resto (propuesta):** M = ejemplares guardados menos 1; si M ≥ 1, se
+muestra "y {M} ejemplares más" ("y 1 ejemplar más" con M = 1). No se agrupan ya los
+ejemplares idénticos ("· 3 ejemplares" de la sección 3 queda sin uso): con una sola signatura
+visible, una sola regla es más simple y no distingue entre "otro ejemplar igual" y "otro
+ejemplar distinto". Coste: con dos ejemplares iguales, "y 1 ejemplar más" dice menos que "· 2
+ejemplares"; no se pierde ningún dato (están en la ficha). Si el usuario prefiere conservar el
+agrupado, se puede: "Sala: X · 3 ejemplares" y "y {M} más" solo para los distintos (más
+reglas, mismo resultado visual en la mayoría de casos).
+
+**Ausentes:** "Signatura no indicada" y "Sala no indicada" en cursiva, como en B3; si falta la
+signatura del primero, se muestra eso aunque otros ejemplares la tengan (no se busca "el
+primero con signatura": sería otra regla, aquí no se asume). **Sin ejemplares:** igual que hoy,
+sin línea de resto.
+
+### 14.4 Estados de la tarjeta
+Sin comprobación por tarjeta, la tarjeta tiene **un solo aspecto**: no hay "sin comprobar",
+"Comprobando…", "Disponible", "No disponible", errores ni "Ya no está". Solo cambia el
+contenido guardado (con o sin línea de resto, sin ejemplares, datos ausentes).
+- **Sin conexión:** la tarjeta se ve igual (lo guardado). El fallo aparece al abrir la ficha,
+  que ya tiene su error de red con "Reintentar" (ficha.md).
+- **Pantalla:** estados 2 (cargando), 3 (vacío) y 5 sin cambios; el estado 1 pierde "cada una en
+  su estado de comprobación" y el 4 ("sin conexión: solo falla la acción de cada tarjeta")
+  desaparece: ya no hay acción que falle.
+
+### 14.5 Qué pasa con la disponibilidad
+- **Dónde se comprueba:** solo en la ficha, que ya la carga al abrir y muestra "N de M
+  ejemplares disponibles" y el estado de cada ejemplar. Es una petición por apertura de ficha
+  (la persona la pide al tocar); no hay peticiones desde la lista.
+- **¿Se muestra el último resultado conocido en la tarjeta?** **Recomiendo que no.** Al
+  volver de la ficha la tarjeta mostraría "Disponible" o "No disponible" de un momento
+  anterior, sin decir de cuándo (el usuario descartó la fecha, ADR-033) y sin saber a cuál de
+  las signaturas se refiere. Es el mismo problema que el usuario señala: un estado por libro
+  junto a una sola signatura. También exigiría que la ficha escriba su resultado en el estado
+  de Favoritos (acoplamiento nuevo entre pantallas). Si el usuario lo quiere, es una propuesta
+  nueva, no esta.
+- **"Ya no está en el catálogo":** deja de poder mostrarse en la tarjeta, porque nadie lo
+  detecta. Se descubre al abrir la ficha, que ya tiene ese estado (ficha.md, estado 9, con
+  "Quitar de favoritos"). El favorito sigue sin borrarse solo. Variante no recomendada (mockup
+  C2): que la ficha anote el hecho en lo guardado y la tarjeta lo muestre; exige un dato y un
+  estado nuevos para un caso raro.
+- **Error de red al comprobar:** deja de existir en la tarjeta; lo cubre el error de la ficha.
+
+### 14.6 Reordenar (sección 12) con la nueva tarjeta
+- El gesto no cambia. **El único icono atenuado al levantar es el corazón** (antes eran el
+  corazón y el de actualizar). La flecha del pie no es un botón y no se atenúa.
+- El hueco punteado mide lo que la tarjeta levantada (unos 140 a 166 dp). La sección 12.3
+  sobre comprobaciones en curso queda sin objeto: la tarjeta ya no cambia de alto durante el
+  arrastre.
+
+### 14.7 Decisiones que necesita el usuario (máximo 3)
+1. **¿Vale para todas las tarjetas o solo para las de varios ejemplares?** Recomendación:
+   **todas.** A favor: una sola tarjeta y una sola interacción en toda la lista (la lista
+   mezcla casos; tener dos pies distintos según el número de ejemplares confunde); lo que
+   dijo el usuario ("no lo comprueba para cada signatura") se aplica a cualquier tarjeta si
+   se muestra una sola signatura; y es lo que simplifica el flujo de verdad (si se conserva
+   para un ejemplar, la comprobación por tarjeta sigue existiendo entera). En contra: **se
+   pierde una función útil en el caso simple**: con un ejemplar, la comprobación desde la lista
+   sí es exacta y ahorra abrir la ficha y esperar. Alternativa (híbrida): con **un solo**
+   ejemplar, tarjeta B3 actual con icono de actualizar; con más, la de la 14. Coste: dos
+   tipos de pie, y ausencia de estado en unas tarjetas que en otras sí lo tienen.
+2. **Qué signatura y si se indica el resto.** Recomendación: la **primera en el orden
+   guardado** más la línea "y {M} ejemplares más" (14.3). Alternativas: sin línea; o el
+   agrupado de idénticos que ya existía.
+3. **Qué hacer con el último resultado de disponibilidad.** Recomendación: **no mostrarlo**
+   (14.5); la disponibilidad se mira solo en la ficha. Alternativa: que la ficha deje su
+   último resultado en la tarjeta hasta cerrar la app.
+Los demás matices (texto exacto del pie, estilo secundario, "Ya no está" solo en la ficha) los
+decide el designer como Minor y se ajustan en la revisión si el usuario lo pide.
+
+### 14.8 Qué quedaría obsoleto si se aprueba (con decisión del usuario implícita)
+Todo esto lo aprobó el usuario antes, así que cambiarlo exige su aprobación explícita.
+- **favoritos.md:** el encabezado y la decisión 3 del usuario ("Un icono de actualizar...");
+  "Propósito" y "Qué dice la spec" (comprobar a petición); sección 1 (conservar los
+  resultados de comprobación al cambiar de pestaña); sección 3: tarjeta (línea de
+  disponibilidad), "Ejemplares: varias signaturas o ninguna" (varios bloques y agrupado),
+  "Estados de la comprobación" y "Acción Comprobar disponibilidad" enteros, estados de la
+  pantalla 1 y 4; sección 4 (mitigación del corazón lejos del icono de actualizar); sección 5
+  (casi todos los textos de comprobación y el de ejemplares iguales); sección 6 (icono de
+  actualizar, "mientras comprueba", "al terminar", contrastes del verde y del error en
+  la tarjeta); sección 7 (icono de actualizar, tocar la tarjeta y resultados conservados);
+  sección 8 (fecha y "comprobar todos", sin objeto); sección 10 (cambios ya aplicados en
+  otros documentos); sección 11 (alturas y línea de estado); sección 12.3 (comprobaciones en
+  curso, icono de actualizar) y 12.2 ("sus iconos se atenúan": solo el corazón); sección 13
+  (descartada entera).
+- **experience.md** (aprobado): "Sensación de uso", Favoritos, y la navegación ("conserva el
+  estado de cada una, incluidos los resultados de comprobación"): la disponibilidad "empieza
+  sin comprobar... libro a libro" deja de existir en la lista. El principio 7 (el estado
+  "no comprobado" como neutro) pierde ese caso.
+- **visual-criteria.md** (aprobado): sección 1 ("Sin comprobar", "Comprobando", "Error al
+  comprobar" de Favoritos; "Ya no está" queda solo en la ficha); sección 5 (icono de actualizar
+  y su indicador circular; nuevo: pie con flecha); sección 7 (orden de foco: cuerpo, corazón;
+  anuncios de las comprobaciones). Sin colores nuevos.
+- **ficha.md** (aprobado): **sin cambios obligatorios.** La ficha pasa a ser el único lugar para
+  comprobar la disponibilidad y para descubrir "Ya no está en el catálogo" (estado 9, ya
+  diseñado), así que se vuelve más importante que no falle; no se toca su diseño.
+- **Spec** (propiedad del usuario, docs/product/spec.md): los bullets de las líneas 23-28
+  cambian: (1) "para cada ejemplar... la signatura y la sala" pasa a una signatura (la
+  primera) y, si se aprueba, un recuento del resto; (2) se elimina "empieza en 'no
+  comprobado' y tiene una acción 'Comprobar disponibilidad'... El resultado se mantiene hasta
+  cerrar la app"; (3) "Si un libro ya no está en el catálogo, se indica" pasa a
+  indicarse en la ficha, no en la lista (el designer no la edita).
+
+### 14.9 Consecuencias para el flujo (para que el architect las valore; no se decide aquí)
+Posible código y diseño técnico que quedaría sobrante o cambiaría, sin asumir que está así
+(los nombres salen de las propias notas de la arquitectura y de esta sección 12; el designer
+no ha leído el código):
+- Comprobación de disponibilidad **por tarjeta** y su caso de uso, con la petición de red
+  asociada, el estado "Comprobando" y `CheckFinished`; los estados `Checking` y `Available`
+  (y el equivalente de "No disponible", "error de red", "error del servicio" y "ya no está")
+  del modelo de la tarjeta.
+- El **refresco de signaturas guardadas al comprobar** (ADR-033 lo prevé al cargar la ficha;
+  habría que ver si también se hace al comprobar desde la tarjeta).
+- El **evento de la pantalla** para refrescar una tarjeta (`FavoritesUIEvent`) y los
+  resultados conservados al cambiar de pestaña, al rotar y al abrir una ficha (ADR-033, 3a).
+- Los **iconos** de actualizar, su indicador de progreso y los de resultado en la tarjeta.
+- **Reordenar** (ui-models.md, 5c.8): "ignorar el icono de actualizar" y la reconciliación
+  con una comprobación en curso; el resultado "viaja con su tarjeta" deja de existir.
+- **Nuevo:** presentar solo el primer ejemplar y el recuento del resto (M); y retirar el
+  agrupado de ejemplares idénticos si se aprueba la regla de 14.3. El recorte es de
+  presentación; lo guardado (todos los ejemplares) no cambia.
+- **Preguntas para el architect** (ver open-questions.md): si la ficha puede dejar el
+  resultado en la tarjeta (solo si el usuario lo pide); si hay que anotar "ya no está" (solo
+  variante C2); si el orden de ejemplares guardado es estable.

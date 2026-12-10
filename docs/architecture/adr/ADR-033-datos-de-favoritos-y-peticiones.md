@@ -1,5 +1,5 @@
 # ADR-033: Favoritos: qué se guarda y cuándo se consulta el OPAC
-- Status: Accepted
+- Status: Accepted (comprobación por elemento y subpunto 3a sustituidos en parte por ADR-040)
 - Date: 2026-12-09
 - Depends on: ADR-001, ADR-003, ADR-005, ADR-007, ADR-011, ADR-030
 

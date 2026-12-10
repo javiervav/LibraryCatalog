@@ -255,7 +255,11 @@ claro (4,66); surfaceDim no se usa en las pantallas aprobadas.
   la barra superior; en la tarjeta de favorito, arriba a la derecha.
 - Icono de actualizar (2026-12-09): botón de icono de 48 dp en onSurfaceVariant (error en el
   reintento); durante la comprobación se sustituye en su hueco por un indicador circular de
-  24 dp.
+  24 dp. Solo en la tarjeta de favorito de un solo bloque de ejemplar.
+- Tarjeta de favorito de varios bloques (2026-12-10): línea de resto "y N ejemplares más"
+  (14 sp, onSurfaceVariant, 20 dp) y pie "Ver disponibilidad en la ficha" con flecha de 20 dp
+  (14 sp, peso medio, onSurfaceVariant). El pie no es un botón: sin área táctil ni foco
+  propios. Sin colores nuevos.
 
 - Tarjeta levantada al reordenar (Favoritos, 2026-12-10): fondo surfaceContainerHigh, escala
   103 % y sombra suave; las demás tarjetas se apartan y queda un hueco con borde discontinuo

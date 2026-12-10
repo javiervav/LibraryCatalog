@@ -398,7 +398,11 @@ graph TD
    navegación con pestañas. Reordenar favoritos (rama `feature/favorites-reorder`,
    apilada sobre `feature/favorites` por decisión del usuario; pasos R1 a R5 de
    `ui-models.md`, sección 7.4; ADR-037 a ADR-039, Accepted el 2026-12-10, sin decisiones
-   pendientes). No añade módulos, paquetes ni dependencias.
+   pendientes). No añade módulos, paquetes ni dependencias. Tarjeta de favorito con varios
+   ejemplares (rama `feature/favorites-copies`, apilada sobre `feature/favorites-reorder`
+   por decisión del usuario; pasos U1 y U2 de `ui-models.md`, sección 7.5; ADR-040,
+   Accepted el 2026-12-10, sin decisiones pendientes): solo `:presentation`, sin
+   módulos, paquetes ni dependencias nuevos.
 2. **Revisión automática de cada paso:** el reviewer revisa los commits del paso. Solo
    los bloqueos vuelven al developer, como máximo dos vueltas. Desviaciones menores y
    sugerencias se acumulan para el usuario.

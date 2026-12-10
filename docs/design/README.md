@@ -33,6 +33,30 @@ reordenado se mantenga aunque cierre la app" y "A y sin deshacer, prepara tú la
 spec" (pulsación larga sin asa ni modo; orden guardado; los nuevos entran arriba; sin
 deshacer; la spec ya está actualizada).
 
+**Favoritos: tarjeta con muchos ejemplares: DESCARTADA (2026-12-10), sustituida por la tarjeta
+híbrida aprobada (párrafo siguiente); solo registro.** Opciones
+A (tope de 3 y "y M ejemplares más", recomendada), B (solo recuento) y C (plegable) en
+[screens/favoritos.md](screens/favoritos.md), sección 13, con mockup
+[mockups/favoritos-ejemplares.html](mockups/favoritos-ejemplares.html). Hasta que el usuario
+decida, sigue vigente la tarjeta B3 aprobada (sección 3, sin tope). Estados posibles de este
+índice: Draft | Approved; "Proposed" marca una propuesta pendiente de decisión sobre un
+diseño ya Approved, que no cambia su estado.
+
+**Favoritos: tarjeta híbrida (un solo bloque de ejemplar como la B3; varios ejemplares distintos
+con una sola signatura y sin comprobar en la tarjeta): Approved (2026-12-10).** Palabras del
+usuario: "Recomendadas las tres, apruebo el diseño" (tras pedir antes: "1. Sólo las de varios
+ejemplares. 2. Una cualquiera, da igual. 3. No"). Aprobado con: la línea "y {M} ejemplares
+más"; "varios" = dos o más bloques distintos tras agrupar los idénticos; aceptadas las
+incoherencias del híbrido (descartar el resultado de comprobación si la tarjeta cambia de
+clase; "Ya no está" en las de varios solo al abrir la ficha). El pie "Ver disponibilidad en la
+ficha" es decisión Minor del designer. Integrada en el cuerpo de
+[screens/favoritos.md](screens/favoritos.md) (secciones 3, 5, 6, 7 y 12; razonamiento en la
+14), en experience.md ("Sensación de uso") y en visual-criteria.md (sección 5); los tres
+siguen Approved. Mockup: [mockups/favoritos-una-signatura.html](mockups/favoritos-una-signatura.html)
+(Approved; favoritos.html sigue mostrando la tarjeta de un solo bloque, vigente). **La sección
+13 (mockup favoritos-ejemplares.html) y la versión «para todas las tarjetas» (sección 15) quedan
+descartadas, solo como registro.** La spec (docs/product/spec.md) la actualiza el usuario.
+
 Precisión del 2026-12-10 (barra de navegación inferior; visual-criteria.md, sección 5, y
 screens/favoritos.md, sección 3): la etiqueta del destino seleccionado usa `onSurface` y la
 del no seleccionado `onSurfaceVariant`, ambas sobre `surfaceContainer`. Es lo que ya hacen

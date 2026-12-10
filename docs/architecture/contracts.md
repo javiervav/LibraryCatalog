@@ -263,6 +263,14 @@ data class ShelfMarkModel(
 
 - `shelfMarks` conserva el orden de `BookDetailModel.copies`. Cómo se muestran varias
   signaturas iguales o ninguna lo decide el designer.
+- **Garantía de orden** (nota del 2026-12-10, sin cambio de firma). Dentro de la app el
+  orden es estable: la columna `position` de `favorite_shelf_marks` guarda el índice en
+  `copies` y la lectura ordena por ella. Solo cambia cuando la ficha o una comprobación
+  reescriben la lista entera. Entre cargas, el orden es el del HTML del OPAC: en Koha
+  18.11 es por biblioteca de origen, `enumchron`, `copynumber` y fecha de alta
+  descendente. Esto está verificado en el código de la comunidad, no en la instancia. Con
+  empates no hay garantía. La tarjeta de varios bloques muestra el primero
+  (`ui-models.md`, 5c.4).
 
 ### `FavoritesRepository`
 
@@ -906,3 +914,7 @@ internal class DefaultCatalogRepository @Inject constructor(
   `mergeOrder`; cambian el KDoc del orden de `observeFavorites` y `observeAll` y la nota
   del esquema (`addedOrder` como clave de posición, sin cambio de esquema). Quitadas las
   marcas Proposed.
+- 2026-12-10: la tarjeta híbrida de Favoritos (diseño aprobado; ADR-040, Accepted el mismo día) no
+  cambia ningún contrato: la clase de la tarjeta y el recuento se calculan en
+  `:presentation`. En la sección 3b se añade la nota sobre la garantía de orden de
+  `shelfMarks`, verificada en el código de `:data` y en el de Koha 18.11.
