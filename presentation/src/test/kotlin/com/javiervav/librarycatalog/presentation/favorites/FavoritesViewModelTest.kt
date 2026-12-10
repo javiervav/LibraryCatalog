@@ -10,6 +10,7 @@ import com.javiervav.librarycatalog.domain.repository.FavoritesRepository
 import com.javiervav.librarycatalog.domain.usecase.CheckFavoriteAvailabilityUseCase
 import com.javiervav.librarycatalog.domain.usecase.ObserveFavoritesUseCase
 import com.javiervav.librarycatalog.domain.usecase.RemoveFavoriteUseCase
+import com.javiervav.librarycatalog.domain.usecase.ReorderFavoritesUseCase
 import com.javiervav.librarycatalog.presentation.MainDispatcherRule
 import com.javiervav.librarycatalog.presentation.common.ErrorUIModel
 import kotlinx.coroutines.CompletableDeferred
@@ -34,6 +35,15 @@ class FavoritesViewModelTest {
 
         override suspend fun removeFavorite(id: BookId) = fake.removeFavorite(id)
 
+        /** When false, a reorder is only recorded and the list does not emit (database not yet updated). */
+        var reorderEmits = true
+        val reorderCalls = mutableListOf<List<BookId>>()
+
+        override suspend fun reorderFavorites(orderedIds: List<BookId>) {
+            reorderCalls += orderedIds
+            if (reorderEmits) fake.reorderFavorites(orderedIds)
+        }
+
         override suspend fun checkAvailability(id: BookId): Outcome<Boolean, CatalogError> {
             checkCalls += id
             val deferred = CompletableDeferred<Outcome<Boolean, CatalogError>>()
@@ -48,6 +58,7 @@ class FavoritesViewModelTest {
         ObserveFavoritesUseCase(repository),
         CheckFavoriteAvailabilityUseCase(repository),
         RemoveFavoriteUseCase(repository),
+        ReorderFavoritesUseCase(repository),
     )
 
     private val one = aFavoriteModel(id = BookId("1"), title = "One")
@@ -66,6 +77,7 @@ class FavoritesViewModelTest {
             ObserveFavoritesUseCase(neverEmits),
             CheckFavoriteAvailabilityUseCase(neverEmits),
             RemoveFavoriteUseCase(neverEmits),
+            ReorderFavoritesUseCase(neverEmits),
         )
 
         assertEquals(FavoritesUIState.Loading, viewModel.state.value)
@@ -220,5 +232,79 @@ class FavoritesViewModelTest {
         repository.fake.favorites.value = listOf(one.copy(title = "One v2"), two)
 
         assertEquals(AvailabilityCheckUIModel.Available, viewModel.checkOf("1"))
+    }
+
+    private fun FavoritesViewModel.ids() =
+        assertIs<FavoritesUIState.Content>(state.value).favorites.map { it.id }
+
+    @Test
+    fun `reorder calls the use case with the ids in order and does not change the state by itself`() {
+        repository.fake.favorites.value = listOf(one, two)
+        val viewModel = viewModel()
+        val before = viewModel.state.value
+        repository.reorderEmits = false
+
+        viewModel.onEvent(FavoritesUIEvent.Reorder(listOf("2", "1")))
+
+        assertEquals(listOf(listOf(BookId("2"), BookId("1"))), repository.reorderCalls)
+        assertEquals(before, viewModel.state.value)
+    }
+
+    @Test
+    fun `state changes when the list emits the new order and the checks follow their id`() {
+        repository.fake.favorites.value = listOf(one, two)
+        val viewModel = viewModel()
+        viewModel.onEvent(FavoritesUIEvent.CheckAvailability("1"))
+        viewModel.onEvent(FavoritesUIEvent.CheckAvailability("2"))
+        repository.pending.getValue(BookId("2")).complete(Outcome.Success(true))
+
+        viewModel.onEvent(FavoritesUIEvent.Reorder(listOf("2", "1")))
+
+        assertEquals(listOf("2", "1"), viewModel.ids())
+        assertEquals(AvailabilityCheckUIModel.Available, viewModel.checkOf("2"))
+        assertEquals(AvailabilityCheckUIModel.Checking, viewModel.checkOf("1"))
+
+        repository.pending.getValue(BookId("1")).complete(Outcome.Success(false))
+        assertEquals(AvailabilityCheckUIModel.Unavailable, viewModel.checkOf("1"))
+        assertEquals(AvailabilityCheckUIModel.Available, viewModel.checkOf("2"))
+    }
+
+    @Test
+    fun `reorder with the same order is ignored`() {
+        repository.fake.favorites.value = listOf(one, two)
+        val viewModel = viewModel()
+
+        viewModel.onEvent(FavoritesUIEvent.Reorder(listOf("1", "2")))
+
+        assertTrue(repository.reorderCalls.isEmpty())
+    }
+
+    @Test
+    fun `reorder is ignored in Loading`() {
+        val neverEmits = FakeFavoritesRepository()
+        val loading = object : FavoritesRepository by neverEmits {
+            override fun observeFavorites() = emptyFlow<List<FavoriteModel>>()
+        }
+        val viewModel = FavoritesViewModel(
+            ObserveFavoritesUseCase(loading),
+            CheckFavoriteAvailabilityUseCase(loading),
+            RemoveFavoriteUseCase(loading),
+            ReorderFavoritesUseCase(loading),
+        )
+
+        viewModel.onEvent(FavoritesUIEvent.Reorder(listOf("2", "1")))
+
+        assertEquals(FavoritesUIState.Loading, viewModel.state.value)
+        assertTrue(neverEmits.reorderCalls.isEmpty())
+    }
+
+    @Test
+    fun `reorder is ignored in Empty`() {
+        val viewModel = viewModel()
+
+        viewModel.onEvent(FavoritesUIEvent.Reorder(listOf("2", "1")))
+
+        assertEquals(FavoritesUIState.Empty, viewModel.state.value)
+        assertTrue(repository.reorderCalls.isEmpty())
     }
 }

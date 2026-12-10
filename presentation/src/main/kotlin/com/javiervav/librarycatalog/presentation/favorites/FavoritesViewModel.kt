@@ -5,9 +5,12 @@ import com.javiervav.librarycatalog.domain.model.BookId
 import com.javiervav.librarycatalog.domain.usecase.CheckFavoriteAvailabilityUseCase
 import com.javiervav.librarycatalog.domain.usecase.ObserveFavoritesUseCase
 import com.javiervav.librarycatalog.domain.usecase.RemoveFavoriteUseCase
+import com.javiervav.librarycatalog.domain.usecase.ReorderFavoritesUseCase
 import com.javiervav.librarycatalog.presentation.mvi.MviViewModel
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import javax.inject.Inject
 
 @HiltViewModel
@@ -15,6 +18,7 @@ class FavoritesViewModel @Inject constructor(
     observeFavorites: ObserveFavoritesUseCase,
     private val checkFavoriteAvailability: CheckFavoriteAvailabilityUseCase,
     private val removeFavorite: RemoveFavoriteUseCase,
+    private val reorderFavorites: ReorderFavoritesUseCase,
 ) : MviViewModel<FavoritesUIState, FavoritesUIEvent, FavoritesMutation>(
     FavoritesUIState.Loading,
     ::reduce,
@@ -31,6 +35,7 @@ class FavoritesViewModel @Inject constructor(
         when (event) {
             is FavoritesUIEvent.CheckAvailability -> checkAvailability(event.id)
             is FavoritesUIEvent.Remove -> remove(event.id)
+            is FavoritesUIEvent.Reorder -> reorder(event.orderedIds)
         }
     }
 
@@ -56,5 +61,13 @@ class FavoritesViewModel @Inject constructor(
         if (!present) return
         // The card disappears when the observed list emits.
         viewModelScope.launch { removeFavorite(BookId(id)) }
+    }
+
+    private fun reorder(orderedIds: List<String>) {
+        val favorites = (state.value as? FavoritesUIState.Content)?.favorites ?: return
+        if (favorites.arrangedBy(orderedIds).map { it.id } == favorites.map { it.id }) return
+        // No mutation: the order changes when the observed list emits (ADR-035).
+        // NonCancellable: leaving the screen right after the drop must not cut the write.
+        viewModelScope.launch { withContext(NonCancellable) { reorderFavorites(orderedIds.map(::BookId)) } }
     }
 }
