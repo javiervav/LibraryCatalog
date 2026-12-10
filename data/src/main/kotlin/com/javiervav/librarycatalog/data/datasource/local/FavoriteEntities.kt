@@ -6,7 +6,11 @@ import androidx.room3.ForeignKey
 import androidx.room3.PrimaryKey
 import androidx.room3.Relation
 
-/** Saved copy of a favorite (ADR-033). [addedOrder] grows on insert and never changes afterwards. */
+/**
+ * Saved copy of a favorite (ADR-033). [addedOrder] is the position key (ADR-037): the higher,
+ * the nearer the top. Insert sets it to MAX + 1 (new on top); reorder rewrites it with n..1.
+ * The name is historical; the schema does not change.
+ */
 @Entity(tableName = "favorites")
 internal data class FavoriteEntity(
     @PrimaryKey val biblionumber: String,

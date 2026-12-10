@@ -10,7 +10,7 @@ import kotlinx.coroutines.flow.Flow
 @Dao
 internal abstract class FavoritesDao {
 
-    /** Most recently added first. */
+    /** Saved order: position key descending (manual order, new favorites on top). */
     @Transaction
     @Query("SELECT * FROM favorites ORDER BY addedOrder DESC")
     abstract fun observeAll(): Flow<List<FavoriteWithShelfMarks>>
@@ -33,6 +33,12 @@ internal abstract class FavoritesDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     abstract suspend fun insertShelfMarks(shelfMarks: List<ShelfMarkEntity>)
 
+    @Query("SELECT biblionumber FROM favorites ORDER BY addedOrder DESC")
+    abstract suspend fun idsInOrder(): List<String>
+
+    @Query("UPDATE favorites SET addedOrder = :position WHERE biblionumber = :biblionumber")
+    abstract suspend fun updatePosition(biblionumber: String, position: Long)
+
     @Query("DELETE FROM favorites WHERE biblionumber = :biblionumber")
     abstract suspend fun delete(biblionumber: String)
 
@@ -54,5 +60,14 @@ internal abstract class FavoritesDao {
         if (!isFavorite(biblionumber)) return
         deleteShelfMarks(biblionumber)
         insertShelfMarks(shelfMarks)
+    }
+
+    /** Rewrites the position key in one transaction; writes nothing if the order does not change. */
+    @Transaction
+    open suspend fun reorder(orderedIds: List<String>) {
+        val current = idsInOrder()
+        val merged = mergeOrder(current, orderedIds)
+        if (merged == current) return
+        merged.forEachIndexed { index, id -> updatePosition(id, (merged.size - index).toLong()) }
     }
 }
