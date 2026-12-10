@@ -30,10 +30,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -57,6 +59,9 @@ import androidx.compose.ui.unit.sp
 import com.javiervav.librarycatalog.presentation.R
 import com.javiervav.librarycatalog.presentation.common.ErrorUIModel
 import com.javiervav.librarycatalog.presentation.search.availableColor
+
+/** Opacity of the icons of the lifted card (design 12.2: the icons are dimmed; mockup: 60 %). */
+private const val LiftedIconAlpha = 0.6f
 
 /** Colour role of the status line; never the only cue (an icon and a text always go with it). */
 private enum class StatusTone { Neutral, Available, Error }
@@ -107,6 +112,11 @@ private fun AvailabilityCheckUIModel.isResult(): Boolean = when (this) {
  * Favorite card B3 (favoritos.md): title and heart, one two-line block per distinct copy, and the
  * availability line. Tapping the card (outside the two buttons) opens the detail. Accessibility
  * order: body, refresh icon, heart.
+ *
+ * Reordering (ui-models.md, 5c.8): [bodyModifier] goes on the body layer, the one with the click,
+ * and carries the long-press drag gesture. [liftProgress] (0 to 1) is how lifted the card is: the
+ * background goes from surfaceContainer to surfaceContainerHigh and the icons are dimmed. Scale,
+ * shadow and offset are applied by the list, outside the card.
  */
 @Composable
 internal fun FavoriteCard(
@@ -116,7 +126,10 @@ internal fun FavoriteCard(
     onRemoveClick: () -> Unit,
     modifier: Modifier = Modifier,
     bodyFocusRequester: FocusRequester? = null,
+    bodyModifier: Modifier = Modifier,
+    liftProgress: Float = 0f,
 ) {
+    val iconAlpha = 1f - (1f - LiftedIconAlpha) * liftProgress
     val check = favorite.check
     val style = check.statusStyle()
     val statusText = stringResource(style.text)
@@ -142,7 +155,13 @@ internal fun FavoriteCard(
         modifier = modifier
             .fillMaxWidth()
             .clip(shape)
-            .background(MaterialTheme.colorScheme.surfaceContainer)
+            .background(
+                lerp(
+                    MaterialTheme.colorScheme.surfaceContainer,
+                    MaterialTheme.colorScheme.surfaceContainerHigh,
+                    liftProgress,
+                ),
+            )
             .semantics { isTraversalGroup = true },
     ) {
         // Body: a layer behind the content, so that the two buttons are separate elements.
@@ -150,6 +169,7 @@ internal fun FavoriteCard(
             modifier = Modifier
                 .matchParentSize()
                 .then(if (bodyFocusRequester != null) Modifier.focusRequester(bodyFocusRequester) else Modifier)
+                .then(bodyModifier)
                 .clickable(onClickLabel = stringResource(R.string.favorites_action_open_detail), onClick = onClick)
                 .semantics {
                     contentDescription = bodyDescription
@@ -174,6 +194,7 @@ internal fun FavoriteCard(
                     onClick = onRemoveClick,
                     modifier = Modifier
                         .size(48.dp)
+                        .alpha(iconAlpha)
                         .semantics { traversalIndex = 2f },
                 ) {
                     Icon(
@@ -194,6 +215,7 @@ internal fun FavoriteCard(
                     style = style,
                     onRemoveClick = onRemoveClick,
                     modifier = Modifier.padding(top = 8.dp, end = 12.dp, bottom = 12.dp),
+                    contentAlpha = iconAlpha,
                 )
             } else {
                 AvailabilityLine(
@@ -201,6 +223,7 @@ internal fun FavoriteCard(
                     style = style,
                     title = favorite.title,
                     onRefreshClick = onRefreshClick,
+                    iconAlpha = iconAlpha,
                 )
             }
         }
@@ -358,6 +381,7 @@ private fun AvailabilityLine(
     style: StatusStyle,
     title: String,
     onRefreshClick: () -> Unit,
+    iconAlpha: Float,
 ) {
     val checking = check == AvailabilityCheckUIModel.Checking
     val description = check.refreshDescription()
@@ -378,6 +402,7 @@ private fun AvailabilityLine(
         Box(
             modifier = Modifier
                 .size(48.dp)
+                .alpha(iconAlpha)
                 .clip(CircleShape)
                 .then(if (checking) Modifier else Modifier.clickable(role = Role.Button, onClick = onRefreshClick))
                 .semantics(mergeDescendants = true) {
@@ -405,6 +430,7 @@ private fun NotInCatalogLine(
     style: StatusStyle,
     onRemoveClick: () -> Unit,
     modifier: Modifier = Modifier,
+    contentAlpha: Float = 1f,
 ) {
     Column(modifier = modifier.fillMaxWidth()) {
         StatusText(style = style, modifier = Modifier.heightIn(min = 24.dp))
@@ -420,6 +446,7 @@ private fun NotInCatalogLine(
                 .padding(top = 4.dp)
                 .offset(x = (-12).dp)
                 .heightIn(min = 48.dp)
+                .alpha(contentAlpha)
                 .semantics { traversalIndex = 1f },
             contentPadding = PaddingValues(horizontal = 12.dp),
         ) {
