@@ -148,6 +148,9 @@ private fun DetailTopBar(
             Text(
                 text = title,
                 modifier = Modifier
+                    // The only weighted child: the heart (unweighted) is measured first and keeps
+                    // its 48 dp whatever the title length.
+                    .weight(1f)
                     .padding(start = 4.dp, end = 16.dp)
                     .clearAndSetSemantics { },
                 style = MaterialTheme.typography.titleMedium,
@@ -155,8 +158,9 @@ private fun DetailTopBar(
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
+        } else {
+            Spacer(Modifier.weight(1f))
         }
-        Spacer(Modifier.weight(1f))
         if (favorite != null) {
             FavoriteHeart(isFavorite = favorite, onClick = { onHeartClick(favorite) })
         }
