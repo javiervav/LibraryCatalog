@@ -17,6 +17,11 @@ resource, its origin, its licence, links and whether it was modified.
 | `presentation/src/main/res/drawable/ic_block.xml` | icon `block`: https://github.com/google/material-design-icons/blob/master/src/content/block/materialicons/24px.svg | Apache 2.0 | Yes: converted from SVG to Android Vector Drawable; geometry unchanged |
 | `presentation/src/main/res/drawable/ic_error.xml` | icon `error`: https://github.com/google/material-design-icons/blob/master/src/alert/error/materialicons/24px.svg | Apache 2.0 | Yes: converted from SVG to Android Vector Drawable; geometry unchanged |
 | `presentation/src/main/res/drawable/ic_arrow_back.xml` | icon `arrow_back`: https://github.com/google/material-design-icons/blob/master/src/navigation/arrow_back/materialicons/24px.svg | Apache 2.0 | Yes: converted from SVG to Android Vector Drawable; geometry unchanged |
+| `presentation/src/main/res/drawable/ic_favorite.xml` | icon `favorite`: https://github.com/google/material-design-icons/blob/master/src/action/favorite/materialicons/24px.svg | Apache 2.0 | Yes: converted from SVG to Android Vector Drawable; geometry unchanged |
+| `presentation/src/main/res/drawable/ic_favorite_border.xml` | icon `favorite_border`: https://github.com/google/material-design-icons/blob/master/src/action/favorite_border/materialicons/24px.svg | Apache 2.0 | Yes: converted from SVG to Android Vector Drawable; geometry unchanged |
+| `presentation/src/main/res/drawable/ic_help_outline.xml` | icon `help_outline`: https://github.com/google/material-design-icons/blob/master/src/action/help_outline/materialicons/24px.svg | Apache 2.0 | Yes: converted from SVG to Android Vector Drawable; geometry unchanged |
+| `presentation/src/main/res/drawable/ic_info.xml` | icon `info`: https://github.com/google/material-design-icons/blob/master/src/action/info/materialicons/24px.svg | Apache 2.0 | Yes: converted from SVG to Android Vector Drawable; geometry unchanged |
+| `presentation/src/main/res/drawable/ic_refresh.xml` | icon `refresh`: https://github.com/google/material-design-icons/blob/master/src/navigation/refresh/materialicons/24px.svg | Apache 2.0 | Yes: converted from SVG to Android Vector Drawable; geometry unchanged |
 
 ## Licence texts
 

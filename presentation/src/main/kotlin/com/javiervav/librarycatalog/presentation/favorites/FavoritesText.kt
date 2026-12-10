@@ -1,0 +1,17 @@
+package com.javiervav.librarycatalog.presentation.favorites
+
+private const val NO_BREAK_SPACE = ' '
+
+/**
+ * Replaces the spaces of a call number with non-breaking spaces (U+00A0) so that a long call
+ * number is never split across lines (design: "sin partir"; ui-models.md, 5c.7). Done when the
+ * text is composed in the UI, not in the UIModel.
+ */
+internal fun String.withNonBreakingSpaces(): String = replace(' ', NO_BREAK_SPACE)
+
+/**
+ * Joins the spoken parts of a card into one sentence list: "Title. Signatura X. Sala Y. State."
+ * Blank parts are skipped. The visible punctuation (colons) is never part of the parts.
+ */
+internal fun spokenDescription(parts: List<String>): String =
+    parts.filter { it.isNotBlank() }.joinToString(separator = ". ", postfix = ".")

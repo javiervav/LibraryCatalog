@@ -63,4 +63,48 @@
     <string name="detail_location_spoken">Sala %1$s</string>
     <string name="detail_summary_collapsed">Contraído</string>
     <string name="detail_summary_expanded">Expandido</string>
+
+    <!-- Favorites screen. Texts fixed by docs/design/screens/favoritos.md, section 5 (Spanish). -->
+    <string name="favorites_title">Favoritos</string>
+    <plurals name="favorites_count">
+        <item quantity="one">%d favorito</item>
+        <item quantity="other">%d favoritos</item>
+    </plurals>
+    <string name="favorites_call_number_label">Signatura:</string>
+    <string name="favorites_location_label">Sala:</string>
+    <plurals name="favorites_copies_suffix">
+        <item quantity="one">· %d ejemplar</item>
+        <item quantity="other">· %d ejemplares</item>
+    </plurals>
+    <string name="favorites_call_number_missing">Signatura no indicada</string>
+    <string name="favorites_location_missing">Sala no indicada</string>
+    <string name="favorites_no_copies">Sin ejemplares en la Biblioteca González Garcés</string>
+    <string name="favorites_status_not_checked">Disponibilidad sin comprobar</string>
+    <string name="favorites_status_checking">Comprobando…</string>
+    <string name="favorites_status_available">Disponible</string>
+    <string name="favorites_status_unavailable">No disponible</string>
+    <string name="favorites_status_error_no_connection">No se pudo comprobar: sin conexión</string>
+    <string name="favorites_status_error_service">No se pudo comprobar: el catálogo no responde</string>
+    <string name="favorites_status_not_in_catalog">Ya no está en el catálogo</string>
+    <string name="favorites_status_not_in_catalog_support">Se puede quitar de favoritos.</string>
+    <string name="favorites_action_remove_text">Quitar de favoritos</string>
+    <string name="favorites_empty_title">Sin favoritos</string>
+    <string name="favorites_empty_text">Los libros se añaden con el corazón de su ficha.</string>
+    <string name="favorites_loading_announcement">Cargando favoritos…</string>
+
+    <!-- Spoken forms (design, "Accesibilidad"): not visible texts. -->
+    <string name="favorites_action_open_detail">Abrir ficha</string>
+    <string name="favorites_action_check">Comprobar disponibilidad, %1$s</string>
+    <string name="favorites_action_recheck">Volver a comprobar disponibilidad, %1$s</string>
+    <string name="favorites_action_retry">Reintentar comprobar disponibilidad, %1$s</string>
+    <string name="favorites_checking_description">Comprobando disponibilidad</string>
+    <string name="favorites_action_remove">Quitar de favoritos, %1$s</string>
+    <string name="favorites_removed_announcement">Quitado de favoritos</string>
+    <string name="favorites_call_number_spoken">Signatura %1$s</string>
+    <string name="favorites_location_spoken">Sala %1$s</string>
+    <plurals name="favorites_copies_spoken">
+        <item quantity="one">%d ejemplar</item>
+        <item quantity="other">%d ejemplares</item>
+    </plurals>
+    <string name="favorites_copy_numbered">Ejemplar %1$d: %2$s</string>
 </resources>

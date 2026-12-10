@@ -1,0 +1,429 @@
+package com.javiervav.librarycatalog.presentation.favorites
+
+import androidx.annotation.DrawableRes
+import androidx.annotation.StringRes
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.res.vectorResource
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.isTraversalGroup
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.traversalIndex
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontStyle
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.javiervav.librarycatalog.presentation.R
+import com.javiervav.librarycatalog.presentation.common.ErrorUIModel
+import com.javiervav.librarycatalog.presentation.search.availableColor
+
+/** Colour role of the status line; never the only cue (an icon and a text always go with it). */
+private enum class StatusTone { Neutral, Available, Error }
+
+private class StatusStyle(
+    @StringRes val text: Int,
+    @DrawableRes val icon: Int?,
+    val tone: StatusTone,
+)
+
+/** Rows 1 to 8 of the design table "Estados de la comprobación de disponibilidad". */
+private fun AvailabilityCheckUIModel.statusStyle(): StatusStyle = when (this) {
+    AvailabilityCheckUIModel.NotChecked ->
+        StatusStyle(R.string.favorites_status_not_checked, R.drawable.ic_help_outline, StatusTone.Neutral)
+    AvailabilityCheckUIModel.Checking ->
+        StatusStyle(R.string.favorites_status_checking, null, StatusTone.Neutral)
+    AvailabilityCheckUIModel.Available ->
+        StatusStyle(R.string.favorites_status_available, R.drawable.ic_check_circle, StatusTone.Available)
+    AvailabilityCheckUIModel.Unavailable ->
+        StatusStyle(R.string.favorites_status_unavailable, R.drawable.ic_block, StatusTone.Neutral)
+    is AvailabilityCheckUIModel.Failed -> when (error) {
+        ErrorUIModel.NoConnection ->
+            StatusStyle(R.string.favorites_status_error_no_connection, R.drawable.ic_error, StatusTone.Error)
+        ErrorUIModel.ServiceUnavailable ->
+            StatusStyle(R.string.favorites_status_error_service, R.drawable.ic_error, StatusTone.Error)
+    }
+    AvailabilityCheckUIModel.NotInCatalog ->
+        StatusStyle(R.string.favorites_status_not_in_catalog, R.drawable.ic_info, StatusTone.Neutral)
+}
+
+/** Description of the refresh icon, which changes with the state (design, "Accesibilidad"). */
+@StringRes
+private fun AvailabilityCheckUIModel.refreshDescription(): Int? = when (this) {
+    AvailabilityCheckUIModel.NotChecked -> R.string.favorites_action_check
+    AvailabilityCheckUIModel.Checking -> null
+    AvailabilityCheckUIModel.Available, AvailabilityCheckUIModel.Unavailable -> R.string.favorites_action_recheck
+    is AvailabilityCheckUIModel.Failed -> R.string.favorites_action_retry
+    AvailabilityCheckUIModel.NotInCatalog -> null
+}
+
+/** A finished check (result or error) whose text is announced when it arrives. */
+private fun AvailabilityCheckUIModel.isResult(): Boolean = when (this) {
+    AvailabilityCheckUIModel.NotChecked, AvailabilityCheckUIModel.Checking -> false
+    else -> true
+}
+
+/**
+ * Favorite card B3 (favoritos.md): title and heart, one two-line block per distinct copy, and the
+ * availability line. Tapping the card (outside the two buttons) opens the detail. Accessibility
+ * order: body, refresh icon, heart.
+ */
+@Composable
+internal fun FavoriteCard(
+    favorite: FavoriteUIModel,
+    onClick: () -> Unit,
+    onRefreshClick: () -> Unit,
+    onRemoveClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    bodyFocusRequester: FocusRequester? = null,
+) {
+    val check = favorite.check
+    val style = check.statusStyle()
+    val statusText = stringResource(style.text)
+    val bodyDescription = spokenDescription(
+        listOf(favorite.title) + copiesSpoken(favorite.shelfMarks) + statusText,
+    )
+    val shape = RoundedCornerShape(16.dp)
+
+    // The result is announced only when a check ends while the card is on screen, not every time
+    // the card is composed again (for example when it scrolls back into view).
+    var lastCheck by remember { mutableStateOf(check) }
+    var announcement by remember { mutableStateOf<String?>(null) }
+    LaunchedEffect(check) {
+        announcement = if (lastCheck == AvailabilityCheckUIModel.Checking && check.isResult()) {
+            statusText
+        } else {
+            null
+        }
+        lastCheck = check
+    }
+
+    Box(
+        modifier = modifier
+            .fillMaxWidth()
+            .clip(shape)
+            .background(MaterialTheme.colorScheme.surfaceContainer)
+            .semantics { isTraversalGroup = true },
+    ) {
+        // Body: a layer behind the content, so that the two buttons are separate elements.
+        Box(
+            modifier = Modifier
+                .matchParentSize()
+                .then(if (bodyFocusRequester != null) Modifier.focusRequester(bodyFocusRequester) else Modifier)
+                .clickable(onClickLabel = stringResource(R.string.favorites_action_open_detail), onClick = onClick)
+                .semantics {
+                    contentDescription = bodyDescription
+                    traversalIndex = 0f
+                },
+        )
+        // Right padding is 4 dp: the 48 dp buttons keep their area and the icons sit 16 dp in.
+        Column(modifier = Modifier.padding(start = 16.dp, top = 4.dp, end = 4.dp, bottom = 4.dp)) {
+            Row(verticalAlignment = Alignment.Top) {
+                Text(
+                    text = favorite.title,
+                    modifier = Modifier
+                        .weight(1f)
+                        .padding(vertical = 12.dp)
+                        .clearAndSetSemantics { },
+                    style = MaterialTheme.typography.titleMedium,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                IconButton(
+                    onClick = onRemoveClick,
+                    modifier = Modifier
+                        .size(48.dp)
+                        .semantics { traversalIndex = 2f },
+                ) {
+                    Icon(
+                        imageVector = ImageVector.vectorResource(R.drawable.ic_favorite),
+                        contentDescription = stringResource(R.string.favorites_action_remove, favorite.title),
+                        tint = MaterialTheme.colorScheme.primary,
+                    )
+                }
+            }
+            ShelfMarks(
+                groups = favorite.shelfMarks,
+                modifier = Modifier
+                    .padding(end = 12.dp)
+                    .clearAndSetSemantics { },
+            )
+            if (check == AvailabilityCheckUIModel.NotInCatalog) {
+                NotInCatalogLine(
+                    style = style,
+                    onRemoveClick = onRemoveClick,
+                    modifier = Modifier.padding(top = 8.dp, end = 12.dp, bottom = 12.dp),
+                )
+            } else {
+                AvailabilityLine(
+                    check = check,
+                    style = style,
+                    title = favorite.title,
+                    onRefreshClick = onRefreshClick,
+                )
+            }
+        }
+        announcement?.let { text ->
+            val mode = if (check is AvailabilityCheckUIModel.Failed) LiveRegionMode.Assertive else LiveRegionMode.Polite
+            // Invisible node that carries the live region (polite; errors assertive).
+            Box(
+                Modifier
+                    .size(1.dp)
+                    .semantics {
+                        liveRegion = mode
+                        contentDescription = text
+                        traversalIndex = 3f
+                    },
+            )
+        }
+    }
+}
+
+/** Spoken form of the copies: "Signatura X. Sala Y." per block; numbered if there are several. */
+@Composable
+private fun copiesSpoken(groups: List<ShelfMarkGroupUIModel>): List<String> {
+    if (groups.isEmpty()) return listOf(stringResource(R.string.favorites_no_copies))
+    return groups.mapIndexed { index, group ->
+        val parts = listOfNotNull(
+            if (group.copies >= 2) pluralStringResource(R.plurals.favorites_copies_spoken, group.copies, group.copies) else null,
+            group.callNumber?.let { stringResource(R.string.favorites_call_number_spoken, it) }
+                ?: stringResource(R.string.favorites_call_number_missing),
+            group.location?.let { stringResource(R.string.favorites_location_spoken, it) }
+                ?: stringResource(R.string.favorites_location_missing),
+        )
+        val text = parts.joinToString(separator = ". ")
+        if (groups.size > 1) stringResource(R.string.favorites_copy_numbered, index + 1, text) else text
+    }
+}
+
+/** One two-line block per distinct copy: 2 dp between the lines, 8 dp between blocks, no dividers. */
+@Composable
+private fun ShelfMarks(groups: List<ShelfMarkGroupUIModel>, modifier: Modifier = Modifier) {
+    if (groups.isEmpty()) {
+        // Not an error: neutral tone (design, "Sin ejemplares").
+        Row(
+            modifier = modifier,
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            Icon(
+                imageVector = ImageVector.vectorResource(R.drawable.ic_block),
+                contentDescription = null,
+                modifier = Modifier.size(20.dp),
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Text(
+                text = stringResource(R.string.favorites_no_copies),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+        return
+    }
+    Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        groups.forEach { group ->
+            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                CallNumberLine(group.callNumber)
+                LocationLine(group.location, group.copies)
+            }
+        }
+    }
+}
+
+/** "Signatura: " at 14 sp and the value at 18 sp, medium weight, without line breaks inside. */
+@Composable
+private fun CallNumberLine(callNumber: String?) {
+    val variant = MaterialTheme.colorScheme.onSurfaceVariant
+    if (callNumber == null) {
+        Text(
+            text = stringResource(R.string.favorites_call_number_missing),
+            fontSize = 14.sp,
+            lineHeight = 24.sp,
+            color = variant,
+            fontStyle = FontStyle.Italic,
+        )
+        return
+    }
+    val label = stringResource(R.string.favorites_call_number_label)
+    val onSurface = MaterialTheme.colorScheme.onSurface
+    Text(
+        text = buildAnnotatedString {
+            withStyle(SpanStyle(fontSize = 14.sp, color = variant)) { append("$label ") }
+            withStyle(SpanStyle(fontSize = 18.sp, fontWeight = FontWeight.Medium, color = onSurface)) {
+                append(callNumber.withNonBreakingSpaces())
+            }
+        },
+        lineHeight = 24.sp,
+    )
+}
+
+/** "Sala: value", plus " · n ejemplares" for identical copies. No parentheses. */
+@Composable
+private fun LocationLine(location: String?, copies: Int) {
+    val variant = MaterialTheme.colorScheme.onSurfaceVariant
+    val onSurface = MaterialTheme.colorScheme.onSurface
+    val label = stringResource(R.string.favorites_location_label)
+    val missing = stringResource(R.string.favorites_location_missing)
+    val suffix = if (copies >= 2) pluralStringResource(R.plurals.favorites_copies_suffix, copies, copies) else null
+    Text(
+        text = buildAnnotatedString {
+            if (location == null) {
+                withStyle(SpanStyle(fontStyle = FontStyle.Italic, color = variant)) { append(missing) }
+            } else {
+                withStyle(SpanStyle(color = variant)) { append("$label ") }
+                withStyle(SpanStyle(color = onSurface)) { append(location) }
+            }
+            if (suffix != null) {
+                withStyle(SpanStyle(color = variant)) { append(" $suffix") }
+            }
+        },
+        fontSize = 14.sp,
+        lineHeight = 20.sp,
+    )
+}
+
+@Composable
+private fun StatusTone.color(): Color = when (this) {
+    StatusTone.Neutral -> MaterialTheme.colorScheme.onSurfaceVariant
+    StatusTone.Available -> availableColor()
+    StatusTone.Error -> MaterialTheme.colorScheme.error
+}
+
+/** Icon (20 dp) + text, in the colour of the tone. Hidden from accessibility: the body reads it. */
+@Composable
+private fun StatusText(style: StatusStyle, modifier: Modifier = Modifier) {
+    val color = style.tone.color()
+    Row(
+        modifier = modifier.clearAndSetSemantics { },
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        style.icon?.let { icon ->
+            Icon(
+                imageVector = ImageVector.vectorResource(icon),
+                contentDescription = null,
+                modifier = Modifier.size(20.dp),
+                tint = color,
+            )
+        }
+        Text(text = stringResource(style.text), style = MaterialTheme.typography.labelLarge, color = color)
+    }
+}
+
+/** State on the left and the 48 dp refresh slot on the right (rows 1 to 6 and 8). */
+@Composable
+private fun AvailabilityLine(
+    check: AvailabilityCheckUIModel,
+    style: StatusStyle,
+    title: String,
+    onRefreshClick: () -> Unit,
+) {
+    val checking = check == AvailabilityCheckUIModel.Checking
+    val description = check.refreshDescription()
+        ?.let { stringResource(it, title) }
+        ?: stringResource(R.string.favorites_checking_description)
+    val tint = if (check is AvailabilityCheckUIModel.Failed) {
+        MaterialTheme.colorScheme.error
+    } else {
+        MaterialTheme.colorScheme.onSurfaceVariant
+    }
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        StatusText(style = style, modifier = Modifier.weight(1f).padding(end = 8.dp))
+        // One element for both the icon and the progress indicator, so that the accessibility
+        // focus stays on it while the check runs and when it ends.
+        Box(
+            modifier = Modifier
+                .size(48.dp)
+                .clip(CircleShape)
+                .then(if (checking) Modifier else Modifier.clickable(role = Role.Button, onClick = onRefreshClick))
+                .semantics(mergeDescendants = true) {
+                    contentDescription = description
+                    traversalIndex = 1f
+                },
+            contentAlignment = Alignment.Center,
+        ) {
+            if (checking) {
+                CircularProgressIndicator(modifier = Modifier.size(24.dp), strokeWidth = 3.dp)
+            } else {
+                Icon(
+                    imageVector = ImageVector.vectorResource(R.drawable.ic_refresh),
+                    contentDescription = null,
+                    tint = tint,
+                )
+            }
+        }
+    }
+}
+
+/** Row 7: no refresh icon; the text button removes the favorite (same as the heart). */
+@Composable
+private fun NotInCatalogLine(
+    style: StatusStyle,
+    onRemoveClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Column(modifier = modifier.fillMaxWidth()) {
+        StatusText(style = style, modifier = Modifier.heightIn(min = 24.dp))
+        Text(
+            text = stringResource(R.string.favorites_status_not_in_catalog_support),
+            modifier = Modifier.padding(top = 2.dp).clearAndSetSemantics { },
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        TextButton(
+            onClick = onRemoveClick,
+            modifier = Modifier
+                .padding(top = 4.dp)
+                .offset(x = (-12).dp)
+                .heightIn(min = 48.dp)
+                .semantics { traversalIndex = 1f },
+            contentPadding = PaddingValues(horizontal = 12.dp),
+        ) {
+            Text(stringResource(R.string.favorites_action_remove_text))
+        }
+    }
+}
