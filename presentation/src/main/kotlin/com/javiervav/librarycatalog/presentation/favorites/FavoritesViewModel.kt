@@ -42,8 +42,10 @@ class FavoritesViewModel @Inject constructor(
     private fun checkAvailability(id: String) {
         val card = (state.value as? FavoritesUIState.Content)
             ?.favorites?.firstOrNull { it.id == id } ?: return
-        if (card.check == AvailabilityCheckUIModel.Checking ||
-            card.check == AvailabilityCheckUIModel.NotInCatalog
+        // A multiple-block card has no check (ADR-040): the UI never sends this, so it is only a guard.
+        val copies = card.copies as? FavoriteCopiesUIModel.SingleBlock ?: return
+        if (copies.check == AvailabilityCheckUIModel.Checking ||
+            copies.check == AvailabilityCheckUIModel.NotInCatalog
         ) {
             return
         }

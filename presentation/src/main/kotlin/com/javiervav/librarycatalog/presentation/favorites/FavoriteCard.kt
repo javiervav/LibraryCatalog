@@ -9,7 +9,9 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
@@ -130,11 +132,17 @@ internal fun FavoriteCard(
     liftProgress: Float = 0f,
 ) {
     val iconAlpha = 1f - (1f - LiftedIconAlpha) * liftProgress
-    val check = favorite.check
-    val style = check.statusStyle()
-    val statusText = stringResource(style.text)
+    // Provisional (U1): a multiple-block card shows only its first block and no availability line.
+    val copies = favorite.copies
+    val groups = when (copies) {
+        is FavoriteCopiesUIModel.SingleBlock -> listOfNotNull(copies.group)
+        is FavoriteCopiesUIModel.MultipleBlocks -> listOf(copies.first)
+    }
+    val check = (copies as? FavoriteCopiesUIModel.SingleBlock)?.check
+    val style = check?.statusStyle()
+    val statusText = style?.let { stringResource(it.text) }
     val bodyDescription = spokenDescription(
-        listOf(favorite.title) + copiesSpoken(favorite.shelfMarks) + statusText,
+        listOf(favorite.title) + copiesSpoken(groups) + listOfNotNull(statusText),
     )
     val shape = RoundedCornerShape(16.dp)
 
@@ -143,7 +151,7 @@ internal fun FavoriteCard(
     var lastCheck by remember { mutableStateOf(check) }
     var announcement by remember { mutableStateOf<String?>(null) }
     LaunchedEffect(check) {
-        announcement = if (lastCheck == AvailabilityCheckUIModel.Checking && check.isResult()) {
+        announcement = if (lastCheck == AvailabilityCheckUIModel.Checking && check?.isResult() == true) {
             statusText
         } else {
             null
@@ -205,12 +213,14 @@ internal fun FavoriteCard(
                 }
             }
             ShelfMarks(
-                groups = favorite.shelfMarks,
+                groups = groups,
                 modifier = Modifier
                     .padding(end = 12.dp)
                     .clearAndSetSemantics { },
             )
-            if (check == AvailabilityCheckUIModel.NotInCatalog) {
+            if (check == null || style == null) {
+                Spacer(Modifier.height(12.dp))
+            } else if (check == AvailabilityCheckUIModel.NotInCatalog) {
                 NotInCatalogLine(
                     style = style,
                     onRemoveClick = onRemoveClick,

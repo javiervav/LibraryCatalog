@@ -6,7 +6,7 @@ import kotlin.test.assertSame
 
 class FavoritesOrderTest {
     private fun card(id: String, check: AvailabilityCheckUIModel = AvailabilityCheckUIModel.NotChecked) =
-        FavoriteUIModel(id = id, title = id, shelfMarks = emptyList(), check = check)
+        aSingleBlockCard(id = id, check = check)
 
     private val cards = listOf(card("1"), card("2"), card("3"))
 

@@ -7,7 +7,11 @@ internal fun reduce(state: FavoritesUIState, mutation: FavoritesMutation): Favor
                 FavoritesUIState.Empty
             } else {
                 val previous = (state as? FavoritesUIState.Content)
-                    ?.favorites.orEmpty().associate { it.id to it.check }
+                    ?.favorites.orEmpty().mapNotNull { card ->
+                        (card.copies as? FavoriteCopiesUIModel.SingleBlock)?.let { card.id to it.check }
+                    }.toMap()
+                // The previous check survives only if the old card was single-block; if the new card is
+                // multiple-block it is not used (ADR-040).
                 FavoritesUIState.Content(
                     mutation.favorites.map {
                         it.toUIModel(check = previous[it.id.value] ?: AvailabilityCheckUIModel.NotChecked)
@@ -18,14 +22,30 @@ internal fun reduce(state: FavoritesUIState, mutation: FavoritesMutation): Favor
         is FavoritesMutation.CheckStarted ->
             state.withCheck(mutation.id.value) { AvailabilityCheckUIModel.Checking }
         is FavoritesMutation.CheckFinished ->
-            state.withCheck(mutation.id.value) { mutation.result.toCheckUIModel() }
+            state.withCheck(
+                id = mutation.id.value,
+                onlyIf = { it == AvailabilityCheckUIModel.Checking },
+            ) { mutation.result.toCheckUIModel() }
     }
 
-/** Replaces the check of the card with [id]; any other state or absent id is returned unchanged. */
+/**
+ * Replaces the check of the single-block card with [id] when [onlyIf] accepts its current check.
+ * Any other state, an absent id or a multiple-block card is returned unchanged (ADR-040).
+ */
 private fun FavoritesUIState.withCheck(
     id: String,
+    onlyIf: (AvailabilityCheckUIModel) -> Boolean = { true },
     newCheck: () -> AvailabilityCheckUIModel,
 ): FavoritesUIState {
-    if (this !is FavoritesUIState.Content || favorites.none { it.id == id }) return this
-    return copy(favorites = favorites.map { if (it.id == id) it.copy(check = newCheck()) else it })
+    if (this !is FavoritesUIState.Content) return this
+    return copy(
+        favorites = favorites.map { card ->
+            val copies = card.copies
+            if (card.id == id && copies is FavoriteCopiesUIModel.SingleBlock && onlyIf(copies.check)) {
+                card.copy(copies = copies.copy(check = newCheck()))
+            } else {
+                card
+            }
+        },
+    )
 }

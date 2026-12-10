@@ -2,14 +2,29 @@ package com.javiervav.librarycatalog.presentation.favorites
 
 import com.javiervav.librarycatalog.presentation.common.ErrorUIModel
 
-/** Card B3: no authors and no year (design, 2026-12-09). */
+/** Card B3 (no authors, no year). Its class depends on the saved copies (design, sections 3 and 14; ADR-040). */
 data class FavoriteUIModel(
     val id: String,
     val title: String,
-    /** Empty means "Sin ejemplares en la Biblioteca…". */
-    val shelfMarks: List<ShelfMarkGroupUIModel>,
-    val check: AvailabilityCheckUIModel,
+    val copies: FavoriteCopiesUIModel,
 )
+
+/** A block = saved copies with the same call number and the same room. */
+sealed interface FavoriteCopiesUIModel {
+    /** One block or no copies: full B3 card with its availability check. */
+    data class SingleBlock(
+        /** Null means "Sin ejemplares en la Biblioteca…". */
+        val group: ShelfMarkGroupUIModel?,
+        val check: AvailabilityCheckUIModel,
+    ) : FavoriteCopiesUIModel
+
+    /** Two or more distinct blocks: first block, "y {moreCopies} ejemplares más" and the footer. No check. */
+    data class MultipleBlocks(
+        val first: ShelfMarkGroupUIModel,
+        /** At least 1: saved copies that are not in [first]. */
+        val moreCopies: Int,
+    ) : FavoriteCopiesUIModel
+}
 
 /** Identical copies (same call number and same room) shown as one two-line block. */
 data class ShelfMarkGroupUIModel(
@@ -21,9 +36,9 @@ data class ShelfMarkGroupUIModel(
     val copies: Int,
 )
 
-/** Design table "Estados de la comprobación de disponibilidad". */
+/** Design table "Estados de la comprobación de disponibilidad". Single-block cards only. */
 sealed interface AvailabilityCheckUIModel {
-    /** Row 1. Initial state of every favorite. */
+    /** Row 1. Initial state of every single-block card. */
     data object NotChecked : AvailabilityCheckUIModel
 
     /** Row 2. The refresh icon becomes a progress indicator; taps are ignored. */
@@ -32,7 +47,7 @@ sealed interface AvailabilityCheckUIModel {
     /** Row 3. */
     data object Available : AvailabilityCheckUIModel
 
-    /** Rows 4 and 8 (row 8 when shelfMarks is empty; no state of its own). */
+    /** Rows 4 and 8 (row 8 when SingleBlock.group is null; no state of its own). */
     data object Unavailable : AvailabilityCheckUIModel
 
     /** Rows 5 and 6. */

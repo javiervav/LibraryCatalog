@@ -8,6 +8,7 @@ import com.javiervav.librarycatalog.domain.model.aFavoriteModel
 import com.javiervav.librarycatalog.presentation.common.ErrorUIModel
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertIs
 
 class FavoritesUIMapperTest {
     @Test
@@ -21,7 +22,7 @@ class FavoritesUIMapperTest {
         ).toUIModel(AvailabilityCheckUIModel.Checking)
 
         assertEquals(
-            FavoriteUIModel("42", "T", emptyList(), AvailabilityCheckUIModel.Checking),
+            aSingleBlockCard("42", "T", AvailabilityCheckUIModel.Checking),
             ui,
         )
     }
@@ -114,6 +115,99 @@ class FavoritesUIMapperTest {
         assertEquals(
             AvailabilityCheckUIModel.Failed(ErrorUIModel.ServiceUnavailable),
             Outcome.Failure(CatalogError.Source).toCheckUIModel(),
+        )
+    }
+
+    private val a = ShelfMarkModel("N AUT", "Sala préstamo")
+    private val b = ShelfMarkModel("N BBB", "Sala adultos")
+    private val c = ShelfMarkModel("N CCC", "Depósito")
+    private val groupA1 = ShelfMarkGroupUIModel("N AUT", "Sala préstamo", 1)
+    private val check = AvailabilityCheckUIModel.NotChecked
+
+    private fun classOf(vararg marks: ShelfMarkModel) = marks.toList().toCopiesUIModel(check)
+
+    @Test
+    fun `no copies give SingleBlock without group and keep the check`() {
+        assertEquals(FavoriteCopiesUIModel.SingleBlock(null, check), classOf())
+    }
+
+    @Test
+    fun `one copy gives SingleBlock with one copy`() {
+        assertEquals(FavoriteCopiesUIModel.SingleBlock(groupA1, check), classOf(a))
+    }
+
+    @Test
+    fun `identical copies give SingleBlock with their count`() {
+        assertEquals(
+            FavoriteCopiesUIModel.SingleBlock(groupA1.copy(copies = 3), check),
+            classOf(a, a, a),
+        )
+    }
+
+    @Test
+    fun `two different blocks give MultipleBlocks with one more copy`() {
+        assertEquals(FavoriteCopiesUIModel.MultipleBlocks(groupA1, 1), classOf(a, b))
+    }
+
+    @Test
+    fun `first block is grouped and counts only the others as more`() {
+        assertEquals(FavoriteCopiesUIModel.MultipleBlocks(groupA1.copy(copies = 2), 1), classOf(a, a, b))
+    }
+
+    @Test
+    fun `first block groups non consecutive copies`() {
+        assertEquals(FavoriteCopiesUIModel.MultipleBlocks(groupA1.copy(copies = 2), 1), classOf(a, b, a))
+    }
+
+    @Test
+    fun `first block is the one of the first saved copy`() {
+        assertEquals(
+            FavoriteCopiesUIModel.MultipleBlocks(ShelfMarkGroupUIModel("N BBB", "Sala adultos", 1), 2),
+            classOf(b, a, a),
+        )
+    }
+
+    @Test
+    fun `three different blocks give two more`() {
+        assertEquals(FavoriteCopiesUIModel.MultipleBlocks(groupA1, 2), classOf(a, b, c))
+    }
+
+    @Test
+    fun `38 distinct copies give 37 more`() {
+        val marks = (1..38).map { ShelfMarkModel("SIG $it", "Sala") }
+        assertEquals(
+            FavoriteCopiesUIModel.MultipleBlocks(ShelfMarkGroupUIModel("SIG 1", "Sala", 1), 37),
+            marks.toCopiesUIModel(check),
+        )
+    }
+
+    @Test
+    fun `first block with null call number and room is shown as it is`() {
+        assertEquals(
+            FavoriteCopiesUIModel.MultipleBlocks(ShelfMarkGroupUIModel(null, null, 1), 1),
+            classOf(ShelfMarkModel(null, null), a),
+        )
+    }
+
+    @Test
+    fun `same call number in different rooms are two blocks`() {
+        assertEquals(
+            FavoriteCopiesUIModel.MultipleBlocks(ShelfMarkGroupUIModel("N RUSH qui", "Sala préstamo", 1), 1),
+            classOf(ShelfMarkModel("N RUSH qui", "Sala préstamo"), ShelfMarkModel("N RUSH qui", "Depósito")),
+        )
+    }
+
+    @Test
+    fun `the check is ignored in MultipleBlocks and kept in SingleBlock`() {
+        val multiple = aFavoriteModel(shelfMarks = listOf(a, b))
+        assertEquals(
+            multiple.toUIModel(AvailabilityCheckUIModel.NotChecked),
+            multiple.toUIModel(AvailabilityCheckUIModel.Available),
+        )
+        assertIs<FavoriteCopiesUIModel.MultipleBlocks>(multiple.toUIModel(AvailabilityCheckUIModel.Checking).copies)
+        assertEquals(
+            FavoriteCopiesUIModel.SingleBlock(groupA1, AvailabilityCheckUIModel.Available),
+            aFavoriteModel(shelfMarks = listOf(a)).toUIModel(AvailabilityCheckUIModel.Available).copies,
         )
     }
 }

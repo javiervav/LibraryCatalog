@@ -4,6 +4,7 @@ import com.javiervav.librarycatalog.domain.common.Outcome
 import com.javiervav.librarycatalog.domain.error.CatalogError
 import com.javiervav.librarycatalog.domain.model.BookId
 import com.javiervav.librarycatalog.domain.model.FavoriteModel
+import com.javiervav.librarycatalog.domain.model.ShelfMarkModel
 import com.javiervav.librarycatalog.domain.model.aFavoriteModel
 import com.javiervav.librarycatalog.domain.repository.FakeFavoritesRepository
 import com.javiervav.librarycatalog.domain.repository.FavoritesRepository
@@ -110,6 +111,26 @@ class FavoritesViewModelTest {
 
         repository.pending.getValue(BookId("1")).complete(Outcome.Success(true))
         assertEquals(AvailabilityCheckUIModel.Available, viewModel.checkOf("1"))
+    }
+
+    @Test
+    fun `check on a multiple-block card does not call the use case`() {
+        repository.fake.favorites.value = listOf(
+            aFavoriteModel(
+                id = BookId("1"),
+                shelfMarks = listOf(ShelfMarkModel("A", "Sala 1"), ShelfMarkModel("B", "Sala 2")),
+            ),
+        )
+        val viewModel = viewModel()
+        val before = viewModel.state.value
+        assertIs<FavoriteCopiesUIModel.MultipleBlocks>(
+            assertIs<FavoritesUIState.Content>(before).favorites.single().copies,
+        )
+
+        viewModel.onEvent(FavoritesUIEvent.CheckAvailability("1"))
+
+        assertTrue(repository.checkCalls.isEmpty())
+        assertEquals(before, viewModel.state.value)
     }
 
     @Test

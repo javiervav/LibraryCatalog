@@ -8,7 +8,7 @@ import kotlin.test.assertTrue
 
 class FavoritesReorderStateTest {
     private fun card(id: String) =
-        FavoriteUIModel(id = id, title = id, shelfMarks = emptyList(), check = AvailabilityCheckUIModel.NotChecked)
+        aSingleBlockCard(id)
 
     private val order = listOf("a", "b", "c")
     private val cards = order.map(::card)

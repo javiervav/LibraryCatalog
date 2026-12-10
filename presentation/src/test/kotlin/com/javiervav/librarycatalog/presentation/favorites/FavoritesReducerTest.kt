@@ -3,9 +3,11 @@ package com.javiervav.librarycatalog.presentation.favorites
 import com.javiervav.librarycatalog.domain.common.Outcome
 import com.javiervav.librarycatalog.domain.error.CatalogError
 import com.javiervav.librarycatalog.domain.model.BookId
+import com.javiervav.librarycatalog.domain.model.ShelfMarkModel
 import com.javiervav.librarycatalog.domain.model.aFavoriteModel
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertIs
 
 class FavoritesReducerTest {
     private val one = aFavoriteModel(id = BookId("1"), title = "One")
@@ -149,5 +151,129 @@ class FavoritesReducerTest {
                 reduce(it, FavoritesMutation.CheckFinished(BookId("1"), Outcome.Success(true))),
             )
         }
+    }
+
+    private val markA = ShelfMarkModel("N AUT", "Sala préstamo")
+    private val markB = ShelfMarkModel("N BBB", "Sala adultos")
+    private val markC = ShelfMarkModel("N CCC", "Depósito")
+
+    private fun book(vararg marks: ShelfMarkModel) = aFavoriteModel(id = BookId("1"), shelfMarks = marks.toList())
+
+    private fun load(state: FavoritesUIState, vararg marks: ShelfMarkModel) =
+        reduce(state, FavoritesMutation.FavoritesLoaded(listOf(book(*marks))))
+
+    private fun FavoritesUIState.card() = assertIs<FavoritesUIState.Content>(this).favorites.single()
+
+    private fun FavoritesUIState.checkOfCard() = card().check
+
+    private fun loadedWithCheck(check: AvailabilityCheckUIModel, vararg marks: ShelfMarkModel): FavoritesUIState {
+        val loaded = load(FavoritesUIState.Loading, *marks)
+        return when (check) {
+            AvailabilityCheckUIModel.Checking -> reduce(loaded, FavoritesMutation.CheckStarted(BookId("1")))
+            else -> loaded
+        }
+    }
+
+    @Test
+    fun `one block to one block keeps the check, also Checking`() {
+        val checking = loadedWithCheck(AvailabilityCheckUIModel.Checking, markA)
+
+        val after = load(checking, markB)
+
+        assertEquals(AvailabilityCheckUIModel.Checking, after.checkOfCard())
+        assertEquals(
+            FavoriteCopiesUIModel.SingleBlock(
+                ShelfMarkGroupUIModel("N BBB", "Sala adultos", 1),
+                AvailabilityCheckUIModel.Checking,
+            ),
+            after.card().copies,
+        )
+    }
+
+    @Test
+    fun `one block to several drops the check`() {
+        val checked = reduce(
+            reduce(load(FavoritesUIState.Loading, markA), FavoritesMutation.CheckStarted(BookId("1"))),
+            FavoritesMutation.CheckFinished(BookId("1"), Outcome.Success(true)),
+        )
+
+        val after = load(checked, markA, markB)
+
+        assertEquals(
+            FavoriteCopiesUIModel.MultipleBlocks(ShelfMarkGroupUIModel("N AUT", "Sala préstamo", 1), 1),
+            after.card().copies,
+        )
+    }
+
+    @Test
+    fun `several blocks to one block gives NotChecked`() {
+        val multiple = load(FavoritesUIState.Loading, markA, markB)
+
+        assertEquals(AvailabilityCheckUIModel.NotChecked, load(multiple, markA).checkOfCard())
+    }
+
+    @Test
+    fun `several blocks to several blocks stays MultipleBlocks`() {
+        val multiple = load(FavoritesUIState.Loading, markA, markB)
+
+        assertEquals(
+            FavoriteCopiesUIModel.MultipleBlocks(ShelfMarkGroupUIModel("N AUT", "Sala préstamo", 1), 2),
+            load(multiple, markA, markB, markC).card().copies,
+        )
+    }
+
+    @Test
+    fun `CheckStarted and CheckFinished on MultipleBlocks change nothing`() {
+        val multiple = load(FavoritesUIState.Loading, markA, markB)
+
+        assertEquals(multiple, reduce(multiple, FavoritesMutation.CheckStarted(BookId("1"))))
+        assertEquals(
+            multiple,
+            reduce(multiple, FavoritesMutation.CheckFinished(BookId("1"), Outcome.Success(true))),
+        )
+    }
+
+    @Test
+    fun `CheckFinished on a NotChecked card changes nothing after a round trip through several blocks`() {
+        val started = reduce(load(FavoritesUIState.Loading, markA), FavoritesMutation.CheckStarted(BookId("1")))
+        val toMultiple = load(started, markA, markB)
+        val backToOne = load(toMultiple, markA)
+
+        val after = reduce(backToOne, FavoritesMutation.CheckFinished(BookId("1"), Outcome.Success(true)))
+
+        assertEquals(AvailabilityCheckUIModel.NotChecked, after.checkOfCard())
+    }
+
+    @Test
+    fun `a check that finds more blocks, emission first, ends in MultipleBlocks without result`() {
+        val checking = reduce(load(FavoritesUIState.Loading, markA), FavoritesMutation.CheckStarted(BookId("1")))
+
+        val emitted = load(checking, markA, markB)
+        val finished = reduce(emitted, FavoritesMutation.CheckFinished(BookId("1"), Outcome.Success(true)))
+
+        assertIs<FavoriteCopiesUIModel.MultipleBlocks>(emitted.card().copies)
+        assertEquals(emitted, finished)
+    }
+
+    @Test
+    fun `a check that finds more blocks, result first, ends in MultipleBlocks without result`() {
+        val checking = reduce(load(FavoritesUIState.Loading, markA), FavoritesMutation.CheckStarted(BookId("1")))
+
+        val finished = reduce(checking, FavoritesMutation.CheckFinished(BookId("1"), Outcome.Success(true)))
+        assertEquals(AvailabilityCheckUIModel.Available, finished.checkOfCard())
+
+        val emitted = load(finished, markA, markB)
+        assertIs<FavoriteCopiesUIModel.MultipleBlocks>(emitted.card().copies)
+        assertEquals(load(FavoritesUIState.Loading, markA, markB), emitted)
+    }
+
+    @Test
+    fun `CheckFinished on a card that is not Checking changes nothing`() {
+        val state = content("1" to AvailabilityCheckUIModel.Available)
+
+        assertEquals(
+            state,
+            reduce(state, FavoritesMutation.CheckFinished(BookId("1"), Outcome.Success(false))),
+        )
     }
 }
