@@ -19,6 +19,7 @@ import kotlin.coroutines.cancellation.CancellationException
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
+import kotlin.test.assertSame
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
 
@@ -169,5 +170,42 @@ class DefaultFavoritesRepositoryTest {
         remote.detail = { throw CancellationException("cancelled") }
 
         assertFailsWith<CancellationException> { repository.checkAvailability(BookId("9")) }
+    }
+
+    private suspend fun addBooks(vararg ids: String) {
+        // Each insert goes on top, so the observed order is the reverse of the insertion order.
+        ids.forEach { repository.addFavorite(book.copy(id = BookId(it))) }
+    }
+
+    private suspend fun observedIds() = repository.observeFavorites().first().map { it.id.value }
+
+    @Test
+    fun `reorder forwards the ids as strings in order and the observed list follows`() = runTest {
+        addBooks("1", "2", "3")
+        assertEquals(listOf("3", "2", "1"), observedIds())
+
+        repository.reorderFavorites(listOf(BookId("1"), BookId("3"), BookId("2")))
+
+        assertEquals(listOf("1", "3", "2"), observedIds())
+    }
+
+    @Test
+    fun `reorder ignores unknown ids and keeps saved ids missing from the request on top`() = runTest {
+        addBooks("1", "2", "3", "4")
+
+        repository.reorderFavorites(listOf(BookId("1"), BookId("99"), BookId("3")))
+
+        // 4 and 2 were missing: on top in their current order.
+        assertEquals(listOf("4", "2", "1", "3"), observedIds())
+    }
+
+    @Test
+    fun `reorder with the same order does not write`() = runTest {
+        addBooks("1", "2")
+        val before = local.stored
+
+        repository.reorderFavorites(listOf(BookId("2"), BookId("1")))
+
+        assertSame(before, local.stored)
     }
 }

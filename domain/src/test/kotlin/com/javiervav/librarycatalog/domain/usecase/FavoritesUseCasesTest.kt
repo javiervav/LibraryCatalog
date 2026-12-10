@@ -83,4 +83,27 @@ class FavoritesUseCasesTest {
             assertEquals(Outcome.Failure(error), useCase(BookId("1")))
         }
     }
+
+    @Test
+    fun `ReorderFavorites forwards the ids in order and records the call`() = runTest {
+        val ids = listOf(BookId("3"), BookId("1"), BookId("2"))
+
+        ReorderFavoritesUseCase(repository)(ids)
+
+        assertEquals(listOf(ids), repository.reorderCalls)
+    }
+
+    @Test
+    fun `fake reorder applies the rule with missing on top and unknown ignored and repeated counted once`() = runTest {
+        val a = aFavoriteModel(id = BookId("a"))
+        val b = aFavoriteModel(id = BookId("b"))
+        val c = aFavoriteModel(id = BookId("c"))
+        val d = aFavoriteModel(id = BookId("d"))
+        repository.favorites.value = listOf(a, b, c, d)
+
+        // a and c are missing: they stay on top in their current order.
+        repository.reorderFavorites(listOf(BookId("d"), BookId("zz"), BookId("b"), BookId("d")))
+
+        assertEquals(listOf(a, c, d, b), repository.favorites.value)
+    }
 }

@@ -36,6 +36,10 @@ internal class DefaultFavoritesRepository @Inject constructor(
         local.delete(id.value)
     }
 
+    override suspend fun reorderFavorites(orderedIds: List<BookId>) {
+        local.reorder(orderedIds.map { it.value })
+    }
+
     override suspend fun checkAvailability(id: BookId): Outcome<Boolean, CatalogError> =
         outcomeOf {
             val detail = remote.getBookDetail(id.value)

@@ -8,7 +8,7 @@ import com.javiervav.librarycatalog.domain.model.FavoriteModel
 import kotlinx.coroutines.flow.Flow
 
 interface FavoritesRepository {
-    /** Emits the full list again on every change. Most recently added first. */
+    /** Emits the full list again on every change. Saved order: manual order, new favorites on top. */
     fun observeFavorites(): Flow<List<FavoriteModel>>
 
     fun observeIsFavorite(id: BookId): Flow<Boolean>
@@ -27,4 +27,12 @@ interface FavoritesRepository {
      * Failure: Network, Source or NotFound; the stored copy does not change.
      */
     suspend fun checkAvailability(id: BookId): Outcome<Boolean, CatalogError>
+
+    /**
+     * Saves the manual order (ADR-037). [orderedIds] is the full list as shown, top first.
+     * Ids that are not saved are ignored. Saved favorites missing from [orderedIds]
+     * (added meanwhile) stay on top, in their current order. One transaction; no request.
+     * If the resulting order equals the stored one, nothing is written.
+     */
+    suspend fun reorderFavorites(orderedIds: List<BookId>)
 }
