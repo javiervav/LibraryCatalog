@@ -20,12 +20,18 @@ Incluido:
   - Se añade o quita un libro desde su ficha. También se quita desde la pestaña Favoritos.
     En la lista de resultados no hay icono de favorito.
   - La pantalla principal alterna entre Búsqueda y Favoritos.
-  - Cada favorito muestra el título y, para cada ejemplar de la Biblioteca González
-    Garcés, la signatura y la sala. El autor y el año se ven en la ficha.
-  - La disponibilidad no se comprueba al abrir la pestaña. Cada favorito empieza en
-    "no comprobado" y tiene una acción "Comprobar disponibilidad" que consulta solo ese
-    libro y muestra si está disponible o no. El resultado se mantiene hasta cerrar la app.
-  - Si un libro ya no está en el catálogo, se indica; el favorito no se borra solo.
+  - Cada favorito muestra el título y la signatura y la sala de sus ejemplares en la
+    Biblioteca González Garcés. Si tiene varios ejemplares distintos, solo se muestra la
+    primera signatura con su sala y cuántos ejemplares más hay. El autor y el año se ven
+    en la ficha.
+  - La disponibilidad no se comprueba al abrir la pestaña. En los favoritos con un solo
+    ejemplar (o varios iguales) empieza en "no comprobado" y tiene una acción "Comprobar
+    disponibilidad" que consulta solo ese libro y muestra si está disponible o no. El
+    resultado se mantiene hasta cerrar la app. En los favoritos con varios ejemplares
+    distintos no hay esa acción: la tarjeta lleva a la ficha, donde se ve la disponibilidad
+    de cada ejemplar.
+  - Si un libro ya no está en el catálogo, se indica al comprobarlo (favoritos con un solo
+    ejemplar) o al abrir su ficha; el favorito no se borra solo.
   - Se pueden reordenar los favoritos: con una pulsación larga sobre uno y arrastrándolo
     arriba o abajo. El orden se guarda y se mantiene al cerrar la app. Los favoritos
     nuevos se añaden arriba. No hay acción de deshacer el reordenado.
