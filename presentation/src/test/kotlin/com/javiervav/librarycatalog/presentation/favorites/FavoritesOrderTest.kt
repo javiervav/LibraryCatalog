@@ -2,6 +2,7 @@ package com.javiervav.librarycatalog.presentation.favorites
 
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertIs
 import kotlin.test.assertSame
 
 class FavoritesOrderTest {
@@ -56,5 +57,24 @@ class FavoritesOrderTest {
         assertEquals(AvailabilityCheckUIModel.Checking, arranged[1].check)
         assertEquals(AvailabilityCheckUIModel.Available, arranged[2].check)
         assertSame(checked[0], arranged[2])
+    }
+
+    @Test
+    fun `a multiple-block card keeps its identity and its data when arranged`() {
+        val multiple = FavoriteUIModel(
+            id = "m",
+            title = "Mortadelo",
+            copies = FavoriteCopiesUIModel.MultipleBlocks(
+                first = ShelfMarkGroupUIModel(callNumber = "COM IBA mor 29", location = "Infantil", copies = 2),
+                moreCopies = 37,
+            ),
+        )
+        val mixed = listOf(card("1"), multiple, card("3"))
+
+        val arranged = mixed.arrangedBy(listOf("3", "m", "1"))
+
+        assertEquals(listOf("3", "m", "1"), arranged.ids())
+        assertSame(multiple, arranged[1])
+        assertEquals(37, assertIs<FavoriteCopiesUIModel.MultipleBlocks>(arranged[1].copies).moreCopies)
     }
 }

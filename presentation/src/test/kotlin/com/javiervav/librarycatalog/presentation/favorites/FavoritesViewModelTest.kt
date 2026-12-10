@@ -255,6 +255,27 @@ class FavoritesViewModelTest {
         assertEquals(AvailabilityCheckUIModel.Available, viewModel.checkOf("1"))
     }
 
+    @Test
+    fun `a check in flight when the card becomes multiple-block is ignored when it finishes`() {
+        repository.fake.favorites.value = listOf(one)
+        val viewModel = viewModel()
+        viewModel.onEvent(FavoritesUIEvent.CheckAvailability("1"))
+        assertEquals(AvailabilityCheckUIModel.Checking, viewModel.checkOf("1"))
+
+        repository.fake.favorites.value = listOf(
+            one.copy(shelfMarks = listOf(ShelfMarkModel("A", "Sala 1"), ShelfMarkModel("B", "Sala 2"))),
+        )
+        val afterEmission = viewModel.state.value
+        assertIs<FavoriteCopiesUIModel.MultipleBlocks>(
+            assertIs<FavoritesUIState.Content>(afterEmission).favorites.single().copies,
+        )
+
+        repository.pending.getValue(BookId("1")).complete(Outcome.Success(true))
+
+        assertEquals(afterEmission, viewModel.state.value)
+        assertEquals(listOf(BookId("1")), repository.checkCalls)
+    }
+
     private fun FavoritesViewModel.ids() =
         assertIs<FavoritesUIState.Content>(state.value).favorites.map { it.id }
 

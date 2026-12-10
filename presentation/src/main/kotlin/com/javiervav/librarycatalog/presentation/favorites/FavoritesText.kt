@@ -15,3 +15,12 @@ internal fun String.withNonBreakingSpaces(): String = replace(' ', NO_BREAK_SPAC
  */
 internal fun spokenDescription(parts: List<String>): String =
     parts.filter { it.isNotBlank() }.joinToString(separator = ". ", postfix = ".")
+
+/** Opacity of the lifted card's buttons (design 12.2: dimmed; mockup: 60 %). */
+internal const val LiftedIconAlpha = 0.6f
+
+/**
+ * Opacity of a button of the card for a [liftProgress] from 0 (resting) to 1 (lifted). Only the
+ * buttons are dimmed; the rest line and the footer of a multiple-block card are body (ADR-040).
+ */
+internal fun buttonAlpha(liftProgress: Float): Float = 1f - (1f - LiftedIconAlpha) * liftProgress

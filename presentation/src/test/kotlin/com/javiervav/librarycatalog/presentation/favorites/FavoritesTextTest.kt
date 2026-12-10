@@ -33,4 +33,27 @@ class FavoritesTextTest {
     fun `spoken description skips blank parts`() {
         assertEquals("A. B.", spokenDescription(listOf("A", " ", "", "B")))
     }
+
+    @Test
+    fun `spoken description of a multiple-block card follows the design`() {
+        assertEquals(
+            "Mortadelo. Signatura COM IBA mor 29. Sala Infantil e Xuvenil. Y 37 ejemplares más. " +
+                "Ver disponibilidad en la ficha.",
+            spokenDescription(
+                listOf(
+                    "Mortadelo",
+                    "Signatura COM IBA mor 29. Sala Infantil e Xuvenil",
+                    "Y 37 ejemplares más",
+                    "Ver disponibilidad en la ficha",
+                ),
+            ),
+        )
+    }
+
+    @Test
+    fun `buttons are fully opaque at rest and dimmed to 60 percent when lifted`() {
+        assertEquals(1f, buttonAlpha(0f))
+        assertEquals(LiftedIconAlpha, buttonAlpha(1f), 1e-6f)
+        assertEquals(0.8f, buttonAlpha(0.5f), 1e-6f)
+    }
 }

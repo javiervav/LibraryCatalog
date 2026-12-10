@@ -62,9 +62,6 @@ import com.javiervav.librarycatalog.presentation.R
 import com.javiervav.librarycatalog.presentation.common.ErrorUIModel
 import com.javiervav.librarycatalog.presentation.search.availableColor
 
-/** Opacity of the icons of the lifted card (design 12.2: the icons are dimmed; mockup: 60 %). */
-private const val LiftedIconAlpha = 0.6f
-
 /** Colour role of the status line; never the only cue (an icon and a text always go with it). */
 private enum class StatusTone { Neutral, Available, Error }
 
@@ -131,19 +128,26 @@ internal fun FavoriteCard(
     bodyModifier: Modifier = Modifier,
     liftProgress: Float = 0f,
 ) {
-    val iconAlpha = 1f - (1f - LiftedIconAlpha) * liftProgress
-    // Provisional (U1): a multiple-block card shows only its first block and no availability line.
+    val iconAlpha = buttonAlpha(liftProgress)
     val copies = favorite.copies
     val groups = when (copies) {
         is FavoriteCopiesUIModel.SingleBlock -> listOfNotNull(copies.group)
         is FavoriteCopiesUIModel.MultipleBlocks -> listOf(copies.first)
     }
+    // Only a single-block card has a check, a status line and a refresh icon (ADR-040).
     val check = (copies as? FavoriteCopiesUIModel.SingleBlock)?.check
     val style = check?.statusStyle()
     val statusText = style?.let { stringResource(it.text) }
-    val bodyDescription = spokenDescription(
-        listOf(favorite.title) + copiesSpoken(groups) + listOfNotNull(statusText),
-    )
+    val copiesSpoken = copiesSpoken(groups)
+    val bodyDescription = when (copies) {
+        is FavoriteCopiesUIModel.SingleBlock ->
+            spokenDescription(listOf(favorite.title) + copiesSpoken + listOfNotNull(statusText))
+        is FavoriteCopiesUIModel.MultipleBlocks -> spokenDescription(
+            listOf(favorite.title) + copiesSpoken +
+                pluralStringResource(R.plurals.favorites_more_copies_spoken, copies.moreCopies, copies.moreCopies) +
+                stringResource(R.string.favorites_see_availability_in_detail),
+        )
+    }
     val shape = RoundedCornerShape(16.dp)
 
     // The result is announced only when a check ends while the card is on screen, not every time
@@ -218,23 +222,29 @@ internal fun FavoriteCard(
                     .padding(end = 12.dp)
                     .clearAndSetSemantics { },
             )
-            if (check == null || style == null) {
-                Spacer(Modifier.height(12.dp))
-            } else if (check == AvailabilityCheckUIModel.NotInCatalog) {
-                NotInCatalogLine(
-                    style = style,
-                    onRemoveClick = onRemoveClick,
-                    modifier = Modifier.padding(top = 8.dp, end = 12.dp, bottom = 12.dp),
-                    contentAlpha = iconAlpha,
+            when (copies) {
+                is FavoriteCopiesUIModel.MultipleBlocks -> MoreCopiesAndFooter(
+                    moreCopies = copies.moreCopies,
+                    modifier = Modifier.padding(end = 12.dp, bottom = 12.dp),
                 )
-            } else {
-                AvailabilityLine(
-                    check = check,
-                    style = style,
-                    title = favorite.title,
-                    onRefreshClick = onRefreshClick,
-                    iconAlpha = iconAlpha,
-                )
+                is FavoriteCopiesUIModel.SingleBlock -> if (check == null || style == null) {
+                    Spacer(Modifier.height(12.dp))
+                } else if (check == AvailabilityCheckUIModel.NotInCatalog) {
+                    NotInCatalogLine(
+                        style = style,
+                        onRemoveClick = onRemoveClick,
+                        modifier = Modifier.padding(top = 8.dp, end = 12.dp, bottom = 12.dp),
+                        contentAlpha = iconAlpha,
+                    )
+                } else {
+                    AvailabilityLine(
+                        check = check,
+                        style = style,
+                        title = favorite.title,
+                        onRefreshClick = onRefreshClick,
+                        iconAlpha = iconAlpha,
+                    )
+                }
             }
         }
         announcement?.let { text ->
@@ -253,11 +263,11 @@ internal fun FavoriteCard(
     }
 }
 
-/** Spoken form of the copies: "Signatura X. Sala Y." per block; numbered if there are several. */
+/** Spoken form of the copies: "Signatura X. Sala Y." of the block shown, or "no copies". */
 @Composable
 private fun copiesSpoken(groups: List<ShelfMarkGroupUIModel>): List<String> {
     if (groups.isEmpty()) return listOf(stringResource(R.string.favorites_no_copies))
-    return groups.mapIndexed { index, group ->
+    return groups.map { group ->
         val parts = listOfNotNull(
             if (group.copies >= 2) pluralStringResource(R.plurals.favorites_copies_spoken, group.copies, group.copies) else null,
             group.callNumber?.let { stringResource(R.string.favorites_call_number_spoken, it) }
@@ -265,8 +275,45 @@ private fun copiesSpoken(groups: List<ShelfMarkGroupUIModel>): List<String> {
             group.location?.let { stringResource(R.string.favorites_location_spoken, it) }
                 ?: stringResource(R.string.favorites_location_missing),
         )
-        val text = parts.joinToString(separator = ". ")
-        if (groups.size > 1) stringResource(R.string.favorites_copy_numbered, index + 1, text) else text
+        parts.joinToString(separator = ". ")
+    }
+}
+
+/**
+ * Rest line and footer of a multiple-block card (design 14.3). Neither is a button: no click, no
+ * focus, no semantics of their own (the body reads them). The footer arrow is not dimmed.
+ */
+@Composable
+private fun MoreCopiesAndFooter(moreCopies: Int, modifier: Modifier = Modifier) {
+    val variant = MaterialTheme.colorScheme.onSurfaceVariant
+    Column(modifier = modifier.clearAndSetSemantics { }) {
+        Text(
+            text = pluralStringResource(R.plurals.favorites_more_copies, moreCopies, moreCopies),
+            modifier = Modifier.padding(top = 2.dp),
+            fontSize = 14.sp,
+            lineHeight = 20.sp,
+            color = variant,
+        )
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(top = 12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(4.dp),
+        ) {
+            Text(
+                text = stringResource(R.string.favorites_see_availability_in_detail),
+                modifier = Modifier.weight(1f),
+                fontSize = 14.sp,
+                lineHeight = 20.sp,
+                fontWeight = FontWeight.Medium,
+                color = variant,
+            )
+            Icon(
+                imageVector = ImageVector.vectorResource(R.drawable.ic_chevron_right),
+                contentDescription = null,
+                modifier = Modifier.size(20.dp),
+                tint = variant,
+            )
+        }
     }
 }
 

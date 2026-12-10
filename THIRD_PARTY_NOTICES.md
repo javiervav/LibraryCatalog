@@ -22,6 +22,7 @@ resource, its origin, its licence, links and whether it was modified.
 | `presentation/src/main/res/drawable/ic_help_outline.xml` | icon `help_outline`: https://github.com/google/material-design-icons/blob/master/src/action/help_outline/materialicons/24px.svg | Apache 2.0 | Yes: converted from SVG to Android Vector Drawable; geometry unchanged |
 | `presentation/src/main/res/drawable/ic_info.xml` | icon `info`: https://github.com/google/material-design-icons/blob/master/src/action/info/materialicons/24px.svg | Apache 2.0 | Yes: converted from SVG to Android Vector Drawable; geometry unchanged |
 | `presentation/src/main/res/drawable/ic_refresh.xml` | icon `refresh`: https://github.com/google/material-design-icons/blob/master/src/navigation/refresh/materialicons/24px.svg | Apache 2.0 | Yes: converted from SVG to Android Vector Drawable; geometry unchanged |
+| `presentation/src/main/res/drawable/ic_chevron_right.xml` | icon `chevron_right`: https://github.com/google/material-design-icons/blob/master/src/navigation/chevron_right/materialicons/24px.svg | Apache 2.0 | Yes: converted from SVG to Android Vector Drawable; geometry unchanged |
 
 ## Licence texts
 

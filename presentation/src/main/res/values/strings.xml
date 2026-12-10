@@ -87,6 +87,11 @@
         <item quantity="one">· %d ejemplar</item>
         <item quantity="other">· %d ejemplares</item>
     </plurals>
+    <plurals name="favorites_more_copies">
+        <item quantity="one">y %d ejemplar más</item>
+        <item quantity="other">y %d ejemplares más</item>
+    </plurals>
+    <string name="favorites_see_availability_in_detail">Ver disponibilidad en la ficha</string>
     <string name="favorites_call_number_missing">Signatura no indicada</string>
     <string name="favorites_location_missing">Sala no indicada</string>
     <string name="favorites_no_copies">Sin ejemplares en la Biblioteca González Garcés</string>
@@ -117,5 +122,8 @@
         <item quantity="one">%d ejemplar</item>
         <item quantity="other">%d ejemplares</item>
     </plurals>
-    <string name="favorites_copy_numbered">Ejemplar %1$d: %2$s</string>
+    <plurals name="favorites_more_copies_spoken">
+        <item quantity="one">Y %d ejemplar más</item>
+        <item quantity="other">Y %d ejemplares más</item>
+    </plurals>
 </resources>
