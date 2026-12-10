@@ -73,7 +73,7 @@ internal fun DetailScreen(
     val titleVisibleInBar by remember {
         derivedStateOf { listState.firstVisibleItemIndex > 0 }
     }
-    val barTitle = (state as? DetailUIState.Content)?.book?.title?.takeIf { titleVisibleInBar }
+    val barTitle = (state.load as? DetailLoadUIState.Content)?.book?.title?.takeIf { titleVisibleInBar }
 
     Scaffold(
         modifier = modifier,
@@ -87,14 +87,19 @@ internal fun DetailScreen(
         ) {
             Column(modifier = Modifier.widthIn(max = MaxContentWidth).fillMaxSize()) {
                 DetailTopBar(title = barTitle, onBack = onBack)
-                when (state) {
-                    DetailUIState.Loading -> DetailSkeleton()
-                    is DetailUIState.Content -> DetailContent(
-                        book = state.book,
+                when (val load = state.load) {
+                    DetailLoadUIState.Loading -> DetailSkeleton()
+                    is DetailLoadUIState.Content -> DetailContent(
+                        book = load.book,
                         listState = listState,
                     )
-                    is DetailUIState.Error -> DetailError(
-                        error = state.error,
+                    // Design state 9 arrives in F10: shown as the service error until then.
+                    DetailLoadUIState.NotFound -> DetailError(
+                        error = ErrorUIModel.ServiceUnavailable,
+                        onRetryClick = { onEvent(DetailUIEvent.Retry) },
+                    )
+                    is DetailLoadUIState.Error -> DetailError(
+                        error = load.error,
                         onRetryClick = { onEvent(DetailUIEvent.Retry) },
                     )
                 }

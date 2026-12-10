@@ -16,7 +16,7 @@ import kotlinx.coroutines.launch
 class DetailViewModel @AssistedInject constructor(
     @Assisted private val bookId: BookId,
     private val getBookDetail: GetBookDetailUseCase,
-) : MviViewModel<DetailUIState, DetailUIEvent, DetailMutation>(DetailUIState.Loading, ::reduce) {
+) : MviViewModel<DetailUIState, DetailUIEvent, DetailMutation>(DetailUIState(), ::reduce) {
 
     /** The only job of the current load. */
     private var loadJob: Job? = null
@@ -29,11 +29,15 @@ class DetailViewModel @AssistedInject constructor(
     override fun onEvent(event: DetailUIEvent) {
         when (event) {
             DetailUIEvent.Retry -> {
-                if (state.value is DetailUIState.Error) {
+                // NotFound is retried too until F10, so it behaves as the former service error.
+                val load = state.value.load
+                if (load is DetailLoadUIState.Error || load == DetailLoadUIState.NotFound) {
                     mutate(DetailMutation.LoadStarted)
                     load()
                 }
             }
+            // Favorites are wired in the ViewModel step (F9).
+            DetailUIEvent.AddFavorite, DetailUIEvent.RemoveFavorite -> Unit
         }
     }
 

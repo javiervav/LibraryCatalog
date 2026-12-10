@@ -51,7 +51,7 @@ class DetailViewModelTest {
 
     @Test
     fun `loads the detail of the given book on creation`() {
-        assertEquals(DetailUIState.Loading, viewModel.state.value)
+        assertEquals(DetailUIState(), viewModel.state.value)
         assertEquals(BookId("42"), repository.calls.single().id)
     }
 
@@ -59,21 +59,21 @@ class DetailViewModelTest {
     fun `success shows the content`() {
         repository.calls.single().result.complete(Outcome.Success(aBookDetailModel(title = "Dune")))
 
-        assertEquals("Dune", assertIs<DetailUIState.Content>(viewModel.state.value).book.title)
+        assertEquals("Dune", assertIs<DetailLoadUIState.Content>(viewModel.state.value.load).book.title)
     }
 
     @Test
     fun `network failure shows the no connection error`() {
         repository.calls.single().result.complete(Outcome.Failure(CatalogError.Network))
 
-        assertEquals(DetailUIState.Error(ErrorUIModel.NoConnection), viewModel.state.value)
+        assertEquals(DetailLoadUIState.Error(ErrorUIModel.NoConnection), viewModel.state.value.load)
     }
 
     @Test
     fun `source failure shows the service unavailable error`() {
         repository.calls.single().result.complete(Outcome.Failure(CatalogError.Source))
 
-        assertEquals(DetailUIState.Error(ErrorUIModel.ServiceUnavailable), viewModel.state.value)
+        assertEquals(DetailLoadUIState.Error(ErrorUIModel.ServiceUnavailable), viewModel.state.value.load)
     }
 
     @Test
@@ -82,12 +82,35 @@ class DetailViewModelTest {
 
         viewModel.onEvent(DetailUIEvent.Retry)
 
-        assertEquals(DetailUIState.Loading, viewModel.state.value)
+        assertEquals(DetailUIState(), viewModel.state.value)
         assertEquals(2, repository.calls.size)
         assertEquals(BookId("42"), repository.calls.last().id)
 
         repository.calls.last().result.complete(Outcome.Success(aBookDetailModel(title = "Dune")))
-        assertIs<DetailUIState.Content>(viewModel.state.value)
+        assertIs<DetailLoadUIState.Content>(viewModel.state.value.load)
+    }
+
+    @Test
+    fun `NotFound failure keeps the screen as a retryable error until F10`() {
+        repository.calls.single().result.complete(Outcome.Failure(CatalogError.NotFound))
+        assertEquals(DetailLoadUIState.NotFound, viewModel.state.value.load)
+
+        viewModel.onEvent(DetailUIEvent.Retry)
+
+        assertEquals(2, repository.calls.size)
+        assertEquals(DetailLoadUIState.Loading, viewModel.state.value.load)
+    }
+
+    @Test
+    fun `favorite events are ignored for now`() {
+        repository.calls.single().result.complete(Outcome.Success(aBookDetailModel()))
+        val content = viewModel.state.value
+
+        viewModel.onEvent(DetailUIEvent.AddFavorite)
+        viewModel.onEvent(DetailUIEvent.RemoveFavorite)
+
+        assertEquals(content, viewModel.state.value)
+        assertEquals(1, repository.calls.size)
     }
 
     @Test
