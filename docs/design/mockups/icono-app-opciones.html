@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Icono de la app: cinco opciones (propuesta)</title>
+<style>
+  :root { --ink:#1A1C1E; --ink2:#42474E; --line:#C3C7CF; --card:#EBEFF5; --blue:#0061A4; }
+  * { box-sizing: border-box; }
+  body { margin:0; padding:24px 16px 64px; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--ink); background:#fff; line-height:1.45; }
+  main { max-width: 980px; margin:0 auto; }
+  h1 { font-size:26px; margin:0 0 4px; }
+  h2 { font-size:21px; margin:0 0 2px; }
+  p.lead { color:var(--ink2); margin:4px 0 12px; max-width:70ch; }
+  .tag { display:inline-block; font-size:12px; padding:2px 10px; border-radius:99px; background:#D1E4FF; color:#001D36; font-weight:600; }
+  label.toggle { display:inline-flex; gap:8px; align-items:center; margin:8px 0 0; font-size:14px; }
+  section.opt { margin-top:28px; padding:20px; border-radius:20px; background:var(--card); }
+  .concept { margin:0 0 14px; color:var(--ink2); max-width:75ch; }
+  .row { display:flex; flex-wrap:wrap; gap:20px 28px; align-items:flex-end; }
+  .cell { display:flex; flex-direction:column; gap:6px; align-items:center; font-size:12px; color:var(--ink2); text-align:center; }
+  .panel { display:flex; gap:18px; align-items:flex-end; padding:14px 18px; border-radius:16px; }
+  .panel.light { background:#F2F3F7; border:1px solid #D9DCE3; }
+  .panel.dark { background:#1C1B1F; color:#C9CCD3; }
+  .panel .cell { color:inherit; }
+  /* Icon box: shows the 108 dp canvas cropped to the 72 dp visible window, as the launcher does. */
+  .ic { --s:96px; width:var(--s); height:var(--s); position:relative; overflow:hidden; flex:none; }
+  .ic svg { position:absolute; width:150%; height:150%; left:-25%; top:-25%; display:block; }
+  .circle { border-radius:50%; }
+  .squircle { border-radius:32%; }
+  .s48 { --s:48px; } .s72 { --s:72px; } .s144 { --s:144px; }
+  .ic.shadow { box-shadow:0 1px 3px rgba(0,0,0,.35); }
+  .mono-l { background:#D1E4FF; color:#001D36; }
+  .mono-d { background:#00497D; color:#D1E4FF; }
+  .guide, .guide2 { display:none; fill:none; stroke-width:.5; }
+  .guide { stroke:#E0007A; stroke-dasharray:2 1.5; }
+  .guide2 { stroke:#00A86B; stroke-dasharray:1 1.5; }
+  body:has(#g:checked) .guide, body:has(#g:checked) .guide2 { display:block; }
+  .pal { display:flex; flex-wrap:wrap; gap:6px 14px; margin-top:14px; font-size:12px; color:var(--ink2); }
+  .pal span { display:inline-flex; align-items:center; gap:6px; }
+  .pal i { width:16px; height:16px; border-radius:4px; border:1px solid rgba(0,0,0,.25); display:inline-block; }
+  footer { margin-top:32px; font-size:13px; color:var(--ink2); max-width:80ch; }
+</style>
+</head>
+<body>
+
+<!-- Definitions: coordinates on a 108 x 108 canvas, as an Android adaptive icon layer. Only rects, paths
+     (M L C Z, no arcs), fills and strokes with round caps. No filters, masks or gradients. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- 1. Libro abierto -->
+    <symbol id="bg1" viewBox="0 0 108 108"><rect width="108" height="108" fill="#0061A4"/></symbol>
+    <symbol id="fg1" viewBox="0 0 108 108">
+      <path d="M31,70 C38,68 46,69 54,73 C62,69 70,68 77,70 L77,72.5 C70,70.5 62,71.5 54,75.5 C46,71.5 38,70.5 31,72.5 Z" fill="#9FCAFF"/>
+      <path d="M52,45 C46,41 38,40 31,42 L31,67 C38,65 46,66 52,70 Z" fill="#FFFFFF"/>
+      <path d="M56,45 C62,41 70,40 77,42 L77,67 C70,65 62,66 56,70 Z" fill="#D1E4FF"/>
+    </symbol>
+    <symbol id="mn1" viewBox="0 0 108 108" fill="currentColor">
+      <path d="M31,70 C38,68 46,69 54,73 C62,69 70,68 77,70 L77,72.5 C70,70.5 62,71.5 54,75.5 C46,71.5 38,70.5 31,72.5 Z"/>
+      <path d="M52,45 C46,41 38,40 31,42 L31,67 C38,65 46,66 52,70 Z"/>
+      <path d="M56,45 C62,41 70,40 77,42 L77,67 C70,65 62,66 56,70 Z"/>
+    </symbol>
+
+    <!-- 2. Lupa y libro -->
+    <symbol id="bg2" viewBox="0 0 108 108"><rect width="108" height="108" fill="#001D36"/></symbol>
+    <symbol id="fg2" viewBox="0 0 108 108">
+      <path d="M34,34 L52,34 L52,66 L34,66 C31.8,66 30,64.2 30,62 L30,38 C30,35.8 31.8,34 34,34 Z" fill="#D1E4FF"/>
+      <path d="M30,38 C30,35.8 31.8,34 34,34 L36,34 L36,66 L34,66 C31.8,66 30,64.2 30,62 Z" fill="#9FCAFF"/>
+      <path d="M39,42 L49,42 L49,44.5 L39,44.5 Z M39,48 L49,48 L49,50.5 L39,50.5 Z" fill="#001D36"/>
+      <path d="M76.5,56 C76.5,61.8 71.8,66.5 66,66.5 C60.2,66.5 55.5,61.8 55.5,56 C55.5,50.2 60.2,45.5 66,45.5 C71.8,45.5 76.5,50.2 76.5,56 Z" fill="#0061A4" stroke="#FFFFFF" stroke-width="5"/>
+      <path d="M73.5,63.5 L78,68" fill="none" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="mn2" viewBox="0 0 108 108" fill="currentColor">
+      <path d="M34,34 L52,34 L52,66 L34,66 C31.8,66 30,64.2 30,62 L30,38 C30,35.8 31.8,34 34,34 Z"/>
+      <path d="M76.5,56 C76.5,61.8 71.8,66.5 66,66.5 C60.2,66.5 55.5,61.8 55.5,56 C55.5,50.2 60.2,45.5 66,45.5 C71.8,45.5 76.5,50.2 76.5,56 Z" fill="none" stroke="currentColor" stroke-width="5"/>
+      <path d="M73.5,63.5 L78,68" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/>
+    </symbol>
+
+    <!-- 3. Estantería de lomos -->
+    <symbol id="bg3" viewBox="0 0 108 108"><rect width="108" height="108" fill="#F5B642"/></symbol>
+    <symbol id="fg3" viewBox="0 0 108 108">
+      <path d="M31.5,38 H38.5 V72 H31.5 Z" fill="#0B2A4A"/>
+      <path d="M41,32 H48 V72 H41 Z" fill="#FFF6E0"/>
+      <path d="M50.5,41 H57.5 V72 H50.5 Z" fill="#0061A4"/>
+      <path d="M60,34 H67 V72 H60 Z" fill="#0B2A4A"/>
+      <path d="M69.5,39 H76.5 V72 H69.5 Z" fill="#FFF6E0"/>
+      <path d="M31.5,48 H38.5 V50.5 H31.5 Z M50.5,52 H57.5 V54.5 H50.5 Z M60,47 H67 V49.5 H60 Z" fill="#FFF6E0"/>
+      <path d="M41,46 H48 V48.5 H41 Z M69.5,50 H76.5 V52.5 H69.5 Z" fill="#0B2A4A"/>
+      <path d="M31,72 H77 V75.5 H31 Z" fill="#0B2A4A"/>
+    </symbol>
+    <symbol id="mn3" viewBox="0 0 108 108" fill="currentColor">
+      <path d="M31.5,38 H38.5 V70 H31.5 Z M41,32 H48 V70 H41 Z M50.5,41 H57.5 V70 H50.5 Z M60,34 H67 V70 H60 Z M69.5,39 H76.5 V70 H69.5 Z"/>
+      <path d="M31,72 H77 V75.5 H31 Z"/>
+    </symbol>
+
+    <!-- 4. Carné con código de barras -->
+    <symbol id="bg4" viewBox="0 0 108 108"><rect width="108" height="108" fill="#0B6E69"/></symbol>
+    <symbol id="fg4" viewBox="0 0 108 108">
+      <path d="M31,39 L77,39 C79.2,39 81,40.8 81,43 L81,67 C81,69.2 79.2,71 77,71 L31,71 C28.8,71 27,69.2 27,67 L27,43 C27,40.8 28.8,39 31,39 Z" fill="#FFFFFF"/>
+      <path d="M42,48.5 C42,50.7 40.2,52.5 38,52.5 C35.8,52.5 34,50.7 34,48.5 C34,46.3 35.8,44.5 38,44.5 C40.2,44.5 42,46.3 42,48.5 Z" fill="#0B6E69"/>
+      <path d="M46,45 H72 V48 H46 Z M46,49.5 H62 V52 H46 Z" fill="#0B6E69"/>
+      <path d="M32,55 H35 V66 H32 Z M37,55 H39 V66 H37 Z M41,55 H45 V66 H41 Z M47,55 H49 V66 H47 Z M51,55 H54 V66 H51 Z M56,55 H58 V66 H56 Z M60,55 H64 V66 H60 Z M66,55 H68 V66 H66 Z M70,55 H73 V66 H70 Z M75,55 H76.5 V66 H75 Z" fill="#06403D"/>
+    </symbol>
+    <symbol id="mn4" viewBox="0 0 108 108" fill="currentColor">
+      <path d="M31,40.5 L77,40.5 C78.4,40.5 79.5,41.6 79.5,43 L79.5,67 C79.5,68.4 78.4,69.5 77,69.5 L31,69.5 C29.6,69.5 28.5,68.4 28.5,67 L28.5,43 C28.5,41.6 29.6,40.5 31,40.5 Z" fill="none" stroke="currentColor" stroke-width="3"/>
+      <path d="M33,47 H36 V63 H33 Z M38.5,47 H40.5 V63 H38.5 Z M43,47 H47 V63 H43 Z M49.5,47 H51.5 V63 H49.5 Z M54,47 H57 V63 H54 Z M59.5,47 H61.5 V63 H59.5 Z M64,47 H68 V63 H64 Z M70.5,47 H73 V63 H70.5 Z"/>
+    </symbol>
+
+    <!-- 5. La inicial G (González Garcés) -->
+    <symbol id="bg5" viewBox="0 0 108 108"><rect width="108" height="108" fill="#D1E4FF"/></symbol>
+    <symbol id="fg5" viewBox="0 0 108 108">
+      <path d="M66.73,41.27 C63.35,37.89 58.77,36 54,36 C44.06,36 36,44.06 36,54 C36,63.94 44.06,72 54,72 C63.94,72 72,63.94 72,54 L56,54" fill="none" stroke="#0061A4" stroke-width="9"/>
+      <path d="M56,49.5 H62 V58.5 H56 Z" fill="#001D36"/>
+    </symbol>
+    <symbol id="mn5" viewBox="0 0 108 108" fill="currentColor">
+      <path d="M66.73,41.27 C63.35,37.89 58.77,36 54,36 C44.06,36 36,44.06 36,54 C36,63.94 44.06,72 54,72 C63.94,72 72,63.94 72,54 L56,54" fill="none" stroke="currentColor" stroke-width="9"/>
+    </symbol>
+  </defs>
+</svg>
+
+<main>
+  <h1>Icono de la app: cinco opciones</h1>
+  <span class="tag">Propuesta, pendiente de elección del usuario</span>
+  <p class="lead">Aproximación web, no una especificación nativa. Cada opción muestra el icono adaptativo (fondo y primer plano) con máscara circular y de cuadrado redondeado, la versión monocroma (iconos temáticos de Android 13+, colores del tema solo orientativos) y los tamaños de 48 dp y 72 dp sobre fondo claro y oscuro. El lienzo es de 108 dp y la ventana visible es de 72 dp, como en el lanzador.</p>
+  <label class="toggle"><input type="checkbox" id="g"> Mostrar guías: zona segura de 66 dp (magenta) y ventana visible de 72 dp (verde)</label>
+
+  <!-- ===== Opción 1 ===== -->
+  <section class="opt" id="opcion-1">
+    <h2>1. Libro abierto</h2>
+    <p class="concept">Un libro abierto en blanco y azul claro sobre el azul de la app. Es el concepto más directo y el más coherente con el tema; el más genérico frente a otras apps de lectura.</p>
+    <div class="row">
+      <div class="cell"><div class="ic s144 circle shadow"><svg viewBox="0 0 108 108"><use href="#bg1" width="108" height="108"/><use href="#fg1" width="108" height="108"/><circle class="guide" cx="54" cy="54" r="33"/><circle class="guide2" cx="54" cy="54" r="36"/></svg></div>Máscara circular</div>
+      <div class="cell"><div class="ic s144 squircle shadow"><svg viewBox="0 0 108 108"><use href="#bg1" width="108" height="108"/><use href="#fg1" width="108" height="108"/><circle class="guide" cx="54" cy="54" r="33"/><circle class="guide2" cx="54" cy="54" r="36"/></svg></div>Cuadrado redondeado</div>
+      <div class="cell"><div class="ic circle mono-l"><svg viewBox="0 0 108 108"><use href="#mn1" width="108" height="108"/></svg></div>Monocroma (claro)</div>
+      <div class="cell"><div class="ic circle mono-d"><svg viewBox="0 0 108 108"><use href="#mn1" width="108" height="108"/></svg></div>Monocroma (oscuro)</div>
+      <div class="panel light">
+        <div class="cell"><div class="ic s48 circle"><svg viewBox="0 0 108 108"><use href="#bg1" width="108" height="108"/><use href="#fg1" width="108" height="108"/></svg></div>48 dp</div>
+        <div class="cell"><div class="ic s72 circle"><svg viewBox="0 0 108 108"><use href="#bg1" width="108" height="108"/><use href="#fg1" width="108" height="108"/></svg></div>72 dp</div>
+      </div>
+      <div class="panel dark">
+        <div class="cell"><div class="ic s48 circle"><svg viewBox="0 0 108 108"><use href="#bg1" width="108" height="108"/><use href="#fg1" width="108" height="108"/></svg></div>48 dp</div>
+        <div class="cell"><div class="ic s72 circle"><svg viewBox="0 0 108 108"><use href="#bg1" width="108" height="108"/><use href="#fg1" width="108" height="108"/></svg></div>72 dp</div>
+      </div>
+    </div>
+    <div class="pal"><span><i style="background:#0061A4"></i>Fondo #0061A4</span><span><i style="background:#FFFFFF"></i>Página #FFFFFF</span><span><i style="background:#D1E4FF"></i>Página #D1E4FF</span><span><i style="background:#9FCAFF"></i>Tapa #9FCAFF</span></div>
+  </section>
+
+  <!-- ===== Opción 2 ===== -->
+  <section class="opt" id="opcion-2">
+    <h2>2. Lupa sobre libro</h2>
+    <p class="concept">Un libro de pie con su lomo y una lupa al lado, sobre azul marino. Cuenta lo que hace la app (buscar libros) y no es un libro abierto genérico; más detalle, que se pierde un poco a 48 dp.</p>
+    <div class="row">
+      <div class="cell"><div class="ic s144 circle shadow"><svg viewBox="0 0 108 108"><use href="#bg2" width="108" height="108"/><use href="#fg2" width="108" height="108"/><circle class="guide" cx="54" cy="54" r="33"/><circle class="guide2" cx="54" cy="54" r="36"/></svg></div>Máscara circular</div>
+      <div class="cell"><div class="ic s144 squircle shadow"><svg viewBox="0 0 108 108"><use href="#bg2" width="108" height="108"/><use href="#fg2" width="108" height="108"/><circle class="guide" cx="54" cy="54" r="33"/><circle class="guide2" cx="54" cy="54" r="36"/></svg></div>Cuadrado redondeado</div>
+      <div class="cell"><div class="ic circle mono-l"><svg viewBox="0 0 108 108"><use href="#mn2" width="108" height="108"/></svg></div>Monocroma (claro)</div>
+      <div class="cell"><div class="ic circle mono-d"><svg viewBox="0 0 108 108"><use href="#mn2" width="108" height="108"/></svg></div>Monocroma (oscuro)</div>
+      <div class="panel light">
+        <div class="cell"><div class="ic s48 circle"><svg viewBox="0 0 108 108"><use href="#bg2" width="108" height="108"/><use href="#fg2" width="108" height="108"/></svg></div>48 dp</div>
+        <div class="cell"><div class="ic s72 circle"><svg viewBox="0 0 108 108"><use href="#bg2" width="108" height="108"/><use href="#fg2" width="108" height="108"/></svg></div>72 dp</div>
+      </div>
+      <div class="panel dark">
+        <div class="cell"><div class="ic s48 circle"><svg viewBox="0 0 108 108"><use href="#bg2" width="108" height="108"/><use href="#fg2" width="108" height="108"/></svg></div>48 dp</div>
+        <div class="cell"><div class="ic s72 circle"><svg viewBox="0 0 108 108"><use href="#bg2" width="108" height="108"/><use href="#fg2" width="108" height="108"/></svg></div>72 dp</div>
+      </div>
+    </div>
+    <div class="pal"><span><i style="background:#001D36"></i>Fondo #001D36</span><span><i style="background:#D1E4FF"></i>Libro #D1E4FF</span><span><i style="background:#9FCAFF"></i>Lomo #9FCAFF</span><span><i style="background:#FFFFFF"></i>Lupa #FFFFFF</span><span><i style="background:#0061A4"></i>Cristal #0061A4</span></div>
+  </section>
+
+  <!-- ===== Opción 3 ===== -->
+  <section class="opt" id="opcion-3">
+    <h2>3. Estantería de lomos</h2>
+    <p class="concept">Cinco lomos de distinta altura sobre una balda, en marino, azul y crema sobre ámbar. Remite a la signatura y a la estantería, que es lo que la persona busca al ir a la biblioteca. Es el único con un acento cálido, así que se distingue a primera vista de las apps azules.</p>
+    <div class="row">
+      <div class="cell"><div class="ic s144 circle shadow"><svg viewBox="0 0 108 108"><use href="#bg3" width="108" height="108"/><use href="#fg3" width="108" height="108"/><circle class="guide" cx="54" cy="54" r="33"/><circle class="guide2" cx="54" cy="54" r="36"/></svg></div>Máscara circular</div>
+      <div class="cell"><div class="ic s144 squircle shadow"><svg viewBox="0 0 108 108"><use href="#bg3" width="108" height="108"/><use href="#fg3" width="108" height="108"/><circle class="guide" cx="54" cy="54" r="33"/><circle class="guide2" cx="54" cy="54" r="36"/></svg></div>Cuadrado redondeado</div>
+      <div class="cell"><div class="ic circle mono-l"><svg viewBox="0 0 108 108"><use href="#mn3" width="108" height="108"/></svg></div>Monocroma (claro)</div>
+      <div class="cell"><div class="ic circle mono-d"><svg viewBox="0 0 108 108"><use href="#mn3" width="108" height="108"/></svg></div>Monocroma (oscuro)</div>
+      <div class="panel light">
+        <div class="cell"><div class="ic s48 circle"><svg viewBox="0 0 108 108"><use href="#bg3" width="108" height="108"/><use href="#fg3" width="108" height="108"/></svg></div>48 dp</div>
+        <div class="cell"><div class="ic s72 circle"><svg viewBox="0 0 108 108"><use href="#bg3" width="108" height="108"/><use href="#fg3" width="108" height="108"/></svg></div>72 dp</div>
+      </div>
+      <div class="panel dark">
+        <div class="cell"><div class="ic s48 circle"><svg viewBox="0 0 108 108"><use href="#bg3" width="108" height="108"/><use href="#fg3" width="108" height="108"/></svg></div>48 dp</div>
+        <div class="cell"><div class="ic s72 circle"><svg viewBox="0 0 108 108"><use href="#bg3" width="108" height="108"/><use href="#fg3" width="108" height="108"/></svg></div>72 dp</div>
+      </div>
+    </div>
+    <div class="pal"><span><i style="background:#F5B642"></i>Fondo #F5B642</span><span><i style="background:#0B2A4A"></i>Lomo y balda #0B2A4A</span><span><i style="background:#0061A4"></i>Lomo #0061A4</span><span><i style="background:#FFF6E0"></i>Lomo #FFF6E0</span></div>
+  </section>
+
+  <!-- ===== Opción 4 ===== -->
+  <section class="opt" id="opcion-4">
+    <h2>4. Carné con código de barras</h2>
+    <p class="concept">Un carné blanco con foto, nombre y código de barras sobre verde azulado. Enlaza con la tarjeta de socio y el botón central de la barra inferior (que usa el icono de código de barras); el código es la forma más reconocible. A 48 dp el código se vuelve una trama.</p>
+    <div class="row">
+      <div class="cell"><div class="ic s144 circle shadow"><svg viewBox="0 0 108 108"><use href="#bg4" width="108" height="108"/><use href="#fg4" width="108" height="108"/><circle class="guide" cx="54" cy="54" r="33"/><circle class="guide2" cx="54" cy="54" r="36"/></svg></div>Máscara circular</div>
+      <div class="cell"><div class="ic s144 squircle shadow"><svg viewBox="0 0 108 108"><use href="#bg4" width="108" height="108"/><use href="#fg4" width="108" height="108"/><circle class="guide" cx="54" cy="54" r="33"/><circle class="guide2" cx="54" cy="54" r="36"/></svg></div>Cuadrado redondeado</div>
+      <div class="cell"><div class="ic circle mono-l"><svg viewBox="0 0 108 108"><use href="#mn4" width="108" height="108"/></svg></div>Monocroma (claro)</div>
+      <div class="cell"><div class="ic circle mono-d"><svg viewBox="0 0 108 108"><use href="#mn4" width="108" height="108"/></svg></div>Monocroma (oscuro)</div>
+      <div class="panel light">
+        <div class="cell"><div class="ic s48 circle"><svg viewBox="0 0 108 108"><use href="#bg4" width="108" height="108"/><use href="#fg4" width="108" height="108"/></svg></div>48 dp</div>
+        <div class="cell"><div class="ic s72 circle"><svg viewBox="0 0 108 108"><use href="#bg4" width="108" height="108"/><use href="#fg4" width="108" height="108"/></svg></div>72 dp</div>
+      </div>
+      <div class="panel dark">
+        <div class="cell"><div class="ic s48 circle"><svg viewBox="0 0 108 108"><use href="#bg4" width="108" height="108"/><use href="#fg4" width="108" height="108"/></svg></div>48 dp</div>
+        <div class="cell"><div class="ic s72 circle"><svg viewBox="0 0 108 108"><use href="#bg4" width="108" height="108"/><use href="#fg4" width="108" height="108"/></svg></div>72 dp</div>
+      </div>
+    </div>
+    <div class="pal"><span><i style="background:#0B6E69"></i>Fondo #0B6E69</span><span><i style="background:#FFFFFF"></i>Carné #FFFFFF</span><span><i style="background:#06403D"></i>Barras #06403D</span></div>
+  </section>
+
+  <!-- ===== Opción 5 ===== -->
+  <section class="opt" id="opcion-5">
+    <h2>5. La inicial G</h2>
+    <p class="concept">Una G grande y geométrica (de González Garcés, la biblioteca de uso) en azul sobre azul muy claro, con el remate del trazo central en azul marino (un guiño a un lomo). Es el más limpio y sencillo; solo tiene sentido para quien conoce esa biblioteca y no dice "catálogo" por sí solo. Su aire gallego es solo el nombre de la biblioteca: no usa ningún símbolo regional.</p>
+    <div class="row">
+      <div class="cell"><div class="ic s144 circle shadow"><svg viewBox="0 0 108 108"><use href="#bg5" width="108" height="108"/><use href="#fg5" width="108" height="108"/><circle class="guide" cx="54" cy="54" r="33"/><circle class="guide2" cx="54" cy="54" r="36"/></svg></div>Máscara circular</div>
+      <div class="cell"><div class="ic s144 squircle shadow"><svg viewBox="0 0 108 108"><use href="#bg5" width="108" height="108"/><use href="#fg5" width="108" height="108"/><circle class="guide" cx="54" cy="54" r="33"/><circle class="guide2" cx="54" cy="54" r="36"/></svg></div>Cuadrado redondeado</div>
+      <div class="cell"><div class="ic circle mono-l"><svg viewBox="0 0 108 108"><use href="#mn5" width="108" height="108"/></svg></div>Monocroma (claro)</div>
+      <div class="cell"><div class="ic circle mono-d"><svg viewBox="0 0 108 108"><use href="#mn5" width="108" height="108"/></svg></div>Monocroma (oscuro)</div>
+      <div class="panel light">
+        <div class="cell"><div class="ic s48 circle"><svg viewBox="0 0 108 108"><use href="#bg5" width="108" height="108"/><use href="#fg5" width="108" height="108"/></svg></div>48 dp</div>
+        <div class="cell"><div class="ic s72 circle"><svg viewBox="0 0 108 108"><use href="#bg5" width="108" height="108"/><use href="#fg5" width="108" height="108"/></svg></div>72 dp</div>
+      </div>
+      <div class="panel dark">
+        <div class="cell"><div class="ic s48 circle"><svg viewBox="0 0 108 108"><use href="#bg5" width="108" height="108"/><use href="#fg5" width="108" height="108"/></svg></div>48 dp</div>
+        <div class="cell"><div class="ic s72 circle"><svg viewBox="0 0 108 108"><use href="#bg5" width="108" height="108"/><use href="#fg5" width="108" height="108"/></svg></div>72 dp</div>
+      </div>
+    </div>
+    <div class="pal"><span><i style="background:#D1E4FF"></i>Fondo #D1E4FF</span><span><i style="background:#0061A4"></i>Letra #0061A4</span><span><i style="background:#001D36"></i>Remate #001D36</span></div>
+  </section>
+
+  <footer>
+    La monocroma del mockup usa colores de ejemplo (claro #D1E4FF / #001D36, oscuro #00497D / #D1E4FF); en el móvil los pone el sistema con el fondo de pantalla del usuario. Todos los trazos usan rectángulos, curvas cúbicas y líneas con extremo redondo, sin arcos, filtros, máscaras ni degradados. Contraste y legibilidad real: por comprobar en el dispositivo.
+  </footer>
+</main>
+</body>
+</html>
