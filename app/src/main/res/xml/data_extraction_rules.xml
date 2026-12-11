@@ -1,19 +1,16 @@
-<?xml version="1.0" encoding="utf-8"?><!--
-   Sample data extraction rules file; uncomment and customize as necessary.
-   See https://developer.android.com/about/versions/12/backup-restore#xml-changes
-   for details.
--->
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Member cards (ADR-041): the database and its SQLite side files stay out of cloud backup and device transfer. -->
 <data-extraction-rules>
     <cloud-backup>
-        <!-- TODO: Use <include> and <exclude> to control what is backed up.
-        <include .../>
-        <exclude .../>
-        -->
+        <exclude domain="database" path="member_cards.db" />
+        <exclude domain="database" path="member_cards.db-wal" />
+        <exclude domain="database" path="member_cards.db-shm" />
+        <exclude domain="database" path="member_cards.db-journal" />
     </cloud-backup>
-    <!--
     <device-transfer>
-        <include .../>
-        <exclude .../>
+        <exclude domain="database" path="member_cards.db" />
+        <exclude domain="database" path="member_cards.db-wal" />
+        <exclude domain="database" path="member_cards.db-shm" />
+        <exclude domain="database" path="member_cards.db-journal" />
     </device-transfer>
-    -->
 </data-extraction-rules>

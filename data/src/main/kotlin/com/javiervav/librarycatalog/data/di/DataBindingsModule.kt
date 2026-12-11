@@ -1,7 +1,11 @@
 package com.javiervav.librarycatalog.data.di
 
 import com.javiervav.librarycatalog.data.datasource.local.FavoritesLocalDataSource
+import com.javiervav.librarycatalog.data.datasource.local.FileMemberCardImageStore
+import com.javiervav.librarycatalog.data.datasource.local.MemberCardImageStore
+import com.javiervav.librarycatalog.data.datasource.local.MemberCardsLocalDataSource
 import com.javiervav.librarycatalog.data.datasource.local.RoomFavoritesLocalDataSource
+import com.javiervav.librarycatalog.data.datasource.local.RoomMemberCardsLocalDataSource
 import com.javiervav.librarycatalog.data.datasource.remote.CatalogRemoteDataSource
 import com.javiervav.librarycatalog.data.datasource.remote.OpacCatalogRemoteDataSource
 import com.javiervav.librarycatalog.data.repository.DefaultCatalogRepository
@@ -28,4 +32,10 @@ internal abstract class DataBindingsModule {
 
     @Binds
     abstract fun bindFavoritesRepository(impl: DefaultFavoritesRepository): FavoritesRepository
+
+    @Binds
+    abstract fun bindMemberCardsLocalDataSource(impl: RoomMemberCardsLocalDataSource): MemberCardsLocalDataSource
+
+    @Binds
+    abstract fun bindMemberCardImageStore(impl: FileMemberCardImageStore): MemberCardImageStore
 }
