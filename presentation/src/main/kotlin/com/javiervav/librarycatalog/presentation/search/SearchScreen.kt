@@ -14,11 +14,8 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -71,18 +68,6 @@ internal fun SearchScreen(
     val focusRequester = remember { FocusRequester() }
     val focusManager = LocalFocusManager.current
     val keyboardController = LocalSoftwareKeyboardController.current
-
-    // The keyboard is shown only the first time the screen enters the composition in the initial
-    // state, not when coming back to the tab (design, "Teclado"; navigation.md, 6.4). The flag is
-    // UI element state, outside the UIState (ADR-004, ADR-036).
-    var keyboardShown by rememberSaveable { mutableStateOf(false) }
-    LaunchedEffect(Unit) {
-        if (!keyboardShown && state is SearchUIState.Initial) {
-            keyboardShown = true
-            focusRequester.requestFocus()
-            keyboardController?.show()
-        }
-    }
 
     val hideKeyboard = {
         keyboardController?.hide()
