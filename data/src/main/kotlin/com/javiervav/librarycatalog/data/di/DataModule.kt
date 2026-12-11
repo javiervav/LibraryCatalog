@@ -1,5 +1,6 @@
 package com.javiervav.librarycatalog.data.di
 
+import android.content.ContentResolver
 import android.content.Context
 import androidx.room3.Room
 import androidx.sqlite.driver.AndroidSQLiteDriver
@@ -81,4 +82,8 @@ internal object DataModule {
             cards = File(context.noBackupFilesDir, "member_cards"),
             pending = File(context.noBackupFilesDir, "member_card_pending"),
         )
+
+    /** For [com.javiervav.librarycatalog.data.datasource.local.AndroidMemberCardImagePreparer] (ADR-043). */
+    @Provides
+    fun provideContentResolver(@ApplicationContext context: Context): ContentResolver = context.contentResolver
 }

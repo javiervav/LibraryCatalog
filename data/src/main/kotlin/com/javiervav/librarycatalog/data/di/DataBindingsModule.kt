@@ -1,8 +1,10 @@
 package com.javiervav.librarycatalog.data.di
 
+import com.javiervav.librarycatalog.data.datasource.local.AndroidMemberCardImagePreparer
 import com.javiervav.librarycatalog.data.datasource.local.FavoritesLocalDataSource
 import com.javiervav.librarycatalog.data.datasource.local.FileMemberCardImageStore
 import com.javiervav.librarycatalog.data.datasource.local.MemberCardImageStore
+import com.javiervav.librarycatalog.data.datasource.local.MemberCardImagePreparer
 import com.javiervav.librarycatalog.data.datasource.local.MemberCardsLocalDataSource
 import com.javiervav.librarycatalog.data.datasource.local.RoomFavoritesLocalDataSource
 import com.javiervav.librarycatalog.data.datasource.local.RoomMemberCardsLocalDataSource
@@ -38,4 +40,7 @@ internal abstract class DataBindingsModule {
 
     @Binds
     abstract fun bindMemberCardImageStore(impl: FileMemberCardImageStore): MemberCardImageStore
+
+    @Binds
+    abstract fun bindMemberCardImagePreparer(impl: AndroidMemberCardImagePreparer): MemberCardImagePreparer
 }
