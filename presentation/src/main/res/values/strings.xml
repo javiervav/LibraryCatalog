@@ -138,6 +138,15 @@
     <string name="membercards_image_error_title">No se pudo abrir la imagen</string>
     <string name="membercards_image_error_text">La imagen guardada no se puede leer. Elige otra o borra esta tarjeta.</string>
     <string name="membercards_image_error_action">Elegir otra imagen</string>
+    <string name="membercards_cancel">Cancelar</string>
+    <string name="membercards_save">Guardar</string>
+    <string name="membercards_delete_title">¿Borrar «%1$s»?</string>
+    <string name="membercards_delete_text">Se borrará la imagen de esta aplicación. Para recuperarla tendrás que volver a elegirla desde el dispositivo.</string>
+    <string name="membercards_limit_title">Máximo de tarjetas</string>
+    <string name="membercards_limit_text">Ya hay 5 tarjetas. Borra una para poder añadir otra.</string>
+    <string name="membercards_limit_action">Entendido</string>
+    <string name="membercards_name_label">Nombre</string>
+    <string name="membercards_name_counter">%1$d/%2$d</string>
 
     <!-- Spoken forms (design, "Accesibilidad"): not visible texts. -->
     <string name="membercards_loading_announcement">Cargando tarjetas…</string>

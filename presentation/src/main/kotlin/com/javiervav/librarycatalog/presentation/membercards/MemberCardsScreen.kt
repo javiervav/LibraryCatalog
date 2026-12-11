@@ -105,7 +105,7 @@ internal fun MemberCardsScreen(
                 MemberCardsTopBar(
                     showAdd = state is MemberCardsUIState.Content,
                     onAddClick = {
-                        // "+" at the limit explains it with a dialog (M11) instead of opening the picker.
+                        // "+" at the limit explains it with a dialog instead of opening the picker.
                         if (state is MemberCardsUIState.Content && !state.canAdd) {
                             onEvent(MemberCardsUIEvent.AddBlocked)
                         } else {
@@ -131,8 +131,7 @@ internal fun MemberCardsScreen(
             }
         }
     }
-    // M11: paint here the dialog of (state as? Content)?.dialog (limit, delete, rename). M10 only
-    // sends the events that open them (AddBlocked, DeleteClicked, RenameClicked).
+    (state as? MemberCardsUIState.Content)?.dialog?.let { MemberCardsDialog(dialog = it, onEvent = onEvent) }
 }
 
 /** Small top bar: the title and, with at least one card, the "+" action of 48 dp. */
