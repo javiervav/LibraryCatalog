@@ -1,9 +1,10 @@
 # Pantalla: Tarjeta de socio
 
-Estado: **Approved (2026-12-11)**. Palabras del usuario: "Apruebo el diseño. Quiero que se
-haga en una nueva rama." Con una excepción: la **altura de la barra (64 dp) y la etiqueta de
-11 sp son PROVISIONALES** hasta que el usuario las pruebe en el móvil (puede pasar a la
-opción 1 o 2 sin tocar el resto). Mockups:
+Estado: **Approved (2026-12-11)**; **implementada y probada por el usuario en el móvil
+(bloque feature/member-card)**. Palabras del usuario al aprobar: "Apruebo el diseño. Quiero
+que se haga en una nueva rama." Palabras del usuario tras probarla (relayadas por la sesión
+principal): "Acabo de probar y está todo perfecto." Con ello, la **barra de la opción 3 (64 dp,
+etiquetas de 11 sp, pastilla de 56 × 28 dp) queda CONFIRMADA**: ya no es provisional. Mockups:
 [tarjeta-de-socio.html](../mockups/tarjeta-de-socio.html) (pantalla, estados y posición del
 botón) y [barra-inferior-opciones.html](../mockups/barra-inferior-opciones.html) (opciones de
 altura de la barra). Los valores de color son los de [../visual-criteria.md](../visual-criteria.md);
@@ -25,15 +26,14 @@ swipe. No hacer nada de subir el brillo."
 **Segunda ronda (2026-12-11), palabras literales:** "1. El icono barcode está bien. 2. Opción
 3: Compacta con etiquetas pequeñas. Antes de decidir, quiero probar y ver cómo se ve en el
 móvil. 3. Sólo el botón central." Resultado: (1) icono `barcode` de Material Symbols;
-(2) barra de la opción 3 (64 dp, etiquetas de 11 sp) como elección **PROVISIONAL**, a
-confirmar tras la prueba del usuario en el móvil; (3) con la tarjeta abierta, solo el botón
+(2) barra de la opción 3 (64 dp, etiquetas de 11 sp) como elección que entonces era
+provisional (confirmada tras la prueba, ver abajo); (3) con la tarjeta abierta, solo el botón
 central queda marcado y Búsqueda y Favoritos quedan sin marcar (confirma la lectura 2).
 
 **Aprobación (2026-12-11):** "Apruebo el diseño. Quiero que se haga en una nueva rama."
-Parte **definitiva**: todo salvo la altura y la etiqueta de la barra. Parte **provisional**
-(pendiente de la prueba en el móvil): altura de 64 dp y etiquetas de 11 sp de la barra
-(visual-criteria.md, sección 5); el usuario puede cambiarlas a la opción 1 o 2 tras probar sin
-tocar nada más de esta pantalla. Los detalles Minor del designer (última tarjeta vista,
+**Confirmación tras la prueba (2026-12-11):** "Acabo de probar y está todo perfecto." La
+altura de 64 dp y las etiquetas de 11 sp de la barra (visual-criteria.md, sección 5) pasan de
+provisionales a **definitivas**; las opciones 0, 1 y 2 quedan solo como registro. Los detalles Minor del designer (última tarjeta vista,
 nombre "Tarjeta N" obligatorio y editable de hasta 24 caracteres, "+" visible en el límite
 con diálogo, imagen ampliable al tocar) quedan aprobados al no haber objeción del usuario.
 
@@ -62,12 +62,12 @@ tarjetas, cada una con su nombre. Todo es local y privado: sin red.
   que el botón de buscar; el icono se fija de forma explícita a `onPrimary`, regla de
   visual-criteria.md, sección 5). Sin etiqueta: solo icono. En el centro de la barra, con
   Búsqueda a la izquierda y Favoritos a la derecha, los tres en tercios iguales.
-- **Encaje en la barra de 64 dp (provisional):** el círculo mide 48 dp y queda centrado en
+- **Encaje en la barra de 64 dp (confirmado):** el círculo mide 48 dp y queda centrado en
   vertical, con 8 dp arriba y abajo; no sobresale de la barra. Búsqueda y Favoritos llevan
   icono y etiqueta de 11 sp; el círculo no lleva etiqueta, así que bajo él queda un hueco
   (a propósito). Su centro coincide con el centro del bloque icono + etiqueta de las
-  pestañas. Si el usuario cambia a la opción 1 (56 dp, solo iconos), el círculo deja 4 dp
-  arriba y abajo.
+  pestañas. (La opción 1, de 56 dp y solo iconos, quedó descartada tras la
+  prueba.)
 - **No es una pestaña normal:** no lleva pastilla indicadora. Su estado seleccionado se
   marca con un **anillo interior** (2 dp de `primary`, 2 dp de `onPrimary`, ambos dentro del
   círculo), así que se distingue sin depender solo del color y sin crecer. Estados: normal,
@@ -152,12 +152,27 @@ extremos no da la vuelta (se detiene).
 | 8 | Borrando (confirmación) | Diálogo: sección 7 |
 | 9 | Tras borrar | Si quedan tarjetas, se ve la contigua (la de la derecha; si era la última, la de la izquierda). Si era la última de todas, estado 2. Sin mensaje ni "Deshacer" |
 
-## 5. Imagen ampliada (opcional; no imprescindible para la v1)
+## 5. Imagen ampliada (implementada y probada por el usuario, 2026-12-11)
 
-Tocar la imagen abre una vista a pantalla completa, **sin barra superior ni inferior**, con la
-imagen entera ajustada a la pantalla y zoom con dos dedos (hasta 4×; valor del designer, no
-un requisito técnico). Cierra con la X de arriba a la izquierda o con atrás (vuelve a la
-tarjeta, no a Búsqueda). Motivo: una captura de pantalla completa tiene el código pequeño
+Tocar la imagen abre una vista a pantalla completa, **sin barra superior ni inferior de la
+app**. Lo implementado y aceptado:
+
+- **Fondo negro** en tema claro y oscuro. **X blanca** arriba a la izquierda (descripción
+  "Cerrar"), respetando los márgenes del sistema.
+- **Imagen entera ajustada** a la pantalla (1×), sin recortar ni deformar, centrada.
+- **Pellizco** con dos dedos de 1× a 4× (4× es valor del designer, no un requisito técnico).
+- **Doble toque:** desde la imagen ajustada, acerca a 2× alrededor del punto tocado; con la
+  imagen ya ampliada, vuelve al ajuste.
+- **Arrastre solo con zoom:** con la imagen ajustada no hay desplazamiento; ampliada, se
+  arrastra sin salirse de los bordes de la imagen.
+- **Barras del sistema visibles** (estado y navegación), **sin modo inmersivo**, con los
+  **iconos claros** para que se vean sobre el negro; al salir se restaura el aspecto anterior.
+- Rotación: se conservan el zoom y la posición.
+- **Si la imagen no se puede abrir** (por ejemplo, el fichero ya no existe), la pantalla se
+  **cierra sola** y vuelve a la tarjeta, sin mensaje.
+- Cierra con la X o con atrás (vuelve a la tarjeta, no a Búsqueda).
+
+Motivo: una captura de pantalla completa tiene el código pequeño
 dentro de una imagen alta, y en el hueco de la pantalla normal la imagen sale de unos 150 dp
 de ancho (cálculo a mano, captura 9:19,5 en un móvil de 640 dp de alto); ampliada llega a
 unos 295 dp. Si el usuario recorta la captura a la tarjeta antes de añadirla (o si la app
@@ -181,7 +196,9 @@ diseño no puede garantizar que cualquier lector la escanee. Sin brillo propio (
    "Guardar" se desactiva (sin mensaje; mismo criterio que el botón de buscar con el campo
    vacío). Máximo 24 caracteres. Se permiten nombres repetidos (Minor del designer). El
    campo no recibe el foco solo (el teclado no se abre al entrar; coherente con el cambio del
-   2026-12-11).
+   2026-12-11). **Pegar un texto de más de 24 caracteres lo recorta a 24** (no se rechaza ni
+   se muestra error). Lleva un **contador "n/24"** que cuenta lo escrito. Lo mismo vale para
+   el campo del diálogo "Cambiar nombre" (punto 8).
 4. **Guardar** guarda y vuelve a la pantalla Tarjeta de socio mostrando la nueva tarjeta.
    **X o atrás** descartan sin confirmación: todavía no se guardó nada.
 5. **Preparando la imagen:** si leer o reducir la imagen tarda, indicador circular de 40 dp y
@@ -193,8 +210,9 @@ diseño no puede garantizar que cualquier lector la escanee. Sin brillo propio (
 7. **Imagen enorme:** no se rechaza por tamaño por sí solo; si hace falta, la app la reduce
    sin que la persona lo note. El límite de reducción (que no destroce la legibilidad del
    código) y el de rechazo los fija el architect: se anota en open-questions.md.
-8. **Cambiar nombre** (desde la pantalla): diálogo "Cambiar nombre" con el mismo campo y límite,
-   "Cancelar" y "Guardar" (desactivado si queda vacío). El nombre se puede editar siempre.
+8. **Cambiar nombre** (desde la pantalla): diálogo "Cambiar nombre" con el mismo campo, límite,
+   recorte al pegar y contador "n/24", "Cancelar" y "Guardar" (desactivado si queda vacío).
+   El teclado no se abre solo. El nombre se puede editar siempre.
 9. Con 5 tarjetas, "+" muestra el diálogo del estado 7.
 
 ### Casos añadidos el 2026-12-11 (Minor, a confirmar en la revisión del bloque)
@@ -300,23 +318,25 @@ El designer no edita `docs/product/spec.md`. Texto propuesto, para pegar:
 ## 12. Accesibilidad
 
 - Áreas táctiles de 48 dp como mínimo (botón central de 48 dp; tercios de la barra de
-  64 dp de alto en la opción provisional).
+  64 dp de alto, opción 3 confirmada).
 - Contraste del botón central: `onPrimary` sobre `primary`, unos 6,47:1 en claro y 7,75:1 en
   oscuro (cálculo a mano de visual-criteria.md). El anillo de seleccionado (`primary` sobre
   `surfaceContainer`) da unos 5,5:1 en claro (cálculo a mano, sin herramienta).
 - Nunca solo color: el botón seleccionado lleva anillo; los puntos de posición cambian de
   opacidad y tamaño visual; el error lleva icono y texto.
-- Fuente grande: nombre y botones pasan a más líneas sin cortar; el hueco de la imagen se
-  reduce y la imagen sigue entera.
+- Fuente grande: el **nombre sigue a una sola línea con puntos suspensivos** (sección 3; el
+  nombre completo se ve en el diálogo "Cambiar nombre" y el lector de pantalla lo lee entero).
+  Los **botones "Cambiar nombre" y "Borrar" sí pueden pasar a más líneas** (comparten la fila
+  y su texto se ajusta sin cortarse); el hueco de la imagen se reduce y la imagen sigue
+  entera.
 - Sin diseño específico de TalkBack, por indicación del usuario; solo la descripción del
   icono sin etiqueta (Minor).
 
 ## 13. Pendiente de decisión del usuario
 
 - (Hecho: diseño aprobado el 2026-12-11.)
-- La confirmación definitiva de la altura de la barra (opción 3 provisional) tras probarla en
-  el móvil. Hasta entonces, la implementación deja la altura (64 dp) y el tamaño de la
-  etiqueta (11 sp) como constantes fáciles de cambiar (lo decide el architect cómo).
+- (Hecho: la barra de la opción 3, 64 dp y 11 sp, quedó confirmada tras la prueba en el
+  móvil: "Acabo de probar y está todo perfecto.")
 - Los detalles Minor del designer, sin objeción del usuario: abrir en la última tarjeta vista,
   nombre por defecto "Tarjeta N" obligatorio y editable (máx. 24 caracteres), "+" visible en el
   límite con diálogo, imagen ampliable al tocar.

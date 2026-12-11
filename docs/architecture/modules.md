@@ -120,6 +120,7 @@ Patrón MVI propio (ADR-004).
 │   ├── AppNavigation.kt         una pila por pestaña (rememberNavBackStack) + NavDisplay + entradas (ADR-036); :app solo llama a AppNavigation()
 │   ├── TopLevelTab.kt           (ADR-036, paso F11; ADR-044, paso M13) enum de los destinos Búsqueda, Tarjeta de socio y Favoritos
 │   ├── TopLevelScaffold.kt      (ADR-036, paso F11) Scaffold de una raíz de pestaña con la barra inferior
+│   ├── TabNavigation.kt         (ADR-036, ADR-044, paso M13) funciones puras de la barra y del atrás (navigation.md, 6b.3)
 │   ├── AppBottomBar.kt          (ADR-045, paso M9) barra inferior propia
 │   └── BottomBarDefaults.kt     (ADR-045, paso M9) constantes de altura, etiquetas, pastilla y botón central
 ├── common/                      UIModel usados por dos o más pantallas (ADR-022)
@@ -253,7 +254,7 @@ Sin módulos nuevos ni dependencias o versiones nuevas en el catálogo. Cambios:
 |--------|--------|-----|
 | `:domain` | Modelos, error, repositorio y 8 casos de uso de tarjetas (`contracts.md`, 3c). Regla de capas 2: los casos de uso pasan a ser los de búsqueda, ficha, favoritos y tarjetas | 041 |
 | `:data` | Segunda base de datos Room 3 `member_cards.db` (independiente de `favorites.db`), almacén de ficheros en `noBackupFilesDir` (`java.io`) y preparador de imágenes (`contracts.md`, 4c). Amplía la excepción de ADR-010/ADR-034: `android.content.Context` también en los `@Provides` de directorios y `ContentResolver`; `android.content.ContentResolver`, `android.net.Uri`, `android.graphics.Bitmap` y `android.graphics.BitmapFactory` **solo** en `datasource/local/AndroidMemberCardImagePreparer.kt`. Calificador nuevo `@IoDispatcher` en `di/` | 041, 043 |
-| `:presentation` | `implementation(libs.androidx.activity.compose)` (entrada del catálogo existente, 1.13.0, la que ya usa `:app`) para `rememberLauncherForActivityResult`. Paquetes `membercards/` y `newmembercard/` (siete ficheros cada uno), `membercardimage/` (solo `MemberCardImageScreen.kt`, M14), `common/StoredImage.kt`, `navigation/AppBottomBar.kt` y `navigation/BottomBarDefaults.kt` | 042, 043, 044, 045 |
+| `:presentation` | `implementation(libs.androidx.activity.compose)` (entrada del catálogo existente, 1.13.0, la que ya usa `:app`) para `rememberLauncherForActivityResult`. Paquetes `membercards/` y `newmembercard/` (los siete ficheros de cada pantalla más ficheros auxiliares de UI y de funciones puras, como en Búsqueda y Favoritos: p. ej. `MemberCardsPager.kt`, `MemberCardNameRules.kt`, `MemberCardsDialogs.kt`, `NewMemberCardScreenLogic.kt`), `membercardimage/` (solo `MemberCardImageScreen.kt`, M14), `common/StoredImage.kt`, `navigation/AppBottomBar.kt`, `navigation/BottomBarDefaults.kt` y `navigation/TabNavigation.kt` | 042, 043, 044, 045 |
 | `:app` | `res/xml/backup_rules.xml` y `res/xml/data_extraction_rules.xml`: exclusión de `member_cards.db` y sus ficheros auxiliares (`contracts.md`, 4c). Sin código | 041 |
 
 ```mermaid
@@ -439,7 +440,8 @@ graph TD
    módulos, paquetes ni dependencias nuevos. Tarjeta de socio y barra de tres elementos
    (rama `feature/member-card` desde `main`; pasos M1 a M14 de `ui-models.md`, sección
    7.7; ADR-041 a ADR-045, Accepted el 2026-12-11, sin decisiones pendientes): cambios de
-   módulos en la sección "Tarjeta de socio".
+   módulos en la sección "Tarjeta de socio". Implementado y probado por el usuario en
+   dispositivo el 2026-12-11 (`ui-models.md`, 7.7, "Estado del bloque").
 2. **Revisión automática de cada paso:** el reviewer revisa los commits del paso. Solo
    los bloqueos vuelven al developer, como máximo dos vueltas. Desviaciones menores y
    sugerencias se acumulan para el usuario.

@@ -22,7 +22,9 @@ Derived from: [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-004](adr/ADR-004-g
 > **Tarjeta de socio (secciones 5d, 5e y 7.7): Vigente (2026-12-11).** ADR-041 a ADR-045
 > Accepted; palabras del usuario: "Recomendadas." Los tres huecos de diseño de "Nueva
 > tarjeta" y del estado 5 se resuelven con las propuestas del architect como decisiones
-> Minor del designer, a confirmar en la revisión del bloque (5e.6 y 7.7).
+> Minor del designer, a confirmar en la revisión del bloque (5e.6 y 7.7). **Implementado
+> (M1 a M14) y probado por el usuario en dispositivo el 2026-12-11** ("está todo
+> perfecto"); con ello quedan aceptadas esas decisiones Minor (7.7, "Estado del bloque").
 >
 > **Teclado de Búsqueda sin foco inicial (sección 7.6, paso K1): Vigente (2026-12-11).**
 > Cambio de diseño aprobado por el usuario; K1 se hace directamente en `main` por petición
@@ -1171,7 +1173,7 @@ class MemberCardsViewModel @Inject constructor(
 | `DeleteClicked(id)` / `RenameClicked(id)` | `Content` | `mutate(DeleteDialogShown(id))` / `mutate(RenameDialogShown(id))` |
 | `DeleteConfirmed(id)` | `dialog` es `ConfirmDelete(id)` | `mutate(DialogDismissed)`; `deleteMemberCard` dentro de `withContext(NonCancellable)`. La tarjeta desaparece cuando emite la lista |
 | `RenameConfirmed(id, name)` | `dialog` es `Rename(id)` | `mutate(DialogDismissed)`; `renameMemberCard` en `NonCancellable`. `InvalidName` y `NotFound` se ignoran (la UI desactiva "Guardar"; la tarjeta ya no está) |
-| `ReplaceImage(id, uri)` | `Content`, `id` en `cards` y `replacingCardId == null` | `mutate(ReplaceStarted(id))`; `replaceMemberCardImage` en `NonCancellable`; después `mutate(ReplaceFinished(id))` con cualquier resultado. Si falla, la tarjeta sigue en el estado 5 (sin texto nuevo). Decisión Minor del designer (propuesta del architect, 2026-12-11; a confirmar en la revisión del bloque): no se abre "Nueva tarjeta"; nombre y posición no cambian |
+| `ReplaceImage(id, uri)` | `Content`, `id` en `cards` y `replacingCardId == null` | `mutate(ReplaceStarted(id))`; `replaceMemberCardImage` en `NonCancellable`; después `mutate(ReplaceFinished(id))` con cualquier resultado. Si falla, la tarjeta sigue en el estado 5 (sin texto nuevo). Decisión Minor del designer (propuesta del architect, 2026-12-11; aceptada por el usuario con el bloque tras probarlo, 2026-12-11): no se abre "Nueva tarjeta"; nombre y posición no cambian |
 | `DialogDismissed` | `Content` | `mutate(DialogDismissed)` |
 | Cualquiera | Otra condición | Se ignora |
 
@@ -1192,6 +1194,23 @@ class MemberCardsViewModel @Inject constructor(
      borrada que deja la misma página con otra tarjeta también se anota como vista.
   No hay bucle: `CardShown` llega cuando la página ya está asentada y el reducer no cambia
   nada si coincide.
+  - **Filtro del primer valor (implementado en M13).** El flujo del efecto 2 pasa por una
+    función pura de `membercards/MemberCardsPager.kt`:
+    ```kotlin
+    /**
+     * Ids of the settled page -> CardShown ids: drops nulls and repeats, and drops the FIRST
+     * value when it differs from stateCardId() (the card the state wants shown).
+     */
+    internal fun Flow<String?>.cardShownIds(stateCardId: () -> String): Flow<String>
+    ```
+    El primer valor es la página en la que arranca el pager, no un gesto de la persona. Al
+    volver de "Nueva tarjeta", el pager se restaura con su página guardada (la tarjeta
+    anterior) mientras el estado ya eligió la nueva; sin el filtro, ese primer valor
+    enviaría `CardShown` de la tarjeta anterior y anularía la nueva antes de que el pager se
+    desplace a ella. Si el primer valor coincide con `currentCardId`, pasa como antes. Las
+    demás funciones puras del pager (`pageOf`, `initialPage`, `pageToScrollTo`,
+    `settledCardId`, `visibleCardIndex`) están en el mismo fichero y las cubre
+    `MemberCardsPagerTest`.
 - **Nombre, puntos y botones** usan `cards[pagerState.currentPage]` (el nombre cambia al
   deslizar; los botones actúan sobre la tarjeta visible).
 - **Imagen:** composable compartido `common/StoredImage.kt` (ADR-043, punto 3):
@@ -1202,9 +1221,12 @@ class MemberCardsViewModel @Inject constructor(
   `onImageClick(imagePath)`. La captura no se invierte en tema oscuro.
 - **Diálogos** (M11): `AlertDialog` por cada `MemberCardsDialogUIModel`. "Cambiar nombre" con
   `rememberTextFieldState(initialText = name)` (clave: `cardId`),
-  `InputTransformation.maxLength(MemberCardRules.MAX_NAME_LENGTH)`, "Guardar" activo si el
-  texto no está en blanco (ADR-024). Borrar: "Cancelar" y "Borrar" en `primary`, foco
-  inicial en "Cancelar" (diseño, sección 7).
+  `InputTransformation.maxLengthTrim(MemberCardRules.MAX_NAME_LENGTH)` (recorta lo que
+  sobra al pegar en lugar de rechazar toda la inserción; mismo límite, en unidades UTF-16),
+  "Guardar" activo si `isValidCardName(texto)` (`membercards/MemberCardNameRules.kt`:
+  `MemberCardRules.normalizeName(texto) != null`, es decir, no en blanco y como mucho 24
+  tras recortar; ADR-024). Borrar: "Cancelar" y "Borrar" en `primary`, foco inicial en
+  "Cancelar" (diseño, sección 7).
 - Ancho máximo de 640 dp centrado; textos de `strings.xml` (diseño, sección 9).
 
 ## 5e. Pantalla Nueva tarjeta (paquete `newmembercard`)
@@ -1240,7 +1262,12 @@ data class NewMemberCardUIState(
 
 - `data class` y no jerarquía sellada: imagen, guardado y diálogo se combinan de forma
   válida. "Guardar" activo = `image is Ready && !isSaving && !isSaved` y el campo no en
-  blanco (el campo vive en la UI, ADR-024).
+  blanco (el campo vive en la UI, ADR-024). Implementado como función pura en
+  `NewMemberCardUIMapper.kt` (decisión Minor del bloque):
+  ```kotlin
+  /** Ready image, not saving or saved, and MemberCardRules.normalizeName(name) != null. Pure. */
+  internal fun NewMemberCardUIState.canSave(name: String): Boolean
+  ```
 
 ### 5e.2 UIEvent (`NewMemberCardUIEvent.kt`)
 
@@ -1325,10 +1352,27 @@ class NewMemberCardViewModel @AssistedInject constructor(
 
 ### 5e.6 Notas para la pantalla (paso M12)
 
-- `NewMemberCardScreen(viewModel, onClose: () -> Unit, onSaved: () -> Unit)`; sin barra
-  inferior; barra superior pequeña con X ("Cerrar", `ic_close` existente) y "Nueva tarjeta".
-- Vista previa con `common/StoredImage.kt` para `Ready`; `Preparing`: indicador circular de
-  40 dp y "Preparando la imagen…"; `Unreadable`: icono de error neutro, texto y "Elegir otra
+- Firma del composable con estado (tal como está en el código):
+  ```kotlin
+  @Composable
+  fun NewMemberCardScreen(
+      sourceUri: String,
+      onClose: () -> Unit,
+      onSaved: () -> Unit,
+      modifier: Modifier = Modifier,
+      viewModel: NewMemberCardViewModel =
+          hiltViewModel<NewMemberCardViewModel, NewMemberCardViewModel.Factory>(key = sourceUri) {
+              it.create(sourceUri)
+          },
+  )
+  ```
+  y la versión sin estado `internal` con `state`, `onEvent`, `onClose`, `onSaved` y
+  `modifier`. La entrada de navegación solo pasa `sourceUri` (`navigation.md`, 6b.2). Sin
+  barra inferior; barra superior pequeña con X ("Cerrar", `ic_close` existente) y "Nueva
+  tarjeta".
+- Vista previa con `common/StoredImage.kt` para `Ready`; `Preparing`: indicador circular
+  (`CircularProgressIndicator`) de 40 dp y debajo el texto "Preparando la imagen…", centrados
+  en el hueco de la vista previa; `Unreadable`: icono de error neutro, texto y "Elegir otra
   imagen" (textos del diseño, sección 9, "Error al elegir"); "Guardar" desactivado.
 - Diálogo sin espacio (`showNoSpaceDialog`; diseño, sección 6, caso (a), y sección 9): un
   `AlertDialog` de una acción, como el del límite, con título "No se pudo guardar", texto
@@ -1343,23 +1387,49 @@ class NewMemberCardViewModel @AssistedInject constructor(
   adoptados como Minor porque el usuario pidió que no hubiera bloqueos ("no quiero que haya
   bloqueos"). Mostrar ese mismo diálogo cuando falta espacio al **preparar** la imagen (con
   el panel del paso 6 debajo) es decisión Minor del architect: el diseño no cubre ese caso.
-  Todo se confirma en la revisión del bloque.
-- Campo "Nombre" con `rememberTextFieldState()`, `maxLength(24)`, ayuda "Por ejemplo: «Mi
-  tarjeta» o «Hijo»" y contador "n/24"; **sin foco inicial**. Valor por defecto: la primera
-  vez que `existingNames` deja de ser `null`, el campo se rellena con el texto "Tarjeta %d"
-  de `strings.xml` y el número `firstFreeCardNumber(existingNames) { n -> ese texto con n }`,
-  una sola vez (indicador `rememberSaveable`): no se pisa lo que escriba la persona ni al
-  rotar.
+  Aceptadas por el usuario con el bloque tras probarlo ("está todo perfecto", 2026-12-11).
+- Campo "Nombre" con `rememberTextFieldState()`,
+  `InputTransformation.maxLengthTrim(MemberCardRules.MAX_NAME_LENGTH)` (24 unidades UTF-16;
+  recorta al pegar, el mismo mecanismo que el diálogo "Cambiar nombre" de 5d.7), ayuda "Por
+  ejemplo: «Mi tarjeta» o «Hijo»" y contador "n/24"; **sin foco inicial**. Valor por
+  defecto: la primera vez que `existingNames` deja de ser `null`, el campo se rellena con el
+  texto "Tarjeta %d" de `strings.xml` formateado con `String.format(Locale.ROOT, …)` (cifras
+  ASCII sea cual sea el idioma del sistema; decisión Minor del bloque) y el número `firstFreeCardNumber(existingNames) { n -> ese texto
+  con n }`, una sola vez (indicador `rememberSaveable`): no se pisa lo que escriba la persona
+  ni al rotar.
 - "Cambiar imagen" (botón de texto) abre el selector; desactivado mientras se guarda.
 - `LaunchedEffect(isSaved) { if (isSaved) onSaved() }`. Diálogo del límite: "Entendido" (y
   descartarlo) → `onClose()`.
 
-### 5e.7 Imagen ampliada (paso M14, opcional)
+### 5e.7 Imagen ampliada (paso M14, implementado)
 
-`MemberCardImageScreen(imagePath: String, onClose: () -> Unit)`, sin ViewModel ni barras:
-imagen entera con `common/StoredImage.kt`, zoom con dos dedos de 1× a 4× y desplazamiento
-con `Modifier.transformable` (Compose Foundation, sin librería; escala y desplazamiento en
-`remember`), X arriba a la izquierda ("Cerrar"). Atrás o X vuelven a la tarjeta.
+```kotlin
+// membercardimage/MemberCardImageScreen.kt
+@Composable
+fun MemberCardImageScreen(imagePath: String, onClose: () -> Unit, modifier: Modifier = Modifier)
+```
+
+Sin ViewModel y sin barras de la app (ni barra inferior ni barra superior). Tal como está
+implementada y probada por el usuario:
+
+- **Fondo y cierre:** fondo negro en los dos temas; imagen entera (ajustada a la pantalla)
+  con `common/StoredImage.kt`; X blanca arriba al inicio ("Cerrar", `ic_close`). La X llama
+  a `onClose`; el atrás lo gestiona la navegación. Los dos vuelven a la tarjeta.
+- **Zoom y desplazamiento** con `Modifier.transformable` y `detectTapGestures` (Compose
+  Foundation, sin librería): pellizco de 1× a 4× alrededor del **centro**; doble toque con la
+  imagen ajustada amplía a 2× alrededor del **punto tocado**, y con la imagen ampliada vuelve
+  al ajuste; el arrastre solo mueve la imagen cuando está ampliada (sin zoom el
+  desplazamiento máximo es 0).
+- **Estado:** escala y desplazamiento en `rememberSaveable` (se conservan al rotar) y se
+  vuelven a acotar al tamaño nuevo en cada lectura, de modo que la imagen nunca deja hueco
+  dentro de la pantalla. La matemática es pura e `internal` en el mismo fichero
+  (`ImageTransform`, `fittedImageSize`, `maxImageOffset`, `coerced`, `transformedBy`,
+  `afterDoubleTap`) y la cubre `MemberCardImageZoomTest`.
+- **Barras del sistema:** siguen visibles (sin modo inmersivo); mientras se muestra la
+  pantalla, sus iconos pasan a claros sobre el negro y al salir se restaura la apariencia
+  anterior.
+- **Imagen ilegible** (el fichero desapareció después de pintar la tarjeta): la pantalla se
+  cierra sola llamando a `onClose`.
 
 ## 6. D2: `BookId` y la inyección asistida (decidido)
 
@@ -1822,6 +1892,16 @@ de la barra provisional). Palabras del usuario: "Apruebo el diseño. Quiero que 
 una nueva rama." Contratos: `contracts.md`, 3c y 4c. Modelos: 5d y 5e. Navegación:
 `navigation.md`, 6b. **Sin decisiones pendientes: M1 a M14 listos para el developer.**
 
+**Estado del bloque (2026-12-11): M1 a M14 implementados** en la rama `feature/member-card`
+(M14 incluido; ya no es opcional en la práctica) **y probados por el usuario en
+dispositivo**. Palabras del usuario, transmitidas literalmente por la sesión principal:
+"Acabo de probar y está todo perfecto. Actualiza la documentación necesaria, haz commit, push
+y crea PR." La altura de la barra (opción 3 de ADR-045: 64 dp, etiquetas de 11 sp) queda
+**confirmada** por el usuario tras probarla en el móvil; la decisión de ADR-045 no cambia.
+Las comprobaciones manuales de abajo cuentan como probadas por el usuario en lo que cubrió
+esa prueba general; no se registra un resultado fila por fila (las filas opcionales con
+`adb`, 14 y 18, no consta que se hicieran).
+
 **Rama.** Bloque nuevo (ADR-026) en la rama **`feature/member-card`**, creada por la sesión
 principal desde `main` (que ya contiene favoritos, reordenar, tarjeta de varios bloques y
 K1). La PR se abre contra `main` al terminar el bloque.
@@ -1867,6 +1947,24 @@ visible; Minor, reversibles con una línea):
 - Si una tarjeta se borra mientras su imagen se sustituye, gana el borrado: la sustitución
   devuelve `NotFound` y no deja ficheros (4c).
 
+**Decisiones Minor tomadas durante el bloque** (developer o reviewer; no cambian contratos
+públicos ni nada visible; aceptadas con el bloque, 2026-12-11):
+- `DefaultMemberCardRepository` es `@Singleton` y protege con un único `Mutex` las
+  operaciones que tocan ficheros (`prepareImage`, `addCard`, `replaceImage`, `deleteCard`)
+  junto con su limpieza de huérfanos, para que una limpieza no borre un fichero recién
+  promovido por otra operación ni `prepareImage` vacíe los pendientes bajo un guardado en
+  curso. El cerrojo se toma de forma cancelable; las escrituras van en `NonCancellable`.
+  `renameCard` y la última vista no lo toman.
+- El repositorio limpia los pendientes tras cada alta, sustitución o borrado con éxito
+  (`deleteUnreferenced` sin `keep`, 4c) y siempre borra el fichero pendiente consumido;
+  `prepareImage` vacía los pendientes al empezar (`newPendingFile`).
+- `NewMemberCardUIState.canSave(name)` (5e.1) e `isValidCardName(text)`
+  (`membercards/MemberCardNameRules.kt`, 5d.7): funciones puras con el criterio de
+  `MemberCardRules.normalizeName`, con tests.
+- Campos de nombre con `InputTransformation.maxLengthTrim` (5d.7 y 5e.6) y "Tarjeta N"
+  formateado con `Locale.ROOT` (5e.6).
+- Filtro del primer valor del pager, `cardShownIds` (5d.7).
+
 **Orden.** De la capa más baja a la más alta (ADR-021). La barra (M9) va en **su propio
 paso**, antes de la navegación: se revisa aislada y, si el usuario cambia de altura tras
 probarla, el cambio es un commit de constantes en `navigation/BottomBarDefaults.kt`. Las
@@ -1890,7 +1988,7 @@ gráficos").
 | M11. Diálogos de Tarjeta de socio | 041 | Límite (estado 7), borrar (estado 8, foco inicial en "Cancelar") y cambiar nombre (campo con `rememberTextFieldState`, máximo 24, "Guardar" desactivado si queda en blanco) según 5d.7. Cadenas | Ninguna `Mutation` ni evento nuevos; textos exactos | Ninguno (UI) |
 | M12. Pantalla Nueva tarjeta | 042, 043 | `NewMemberCardScreen` (5e.6): vista previa, preparando, ilegible, campo con valor por defecto, ayuda y contador, "Cambiar imagen", "Guardar", diálogo del límite y diálogo "No se pudo guardar" (evento `NoSpaceDialogDismissed`, añadido en M7/M8). Cadenas | Campo sin foco inicial; el valor por defecto se pone una sola vez; textos exactos de la sección 9 del diseño (incluido "No se pudo guardar" / "No hay espacio para guardar la tarjeta. Libera espacio e inténtalo de nuevo." / "Entendido") | Ninguno (UI) |
 | M13. Navegación: tercer destino y botón central | 044, 045 | `navigation.md` 6b: claves `MemberCards` y `NewMemberCard`, `TopLevelTab.MEMBER_CARDS` (en orden de barra), tercera pila con sus decoradores, entradas, `selectTab` y `NavDisplay`; botón central de 48 dp en `AppBottomBar` (`primary`/`onPrimary` explícitos, anillo interior al estar seleccionado, capa del 10 % al pulsar, descripción "Tarjeta de socio"). `onImageClick` sin destino hasta M14. Cadena de la descripción | Atrás desde la tarjeta → Búsqueda (también desde Favoritos); botón central sin efecto en la tarjeta; reselección de Búsqueda y Favoritos como antes | Ninguno (UI). Comprobación manual del bloque (tabla) |
-| M14. Imagen ampliada (opcional) | 044 | Clave `MemberCardImage`, su entrada y `MemberCardImageScreen` (5e.7); `onImageClick` la abre | Zoom de 1× a 4× sin librería; sin barras; atrás vuelve a la tarjeta | Ninguno (UI) |
+| M14. Imagen ampliada (opcional) | 044 | Clave `MemberCardImage`, su entrada y `MemberCardImageScreen` (5e.7); `onImageClick` la abre | Zoom de 1× a 4× sin librería; sin barras de la app; atrás vuelve a la tarjeta | Ninguno (UI) |
 
 M14 es opcional según el diseño ("no imprescindible para la v1"); si el usuario lo descarta,
 el bloque termina en M13 y tocar la imagen no hace nada.
@@ -1906,7 +2004,7 @@ prueba de la altura provisional):
 | 4 | Tocar el campo de Búsqueda | El teclado tapa la barra; sin hueco encima del teclado |
 | 5 | Fuente al 200 % | Las etiquetas crecen y la barra con ellas; nada se corta |
 | 6 | Tema oscuro | Mismos roles de color |
-| 7 | Decisión del usuario | Opción 3 confirmada, o cambio a la 1 o la 2 (cambio de diseño; si es la 1, solo `BottomBarDefaults.kt`) |
+| 7 | Decisión del usuario | Opción 3 confirmada, o cambio a la 1 o la 2 (cambio de diseño; si es la 1, solo `BottomBarDefaults.kt`). **Resultado (2026-12-11): opción 3 confirmada por el usuario tras probarla en el móvil** |
 
 Comprobación manual del bloque tras M13 (y M14):
 
@@ -1927,7 +2025,7 @@ Comprobación manual del bloque tras M13 (y M14):
 | 13 | M11 | Con 5 tarjetas, "+" | Diálogo "Máximo de tarjetas" |
 | 14 | M10 | Borrar con un gestor de archivos no es posible (privado); en su lugar, con `adb shell run-as` (opcional) borrar el fichero de una tarjeta | Estado 5 con "Elegir otra imagen"; al elegir otra, la tarjeta conserva nombre y posición |
 | 15 | M8, M12 | Rotar en "Nueva tarjeta" con el nombre editado y en la tarjeta con un diálogo abierto | Se conservan la imagen, el nombre y el diálogo |
-| 16 | M14 | Tocar la imagen; pellizcar; X y atrás | Pantalla completa sin barras; zoom hasta 4×; vuelve a la tarjeta |
+| 16 | M14 | Tocar la imagen; pellizcar; X y atrás | Pantalla completa sin barras de la app (las del sistema siguen visibles, con iconos claros; sin modo inmersivo); zoom hasta 4×; vuelve a la tarjeta |
 | 17 | M14 | Con una captura real, ampliar el código y escanearlo con otro móvil o un lector | Se lee (la legibilidad depende de la captura, diseño sección 5) |
 | 18 | M2 | (Opcional, con `adb`) `adb shell bmgr backupnow <paquete>` y revisar la copia, o `run-as … ls databases no_backup` | `member_cards.db*` y las imágenes no están en la copia; nombres de los ficheros auxiliares de SQLite como en las reglas |
 
@@ -2185,6 +2283,17 @@ Comprobación manual del bloque tras M13 (y M14):
   paso 6 (decisión Minor del architect). El texto anterior de la entrada de arriba queda
   sustituido. Revisados los demás textos de 5d, 5e y 7.7 frente a la sección 9 del diseño:
   coinciden.
+- 2026-12-11: documentación alineada con lo implementado en `feature/member-card`, sin
+  cambiar ni sustituir decisiones de ADR. El usuario probó el bloque en su móvil; palabras
+  transmitidas literalmente por la sesión principal: "Acabo de probar y está todo perfecto.
+  Actualiza la documentación necesaria, haz commit, push y crea PR." Cambios: 5d.7 (filtro
+  `cardShownIds` del primer valor del pager; `maxLengthTrim`; `isValidCardName`); 5e.1
+  (`canSave`); 5e.6 (firma real de `NewMemberCardScreen` con `hiltViewModel(key =
+  sourceUri)`, estado `Preparing` con indicador y texto, `maxLengthTrim`, `Locale.ROOT`);
+  5e.7 (imagen ampliada tal como está); 7.7 (M1 a M14 implementados y probados por el
+  usuario; altura de la opción 3 de ADR-045 confirmada; fila 16 precisada: sin barras de la
+  app; decisiones Minor del bloque); 5d.6 y 5e.6 (decisiones Minor de los huecos de diseño
+  aceptadas con el bloque).
 
 ## Fuentes
 

@@ -258,6 +258,15 @@ criterio del developer.
 
 ### 6.3 Pilas, entradas y barra (`navigation/AppNavigation.kt`)
 
+> **Código actual (desde M13, rama `feature/member-card`).** El bloque de abajo es la
+> versión de dos pestañas del paso F11 y queda como registro. Hoy hay **tres** destinos en
+> orden de barra (`SEARCH`, `MEMBER_CARDS`, `FAVORITES`), tres pilas, y las decisiones de
+> la barra y del atrás salen de funciones puras de `navigation/TabNavigation.kt`
+> (`tabClickAction`, `backAction`, `isTabSelected`, `visibleStackTabs`); la barra es
+> `AppBottomBar` (ADR-045), no `NavigationBar`. Especificación vigente en 6b.3. Las reglas
+> de esta sección (una pila por pestaña, barra solo en las raíces, `scrollToTopRequest`,
+> consumo de márgenes) no cambian.
+
 ```kotlin
 @Composable
 fun AppNavigation() {
@@ -337,30 +346,39 @@ fun AppNavigation() {
 ```kotlin
 // navigation/TopLevelScaffold.kt (internal)
 /**
- * Scaffold of a tab root: the content plus the Material 3 NavigationBar with both tabs.
+ * Scaffold of a tab root: the content plus the AppBottomBar with its three items (ADR-045).
  * Screens do not know about the bar (ADR-036, point 2, P2).
  */
 @Composable
 internal fun TopLevelScaffold(
     selectedTab: TopLevelTab,
     onTabClick: (TopLevelTab) -> Unit,
+    modifier: Modifier = Modifier,
     content: @Composable () -> Unit,
 )
 ```
 
 - Solo `AppNavigation` toca las pilas y la pestaña activa (ADR-004, ADR-015). Las
   pantallas reciben callbacks y, las dos raíces, la señal `scrollToTopRequest`.
-- `TopLevelScaffold` (desde el paso M9, la barra es `AppBottomBar` de ADR-045, con los
-  mismos iconos, etiquetas y colores; desde M13 con el botón central, sección 6b):
-  `NavigationBar` de Material 3 con dos `NavigationBarItem`
-  (Búsqueda con `ic_search`; Favoritos con `ic_favorite` si está seleccionada e
-  `ic_favorite_border` si no), etiqueta siempre visible y colores de
-  `visual-criteria.md` (indicador `secondaryContainer` / `onSecondaryContainer`,
-  contenedor `surfaceContainer`). El contenido recibe el relleno del `Scaffold` y lo
-  marca como consumido (`padding(innerPadding)` + `consumeWindowInsets(innerPadding)`),
-  para que el `Scaffold` interno de cada pantalla, que usa `WindowInsets.safeDrawing`, no
-  sume dos veces la barra del sistema ni el teclado. A comprobar en el dispositivo
-  (prueba manual de F11).
+- `TopLevelScaffold`: `Scaffold` con `bottomBar = AppBottomBar(selectedTab, onTabClick)`,
+  la barra propia de ADR-045 (paso M9; botón central desde M13, sección 6b). **No** usa
+  `NavigationBar` de Material 3 (hasta M9 usaba `NavigationBar` con dos
+  `NavigationBarItem`). `AppBottomBar` (`internal`): `Surface` `surfaceContainer` con una
+  `Row` (`windowInsetsPadding(NavigationBarDefaults.windowInsets)`,
+  `heightIn(min = BottomBarHeight)`, `selectableGroup()`) y **tres huecos iguales**
+  (`weight(1f)`) en el orden de `TopLevelTab.entries`: Búsqueda (`ic_search`), botón
+  central Tarjeta de socio (círculo `primary` de 48 dp con `ic_barcode` en `onPrimary`, sin
+  etiqueta; anillo interior `onPrimary` si está seleccionado) y Favoritos (`ic_favorite`
+  si está seleccionada, `ic_favorite_border` si no). Cada hueco es `selectable` con
+  `Role.Tab`; Búsqueda y Favoritos llevan pastilla `secondaryContainer` /
+  `onSecondaryContainer` y etiqueta siempre visible. La marca de seleccionado sale de
+  `isTabSelected(tab, selectedTab)`: solo la pestaña activa. Medidas en
+  `navigation/BottomBarDefaults.kt` (64 dp, 11 sp, 56 × 28 dp, 48 dp; opción 3 de ADR-045,
+  confirmada por el usuario tras probarla en el móvil, 2026-12-11). El contenido recibe el
+  relleno del `Scaffold` y lo marca como consumido (`padding(innerPadding)` +
+  `consumeWindowInsets(innerPadding)`), para que el `Scaffold` interno de cada pantalla,
+  que usa `WindowInsets.safeDrawing`, no sume dos veces la barra del sistema ni el
+  teclado.
 - `scrollToTopRequest` es un contador. La pantalla solo reacciona a los **cambios
   posteriores** a su entrada en la composición (por ejemplo, `rememberUpdatedState` +
   `snapshotFlow { … }.drop(1)` dentro de un `LaunchedEffect`), de modo que volver a la
@@ -431,8 +449,12 @@ posterior).
 > sigue vigente para Búsqueda, Favoritos y la ficha; esta sección añade el tercer destino
 > y sustituye, desde M9 y M13, el `NavigationBar` de `TopLevelScaffold`. Diseño:
 > [tarjeta-de-socio.md](../design/screens/tarjeta-de-socio.md), secciones 1, 5, 6 y 8, y
-> [visual-criteria.md](../design/visual-criteria.md), sección 5 (Approved 2026-12-11; altura
-> de la barra provisional).
+> [visual-criteria.md](../design/visual-criteria.md), sección 5 (Approved 2026-12-11; la
+> altura de la barra, provisional en el diseño, la confirmó el usuario tras probarla en el
+> móvil el 2026-12-11).
+>
+> **Implementado** (M9, M13 y M14, rama `feature/member-card`) y probado por el usuario en
+> dispositivo ("está todo perfecto", 2026-12-11).
 
 ### 6b.1 Mapa
 
@@ -489,30 +511,65 @@ enum class TopLevelTab(val root: AppNavKey) {
 | `NewMemberCard` | `sourceUri: String` | `NewMemberCardScreen` | No | Ídem, sección 6 |
 | `MemberCardImage` | `imagePath: String` | `MemberCardImageScreen` | No | Ídem, sección 5 (opcional) |
 
-- La entrada de `NewMemberCard` crea su ViewModel con inyección asistida (`sourceUri`), como
-  la ficha (`conventions.md`, Navegación). `MemberCardImage` no tiene ViewModel: la ruta
-  basta para pintar la imagen.
+- `NewMemberCardViewModel` recibe `sourceUri` con inyección asistida, como la ficha. A
+  diferencia de la ficha, la entrada **no** crea el ViewModel: le pasa `sourceUri` a
+  `NewMemberCardScreen`, cuyo composable con estado lo obtiene en su parámetro por defecto
+  con `hiltViewModel<NewMemberCardViewModel, NewMemberCardViewModel.Factory>(key = sourceUri) { it.create(sourceUri) }`
+  (`ui-models.md`, 5e.6). Se llama dentro del contenido de la entrada, así que el
+  ViewModel sigue viviendo en el `ViewModelStore` de esa entrada (decorador de la pila).
+  `MemberCardImage` no tiene ViewModel: la ruta basta para pintar la imagen.
 
 ### 6b.3 Cambios en `AppNavigation` (especificación)
+
+Funciones puras, `internal`, en `navigation/TabNavigation.kt` (tal como están en el código;
+las cubre `TabNavigationTest` en `:presentation/src/test`):
+
+```kotlin
+internal enum class TabClickAction { SwitchTab, ScrollToTop, None }
+
+/** Other tab -> SwitchTab; the active member card button -> None; the active Search/Favorites -> ScrollToTop. */
+internal fun tabClickAction(currentTab: TopLevelTab, tappedTab: TopLevelTab): TabClickAction
+
+internal enum class BackAction { PopEntry, GoToSearch, LeaveApp }
+
+/** stackSize > 1 -> PopEntry; root of a tab other than Search -> GoToSearch; root of Search -> LeaveApp. */
+internal fun backAction(currentTab: TopLevelTab, stackSize: Int): BackAction
+
+/** Only the active tab is marked (design: on the card, only the central button). */
+internal fun isTabSelected(tab: TopLevelTab, activeTab: TopLevelTab): Boolean
+
+/** Tabs whose entries NavDisplay gets: [SEARCH], or [SEARCH, currentTab] when the active tab is not Search. */
+internal fun visibleStackTabs(currentTab: TopLevelTab): List<TopLevelTab>
+```
+
+Uso en `AppNavigation`:
 
 ```kotlin
 val memberCardsStack = rememberNavBackStack(MemberCards)
 
-fun currentStack() = when (currentTab) {
+fun stackOf(tab: TopLevelTab) = when (tab) {
     TopLevelTab.SEARCH -> searchStack
     TopLevelTab.FAVORITES -> favoritesStack
     TopLevelTab.MEMBER_CARDS -> memberCardsStack
 }
+fun currentStack() = stackOf(currentTab)
 
 fun selectTab(tab: TopLevelTab) {
-    when {
-        tab != currentTab -> currentTab = tab
-        // Design: tapping the central button while on the card does nothing.
-        tab == TopLevelTab.MEMBER_CARDS -> Unit
-        else -> scrollToTopRequests.getValue(tab).intValue++
+    when (tabClickAction(currentTab, tab)) {
+        TabClickAction.SwitchTab -> currentTab = tab
+        TabClickAction.ScrollToTop -> scrollToTopRequests.getValue(tab).intValue++
+        TabClickAction.None -> Unit   // design: the central button on the card does nothing
     }
 }
-// goBack() does not change: at the root of a non-Search tab it switches to Search.
+
+// "Exit through home": the roots of Favorites and of the member card go back to Search.
+fun goBack() {
+    when (backAction(currentTab, currentStack().size)) {
+        BackAction.PopEntry -> currentStack().removeLastOrNull()
+        BackAction.GoToSearch -> currentTab = TopLevelTab.SEARCH
+        BackAction.LeaveApp -> Unit   // never reached: NavDisplay lets the system handle it
+    }
+}
 
 entry<MemberCards> {
     TopLevelScaffold(selectedTab = TopLevelTab.MEMBER_CARDS, onTabClick = ::selectTab) {
@@ -523,19 +580,22 @@ entry<MemberCards> {
     }
 }
 entry<NewMemberCard> { key ->
-    val viewModel = hiltViewModel<NewMemberCardViewModel, NewMemberCardViewModel.Factory> { factory ->
-        factory.create(key.sourceUri)
-    }
-    NewMemberCardScreen(viewModel = viewModel, onClose = ::goBack, onSaved = ::goBack)
+    // No bar. The screen gets its own ViewModel (hiltViewModel(key = sourceUri), 5e.6).
+    NewMemberCardScreen(sourceUri = key.sourceUri, onClose = ::goBack, onSaved = ::goBack)
 }
-entry<MemberCardImage> { key -> MemberCardImageScreen(imagePath = key.imagePath, onClose = ::goBack) }
+entry<MemberCardImage> { key ->
+    // No bar (step M14). The X and back both pop it.
+    MemberCardImageScreen(imagePath = key.imagePath, onClose = ::goBack)
+}
 
 // A third rememberDecoratedNavEntries for memberCardsStack, with its own two decorators.
 NavDisplay(
-    entries = searchEntries + when (currentTab) {
-        TopLevelTab.SEARCH -> emptyList()
-        TopLevelTab.FAVORITES -> favoritesEntries
-        TopLevelTab.MEMBER_CARDS -> memberCardsEntries
+    entries = visibleStackTabs(currentTab).flatMap { tab ->
+        when (tab) {
+            TopLevelTab.SEARCH -> searchEntries
+            TopLevelTab.FAVORITES -> favoritesEntries
+            TopLevelTab.MEMBER_CARDS -> memberCardsEntries
+        }
     },
     onBack = ::goBack,
     predictivePopTransitionSpec = { _ -> popTransition(this) },
@@ -567,8 +627,10 @@ NavDisplay(
 Transiciones: las de la sección 6.4 (fundido por defecto; el mismo en el atrás predictivo).
 
 ### 6b.5 Implementación
-Pasos M9 (barra) y M13 (navegación), y M14 (imagen ampliada, opcional) de
-[ui-models.md](ui-models.md), sección 7.7. Sin tests unitarios (UI).
+Pasos M9 (barra) y M13 (navegación), y M14 (imagen ampliada) de
+[ui-models.md](ui-models.md), sección 7.7; los tres implementados y probados por el
+usuario en dispositivo (2026-12-11). La UI no tiene tests unitarios; las funciones puras de
+`TabNavigation.kt` sí (`TabNavigationTest`).
 
 ## 7. Registro
 
@@ -613,6 +675,15 @@ Pasos M9 (barra) y M13 (navegación), y M14 (imagen ampliada, opcional) de
   literalmente por la sesión principal: "Recomendadas." y "Voy a salir y no voy a estar en
   media hora, desarrolla todo para que pueda probar a la vuelta, no quiero que haya
   bloqueos". La sección 6b pasa a vigente; la 6 sigue vigente para lo que no cambia.
+- 2026-12-11: documentación alineada con lo implementado en `feature/member-card`, sin
+  cambiar decisiones. El usuario probó el bloque en su móvil; palabras transmitidas
+  literalmente por la sesión principal: "Acabo de probar y está todo perfecto. Actualiza la
+  documentación necesaria, haz commit, push y crea PR." Cambios: 6.3 describe la barra
+  `AppBottomBar` de tres elementos (no `NavigationBar`) y remite a 6b.3; 6b.2 y 6b.3 recogen
+  que `NewMemberCardScreen` obtiene su ViewModel con `hiltViewModel(key = sourceUri)` y las
+  funciones puras de `TabNavigation.kt`; `MemberCardImage` tiene entrada y pantalla (M14);
+  la altura de la opción 3 de ADR-045 queda confirmada por el usuario (la decisión de
+  ADR-045 no cambia).
 
 ## Fuentes
 

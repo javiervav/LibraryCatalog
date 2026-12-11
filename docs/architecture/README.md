@@ -59,7 +59,7 @@ en debate y no deben implementarse.
 | [ADR-042](adr/ADR-042-selector-de-imagen.md) | Selector de imagen: `OpenDocument` del sistema, sin permisos | Accepted | 2026-12-11 | ADR-002, ADR-003, ADR-004, ADR-012, ADR-013, ADR-015, ADR-041 |
 | [ADR-043](adr/ADR-043-preparar-y-mostrar-la-imagen.md) | Preparar y mostrar la imagen de la tarjeta sin librería de imágenes (excepción acotada a ADR-010) | Accepted | 2026-12-11 | ADR-003, ADR-004, ADR-008, ADR-010, ADR-011, ADR-012, ADR-013, ADR-022, ADR-034, ADR-041, ADR-042 |
 | [ADR-044](adr/ADR-044-tercer-destino-tarjeta-de-socio.md) | Tarjeta de socio como tercer destino de nivel superior con su pila (amplía ADR-036 sin sustituirlo) | Accepted | 2026-12-11 | ADR-004, ADR-015, ADR-025, ADR-036, ADR-041, ADR-042 |
-| [ADR-045](adr/ADR-045-barra-inferior-propia.md) | Barra inferior propia con constantes de altura y etiquetas | Accepted | 2026-12-11 | ADR-002, ADR-004, ADR-013, ADR-036, ADR-044 |
+| [ADR-045](adr/ADR-045-barra-inferior-propia.md) | Barra inferior propia con constantes de altura y etiquetas | Accepted (altura de la opción 3, 64 dp y 11 sp, confirmada por el usuario tras probarla en el móvil, 2026-12-11; la decisión no cambia) | 2026-12-11 | ADR-002, ADR-004, ADR-013, ADR-036, ADR-044 |
 
 ## Documentos
 

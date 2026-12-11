@@ -66,15 +66,15 @@ directamente en main."
 - Las peticiones solo se lanzan por una acción de la persona usuaria (buscar, abrir una
   ficha, cargar más, reintentar).
 
-## Tarjeta de socio y barra más baja (Approved 2026-12-11; altura de la barra PROVISIONAL)
+## Tarjeta de socio y barra más baja (Approved 2026-12-11; barra confirmada tras la prueba)
 
 **Aprobado el 2026-12-11**; palabras del usuario: "Apruebo el diseño. Quiero que se haga en
 una nueva rama." Esta sección **amplía y, donde choca, sustituye** a "Navegación" (dos
 pestañas, barra de dos destinos): ahora hay **tres destinos de primer nivel** (Búsqueda,
 Tarjeta de socio en el centro, Favoritos) más la Ficha de segundo nivel; atrás desde la
 tarjeta va a Búsqueda; las demás reglas de "Navegación" siguen. Respuestas del usuario (2026-12-11): icono
-`barcode`; barra de la opción 3 (64 dp, etiquetas de 11 sp) como **elección provisional**, a
-confirmar tras probarla en el móvil; con la tarjeta abierta solo queda marcado el botón
+`barcode`; barra de la opción 3 (64 dp, etiquetas de 11 sp) como elección que **el usuario
+confirmó tras probarla en el móvil** ("Acabo de probar y está todo perfecto."); con la tarjeta abierta solo queda marcado el botón
 central. Pantalla en
 [screens/tarjeta-de-socio.md](screens/tarjeta-de-socio.md). Decisiones del usuario del
 2026-12-11 ya recogidas: botón circular y destacado en el **centro** de la barra, que abre la
@@ -83,8 +83,8 @@ desde la tarjeta vuelve a Búsqueda**; borrar con confirmación; hasta 5 tarjeta
 entre ellas; sin subir el brillo. La navegación pasa a tres destinos de
 primer nivel (Búsqueda, Tarjeta de socio, Favoritos) más la ficha de segundo nivel, y el
 principio 3 se cumple con un anillo (forma) además del color. Tono: la pantalla no usa
-rojo (el rojo sigue reservado para fallos de la app). La altura de la barra (64 dp) es provisional hasta
-que el usuario la pruebe (visual-criteria.md, sección 5, propuesta).
+rojo (el rojo sigue reservado para fallos de la app). La altura de la barra (64 dp) está confirmada
+tras la prueba del usuario (visual-criteria.md, sección 5).
 
 ## Sensación de uso
 

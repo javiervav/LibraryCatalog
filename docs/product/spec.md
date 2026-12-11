@@ -19,7 +19,8 @@ Incluido:
 - Favoritos:
   - Se añade o quita un libro desde su ficha. También se quita desde la pestaña Favoritos.
     En la lista de resultados no hay icono de favorito.
-  - La pantalla principal alterna entre Búsqueda y Favoritos.
+  - La pantalla principal alterna entre Búsqueda y Favoritos; el botón central de la barra
+    abre la tarjeta de socio.
   - Cada favorito muestra el título y la signatura y la sala de sus ejemplares en la
     Biblioteca González Garcés. Si tiene varios ejemplares distintos, solo se muestra la
     primera signatura con su sala y cuántos ejemplares más hay. El autor y el año se ven
@@ -35,15 +36,21 @@ Incluido:
   - Se pueden reordenar los favoritos: con una pulsación larga sobre uno y arrastrándolo
     arriba o abajo. El orden se guarda y se mantiene al cerrar la app. Los favoritos
     nuevos se añaden arriba. No hay acción de deshacer el reordenado.
+- Tarjeta de socio: se pueden añadir hasta 5 tarjetas de socio de la biblioteca, cada una
+  con un nombre, eligiendo una imagen del dispositivo (normalmente una captura de pantalla de
+  la tarjeta). Se abren desde un botón circular situado en el centro de la barra inferior y
+  se cambia de una a otra deslizando. Se puede cambiar el nombre de una tarjeta y borrarla
+  (con confirmación). La imagen y el nombre se guardan solo en el dispositivo y no se envían
+  a ningún servidor.
 - Estados de carga, vacío (sin resultados) y error (sin conexión o fallo del servicio).
 
 Excluido de la v1: historial de búsquedas, caché de búsquedas y fichas, uso sin conexión
-(salvo ver los datos guardados de los favoritos), selección de biblioteca, selector de
+(salvo ver los datos guardados de los favoritos y las tarjetas de socio), selección de biblioteca, selector de
 campo de búsqueda (título, autor, ISBN).
 
 ## Restricciones
 - Funciona en línea. Sin conexión, muestra un error claro y permite reintentar; solo los
-  datos guardados de los favoritos se ven sin conexión.
+  datos guardados de los favoritos y las tarjetas de socio se ven sin conexión.
 - La búsqueda se limita a los fondos de la Biblioteca González Garcés y la
   disponibilidad se muestra para esa biblioteca.
 - Interfaz solo en castellano. El contenido del catálogo se muestra tal como lo
