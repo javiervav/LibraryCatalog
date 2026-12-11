@@ -126,4 +126,21 @@
         <item quantity="one">Y %d ejemplar más</item>
         <item quantity="other">Y %d ejemplares más</item>
     </plurals>
+
+    <!-- Member card screen. Texts fixed by docs/design/screens/tarjeta-de-socio.md, section 9 (Spanish). -->
+    <string name="membercards_title">Tarjeta de socio</string>
+    <string name="membercards_add_description">Añadir tarjeta</string>
+    <string name="membercards_empty_title">Añade tu tarjeta de socio</string>
+    <string name="membercards_empty_text">Elige una captura de pantalla de tu tarjeta de la biblioteca para tenerla a mano. Se guarda solo en este dispositivo.</string>
+    <string name="membercards_empty_action">Elegir una imagen</string>
+    <string name="membercards_rename">Cambiar nombre</string>
+    <string name="membercards_delete">Borrar</string>
+    <string name="membercards_image_error_title">No se pudo abrir la imagen</string>
+    <string name="membercards_image_error_text">La imagen guardada no se puede leer. Elige otra o borra esta tarjeta.</string>
+    <string name="membercards_image_error_action">Elegir otra imagen</string>
+
+    <!-- Spoken forms (design, "Accesibilidad"): not visible texts. -->
+    <string name="membercards_loading_announcement">Cargando tarjetas…</string>
+    <string name="membercards_position_description">Tarjeta %1$d de %2$d</string>
+    <string name="membercards_image_loading_description">Cargando la imagen</string>
 </resources>
