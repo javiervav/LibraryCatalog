@@ -3,6 +3,8 @@
     <!-- Bottom navigation bar. Tab names fixed by docs/design/screens/favoritos.md (Spanish). -->
     <string name="nav_tab_search" tools:ignore="Typos">Búsqueda</string>
     <string name="nav_tab_favorites">Favoritos</string>
+    <!-- Spoken name of the central button, which has no visible label (tarjeta-de-socio.md, section 1). -->
+    <string name="nav_tab_member_cards">Tarjeta de socio</string>
 
     <!-- Search screen. Texts fixed by docs/design/screens/busqueda-y-resultados.md (Spanish). -->
     <string name="search_field_placeholder" tools:ignore="Typos">Buscar por título, autor o ISBN</string>

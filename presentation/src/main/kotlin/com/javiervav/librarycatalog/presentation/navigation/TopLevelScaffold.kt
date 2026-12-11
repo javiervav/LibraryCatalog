@@ -8,7 +8,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 
 /**
- * Scaffold of a tab root: the content plus the AppBottomBar with both tabs.
+ * Scaffold of a tab root: the content plus the AppBottomBar with its three items.
  * Screens do not know about the bar (ADR-036, point 2, P2).
  */
 @Composable

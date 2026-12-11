@@ -60,6 +60,7 @@ import com.javiervav.librarycatalog.presentation.R
 import com.javiervav.librarycatalog.presentation.common.StoredImage
 import com.javiervav.librarycatalog.presentation.membercards.LimitReachedDialog
 import com.javiervav.librarycatalog.presentation.search.MaxContentWidth
+import java.util.Locale
 
 /** MIME filter of the system picker (ADR-042). */
 private val ImageMimeTypes = arrayOf("image/*")
@@ -76,7 +77,7 @@ fun NewMemberCardScreen(
     onClose: () -> Unit,
     onSaved: () -> Unit,
     modifier: Modifier = Modifier,
-    viewModel: NewMemberCardViewModel = hiltViewModel<NewMemberCardViewModel, NewMemberCardViewModel.Factory> {
+    viewModel: NewMemberCardViewModel = hiltViewModel<NewMemberCardViewModel, NewMemberCardViewModel.Factory>(key = sourceUri) {
         it.create(sourceUri)
     },
 ) {
@@ -114,7 +115,7 @@ internal fun NewMemberCardScreen(
             existingNames = state.existingNames,
             alreadyApplied = defaultNameApplied,
             currentText = fieldState.text,
-        ) { n -> String.format(defaultNameTemplate, n) }
+        ) { n -> String.format(Locale.ROOT, defaultNameTemplate, n) }
         if (state.existingNames != null) defaultNameApplied = true
         if (name != null) fieldState.setTextAndPlaceCursorAtEnd(name)
     }

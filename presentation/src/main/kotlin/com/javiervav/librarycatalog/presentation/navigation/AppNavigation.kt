@@ -20,6 +20,8 @@ import com.javiervav.librarycatalog.domain.model.BookId
 import com.javiervav.librarycatalog.presentation.detail.DetailScreen
 import com.javiervav.librarycatalog.presentation.detail.DetailViewModel
 import com.javiervav.librarycatalog.presentation.favorites.FavoritesScreen
+import com.javiervav.librarycatalog.presentation.membercards.MemberCardsScreen
+import com.javiervav.librarycatalog.presentation.newmembercard.NewMemberCardScreen
 import com.javiervav.librarycatalog.presentation.search.SearchScreen
 
 /**
@@ -30,29 +32,39 @@ import com.javiervav.librarycatalog.presentation.search.SearchScreen
 fun AppNavigation() {
     val searchStack = rememberNavBackStack(Search)
     val favoritesStack = rememberNavBackStack(Favorites)
+    val memberCardsStack = rememberNavBackStack(MemberCards)
     var currentTab by rememberSaveable { mutableStateOf(TopLevelTab.SEARCH) }
     // "Back to top" request per tab (tab tapped again). UI signal, not saved.
     val scrollToTopRequests = remember { TopLevelTab.entries.associateWith { mutableIntStateOf(0) } }
     val popTransition = defaultPopTransitionSpec<NavKey>()
 
-    fun currentStack() = if (currentTab == TopLevelTab.SEARCH) searchStack else favoritesStack
+    fun stackOf(tab: TopLevelTab) = when (tab) {
+        TopLevelTab.SEARCH -> searchStack
+        TopLevelTab.FAVORITES -> favoritesStack
+        TopLevelTab.MEMBER_CARDS -> memberCardsStack
+    }
+
+    fun currentStack() = stackOf(currentTab)
 
     fun openDetail(bookId: String) {
         currentStack().add(Detail(bookId))
     }
 
     fun selectTab(tab: TopLevelTab) {
-        if (tab == currentTab) scrollToTopRequests.getValue(tab).intValue++ else currentTab = tab
+        when (tabClickAction(currentTab, tab)) {
+            TabClickAction.SwitchTab -> currentTab = tab
+            TabClickAction.ScrollToTop -> scrollToTopRequests.getValue(tab).intValue++
+            TabClickAction.None -> Unit
+        }
     }
 
-    // "Exit through home": the root of Favorites goes back to Search; the root of Search is never
-    // reached here (NavDisplay lets the system handle back with one entry).
+    // "Exit through home": the root of Favorites and of the member card goes back to Search; the
+    // root of Search is never reached here (NavDisplay lets the system handle back with one entry).
     fun goBack() {
-        val stack = currentStack()
-        if (stack.size > 1) {
-            stack.removeLastOrNull()
-        } else if (currentTab != TopLevelTab.SEARCH) {
-            currentTab = TopLevelTab.SEARCH
+        when (backAction(currentTab, currentStack().size)) {
+            BackAction.PopEntry -> currentStack().removeLastOrNull()
+            BackAction.GoToSearch -> currentTab = TopLevelTab.SEARCH
+            BackAction.LeaveApp -> Unit
         }
     }
 
@@ -72,6 +84,20 @@ fun AppNavigation() {
                     scrollToTopRequest = scrollToTopRequests.getValue(TopLevelTab.FAVORITES).intValue,
                 )
             }
+        }
+        entry<MemberCards> {
+            TopLevelScaffold(selectedTab = TopLevelTab.MEMBER_CARDS, onTabClick = ::selectTab) {
+                MemberCardsScreen(
+                    onImagePicked = { uri -> memberCardsStack.add(NewMemberCard(uri)) },
+                    // The full-screen image (MemberCardImage, step M14) does not exist yet:
+                    // tapping the image does nothing until M14 opens it.
+                    onImageClick = {},
+                )
+            }
+        }
+        entry<NewMemberCard> { key ->
+            // No bar: second level of the member card stack. Closing and saving both go back to it.
+            NewMemberCardScreen(sourceUri = key.sourceUri, onClose = ::goBack, onSaved = ::goBack)
         }
         entry<Detail> { key ->
             val viewModel = hiltViewModel<DetailViewModel, DetailViewModel.Factory> { factory ->
@@ -100,8 +126,23 @@ fun AppNavigation() {
         entryProvider = entryProvider,
     )
 
+    val memberCardsEntries = rememberDecoratedNavEntries(
+        backStack = memberCardsStack,
+        entryDecorators = listOf(
+            rememberSaveableStateHolderNavEntryDecorator(),
+            rememberViewModelStoreNavEntryDecorator(),
+        ),
+        entryProvider = entryProvider,
+    )
+
     NavDisplay(
-        entries = if (currentTab == TopLevelTab.SEARCH) searchEntries else searchEntries + favoritesEntries,
+        entries = visibleStackTabs(currentTab).flatMap { tab ->
+            when (tab) {
+                TopLevelTab.SEARCH -> searchEntries
+                TopLevelTab.FAVORITES -> favoritesEntries
+                TopLevelTab.MEMBER_CARDS -> memberCardsEntries
+            }
+        },
         onBack = ::goBack,
         // Same fade as the top-bar arrow (navigation.md, section 4); unchanged by ADR-036.
         predictivePopTransitionSpec = { _ -> popTransition(this) },

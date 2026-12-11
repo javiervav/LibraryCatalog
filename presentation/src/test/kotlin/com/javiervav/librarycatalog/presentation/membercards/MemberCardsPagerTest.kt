@@ -64,7 +64,7 @@ class MemberCardsPagerTest {
 
     @Test
     fun `card shown ids drop repeats and nulls`() = runTest {
-        val ids = flowOf("a", "a", null, "b", "b", "a").cardShownIds().toList()
+        val ids = flowOf("a", "a", null, "b", "b", "a").cardShownIds { "a" }.toList()
         assertEquals(listOf("a", "b", "a"), ids)
     }
 
@@ -73,7 +73,32 @@ class MemberCardsPagerTest {
         // Page 1 showed "b"; after deleting it the same page shows "c".
         val before = settledCardId(cards, 1)
         val after = settledCardId(cards.filterNot { it.id == "b" }, 1)
-        assertEquals(listOf("b", "c"), flowOf(before, after).cardShownIds().toList())
+        assertEquals(listOf("b", "c"), flowOf(before, after).cardShownIds { "b" }.toList())
+    }
+
+    @Test
+    fun `a restored pager page that differs from the state card is not reported`() = runTest {
+        // Back from "Nueva tarjeta": the pager restores page 0 ("a") but the state selected "c".
+        // The start position must not undo the selection; the settle on "c" after the scroll does.
+        val ids = flowOf("a", "c").cardShownIds { "c" }.toList()
+        assertEquals(listOf("c"), ids)
+    }
+
+    @Test
+    fun `a start page equal to the state card is still reported once`() = runTest {
+        assertEquals(listOf("b"), flowOf("b", "b").cardShownIds { "b" }.toList())
+    }
+
+    @Test
+    fun `after the start page every change is reported even if it differs from the state card`() = runTest {
+        // The person swipes: the state card is still the old one when the pager settles.
+        assertEquals(listOf("a", "b", "c"), flowOf("a", "b", "c").cardShownIds { "a" }.toList())
+    }
+
+    @Test
+    fun `swiping back to the dropped start page is reported`() = runTest {
+        // Start "a" dropped (state wants "c"), then "c", then the person swipes back to "a".
+        assertEquals(listOf("c", "a"), flowOf("a", "c", "a").cardShownIds { "c" }.toList())
     }
 
     @Test

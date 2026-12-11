@@ -24,5 +24,5 @@ internal val BottomBarLabelSize: TextUnit = 11.sp
 /** Size of the pill behind the selected icon. */
 internal val BottomBarIndicatorSize: DpSize = DpSize(width = 56.dp, height = 28.dp)
 
-/** Size of the central button (used from M13; defined here so all measures live in one file). */
+/** Size of the central member card button (ADR-044, ADR-045). */
 internal val BottomBarCenterButtonSize: Dp = 48.dp

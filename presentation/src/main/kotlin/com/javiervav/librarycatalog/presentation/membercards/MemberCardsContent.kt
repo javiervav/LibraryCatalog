@@ -135,7 +135,8 @@ internal fun MemberCardsContent(
  *   card, unless the pager already shows it or the person is swiping;
  * - pager to state: `CardShown` only when the pager settles on a page with another card id, so
  *   each settled card is reported once (and written once as the last shown), not on each
- *   recomposition.
+ *   recomposition. The pager's starting page is not reported when the state wants another card:
+ *   a saved pager restored after "Nueva tarjeta" would otherwise undo the new card's selection.
  */
 @Composable
 private fun CardsPagerSync(
@@ -145,6 +146,7 @@ private fun CardsPagerSync(
 ) {
     val latestCards by rememberUpdatedState(state.cards)
     val latestOnEvent by rememberUpdatedState(onEvent)
+    val latestCurrentCardId by rememberUpdatedState(state.currentCardId)
 
     LaunchedEffect(state.currentCardId) {
         val page = pageToScrollTo(
@@ -157,7 +159,7 @@ private fun CardsPagerSync(
     }
     LaunchedEffect(pagerState) {
         snapshotFlow { settledCardId(latestCards, pagerState.settledPage) }
-            .cardShownIds()
+            .cardShownIds { latestCurrentCardId }
             .collect { id -> latestOnEvent(MemberCardsUIEvent.CardShown(id)) }
     }
 }

@@ -1,0 +1,89 @@
+package com.javiervav.librarycatalog.presentation.navigation
+
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertTrue
+
+class TabNavigationTest {
+    @Test
+    fun `tabs are in bar order with the member card in the center`() {
+        assertEquals(
+            listOf(TopLevelTab.SEARCH, TopLevelTab.MEMBER_CARDS, TopLevelTab.FAVORITES),
+            TopLevelTab.entries,
+        )
+    }
+
+    @Test
+    fun `each tab has its own root key`() {
+        assertEquals(Search, TopLevelTab.SEARCH.root)
+        assertEquals(MemberCards, TopLevelTab.MEMBER_CARDS.root)
+        assertEquals(Favorites, TopLevelTab.FAVORITES.root)
+    }
+
+    @Test
+    fun `tapping another tab switches to it`() {
+        TopLevelTab.entries.forEach { current ->
+            TopLevelTab.entries.filter { it != current }.forEach { tapped ->
+                assertEquals(TabClickAction.SwitchTab, tabClickAction(current, tapped))
+            }
+        }
+    }
+
+    @Test
+    fun `tapping the active Search or Favorites sends the list to the top`() {
+        assertEquals(TabClickAction.ScrollToTop, tabClickAction(TopLevelTab.SEARCH, TopLevelTab.SEARCH))
+        assertEquals(TabClickAction.ScrollToTop, tabClickAction(TopLevelTab.FAVORITES, TopLevelTab.FAVORITES))
+    }
+
+    @Test
+    fun `tapping the central button with the member card open does nothing`() {
+        assertEquals(TabClickAction.None, tabClickAction(TopLevelTab.MEMBER_CARDS, TopLevelTab.MEMBER_CARDS))
+    }
+
+    @Test
+    fun `only the active tab is selected`() {
+        TopLevelTab.entries.forEach { active ->
+            TopLevelTab.entries.forEach { tab -> assertEquals(tab == active, isTabSelected(tab, active)) }
+        }
+        // The central button is marked only while the member card is open.
+        assertTrue(isTabSelected(TopLevelTab.MEMBER_CARDS, TopLevelTab.MEMBER_CARDS))
+        assertFalse(isTabSelected(TopLevelTab.MEMBER_CARDS, TopLevelTab.SEARCH))
+        assertFalse(isTabSelected(TopLevelTab.MEMBER_CARDS, TopLevelTab.FAVORITES))
+        assertFalse(isTabSelected(TopLevelTab.SEARCH, TopLevelTab.MEMBER_CARDS))
+        assertFalse(isTabSelected(TopLevelTab.FAVORITES, TopLevelTab.MEMBER_CARDS))
+    }
+
+    @Test
+    fun `back removes the top entry when the stack has more than one`() {
+        TopLevelTab.entries.forEach { assertEquals(BackAction.PopEntry, backAction(it, stackSize = 2)) }
+    }
+
+    @Test
+    fun `back at the root of the member card or Favorites goes to Search`() {
+        assertEquals(BackAction.GoToSearch, backAction(TopLevelTab.MEMBER_CARDS, stackSize = 1))
+        assertEquals(BackAction.GoToSearch, backAction(TopLevelTab.FAVORITES, stackSize = 1))
+    }
+
+    @Test
+    fun `back at the root of Search leaves to the system`() {
+        assertEquals(BackAction.LeaveApp, backAction(TopLevelTab.SEARCH, stackSize = 1))
+    }
+
+    @Test
+    fun `back from the member card reached through Favorites ends on Search with Favorites kept`() {
+        // Favorites root -> central button -> back: the active tab is Search; Favorites' own stack
+        // is never touched by this rule (it is only a tab switch).
+        var current = TopLevelTab.FAVORITES
+        if (tabClickAction(current, TopLevelTab.MEMBER_CARDS) == TabClickAction.SwitchTab) current = TopLevelTab.MEMBER_CARDS
+        assertEquals(TopLevelTab.MEMBER_CARDS, current)
+        assertEquals(BackAction.GoToSearch, backAction(current, stackSize = 1))
+    }
+
+    @Test
+    fun `NavDisplay gets Search first and the active tab behind it`() {
+        assertEquals(listOf(TopLevelTab.SEARCH), visibleStackTabs(TopLevelTab.SEARCH))
+        assertEquals(listOf(TopLevelTab.SEARCH, TopLevelTab.FAVORITES), visibleStackTabs(TopLevelTab.FAVORITES))
+        assertEquals(listOf(TopLevelTab.SEARCH, TopLevelTab.MEMBER_CARDS), visibleStackTabs(TopLevelTab.MEMBER_CARDS))
+    }
+}

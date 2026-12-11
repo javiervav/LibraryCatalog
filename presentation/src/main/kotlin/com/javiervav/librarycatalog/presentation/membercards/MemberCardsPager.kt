@@ -3,6 +3,7 @@ package com.javiervav.librarycatalog.presentation.membercards
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.flow
 
 /**
  * Pure rules that tie the pager to the state (ui-models.md, 5d.7). The state decides the card to
@@ -43,8 +44,21 @@ internal fun settledCardId(cards: List<MemberCardUIModel>, settledPage: Int): St
  * and none while the id does not change. A deleted card that leaves the same page on another card
  * does change the id, so it is reported. This is what keeps the pager and the state from feeding
  * each other: the event arrives when the page is already settled and repeats are dropped.
+ *
+ * The first value is the page the pager starts on, not something the person did. It is dropped
+ * when it differs from [stateCardId] (the card the state wants shown): that happens when the
+ * pager comes back with its saved page (for example after "Nueva tarjeta") while the state already
+ * selected the new card. Reporting it would put the old card back before the pager scrolls to the
+ * new one. If it equals the state card it is harmless and goes through as before.
  */
-internal fun Flow<String?>.cardShownIds(): Flow<String> = filterNotNull().distinctUntilChanged()
+internal fun Flow<String?>.cardShownIds(stateCardId: () -> String): Flow<String> = flow {
+    var first = true
+    filterNotNull().distinctUntilChanged().collect { id ->
+        val isStartPosition = first
+        first = false
+        if (!isStartPosition || id == stateCardId()) emit(id)
+    }
+}
 
 /** Index in [cards] of the card the name, dots and buttons refer to, whatever the pager reports. */
 internal fun visibleCardIndex(cardCount: Int, currentPage: Int): Int =

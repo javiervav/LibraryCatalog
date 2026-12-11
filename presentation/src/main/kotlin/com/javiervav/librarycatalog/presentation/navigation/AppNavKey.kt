@@ -18,3 +18,15 @@ data class Detail(val bookId: String) : AppNavKey
 /** Root of the Favorites tab (ADR-036). */
 @Serializable
 data object Favorites : AppNavKey
+
+/** Root of the member card tab (ADR-044). */
+@Serializable
+data object MemberCards : AppNavKey
+
+/** "Nueva tarjeta". [sourceUri] is the content URI chosen in the system picker, as text (ADR-042). */
+@Serializable
+data class NewMemberCard(val sourceUri: String) : AppNavKey
+
+/** Full-screen card image (design, section 5; optional step M14). [imagePath] is the stored image path. */
+@Serializable
+data class MemberCardImage(val imagePath: String) : AppNavKey
