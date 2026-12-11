@@ -46,7 +46,7 @@ internal fun MemberCardsDialog(
 }
 
 @Composable
-private fun LimitReachedDialog(onDismiss: () -> Unit) {
+internal fun LimitReachedDialog(onDismiss: () -> Unit) {
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.membercards_limit_title)) },
