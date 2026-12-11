@@ -12,8 +12,10 @@ import com.javiervav.librarycatalog.data.datasource.remote.CatalogRemoteDataSour
 import com.javiervav.librarycatalog.data.datasource.remote.OpacCatalogRemoteDataSource
 import com.javiervav.librarycatalog.data.repository.DefaultCatalogRepository
 import com.javiervav.librarycatalog.data.repository.DefaultFavoritesRepository
+import com.javiervav.librarycatalog.data.repository.DefaultMemberCardRepository
 import com.javiervav.librarycatalog.domain.repository.CatalogRepository
 import com.javiervav.librarycatalog.domain.repository.FavoritesRepository
+import com.javiervav.librarycatalog.domain.repository.MemberCardRepository
 import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn
@@ -43,4 +45,7 @@ internal abstract class DataBindingsModule {
 
     @Binds
     abstract fun bindMemberCardImagePreparer(impl: AndroidMemberCardImagePreparer): MemberCardImagePreparer
+
+    @Binds
+    abstract fun bindMemberCardRepository(impl: DefaultMemberCardRepository): MemberCardRepository
 }
