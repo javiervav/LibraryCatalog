@@ -1,8 +1,10 @@
 # Navegación
 
-Derived from: [ADR-002](adr/ADR-002-versiones-base-toolchain.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md), [ADR-022](adr/ADR-022-modelos-de-ui-propios.md), [ADR-025](adr/ADR-025-estado-tras-cierre-del-proceso.md); sección 6 además de [ADR-033](adr/ADR-033-datos-de-favoritos-y-peticiones.md), [ADR-035](adr/ADR-035-fuente-unica-de-verdad-de-favoritos.md) y [ADR-036](adr/ADR-036-navegacion-con-pestanas.md)
+Derived from: [ADR-002](adr/ADR-002-versiones-base-toolchain.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md), [ADR-022](adr/ADR-022-modelos-de-ui-propios.md), [ADR-025](adr/ADR-025-estado-tras-cierre-del-proceso.md); sección 6 además de [ADR-033](adr/ADR-033-datos-de-favoritos-y-peticiones.md), [ADR-035](adr/ADR-035-fuente-unica-de-verdad-de-favoritos.md) y [ADR-036](adr/ADR-036-navegacion-con-pestanas.md); sección 6b de [ADR-042](adr/ADR-042-selector-de-imagen.md), [ADR-044](adr/ADR-044-tercer-destino-tarjeta-de-socio.md) y [ADR-045](adr/ADR-045-barra-inferior-propia.md)
 
-> **Estado: Vigente.** Aprobado por el usuario el 2026-12-07. La **sección 6** (pestañas
+> **Estado: Vigente.** Aprobado por el usuario el 2026-12-07. La **sección 6b** (tercer
+> destino "Tarjeta de socio" y barra propia, ADR-044 y ADR-045, Accepted el 2026-12-11)
+> amplía la sección 6. La **sección 6** (pestañas
 > Búsqueda y Favoritos, [ADR-036](adr/ADR-036-navegacion-con-pestanas.md), Accepted el
 > 2026-12-09) es el diseño vigente de la navegación y **sustituye a las secciones 1 a 3**
 > (mapa, claves y pila única). El paso F11 (`ui-models.md`, 7.3) ya está implementado
@@ -256,6 +258,15 @@ criterio del developer.
 
 ### 6.3 Pilas, entradas y barra (`navigation/AppNavigation.kt`)
 
+> **Código actual (desde M13, rama `feature/member-card`).** El bloque de abajo es la
+> versión de dos pestañas del paso F11 y queda como registro. Hoy hay **tres** destinos en
+> orden de barra (`SEARCH`, `MEMBER_CARDS`, `FAVORITES`), tres pilas, y las decisiones de
+> la barra y del atrás salen de funciones puras de `navigation/TabNavigation.kt`
+> (`tabClickAction`, `backAction`, `isTabSelected`, `visibleStackTabs`); la barra es
+> `AppBottomBar` (ADR-045), no `NavigationBar`. Especificación vigente en 6b.3. Las reglas
+> de esta sección (una pila por pestaña, barra solo en las raíces, `scrollToTopRequest`,
+> consumo de márgenes) no cambian.
+
 ```kotlin
 @Composable
 fun AppNavigation() {
@@ -335,28 +346,39 @@ fun AppNavigation() {
 ```kotlin
 // navigation/TopLevelScaffold.kt (internal)
 /**
- * Scaffold of a tab root: the content plus the Material 3 NavigationBar with both tabs.
+ * Scaffold of a tab root: the content plus the AppBottomBar with its three items (ADR-045).
  * Screens do not know about the bar (ADR-036, point 2, P2).
  */
 @Composable
 internal fun TopLevelScaffold(
     selectedTab: TopLevelTab,
     onTabClick: (TopLevelTab) -> Unit,
+    modifier: Modifier = Modifier,
     content: @Composable () -> Unit,
 )
 ```
 
 - Solo `AppNavigation` toca las pilas y la pestaña activa (ADR-004, ADR-015). Las
   pantallas reciben callbacks y, las dos raíces, la señal `scrollToTopRequest`.
-- `TopLevelScaffold`: `NavigationBar` de Material 3 con dos `NavigationBarItem`
-  (Búsqueda con `ic_search`; Favoritos con `ic_favorite` si está seleccionada e
-  `ic_favorite_border` si no), etiqueta siempre visible y colores de
-  `visual-criteria.md` (indicador `secondaryContainer` / `onSecondaryContainer`,
-  contenedor `surfaceContainer`). El contenido recibe el relleno del `Scaffold` y lo
-  marca como consumido (`padding(innerPadding)` + `consumeWindowInsets(innerPadding)`),
-  para que el `Scaffold` interno de cada pantalla, que usa `WindowInsets.safeDrawing`, no
-  sume dos veces la barra del sistema ni el teclado. A comprobar en el dispositivo
-  (prueba manual de F11).
+- `TopLevelScaffold`: `Scaffold` con `bottomBar = AppBottomBar(selectedTab, onTabClick)`,
+  la barra propia de ADR-045 (paso M9; botón central desde M13, sección 6b). **No** usa
+  `NavigationBar` de Material 3 (hasta M9 usaba `NavigationBar` con dos
+  `NavigationBarItem`). `AppBottomBar` (`internal`): `Surface` `surfaceContainer` con una
+  `Row` (`windowInsetsPadding(NavigationBarDefaults.windowInsets)`,
+  `heightIn(min = BottomBarHeight)`, `selectableGroup()`) y **tres huecos iguales**
+  (`weight(1f)`) en el orden de `TopLevelTab.entries`: Búsqueda (`ic_search`), botón
+  central Tarjeta de socio (círculo `primary` de 48 dp con `ic_barcode` en `onPrimary`, sin
+  etiqueta; anillo interior `onPrimary` si está seleccionado) y Favoritos (`ic_favorite`
+  si está seleccionada, `ic_favorite_border` si no). Cada hueco es `selectable` con
+  `Role.Tab`; Búsqueda y Favoritos llevan pastilla `secondaryContainer` /
+  `onSecondaryContainer` y etiqueta siempre visible. La marca de seleccionado sale de
+  `isTabSelected(tab, selectedTab)`: solo la pestaña activa. Medidas en
+  `navigation/BottomBarDefaults.kt` (64 dp, 11 sp, 56 × 28 dp, 48 dp; opción 3 de ADR-045,
+  confirmada por el usuario tras probarla en el móvil, 2026-12-11). El contenido recibe el
+  relleno del `Scaffold` y lo marca como consumido (`padding(innerPadding)` +
+  `consumeWindowInsets(innerPadding)`), para que el `Scaffold` interno de cada pantalla,
+  que usa `WindowInsets.safeDrawing`, no sume dos veces la barra del sistema ni el
+  teclado.
 - `scrollToTopRequest` es un contador. La pantalla solo reacciona a los **cambios
   posteriores** a su entrada en la composición (por ejemplo, `rememberUpdatedState` +
   `snapshotFlow { … }.drop(1)` dentro de un `LaunchedEffect`), de modo que volver a la
@@ -419,6 +441,197 @@ Paso F11 de [ui-models.md](ui-models.md), sección 7.3 (último del bloque de fa
 El teclado sin foco inicial, paso K1 de la sección 7.6. Sin tests unitarios (UI; fase
 posterior).
 
+## 6b. Tercer destino: Tarjeta de socio (ADR-044 y ADR-045)
+
+> **Vigente (2026-12-11).** [ADR-044](adr/ADR-044-tercer-destino-tarjeta-de-socio.md)
+> (tercer destino con su pila; amplía ADR-036) y
+> [ADR-045](adr/ADR-045-barra-inferior-propia.md) (barra propia), Accepted. La sección 6
+> sigue vigente para Búsqueda, Favoritos y la ficha; esta sección añade el tercer destino
+> y sustituye, desde M9 y M13, el `NavigationBar` de `TopLevelScaffold`. Diseño:
+> [tarjeta-de-socio.md](../design/screens/tarjeta-de-socio.md), secciones 1, 5, 6 y 8, y
+> [visual-criteria.md](../design/visual-criteria.md), sección 5 (Approved 2026-12-11; la
+> altura de la barra, provisional en el diseño, la confirmó el usuario tras probarla en el
+> móvil el 2026-12-11).
+>
+> **Implementado** (M9, M13 y M14, rama `feature/member-card`) y probado por el usuario en
+> dispositivo ("está todo perfecto", 2026-12-11).
+
+### 6b.1 Mapa
+
+```mermaid
+graph LR
+    Open((Abrir la app)) --> Search["Search<br/>Búsqueda"]
+    Search -- "barra: Favoritos" --> Fav["Favorites"]
+    Search -- "barra: botón central" --> MC["MemberCards<br/>Tarjeta de socio"]
+    Fav -- "barra: botón central" --> MC
+    MC -- "barra: Búsqueda, o atrás" --> Search
+    MC -- "barra: Favoritos" --> Fav
+    Fav -- "barra: Búsqueda, o atrás" --> Search
+    MC -- "onImagePicked(uri)" --> New["NewMemberCard(sourceUri)<br/>Nueva tarjeta, sin barra"]
+    New -- "X, atrás o Guardar" --> MC
+    MC -- "onImageClick(path)" --> Zoom["MemberCardImage(imagePath)<br/>Imagen ampliada, sin barra"]
+    Zoom -- "X o atrás" --> MC
+    Search -- "atrás" --> Exit((Salir de la app))
+```
+
+- Tres pilas: `[Search, …]`, `[Favorites, …]` y `[MemberCards, …]`. "Nueva tarjeta" y la
+  imagen ampliada se apilan en la de la tarjeta. La ficha sigue como en la sección 6.
+- La barra solo se ve en las tres raíces (`TopLevelScaffold`). Con la tarjeta abierta, solo
+  el botón central está marcado.
+- Los diálogos (límite, borrar, cambiar nombre) **no** son destinos: son estado de la
+  pantalla (`ui-models.md`, 5d). El selector de archivos del sistema es una actividad
+  externa, no una clave (ADR-042).
+
+### 6b.2 Claves
+
+```kotlin
+/** Root of the member card destination (ADR-044). */
+@Serializable
+data object MemberCards : AppNavKey
+
+/** "Nueva tarjeta". [sourceUri] is the content URI chosen in the system picker, as text (ADR-042). */
+@Serializable
+data class NewMemberCard(val sourceUri: String) : AppNavKey
+
+/** Full-screen image (design, section 5). [imagePath] is MemberCardUIModel.imagePath. */
+@Serializable
+data class MemberCardImage(val imagePath: String) : AppNavKey
+
+/** Top-level destinations, in bar order (ADR-036, ADR-044). */
+enum class TopLevelTab(val root: AppNavKey) {
+    SEARCH(Search),
+    MEMBER_CARDS(MemberCards),
+    FAVORITES(Favorites),
+}
+```
+
+| Clave | Argumentos | Pantalla | Barra | Diseño |
+|-------|-----------|----------|-------|--------|
+| `MemberCards` | Ninguno | `MemberCardsScreen` | Sí (botón central marcado) | [tarjeta-de-socio.md](../design/screens/tarjeta-de-socio.md), secciones 1, 3 y 4 |
+| `NewMemberCard` | `sourceUri: String` | `NewMemberCardScreen` | No | Ídem, sección 6 |
+| `MemberCardImage` | `imagePath: String` | `MemberCardImageScreen` | No | Ídem, sección 5 (opcional) |
+
+- `NewMemberCardViewModel` recibe `sourceUri` con inyección asistida, como la ficha. A
+  diferencia de la ficha, la entrada **no** crea el ViewModel: le pasa `sourceUri` a
+  `NewMemberCardScreen`, cuyo composable con estado lo obtiene en su parámetro por defecto
+  con `hiltViewModel<NewMemberCardViewModel, NewMemberCardViewModel.Factory>(key = sourceUri) { it.create(sourceUri) }`
+  (`ui-models.md`, 5e.6). Se llama dentro del contenido de la entrada, así que el
+  ViewModel sigue viviendo en el `ViewModelStore` de esa entrada (decorador de la pila).
+  `MemberCardImage` no tiene ViewModel: la ruta basta para pintar la imagen.
+
+### 6b.3 Cambios en `AppNavigation` (especificación)
+
+Funciones puras, `internal`, en `navigation/TabNavigation.kt` (tal como están en el código;
+las cubre `TabNavigationTest` en `:presentation/src/test`):
+
+```kotlin
+internal enum class TabClickAction { SwitchTab, ScrollToTop, None }
+
+/** Other tab -> SwitchTab; the active member card button -> None; the active Search/Favorites -> ScrollToTop. */
+internal fun tabClickAction(currentTab: TopLevelTab, tappedTab: TopLevelTab): TabClickAction
+
+internal enum class BackAction { PopEntry, GoToSearch, LeaveApp }
+
+/** stackSize > 1 -> PopEntry; root of a tab other than Search -> GoToSearch; root of Search -> LeaveApp. */
+internal fun backAction(currentTab: TopLevelTab, stackSize: Int): BackAction
+
+/** Only the active tab is marked (design: on the card, only the central button). */
+internal fun isTabSelected(tab: TopLevelTab, activeTab: TopLevelTab): Boolean
+
+/** Tabs whose entries NavDisplay gets: [SEARCH], or [SEARCH, currentTab] when the active tab is not Search. */
+internal fun visibleStackTabs(currentTab: TopLevelTab): List<TopLevelTab>
+```
+
+Uso en `AppNavigation`:
+
+```kotlin
+val memberCardsStack = rememberNavBackStack(MemberCards)
+
+fun stackOf(tab: TopLevelTab) = when (tab) {
+    TopLevelTab.SEARCH -> searchStack
+    TopLevelTab.FAVORITES -> favoritesStack
+    TopLevelTab.MEMBER_CARDS -> memberCardsStack
+}
+fun currentStack() = stackOf(currentTab)
+
+fun selectTab(tab: TopLevelTab) {
+    when (tabClickAction(currentTab, tab)) {
+        TabClickAction.SwitchTab -> currentTab = tab
+        TabClickAction.ScrollToTop -> scrollToTopRequests.getValue(tab).intValue++
+        TabClickAction.None -> Unit   // design: the central button on the card does nothing
+    }
+}
+
+// "Exit through home": the roots of Favorites and of the member card go back to Search.
+fun goBack() {
+    when (backAction(currentTab, currentStack().size)) {
+        BackAction.PopEntry -> currentStack().removeLastOrNull()
+        BackAction.GoToSearch -> currentTab = TopLevelTab.SEARCH
+        BackAction.LeaveApp -> Unit   // never reached: NavDisplay lets the system handle it
+    }
+}
+
+entry<MemberCards> {
+    TopLevelScaffold(selectedTab = TopLevelTab.MEMBER_CARDS, onTabClick = ::selectTab) {
+        MemberCardsScreen(
+            onImagePicked = { uri -> memberCardsStack.add(NewMemberCard(uri)) },
+            onImageClick = { path -> memberCardsStack.add(MemberCardImage(path)) },
+        )
+    }
+}
+entry<NewMemberCard> { key ->
+    // No bar. The screen gets its own ViewModel (hiltViewModel(key = sourceUri), 5e.6).
+    NewMemberCardScreen(sourceUri = key.sourceUri, onClose = ::goBack, onSaved = ::goBack)
+}
+entry<MemberCardImage> { key ->
+    // No bar (step M14). The X and back both pop it.
+    MemberCardImageScreen(imagePath = key.imagePath, onClose = ::goBack)
+}
+
+// A third rememberDecoratedNavEntries for memberCardsStack, with its own two decorators.
+NavDisplay(
+    entries = visibleStackTabs(currentTab).flatMap { tab ->
+        when (tab) {
+            TopLevelTab.SEARCH -> searchEntries
+            TopLevelTab.FAVORITES -> favoritesEntries
+            TopLevelTab.MEMBER_CARDS -> memberCardsEntries
+        }
+    },
+    onBack = ::goBack,
+    predictivePopTransitionSpec = { _ -> popTransition(this) },
+)
+```
+
+- `TopLevelScaffold` pasa a usar la barra propia de ADR-045 (`AppBottomBar`) con los tres
+  elementos; las pantallas siguen sin conocer la barra.
+- `onSaved` y `onClose` hacen lo mismo (quitar la entrada): la tarjeta nueva se ve porque el
+  estado de la pantalla de la tarjeta la elige al emitir la lista (`ui-models.md`, 5d.5).
+
+### 6b.4 Comportamiento
+
+| Desde | Acción | Resultado |
+|-------|--------|-----------|
+| Búsqueda o Favoritos (raíz) | Botón central | La activa pasa a `MemberCards` (con su pila tal como quedó). Búsqueda y Favoritos conservan su estado |
+| `MemberCards` (raíz) | Botón central | Nada |
+| `MemberCards` (raíz) | Búsqueda o Favoritos en la barra | Cambia de pestaña; la tarjeta conserva su ViewModel y la tarjeta visible |
+| `MemberCards` (raíz) | Atrás (gesto o botón) | La activa pasa a **Búsqueda**, también si se llegó desde Favoritos. La pila de la tarjeta no se vacía |
+| `NewMemberCard` | X, atrás o "Guardar" con éxito | Se quita la entrada y se vuelve a la tarjeta. X y atrás descartan sin confirmación (diseño, 6.4) |
+| `MemberCardImage` | X o atrás | Se quita la entrada y se vuelve a la tarjeta |
+
+| Situación | Tarjeta de socio | Nueva tarjeta |
+|-----------|------------------|---------------|
+| Cambiar de pestaña y volver | Todo (ViewModel vivo) | No aplica (sin barra) |
+| Rotar o plegar | Todo; la tarjeta visible y el diálogo abierto | Imagen preparada, nombre escrito |
+| Android cierra la app en segundo plano y se vuelve (ADR-025) | Se relee la base de datos; se abre en la última vista (ADR-041); sin diálogo | Se vuelve a preparar la imagen desde `sourceUri`; el nombre escrito se conserva (`rememberTextFieldState`); si el permiso del URI se perdió, error con "Elegir otra imagen" |
+
+Transiciones: las de la sección 6.4 (fundido por defecto; el mismo en el atrás predictivo).
+
+### 6b.5 Implementación
+Pasos M9 (barra) y M13 (navegación), y M14 (imagen ampliada) de
+[ui-models.md](ui-models.md), sección 7.7; los tres implementados y probados por el
+usuario en dispositivo (2026-12-11). La UI no tiene tests unitarios; las funciones puras de
+`TabNavigation.kt` sí (`TabNavigationTest`).
+
 ## 7. Registro
 
 - 2026-12-07: el architect redacta el borrador a partir de ADR-015, ADR-022 y las
@@ -451,6 +664,26 @@ posterior).
   los cambios se hagan directamente en main." Se retira el indicador `rememberSaveable`
   del teclado. Sin cambios en las pilas, la barra, el atrás ni las transiciones (la
   decisión de ADR-036 no cambia). Implementación: paso K1 de `ui-models.md`, 7.6.
+- 2026-12-11: sección 6b (Proposed), tercer destino "Tarjeta de socio" con su pila
+  (ADR-044) y barra propia de tres elementos (ADR-045), a partir del diseño aprobado.
+  Palabras del usuario, transmitidas por la sesión principal: "A) El botón debe de estar en
+  el centro. Si se pulsa atrás debe ir a "Busqueda". La barra no debe hacer nada,
+  simplemente que quede marcado el icono.", "3. Sólo el botón central." y "Apruebo el
+  diseño. Quiero que se haga en una nueva rama." Las secciones 6.1 a 6.6 siguen vigentes
+  hasta que se acepten los dos ADR.
+- 2026-12-11: ADR-044 y ADR-045 Accepted (opción A). Palabras del usuario, transmitidas
+  literalmente por la sesión principal: "Recomendadas." y "Voy a salir y no voy a estar en
+  media hora, desarrolla todo para que pueda probar a la vuelta, no quiero que haya
+  bloqueos". La sección 6b pasa a vigente; la 6 sigue vigente para lo que no cambia.
+- 2026-12-11: documentación alineada con lo implementado en `feature/member-card`, sin
+  cambiar decisiones. El usuario probó el bloque en su móvil; palabras transmitidas
+  literalmente por la sesión principal: "Acabo de probar y está todo perfecto. Actualiza la
+  documentación necesaria, haz commit, push y crea PR." Cambios: 6.3 describe la barra
+  `AppBottomBar` de tres elementos (no `NavigationBar`) y remite a 6b.3; 6b.2 y 6b.3 recogen
+  que `NewMemberCardScreen` obtiene su ViewModel con `hiltViewModel(key = sourceUri)` y las
+  funciones puras de `TabNavigation.kt`; `MemberCardImage` tiene entrada y pantalla (M14);
+  la altura de la opción 3 de ADR-045 queda confirmada por el usuario (la decisión de
+  ADR-045 no cambia).
 
 ## Fuentes
 

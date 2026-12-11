@@ -23,6 +23,19 @@ resource, its origin, its licence, links and whether it was modified.
 | `presentation/src/main/res/drawable/ic_info.xml` | icon `info`: https://github.com/google/material-design-icons/blob/master/src/action/info/materialicons/24px.svg | Apache 2.0 | Yes: converted from SVG to Android Vector Drawable; geometry unchanged |
 | `presentation/src/main/res/drawable/ic_refresh.xml` | icon `refresh`: https://github.com/google/material-design-icons/blob/master/src/navigation/refresh/materialicons/24px.svg | Apache 2.0 | Yes: converted from SVG to Android Vector Drawable; geometry unchanged |
 | `presentation/src/main/res/drawable/ic_chevron_right.xml` | icon `chevron_right`: https://github.com/google/material-design-icons/blob/master/src/navigation/chevron_right/materialicons/24px.svg | Apache 2.0 | Yes: converted from SVG to Android Vector Drawable; geometry unchanged |
+| `presentation/src/main/res/drawable/ic_add.xml` | icon `add`: https://github.com/google/material-design-icons/blob/master/src/content/add/materialicons/24px.svg | Apache 2.0 | Yes: converted from SVG to Android Vector Drawable; geometry unchanged |
+| `presentation/src/main/res/drawable/ic_delete.xml` | icon `delete`: https://github.com/google/material-design-icons/blob/master/src/action/delete/materialicons/24px.svg | Apache 2.0 | Yes: converted from SVG to Android Vector Drawable; geometry unchanged |
+| `presentation/src/main/res/drawable/ic_edit.xml` | icon `edit`: https://github.com/google/material-design-icons/blob/master/src/image/edit/materialicons/24px.svg | Apache 2.0 | Yes: converted from SVG to Android Vector Drawable; geometry unchanged |
+
+## Material Symbols (Google)
+
+- Project: Material Design Icons (Material Symbols), by Google - https://github.com/google/material-design-icons
+- Licence: Apache License 2.0 - https://www.apache.org/licenses/LICENSE-2.0 (full text below)
+- Style used: Material Symbols, Outlined (`materialsymbolsoutlined/<name>_24px.svg`)
+
+| Resource | Origin (upstream file) | Licence | Modified |
+|----------|------------------------|---------|----------|
+| `presentation/src/main/res/drawable/ic_barcode.xml` | icon `barcode`: https://github.com/google/material-design-icons/blob/master/symbols/web/barcode/materialsymbolsoutlined/barcode_24px.svg | Apache 2.0 | Yes: converted from SVG to Android Vector Drawable; 960 canvas kept with a group translated by 960 on Y; geometry unchanged |
 
 ## Licence texts
 

@@ -238,6 +238,9 @@ claro (4,66); surfaceDim no se usa en las pantallas aprobadas.
 - Indicador de progreso circular pequeño al cargar más resultados.
 - Snackbar y botones tonales o de texto para "Reintentar".
 - Chips o etiquetas pequeñas para la disponibilidad.
+- **Actualizado el 2026-12-11: la barra pasa a tres elementos y 64 dp (confirmado); ver la
+  subsección "Barra inferior de tres elementos…" más abajo, que prevalece sobre la descripción
+  siguiente en número de destinos, altura y tamaño de etiqueta.**
 - Barra de navegación inferior de Material 3 (2026-12-09): dos destinos, Búsqueda y
   Favoritos, siempre con etiqueta. Contenedor surfaceContainer; indicador del destino activo
   con secondaryContainer y icono onSecondaryContainer; el resto, onSurfaceVariant. Icono de
@@ -264,6 +267,59 @@ claro (4,66); surfaceDim no se usa en las pantallas aprobadas.
 - Tarjeta levantada al reordenar (Favoritos, 2026-12-10): fondo surfaceContainerHigh, escala
   103 % y sombra suave; las demás tarjetas se apartan y queda un hueco con borde discontinuo
   outline de 16 dp de esquina. Sin colores nuevos.
+
+### Barra inferior de tres elementos y botón de la tarjeta de socio (Approved 2026-12-11; altura CONFIRMADA)
+
+**Aprobado el 2026-12-11** con las palabras del usuario: "Apruebo el diseño. Quiero que se
+haga en una nueva rama." **Esta subsección sustituye a lo anterior de la barra** (la
+descripción de "dos destinos", 80 dp y 12 sp de la lista de componentes), salvo los colores
+y las reglas de selección, que siguen. Elegido por el usuario el 2026-12-11 (palabras:
+"Opción 3: Compacta con etiquetas pequeñas. Antes de decidir, quiero probar y ver cómo se ve
+en el móvil"). **Confirmada tras la prueba (2026-12-11)**; palabras del usuario: "Acabo de
+probar y está todo perfecto." **Definitivo**: la **opción 3** (64 dp, etiquetas de 11 sp,
+pastilla de 56 × 28 dp), el botón central (círculo de 48 dp, `barcode`, anillo al estar
+seleccionado) y que la barra tiene tres elementos. Las opciones 0, 1 y 2 quedan solo como
+registro. Mockups:
+[barra-inferior-opciones.html](mockups/barra-inferior-opciones.html) y
+[tarjeta-de-socio.html](mockups/tarjeta-de-socio.html); pantalla en
+[screens/tarjeta-de-socio.md](screens/tarjeta-de-socio.md). La barra actual mide 80 dp (con
+icono y etiqueta); el margen del sistema (gestos o tres botones) va aparte y no cambia.
+
+Botón nuevo (decidido por el usuario el 2026-12-11: en el centro): círculo de 48 dp,
+`primary` con icono `onPrimary` fijado de forma explícita, sin etiqueta, sin pastilla.
+Seleccionado: anillo interior de 2 dp `primary` y 2 dp `onPrimary`. Con el botón, la barra
+lleva tres elementos en tercios iguales.
+
+| Opción | Altura | Qué cambia | Recupera | Pros | Contras |
+|--------|--------|------------|----------|------|---------|
+| 0 (actual) | 80 dp | Icono y etiqueta de 12 sp | 0 | Estándar, etiquetas siempre | Alta |
+| 1 (registro: recomendada por el designer, no elegida) | 56 dp | Solo iconos; pastilla de 64 × 32 dp; círculo de 48 dp con 4 dp de margen | 24 dp (30 %) | Lo que sugirió el usuario; no crece con la fuente grande; área táctil de 56 dp de alto | Sin etiquetas: la lupa y el corazón se reconocen, el botón central depende del icono; descripción de cada icono para el lector de pantalla (Minor) |
+| 2 | 56 dp | El destino activo muestra icono y etiqueta en fila; los otros, solo icono | 24 dp | Dice dónde estás | Pastilla que se ensancha al cambiar de pestaña (movimiento nuevo); la etiqueta con fuente al 200 % puede no caber; probable componente propio |
+| **3 (ELEGIDA y confirmada)** | 64 dp | Icono y etiqueta de 11 sp apilados; pastilla de 56 × 28 dp | 16 dp (20 %) | Conserva etiquetas | Etiqueta menor que los 12 sp aprobados; crece con la fuente grande; el círculo no tiene etiqueta |
+
+Encaje del círculo en la opción 3: 48 dp dentro de 64 dp, centrado en vertical (8 dp arriba y
+abajo), sin sobresalir; su centro coincide con el del bloque icono + etiqueta de las
+pestañas. Búsqueda y Favoritos llevan etiqueta de 11 sp (color de etiqueta de esta sección
+sin cambios: `onSurface` si está marcado, `onSurfaceVariant` si no); el círculo no lleva
+etiqueta y bajo él queda un hueco. Con la tarjeta abierta solo el círculo está marcado (anillo
+interior) y las dos pestañas, sin pastilla. Con fuente grande las etiquetas de las pestañas
+crecen y la barra con ellas; el círculo mantiene 48 dp. Contraste de la etiqueta de 11 sp: los
+mismos pares de la sección 5 (14,81 / 8,11 claro); el tamaño menor no se compensa con color.
+
+Espacio recuperado en la práctica (cálculo a mano): una tarjeta de resultado mide unos
+110-130 dp con su separación y una de Favoritos de un solo ejemplar unos 154 dp, así que 24 dp
+equivalen a algo menos de un cuarto de tarjeta de resultados y a un 15 % de una de Favoritos;
+16 dp, a un 10 %. Es una mejora real pero modesta en una pantalla de unos 780 dp
+(suposición): la barra se sigue viendo en las dos pantallas principales y se oculta en la
+ficha. Opción extra no dibujada: ocultar la barra al desplazar la lista hacia abajo
+(recupera los 80 dp, pero complica el arrastre de Favoritos y la lista que ya baja con el
+dedo); queda descartada salvo que el usuario la pida.
+
+Reglas comunes: área táctil de cada destino de al menos 48 dp (en las opciones 1 y 2, un tercio
+del ancho por 56 dp de alto). Opciones 1 y 2: sin etiqueta visible, descripción accesible
+"Búsqueda", "Favoritos" y "Tarjeta de socio" (decisión Minor). El contraste de la pastilla y
+del texto son los de la sección 5 ya aprobada. No verificado: si el `NavigationBar` estándar
+de Material 3 admite menos de 80 dp (pregunta para el architect en open-questions.md).
 
 ### Botón circular de buscar (original restaurado, 2026-12-09)
 

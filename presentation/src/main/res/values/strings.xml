@@ -3,6 +3,8 @@
     <!-- Bottom navigation bar. Tab names fixed by docs/design/screens/favoritos.md (Spanish). -->
     <string name="nav_tab_search" tools:ignore="Typos">Búsqueda</string>
     <string name="nav_tab_favorites">Favoritos</string>
+    <!-- Spoken name of the central button, which has no visible label (tarjeta-de-socio.md, section 1). -->
+    <string name="nav_tab_member_cards">Tarjeta de socio</string>
 
     <!-- Search screen. Texts fixed by docs/design/screens/busqueda-y-resultados.md (Spanish). -->
     <string name="search_field_placeholder" tools:ignore="Typos">Buscar por título, autor o ISBN</string>
@@ -126,4 +128,41 @@
         <item quantity="one">Y %d ejemplar más</item>
         <item quantity="other">Y %d ejemplares más</item>
     </plurals>
+
+    <!-- Member card screen. Texts fixed by docs/design/screens/tarjeta-de-socio.md, section 9 (Spanish). -->
+    <string name="membercards_title">Tarjeta de socio</string>
+    <string name="membercards_add_description">Añadir tarjeta</string>
+    <string name="membercards_empty_title">Añade tu tarjeta de socio</string>
+    <string name="membercards_empty_text">Elige una captura de pantalla de tu tarjeta de la biblioteca para tenerla a mano. Se guarda solo en este dispositivo.</string>
+    <string name="membercards_empty_action">Elegir una imagen</string>
+    <string name="membercards_rename">Cambiar nombre</string>
+    <string name="membercards_delete">Borrar</string>
+    <string name="membercards_image_error_title">No se pudo abrir la imagen</string>
+    <string name="membercards_image_error_text">La imagen guardada no se puede leer. Elige otra o borra esta tarjeta.</string>
+    <string name="membercards_image_error_action">Elegir otra imagen</string>
+    <string name="membercards_cancel">Cancelar</string>
+    <string name="membercards_save">Guardar</string>
+    <string name="membercards_delete_title">¿Borrar «%1$s»?</string>
+    <string name="membercards_delete_text">Se borrará la imagen de esta aplicación. Para recuperarla tendrás que volver a elegirla desde el dispositivo.</string>
+    <string name="membercards_limit_title">Máximo de tarjetas</string>
+    <string name="membercards_limit_text">Ya hay 5 tarjetas. Borra una para poder añadir otra.</string>
+    <string name="membercards_limit_action">Entendido</string>
+    <string name="membercards_name_label">Nombre</string>
+    <string name="membercards_name_counter">%1$d/%2$d</string>
+
+    <!-- Spoken forms (design, "Accesibilidad"): not visible texts. -->
+    <string name="membercards_loading_announcement">Cargando tarjetas…</string>
+    <string name="membercards_position_description">Tarjeta %1$d de %2$d</string>
+    <string name="membercards_image_loading_description">Cargando la imagen</string>
+
+    <string name="newmembercard_title">Nueva tarjeta</string>
+    <string name="newmembercard_close_description">Cerrar</string>
+    <string name="newmembercard_name_help">Por ejemplo: «Mi tarjeta» o «Hijo»</string>
+    <string name="newmembercard_default_name">Tarjeta %1$d</string>
+    <string name="newmembercard_change_image">Cambiar imagen</string>
+    <string name="newmembercard_preparing">Preparando la imagen…</string>
+    <string name="newmembercard_error_text">No se pudo abrir esa imagen. Prueba con otra, por ejemplo una captura de pantalla.</string>
+    <string name="newmembercard_no_space_title">No se pudo guardar</string>
+    <string name="newmembercard_no_space_text">No hay espacio para guardar la tarjeta. Libera espacio e inténtalo de nuevo.</string>
+    <string name="newmembercard_no_space_action">Entendido</string>
 </resources>

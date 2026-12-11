@@ -48,8 +48,9 @@ directamente en main."
 
 ## Navegación
 
-- Dos niveles. Primer nivel: dos pestañas, **Búsqueda** y **Favoritos**, con una barra de
-  navegación inferior (se abre en Búsqueda). Segundo nivel: la **Ficha**, que se abre desde
+- Dos niveles. Primer nivel: **Búsqueda** y **Favoritos** (pestañas) y, desde el 2026-12-11,
+  el botón central **Tarjeta de socio** (ver la sección "Tarjeta de socio y barra más baja"),
+  con una barra de navegación inferior (se abre en Búsqueda). Segundo nivel: la **Ficha**, que se abre desde
   cualquiera de las dos y **no muestra la barra**.
 - Cambiar de pestaña conserva el estado de cada una (la búsqueda con su lista y posición;
   Favoritos con los resultados de comprobación). Volver a tocar la pestaña activa lleva la
@@ -64,6 +65,26 @@ directamente en main."
 - Una nueva búsqueda sustituye a la anterior y cancela la que estuviera en curso.
 - Las peticiones solo se lanzan por una acción de la persona usuaria (buscar, abrir una
   ficha, cargar más, reintentar).
+
+## Tarjeta de socio y barra más baja (Approved 2026-12-11; barra confirmada tras la prueba)
+
+**Aprobado el 2026-12-11**; palabras del usuario: "Apruebo el diseño. Quiero que se haga en
+una nueva rama." Esta sección **amplía y, donde choca, sustituye** a "Navegación" (dos
+pestañas, barra de dos destinos): ahora hay **tres destinos de primer nivel** (Búsqueda,
+Tarjeta de socio en el centro, Favoritos) más la Ficha de segundo nivel; atrás desde la
+tarjeta va a Búsqueda; las demás reglas de "Navegación" siguen. Respuestas del usuario (2026-12-11): icono
+`barcode`; barra de la opción 3 (64 dp, etiquetas de 11 sp) como elección que **el usuario
+confirmó tras probarla en el móvil** ("Acabo de probar y está todo perfecto."); con la tarjeta abierta solo queda marcado el botón
+central. Pantalla en
+[screens/tarjeta-de-socio.md](screens/tarjeta-de-socio.md). Decisiones del usuario del
+2026-12-11 ya recogidas: botón circular y destacado en el **centro** de la barra, que abre la
+pantalla Tarjeta de socio; la barra sigue visible y solo queda marcado ese botón; **atrás
+desde la tarjeta vuelve a Búsqueda**; borrar con confirmación; hasta 5 tarjetas con swipe
+entre ellas; sin subir el brillo. La navegación pasa a tres destinos de
+primer nivel (Búsqueda, Tarjeta de socio, Favoritos) más la ficha de segundo nivel, y el
+principio 3 se cumple con un anillo (forma) además del color. Tono: la pantalla no usa
+rojo (el rojo sigue reservado para fallos de la app). La altura de la barra (64 dp) está confirmada
+tras la prueba del usuario (visual-criteria.md, sección 5).
 
 ## Sensación de uso
 
