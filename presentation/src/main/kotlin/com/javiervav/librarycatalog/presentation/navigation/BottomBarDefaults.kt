@@ -7,9 +7,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 /**
- * Bottom bar measurements (ADR-045). These values are PROVISIONAL (option 3 of the approved
- * design); the user may switch to option 1 (56.dp, no labels, 64 x 32 indicator) by changing
- * only this file.
+ * Bottom bar measurements (ADR-045). These values are option 3 of the approved design,
+ * confirmed by the user after trying it on a device. Changing the bar's size only needs
+ * changes in this file.
  */
 
 /** Minimum bar height, without the system bar inset. It grows with large fonts. */
