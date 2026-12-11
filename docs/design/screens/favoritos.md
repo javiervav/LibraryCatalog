@@ -81,8 +81,9 @@ segundo nivel (se entra y se vuelve), igual que hoy.
 - Volver a tocar la pestaña activa lleva la lista al principio (convención de M3).
 - **Atrás del sistema** en Favoritos: vuelve a Búsqueda; en Búsqueda, sale de la app
   (convención de Android para el destino de inicio). A confirmar con el architect.
-- El **teclado** de Búsqueda solo se muestra al abrir la app en el estado inicial, **no** al
-  volver a la pestaña (evita que el teclado salte al cambiar de pestaña).
+- El **teclado** de Búsqueda **no se abre solo nunca** (cambio del 2026-12-11: tampoco al abrir
+  la app, para llegar a Favoritos sin cerrarlo antes); se abre al tocar el campo. Tampoco salta
+  al volver a la pestaña.
 - Transición entre pestañas: la del sistema, sin movimiento propio (coherente con
   visual-criteria.md, sección 6).
 - Con teclado abierto en Búsqueda la barra queda tapada por el teclado (comportamiento
@@ -406,11 +407,11 @@ diseño") y aplicados en cada documento, que sigue Approved.
 | Documento (Approved) | Cambio |
 |----------------------|--------|
 | experience.md, "Navegación" | "Estructura de dos niveles... Sin barra de navegación inferior (solo hay un área en la v1)" pasa a: dos pestañas de primer nivel (Búsqueda, Favoritos) con barra inferior, y la ficha como segundo nivel sin barra. Atrás desde Favoritos vuelve a Búsqueda. Cambiar de pestaña conserva el estado. |
-| experience.md, "Sensación de uso" | El teclado se muestra al abrir la app en el estado inicial, **no** al volver a la pestaña Búsqueda. |
+| experience.md, "Sensación de uso" | El teclado se mostraba al abrir la app; **sustituido el 2026-12-11**: no se abre solo nunca, solo al tocar el campo. |
 | experience.md, principio 7 | Sin cambios; se aplica a Favoritos. Se añade al tono el estado "no comprobado" como estado neutro, no como error. |
 | visual-criteria.md, secciones 1 y 5 | Nuevos componentes: barra de navegación inferior (secondaryContainer para el indicador, surfaceContainer para el contenedor), botón de icono de actualizar (también con el color error en el reintento) e indicador circular en su hueco, corazón relleno en primary. Disponibilidad: se añade "No comprobado" (icono de interrogación, onSurfaceVariant) y "Comprobando…". Sin colores nuevos. |
 | visual-criteria.md, sección 7 | Orden de foco y anuncios de las pestañas y de la tarjeta de favorito. |
-| screens/busqueda-y-resultados.md | La pantalla se ve con la barra inferior. Estado inicial: el teclado solo al abrir la app. La pantalla pasa a ser una pestaña (propósito sin cambios). Sin icono de favorito en las tarjetas. Textos y estados sin cambios. |
+| screens/busqueda-y-resultados.md | La pantalla se ve con la barra inferior. Estado inicial: el teclado solo al abrir la app (sustituido el 2026-12-11: sin teclado al abrir). La pantalla pasa a ser una pestaña (propósito sin cambios). Sin icono de favorito en las tarjetas. Textos y estados sin cambios. |
 | screens/ficha.md, "Contenido" | Barra superior: flecha de atrás y, a la derecha, el corazón (solo con la ficha cargada). |
 | screens/ficha.md, "Estados" | Nuevo estado 9: "Ya no está en el catálogo" (`NotFound`). Estados 2 (cargando) y 5-6 (errores): sin corazón. |
 | screens/ficha.md, "Interacciones" | Se quita "No hay acciones de reserva, favoritos ni compartir": favoritos pasa a ser un icono de la ficha; reserva y compartir siguen fuera. Nueva interacción: marcar y desmarcar. |

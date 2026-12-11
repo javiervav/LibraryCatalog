@@ -9,6 +9,12 @@ pantalla de Favoritos; palabras del usuario: "Confirmo la recomendada, apruebo e
 desvanecimiento con la flecha y con el atrás del sistema); palabras del usuario:
 "Confirmo los tres documentos de diseño".
 
+Cambio del 2026-12-11 (teclado al abrir la app, "Sensación de uso"); palabras del usuario:
+"Cuando abro la app, el input field del buscador tiene el foco, así que se abre directamente
+el teclado. No quiero que haga eso, porque si quiero abrir la app e ir a favoritos, tengo
+que cerrar primero el teclado y es un paso innecesario. Quiero que los cambios se hagan
+directamente en main."
+
 ## Principios
 
 1. **Llegar rápido al libro.** El campo de búsqueda es lo primero y lo más visible. Buscar
@@ -64,8 +70,10 @@ desvanecimiento con la flecha y con el atrás del sistema); palabras del usuario
 - Respuesta inmediata al toque (estados pulsado y foco visibles).
 - Transición entre resultados y ficha: la del sistema de navegación por defecto, sin
   movimiento propio (ver visual-criteria.md, movimiento).
-- El teclado se muestra al abrir la app en el estado inicial de la búsqueda (no al volver a
-  la pestaña Búsqueda desde Favoritos) y se oculta al lanzarla o al desplazar la lista.
+- Al abrir la app el campo de búsqueda **no tiene el foco y el teclado no se abre**: se abre
+  solo cuando la persona toca el campo (cambio del 2026-12-11; antes se abría solo al abrir
+  la app). Tampoco se abre al volver a la pestaña Búsqueda, al volver de la ficha ni tras
+  recuperar la app cerrada en segundo plano. Se oculta al lanzar la búsqueda o al desplazar la lista.
 - Favoritos: lo guardado se ve siempre, también sin conexión. La disponibilidad empieza
   "sin comprobar" (estado neutro, no un error) y solo se consulta cuando la persona lo pide,
   libro a libro, desde la lista en los favoritos con un solo bloque de ejemplar (uno, o

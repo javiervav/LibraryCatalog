@@ -18,6 +18,18 @@ documento pasa a Approved solo cuando el usuario lo confirma de forma explícita
 | Ficha del libro | Approved (corazón de favorito y estado 9 "Ya no está en el catálogo" añadidos el 2026-12-09; palabras del usuario: "Confirmo la recomendada, apruebo el diseño". Aprobaciones anteriores: 2026-12-09, "Confirmo los tres documentos de diseño"; 2026-12-07) | 2026-12-09 | [screens/ficha.md](screens/ficha.md) | [mockups/ficha.html](mockups/ficha.html) |
 | Favoritos (y navegación Búsqueda / Favoritos) | Approved (palabras del usuario: "Confirmo la recomendada, apruebo el diseño"), **con la tarjeta B3 aprobada el 2026-12-09**: sin autor ni año y con signatura y sala en dos líneas (screens/favoritos.md, sección 3). Palabras del usuario: "Apruebo B3, actualiza el spec. No va a haber ejemplares con el mismo título. Actualiza tú las specs" (la sesión principal actualiza `docs/product/spec.md`). Antes había pedido: "Escojo la opción C3, pero quiero probar con Signatura y Sala en dos líneas. De la siguiente manera: Signatura: N RUSH qui / Sala: Sala Préstamo". Las variantes A, B2 y B quedan descartadas, como registro en la sección 11 y en el anexo C del mockup | 2026-12-09 | [screens/favoritos.md](screens/favoritos.md) | [mockups/favoritos.html](mockups/favoritos.html) |
 
+**Teclado al abrir la app: cambio aprobado (2026-12-11).** Al abrir la app el campo de
+búsqueda no tiene el foco y el teclado no se abre; se abre al tocar el campo. Palabras del
+usuario: "Cuando abro la app, el input field del buscador tiene el foco, así que se abre
+directamente el teclado. No quiero que haga eso, porque si quiero abrir la app e ir a
+favoritos, tengo que cerrar primero el teclado y es un paso innecesario. Quiero que los
+cambios se hagan directamente en main." Actualizados experience.md ("Sensación de uso"),
+screens/busqueda-y-resultados.md (interacciones) y screens/favoritos.md (sección 1 y tabla
+de cambios); los tres siguen Approved. El mockup de búsqueda no cambia (su estado inicial ya
+se dibuja sin teclado). Sustituye lo aprobado el 2026-12-09 ("teclado solo al abrir la app").
+Minor del designer: sin cambios en la X de borrar (devuelve el foco con teclado), en volver
+a la pestaña, volver de la ficha, tras buscar ni al recuperar la app.
+
 **Reordenar favoritos arrastrando: Approved (2026-12-10).** Palabras del usuario: "Apruebo el
 diseño de reordenar, pásaselo al designer". Se aplicaron los cambios de
 screens/favoritos.md, sección 12.7, en favoritos.md (orden de la lista, tarjeta,

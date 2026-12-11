@@ -18,6 +18,10 @@ Derived from: [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-004](adr/ADR-004-g
 > **Tarjeta de un bloque y de varios bloques (5c.1, 5c.4 a 5c.8 y sección 7.5):
 > Vigente.** ADR-040 aceptado por el usuario el 2026-12-10, palabras: "Recomendadas las
 > dos" (ADR-040 con la opción A y la rama `feature/favorites-copies`).
+>
+> **Teclado de Búsqueda sin foco inicial (sección 7.6, paso K1): Vigente (2026-12-11).**
+> Cambio de diseño aprobado por el usuario; K1 se hace directamente en `main` por petición
+> expresa suya (sección 8, entrada del 2026-12-11).
 
 El Kotlin de este documento es especificación, no código de producción. Los nombres de
 paquete son relativos a `com.javiervav.librarycatalog.presentation`. Los modelos de
@@ -1262,13 +1266,13 @@ comentario de origen y su entrada en `THIRD_PARTY_NOTICES.md` en el mismo commit
 | F8. Estado de la ficha | `DetailUIState` y `DetailLoadUIState`, `DetailUIEvent` (`AddFavorite`, `RemoveFavorite`), `DetailMutation.FavoriteChanged`, filas nuevas del reducer (5b.1 a 5b.4). Adaptación **mecánica** de `DetailViewModel` y `DetailScreen` a la forma nueva del estado (`state.load`), sin comportamiento nuevo: los eventos nuevos se ignoran en el ViewModel y `NotFound` se muestra por ahora como el error del servicio (hasta F10) | Reducer: una prueba por fila de 5b.4 (incluido que `FavoriteChanged` no toca `load` y que `LoadStarted` no toca `isFavorite`). Los tests existentes del reducer y del ViewModel se adaptan a la forma nueva |
 | F9. ViewModel de la ficha | `DetailViewModel` con los casos de uso de favoritos, el campo privado `loadedBook` (decidido, 5b.5) y la tabla de 5b.5 | Recoge `observeIsFavorite` desde el principio (también en `Loading` y con `NotFound`); `AddFavorite` solo con `Content` y no favorito, y pasa el `BookDetailModel` cargado sin pedir nada más; `RemoveFavorite` en `Content` y en `NotFound`; eventos ignorados fuera de esas condiciones; `Failed(NotFound)` → `load = NotFound` |
 | F10. Pantalla de la ficha | Corazón en `DetailTopBar` y estado 9 con su botón (5b.6), según [ficha.md](../design/screens/ficha.md). Cadenas nuevas de la ficha. Usa los iconos de F7 (ningún icono nuevo) | Ninguno (UI) |
-| F11. Navegación con pestañas (ADR-036) | [navigation.md](navigation.md), sección 6: clave `Favorites`, `TopLevelTab`, `TopLevelScaffold` con la barra, `AppNavigation` con dos pilas, `onBookClick` de las dos raíces, atrás y reselección; en `SearchScreen`, el indicador `rememberSaveable` del teclado y el parámetro `scrollToTopRequest` (lleva la lista de resultados al principio). Cadenas de las pestañas ("Búsqueda", "Favoritos"). Ningún icono nuevo | Ninguno (UI). Comprobación manual del usuario (tabla debajo) |
+| F11. Navegación con pestañas (ADR-036) | [navigation.md](navigation.md), sección 6: clave `Favorites`, `TopLevelTab`, `TopLevelScaffold` con la barra, `AppNavigation` con dos pilas, `onBookClick` de las dos raíces, atrás y reselección; en `SearchScreen`, el indicador `rememberSaveable` del teclado (**retirado en K1**, sección 7.6: desde el diseño del 2026-12-11 el teclado no se abre al abrir la app) y el parámetro `scrollToTopRequest` (lleva la lista de resultados al principio; se mantiene). Cadenas de las pestañas ("Búsqueda", "Favoritos"). Ningún icono nuevo | Ninguno (UI). Comprobación manual del usuario (tabla debajo) |
 
 Comprobación manual del paso F11 (la anota el usuario en la revisión del bloque):
 
 | # | Acción | Resultado esperado |
 |---|--------|--------------------|
-| 1 | Abrir la app | Pestaña Búsqueda, barra inferior visible, teclado abierto |
+| 1 | Abrir la app | Pestaña Búsqueda, barra inferior visible, sin foco en el campo y sin teclado; tocar el campo abre el teclado (cambio del 2026-12-11, paso K1; antes: teclado abierto) |
 | 2 | Buscar, desplazar la lista, ir a Favoritos y volver con la barra | La lista, el total, la posición y el texto siguen igual; el teclado **no** se abre |
 | 3 | En Favoritos, comprobar la disponibilidad de una tarjeta, ir a Búsqueda y volver | El resultado de la comprobación sigue ahí |
 | 4 | Abrir una ficha desde Búsqueda y desde Favoritos; volver con la flecha, con el gesto y con el botón | Sin barra en la ficha; vuelve a la pestaña de origen con su estado; mismo fundido que hoy |
@@ -1276,7 +1280,7 @@ Comprobación manual del paso F11 (la anota el usuario en la revisión del bloqu
 | 6 | En la raíz de Búsqueda, atrás | Sale de la app |
 | 7 | Tocar la pestaña activa con la lista desplazada (en las dos) | La lista vuelve al principio. Volver a la pestaña o rotar **no** la mueve |
 | 8 | Rotar en cada pestaña y en una ficha abierta desde Favoritos | Todo se conserva |
-| 9 | Con el teclado abierto en Búsqueda | El teclado tapa la barra; el contenido no queda con hueco doble encima del teclado ni encima de la barra |
+| 9 | Con el teclado abierto en Búsqueda (tras tocar el campo) | El teclado tapa la barra; el contenido no queda con hueco doble encima del teclado ni encima de la barra |
 | 10 | Cambiar de pestaña varias veces | Fundido sin movimiento propio. Anotar si la barra parpadea o se atenúa a mitad del fundido (punto 2 de ADR-036) |
 
 ### 7.4 Reordenar favoritos (bloque `feature/favorites-reorder`)
@@ -1386,6 +1390,77 @@ Comprobación manual del bloque (la anota el usuario en la revisión del bloque)
 La comprobación 6 depende de que exista en el catálogo un libro cuyos ejemplares cambien
 respecto a lo guardado. Si no se puede reproducir, se anota como no probada y la cubren
 los tests del reducer de U1.
+
+### 7.6 Teclado de Búsqueda sin foco inicial (paso K1, directamente en `main`)
+
+**Estado: Vigente (2026-12-11).** Origen: cambio de diseño aprobado por el usuario el
+2026-12-11 ([busqueda-y-resultados.md](../design/screens/busqueda-y-resultados.md),
+"Teclado"; [favoritos.md](../design/screens/favoritos.md), sección 1;
+`experience.md`, "Sensación de uso"). Palabras del usuario, transmitidas literalmente por
+la sesión principal: "Cuando abro la app, el input field del buscador tiene el foco, así
+que se abre directamente el teclado. No quiero que haga eso, porque si quiero abrir la app
+e ir a favoritos, tengo que cerrar primero el teclado y es un paso innecesario. Quiero que
+los cambios se hagan directamente en main." Reglas: `conventions.md`, Navegación (fila del
+teclado); `navigation.md`, 6.4, "Teclado de Búsqueda".
+
+**Decisiones: cerradas (2026-12-11).** Palabras del usuario, transmitidas literalmente
+por la sesión principal: "Recomendadas las dos". Sin ADR nuevo (decisión del usuario; la
+decisión de ADR-036 no cambia y el ADR no se toca) y K1 directamente en `main`.
+**Sin pendientes: K1 está listo para el developer.**
+
+**Rama.** K1 se hace **directamente en `main`, sin rama**, por petición expresa del
+usuario (sus palabras, arriba). Es una excepción a "una rama por bloque" de `CLAUDE.md`,
+que es gobernanza del usuario (ADR-026 deja la organización de ramas a `CLAUDE.md`). K1 es
+un bloque de un solo paso: el reviewer lo revisa y el usuario revisa el resultado; no hay
+rama ni PR. Aunque `.claude/agents/developer.md` dice "Never on main", el usuario lo ha
+autorizado para K1: la sesión principal pasa al developer la petición literal del usuario.
+El commit queda en `main` local y la subida la hace el usuario.
+
+**Cómo está hoy el código** (leído en `main` el 2026-12-11, solo lectura):
+- `presentation/.../search/SearchScreen.kt`, `SearchScreen` sin estado: un indicador
+  `var keyboardShown by rememberSaveable { mutableStateOf(false) }` y un
+  `LaunchedEffect(Unit)` que, si el indicador es `false` y el estado es
+  `SearchUIState.Initial`, lo pone a `true`, llama a `focusRequester.requestFocus()` y a
+  `keyboardController?.show()`, con un comentario que cita el diseño anterior y
+  `navigation.md` 6.4. Es la única petición de foco al entrar en la composición.
+- El mismo `focusRequester` (`remember { FocusRequester() }`, pasado a `SearchInputBar`,
+  que lo pone en el `BasicTextField` con `Modifier.focusRequester`) lo usa la X de borrar
+  (`onClear`: `requestFocus()` y `show()`). `hideKeyboard` (`hide()` y
+  `clearFocus()`) se usa al buscar y al empezar a desplazar la lista.
+- `scrollToTopRequest` **no tiene que ver con el teclado**: es la señal de reselección de
+  la pestaña (ADR-036) y se queda como está, igual que su parámetro en `AppNavigation`.
+- Tests: **no hay ningún test del indicador** ni de `SearchScreen` (`presentation/src/test`
+  solo tiene tests de reducer, mapper y ViewModel de búsqueda; no hay `androidTest`).
+- Ni `ComposeUiFlags` ni `android:windowSoftInputMode` aparecen en el código ni en el
+  `AndroidManifest.xml` de `:app`.
+
+**¿Puede el campo recibir el foco por defecto si se quita la petición?**
+- Compose: `ComposeUiFlags.isInitialFocusOnFocusableAvailable` ("Enable initial focus when
+  a focusable is added to a screen with no focusable content") vale `false` por defecto
+  (verificado en el código fuente de `androidx-main`, 2026-12-11; no comprobado en la
+  versión exacta del BOM 2026.12.00) y el proyecto no lo activa.
+- Vistas de Android: con `targetSdk` 28 o superior (el proyecto usa 37), en modo táctil
+  ninguna vista recibe el foco inicial al arrancar la actividad (commit de AOSP que
+  introduce `sAlwaysAssignFocus`, leído en una réplica de terceros; no se ha leído la
+  página oficial de cambios de Android 9).
+- No verificado: en modo no táctil (teclado físico o mando), si Android da el foco a la
+  `ComposeView` y Compose lo pasa al primer elemento enfocable (el campo). Aun así, con
+  teclado físico el teclado en pantalla no se espera. Lo cubre la comprobación manual 1.
+- Conclusión: en un móvil táctil, quitar la petición basta; no hace falta añadir código
+  para "quitar" el foco.
+
+| Paso | Contenido | Criterios de aceptación | Tests |
+|------|-----------|-------------------------|-------|
+| K1. Teclado sin foco inicial | Un commit, en `main`, solo en `presentation/.../search/SearchScreen.kt`: se borran el indicador `keyboardShown` (`rememberSaveable`), el `LaunchedEffect(Unit)` que pide el foco y muestra el teclado, y su comentario. Se borran los imports que queden sin uso (previsiblemente `rememberSaveable`, `mutableStateOf` y `setValue`; `LaunchedEffect`, `remember`, `getValue`, `FocusRequester` y `LocalSoftwareKeyboardController` siguen en uso). Se mantienen `focusRequester`, `onClear` (foco y teclado), `hideKeyboard` (al buscar y al desplazar) y `scrollToTopRequest`. Ningún otro fichero: ni `AppNavigation`, ni `SearchInputBar`, ni el manifiesto | El campo no pide el foco al abrir la app, al cambiar de pestaña, al volver de la ficha ni tras el cierre del proceso. El estado del teclado y el `rememberSaveable` que ya no se usan desaparecen sin dejar código muerto (ni variables, ni imports, ni comentarios que citen el comportamiento anterior). La X de borrar y tocar el campo siguen abriendo el teclado; buscar y desplazar lo siguen ocultando. Sin `ComposeUiFlags` ni `windowSoftInputMode`. `./gradlew` compila, los tests unitarios pasan y `./gradlew lint` sin errores ni avisos | Ninguno (UI; no hay tests del indicador que borrar). Comprobación manual del usuario en el dispositivo (tabla debajo) |
+
+Comprobación manual del paso K1 (la anota el usuario en la revisión):
+
+| # | Acción | Resultado esperado |
+|---|--------|--------------------|
+| 1 | Cerrar la app del todo y abrirla | Pestaña Búsqueda con la barra inferior visible; el campo sin cursor y sin teclado; tocar Favoritos funciona al primer toque |
+| 2 | Tocar el campo, escribir y buscar | El teclado se abre al tocar y se oculta al buscar; con texto, la X vacía el campo y vuelve a abrir el teclado |
+| 3 | Ir a Favoritos y volver con la barra; abrir una ficha y volver | Sin teclado en ningún caso; texto, lista y posición conservados |
+| 4 | Con texto escrito, dejar la app en segundo plano y forzar su cierre (por ejemplo, "No conservar actividades" en las opciones de desarrollador) y volver | Estado inicial con el texto escrito, sin foco y sin teclado |
 
 ## 8. Registro del debate
 
@@ -1559,6 +1634,30 @@ los tests del reducer de U1.
   la sesión principal: "No hagas nada con el fallo de escritura". La regla 8 de 5c.8
   recoge que no se gestiona: el fallo se propaga como excepción inesperada y cierra la
   app. Sin otros cambios.
+- 2026-12-11, teclado de Búsqueda sin foco inicial. Diseño aprobado; palabras del usuario,
+  transmitidas literalmente por la sesión principal: "Cuando abro la app, el input field
+  del buscador tiene el foco, así que se abre directamente el teclado. No quiero que haga
+  eso, porque si quiero abrir la app e ir a favoritos, tengo que cerrar primero el teclado
+  y es un paso innecesario. Quiero que los cambios se hagan directamente en main."
+  - Fila F11 de 7.3: el indicador `rememberSaveable` del teclado queda marcado como
+    retirado en K1; `scrollToTopRequest` se mantiene.
+  - Comprobación manual de F11: fila 1 pasa a "sin foco en el campo y sin teclado; tocar
+    el campo abre el teclado"; fila 2 sin cambios; fila 9 aclara que el teclado se abre
+    tocando el campo.
+  - Sección 7.6 nueva: paso K1, un commit directamente en `main` (excepción a "una rama
+    por bloque" pedida por el usuario), con lo que hay hoy en el código, los criterios de
+    aceptación y una comprobación manual de 4 filas.
+  - Decisiones Minor del designer, sin cambio de código: la X de borrar sigue devolviendo
+    el foco con el teclado; buscar lo sigue ocultando.
+  - Sin cambios de `UIState`, `UIEvent`, contratos ni dependencias. La decisión de ADR-036
+    no cambia; su línea de costes que cita el indicador queda desfasada. Pendiente del
+    usuario si se registra en un ADR nuevo (`open-questions.md`, 2026-12-11); no bloquea
+    K1.
+- 2026-12-11: decidido. Palabras del usuario, transmitidas literalmente por la sesión
+  principal: "Recomendadas las dos". Sin ADR nuevo: el cambio queda como decisión del
+  usuario y ADR-036 no se toca. K1 se hace directamente en `main`, sin rama; se pasa al
+  developer la petición literal del usuario; el commit queda en `main` local y la subida la
+  hace el usuario. Sin decisiones pendientes: K1 puede empezar.
 
 ## Fuentes
 
@@ -1574,3 +1673,5 @@ los tests del reducer de U1.
 | https://gitlab.e.foundation/e/os/android_frameworks_base/-/commit/6f6a513b4d896394d938753587f52ca88cf88680 (réplica de AOSP de un tercero, no oficial) | `View#announceForAccessibility` y `TYPE_ANNOUNCEMENT` marcados como obsoletos; alternativa: regiones activas. Versión de Android no verificada | 2026-12-09 |
 | https://developer.android.com/guide/navigation/navigation-3/recipes/multiple-backstacks | El estado de la pestaña inactiva se conserva (sección 5c.6, con ADR-036) | 2026-12-09 |
 | Código de `material3` en androidx-main (`IconButton.kt` / `IconButtonDefaults`, `ColorScheme.kt`, `ContentColor.kt`, `Scaffold.kt`; android.googlesource.com) | `filledIconButtonColors(containerColor = Color.Unspecified, contentColor = contentColorFor(containerColor), ...)` aplicado con `copy` sobre los colores por defecto; `ColorScheme.contentColorFor` devuelve `Color.Unspecified` si el fondo no es un rol y el `contentColorFor` componible lo sustituye por `LocalContentColor.current`; `LocalContentColor` vale `Color.Black` por defecto; `Scaffold` usa `background` y `contentColorFor(background)` en su `Surface`. Rama `androidx-main`, no la etiqueta exacta del BOM `2026.12.00` (supuesto: mismo comportamiento) | 2026-12-09 |
+| https://raw.githubusercontent.com/androidx/androidx/androidx-main/compose/ui/ui/src/commonMain/kotlin/androidx/compose/ui/ComposeUiFlags.kt y https://developer.android.com/reference/kotlin/androidx/compose/ui/ComposeUiFlags | `isInitialFocusOnFocusableAvailable` (añadido en Compose UI 1.10.0): "Enable initial focus when a focusable is added to a screen with no focusable content", `= false` por defecto; `isFocusRestorationEnabled` depende de él y también vale `false` (sección 7.6). Rama `androidx-main`, no la etiqueta exacta del BOM `2026.12.00` | 2026-12-11 |
+| https://gitlab.e.foundation/e/os/android_frameworks_base/-/commit/bdc66cb5a0ef513f4306edf9156cc978b08e06e4 y commits relacionados (réplica de AOSP de un tercero, no oficial) | Con `targetSdk` >= 28 (`sAlwaysAssignFocus = mTargetSdkVersion < P`), en modo táctil ninguna vista recibe el foco inicial al arrancar la actividad (sección 7.6). No se ha leído la página oficial de cambios de Android 9 | 2026-12-11 |

@@ -1,8 +1,12 @@
 # Pantalla: Búsqueda y resultados
 
-Estado: Approved (2026-12-09). Actualizada el 2026-12-09 por Favoritos (barra inferior,
-teclado solo al abrir la app); palabras del usuario: "Confirmo la recomendada, apruebo el
-diseño". Botón de buscar: se mantiene el original (primary /
+Estado: Approved (2026-12-09). Cambio del 2026-12-11: al abrir la app el campo no tiene el
+foco y el teclado no se abre; palabras del usuario: "Cuando abro la app, el input field del
+buscador tiene el foco, así que se abre directamente el teclado. No quiero que haga eso,
+porque si quiero abrir la app e ir a favoritos, tengo que cerrar primero el teclado y es un
+paso innecesario. Quiero que los cambios se hagan directamente en main." Actualizada el
+2026-12-09 por Favoritos (barra inferior; entonces: teclado solo al abrir la app, ya
+sustituido); palabras del usuario: "Confirmo la recomendada, apruebo el diseño". Botón de buscar: se mantiene el original (primary /
 onPrimary), con las palabras del usuario: "Perdón, me equivoqué de opción, déjalo de la
 forma original. El problema que había es que la lupa en mi dispositivo se veia negra, no
 blanca". Aprobada el 2026-12-07 (revisada para retirar la espera
@@ -89,7 +93,9 @@ Notas:
 - **Campo vacío:** el botón de buscar está desactivado (visualmente apagado y no
   pulsable) mientras el campo esté vacío o solo tenga espacios. Sin mensaje de error. La
   tecla "Buscar" del teclado no hace nada en ese caso.
-- **Borrar (X):** vacía el campo y devuelve el foco con el teclado visible. No borra los
+- **Borrar (X):** vacía el campo y devuelve el foco con el teclado visible (sin cambios el
+  2026-12-11: la X solo aparece con texto y se pulsa por decisión de la persona; Minor,
+  revertible en una línea). No borra los
   resultados mostrados hasta lanzar otra búsqueda.
 - **Nueva búsqueda:** sustituye a la anterior y cancela la que estuviera en curso.
 - **Tocar un resultado:** abre la ficha con la transición por defecto del sistema de
@@ -97,9 +103,12 @@ Notas:
   mantienen (viable según el architect, pregunta 17(c)).
 - **Scroll infinito:** al acercarse al final se carga la siguiente página de 20. No hay
   botón de "cargar más" salvo el reintento tras un error.
-- **Teclado:** se muestra al abrir la app en el estado inicial, no al volver a la pestaña
-  desde Favoritos. Se oculta al buscar y al desplazar la lista. Con el teclado abierto, la
-  barra inferior queda tapada por él.
+- **Teclado:** al abrir la app el campo **no tiene el foco y el teclado no se abre** (estado
+  inicial con la barra inferior visible); se abre solo cuando la persona toca el campo. No se
+  abre solo en ningún caso: ni al volver a la pestaña desde Favoritos, ni al volver de la
+  ficha, ni al recuperar la app tras cerrarla Android en segundo plano. Se oculta al buscar y
+  al desplazar la lista. Con el teclado abierto, la barra inferior queda tapada por él.
+  (Cambio del 2026-12-11; antes el teclado se abría al abrir la app.)
 - **Cambiar de pestaña:** conserva el texto, la lista y la posición. Volver a tocar
   Búsqueda lleva la lista al principio.
 - **Hay petición solo por acción de la persona usuaria** (buscar, cargar más al

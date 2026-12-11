@@ -391,13 +391,19 @@ Supuesto no verificado: que `NavDisplay` trata la reducción de `[Search, Favori
 transiciones son el mismo fundido. Sin movimiento propio entre pestañas (diseño).
 
 #### Teclado de Búsqueda
-Solo se abre la primera vez que la pestaña Búsqueda entra en la composición en estado
-`Initial`, no al volver a ella. Hoy `SearchScreen` lo hace con `LaunchedEffect(Unit)`, que
-se repetiría cada vez que la entrada vuelve a la composición (al volver de Favoritos). Se
-añade en `SearchScreen` un indicador `rememberSaveable` ("teclado ya mostrado") que el
-efecto consulta y pone a `true`. Es estado de elemento de UI, fuera del `UIState`
-(ADR-004). Consecuencia aceptada (Minor): tras un cierre del proceso el indicador se
-restaura y el teclado no se abre solo.
+La navegación no abre el teclado en ningún caso (diseño aprobado el 2026-12-11,
+[busqueda-y-resultados.md](../design/screens/busqueda-y-resultados.md), "Teclado"): ni al
+abrir la app, ni al volver a la pestaña Búsqueda desde Favoritos, ni al volver de la
+ficha, ni tras un cierre del proceso. El campo no tiene el foco al entrar en la
+composición; el teclado se abre solo cuando la persona toca el campo. Como nada se abre
+por su cuenta, que la entrada vuelva a la composición en cada cambio de pestaña ya no
+importa y no hace falta ningún indicador. La X de borrar sigue devolviendo el foco con el
+teclado visible, y buscar o desplazar la lista lo ocultan (sin cambios; `conventions.md`,
+Navegación).
+
+Hasta el paso K1 (`ui-models.md`, 7.6), el código abre el teclado la primera vez que la
+pestaña entra en la composición en `Initial`, con un indicador `rememberSaveable` en
+`SearchScreen` (regla anterior, diseño del 2026-12-09). K1 lo retira.
 
 ### 6.5 Qué se conserva
 
@@ -410,7 +416,8 @@ restaura y el teclado no se abre solo.
 
 ### 6.6 Implementación
 Paso F11 de [ui-models.md](ui-models.md), sección 7.3 (último del bloque de favoritos).
-Sin tests unitarios (UI; fase posterior).
+El teclado sin foco inicial, paso K1 de la sección 7.6. Sin tests unitarios (UI; fase
+posterior).
 
 ## 7. Registro
 
@@ -436,6 +443,14 @@ Sin tests unitarios (UI; fase posterior).
   (`50d6bdc`, rama `feature/favorites`, sin fusionar en `main`), así que las secciones 1 a
   3 ya no describen el código de esa rama; quedan como registro histórico. En `main`, hasta
   que se fusione el bloque, el código sigue teniendo una sola pila.
+- 2026-12-11: teclado de Búsqueda sin foco inicial (6.4, "Teclado de Búsqueda", y 6.6).
+  Diseño aprobado por el usuario; sus palabras, transmitidas literalmente por la sesión
+  principal: "Cuando abro la app, el input field del buscador tiene el foco, así que se
+  abre directamente el teclado. No quiero que haga eso, porque si quiero abrir la app e ir
+  a favoritos, tengo que cerrar primero el teclado y es un paso innecesario. Quiero que
+  los cambios se hagan directamente en main." Se retira el indicador `rememberSaveable`
+  del teclado. Sin cambios en las pilas, la barra, el atrás ni las transiciones (la
+  decisión de ADR-036 no cambia). Implementación: paso K1 de `ui-models.md`, 7.6.
 
 ## Fuentes
 
