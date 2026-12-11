@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tarjeta de socio — mockup (Approved 2026-12-11; barra provisional)</title>
+<style>
+  /* Web approximation, not a native Material 3 specification. Colours are provisional
+     (those of visual-criteria.md). Everything here is a PROPOSAL: nothing is approved. */
+  :root {
+    --surface: #FFFFFF; --on-surface: #1A1C1E; --on-variant: #42474E;
+    --card: #EBEFF5; --bar: #EBEFF5; --high: #E4E8EF; --outline: #73777F;
+    --primary: #0061A4; --on-primary: #FFFFFF; --primary-container: #D1E4FF;
+    --sec-container: #D7E3F8; --on-sec-container: #101C2B;
+    --error: #BA1A1A; --skel: #D6DCE6; --skel-hi: #E3E8EF; --divider: #C3C7CF;
+  }
+  .dark {
+    --surface: #111418; --on-surface: #E1E2E8; --on-variant: #C2C7CF;
+    --card: #1C2025; --bar: #1C2025; --high: #272A30; --outline: #8C9199;
+    --primary: #9FCAFF; --on-primary: #003258; --primary-container: #00497D;
+    --sec-container: #3B4858; --on-sec-container: #D7E3F8;
+    --error: #FFB4AB; --skel: #2C323A; --skel-hi: #383F48; --divider: #42474E;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 24px; background: #CFD6D5; font-family: Roboto, "Segoe UI", system-ui, sans-serif; color: #161D1D; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  h2.part { font-size: 16px; margin: 32px 0 0; }
+  .note { font-size: 13px; color: #3F4948; max-width: 780px; margin: 0 0 8px; }
+  .grid { display: flex; flex-wrap: wrap; gap: 24px; margin-top: 16px; align-items: flex-start; }
+  .frame { width: 360px; }
+  .label { font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+  .annot { font-size: 12px; color: #3F4948; margin-top: 6px; }
+  .phone { width: 360px; height: 640px; background: var(--surface); color: var(--on-surface); border-radius: 28px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 2px 10px rgba(0,0,0,.25); position: relative; }
+  .strip { width: 360px; background: var(--surface); color: var(--on-surface); border-radius: 16px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,.25); margin-bottom: 10px; }
+  .strip .fake { height: 44px; padding: 12px 16px; font-size: 12px; color: var(--on-variant); }
+  .status { height: 24px; flex: none; display: flex; justify-content: space-between; padding: 6px 20px 0; font-size: 12px; color: var(--on-variant); }
+  .topbar { flex: none; height: 56px; display: flex; align-items: center; padding: 0 4px 0 16px; gap: 4px; }
+  .topbar.x { padding-left: 4px; }
+  .topbar .t { font-size: 22px; flex: 1; }
+  .icon { width: 24px; height: 24px; fill: currentColor; flex: none; }
+  .ibtn { width: 48px; height: 48px; border-radius: 24px; display: grid; place-items: center; color: var(--on-variant); flex: none; }
+  .ibtn.nav { color: var(--on-surface); }
+  .body { flex: 1; overflow: hidden; padding: 0 16px 8px; display: flex; flex-direction: column; gap: 8px; min-height: 0; }
+  /* Bar: recommended proposal (56 dp, icons only, circular button on the right). */
+  /* Bar: PROVISIONAL option 3 (64 dp, labels of 11 sp). The circular button has no label and is
+     centred vertically (8 dp above and below), aligned with the middle of the icon + label block. */
+  .nav { flex: none; height: 64px; background: var(--bar); display: flex; align-items: center; padding: 0 8px; }
+  .nav .dest { flex: 1; height: 64px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 11px; font-weight: 500; color: var(--on-variant); }
+  .nav .dest:first-child::after { content: "Búsqueda"; }
+  .nav .dest:not(:first-child)::after { content: "Favoritos"; }
+  .nav .pill { width: 56px; height: 28px; border-radius: 14px; display: grid; place-items: center; }
+  .nav .dest.sel { color: var(--on-surface); }
+  .nav .dest.sel .pill { background: var(--sec-container); color: var(--on-sec-container); }
+  .fab { width: 48px; height: 48px; border-radius: 50%; background: var(--primary); color: var(--on-primary); display: grid; place-items: center; }
+  .fab .icon { fill: var(--on-primary); }
+  .fab.sel { box-shadow: inset 0 0 0 2px var(--primary), inset 0 0 0 4px var(--on-primary); }
+  .nav .slot { flex: 1; height: 64px; display: grid; place-items: center; }
+  /* Name line, tabs */
+  .nameline { font-size: 16px; font-weight: 500; text-align: center; padding: 4px 0; flex: none; }
+  .tabs { flex: none; display: flex; gap: 8px; overflow: hidden; margin: 0 -16px; padding: 0 16px; border-bottom: 1px solid var(--divider); }
+  .tab { height: 48px; padding: 0 12px; display: inline-flex; align-items: center; font-size: 14px; font-weight: 500; color: var(--on-variant); border-bottom: 3px solid transparent; white-space: nowrap; }
+  .tab.sel { color: var(--primary); border-bottom-color: var(--primary); }
+  .dots { flex: none; display: flex; justify-content: center; gap: 6px; padding: 2px 0; }
+  .dots i { width: 6px; height: 6px; border-radius: 3px; background: var(--outline); opacity: .45; }
+  .dots i.on { opacity: 1; background: var(--primary); }
+  /* Image area */
+  .stage { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; background: var(--card); border-radius: 16px; padding: 8px; }
+  .shot { background: #fff; color: #1b1b1b; border: 1px solid #d0d5dd; border-radius: 8px; position: relative; overflow: hidden; font-size: 9px; flex: none; }
+  .shot .hd { background: #f2f2f2; padding: 4px 6px; font-weight: 600; }
+  .shot .bc { margin: 10px 8px 4px; height: 46px; background: repeating-linear-gradient(90deg,#111 0 2px,#fff 2px 4px,#111 4px 5px,#fff 5px 8px,#111 8px 11px,#fff 11px 12px); }
+  .shot .num { text-align: center; letter-spacing: 1px; font-size: 9px; }
+  .shot .st { padding: 3px 6px; display: flex; justify-content: space-between; color: #555; }
+  .shot.p { width: 150px; height: 325px; }
+  .shot.l { width: 296px; height: 188px; }
+  .shot.l .bc { height: 70px; margin-top: 18px; }
+  .shot.big { width: 236px; height: 511px; font-size: 12px; }
+  .shot.big .bc { height: 72px; margin: 16px 12px 6px; }
+  .shot.thumb { width: 120px; height: 76px; font-size: 6px; }
+  .shot.thumb .bc { height: 26px; margin: 8px 6px 2px; }
+  .row { display: flex; justify-content: center; gap: 8px; flex: none; }
+  .btn { height: 48px; padding: 0 16px; border-radius: 24px; border: 0; font: 500 14px Roboto, system-ui, sans-serif; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+  .btn.text { background: transparent; color: var(--primary); }
+  .btn.filled { background: var(--primary); color: var(--on-primary); padding: 0 24px; }
+  .btn.filled .icon { fill: var(--on-primary); }
+  .btn.tonal { background: var(--sec-container); color: var(--on-sec-container); padding: 0 24px; }
+  .btn.dis { background: #DDE1E8; color: #8B9199; }
+  .center { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 24px 16px; gap: 12px; }
+  .center .big { width: 48px; height: 48px; color: var(--primary); fill: currentColor; }
+  .center h3 { margin: 0; font-size: 22px; font-weight: 400; }
+  .center p { margin: 0; font-size: 14px; line-height: 20px; color: var(--on-variant); }
+  .center .big.err { color: var(--on-variant); }
+  .sk { border-radius: 8px; background: linear-gradient(90deg, var(--skel) 25%, var(--skel-hi) 50%, var(--skel) 75%); background-size: 200% 100%; animation: shimmer 1.4s linear infinite; }
+  @keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+  @media (prefers-reduced-motion: reduce) { .sk { animation: none; background: var(--skel); } }
+  .spin { width: 40px; height: 40px; border-radius: 50%; border: 4px solid var(--primary-container); border-top-color: var(--primary); animation: spin 1s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .scrim { position: absolute; inset: 0; background: rgba(0,0,0,.32); display: grid; place-items: center; }
+  .dialog { width: 296px; background: var(--high); border-radius: 28px; padding: 24px; display: flex; flex-direction: column; gap: 16px; }
+  .dialog h3 { margin: 0; font-size: 22px; font-weight: 400; line-height: 28px; }
+  .dialog p { margin: 0; font-size: 14px; line-height: 20px; color: var(--on-variant); }
+  .dialog .acts { display: flex; justify-content: flex-end; gap: 8px; }
+  .field { border: 1px solid var(--outline); border-radius: 4px; height: 56px; padding: 8px 16px; position: relative; flex: none; }
+  .field .fl { font-size: 12px; color: var(--primary); line-height: 16px; }
+  .field .fv { font-size: 16px; line-height: 24px; }
+  .help { font-size: 12px; color: var(--on-variant); display: flex; justify-content: space-between; padding: 0 16px; flex: none; }
+  .preview { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; background: var(--card); border-radius: 16px; padding: 8px; flex-direction: column; gap: 12px; text-align: center; }
+  .foot { flex: none; padding: 8px 16px 16px; display: flex; flex-direction: column; gap: 8px; }
+  .foot .btn.filled, .foot .btn.dis { width: 100%; }
+  .zoomview { flex: 1; display: grid; place-items: center; background: #000; position: relative; }
+  .zoomview .x { position: absolute; top: 4px; left: 4px; color: #fff; }
+  .zoomview .x .icon { fill: #fff; }
+  .tag { display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 8px; background: #FFE9A8; color: #3A2E00; margin-left: 6px; vertical-align: middle; }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-barcode" viewBox="0 -960 960 960"><path d="M40-200v-560h80v560H40Zm120 0v-560h80v560h-80Zm120 0v-560h40v560h-40Zm120 0v-560h80v560h-80Zm120 0v-560h120v560H520Zm160 0v-560h40v560h-40Zm120 0v-560h120v560H800Z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></symbol>
+  <symbol id="i-fav" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></symbol>
+  <symbol id="i-fav-o" viewBox="0 0 24 24"><path d="M16.5 3c-1.74 0-3.41.81-4.5 2.09C10.91 3.81 9.24 3 7.5 3 4.42 3 2 5.42 2 8.5c0 3.78 3.4 6.86 8.55 11.54L12 21.35l1.45-1.32C18.6 15.36 22 12.28 22 8.5 22 5.42 19.58 3 16.5 3zm-4.4 15.55l-.1.1-.1-.1C7.14 14.24 4 11.39 4 8.5 4 6.5 5.5 5 7.5 5c1.54 0 3.04.99 3.57 2.36h1.87C13.46 5.99 14.96 5 16.5 5c2 0 3.5 1.5 3.5 3.5 0 2.89-3.14 5.74-7.9 10.05z"/></symbol>
+  <symbol id="i-add" viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></symbol>
+  <symbol id="i-delete" viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></symbol>
+  <symbol id="i-error" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></symbol>
+</svg>
+
+<h1>Tarjeta de socio — Approved (2026-12-11; altura de la barra provisional)</h1>
+<p class="note">Aproximación web, no una especificación nativa de Material 3. Colores provisionales (los de visual-criteria.md). Aprobado por el usuario el 2026-12-11. Las "capturas" de tarjeta son dibujos de ejemplo con datos inventados; no proceden de ninguna biblioteca. Decisiones del usuario ya reflejadas (2026-12-11): botón en el centro de la barra, atrás va a Búsqueda, con la tarjeta abierta solo queda marcado el botón central, borrar con confirmación, máximo 5 tarjetas, cambiar con swipe, sin subir el brillo, icono de código de barras (barcode). La barra de estos fotogramas es la opción 3 (64 dp, etiquetas de 11 sp), PROVISIONAL: el usuario la probará en el móvil antes de decidir; las demás opciones están en barra-inferior-opciones.html. Los iconos de añadir, borrar, editar y cerrar son Material Icons dibujados de memoria para el mockup; el developer los copiará del repositorio oficial y comprobará que no tienen arcos.</p>
+
+<h2 class="part">A. Pantalla Tarjeta de socio</h2>
+<div class="grid">
+
+  <div class="frame"><div class="label">A1 Sin tarjetas (vacío)</div>
+    <div class="phone">
+      <div class="status"><span>9:41</span><span>●●●</span></div>
+      <div class="topbar"><span class="t">Tarjeta de socio</span></div>
+      <div class="body">
+        <div class="center">
+          <svg class="big"><use href="#i-barcode"/></svg>
+          <h3>Añade tu tarjeta de socio</h3>
+          <p>Elige una captura de pantalla de tu tarjeta de la biblioteca para tenerla a mano. Se guarda solo en este dispositivo.</p>
+          <span class="btn filled"><svg class="icon"><use href="#i-add"/></svg>Elegir una imagen</span>
+        </div>
+      </div>
+      <div class="nav"><div class="dest"><span class="pill"><svg class="icon"><use href="#i-search"/></svg></span></div><div class="slot"><span class="fab sel"><svg class="icon"><use href="#i-barcode"/></svg></span></div><div class="dest"><span class="pill"><svg class="icon"><use href="#i-fav-o"/></svg></span></div></div>
+    </div>
+    <div class="annot">Sin "+" en la barra superior: el botón del cuerpo es la única acción. El botón circular de la barra aparece seleccionado (anillo interior).</div>
+  </div>
+
+  <div class="frame"><div class="label">A2 Una tarjeta (ideal), captura de pantalla completa</div>
+    <div class="phone">
+      <div class="status"><span>9:41</span><span>●●●</span></div>
+      <div class="topbar"><span class="t">Tarjeta de socio</span><span class="ibtn nav" aria-label="Añadir tarjeta"><svg class="icon"><use href="#i-add"/></svg></span></div>
+      <div class="body">
+        <div class="nameline">Mi tarjeta</div>
+        <div class="stage"><div class="shot p"><div class="st"><span>9:41</span><span>●●●</span></div><div class="hd">Biblioteca (ejemplo) · Tarjeta de usuario</div><div class="bc"></div><div class="num">0000 0000 0000</div></div></div>
+        <div class="row"><span class="btn text"><svg class="icon" style="fill:var(--primary)"><use href="#i-edit"/></svg>Cambiar nombre</span><span class="btn text"><svg class="icon" style="fill:var(--primary)"><use href="#i-delete"/></svg>Borrar</span></div>
+      </div>
+      <div class="nav"><div class="dest"><span class="pill"><svg class="icon"><use href="#i-search"/></svg></span></div><div class="slot"><span class="fab sel"><svg class="icon"><use href="#i-barcode"/></svg></span></div><div class="dest"><span class="pill"><svg class="icon"><use href="#i-fav-o"/></svg></span></div></div>
+    </div>
+    <div class="annot">La imagen se ve entera, sin recortar, en el hueco disponible. Una captura de pantalla completa sale pequeña (unos 150 dp de ancho aquí): por eso se puede tocar para ampliar (A8). Aviso honesto: el tamaño del código dentro de la imagen depende de cómo la recortó la persona.</div>
+  </div>
+
+  <div class="frame"><div class="label">A3 Varias tarjetas: deslizar, nombre y puntos</div>
+    <div class="phone">
+      <div class="status"><span>9:41</span><span>●●●</span></div>
+      <div class="topbar"><span class="t">Tarjeta de socio</span><span class="ibtn nav"><svg class="icon"><use href="#i-add"/></svg></span></div>
+      <div class="body">
+        <div class="nameline">Mi tarjeta</div>
+        <div class="stage"><div class="shot l"><div class="st"><span>9:41</span><span>●●●</span></div><div class="hd">Biblioteca (ejemplo) · Tarjeta de usuario</div><div class="bc"></div><div class="num">0000 0000 0000</div></div></div>
+        <div class="dots"><i class="on"></i><i></i><i></i></div>
+        <div class="row"><span class="btn text"><svg class="icon" style="fill:var(--primary)"><use href="#i-edit"/></svg>Cambiar nombre</span><span class="btn text"><svg class="icon" style="fill:var(--primary)"><use href="#i-delete"/></svg>Borrar</span></div>
+      </div>
+      <div class="nav"><div class="dest"><span class="pill"><svg class="icon"><use href="#i-search"/></svg></span></div><div class="slot"><span class="fab sel"><svg class="icon"><use href="#i-barcode"/></svg></span></div><div class="dest"><span class="pill"><svg class="icon"><use href="#i-fav-o"/></svg></span></div></div>
+    </div>
+    <div class="annot">Aquí la captura ya está recortada a la tarjeta (más ancha, se lee mejor). Se cambia de tarjeta deslizando la imagen a izquierda y derecha (decisión del usuario); los puntos indican cuántas hay y cuál se ve (la forma, un punto más grande y relleno, no solo el color). Se abre en la última que se vio. Se descartaron las pestañas con nombre.</div>
+  </div>
+
+  <div class="frame"><div class="label">A4 Cargando (esqueleto)</div>
+    <div class="phone">
+      <div class="status"><span>9:41</span><span>●●●</span></div>
+      <div class="topbar"><span class="t">Tarjeta de socio</span></div>
+      <div class="body">
+        <div class="sk" style="height:32px;width:50%;align-self:center;flex:none" aria-hidden="true"></div>
+        <div class="sk" style="flex:1;border-radius:16px" aria-hidden="true"></div>
+        <div class="row"><div class="sk" style="height:32px;width:120px;margin:8px 0" aria-hidden="true"></div><div class="sk" style="height:32px;width:80px;margin:8px 0" aria-hidden="true"></div></div>
+      </div>
+      <div class="nav"><div class="dest"><span class="pill"><svg class="icon"><use href="#i-search"/></svg></span></div><div class="slot"><span class="fab sel"><svg class="icon"><use href="#i-barcode"/></svg></span></div><div class="dest"><span class="pill"><svg class="icon"><use href="#i-fav-o"/></svg></span></div></div>
+    </div>
+    <div class="annot">Mientras se leen las tarjetas guardadas y se prepara la imagen. Evita el parpadeo del estado vacío. Mismo esqueleto que el resto de la app (sin brillo con "reducir animaciones").</div>
+  </div>
+
+  <div class="frame"><div class="label">A5 Error al abrir la imagen guardada</div>
+    <div class="phone">
+      <div class="status"><span>9:41</span><span>●●●</span></div>
+      <div class="topbar"><span class="t">Tarjeta de socio</span><span class="ibtn nav"><svg class="icon"><use href="#i-add"/></svg></span></div>
+      <div class="body">
+        <div class="nameline">Mi tarjeta</div>
+        <div class="stage"><div class="center" style="padding:0 16px"><svg class="big err"><use href="#i-error"/></svg><h3 style="font-size:20px">No se pudo abrir la imagen</h3><p>La imagen guardada no se puede leer. Elige otra o borra esta tarjeta.</p><span class="btn tonal">Elegir otra imagen</span></div></div>
+        <div class="row"><span class="btn text"><svg class="icon" style="fill:var(--primary)"><use href="#i-edit"/></svg>Cambiar nombre</span><span class="btn text"><svg class="icon" style="fill:var(--primary)"><use href="#i-delete"/></svg>Borrar</span></div>
+      </div>
+      <div class="nav"><div class="dest"><span class="pill"><svg class="icon"><use href="#i-search"/></svg></span></div><div class="slot"><span class="fab sel"><svg class="icon"><use href="#i-barcode"/></svg></span></div><div class="dest"><span class="pill"><svg class="icon"><use href="#i-fav-o"/></svg></span></div></div>
+    </div>
+    <div class="annot">No es un error de red (todo es local) ni culpa de la persona. Icono de error en tono neutro, sin rojo de pantalla completa.</div>
+  </div>
+
+  <div class="frame"><div class="label">A6 Borrar: confirmación (recomendada)</div>
+    <div class="phone">
+      <div class="status"><span>9:41</span><span>●●●</span></div>
+      <div class="topbar"><span class="t">Tarjeta de socio</span><span class="ibtn nav"><svg class="icon"><use href="#i-add"/></svg></span></div>
+      <div class="body">
+        <div class="nameline">Mi tarjeta</div>
+        <div class="stage"><div class="shot p"><div class="st"><span>9:41</span><span>●●●</span></div><div class="hd">Biblioteca (ejemplo) · Tarjeta de usuario</div><div class="bc"></div><div class="num">0000 0000 0000</div></div></div>
+        <div class="row"><span class="btn text">Cambiar nombre</span><span class="btn text">Borrar</span></div>
+      </div>
+      <div class="nav"><div class="dest"><span class="pill"><svg class="icon"><use href="#i-search"/></svg></span></div><div class="slot"><span class="fab sel"><svg class="icon"><use href="#i-barcode"/></svg></span></div><div class="dest"><span class="pill"><svg class="icon"><use href="#i-fav-o"/></svg></span></div></div>
+      <div class="scrim"><div class="dialog"><h3>¿Borrar «Mi tarjeta»?</h3><p>Se borrará la imagen de esta aplicación. Para recuperarla tendrás que volver a elegirla desde el dispositivo.</p><div class="acts"><span class="btn text">Cancelar</span><span class="btn text">Borrar</span></div></div></div>
+    </div>
+    <div class="annot">Tras borrar se ve la tarjeta contigua (la de la derecha; si era la última, la de la izquierda) y, si no queda ninguna, A1.</div>
+  </div>
+
+  <div class="frame"><div class="label">A7 Límite de tarjetas (5)</div>
+    <div class="phone">
+      <div class="status"><span>9:41</span><span>●●●</span></div>
+      <div class="topbar"><span class="t">Tarjeta de socio</span><span class="ibtn nav"><svg class="icon"><use href="#i-add"/></svg></span></div>
+      <div class="body">
+        <div class="nameline">Mi tarjeta</div>
+        <div class="stage"><div class="shot l"><div class="st"><span>9:41</span><span>●●●</span></div><div class="hd">Biblioteca (ejemplo) · Tarjeta de usuario</div><div class="bc"></div><div class="num">0000 0000 0000</div></div></div>
+        <div class="dots"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+      </div>
+      <div class="nav"><div class="dest"><span class="pill"><svg class="icon"><use href="#i-search"/></svg></span></div><div class="slot"><span class="fab sel"><svg class="icon"><use href="#i-barcode"/></svg></span></div><div class="dest"><span class="pill"><svg class="icon"><use href="#i-fav-o"/></svg></span></div></div>
+      <div class="scrim"><div class="dialog"><h3>Máximo de tarjetas</h3><p>Ya hay 5 tarjetas. Borra una para poder añadir otra.</p><div class="acts"><span class="btn text">Entendido</span></div></div></div>
+    </div>
+    <div class="annot">Al tocar "+" con 5 tarjetas. El 5 es una propuesta del designer, no un dato técnico.</div>
+  </div>
+
+  <div class="frame"><div class="label">A8 Ampliar: pantalla completa al tocar la imagen</div>
+    <div class="phone">
+      <div class="status" style="background:#000;color:#ccc"><span>9:41</span><span>●●●</span></div>
+      <div class="zoomview"><span class="ibtn x" aria-label="Cerrar"><svg class="icon"><use href="#i-close"/></svg></span><div class="shot big"><div class="st"><span>9:41</span><span>●●●</span></div><div class="hd">Biblioteca (ejemplo) · Tarjeta de usuario</div><div class="bc"></div><div class="num">0000 0000 0000</div></div></div>
+    </div>
+    <div class="annot">Sin barra superior ni inferior; fondo del color de la imagen (aquí negro para no deslumbrar). La imagen se ajusta a la pantalla entera y se puede ampliar con dos dedos (hasta 4×). Se cierra con la X o con atrás. Opcional: no es imprescindible para la v1.</div>
+  </div>
+
+</div>
+
+<h2 class="part">B. Añadir una tarjeta (pantalla de segundo nivel: sin barra inferior)</h2>
+<p class="note">Flujo: "Elegir una imagen" (o "+") abre el selector de archivos del sistema, con carpetas, filtrado a imágenes; al elegir una, se ve esta pantalla. Cancelar en el selector del sistema no hace nada y se queda donde estaba.</p>
+<div class="grid">
+
+  <div class="frame"><div class="label">B1 Nueva tarjeta: imagen elegida y nombre por defecto</div>
+    <div class="phone">
+      <div class="status"><span>9:41</span><span>●●●</span></div>
+      <div class="topbar x"><span class="ibtn nav" aria-label="Cancelar"><svg class="icon"><use href="#i-close"/></svg></span><span class="t">Nueva tarjeta</span></div>
+      <div class="body">
+        <div class="preview"><div class="shot p"><div class="st"><span>9:41</span><span>●●●</span></div><div class="hd">Biblioteca (ejemplo) · Tarjeta de usuario</div><div class="bc"></div><div class="num">0000 0000 0000</div></div></div>
+        <div class="field"><div class="fl">Nombre</div><div class="fv">Tarjeta 1</div></div>
+        <div class="help"><span>Por ejemplo: «Mi tarjeta» o «Hijo»</span><span>9/24</span></div>
+        <div class="row"><span class="btn text">Cambiar imagen</span></div>
+      </div>
+      <div class="foot"><span class="btn filled">Guardar</span></div>
+    </div>
+    <div class="annot">El nombre viene relleno ("Tarjeta 1", "Tarjeta 2"…) y se puede cambiar; si se deja vacío, "Guardar" se desactiva. Máximo 24 caracteres. Cerrar (X) o atrás descartan sin pedir confirmación: no se ha guardado nada.</div>
+  </div>
+
+  <div class="frame"><div class="label">B2 Preparando la imagen</div>
+    <div class="phone">
+      <div class="status"><span>9:41</span><span>●●●</span></div>
+      <div class="topbar x"><span class="ibtn nav"><svg class="icon"><use href="#i-close"/></svg></span><span class="t">Nueva tarjeta</span></div>
+      <div class="body">
+        <div class="preview"><div class="spin" role="progressbar" aria-label="Preparando la imagen"></div><p style="margin:0;font-size:14px;color:var(--on-variant)">Preparando la imagen…</p></div>
+        <div class="field"><div class="fl">Nombre</div><div class="fv">Tarjeta 1</div></div>
+        <div class="help"><span></span><span>9/24</span></div>
+      </div>
+      <div class="foot"><span class="btn dis">Guardar</span></div>
+    </div>
+    <div class="annot">Mientras se lee y, si es muy grande, se reduce. Normalmente instantáneo; el indicador solo se ve si tarda.</div>
+  </div>
+
+  <div class="frame"><div class="label">B3 La imagen no se puede leer</div>
+    <div class="phone">
+      <div class="status"><span>9:41</span><span>●●●</span></div>
+      <div class="topbar x"><span class="ibtn nav"><svg class="icon"><use href="#i-close"/></svg></span><span class="t">Nueva tarjeta</span></div>
+      <div class="body">
+        <div class="preview"><svg class="icon" style="width:48px;height:48px;fill:var(--on-variant)"><use href="#i-error"/></svg><p style="margin:0;font-size:14px;line-height:20px;color:var(--on-variant);max-width:240px">No se pudo abrir esa imagen. Prueba con otra, por ejemplo una captura de pantalla.</p><span class="btn tonal">Elegir otra imagen</span></div>
+        <div class="field"><div class="fl">Nombre</div><div class="fv">Tarjeta 1</div></div>
+        <div class="help"><span></span><span>9/24</span></div>
+      </div>
+      <div class="foot"><span class="btn dis">Guardar</span></div>
+    </div>
+    <div class="annot">Archivo que no es una imagen, dañado o demasiado grande para abrirlo. Un solo mensaje, sin tecnicismos. Si es un archivo que no es imagen, el selector ya lo filtra y esto casi no ocurre.</div>
+  </div>
+
+  <div class="frame"><div class="label">B4 Cambiar el nombre (diálogo desde A2/A3)</div>
+    <div class="phone">
+      <div class="status"><span>9:41</span><span>●●●</span></div>
+      <div class="topbar"><span class="t">Tarjeta de socio</span><span class="ibtn nav"><svg class="icon"><use href="#i-add"/></svg></span></div>
+      <div class="body">
+        <div class="nameline">Mi tarjeta</div>
+        <div class="stage"><div class="shot p"><div class="st"><span>9:41</span><span>●●●</span></div><div class="hd">Biblioteca (ejemplo) · Tarjeta de usuario</div><div class="bc"></div><div class="num">0000 0000 0000</div></div></div>
+      </div>
+      <div class="nav"><div class="dest"><span class="pill"><svg class="icon"><use href="#i-search"/></svg></span></div><div class="slot"><span class="fab sel"><svg class="icon"><use href="#i-barcode"/></svg></span></div><div class="dest"><span class="pill"><svg class="icon"><use href="#i-fav-o"/></svg></span></div></div>
+      <div class="scrim"><div class="dialog"><h3>Cambiar nombre</h3><div class="field"><div class="fl">Nombre</div><div class="fv">Mi tarjeta</div></div><div class="acts"><span class="btn text">Cancelar</span><span class="btn text">Guardar</span></div></div></div>
+    </div>
+    <div class="annot">Mismo campo y mismo límite que al añadir. Vacío: "Guardar" desactivado. Con esta opción la persona cambia el nombre sin tener que borrar la tarjeta.</div>
+  </div>
+
+  <div class="frame"><div class="label">B5 Sin espacio al guardar (Minor, a confirmar en la revisión)</div>
+    <div class="phone">
+      <div class="status"><span>9:41</span><span>●●●</span></div>
+      <div class="topbar x"><span class="ibtn nav"><svg class="icon"><use href="#i-close"/></svg></span><span class="t">Nueva tarjeta</span></div>
+      <div class="body">
+        <div class="preview"><div class="shot p"><div class="st"><span>9:41</span><span>●●●</span></div><div class="hd">Biblioteca (ejemplo) · Tarjeta de usuario</div><div class="bc"></div><div class="num">0000 0000 0000</div></div></div>
+        <div class="field"><div class="fl">Nombre</div><div class="fv">Tarjeta 1</div></div>
+        <div class="help"><span></span><span>9/24</span></div>
+      </div>
+      <div class="foot"><span class="btn filled">Guardar</span></div>
+      <div class="scrim"><div class="dialog"><h3>No se pudo guardar</h3><p>No hay espacio para guardar la tarjeta. Libera espacio e inténtalo de nuevo.</p><div class="acts"><span class="btn text">Entendido</span></div></div></div>
+    </div>
+    <div class="annot">Se queda en la pantalla con la imagen y el nombre. Casos (b) y (c): sustituir imagen = esqueleto del A4 en el hueco y, si falla, vuelve al A5 sin texto nuevo; límite al guardar = diálogo de A7 y cierra la pantalla.</div>
+  </div>
+
+</div>
+
+<h2 class="part">C. Barra inferior: posición del botón circular (decidida: centro; P2 y P3 son registro)</h2>
+<p class="note">Altura de 64 dp con etiquetas de 11 sp (opción 3, provisional) para comparar la posición. Tres estados por posición: Búsqueda seleccionada, Favoritos seleccionada y Tarjeta de socio seleccionada. El botón es siempre primary con icono onPrimary (como el botón de buscar); seleccionado, añade un anillo interior (no depende solo del color).</p>
+<div class="grid">
+
+  <div class="frame"><div class="label">P1 Botón en el centro, entre Búsqueda y Favoritos (elegida por el usuario)</div>
+    <div class="strip"><div class="fake">Búsqueda seleccionada</div><div class="nav"><div class="dest sel"><span class="pill"><svg class="icon"><use href="#i-search"/></svg></span></div><div class="slot"><span class="fab"><svg class="icon"><use href="#i-barcode"/></svg></span></div><div class="dest"><span class="pill"><svg class="icon"><use href="#i-fav-o"/></svg></span></div></div></div>
+    <div class="strip"><div class="fake">Favoritos seleccionada</div><div class="nav"><div class="dest"><span class="pill"><svg class="icon"><use href="#i-search"/></svg></span></div><div class="slot"><span class="fab"><svg class="icon"><use href="#i-barcode"/></svg></span></div><div class="dest sel"><span class="pill"><svg class="icon"><use href="#i-fav"/></svg></span></div></div></div>
+    <div class="strip"><div class="fake">Tarjeta de socio seleccionada</div><div class="nav"><div class="dest"><span class="pill"><svg class="icon"><use href="#i-search"/></svg></span></div><div class="slot"><span class="fab sel"><svg class="icon"><use href="#i-barcode"/></svg></span></div><div class="dest"><span class="pill"><svg class="icon"><use href="#i-fav-o"/></svg></span></div></div></div>
+    <div class="annot">Palabras del usuario: "El botón debe de estar en el centro" y "La barra no debe hacer nada, simplemente que quede marcado el icono". Al cambiar de destino solo cambia qué icono está marcado. Favoritos pasa a la derecha. Ojo: seleccionada la tarjeta, Búsqueda y Favoritos quedan sin marcar.</div>
+  </div>
+
+  <div class="frame"><div class="label">P2 Descartada (registro): botón a la derecha, tras Favoritos</div>
+    <div class="strip"><div class="fake">Búsqueda seleccionada</div><div class="nav"><div class="dest sel"><span class="pill"><svg class="icon"><use href="#i-search"/></svg></span></div><div class="dest"><span class="pill"><svg class="icon"><use href="#i-fav-o"/></svg></span></div><div class="slot"><span class="fab"><svg class="icon"><use href="#i-barcode"/></svg></span></div></div></div>
+    <div class="strip"><div class="fake">Favoritos seleccionada</div><div class="nav"><div class="dest"><span class="pill"><svg class="icon"><use href="#i-search"/></svg></span></div><div class="dest sel"><span class="pill"><svg class="icon"><use href="#i-fav"/></svg></span></div><div class="slot"><span class="fab"><svg class="icon"><use href="#i-barcode"/></svg></span></div></div></div>
+    <div class="strip"><div class="fake">Tarjeta de socio seleccionada</div><div class="nav"><div class="dest"><span class="pill"><svg class="icon"><use href="#i-search"/></svg></span></div><div class="dest"><span class="pill"><svg class="icon"><use href="#i-fav-o"/></svg></span></div><div class="slot"><span class="fab sel"><svg class="icon"><use href="#i-barcode"/></svg></span></div></div></div>
+    <div class="annot">Era mi recomendación (pestañas juntas, pulgar derecho). El usuario eligió el centro; queda solo como registro.</div>
+  </div>
+
+  <div class="frame"><div class="label">P3 Descartada: botón flotante sobre la barra</div>
+    <div class="strip" style="position:relative"><div class="fake" style="height:90px">Contenido de la lista (queda tapado por el botón)</div>
+      <span class="fab" style="position:absolute;right:16px;top:44px;width:56px;height:56px;box-shadow:0 3px 8px rgba(0,0,0,.3)"><svg class="icon"><use href="#i-barcode"/></svg></span>
+      <div class="nav"><div class="dest sel"><span class="pill"><svg class="icon"><use href="#i-search"/></svg></span></div><div class="dest"><span class="pill"><svg class="icon"><use href="#i-fav-o"/></svg></span></div></div></div>
+    <div class="annot">Descartada: tapa la última tarjeta de las listas, suma unos 72 dp de alto efectivo (lo contrario de lo que se pide) y mezcla una acción con las pestañas.</div>
+  </div>
+
+</div>
+
+</body>
+</html>

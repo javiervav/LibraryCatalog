@@ -1,6 +1,6 @@
 # Módulos y capas
 
-Derived from: [ADR-001](adr/ADR-001-fuente-de-datos-catalogo.md), [ADR-002](adr/ADR-002-versiones-base-toolchain.md), [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-005](adr/ADR-005-cliente-http-y-parseo-html.md), [ADR-006](adr/ADR-006-version-kotlin-agp.md), [ADR-007](adr/ADR-007-politica-de-red.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-009](adr/ADR-009-anotaciones-inyeccion-en-domain.md), [ADR-010](adr/ADR-010-data-como-libreria-android.md), [ADR-011](adr/ADR-011-modelo-de-errores.md), [ADR-012](adr/ADR-012-librerias-de-tests-unitarios.md), [ADR-013](adr/ADR-013-criterio-de-seleccion-de-dependencias.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md), [ADR-016](adr/ADR-016-politica-de-parches-de-version.md), [ADR-017](adr/ADR-017-flags-de-gradle-properties.md), [ADR-019](adr/ADR-019-build-de-release.md), [ADR-020](adr/ADR-020-formato-y-analisis-estatico.md), [ADR-021](adr/ADR-021-implementacion-por-pasos.md), [ADR-022](adr/ADR-022-modelos-de-ui-propios.md), [ADR-023](adr/ADR-023-timeouts-por-defecto.md), [ADR-026](adr/ADR-026-revision-por-bloques.md), [ADR-027](adr/ADR-027-compilesdk-37-1.md), [ADR-028](adr/ADR-028-paquete-raiz-de-app.md), [ADR-029](adr/ADR-029-memoria-del-daemon-de-gradle.md), [ADR-030](adr/ADR-030-busqueda-con-un-unico-resultado.md), [ADR-034](adr/ADR-034-persistencia-local-room-3.md), [ADR-035](adr/ADR-035-fuente-unica-de-verdad-de-favoritos.md); [ADR-036](adr/ADR-036-navegacion-con-pestanas.md); [ADR-037](adr/ADR-037-orden-manual-de-favoritos.md) a [ADR-039](adr/ADR-039-orden-provisional-en-la-pantalla.md) (solo la lista de bloques). Paquetes y contratos: [contracts.md](contracts.md)
+Derived from: [ADR-001](adr/ADR-001-fuente-de-datos-catalogo.md), [ADR-002](adr/ADR-002-versiones-base-toolchain.md), [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-005](adr/ADR-005-cliente-http-y-parseo-html.md), [ADR-006](adr/ADR-006-version-kotlin-agp.md), [ADR-007](adr/ADR-007-politica-de-red.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-009](adr/ADR-009-anotaciones-inyeccion-en-domain.md), [ADR-010](adr/ADR-010-data-como-libreria-android.md), [ADR-011](adr/ADR-011-modelo-de-errores.md), [ADR-012](adr/ADR-012-librerias-de-tests-unitarios.md), [ADR-013](adr/ADR-013-criterio-de-seleccion-de-dependencias.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md), [ADR-016](adr/ADR-016-politica-de-parches-de-version.md), [ADR-017](adr/ADR-017-flags-de-gradle-properties.md), [ADR-019](adr/ADR-019-build-de-release.md), [ADR-020](adr/ADR-020-formato-y-analisis-estatico.md), [ADR-021](adr/ADR-021-implementacion-por-pasos.md), [ADR-022](adr/ADR-022-modelos-de-ui-propios.md), [ADR-023](adr/ADR-023-timeouts-por-defecto.md), [ADR-026](adr/ADR-026-revision-por-bloques.md), [ADR-027](adr/ADR-027-compilesdk-37-1.md), [ADR-028](adr/ADR-028-paquete-raiz-de-app.md), [ADR-029](adr/ADR-029-memoria-del-daemon-de-gradle.md), [ADR-030](adr/ADR-030-busqueda-con-un-unico-resultado.md), [ADR-034](adr/ADR-034-persistencia-local-room-3.md), [ADR-035](adr/ADR-035-fuente-unica-de-verdad-de-favoritos.md); [ADR-036](adr/ADR-036-navegacion-con-pestanas.md); [ADR-037](adr/ADR-037-orden-manual-de-favoritos.md) a [ADR-039](adr/ADR-039-orden-provisional-en-la-pantalla.md) (solo la lista de bloques); [ADR-041](adr/ADR-041-almacenamiento-de-tarjetas-de-socio.md) a [ADR-045](adr/ADR-045-barra-inferior-propia.md) (tarjeta de socio). Paquetes y contratos: [contracts.md](contracts.md)
 
 ## Módulos
 
@@ -9,7 +9,7 @@ Derived from: [ADR-001](adr/ADR-001-fuente-de-datos-catalogo.md), [ADR-002](adr/
 | `:app` | Android application | Punto de entrada (`LibraryCatalogApplication`, la clase `Application`, con `@HiltAndroidApp`; `MainActivity` con `@AndroidEntryPoint`; ambas en el paquete raíz). Es la raíz del grafo de Hilt; las conexiones viven en el `@Module` de cada módulo (ADR-008). Activa el desugaring NIO (`desugar_jdk_libs_nio` 2.1.5). Release optimizada con `optimization { enable = true }` y firmada con `keystore.properties` si existe; reglas propias en `src/main/keepRules/` (ADR-019). Bloque `lint {}` con `checkDependencies = true` y `warningsAsErrors = true`, que revisa todos los módulos (ADR-020). Aporta `AppInfo` a `:data` (versión de la app y de Android para el User-Agent; `contracts.md`, sección 4). No contiene pantallas, lógica de negocio ni parseo | `:presentation`, `:domain`, `:data` |
 | `:presentation` | Android library (Compose) | Capa de UI: pantallas Compose, ViewModels, `UIState`/`UIEvent`, modelos de UI propios (`UIModel`, ADR-022), tema | `:domain` |
 | `:domain` | Kotlin/JVM | Modelos de dominio, interfaces de repositorio, errores de dominio, casos de uso | Stdlib de Kotlin, `kotlinx-coroutines-core` y `javax.inject` (solo `@Inject`, ADR-009). Aplica el plugin `com.android.lint` de AGP para que Lint lo revise (ADR-020) |
-| `:data` | Android library (ADR-010) | Implementaciones de repositorio y fuentes de datos: remota (OkHttp 5.5.1 + parseo HTML con jsoup 1.24.1) y local de favoritos (Room 3.0.3 con `AndroidSQLiteDriver`, ADR-034; se crea en el bloque de favoritos). `@Module` de Hilt `internal` | `:domain` |
+| `:data` | Android library (ADR-010) | Implementaciones de repositorio y fuentes de datos: remota (OkHttp 5.5.1 + parseo HTML con jsoup 1.24.1) y local de favoritos (Room 3.0.3 con `AndroidSQLiteDriver`, ADR-034; se crea en el bloque de favoritos) y de tarjetas de socio (base de datos propia, ficheros de imagen y preparador; ADR-041, ADR-043; sección "Tarjeta de socio"). `@Module` de Hilt `internal` | `:domain` |
 
 `:data` es una librería Android (ADR-010), pero no importa nada de `android.*` ni de
 `androidx.*` salvo lo que autorice un ADR (lo comprueba el reviewer). Dagger/Hilt sí se
@@ -18,7 +18,11 @@ permite (ADR-008). ADR-034 autoriza `androidx.room3.*` y `androidx.sqlite.*` en
 `@Provides` que crea la base de datos. Dependencias de Room en `:data`:
 `androidx.room3:room3-runtime` 3.0.3, `room3-compiler` 3.0.3 con `ksp`, plugin
 `androidx.room3` 3.0.3 (`schemaDirectory("$projectDir/schemas")`) y
-`androidx.sqlite:sqlite-framework` 2.7.1 si no llega como transitiva.
+`androidx.sqlite:sqlite-framework` 2.7.1 si no llega como transitiva. ADR-041 y ADR-043
+amplían la excepción para la tarjeta de socio: `Context` también en los `@Provides` de los
+directorios y del `ContentResolver`, y `android.content.ContentResolver`,
+`android.net.Uri`, `android.graphics.Bitmap` y `android.graphics.BitmapFactory` solo en
+`datasource/local/AndroidMemberCardImagePreparer.kt`.
 
 Base técnica común (ADR-002, con AGP y Kotlin según ADR-006):
 - AGP 9.3.3 y Gradle 9.6.0 (ADR-006).
@@ -97,8 +101,9 @@ Las comprueba el reviewer.
 1. Los ViewModels reciben **solo casos de uso** en su constructor. Nunca interfaces de
    repositorio ni clases de `:data`.
 2. Hay un caso de uso por operación de negocio, en `:domain`. En la v1 son
-   `SearchBooksUseCase` y `GetBookDetailUseCase`, más los cinco de favoritos (ADR-035)
-   (firmas en `contracts.md`, secciones 3 y 3b).
+   `SearchBooksUseCase` y `GetBookDetailUseCase`, más los de favoritos (ADR-035, ADR-037)
+   y los ocho de tarjetas de socio (ADR-041) (firmas en `contracts.md`, secciones 3, 3b y
+   3c).
 3. Los casos de uso dependen de interfaces de repositorio. No conocen implementaciones.
 4. La caché, la combinación de fuentes y la limitación de peticiones viven en `:data`, no
    en los casos de uso.
@@ -113,8 +118,10 @@ Patrón MVI propio (ADR-004).
 ├── navigation/                  Navigation 3 (ADR-015)
 │   ├── AppNavKey.kt             sealed interface AppNavKey : NavKey; una clave @Serializable por destino
 │   ├── AppNavigation.kt         una pila por pestaña (rememberNavBackStack) + NavDisplay + entradas (ADR-036); :app solo llama a AppNavigation()
-│   ├── TopLevelTab.kt           (ADR-036, paso F11) enum de las pestañas Búsqueda y Favoritos
-│   └── TopLevelScaffold.kt      (ADR-036, paso F11) Scaffold de una raíz de pestaña con la barra inferior
+│   ├── TopLevelTab.kt           (ADR-036, paso F11; ADR-044, paso M13) enum de los destinos Búsqueda, Tarjeta de socio y Favoritos
+│   ├── TopLevelScaffold.kt      (ADR-036, paso F11) Scaffold de una raíz de pestaña con la barra inferior
+│   ├── AppBottomBar.kt          (ADR-045, paso M9) barra inferior propia
+│   └── BottomBarDefaults.kt     (ADR-045, paso M9) constantes de altura, etiquetas, pastilla y botón central
 ├── common/                      UIModel usados por dos o más pantallas (ADR-022)
 │   ├── <Concepto>UIModel.kt     p. ej. ErrorUIModel (público)
 │   └── <Concepto>UIMapper.kt    internal fun <Model>.toUIModel(), puras
@@ -155,7 +162,8 @@ graph LR
 Dependencias de navegación en `:presentation` (ADR-015): `navigation3-runtime` y
 `navigation3-ui` 1.2.2, `lifecycle-viewmodel-navigation3` 2.11.1,
 `kotlinx-serialization-core` 1.13.0 y el plugin `org.jetbrains.kotlin.plugin.serialization`
-(versión de Kotlin).
+(versión de Kotlin). Desde el paso M10, `androidx.activity:activity-compose` (entrada
+existente del catálogo, 1.13.0) para el selector de imagen (ADR-042).
 
 Las reglas completas están en `conventions.md`. Los `UIState`, `UIEvent` y `UIModel`
 concretos están en `ui-models.md`, y las rutas en `navigation.md`.
@@ -167,8 +175,8 @@ concretos están en `ui-models.md`, y las rutas en `navigation.md`.
 ├── repository/        implementaciones de las interfaces de repositorio de :domain
 ├── datasource/
 │   ├── remote/        acceso al OPAC: peticiones HTTP + parseo HTML
-│   └── local/         persistencia en el dispositivo: Room 3 para favoritos (ADR-034;
-│                      vacío hasta el bloque de favoritos)
+│   └── local/         persistencia en el dispositivo: Room 3 para favoritos (ADR-034) y
+│                      para tarjetas de socio, ficheros de imagen y preparador (ADR-041, ADR-043)
 ├── model/             modelos internos de las fuentes de datos
 ├── network/           infraestructura de OkHttp común: interceptores y Call.await()
 │                      (internal; no conoce fuentes, parsers ni DTO; contracts.md, sección 1)
@@ -233,6 +241,32 @@ graph LR
 2. Los parsers no hacen red, y la descarga no parsea.
 3. El parseo se ejecuta en un `CoroutineDispatcher` recibido por constructor, inyectado con
    su calificador (`Dispatchers.Default`, ADR-008).
+
+## Tarjeta de socio (ADR-041 a ADR-045)
+
+> **Vigente (2026-12-11).** ADR-041 a ADR-045 Accepted. Esta sección detalla lo que la
+> tarjeta de socio añade a cada módulo; las secciones de arriba remiten aquí.
+
+Sin módulos nuevos ni dependencias o versiones nuevas en el catálogo. Cambios:
+
+| Módulo | Cambio | ADR |
+|--------|--------|-----|
+| `:domain` | Modelos, error, repositorio y 8 casos de uso de tarjetas (`contracts.md`, 3c). Regla de capas 2: los casos de uso pasan a ser los de búsqueda, ficha, favoritos y tarjetas | 041 |
+| `:data` | Segunda base de datos Room 3 `member_cards.db` (independiente de `favorites.db`), almacén de ficheros en `noBackupFilesDir` (`java.io`) y preparador de imágenes (`contracts.md`, 4c). Amplía la excepción de ADR-010/ADR-034: `android.content.Context` también en los `@Provides` de directorios y `ContentResolver`; `android.content.ContentResolver`, `android.net.Uri`, `android.graphics.Bitmap` y `android.graphics.BitmapFactory` **solo** en `datasource/local/AndroidMemberCardImagePreparer.kt`. Calificador nuevo `@IoDispatcher` en `di/` | 041, 043 |
+| `:presentation` | `implementation(libs.androidx.activity.compose)` (entrada del catálogo existente, 1.13.0, la que ya usa `:app`) para `rememberLauncherForActivityResult`. Paquetes `membercards/` y `newmembercard/` (siete ficheros cada uno), `membercardimage/` (solo `MemberCardImageScreen.kt`, M14), `common/StoredImage.kt`, `navigation/AppBottomBar.kt` y `navigation/BottomBarDefaults.kt` | 042, 043, 044, 045 |
+| `:app` | `res/xml/backup_rules.xml` y `res/xml/data_extraction_rules.xml`: exclusión de `member_cards.db` y sus ficheros auxiliares (`contracts.md`, 4c). Sin código | 041 |
+
+```mermaid
+graph LR
+    subgraph data[":data"]
+        Repo["DefaultMemberCardRepository"] --> LocalDb["MemberCardsLocalDataSource<br/>(Room 3, member_cards.db)"]
+        Repo --> Store["MemberCardImageStore<br/>(java.io, noBackupFilesDir)"]
+        Repo --> Prep["MemberCardImagePreparer<br/>(ContentResolver + BitmapFactory)"]
+    end
+    Picker["Selector del sistema<br/>(OpenDocument)"] -- "content URI (String)" --> Screen["MemberCardsScreen /<br/>NewMemberCardScreen"]
+    Screen --> VM["ViewModels"] --> UC["Casos de uso (:domain)"] --> Repo
+    Screen -- "imagePath" --> Img["common/StoredImage<br/>(BitmapFactory.decodeFile)"]
+```
 
 ## Inyección de dependencias (ADR-008)
 
@@ -402,7 +436,10 @@ graph TD
    ejemplares (rama `feature/favorites-copies`, apilada sobre `feature/favorites-reorder`
    por decisión del usuario; pasos U1 y U2 de `ui-models.md`, sección 7.5; ADR-040,
    Accepted el 2026-12-10, sin decisiones pendientes): solo `:presentation`, sin
-   módulos, paquetes ni dependencias nuevos.
+   módulos, paquetes ni dependencias nuevos. Tarjeta de socio y barra de tres elementos
+   (rama `feature/member-card` desde `main`; pasos M1 a M14 de `ui-models.md`, sección
+   7.7; ADR-041 a ADR-045, Accepted el 2026-12-11, sin decisiones pendientes): cambios de
+   módulos en la sección "Tarjeta de socio".
 2. **Revisión automática de cada paso:** el reviewer revisa los commits del paso. Solo
    los bloqueos vuelven al developer, como máximo dos vueltas. Desviaciones menores y
    sugerencias se acumulan para el usuario.

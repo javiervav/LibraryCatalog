@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Barra inferior más baja — opciones (opción 3 aprobada, provisional; 2026-12-11)</title>
+<style>
+  /* Web approximation, not a native Material 3 specification. Colours are provisional. PROPOSAL: nothing is approved. */
+  :root {
+    --surface: #FFFFFF; --on-surface: #1A1C1E; --on-variant: #42474E;
+    --card: #EBEFF5; --bar: #EBEFF5; --primary: #0061A4; --on-primary: #FFFFFF;
+    --sec-container: #D7E3F8; --on-sec-container: #101C2B; --ok: #1B6D2F;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 24px; background: #CFD6D5; font-family: Roboto, "Segoe UI", system-ui, sans-serif; color: #161D1D; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  h2.part { font-size: 16px; margin: 32px 0 0; }
+  .note { font-size: 13px; color: #3F4948; max-width: 780px; margin: 0 0 8px; }
+  .grid { display: flex; flex-wrap: wrap; gap: 24px; margin-top: 16px; align-items: flex-start; }
+  .frame { width: 360px; }
+  .label { font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+  .annot { font-size: 12px; color: #3F4948; margin-top: 6px; }
+  .phone { width: 360px; height: 640px; background: var(--surface); color: var(--on-surface); border-radius: 28px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 2px 10px rgba(0,0,0,.25); position: relative; }
+  .status { height: 24px; flex: none; display: flex; justify-content: space-between; padding: 6px 20px 0; font-size: 12px; color: var(--on-variant); }
+  .searchbar { margin: 8px 16px; height: 56px; border-radius: 28px; background: #E4E8EF; display: flex; align-items: center; padding: 0 4px 0 16px; gap: 8px; color: var(--on-variant); font-size: 16px; flex: none; }
+  .searchbar .ph { flex: 1; }
+  .searchbar .go { width: 48px; height: 48px; border-radius: 24px; background: var(--primary); display: grid; place-items: center; }
+  .count { font-size: 14px; color: var(--on-variant); margin: 0 16px 8px; flex: none; }
+  .list { flex: 1; overflow: hidden; padding: 0 16px; display: flex; flex-direction: column; gap: 8px; min-height: 0; }
+  .card { background: var(--card); border-radius: 16px; padding: 16px; flex: none; }
+  .card h3 { margin: 0 0 4px; font-size: 16px; font-weight: 500; line-height: 22px; }
+  .card p { margin: 0 0 8px; font-size: 14px; line-height: 20px; color: var(--on-variant); }
+  .card .st { font-size: 14px; font-weight: 500; color: var(--ok); }
+  .icon { width: 24px; height: 24px; fill: currentColor; flex: none; }
+  .fab { width: 48px; height: 48px; border-radius: 50%; background: var(--primary); display: grid; place-items: center; }
+  .fab .icon { fill: var(--on-primary); }
+  .fab.sel { box-shadow: inset 0 0 0 2px var(--primary), inset 0 0 0 4px var(--on-primary); }
+  .nav { flex: none; background: var(--bar); display: flex; align-items: center; padding: 0 8px; color: var(--on-variant); }
+  .nav .dest, .nav .slot { flex: 1; display: flex; align-items: center; justify-content: center; }
+  .pill { width: 64px; height: 32px; border-radius: 16px; display: grid; place-items: center; }
+  .sel .pill { background: var(--sec-container); color: var(--on-sec-container); }
+  .sel { color: var(--on-surface); }
+  /* O0: today (80 dp, label), with the circular button added */
+  .o0 { height: 80px; padding-top: 12px; padding-bottom: 16px; align-items: flex-start; }
+  .o0 .dest { flex-direction: column; gap: 4px; font-size: 12px; font-weight: 500; }
+  .o0 .slot { align-self: center; }
+  /* O1: 56 dp, icons only */
+  .o1 { height: 56px; }
+  .o1 .dest, .o1 .slot { height: 56px; }
+  /* O2: 56 dp, selected shows icon + label in a row */
+  .o2 { height: 56px; }
+  .o2 .dest, .o2 .slot { height: 56px; }
+  .o2 .pill { width: 48px; }
+  .o2 .sel .pill { width: auto; padding: 0 16px 0 12px; display: flex; gap: 8px; font-size: 14px; font-weight: 500; align-items: center; }
+  /* O3: 64 dp, small labels */
+  .o3 { height: 64px; }
+  .o3 .dest { flex-direction: column; gap: 2px; font-size: 11px; font-weight: 500; height: 64px; justify-content: center; }
+  .o3 .pill { width: 56px; height: 28px; border-radius: 14px; }
+  .strip { width: 360px; background: var(--surface); border-radius: 16px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,.25); margin-bottom: 8px; }
+  .strip .fake { font-size: 11px; color: var(--on-variant); padding: 4px 12px; }
+  .ghost { position: absolute; left: 0; right: 0; background: rgba(0,97,164,.14); border-top: 1px dashed var(--primary); font-size: 11px; color: var(--primary); text-align: center; padding-top: 2px; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-barcode" viewBox="0 -960 960 960"><path d="M40-200v-560h80v560H40Zm120 0v-560h80v560h-80Zm120 0v-560h40v560h-40Zm120 0v-560h80v560h-80Zm120 0v-560h120v560H520Zm160 0v-560h40v560h-40Zm120 0v-560h120v560H800Z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></symbol>
+  <symbol id="i-fav-o" viewBox="0 0 24 24"><path d="M16.5 3c-1.74 0-3.41.81-4.5 2.09C10.91 3.81 9.24 3 7.5 3 4.42 3 2 5.42 2 8.5c0 3.78 3.4 6.86 8.55 11.54L12 21.35l1.45-1.32C18.6 15.36 22 12.28 22 8.5 22 5.42 19.58 3 16.5 3zm-4.4 15.55l-.1.1-.1-.1C7.14 14.24 4 11.39 4 8.5 4 6.5 5.5 5 7.5 5c1.54 0 3.04.99 3.57 2.36h1.87C13.46 5.99 14.96 5 16.5 5c2 0 3.5 1.5 3.5 3.5 0 2.89-3.14 5.74-7.9 10.05z"/></symbol>
+  <symbol id="i-fav" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></symbol>
+</svg>
+
+<h1>Barra inferior más baja — opción 3 aprobada, PROVISIONAL (2026-12-11)</h1>
+<p class="note">Aproximación web, no una especificación nativa de Material 3. Aprobada la opción 3 (64 dp, etiquetas de 11 sp) como elección provisional hasta que el usuario la pruebe en el móvil; las opciones 0, 1 y 2 son registro. Las cuatro pantallas son la pestaña Búsqueda con resultados de ejemplo (datos inventados) y el botón circular de la tarjeta de socio en el centro (decidido por el usuario). La altura es la de la barra sin el margen del sistema (gestos o tres botones), que no cambia. La opción 0 es la actual (80 dp); en las otras, el espacio recuperado se nota en las tarjetas que caben de más.</p>
+
+<h2 class="part">A. Misma pantalla, cuatro barras</h2>
+<div class="grid">
+
+  <div class="frame"><div class="label">0 Actual: icono y etiqueta, 80 dp (con el botón nuevo)</div>
+    <div class="phone">
+      <div class="status"><span>9:41</span><span>●●●</span></div>
+      <div class="searchbar"><span class="ph">quijote</span><span class="go"><svg class="icon"><use href="#i-search"/></svg></span></div>
+      <p class="count">124 resultados</p>
+      <div class="list">
+        <div class="card"><h3>Don Quijote de la Mancha</h3><p>Miguel de Cervantes · 2015</p><span class="st">Disponible</span></div>
+        <div class="card"><h3>Quijote en Galicia</h3><p>Autor de ejemplo · 2005</p><span class="st">Disponible</span></div>
+        <div class="card"><h3>El ingenioso hidalgo</h3><p>Miguel de Cervantes · 1998</p><span class="st">Disponible</span></div>
+        <div class="card"><h3>Quijote para niños</h3><p>Autor de ejemplo · 2010</p><span class="st">Disponible</span></div>
+      </div>
+      <div class="nav o0"><div class="dest sel"><span class="pill"><svg class="icon"><use href="#i-search"/></svg></span>Búsqueda</div><div class="slot"><span class="fab"><svg class="icon"><use href="#i-barcode"/></svg></span></div><div class="dest"><span class="pill"><svg class="icon"><use href="#i-fav-o"/></svg></span>Favoritos</div></div>
+    </div>
+    <div class="annot">80 dp. Referencia. El círculo (48 dp) cabe sin cambiar la altura, pero queda sin etiqueta y descentrado respecto a las etiquetas de los lados.</div>
+  </div>
+
+  <div class="frame"><div class="label">1 Solo iconos, 56 dp (registro: recomendada por el designer, no elegida)</div>
+    <div class="phone">
+      <div class="status"><span>9:41</span><span>●●●</span></div>
+      <div class="searchbar"><span class="ph">quijote</span><span class="go"><svg class="icon"><use href="#i-search"/></svg></span></div>
+      <p class="count">124 resultados</p>
+      <div class="list">
+        <div class="card"><h3>Don Quijote de la Mancha</h3><p>Miguel de Cervantes · 2015</p><span class="st">Disponible</span></div>
+        <div class="card"><h3>Quijote en Galicia</h3><p>Autor de ejemplo · 2005</p><span class="st">Disponible</span></div>
+        <div class="card"><h3>El ingenioso hidalgo</h3><p>Miguel de Cervantes · 1998</p><span class="st">Disponible</span></div>
+        <div class="card"><h3>Quijote para niños</h3><p>Autor de ejemplo · 2010</p><span class="st">Disponible</span></div>
+        <div class="card"><h3>Don Quijote (edición escolar)</h3><p>Miguel de Cervantes · 2001</p><span class="st">Disponible</span></div>
+      </div>
+      <div class="nav o1"><div class="dest sel"><span class="pill"><svg class="icon"><use href="#i-search"/></svg></span></div><div class="slot"><span class="fab"><svg class="icon"><use href="#i-barcode"/></svg></span></div><div class="dest"><span class="pill"><svg class="icon"><use href="#i-fav-o"/></svg></span></div></div>
+    </div>
+    <div class="annot">56 dp: recupera 24 dp (el 30 %). Área táctil: cada destino ocupa un tercio del ancho por 56 dp de alto (más de 48). Sin etiquetas: no crece con la fuente grande. El círculo de 48 dp deja 4 dp arriba y abajo.</div>
+  </div>
+
+  <div class="frame"><div class="label">2 Etiqueta solo en el destino activo (en fila), 56 dp</div>
+    <div class="phone">
+      <div class="status"><span>9:41</span><span>●●●</span></div>
+      <div class="searchbar"><span class="ph">quijote</span><span class="go"><svg class="icon"><use href="#i-search"/></svg></span></div>
+      <p class="count">124 resultados</p>
+      <div class="list">
+        <div class="card"><h3>Don Quijote de la Mancha</h3><p>Miguel de Cervantes · 2015</p><span class="st">Disponible</span></div>
+        <div class="card"><h3>Quijote en Galicia</h3><p>Autor de ejemplo · 2005</p><span class="st">Disponible</span></div>
+        <div class="card"><h3>El ingenioso hidalgo</h3><p>Miguel de Cervantes · 1998</p><span class="st">Disponible</span></div>
+        <div class="card"><h3>Quijote para niños</h3><p>Autor de ejemplo · 2010</p><span class="st">Disponible</span></div>
+        <div class="card"><h3>Don Quijote (edición escolar)</h3><p>Miguel de Cervantes · 2001</p><span class="st">Disponible</span></div>
+      </div>
+      <div class="nav o2"><div class="dest sel"><span class="pill"><svg class="icon"><use href="#i-search"/></svg>Búsqueda</span></div><div class="slot"><span class="fab"><svg class="icon"><use href="#i-barcode"/></svg></span></div><div class="dest"><span class="pill"><svg class="icon"><use href="#i-fav-o"/></svg></span></div></div>
+    </div>
+    <div class="annot">56 dp: recupera 24 dp. El destino activo dice dónde estás; el otro se queda sin etiqueta. Al cambiar de pestaña la pastilla se ensancha y la otra se encoge (movimiento nuevo). Con fuente al 200 % la etiqueta crece y la pastilla puede no caber.</div>
+  </div>
+
+  <div class="frame"><div class="label">3 Compacta con etiquetas pequeñas, 64 dp (ELEGIDA, PROVISIONAL: el usuario la prueba en el móvil)</div>
+    <div class="phone">
+      <div class="status"><span>9:41</span><span>●●●</span></div>
+      <div class="searchbar"><span class="ph">quijote</span><span class="go"><svg class="icon"><use href="#i-search"/></svg></span></div>
+      <p class="count">124 resultados</p>
+      <div class="list">
+        <div class="card"><h3>Don Quijote de la Mancha</h3><p>Miguel de Cervantes · 2015</p><span class="st">Disponible</span></div>
+        <div class="card"><h3>Quijote en Galicia</h3><p>Autor de ejemplo · 2005</p><span class="st">Disponible</span></div>
+        <div class="card"><h3>El ingenioso hidalgo</h3><p>Miguel de Cervantes · 1998</p><span class="st">Disponible</span></div>
+        <div class="card"><h3>Quijote para niños</h3><p>Autor de ejemplo · 2010</p><span class="st">Disponible</span></div>
+        <div class="card"><h3>Don Quijote (edición escolar)</h3><p>Miguel de Cervantes · 2001</p><span class="st">Disponible</span></div>
+      </div>
+      <div class="nav o3"><div class="dest sel"><span class="pill"><svg class="icon"><use href="#i-search"/></svg></span>Búsqueda</div><div class="slot"><span class="fab"><svg class="icon"><use href="#i-barcode"/></svg></span></div><div class="dest"><span class="pill"><svg class="icon"><use href="#i-fav-o"/></svg></span>Favoritos</div></div>
+    </div>
+    <div class="annot">64 dp: recupera 16 dp (el 20 %). Etiquetas de 11 sp (menos que los 12 sp aprobados) en Búsqueda y Favoritos; la barra crece con la fuente grande. Encaje del círculo: 48 dp dentro de 64 dp, 8 dp arriba y abajo, no sobresale; su centro coincide con el centro del bloque icono + etiqueta de las pestañas (la pastilla queda unos 9 dp más arriba y la etiqueta cerca del borde inferior). No lleva etiqueta: queda un hueco bajo el círculo, a propósito.</div>
+  </div>
+
+</div>
+
+<h2 class="part">B. Los tres estados de cada opción (destino marcado)</h2>
+<div class="grid">
+  <div class="frame"><div class="label">Opción 1 (56 dp)</div>
+    <div class="strip"><div class="fake">Búsqueda marcada</div><div class="nav o1"><div class="dest sel"><span class="pill"><svg class="icon"><use href="#i-search"/></svg></span></div><div class="slot"><span class="fab"><svg class="icon"><use href="#i-barcode"/></svg></span></div><div class="dest"><span class="pill"><svg class="icon"><use href="#i-fav-o"/></svg></span></div></div></div>
+    <div class="strip"><div class="fake">Favoritos marcada</div><div class="nav o1"><div class="dest"><span class="pill"><svg class="icon"><use href="#i-search"/></svg></span></div><div class="slot"><span class="fab"><svg class="icon"><use href="#i-barcode"/></svg></span></div><div class="dest sel"><span class="pill"><svg class="icon"><use href="#i-fav"/></svg></span></div></div></div>
+    <div class="strip"><div class="fake">Tarjeta de socio marcada (anillo interior)</div><div class="nav o1"><div class="dest"><span class="pill"><svg class="icon"><use href="#i-search"/></svg></span></div><div class="slot"><span class="fab sel"><svg class="icon"><use href="#i-barcode"/></svg></span></div><div class="dest"><span class="pill"><svg class="icon"><use href="#i-fav-o"/></svg></span></div></div></div>
+  </div>
+  <div class="frame"><div class="label">Opción 2 (56 dp)</div>
+    <div class="strip"><div class="fake">Búsqueda marcada</div><div class="nav o2"><div class="dest sel"><span class="pill"><svg class="icon"><use href="#i-search"/></svg>Búsqueda</span></div><div class="slot"><span class="fab"><svg class="icon"><use href="#i-barcode"/></svg></span></div><div class="dest"><span class="pill"><svg class="icon"><use href="#i-fav-o"/></svg></span></div></div></div>
+    <div class="strip"><div class="fake">Favoritos marcada</div><div class="nav o2"><div class="dest"><span class="pill"><svg class="icon"><use href="#i-search"/></svg></span></div><div class="slot"><span class="fab"><svg class="icon"><use href="#i-barcode"/></svg></span></div><div class="dest sel"><span class="pill"><svg class="icon"><use href="#i-fav"/></svg>Favoritos</span></div></div></div>
+    <div class="strip"><div class="fake">Tarjeta de socio marcada (sin etiqueta: solo icono)</div><div class="nav o2"><div class="dest"><span class="pill"><svg class="icon"><use href="#i-search"/></svg></span></div><div class="slot"><span class="fab sel"><svg class="icon"><use href="#i-barcode"/></svg></span></div><div class="dest"><span class="pill"><svg class="icon"><use href="#i-fav-o"/></svg></span></div></div></div>
+  </div>
+  <div class="frame"><div class="label">Opción 3 (64 dp)</div>
+    <div class="strip"><div class="fake">Búsqueda marcada</div><div class="nav o3"><div class="dest sel"><span class="pill"><svg class="icon"><use href="#i-search"/></svg></span>Búsqueda</div><div class="slot"><span class="fab"><svg class="icon"><use href="#i-barcode"/></svg></span></div><div class="dest"><span class="pill"><svg class="icon"><use href="#i-fav-o"/></svg></span>Favoritos</div></div></div>
+    <div class="strip"><div class="fake">Favoritos marcada</div><div class="nav o3"><div class="dest"><span class="pill"><svg class="icon"><use href="#i-search"/></svg></span>Búsqueda</div><div class="slot"><span class="fab"><svg class="icon"><use href="#i-barcode"/></svg></span></div><div class="dest sel"><span class="pill"><svg class="icon"><use href="#i-fav"/></svg></span>Favoritos</div></div></div>
+    <div class="strip"><div class="fake">Tarjeta de socio marcada</div><div class="nav o3"><div class="dest"><span class="pill"><svg class="icon"><use href="#i-search"/></svg></span>Búsqueda</div><div class="slot"><span class="fab sel"><svg class="icon"><use href="#i-barcode"/></svg></span></div><div class="dest"><span class="pill"><svg class="icon"><use href="#i-fav-o"/></svg></span>Favoritos</div></div></div>
+  </div>
+</div>
+
+<h2 class="part">C. Icono del botón (elegido por el usuario: barcode)</h2>
+<div class="grid">
+  <div class="frame"><div class="label">Código de barras (recomendado)</div><span class="fab"><svg class="icon"><use href="#i-barcode"/></svg></span><div class="annot">Material Symbols "barcode": siete rectángulos, sin arcos. Es lo que sugirió el usuario y es lo que se escanea.</div></div>
+</div>
+<p class="note">Las otras alternativas (tarjeta de crédito, página de contacto, QR) y sus comprobaciones de arcos y licencia están en screens/tarjeta-de-socio.md, sección "Icono". No se dibujan aquí.</p>
+
+</body>
+</html>
