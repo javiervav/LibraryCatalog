@@ -5,6 +5,7 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import androidx.compose.ui.Modifier
@@ -14,6 +15,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.unit.IntSize
 import com.javiervav.librarycatalog.presentation.R
 import com.javiervav.librarycatalog.presentation.search.rememberShimmerProgress
 import kotlinx.coroutines.Dispatchers
@@ -38,6 +40,7 @@ internal sealed interface StoredImageState {
  *   deleted at any moment by the replacement.
  * - If the file cannot be decoded, [unreadable] is shown (design state 5).
  * - [onClick] is called when the loaded image is tapped; `null` makes it not clickable.
+ * - [onImageSizeKnown] receives the pixel size of the decoded image once it is loaded.
  */
 @Composable
 internal fun StoredImage(
@@ -46,6 +49,7 @@ internal fun StoredImage(
     modifier: Modifier = Modifier,
     showSkeleton: Boolean = false,
     onClick: (() -> Unit)? = null,
+    onImageSizeKnown: ((IntSize) -> Unit)? = null,
     unreadable: @Composable () -> Unit,
 ) {
     val state by produceState<StoredImageState>(StoredImageState.Loading, imagePath, showSkeleton) {
@@ -65,14 +69,19 @@ internal fun StoredImage(
                     .clearAndSetSemantics { this.contentDescription = loadingDescription },
             )
         }
-        current is StoredImageState.Loaded -> Image(
-            bitmap = current.bitmap,
-            contentDescription = contentDescription,
-            modifier = modifier
-                .fillMaxSize()
-                .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier),
-            contentScale = ContentScale.Fit,
-        )
+        current is StoredImageState.Loaded -> {
+            LaunchedEffect(current.bitmap) {
+                onImageSizeKnown?.invoke(IntSize(current.bitmap.width, current.bitmap.height))
+            }
+            Image(
+                bitmap = current.bitmap,
+                contentDescription = contentDescription,
+                modifier = modifier
+                    .fillMaxSize()
+                    .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier),
+                contentScale = ContentScale.Fit,
+            )
+        }
         else -> unreadable()
     }
 }

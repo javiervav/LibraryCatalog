@@ -20,6 +20,7 @@ import com.javiervav.librarycatalog.domain.model.BookId
 import com.javiervav.librarycatalog.presentation.detail.DetailScreen
 import com.javiervav.librarycatalog.presentation.detail.DetailViewModel
 import com.javiervav.librarycatalog.presentation.favorites.FavoritesScreen
+import com.javiervav.librarycatalog.presentation.membercardimage.MemberCardImageScreen
 import com.javiervav.librarycatalog.presentation.membercards.MemberCardsScreen
 import com.javiervav.librarycatalog.presentation.newmembercard.NewMemberCardScreen
 import com.javiervav.librarycatalog.presentation.search.SearchScreen
@@ -89,15 +90,17 @@ fun AppNavigation() {
             TopLevelScaffold(selectedTab = TopLevelTab.MEMBER_CARDS, onTabClick = ::selectTab) {
                 MemberCardsScreen(
                     onImagePicked = { uri -> memberCardsStack.add(NewMemberCard(uri)) },
-                    // The full-screen image (MemberCardImage, step M14) does not exist yet:
-                    // tapping the image does nothing until M14 opens it.
-                    onImageClick = {},
+                    onImageClick = { path -> memberCardsStack.add(MemberCardImage(path)) },
                 )
             }
         }
         entry<NewMemberCard> { key ->
             // No bar: second level of the member card stack. Closing and saving both go back to it.
             NewMemberCardScreen(sourceUri = key.sourceUri, onClose = ::goBack, onSaved = ::goBack)
+        }
+        entry<MemberCardImage> { key ->
+            // No bar: second level of the member card stack. The X and back both pop it.
+            MemberCardImageScreen(imagePath = key.imagePath, onClose = ::goBack)
         }
         entry<Detail> { key ->
             val viewModel = hiltViewModel<DetailViewModel, DetailViewModel.Factory> { factory ->
