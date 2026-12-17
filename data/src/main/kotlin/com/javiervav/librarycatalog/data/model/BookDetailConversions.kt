@@ -20,6 +20,7 @@ internal fun BookDetailDto.toModel(): BookDetailModel = BookDetailModel(
     isbns = isbns,
     summary = summary,
     copies = items.filter { it.isFromTargetLibrary() }.map { it.toModel() },
+    coverIsbn = null, // C4 fills it from the cover slot
 )
 
 internal fun ItemDto.toModel(): BookCopyModel = BookCopyModel(

@@ -10,4 +10,6 @@ data class BookDetailModel(
     val isbns: List<String>,
     val summary: String?,
     val copies: List<BookCopyModel>, // only copies of González Garcés
+    /** Same rule as in [BookSummaryModel], from the slot inside the cover block. Independent of [isbns]. */
+    val coverIsbn: String?,
 )
