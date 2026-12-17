@@ -79,7 +79,7 @@ dependencies {
     coreLibraryDesugaring(libs.desugar.jdk.libs.nio)
 
     implementation(libs.hilt.android)
-    implementation(libs.coil.core)
+    implementation(libs.coil)
     ksp(libs.hilt.compiler)
 
     implementation(libs.androidx.core.ktx)
