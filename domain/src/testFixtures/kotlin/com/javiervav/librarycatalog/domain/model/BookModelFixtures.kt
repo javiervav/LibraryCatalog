@@ -7,6 +7,7 @@ fun aBookSummaryModel(
     year: String? = "2020",
     isAvailable: Boolean = true,
     coverIsbn: String? = null,
+    localCoverId: String? = null,
 ): BookSummaryModel = BookSummaryModel(
     id = id,
     title = title,
@@ -14,6 +15,7 @@ fun aBookSummaryModel(
     year = year,
     isAvailable = isAvailable,
     coverIsbn = coverIsbn,
+    localCoverId = localCoverId,
 )
 
 fun aBookDetailModel(
@@ -32,6 +34,7 @@ fun aBookDetailModel(
         ),
     ),
     coverIsbn: String? = null,
+    localCoverId: String? = null,
 ): BookDetailModel = BookDetailModel(
     id = id,
     title = title,
@@ -42,6 +45,7 @@ fun aBookDetailModel(
     summary = summary,
     copies = copies,
     coverIsbn = coverIsbn,
+    localCoverId = localCoverId,
 )
 
 fun aFavoriteModel(

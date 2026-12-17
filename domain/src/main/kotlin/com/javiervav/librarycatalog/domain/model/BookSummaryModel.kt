@@ -13,4 +13,11 @@ data class BookSummaryModel(
      * Source-neutral: the image URL is built only in :data (ADR-048, point 7; origin, ADR-050).
      */
     val coverIsbn: String?,
+    /**
+     * Biblionumber (BookId.value, ASCII digits only) of the record whose local catalogue cover is
+     * shown, or null. Non-null only if coverIsbn is null, the page had a local cover slot and both
+     * cover switches are on (ADR-051). Source-neutral: the image URL is built only in :data.
+     * No default value.
+     */
+    val localCoverId: String?,
 )

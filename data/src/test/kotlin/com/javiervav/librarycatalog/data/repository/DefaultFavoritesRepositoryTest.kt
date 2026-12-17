@@ -67,6 +67,7 @@ class DefaultFavoritesRepositoryTest {
             BookCopyModel(CopyStatusModel.CheckedOut("01/01/2027"), null, null),
         ),
         coverIsbn = null,
+        localCoverId = null,
     )
 
     private val local = FakeFavoritesLocalDataSource()

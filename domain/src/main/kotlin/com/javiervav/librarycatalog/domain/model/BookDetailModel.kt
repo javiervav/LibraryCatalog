@@ -12,4 +12,6 @@ data class BookDetailModel(
     val copies: List<BookCopyModel>, // only copies of González Garcés
     /** Same rule as in [BookSummaryModel], applied to [isbns] (ADR-050). */
     val coverIsbn: String?,
+    /** Same rule as in [BookSummaryModel]. No default value. */
+    val localCoverId: String?,
 )

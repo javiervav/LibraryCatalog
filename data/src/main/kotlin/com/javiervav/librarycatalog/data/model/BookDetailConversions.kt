@@ -21,6 +21,7 @@ internal fun BookDetailDto.toModel(): BookDetailModel = BookDetailModel(
     summary = summary,
     copies = items.filter { it.isFromTargetLibrary() }.map { it.toModel() },
     coverIsbn = coverIsbnFrom(isbns),
+    localCoverId = null, // C11 reads it from the local cover slot
 )
 
 internal fun ItemDto.toModel(): BookCopyModel = BookCopyModel(

@@ -84,7 +84,7 @@ internal fun CoverImage(
 @Composable
 private fun RemoteCover(coverIsbn: String, iconSize: Dp, shape: RoundedCornerShape) {
     val painter = rememberAsyncImagePainter(
-        model = CoverImageKey(coverIsbn),
+        model = CoverImageKey.Isbn(coverIsbn),
         contentScale = ContentScale.Fit,
     )
     val state by painter.state.collectAsState()
