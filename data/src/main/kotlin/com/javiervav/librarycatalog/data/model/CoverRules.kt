@@ -1,0 +1,61 @@
+package com.javiervav.librarycatalog.data.model
+
+private const val ISBN_10_LENGTH = 10
+private const val ISBN_13_LENGTH = 13
+private const val ISBN_10_MODULUS = 11
+private const val ISBN_13_MODULUS = 10
+private const val ISBN_10_CHECK_X_VALUE = 10
+private const val ISBN_13_ODD_WEIGHT = 1
+private const val ISBN_13_EVEN_WEIGHT = 3
+private const val ISBN_13_PREFIX_978 = "978"
+private const val ISBN_13_PREFIX_979 = "979"
+
+/** Returns the valid ISBN-13, or null if [raw] is not a valid ISBN-10/ISBN-13. */
+internal fun normalizeCoverIsbn(raw: String?): String? {
+    val compact = raw?.filterNot { it.isWhitespace() || it == '-' }?.uppercase()
+    val isbn13 = when (compact?.length) {
+        ISBN_10_LENGTH -> compact.takeIf(::isValidIsbn10)?.let(::isbn10ToIsbn13)
+        ISBN_13_LENGTH -> compact.takeIf(::isValidIsbn13)
+        else -> null
+    }
+    return isbn13
+}
+
+/** The single cover switch (exit plan, ADR-048 point 9). false = no cover ISBN anywhere. */
+internal const val COVERS_ENABLED: Boolean = true
+
+/** What the conversions store in coverIsbn: normalizeCoverIsbn(slot) if enabled, else null. */
+internal fun coverIsbnFor(slot: String?, enabled: Boolean = COVERS_ENABLED): String? =
+    if (enabled) normalizeCoverIsbn(slot) else null
+
+/** Nine digits followed by a digit or X, with weighted sum (10..1) divisible by 11. */
+private fun isValidIsbn10(isbn: String): Boolean {
+    val body = isbn.take(ISBN_10_LENGTH - 1)
+    if (!body.all { it in '0'..'9' }) return false
+    val check = when (val last = isbn.last()) {
+        'X' -> ISBN_10_CHECK_X_VALUE
+        in '0'..'9' -> last - '0'
+        else -> return false
+    }
+    val sum = body.foldIndexed(check) { index, acc, c -> acc + (c - '0') * (ISBN_10_LENGTH - index) }
+    return sum % ISBN_10_MODULUS == 0
+}
+
+/** 978 + the first nine digits of the ISBN-10, with the ISBN-13 check digit recomputed. */
+private fun isbn10ToIsbn13(isbn10: String): String {
+    val body = ISBN_13_PREFIX_978 + isbn10.take(ISBN_10_LENGTH - 1)
+    return body + isbn13CheckDigit(body)
+}
+
+private fun isValidIsbn13(isbn: String): Boolean {
+    if (!isbn.all { it in '0'..'9' }) return false
+    if (!isbn.startsWith(ISBN_13_PREFIX_978) && !isbn.startsWith(ISBN_13_PREFIX_979)) return false
+    return isbn13CheckDigit(isbn.dropLast(1)) == isbn.last()
+}
+
+private fun isbn13CheckDigit(first12: String): Char {
+    val sum = first12.foldIndexed(0) { index, acc, c ->
+        acc + (c - '0') * if (index % 2 == 0) ISBN_13_ODD_WEIGHT else ISBN_13_EVEN_WEIGHT
+    }
+    return '0' + (ISBN_13_MODULUS - sum % ISBN_13_MODULUS) % ISBN_13_MODULUS
+}

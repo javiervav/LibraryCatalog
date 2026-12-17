@@ -171,4 +171,26 @@ class BookDetailConversionsTest {
 
         assertEquals(CopyStatusModel.CheckedOut(checkedOut.dueDate), checkedOut.toModel().status)
     }
+
+    @Test
+    fun `detail cover slot gives ISBN-13 and invalid or absent gives null`() {
+        fun cover(slot: String?) =
+            BookDetailDto("1", "T", emptyList(), null, null, emptyList(), null, emptyList(), slot).toModel().coverIsbn
+
+        assertEquals("9788432236372", cover("9788432236372"))
+        assertEquals("9788484311515", cover("8484311511"))
+        assertNull(cover("9788432236373"))
+        assertNull(cover(null))
+    }
+
+    @Test
+    fun `real detail page gives its cover ISBN-13 and the search conversion keeps it`() {
+        val html = checkNotNull(javaClass.classLoader?.getResourceAsStream("detail-1803751.html"))
+            .use { it.readBytes().toString(Charsets.UTF_8) }
+
+        val dto = parseBookDetail(html)
+
+        assertEquals("9788432236372", dto.toModel().coverIsbn)
+        assertEquals("9788432236372", dto.toSearchResultDto().toModel().coverIsbn)
+    }
 }

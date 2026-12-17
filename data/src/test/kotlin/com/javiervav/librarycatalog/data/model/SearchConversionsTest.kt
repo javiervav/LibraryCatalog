@@ -1,5 +1,6 @@
 package com.javiervav.librarycatalog.data.model
 
+import com.javiervav.librarycatalog.data.datasource.remote.parseSearchResults
 import com.javiervav.librarycatalog.domain.model.BookId
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -64,5 +65,29 @@ class SearchConversionsTest {
         assertTrue(model.books.isEmpty())
         assertFalse(model.hasMore)
         assertNull(model.totalCount)
+    }
+
+    @Test
+    fun `cover slot is normalised to ISBN-13 and invalid or absent gives null`() {
+        fun cover(slot: String?) = SearchResultDto("42", "T", emptyList(), null, true, slot).toModel().coverIsbn
+
+        assertEquals("9788484311515", cover("8484311511"))
+        assertEquals("9788496874213", cover("9788496874213"))
+        assertNull(cover("8489142199"))
+        assertNull(cover(null))
+    }
+
+    @Test
+    fun `real keyword page gives cover ISBN-13 for valid slots and null for local ones`() {
+        val html = checkNotNull(javaClass.classLoader?.getResourceAsStream("search-keyword-frank-miller.html"))
+            .use { it.readBytes().toString(Charsets.UTF_8) }
+
+        val models = parseSearchResults(html).results.map { it.toModel() }
+
+        assertEquals("9788498144925", models[0].coverIsbn)
+        assertNull(models[1].coverIsbn)
+        assertEquals("9788484311515", models[2].coverIsbn)
+        assertEquals("9788496874213", models[5].coverIsbn)
+        assertEquals("9788498140651", models.single { it.id == BookId("557016") }.coverIsbn)
     }
 }
