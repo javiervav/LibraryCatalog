@@ -1,6 +1,6 @@
 # Contratos de dominio y de datos
 
-Derived from: [ADR-001](adr/ADR-001-fuente-de-datos-catalogo.md), [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-005](adr/ADR-005-cliente-http-y-parseo-html.md), [ADR-007](adr/ADR-007-politica-de-red.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-009](adr/ADR-009-anotaciones-inyeccion-en-domain.md), [ADR-010](adr/ADR-010-data-como-libreria-android.md), [ADR-011](adr/ADR-011-modelo-de-errores.md), [ADR-014](adr/ADR-014-paginacion-de-resultados.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md), [ADR-022](adr/ADR-022-modelos-de-ui-propios.md), [ADR-023](adr/ADR-023-timeouts-por-defecto.md), [ADR-028](adr/ADR-028-paquete-raiz-de-app.md), [ADR-030](adr/ADR-030-busqueda-con-un-unico-resultado.md); [ADR-032](adr/ADR-032-busqueda-por-palabra-clave.md); [ADR-033](adr/ADR-033-datos-de-favoritos-y-peticiones.md), [ADR-034](adr/ADR-034-persistencia-local-room-3.md), [ADR-035](adr/ADR-035-fuente-unica-de-verdad-de-favoritos.md), [ADR-037](adr/ADR-037-orden-manual-de-favoritos.md); secciones 3c y 4c: [ADR-041](adr/ADR-041-almacenamiento-de-tarjetas-de-socio.md) y [ADR-043](adr/ADR-043-preparar-y-mostrar-la-imagen.md); sección 3d (vigente desde el diseño Approved del 2026-12-17): [ADR-046](adr/ADR-046-portadas-en-lista-y-ficha.md), [ADR-047](adr/ADR-047-libreria-de-imagenes-para-portadas.md) y [ADR-048](adr/ADR-048-politica-de-red-de-las-portadas.md) (los tres Accepted)
+Derived from: [ADR-001](adr/ADR-001-fuente-de-datos-catalogo.md), [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-005](adr/ADR-005-cliente-http-y-parseo-html.md), [ADR-007](adr/ADR-007-politica-de-red.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-009](adr/ADR-009-anotaciones-inyeccion-en-domain.md), [ADR-010](adr/ADR-010-data-como-libreria-android.md), [ADR-011](adr/ADR-011-modelo-de-errores.md), [ADR-014](adr/ADR-014-paginacion-de-resultados.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md), [ADR-022](adr/ADR-022-modelos-de-ui-propios.md), [ADR-023](adr/ADR-023-timeouts-por-defecto.md), [ADR-028](adr/ADR-028-paquete-raiz-de-app.md), [ADR-030](adr/ADR-030-busqueda-con-un-unico-resultado.md); [ADR-032](adr/ADR-032-busqueda-por-palabra-clave.md); [ADR-033](adr/ADR-033-datos-de-favoritos-y-peticiones.md), [ADR-034](adr/ADR-034-persistencia-local-room-3.md), [ADR-035](adr/ADR-035-fuente-unica-de-verdad-de-favoritos.md), [ADR-037](adr/ADR-037-orden-manual-de-favoritos.md); secciones 3c y 4c: [ADR-041](adr/ADR-041-almacenamiento-de-tarjetas-de-socio.md) y [ADR-043](adr/ADR-043-preparar-y-mostrar-la-imagen.md); sección 3d (vigente desde el diseño Approved del 2026-12-17): [ADR-046](adr/ADR-046-portadas-en-lista-y-ficha.md), [ADR-047](adr/ADR-047-libreria-de-imagenes-para-portadas.md), [ADR-048](adr/ADR-048-politica-de-red-de-las-portadas.md) y [ADR-049](adr/ADR-049-artefacto-coil-en-app.md) (los cuatro Accepted)
 
 > **Estado: Vigente.** Aprobado por el usuario el 2026-12-06; `BookId` cambiado a
 > `data class` con aprobación del usuario el 2026-12-07; nombres de modelos y
@@ -1145,14 +1145,27 @@ internal const val CEGAL_COVER_PREFIX: String = "https://static.cegal.es/imagene
 ```kotlin
 // data.cover — failed covers of this process run (ADR-048, point 8). Thread-safe
 // (ConcurrentHashMap.newKeySet()); never persisted; emptied when the process dies.
+// @Singleton: one set per process; unscoped, Hilt would create one per injection point and
+// "never repeat a failed URL" would not hold.
+@Singleton
 internal class FailedCoverUrls @Inject constructor() {
     fun contains(url: String): Boolean
     fun add(url: String)
 }
 
+// data.cover — filler of CEGAL (ADR-048, point 6)
+internal const val CEGAL_FILLER_SIZE_BYTES: Int = 3_963
+internal const val CEGAL_FILLER_MD5: String = "9d8c20e7b08c5f398d82cbd4f1a55d97"
+
 // data.cover — OkHttp APPLICATION interceptor of the image client (so it also filters
 // responses served from the HTTP cache). No android.*, no coil3.*.
-internal class CoverResponseInterceptor(private val failed: FailedCoverUrls) : Interceptor {
+// fillerSize and fillerMd5 exist only so tests can exercise the hash branch without the real
+// filler file; production (provideCoverImageLoader) always uses the defaults.
+internal class CoverResponseInterceptor(
+    private val failed: FailedCoverUrls,
+    private val fillerSize: Int = CEGAL_FILLER_SIZE_BYTES,
+    private val fillerMd5: String = CEGAL_FILLER_MD5,
+) : Interceptor {
     override fun intercept(chain: Interceptor.Chain): Response
 }
 
@@ -1206,7 +1219,14 @@ logs con datos del usuario (no hay logs de red).
 - `:app`: `LibraryCatalogApplication : SingletonImageLoader.Factory`;
   `@Inject lateinit var imageLoader: dagger.Lazy<ImageLoader>` y
   `newImageLoader(context) = imageLoader.get()`. El `ImageLoader` solo se crea al pintar la
-  primera portada.
+  primera portada. `SingletonImageLoader` está en el artefacto `io.coil-kt.coil3:coil`, no en
+  `coil-core`: `:app` declara `libs.coil` en lugar de `libs.coil.core` (ADR-049; si no compila,
+  las dos).
+- **Diferencias con la primera versión de 3d, aceptadas por el usuario el 2026-12-17**
+  (palabras transmitidas literalmente por la sesión principal: "Acepto ambas"):
+  `CoverResponseInterceptor` gana `fillerSize` y `fillerMd5` con valor por defecto (solo para
+  probar la rama del hash; `provideCoverImageLoader` lo construye solo con `failed`), y
+  `FailedCoverUrls` lleva `@Singleton`.
 
 - **Parser (hoy no lo hace, verificado 2026-12-17):** `parseSearchResults` lee, dentro de
   cada `td.bibliocol`, el atributo `class` de `span[id^=qlees-thumbnail]`; un hueco
