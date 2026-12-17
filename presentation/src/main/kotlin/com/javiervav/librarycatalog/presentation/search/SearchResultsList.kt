@@ -149,7 +149,7 @@ private fun BookCard(book: BookSummaryUIModel, onClick: () -> Unit, modifier: Mo
                 .padding(16.dp)
                 .clearAndSetSemantics { },
         ) {
-            CoverImage(coverIsbn = book.coverIsbn, size = CoverSize.LIST)
+            CoverImage(coverIsbn = book.coverIsbn, localCoverId = book.localCoverId, size = CoverSize.LIST)
             Spacer(Modifier.width(CoverDefaults.ListGap))
             Column(modifier = Modifier.weight(1f)) {
                 Text(

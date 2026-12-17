@@ -54,6 +54,16 @@ class SearchUIMapperTest {
     }
 
     @Test
+    fun `localCoverId is copied from the model`() {
+        assertEquals("1567555", aBookSummaryModel(localCoverId = "1567555").toUIModel().localCoverId)
+    }
+
+    @Test
+    fun `localCoverId is null by default`() {
+        assertNull(aBookSummaryModel().toUIModel().localCoverId)
+    }
+
+    @Test
     fun `null coverIsbn stays null`() {
         assertNull(aBookSummaryModel(coverIsbn = null).toUIModel().coverIsbn)
     }

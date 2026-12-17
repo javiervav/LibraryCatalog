@@ -19,6 +19,8 @@ data class BookDetailUIModel(
     val showDataSection: Boolean,
     /** Valid ISBN-13 for the cover, or null (no cover). */
     val coverIsbn: String?,
+    /** Rede local record for the cover, non-null only if coverIsbn is null. */
+    val localCoverId: String?,
 )
 
 data class BookCopyUIModel(

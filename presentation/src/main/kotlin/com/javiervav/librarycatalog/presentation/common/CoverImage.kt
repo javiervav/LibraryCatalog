@@ -41,13 +41,14 @@ internal enum class CoverSize { LIST, DETAIL }
 
 /**
  * Cover box (design portadas.md, sections 5 to 9): fixed size in dp, the image shown whole
- * (never cropped, nothing drawn over it), the app's own filler without ISBN or on any failure,
+ * (never cropped, nothing drawn over it), the app's own filler without a cover key or on any failure,
  * a skeleton while it loads. Decorative: no spoken text, out of the focus order, no click of its
  * own (the card that contains it receives the touch).
  */
 @Composable
 internal fun CoverImage(
     coverIsbn: String?,
+    localCoverId: String?,
     size: CoverSize,
     modifier: Modifier = Modifier,
 ) {
@@ -73,25 +74,26 @@ internal fun CoverImage(
             .clip(shape)
             .clearAndSetSemantics { },
     ) {
-        if (coverIsbn == null) {
+        val key = coverImageKeyFor(coverIsbn, localCoverId)
+        if (key == null) {
             CoverPlaceholder(iconSize)
         } else {
-            RemoteCover(coverIsbn, iconSize, shape)
+            RemoteCover(key, iconSize, shape)
         }
     }
 }
 
 @Composable
-private fun RemoteCover(coverIsbn: String, iconSize: Dp, shape: RoundedCornerShape) {
+private fun RemoteCover(key: CoverImageKey, iconSize: Dp, shape: RoundedCornerShape) {
     val painter = rememberAsyncImagePainter(
-        model = CoverImageKey.Isbn(coverIsbn),
+        model = key,
         contentScale = ContentScale.Fit,
     )
     val state by painter.state.collectAsState()
     val animationsEnabled = rememberAnimationsEnabled()
 
     // True once a Loading state has been composed: only then is there a skeleton to fade from.
-    var skeletonShown by remember(coverIsbn) { mutableStateOf(false) }
+    var skeletonShown by remember(key) { mutableStateOf(false) }
     val loading = state is AsyncImagePainter.State.Loading
     LaunchedEffect(loading) {
         if (loading) skeletonShown = true
@@ -163,6 +165,10 @@ private fun CoverPlaceholder(iconSize: Dp) {
         )
     }
 }
+
+/** Pure rule, unit-tested: ISBN first, then the local record, else null (app placeholder, no request). */
+internal fun coverImageKeyFor(coverIsbn: String?, localCoverId: String?): CoverImageKey? =
+    coverIsbn?.let { CoverImageKey.Isbn(it) } ?: localCoverId?.let { CoverImageKey.LocalRecord(it) }
 
 /** Pure rule, unit-tested: fade only from a skeleton that was actually shown. */
 internal fun shouldFadeCover(

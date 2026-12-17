@@ -97,7 +97,7 @@ internal fun DetailContent(
 @Composable
 private fun Header(book: BookDetailUIModel) {
     DetailHeaderLayout(
-        cover = { CoverImage(book.coverIsbn, CoverSize.DETAIL) },
+        cover = { CoverImage(coverIsbn = book.coverIsbn, localCoverId = book.localCoverId, size = CoverSize.DETAIL) },
         modifier = Modifier.padding(top = 8.dp),
     ) {
         Text(

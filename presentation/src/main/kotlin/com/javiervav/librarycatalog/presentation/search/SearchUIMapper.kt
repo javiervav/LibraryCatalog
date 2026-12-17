@@ -10,4 +10,5 @@ internal fun BookSummaryModel.toUIModel(): BookSummaryUIModel = BookSummaryUIMod
     year = year,
     isAvailable = isAvailable,
     coverIsbn = coverIsbn,
+    localCoverId = localCoverId,
 )
