@@ -1,6 +1,6 @@
 # Contratos de dominio y de datos
 
-Derived from: [ADR-001](adr/ADR-001-fuente-de-datos-catalogo.md), [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-005](adr/ADR-005-cliente-http-y-parseo-html.md), [ADR-007](adr/ADR-007-politica-de-red.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-009](adr/ADR-009-anotaciones-inyeccion-en-domain.md), [ADR-010](adr/ADR-010-data-como-libreria-android.md), [ADR-011](adr/ADR-011-modelo-de-errores.md), [ADR-014](adr/ADR-014-paginacion-de-resultados.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md), [ADR-022](adr/ADR-022-modelos-de-ui-propios.md), [ADR-023](adr/ADR-023-timeouts-por-defecto.md), [ADR-028](adr/ADR-028-paquete-raiz-de-app.md), [ADR-030](adr/ADR-030-busqueda-con-un-unico-resultado.md); [ADR-032](adr/ADR-032-busqueda-por-palabra-clave.md); [ADR-033](adr/ADR-033-datos-de-favoritos-y-peticiones.md), [ADR-034](adr/ADR-034-persistencia-local-room-3.md), [ADR-035](adr/ADR-035-fuente-unica-de-verdad-de-favoritos.md), [ADR-037](adr/ADR-037-orden-manual-de-favoritos.md); secciones 3c y 4c: [ADR-041](adr/ADR-041-almacenamiento-de-tarjetas-de-socio.md) y [ADR-043](adr/ADR-043-preparar-y-mostrar-la-imagen.md); sección 3d (vigente desde el diseño Approved del 2026-12-17): [ADR-046](adr/ADR-046-portadas-en-lista-y-ficha.md), [ADR-047](adr/ADR-047-libreria-de-imagenes-para-portadas.md), [ADR-048](adr/ADR-048-politica-de-red-de-las-portadas.md), [ADR-049](adr/ADR-049-artefacto-coil-en-app.md) y [ADR-050](adr/ADR-050-isbn-de-la-obra-para-la-portada.md) (los cinco Accepted; ADR-050 sustituye el origen del ISBN de ADR-048, punto 7); sección 3d.1, plan no vigente: [ADR-051](adr/ADR-051-portada-local-de-la-rede-por-biblionumber.md) (Proposed)
+Derived from: [ADR-001](adr/ADR-001-fuente-de-datos-catalogo.md), [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-005](adr/ADR-005-cliente-http-y-parseo-html.md), [ADR-007](adr/ADR-007-politica-de-red.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-009](adr/ADR-009-anotaciones-inyeccion-en-domain.md), [ADR-010](adr/ADR-010-data-como-libreria-android.md), [ADR-011](adr/ADR-011-modelo-de-errores.md), [ADR-014](adr/ADR-014-paginacion-de-resultados.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md), [ADR-022](adr/ADR-022-modelos-de-ui-propios.md), [ADR-023](adr/ADR-023-timeouts-por-defecto.md), [ADR-028](adr/ADR-028-paquete-raiz-de-app.md), [ADR-030](adr/ADR-030-busqueda-con-un-unico-resultado.md); [ADR-032](adr/ADR-032-busqueda-por-palabra-clave.md); [ADR-033](adr/ADR-033-datos-de-favoritos-y-peticiones.md), [ADR-034](adr/ADR-034-persistencia-local-room-3.md), [ADR-035](adr/ADR-035-fuente-unica-de-verdad-de-favoritos.md), [ADR-037](adr/ADR-037-orden-manual-de-favoritos.md); secciones 3c y 4c: [ADR-041](adr/ADR-041-almacenamiento-de-tarjetas-de-socio.md) y [ADR-043](adr/ADR-043-preparar-y-mostrar-la-imagen.md); sección 3d (vigente desde el diseño Approved del 2026-12-17): [ADR-046](adr/ADR-046-portadas-en-lista-y-ficha.md), [ADR-047](adr/ADR-047-libreria-de-imagenes-para-portadas.md), [ADR-048](adr/ADR-048-politica-de-red-de-las-portadas.md), [ADR-049](adr/ADR-049-artefacto-coil-en-app.md) y [ADR-050](adr/ADR-050-isbn-de-la-obra-para-la-portada.md) (los cinco Accepted; ADR-050 sustituye el origen del ISBN de ADR-048, punto 7); secciones 3d (clave, `Mapper` e interceptores) y 3d.1: [ADR-051](adr/ADR-051-portada-local-de-la-rede-por-biblionumber.md) (Accepted, 2026-12-17; sustituye en parte a ADR-046 y ADR-048)
 
 > **Estado: Vigente.** Aprobado por el usuario el 2026-12-06; `BookId` cambiado a
 > `data class` con aprobación del usuario el 2026-12-07; nombres de modelos y
@@ -22,7 +22,10 @@ Derived from: [ADR-001](adr/ADR-001-fuente-de-datos-catalogo.md), [ADR-003](adr/
 > a C5 de `ui-models.md`, 7.8 (rama `feature/covers`); hasta que se fusione, las secciones 3 y
 > 4 describen el código de `main`. ADR-050 (Accepted, 2026-12-17) cambia el origen del ISBN de
 > portada (ISBN de la obra en lugar del hueco Qlees); se implementa en el paso C9
-> (`ui-models.md`, 7.8.1). La sección 3d.1 (ADR-051, Proposed) es plan, no vigente.
+> (`ui-models.md`, 7.8.1). ADR-051 (Accepted, 2026-12-17) añade la portada local de la Rede por
+> `biblionumber` (3d y 3d.1, vigentes); se implementa en los pasos C10 a C12 (`:domain` y
+> `:data`) y C13 (`:presentation`, listo tras C12: el usuario mantiene el diseño Approved,
+> 2026-12-17).
 
 El Kotlin de este documento es especificación, no código de producción. Los nombres de
 paquete son relativos a `com.javiervav.librarycatalog`.
@@ -58,8 +61,9 @@ necesiten.
          data.network               infraestructura de OkHttp común a todas las fuentes
                                     remotas: LanguageInterceptor, UserAgentInterceptor y
                                     Call.await() (ADR-005, ADR-007)
-         data.cover                 portadas (sección 3d): cegalCoverUrl, FailedCoverUrls,
-                                    CoverResponseInterceptor, CoverImageKeyMapper (Coil)
+         data.cover                 portadas (secciones 3d y 3d.1): cegalCoverUrl, FailedCoverUrls,
+                                    CoverResponseInterceptor, CoverImageKeyMapper (Coil);
+                                    redeLocalCoverUrl y LocalCoverCacheInterceptor (ADR-051)
          data.di                    @Module de Hilt, calificador del dispatcher (ADR-008) y
                                     AppInfo (único tipo público de :data fuera de los
                                     contratos de :domain; lo aporta :app)
@@ -1086,6 +1090,14 @@ internal class DefaultMemberCardRepository @Inject constructor(
 > portada es el **ISBN de la obra**, no el hueco Qlees. Sustituye lo que C3 y C4 implementaron
 > con el hueco (`coverSlotIsbn`, `coverIsbnFor`, `coverSlotValue`); se implementa en el paso C9
 > (`ui-models.md`, 7.8.1). Ningún contrato público cambia de firma.
+>
+> **2026-12-17, ADR-051 (Accepted, opción A en los doce puntos; "Quiero utilizar biblionumber
+> para obtener la imagen"):** portada local de la Rede (`opac-image.pl`) para los resultados sin
+> ISBN válido y con hueco local. En esta sección cambian `CoverImageKey` (sellada), el `Mapper`
+> (dos ramas), `CoverResponseInterceptor` (dos prefijos y regla de menos de 1 KB para la Rede) y
+> `provideCoverImageLoader` (interceptor de red de caché); el resto (`localCoverId`,
+> `hasLocalCoverSlot`, reglas y constantes de la Rede, casos límite) está en 3d.1. Cambio de
+> contrato público aceptado con el ADR. Pasos C10 a C12 (`ui-models.md`, 7.8.1).
 
 ### Cambios en los modelos de dominio
 ```kotlin
@@ -1107,9 +1119,16 @@ data class BookDetailModel(
 
 // domain.model, public. Key that :presentation hands to the image loader (ADR-047, option A).
 // Not a business model (no Model suffix); never part of UIState, UIModel or callbacks.
-data class CoverImageKey(val isbn13: String)
+// ADR-051 (step C10): sealed; replaces `data class CoverImageKey(val isbn13: String)`.
+// The domain only says "by ISBN" or "by catalogue record"; the source and the URL are :data's.
+sealed interface CoverImageKey {
+    data class Isbn(val isbn13: String) : CoverImageKey
+    /** The catalogue's own (local) cover of a record; [biblionumber] = BookId.value, digits only. */
+    data class LocalRecord(val biblionumber: String) : CoverImageKey
+}
 ```
 
+- `BookSummaryModel` y `BookDetailModel` ganan además `localCoverId` (ADR-051, 3d.1).
 - Los dos comentarios de `coverIsbn` de arriba son los únicos cambios de ADR-050 en `:domain`
   (texto del KDoc; la firma no cambia). Los actuales del código citan el hueco ("cover slot") y C9
   los sustituye por estos.
@@ -1163,7 +1182,10 @@ internal fun coverIsbnFrom(isbns: List<String>, enabled: Boolean = COVERS_ENABLE
 /** https://static.cegal.es/imagenes/marcadas/{p7}/{k12}.gif from a valid ISBN-13. */
 internal fun cegalCoverUrl(isbn13: String): String
 
-/** The only URL prefix the image client may request (ADR-048, point 1). */
+/**
+ * URL prefix of CEGAL covers (ADR-048, point 1). Since step C12 it is one of the two prefixes the
+ * image client may request; the other is REDE_LOCAL_COVER_PREFIX (ADR-051, 3d.1).
+ */
 internal const val CEGAL_COVER_PREFIX: String = "https://static.cegal.es/imagenes/marcadas/"
 ```
 
@@ -1195,9 +1217,20 @@ internal class CoverResponseInterceptor(
     override fun intercept(chain: Interceptor.Chain): Response
 }
 
-// data.cover — Coil Mapper (coil3.* allowed here, ADR-047)
+// data.cover — Coil Mapper (coil3.* allowed here, ADR-047). One Mapper for both variants:
+// Coil 3.6.3 applies a Mapper registered for a type to its subtypes (ADR-051, sources).
+// Two branches since step C10 (ADR-051); before, cegalCoverUrl(data.isbn13) only.
 internal class CoverImageKeyMapper : Mapper<CoverImageKey, String> {
-    override fun map(data: CoverImageKey, options: Options): String = cegalCoverUrl(data.isbn13)
+    override fun map(data: CoverImageKey, options: Options): String = when (data) {
+        is CoverImageKey.Isbn -> cegalCoverUrl(data.isbn13)
+        is CoverImageKey.LocalRecord -> redeLocalCoverUrl(data.biblionumber)
+    }
+}
+
+// data.cover — OkHttp NETWORK interceptor of the image client (ADR-051, point 7; step C12).
+// Detail in 3d.1.
+internal class LocalCoverCacheInterceptor : Interceptor {
+    override fun intercept(chain: Interceptor.Chain): Response
 }
 
 // data.di — new @Module, @InstallIn(SingletonComponent::class). coil3.* and Context allowed
@@ -1211,17 +1244,22 @@ fun provideCoverImageLoader(
 ): ImageLoader
 ```
 
-**`CoverResponseInterceptor.intercept`, en este orden:**
-1. URL que no empieza por `CEGAL_COVER_PREFIX` → "sin portada", sin llamar a `proceed`.
+**`CoverResponseInterceptor.intercept`, en este orden** (con ADR-051, paso C12, la fuente de
+cada URL se decide por su prefijo: CEGAL si empieza por `CEGAL_COVER_PREFIX`, Rede si empieza por
+`REDE_LOCAL_COVER_PREFIX`, 3d.1):
+1. URL que no empieza por **ninguno** de los dos prefijos → "sin portada", sin llamar a
+   `proceed`. (Hasta C12, solo se admite `CEGAL_COVER_PREFIX`.)
 2. URL en `failed` → "sin portada", sin llamar a `proceed`.
 3. `proceed`. Si lanza `IOException` (sin red, timeout…): si `chain.call().isCanceled()` es
    falso, añade la URL a `failed`; relanza siempre. Una cancelación (la fila salió de pantalla;
    Coil 3.6.3 cancela la llamada al cancelarse la corrutina) **no** cuenta como fallo.
 4. Respuesta que no es "portada" → la cierra, añade la URL a `failed` y devuelve "sin
    portada". No es portada si: código distinto de 200; `Content-Type` ausente o que no empieza
-   por `image/`; cuerpo de más de 1 MB (`peekBody(1 MB + 1)`); o relleno de CEGAL: primero el
-   tamaño (3.963 bytes) y solo entonces el md5 `9d8c20e7b08c5f398d82cbd4f1a55d97` (ADR-048,
-   punto 6).
+   por `image/`; cuerpo de más de 1 MB (`peekBody(1 MB + 1)`) — estas tres, para las dos
+   fuentes —; y, según la fuente: **CEGAL**, su relleno: primero el tamaño (3.963 bytes) y solo
+   entonces el md5 `9d8c20e7b08c5f398d82cbd4f1a55d97` (ADR-048, punto 6); **Rede**, cuerpo de
+   menos de `REDE_MIN_COVER_BYTES` (1.024) bytes (ADR-051, punto 6). La regla del relleno de CEGAL
+   no se aplica a la Rede, ni la de menos de 1.024 bytes a CEGAL.
 5. Si no, devuelve la respuesta intacta.
 
 "Sin portada" = respuesta sintética 404, cuerpo vacío, mensaje `"No cover"`, con la petición
@@ -1235,7 +1273,11 @@ logs con datos del usuario (no hay logs de red).
   `maxRequestsPerHost = 4` (Coil 3.6.3 usa `enqueue`, así que el límite aplica; verificado en
   su código); `Cache(File(context.cacheDir, "covers"), 20L * 1024 * 1024)`; cookies por defecto
   (ninguna); **timeouts por defecto de OkHttp** (conexión, lectura y escritura de 10 s; sin
-  límite total; ADR-048, punto 1, y ADR-023).
+  límite total; ADR-048, punto 1, y ADR-023). Desde C12, además,
+  `addNetworkInterceptor(LocalCoverCacheInterceptor())` (ADR-051, punto 7); es el único
+  interceptor de red. Mismo cliente, misma caché de 20 MB y mismo `Dispatcher` para las dos
+  fuentes (ADR-051, punto 5: `maxRequestsPerHost = 4` es por host, así que hasta 4 portadas a
+  la vez al OPAC, además de la búsqueda o la ficha, que van por su propio cliente).
 - `ImageLoader.Builder(context)`: `diskCache(null)` (no se guarda dos veces), caché en memoria
   por defecto de Coil, `components { add(OkHttpNetworkFetcherFactory(callFactory = { client }));
   add(CoverImageKeyMapper()) }`. Sin `crossfade` (el fundido es de la UI, `ui-models.md`, 5f.2).
@@ -1270,8 +1312,8 @@ logs con datos del usuario (no hay logs de red).
 - **Construcciones existentes de los DTO** (tests, datos de prueba): se quita `coverSlotIsbn`;
   las de `SearchResultDto` pasan `isbns = emptyList()` salvo que el test necesite un valor.
 - **Cargador:** `ImageLoader` de Coil creado en `:data` con el `OkHttpClient` de imágenes
-  (ADR-047, A; ADR-048, puntos 1 a 6 y 8) y un `Mapper` `CoverImageKey` → `cegalCoverUrl`
-  (detalle en "Cliente de imágenes", arriba).
+  (ADR-047, A; ADR-048, puntos 1 a 6 y 8) y un `Mapper` `CoverImageKey` → URL
+  (`cegalCoverUrl` o, desde C10, `redeLocalCoverUrl`; detalle en "Cliente de imágenes", arriba).
 - **Casos límite:** `"8484311511"` → `"9788484311515"` (dígito recalculado, cálculo del architect);
   `"9788496874213"` → igual; `"84-8914-219-9"` (control erróneo) → `null`; `"1130-9091"`
   (ISSN) → `null`; vacío, con letras o de otra longitud → `null`; `979…` válido → se acepta
@@ -1322,47 +1364,65 @@ logs con datos del usuario (no hay logs de red).
   de 3.6.3 ni en dispositivo (se ve en C7: si las portadas no cargan por esto, el developer se
   detiene y lo anota).
 
-### 3d.1 Cambios propuestos (ADR-051, **Proposed: NO implementar**) — 2026-12-17
+### 3d.1 Portada local de la Rede por `biblionumber` (ADR-051) — vigente (2026-12-17)
 
-> Plan, **no vigente**. Lo de arriba (3d, con ADR-050 ya integrado) es el contrato vigente;
-> lo de esta sección solo se implementa si el usuario acepta ADR-051 (pasos C10 a C13 de
-> `ui-models.md`, 7.8.1, después de C9).
+> **Vigente.** [ADR-051](adr/ADR-051-portada-local-de-la-rede-por-biblionumber.md) Accepted el
+> 2026-12-17 con la opción A en los doce puntos (palabras del usuario, transmitidas literalmente
+> por la sesión principal: "Quiero utilizar biblionumber para obtener la imagen"). Sin permiso de
+> la Rede. Junto con los cambios de 3d (`CoverImageKey` sellada, `Mapper` con dos ramas,
+> `CoverResponseInterceptor` con dos prefijos, interceptor de red), es el contrato de los pasos
+> C10, C11 y C12 de `ui-models.md`, 7.8.1. La parte de `:presentation` (C13) está en
+> `ui-models.md`, 5f.5, lista tras C12 (el usuario mantiene el diseño Approved, 2026-12-17).
 >
 > **2026-12-17:** la antigua "Parte ADR-050" de esta sección pasó a 3d al aceptarse ADR-050
 > ("Acepto ADR-050, haz C9"); el caso `84-8431-474-X` se corrigió allí a `9788484314745` (el
 > plan decía `9788484314749`, mal calculado).
 
-#### Parte ADR-051: portada local de la Rede por `biblionumber`
-```kotlin
-// domain.model, public — replaces data class CoverImageKey(val isbn13: String)
-sealed interface CoverImageKey {
-    data class Isbn(val isbn13: String) : CoverImageKey
-    /** The catalogue's own (local) cover of a record; [biblionumber] = BookId.value, digits only. */
-    data class LocalRecord(val biblionumber: String) : CoverImageKey
-}
+**Regla de la fuente (ADR-051, punto 1), la misma en la lista y en la ficha:** ISBN válido
+(`coverIsbn`, ADR-050) → CEGAL; si no, y el HTML trae hueco local → portada local de la Rede
+(`localCoverId`); si no, relleno propio. Sin cadena de respaldo: si CEGAL no tiene portada, no se
+prueba la Rede. Como mucho uno de `coverIsbn` y `localCoverId` no es nulo; lo garantiza
+`localCoverIdFor` (con test).
 
+```kotlin
+// domain.model, public (step C10). CoverImageKey (sealed) is in 3d.
 data class BookSummaryModel(
     // ...existing fields unchanged, coverIsbn included...
-    /** Biblionumber whose local catalogue cover is shown, or null. Non-null only if coverIsbn is null. */
+    /**
+     * Biblionumber (BookId.value, ASCII digits only) of the record whose local catalogue cover is
+     * shown, or null. Non-null only if coverIsbn is null, the page had a local cover slot and both
+     * cover switches are on (ADR-051). Source-neutral: the image URL is built only in :data.
+     * No default value.
+     */
     val localCoverId: String?,
 )
 
 data class BookDetailModel(
     // ...existing fields unchanged, coverIsbn included...
-    val localCoverId: String?,   // same rule
+    /** Same rule as in [BookSummaryModel]. No default value. */
+    val localCoverId: String?,
 )
 
-// :data, internal
-internal data class SearchResultDto(/* ... */ val hasLocalCoverSlot: Boolean)  // span[id^=local-thumbnail] in td.bibliocol
-internal data class BookDetailDto(/* ... */ val hasLocalCoverSlot: Boolean)    // div#bookcover [id=local-thumbnail-preview] (span or div)
+// :data, internal (step C11). No default value in either DTO.
+internal data class SearchResultDto(
+    // ...existing fields unchanged, isbns included...
+    /** True if the row (td.bibliocol) contains a span[id^=local-thumbnail]. The class is not read. */
+    val hasLocalCoverSlot: Boolean,
+)
+internal data class BookDetailDto(
+    // ...existing fields unchanged...
+    /** True if div#bookcover contains an element [id=local-thumbnail-preview] (span or div). */
+    val hasLocalCoverSlot: Boolean,
+)
 
-// data.model, CoverRules.kt — pure
+// data.model, CoverRules.kt — pure (step C11)
 /** Switch for the Rede's local covers only (exit plan, ADR-051 point 9). COVERS_ENABLED still turns off everything. */
 internal const val LOCAL_COVERS_ENABLED: Boolean = true
 
 /**
- * biblionumber if coverIsbn is null, the page has a local slot, biblionumber is digits only and both
- * switches are on; else null.
+ * [biblionumber] if [enabled], [coverIsbn] is null, [hasLocalCoverSlot] is true and [biblionumber]
+ * is non-empty and made only of the ASCII digits '0'..'9' (not Char.isDigit(), which accepts other
+ * Unicode digits); else null.
  */
 internal fun localCoverIdFor(
     coverIsbn: String?,
@@ -1371,48 +1431,98 @@ internal fun localCoverIdFor(
     enabled: Boolean = COVERS_ENABLED && LOCAL_COVERS_ENABLED,
 ): String?
 
-// data.cover — pure
+// data.cover — pure (step C10: prefix and URL; step C12: the two other constants)
 internal const val REDE_LOCAL_COVER_PREFIX: String =
     "https://catalogo-rbgalicia.xunta.gal/cgi-bin/koha/opac-image.pl?thumbnail=1&biblionumber="
 internal fun redeLocalCoverUrl(biblionumber: String): String = REDE_LOCAL_COVER_PREFIX + biblionumber
-internal const val REDE_MIN_COVER_BYTES: Int = 1_024          // smaller = "no local cover" (Koha NoImage is 43 bytes)
-internal const val REDE_COVER_MAX_AGE_SECONDS: Long = 2_592_000 // 30 days (ADR-051, point 7)
-
-// data.cover — Mapper (one for both variants; Coil applies it to subtypes)
-internal class CoverImageKeyMapper : Mapper<CoverImageKey, String> {
-    override fun map(data: CoverImageKey, options: Options): String = when (data) {
-        is CoverImageKey.Isbn -> cegalCoverUrl(data.isbn13)
-        is CoverImageKey.LocalRecord -> redeLocalCoverUrl(data.biblionumber)
-    }
-}
-
-// data.cover — NETWORK interceptor of the image client (only network responses, so the cache stores
-// the rewritten headers). For URLs starting with REDE_LOCAL_COVER_PREFIX and 200 image/* responses:
-// removes Expires and Pragma, sets Cache-Control: max-age=REDE_COVER_MAX_AGE_SECONDS. Anything else intact.
-internal class LocalCoverCacheInterceptor : Interceptor
+internal const val REDE_MIN_COVER_BYTES: Int = 1_024             // fewer bytes = "no local cover" (Koha NoImage: 43 bytes)
+internal const val REDE_COVER_MAX_AGE_SECONDS: Long = 2_592_000  // 30 days = 30 x 86,400 s (ADR-051, point 7)
 ```
-- **`CoverResponseInterceptor`** (cambios): paso 1, se admiten **dos** prefijos
-  (`CEGAL_COVER_PREFIX` y `REDE_LOCAL_COVER_PREFIX`); el resto, "sin portada" sin salir. Paso 4,
-  reglas comunes (200, `image/*`, como mucho 1 MB) y, por fuente: CEGAL, su relleno (tamaño y
-  md5, sin cambios); Rede, cuerpo de menos de `REDE_MIN_COVER_BYTES`. Sigue siendo interceptor
-  de aplicación (filtra también lo servido desde la caché).
-- **`provideCoverImageLoader`:** añade `addNetworkInterceptor(LocalCoverCacheInterceptor())`;
-  todo lo demás igual (mismo cliente, misma caché de 20 MB, mismo `Dispatcher`).
-- **Conversiones:** `toModel()` de los dos DTO: `coverIsbn` como en 3d (ADR-050, vigente) y
-  `localCoverId = localCoverIdFor(coverIsbn, hasLocalCoverSlot, biblionumber)`.
-  `toSearchResultDto()` copia `hasLocalCoverSlot`. Datos de prueba de `testFixtures`:
-  `localCoverId: String? = null`.
-- **Casos límite:** lista batman, `1567555` → `coverIsbn = null`, `localCoverId = "1567555"`;
-  fila con COinS válido → `localCoverId = null` aunque hubiera hueco local (sintético);
-  frank-miller `local-thumbnail2` (COinS inválido, hueco local) → `localCoverId` = su
-  `biblionumber`; ficha `detail-9788415628071.html` → `coverIsbn = "9788415628071"`,
-  `localCoverId = null` (ISBN primero, ADR-051 punto 1); `biblionumber` con algo que no sea
-  dígito → `null`; cualquier interruptor apagado → `null`.
-- **Tests del interceptor de red** (cadena simulada sin red, como en C5): respuesta 200
-  `image/png` de la Rede con `Expires` → sale con `Cache-Control: max-age=2592000` y sin
-  `Expires` ni `Pragma`; la de CEGAL y una 404 de la Rede, intactas. No se prueba la caché de
-  extremo a extremo (haría falta `MockWebServer`, fuera de ADR-012); el orden de la cadena de
-  OkHttp que lo hace funcionar está verificado en su código (ADR-051, hechos).
+
+**`LocalCoverCacheInterceptor.intercept`** (interceptor **de red** del cliente de imágenes, paso
+C12; los interceptores de red no se ejecutan con respuestas servidas desde la caché y la caché
+recibe la respuesta ya reescrita, ADR-051, hechos):
+1. Llama a `chain.proceed(chain.request())` una sola vez.
+2. Si la URL de la petición empieza por `REDE_LOCAL_COVER_PREFIX`, el código es 200 y
+   `Content-Type` empieza por `image/` (también el GIF de 43 bytes "sin portada", que así no se
+   vuelve a pedir en 30 días; el interceptor de aplicación lo sigue convirtiendo en relleno, también
+   desde la caché): devuelve la respuesta con `Expires` y `Pragma` quitados y `Cache-Control`
+   **sustituido** por `max-age=2592000` (`header(...)`, no `addHeader`), con el mismo cuerpo y las
+   demás cabeceras intactas.
+3. Cualquier otra respuesta (CEGAL, otro código, otro tipo), intacta.
+
+- **Parser (C11):** `parseSearchResults` rellena `hasLocalCoverSlot =
+  row.selectFirst("span[id^=local-thumbnail]") != null` (la fila es el `td.bibliocol` que ya
+  recorre); `parseBookDetail`, `document.selectFirst("div#bookcover [id=local-thumbnail-preview]")
+  != null`. El identificador **no** se lee del `class` del hueco: es el `biblionumber` que el parser
+  ya lee y valida (enlace del título en la lista; `input[name=biblionumber]` o `unapi` en la
+  ficha). Un hueco ausente o raro **nunca** es `SourceException`: da `false`.
+- **Conversiones (C10 y C11):** en C10, `toModel()` de los dos DTO pasa `localCoverId = null`; en
+  C11, `localCoverId = localCoverIdFor(coverIsbn, hasLocalCoverSlot, biblionumber)`, con el
+  `coverIsbn` ya calculado por `coverIsbnFrom(isbns)` (3d). `BookDetailDto.toSearchResultDto()`
+  (ADR-030) copia `hasLocalCoverSlot`. `BookDetailModel.isbns` y lo que se muestra no cambian.
+- **Construcciones existentes:** de los modelos de dominio (C10): datos de prueba de
+  `testFixtures` (`aBookSummaryModel()`, `aBookDetailModel()`, …) con `localCoverId: String? =
+  null` como parámetro, y el resto (fakes, tests, `:presentation`) pasan `null`; de los DTO (C11):
+  pasan `hasLocalCoverSlot = false` salvo que el test necesite `true`.
+- **Casos límite de `hasLocalCoverSlot` y `localCoverId`** (C11; con los HTML reales de
+  `data/src/test/resources`, revisados por el architect el 2026-12-17: en la lista, el hueco
+  `span#local-thumbnail{n}` está dentro del `td.bibliocol` de su fila, junto al enlace del título,
+  y su `class` coincide con el `biblionumber` del enlace en los 8 casos de las dos listas; ese
+  `class` no se lee):
+
+| Entrada | `hasLocalCoverSlot` | `coverIsbn` | `localCoverId` |
+|---------|---------------------|-------------|----------------|
+| Lista `search-batman-caballero-maldito.html`, filas 1567555 (`local-thumbnail1`), 961610 (`local-thumbnail6`), 446580 (`local-thumbnail11`), 1247575 (`local-thumbnail15`) y 446591 (`local-thumbnail17`); las 5 con COinS `rft.isbn` vacío | `true` | `null` | su `biblionumber`: `"1567555"`, `"961610"`, `"446580"`, `"1247575"`, `"446591"` |
+| Misma lista, las otras 12 filas (hueco Qlees, ISBN válido en el COinS) | `false` | no nulo (3d) | `null` |
+| `search-keyword-frank-miller.html`, fila 610143 (`local-thumbnail2`, COinS `84-8914-219-9`, control erróneo) | `true` | `null` | `"610143"` |
+| Misma lista, filas 1220971 (`local-thumbnail5`) y 1220942 (`local-thumbnail15`), COinS `1130-9091` (ISSN) | `true` | `null` | `"1220971"`, `"1220942"` |
+| Misma lista, las otras 17 filas (de 20) | `false` | (3d) | `null` |
+| Ficha `detail-9788415628071.html` (`div#local-thumbnail-preview` dentro de `div#bookcover`; `biblionumber` 1567555) | `true` | `"9788415628071"` | `null` (ISBN primero, ADR-051, punto 1) |
+| Ficha `detail-1803751.html` (hueco Qlees) | `false` | `"9788432236372"` | `null` |
+| `toSearchResultDto()` de `detail-9788415628071.html` y su `toModel()` | `true` (copiado) | `"9788415628071"` | `null` |
+| `localCoverIdFor(null, true, "1567555")` | — | — | `"1567555"` |
+| `localCoverIdFor("9788415628071", true, "1567555")` | — | — | `null` |
+| `localCoverIdFor(null, false, "1567555")` | — | — | `null` |
+| `localCoverIdFor(null, true, "")`, `"15675a5"`, `"1567555 "` (espacio) y `"１５６"` (dígitos de ancho completo) | — | — | `null` |
+| `localCoverIdFor(null, true, "1567555", enabled = false)` | — | — | `null` |
+
+  (Las conversiones usan el valor por defecto de `enabled`; con `LOCAL_COVERS_ENABLED = false` o
+  `COVERS_ENABLED = false`, `localCoverId` siempre es `null`. El interruptor se prueba con el
+  parámetro, como en `coverIsbnFrom`.)
+- **Tests de `redeLocalCoverUrl` (C10):** `redeLocalCoverUrl("1567555")` →
+  `https://catalogo-rbgalicia.xunta.gal/cgi-bin/koha/opac-image.pl?thumbnail=1&biblionumber=1567555`
+  (es la URL de la petición única de `koha-opac.md`, 6.10.3).
+- **Tests de `CoverResponseInterceptor` para la Rede (C12)**, como en C5 (un `OkHttpClient` de
+  test con el interceptor y, detrás, un interceptor que devuelve respuestas fijas; sin red), con la
+  URL `redeLocalCoverUrl("1567555")`:
+  - 200, `image/png; charset=ISO-8859-1` (el tipo que da el OPAC), 44.950 bytes → pasa intacta y
+    la URL no entra en fallidos.
+  - 200, `image/gif`, 43 bytes → "sin portada" y URL en fallidos.
+  - 200, `image/png`, 1.023 bytes → "sin portada"; 1.024 bytes → pasa (el límite es "menos de").
+  - 404; 302 (sin seguir); 200 `text/html` de 5.000 bytes; 200 `image/png` de 1 MB + 1 →
+    "sin portada".
+  - URL de la Rede ya en fallidos → "sin portada" sin llegar al interceptor de detrás.
+  - Sin llegar al de detrás: `https://catalogo-rbgalicia.xunta.gal/cgi-bin/koha/opac-search.pl?q=batman`,
+    `https://catalogo-rbgalicia.xunta.gal/cgi-bin/koha/opac-image.pl?biblionumber=1567555` (sin
+    `thumbnail=1`, no casa con el prefijo) y la URL de la Rede con `http://`.
+  - Regla por fuente: una respuesta de la Rede del tamaño y md5 del relleno de prueba (parámetros
+    `fillerSize`/`fillerMd5` del test) pasa; una de CEGAL de 500 bytes `image/gif` pasa.
+  - Los casos de C5 para CEGAL siguen pasando sin cambios.
+- **Tests de `LocalCoverCacheInterceptor` (C12)**, en un `OkHttpClient` de test donde se añade
+  como interceptor delante del que devuelve respuestas fijas (su lógica no depende de ser de red;
+  que `CoverImageModule` lo registre con `addNetworkInterceptor` lo comprueba el reviewer):
+  - Rede, 200 `image/png` con `Expires: <fecha>` y `Pragma: no-cache` → sale con `Cache-Control:
+    max-age=2592000`, sin `Expires` ni `Pragma`, con el mismo cuerpo, `Content-Type` y
+    `Content-Length`.
+  - Rede, 200 `image/png` con `Cache-Control: no-cache` → queda solo `Cache-Control:
+    max-age=2592000` (sustituida, un único valor).
+  - Rede, 200 `image/gif` de 43 bytes → también reescrita.
+  - Rede, 404 y 200 `text/html` → intactas (conservan su `Expires`).
+  - CEGAL, 200 `image/gif` con su `Cache-Control` → intacta.
+  - No se prueba la caché de extremo a extremo (haría falta `MockWebServer`, fuera de ADR-012); el
+    orden de la cadena de OkHttp que lo hace funcionar está verificado en su código (ADR-051,
+    hechos). Se comprueba en la prueba del usuario (`ui-models.md`, 7.8.1, comprobación 13).
 
 ## 5. Casos límite
 

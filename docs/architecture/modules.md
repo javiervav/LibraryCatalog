@@ -1,6 +1,6 @@
 # Módulos y capas
 
-Derived from: [ADR-001](adr/ADR-001-fuente-de-datos-catalogo.md), [ADR-002](adr/ADR-002-versiones-base-toolchain.md), [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-005](adr/ADR-005-cliente-http-y-parseo-html.md), [ADR-006](adr/ADR-006-version-kotlin-agp.md), [ADR-007](adr/ADR-007-politica-de-red.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-009](adr/ADR-009-anotaciones-inyeccion-en-domain.md), [ADR-010](adr/ADR-010-data-como-libreria-android.md), [ADR-011](adr/ADR-011-modelo-de-errores.md), [ADR-012](adr/ADR-012-librerias-de-tests-unitarios.md), [ADR-013](adr/ADR-013-criterio-de-seleccion-de-dependencias.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md), [ADR-016](adr/ADR-016-politica-de-parches-de-version.md), [ADR-017](adr/ADR-017-flags-de-gradle-properties.md), [ADR-019](adr/ADR-019-build-de-release.md), [ADR-020](adr/ADR-020-formato-y-analisis-estatico.md), [ADR-021](adr/ADR-021-implementacion-por-pasos.md), [ADR-022](adr/ADR-022-modelos-de-ui-propios.md), [ADR-023](adr/ADR-023-timeouts-por-defecto.md), [ADR-026](adr/ADR-026-revision-por-bloques.md), [ADR-027](adr/ADR-027-compilesdk-37-1.md), [ADR-028](adr/ADR-028-paquete-raiz-de-app.md), [ADR-029](adr/ADR-029-memoria-del-daemon-de-gradle.md), [ADR-030](adr/ADR-030-busqueda-con-un-unico-resultado.md), [ADR-034](adr/ADR-034-persistencia-local-room-3.md), [ADR-035](adr/ADR-035-fuente-unica-de-verdad-de-favoritos.md); [ADR-036](adr/ADR-036-navegacion-con-pestanas.md); [ADR-037](adr/ADR-037-orden-manual-de-favoritos.md) a [ADR-039](adr/ADR-039-orden-provisional-en-la-pantalla.md) (solo la lista de bloques); [ADR-041](adr/ADR-041-almacenamiento-de-tarjetas-de-socio.md) a [ADR-045](adr/ADR-045-barra-inferior-propia.md) (tarjeta de socio); [ADR-046](adr/ADR-046-portadas-en-lista-y-ficha.md) a [ADR-050](adr/ADR-050-isbn-de-la-obra-para-la-portada.md) (sección "Portadas", Accepted; vigente desde el diseño Approved del 2026-12-17). Paquetes y contratos: [contracts.md](contracts.md)
+Derived from: [ADR-001](adr/ADR-001-fuente-de-datos-catalogo.md), [ADR-002](adr/ADR-002-versiones-base-toolchain.md), [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-005](adr/ADR-005-cliente-http-y-parseo-html.md), [ADR-006](adr/ADR-006-version-kotlin-agp.md), [ADR-007](adr/ADR-007-politica-de-red.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-009](adr/ADR-009-anotaciones-inyeccion-en-domain.md), [ADR-010](adr/ADR-010-data-como-libreria-android.md), [ADR-011](adr/ADR-011-modelo-de-errores.md), [ADR-012](adr/ADR-012-librerias-de-tests-unitarios.md), [ADR-013](adr/ADR-013-criterio-de-seleccion-de-dependencias.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md), [ADR-016](adr/ADR-016-politica-de-parches-de-version.md), [ADR-017](adr/ADR-017-flags-de-gradle-properties.md), [ADR-019](adr/ADR-019-build-de-release.md), [ADR-020](adr/ADR-020-formato-y-analisis-estatico.md), [ADR-021](adr/ADR-021-implementacion-por-pasos.md), [ADR-022](adr/ADR-022-modelos-de-ui-propios.md), [ADR-023](adr/ADR-023-timeouts-por-defecto.md), [ADR-026](adr/ADR-026-revision-por-bloques.md), [ADR-027](adr/ADR-027-compilesdk-37-1.md), [ADR-028](adr/ADR-028-paquete-raiz-de-app.md), [ADR-029](adr/ADR-029-memoria-del-daemon-de-gradle.md), [ADR-030](adr/ADR-030-busqueda-con-un-unico-resultado.md), [ADR-034](adr/ADR-034-persistencia-local-room-3.md), [ADR-035](adr/ADR-035-fuente-unica-de-verdad-de-favoritos.md); [ADR-036](adr/ADR-036-navegacion-con-pestanas.md); [ADR-037](adr/ADR-037-orden-manual-de-favoritos.md) a [ADR-039](adr/ADR-039-orden-provisional-en-la-pantalla.md) (solo la lista de bloques); [ADR-041](adr/ADR-041-almacenamiento-de-tarjetas-de-socio.md) a [ADR-045](adr/ADR-045-barra-inferior-propia.md) (tarjeta de socio); [ADR-046](adr/ADR-046-portadas-en-lista-y-ficha.md) a [ADR-050](adr/ADR-050-isbn-de-la-obra-para-la-portada.md), [ADR-051](adr/ADR-051-portada-local-de-la-rede-por-biblionumber.md) (sección "Portadas", Accepted; vigente desde el diseño Approved del 2026-12-17). Paquetes y contratos: [contracts.md](contracts.md)
 
 ## Módulos
 
@@ -278,15 +278,21 @@ graph LR
 >
 > **2026-12-17.** [ADR-050](adr/ADR-050-isbn-de-la-obra-para-la-portada.md) **Accepted**: el
 > ISBN de portada es el de la obra (COinS en la lista, `isbns` en la ficha), no el hueco Qlees;
-> paso C9 (`ui-models.md`, 7.8.1). Sin módulos ni dependencias nuevas. ADR-051 sigue Proposed.
+> paso C9 (`ui-models.md`, 7.8.1). Sin módulos ni dependencias nuevas.
+>
+> **2026-12-17.** [ADR-051](adr/ADR-051-portada-local-de-la-rede-por-biblionumber.md) **Accepted**
+> (opción A en los doce puntos): portada local de la Rede por `biblionumber` (`opac-image.pl`) para
+> los resultados sin ISBN válido y con hueco local, con el mismo cliente de imágenes. Pasos C10 a
+> C12 listos (`:domain` y `:data`, sin cambio visible); C13 (`:presentation`) listo tras C12 (el
+> usuario mantiene el diseño Approved, 2026-12-17). Sin módulos ni dependencias nuevas.
 
 Sin módulos nuevos. Cambios:
 
 | Módulo | Cambio | ADR |
 |--------|--------|-----|
-| `:domain` | `coverIsbn` en `BookSummaryModel` y `BookDetailModel`; `CoverImageKey` en `domain.model` (`contracts.md`, 3d) | 046, 047 |
-| `:data` | El parser de la lista guarda los `rft.isbn` del COinS en `SearchResultDto.isbns` (la ficha ya tenía `isbns`); el hueco Qlees no se lee (ADR-050, paso C9); `normalizeCoverIsbn`, `firstIsbnCandidate`, `COVERS_ENABLED` y `coverIsbnFrom` en `data.model` (`CoverRules.kt`); paquete nuevo **`data.cover`** con `cegalCoverUrl`, `FailedCoverUrls`, `CoverResponseInterceptor` y `CoverImageKeyMapper`; `data.di.CoverImageModule` con el `ImageLoader`, que construye dentro el **segundo `OkHttpClient`, solo para imágenes** (excepción a "un único cliente"; no es un binding de Hilt) con la caché HTTP en `cacheDir/covers/`. Amplía la excepción de ADR-010: `coil3.*` solo en `CoverImageKeyMapper.kt` y `CoverImageModule.kt`; `android.content.Context` solo en el `@Provides` de `CoverImageModule` | 047, 048, 050 |
-| `:presentation` | `coil-compose`; en `common/`: `CoverDefaults.kt` (todas las medidas), `CoverImage.kt`, `AnimationsEnabled.kt`; `res/drawable/ic_open_book.xml` (recurso propio); `detail/DetailHeaderLayout.kt`; `coverIsbn` en los `UIModel` de búsqueda y ficha; fila, cabecera y esqueletos con el hueco (`ui-models.md`, 5f) | 047 |
+| `:domain` | `coverIsbn` y, desde C10, `localCoverId` en `BookSummaryModel` y `BookDetailModel`; `CoverImageKey` en `domain.model`, interfaz sellada (`Isbn`, `LocalRecord`) desde C10 (`contracts.md`, 3d y 3d.1) | 046, 047, 051 |
+| `:data` | El parser de la lista guarda los `rft.isbn` del COinS en `SearchResultDto.isbns` (la ficha ya tenía `isbns`); el hueco Qlees no se lee (ADR-050, paso C9); `normalizeCoverIsbn`, `firstIsbnCandidate`, `COVERS_ENABLED` y `coverIsbnFrom` en `data.model` (`CoverRules.kt`); paquete nuevo **`data.cover`** con `cegalCoverUrl`, `FailedCoverUrls`, `CoverResponseInterceptor` y `CoverImageKeyMapper`; `data.di.CoverImageModule` con el `ImageLoader`, que construye dentro el **segundo `OkHttpClient`, solo para imágenes** (excepción a "un único cliente"; no es un binding de Hilt) con la caché HTTP en `cacheDir/covers/`. Amplía la excepción de ADR-010: `coil3.*` solo en `CoverImageKeyMapper.kt` y `CoverImageModule.kt`; `android.content.Context` solo en el `@Provides` de `CoverImageModule`. Con ADR-051: el parser anota el hueco local (`hasLocalCoverSlot`, C11); `LOCAL_COVERS_ENABLED` y `localCoverIdFor` en `CoverRules.kt` (C11); en `data.cover`, `REDE_LOCAL_COVER_PREFIX` y `redeLocalCoverUrl` (C10), `REDE_MIN_COVER_BYTES`, `REDE_COVER_MAX_AGE_SECONDS` y `LocalCoverCacheInterceptor` (C12); el mismo cliente de imágenes admite un segundo prefijo (`opac-image.pl` del OPAC) y registra ese interceptor de red (C12). Sin imports nuevos fuera de los ya autorizados | 047, 048, 050, 051 |
+| `:presentation` | `coil-compose`; en `common/`: `CoverDefaults.kt` (todas las medidas), `CoverImage.kt`, `AnimationsEnabled.kt`; `res/drawable/ic_open_book.xml` (recurso propio); `detail/DetailHeaderLayout.kt`; `coverIsbn` en los `UIModel` de búsqueda y ficha; fila, cabecera y esqueletos con el hueco (`ui-models.md`, 5f). Con ADR-051: en C10, `CoverImage` construye `CoverImageKey.Isbn`; en C13 (listo tras C12), `localCoverId` en los `UIModel` y `coverImageKeyFor` (5f.5) | 047, 051 |
 | `:app` | `io.coil-kt.coil3:coil` (alias `coil`; expone `coil-core` como `api`) en lugar de `coil-core`, porque `SingletonImageLoader` no está en `coil-core`; si no compila, los dos. `LibraryCatalogApplication` implementa `SingletonImageLoader.Factory` con un `dagger.Lazy<ImageLoader>` inyectado. Sin `@Module` nuevo ni permisos nuevos; el APK no gana código (`coil` ya llegaba por `coil-compose`) | 047, 049 |
 
 ```mermaid
@@ -295,10 +301,11 @@ graph LR
         Row["Fila / ficha"] --> CI["common/CoverImage<br/>(rememberAsyncImagePainter)"]
     end
     subgraph data[":data"]
-        IL["ImageLoader (Coil)<br/>Mapper CoverImageKey -> URL"] --> IC["OkHttpClient de imágenes<br/>UA, 4 a la vez, sin redirecciones,<br/>caché HTTP 20 MB, filtro de relleno"]
+        IL["ImageLoader (Coil)<br/>Mapper CoverImageKey -> URL<br/>(Isbn / LocalRecord)"] --> IC["OkHttpClient de imágenes<br/>UA, 4 a la vez por host, sin redirecciones,<br/>caché HTTP 20 MB, filtro de relleno y de menos de 1 KB,<br/>interceptor de red: 30 días para la Rede"]
     end
     CI -. "SingletonImageLoader<br/>(registrado en :app)" .-> IL
-    IC --> CEGAL[("static.cegal.es")]
+    IC -->|Isbn| CEGAL[("static.cegal.es")]
+    IC -->|"LocalRecord (ADR-051)"| OPAC[("catalogo-rbgalicia.xunta.gal<br/>opac-image.pl")]
 ```
 
 ## Inyección de dependencias (ADR-008)
@@ -476,7 +483,9 @@ graph TD
    dispositivo el 2026-12-11 (`ui-models.md`, 7.7, "Estado del bloque").
    Portadas (rama `feature/covers` desde `main`; pasos C1 a C8 de `ui-models.md`, 7.8):
    **listo** (ADR-046 a ADR-048 Accepted; diseño Approved el 2026-12-17); la rama no se
-   fusiona hasta la prueba de cobertura del usuario (ADR-046, condición c).
+   fusiona hasta la prueba de cobertura del usuario (ADR-046, condición c). Ampliación en la
+   misma rama (`ui-models.md`, 7.8.1): C9 hecho (ADR-050); C10 a C12 listos (ADR-051, Accepted
+   el 2026-12-17); C13 listo tras C12 (diseño Approved mantenido por el usuario, 2026-12-17).
 2. **Revisión automática de cada paso:** el reviewer revisa los commits del paso. Solo
    los bloqueos vuelven al developer, como máximo dos vueltas. Desviaciones menores y
    sugerencias se acumulan para el usuario.

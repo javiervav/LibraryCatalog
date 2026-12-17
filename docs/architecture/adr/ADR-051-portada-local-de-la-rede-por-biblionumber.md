@@ -1,5 +1,5 @@
 # ADR-051: Portada local de la Rede por `biblionumber` para los resultados sin ISBN (`opac-image.pl`; sustituye en parte a ADR-046 y ADR-048, amplía ADR-001)
-- Status: Proposed
+- Status: Accepted (opción A en los doce puntos; sin permiso de la Rede; la parte de diseño del punto 10 sigue pendiente de la decisión del usuario sobre las imágenes de la Rede, de la que depende el paso C13)
 - Date: 2026-12-17
 - Depends on: ADR-001, ADR-007, ADR-046, ADR-047, ADR-048, ADR-050
 
@@ -254,10 +254,37 @@ no está entre las librerías de ADR-012, así que no se prueba: el test de C12 
 reescritura de cabeceras).
 
 ## Decision
-Vacía mientras esté Proposed.
+**Accepted el 2026-12-17: opción A en los doce puntos.**
+
+Palabras del usuario, transmitidas literalmente por la sesión principal (2026-12-17), tras ver
+en su dispositivo que la ficha de "Batman: caballero maldito" (`biblionumber` 1567555) ya
+muestra la portada de CEGAL (paso C9, ADR-050) y la lista no (su COinS no trae ISBN):
+"Quiero utilizar biblionumber para obtener la imagen".
+
+Antes de esa respuesta, la sesión principal le presentó este ADR con sus riesgos y la
+recomendación del architect: más tráfico al OPAC, **sin permiso de la Rede**; un posible bloqueo
+afectaría a toda la app (mismo servidor que la búsqueda y la ficha), no solo a las portadas;
+unas 5-6 peticiones más por página de 20 la primera vez y 0 durante 30 días con la caché del
+punto 7; imágenes de 140 × 215 px sin marca de agua; 4 pasos más del developer. La sesión
+principal relaciona la respuesta con esta decisión (aceptar ADR-051 con A en sus doce puntos).
+
+Alcance de la aceptación, sin ampliarlo: el usuario decide **usar el `biblionumber` para obtener
+la imagen** por la vía de este ADR, y con ello asume el riesgo del punto 12 tal como se le
+presentó. No hay permiso de la Rede y el usuario no le va a escribir por ahora.
+
+**Lo que esta aceptación no decide:** si el diseño Approved (`portadas.md`) se mantiene para las
+imágenes de la Rede (más suaves, sin marca de agua) y si es aceptable que la misma obra muestre la
+imagen de la Rede en la lista y la de CEGAL en la ficha (consecuencia visible del punto 1). Es una
+decisión del usuario aparte, sin contestar a fecha 2026-12-17 (`docs/open-questions.md`). Del punto
+10 queda aceptada la parte técnica (las imágenes de la Rede se pintan con las mismas reglas, sin
+cambios en `CoverDefaults`); la de diseño queda pendiente de esa decisión. Hasta entonces, el paso
+C13 (el único con cambio visible) no se empieza; C10 a C12 sí, porque no cambian nada en pantalla.
+Si el usuario no acepta mantener el diseño, el designer lo revisa y lo aprueba el usuario; si para
+ello hubiera que cambiar el punto 1 (por ejemplo, la misma imagen en lista y ficha) o el 10, será
+un ADR nuevo que sustituya en parte a este.
 
 ## Consequences
-Si se acepta A en todo:
+Con A en todo (aceptado el 2026-12-17):
 - **Sustituye en parte a ADR-046:** E+L deja de estar descartada (en la variante B1), y la regla
   "ninguna petición nueva al OPAC por portadas" pasa a "solo `opac-image.pl`, para filas con
   hueco local compuestas en pantalla y para la ficha abierta".
@@ -269,10 +296,10 @@ Si se acepta A en todo:
   mismas reglas (solo a petición del usuario, nunca en segundo plano ni precargadas: solo filas
   compuestas). ADR-007 no cambia (rige el cliente del OPAC, que sigue sin caché).
 - **Contratos:** `CoverImageKey` sellada y `localCoverId` en dos modelos de dominio y dos
-  `UIModel` (cambio de contrato público, Important). Detalle en `contracts.md` 3d.1 y
-  `ui-models.md` 5f.5 (propuestos).
-- **Developer:** pasos C10 a C13 (`ui-models.md`, 7.8.1), después de C9 (ADR-050). Hasta C13 no
-  cambia nada visible.
+  `UIModel` (cambio de contrato público, aceptado con este ADR). Detalle en `contracts.md` 3d y
+  3d.1 (vigentes) y `ui-models.md` 5f.5.
+- **Developer:** pasos C10 a C13 (`ui-models.md`, 7.8.1), después de C9 (ADR-050, hecho). C10, C11
+  y C12 listos (sin cambio visible); C13 no listo hasta la decisión de diseño de arriba.
 - **Prueba del usuario** (criterio de aceptación del bloque): filas locales con portada real o
   relleno, nunca caja vacía; nitidez aceptable; la ficha de obras como 1567555 con la portada de
   CEGAL.
