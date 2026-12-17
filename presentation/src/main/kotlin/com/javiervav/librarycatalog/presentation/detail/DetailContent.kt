@@ -40,6 +40,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.javiervav.librarycatalog.presentation.R
+import com.javiervav.librarycatalog.presentation.common.CoverImage
+import com.javiervav.librarycatalog.presentation.common.CoverSize
 import com.javiervav.librarycatalog.presentation.search.availableColor
 
 /** Lines of the summary before "Leer más" (design: "unas 6 líneas"). */
@@ -91,10 +93,13 @@ internal fun DetailContent(
     }
 }
 
-/** Title (heading, no line limit), all authors one per line, and year. */
+/** Cover, then title (heading, no line limit), all authors one per line, and year. */
 @Composable
 private fun Header(book: BookDetailUIModel) {
-    Column(modifier = Modifier.fillMaxWidth().padding(top = 8.dp)) {
+    DetailHeaderLayout(
+        cover = { CoverImage(book.coverIsbn, CoverSize.DETAIL) },
+        modifier = Modifier.padding(top = 8.dp),
+    ) {
         Text(
             text = book.title,
             modifier = Modifier.semantics { heading() },
