@@ -1,6 +1,6 @@
 # Modelos de UI: UIState, UIEvent, Mutation y UIModel por pantalla
 
-Derived from: [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-007](adr/ADR-007-politica-de-red.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-011](adr/ADR-011-modelo-de-errores.md), [ADR-012](adr/ADR-012-librerias-de-tests-unitarios.md), [ADR-014](adr/ADR-014-paginacion-de-resultados.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md), [ADR-021](adr/ADR-021-implementacion-por-pasos.md), [ADR-022](adr/ADR-022-modelos-de-ui-propios.md), [ADR-023](adr/ADR-023-timeouts-por-defecto.md), [ADR-024](adr/ADR-024-texto-de-busqueda-en-la-ui.md), [ADR-025](adr/ADR-025-estado-tras-cierre-del-proceso.md), [ADR-026](adr/ADR-026-revision-por-bloques.md), [ADR-030](adr/ADR-030-busqueda-con-un-unico-resultado.md) (solo sección 7), [ADR-032](adr/ADR-032-busqueda-por-palabra-clave.md) (solo sección 7.1, pasos 10 y 11); [ADR-033](adr/ADR-033-datos-de-favoritos-y-peticiones.md), [ADR-034](adr/ADR-034-persistencia-local-room-3.md) y [ADR-035](adr/ADR-035-fuente-unica-de-verdad-de-favoritos.md) (secciones 3, 5b, 5c y 7.3); [ADR-036](adr/ADR-036-navegacion-con-pestanas.md) (solo 7.3, paso F11); [ADR-037](adr/ADR-037-orden-manual-de-favoritos.md), [ADR-038](adr/ADR-038-arrastre-para-reordenar.md) y [ADR-039](adr/ADR-039-orden-provisional-en-la-pantalla.md) (solo las partes de reordenar de 5c.2 y 5c.6, la sección 5c.8 y la 7.4); [ADR-040](adr/ADR-040-comprobacion-solo-en-favoritos-de-un-bloque.md) (tarjeta de un bloque y de varios bloques en 5c.1 y 5c.4 a 5c.8, y la sección 7.5); [ADR-041](adr/ADR-041-almacenamiento-de-tarjetas-de-socio.md) a [ADR-045](adr/ADR-045-barra-inferior-propia.md) (secciones 5d, 5e y 7.7); [ADR-046](adr/ADR-046-portadas-en-lista-y-ficha.md), [ADR-047](adr/ADR-047-libreria-de-imagenes-para-portadas.md) y [ADR-048](adr/ADR-048-politica-de-red-de-las-portadas.md) y [ADR-049](adr/ADR-049-artefacto-coil-en-app.md), Accepted (secciones 5f y 7.8, vigentes desde el diseño Approved del 2026-12-17, [portadas.md](../design/screens/portadas.md))
+Derived from: [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-007](adr/ADR-007-politica-de-red.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-011](adr/ADR-011-modelo-de-errores.md), [ADR-012](adr/ADR-012-librerias-de-tests-unitarios.md), [ADR-014](adr/ADR-014-paginacion-de-resultados.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md), [ADR-021](adr/ADR-021-implementacion-por-pasos.md), [ADR-022](adr/ADR-022-modelos-de-ui-propios.md), [ADR-023](adr/ADR-023-timeouts-por-defecto.md), [ADR-024](adr/ADR-024-texto-de-busqueda-en-la-ui.md), [ADR-025](adr/ADR-025-estado-tras-cierre-del-proceso.md), [ADR-026](adr/ADR-026-revision-por-bloques.md), [ADR-030](adr/ADR-030-busqueda-con-un-unico-resultado.md) (solo sección 7), [ADR-032](adr/ADR-032-busqueda-por-palabra-clave.md) (solo sección 7.1, pasos 10 y 11); [ADR-033](adr/ADR-033-datos-de-favoritos-y-peticiones.md), [ADR-034](adr/ADR-034-persistencia-local-room-3.md) y [ADR-035](adr/ADR-035-fuente-unica-de-verdad-de-favoritos.md) (secciones 3, 5b, 5c y 7.3); [ADR-036](adr/ADR-036-navegacion-con-pestanas.md) (solo 7.3, paso F11); [ADR-037](adr/ADR-037-orden-manual-de-favoritos.md), [ADR-038](adr/ADR-038-arrastre-para-reordenar.md) y [ADR-039](adr/ADR-039-orden-provisional-en-la-pantalla.md) (solo las partes de reordenar de 5c.2 y 5c.6, la sección 5c.8 y la 7.4); [ADR-040](adr/ADR-040-comprobacion-solo-en-favoritos-de-un-bloque.md) (tarjeta de un bloque y de varios bloques en 5c.1 y 5c.4 a 5c.8, y la sección 7.5); [ADR-041](adr/ADR-041-almacenamiento-de-tarjetas-de-socio.md) a [ADR-045](adr/ADR-045-barra-inferior-propia.md) (secciones 5d, 5e y 7.7); [ADR-046](adr/ADR-046-portadas-en-lista-y-ficha.md), [ADR-047](adr/ADR-047-libreria-de-imagenes-para-portadas.md) y [ADR-048](adr/ADR-048-politica-de-red-de-las-portadas.md) y [ADR-049](adr/ADR-049-artefacto-coil-en-app.md), Accepted (secciones 5f y 7.8, vigentes desde el diseño Approved del 2026-12-17, [portadas.md](../design/screens/portadas.md)); [ADR-050](adr/ADR-050-isbn-de-la-obra-para-la-portada.md), Accepted (solo 7.8.1, paso C9); 5f.5 y los pasos C10 a C13 de 7.8.1 son plan de [ADR-051](adr/ADR-051-portada-local-de-la-rede-por-biblionumber.md) (Proposed)
 
 > **Estado: Vigente.** Aprobado por el usuario el 2026-12-07. Las decisiones están en la
 > sección 8 (Registro del debate).
@@ -1606,6 +1606,41 @@ se recorta con esquina `CornerRadius`. Cuatro aspectos posibles:
 - Si la portada ya se vio en la lista, sale de la caché de memoria: aparece sin esqueleto ni
   fundido (5f.2).
 
+### 5f.5 Portada local de la Rede (ADR-051, **Proposed: NO implementar**) — 2026-12-17
+
+> Plan, no vigente. ADR-050 (ISBN de la obra) no cambia nada de `:presentation`.
+
+```kotlin
+// search/SearchUIState.kt and detail/DetailUIState.kt
+data class BookSummaryUIModel(
+    // ...existing fields unchanged, coverIsbn included...
+    val localCoverId: String?,   // non-null only if coverIsbn is null (rule of :data)
+)
+data class BookDetailUIModel(
+    // ...existing fields unchanged, coverIsbn included...
+    val localCoverId: String?,
+)
+
+// common/CoverImage.kt — signature change; behaviour of 5f.2 unchanged
+@Composable
+internal fun CoverImage(
+    coverIsbn: String?,
+    localCoverId: String?,
+    size: CoverSize,
+    modifier: Modifier = Modifier,
+)
+
+/** Pure rule, unit-tested: ISBN first, then the local record, else null (app placeholder, no request). */
+internal fun coverImageKeyFor(coverIsbn: String?, localCoverId: String?): CoverImageKey? =
+    coverIsbn?.let { CoverImageKey.Isbn(it) } ?: localCoverId?.let { CoverImageKey.LocalRecord(it) }
+```
+- Los mappers copian `localCoverId` tal cual. La fila (5f.3) y la cabecera (5f.4) pasan los dos
+  campos. Con clave `null`, el relleno al instante (como hoy con `coverIsbn == null`).
+- Sin cambios de `CoverDefaults`, esqueleto, fundido, accesibilidad ni textos: una portada de la
+  Rede (140 × 215 px, sin marca de agua) se pinta con las mismas reglas (`ContentScale.Fit`,
+  franjas laterales con el fondo de la caja). `CoverImageKey` sigue sin salir de `CoverImage.kt`
+  (la función pura puede vivir en el mismo fichero).
+
 ## 6. D2: `BookId` y la inyección asistida (decidido)
 
 ADR-015 pasa el identificador al ViewModel de la ficha con la inyección asistida de
@@ -2206,6 +2241,10 @@ Comprobación manual del bloque tras M13 (y M14):
 
 ### 7.8 Portadas en la lista y en la ficha (bloque `feature/covers`) — LISTO
 
+> **2026-12-17:** C1 a C8 hechos. Ampliación en 7.8.1: **C9 LISTO** (ADR-050 Accepted; sustituye
+> la lectura del hueco Qlees de C3 y `coverIsbnFor` de C4); C10 a C13 **no listos** (ADR-051
+> Proposed). Las filas C3 y C4 de abajo se conservan como registro de lo hecho.
+
 **Estado: LISTO para el developer (2026-12-17).** Requisitos cumplidos:
 [ADR-046](adr/ADR-046-portadas-en-lista-y-ficha.md),
 [ADR-047](adr/ADR-047-libreria-de-imagenes-para-portadas.md) (Coil 3.6.3) y
@@ -2265,6 +2304,59 @@ dispositivo:
 | 6 | Modo avión con la lista abierta y nuevas filas | Relleno propio en las nuevas; las ya vistas siguen. Al volver la red, las que fallaron siguen con relleno hasta cerrar la app (conjunto de fallidos, ADR-048, punto 8) |
 | 7 | Tema claro y oscuro | Caja con fondo y borde visibles en los dos; relleno con contraste suficiente |
 | 8 | Contar a ojo, en esas búsquedas, cuántos resultados tienen portada real | El usuario decide si la cobertura le compensa (umbral suyo: al menos la mitad) |
+
+### 7.8.1 Ampliación del bloque `feature/covers`: ISBN de la obra (C9, **LISTO**) y portada local de la Rede (C10 a C13, **NO LISTOS**)
+
+**Estado (2026-12-17): C9 LISTO para el developer; C10 a C13 NO listos.**
+- **C9** depende solo de [ADR-050](adr/ADR-050-isbn-de-la-obra-para-la-portada.md), **Accepted**
+  el 2026-12-17 (palabras del usuario, transmitidas literalmente por la sesión principal:
+  "Acepto ADR-050, haz C9"). Arregla el fallo que vio el usuario (la ficha de
+  978-84-15628-07-1 sin portada) y **no depende** de ADR-051: se hace, revisa y prueba antes.
+  Contrato: `contracts.md`, 3d (vigente). Regla: `conventions.md`, "Portadas" (fila del origen
+  del ISBN de portada). No necesita ninguna decisión más.
+- **C10 a C13** dependen de [ADR-051](adr/ADR-051-portada-local-de-la-rede-por-biblionumber.md)
+  (**Proposed**, pendiente del usuario) y de C9. Si el usuario elige cambiar el diseño (ADR-051,
+  punto 10, opción B), también del diseño Approved del designer. **No se empiezan** hasta que
+  ADR-051 esté Accepted y esta sección lo diga.
+
+- **Rama:** la misma, `feature/covers` (C1 a C8 ya hechos, sin push). Recomendación del architect:
+  seguir en la misma rama como pasos C9 en adelante, porque el bloque aún no se ha fusionado y su
+  criterio de aceptación (la prueba del usuario en el dispositivo) cubre las dos cosas; una sola
+  PR. Alternativa: una rama apilada (`feature/covers-local`) solo para C10 a C13, si el usuario
+  quiere fusionar C1 a C9 sin la portada local.
+- **Orden:** C9 → (aceptación de ADR-051) → C10 → C11 → C12 → C13; un paso por tarea, cada uno
+  con el anterior aprobado por el reviewer. Antes de C13 nada cambia en pantalla respecto a C9.
+- **Done en cada paso** (CLAUDE.md): `./gradlew` compila, los tests unitarios pasan y
+  `./gradlew lint` no da errores ni avisos.
+- **HTML:** `detail-9788415628071.html` y `search-batman-caballero-maldito.html` ya están en
+  `data/src/test/resources` y añadidos al índice de git por el usuario, sin commit. El developer
+  los incluye **sin modificarlos** en el commit de C9 (los usan sus tests). No hace falta guardar
+  más páginas.
+- Contratos: C9, `contracts.md`, 3d (vigente); C10 a C13, `contracts.md`, 3d.1 (plan). UI de
+  C13: 5f.5 (plan). Reglas: `conventions.md`, "Portadas".
+
+| Paso | Ámbito | Contenido | Tests |
+|------|--------|-----------|-------|
+| C9. ISBN de la obra (ADR-050) — **LISTO** | Base común (`:data`; en `:domain`, solo dos comentarios) | `SearchResultDto.isbns: List<String>` (sin valor por defecto) con `coins["rft.isbn"].orEmpty()` en `parseSearchResults`; fuera `coverSlotIsbn` de `SearchResultDto` y `BookDetailDto`, su lectura en los dos parsers y `coverSlotValue()` (sin más usos); `BookDetailDto.isbns` y su parser, sin cambios. En `CoverRules.kt`, `firstIsbnCandidate` y `coverIsbnFrom(isbns, enabled)` en lugar de `coverIsbnFor` (que se retira); `normalizeCoverIsbn` sin cambios. `SearchResultDto.toModel()` y `BookDetailDto.toModel()` usan `coverIsbn = coverIsbnFrom(isbns)`; `toSearchResultDto()` copia `isbns`. Construcciones existentes de los DTO en tests: sin `coverSlotIsbn` y, en `SearchResultDto`, `isbns = emptyList()` salvo que el test necesite valor. En `:domain`, el KDoc de `coverIsbn` de `BookSummaryModel` y `BookDetailModel` pasa al texto de `contracts.md`, 3d (sin cambio de firma). Sin cambios en `:presentation` ni en `:app`; sin dependencias nuevas. El commit incluye `data/src/test/resources/detail-9788415628071.html` y `search-batman-caballero-maldito.html` **sin modificarlos** (`contracts.md`, 3d) | Las tablas de `contracts.md`, 3d ("Casos límite de `firstIsbnCandidate`" y "de `coverIsbn`"), con los HTML guardados: ficha `detail-9788415628071.html` → `isbns = ["978-84-15628-07-1"]` y `coverIsbn = "9788415628071"`; lista batman: fila 1567555 → `isbns = []` y `coverIsbn = null`; `84-609-2712-1` → `"9788460927129"`; `84-8431-474-X` → `"9788484314745"`; `84-8431-310-7 (v. 1)` → `"9788484313106"`; las 5 filas con COinS vacío → `null` y las otras 12, no nulo. Los tests de C3 y C4 que usaban el hueco pasan a esperar lo mismo desde el COinS (frank-miller, fila de `qlees-thumbnail6` → `"9788496874213"`; `local-thumbnail2` y `local-thumbnail5` → `null`; `detail-1803751.html` → `"9788432236372"`); `toSearchResultDto()` copia `isbns`; `firstIsbnCandidate` y `coverIsbnFrom` (primer válido, lista vacía, `enabled = false`). Los tests de `coverIsbnFor` se sustituyen por los de `coverIsbnFrom`. Sin red |
+| C10. Clave sellada (ADR-051) | Base común | `CoverImageKey` sellada (`Isbn`, `LocalRecord`); `localCoverId: String?` (sin valor por defecto) en `BookSummaryModel` y `BookDetailModel`, con `null` en las conversiones, `testFixtures` (`= null` por defecto) y demás construcciones; `redeLocalCoverUrl` y `REDE_LOCAL_COVER_PREFIX` en `data.cover`; `CoverImageKeyMapper` con las dos ramas; `CoverImage` construye `CoverImageKey.Isbn(...)`. Sin cambio visible: el interceptor aún rechaza el prefijo de la Rede | `redeLocalCoverUrl("1567555")` → `https://catalogo-rbgalicia.xunta.gal/cgi-bin/koha/opac-image.pl?thumbnail=1&biblionumber=1567555`; los existentes siguen pasando. El `Mapper`, sin test (como en C5) |
+| C11. Parser y datos de la portada local | Base común (`:data`) | `hasLocalCoverSlot` en los dos DTO (lista: `span[id^=local-thumbnail]` en `td.bibliocol`; ficha: `div#bookcover [id=local-thumbnail-preview]`); `toSearchResultDto()` lo copia; `LOCAL_COVERS_ENABLED` y `localCoverIdFor`; conversiones con `localCoverId` (3d.1, parte ADR-051). Ausente o raro nunca es `SourceException` | Batman: 1567555 → `hasLocalCoverSlot = true`, `localCoverId = "1567555"`; fila Qlees → `false`/`null`; frank-miller `local-thumbnail2` → su `biblionumber`; ficha `detail-9788415628071.html` → `hasLocalCoverSlot = true`, `coverIsbn` no nulo, `localCoverId = null`; `detail-1803751.html` → `false`; `localCoverIdFor` con ISBN, sin hueco, con no dígitos y con interruptor apagado → `null` |
+| C12. Cliente: prefijo, detección y caché de la Rede | Base común (`:data`) | `CoverResponseInterceptor` admite los dos prefijos y aplica a la Rede la regla de menos de `REDE_MIN_COVER_BYTES`; `LocalCoverCacheInterceptor` (interceptor **de red**) con `REDE_COVER_MAX_AGE_SECONDS`; `CoverImageModule` lo registra con `addNetworkInterceptor`. Nada más cambia en el cliente (ADR-051, punto 5) | Interceptor de aplicación: PNG de la Rede de 44.950 bytes pasa; GIF de 43 bytes → "sin portada" y URL en fallidos; 1.023 bytes → "sin portada"; 1.024 → pasa; `opac-search.pl` u otra ruta del OPAC → "sin portada" sin salir; los casos de C5 de CEGAL siguen igual. Interceptor de red: los de 3d.1 |
+| C13. UI de la portada local | Búsqueda y ficha | `localCoverId` en `BookSummaryUIModel` y `BookDetailUIModel` y sus mappers (construcciones existentes con `null`); `coverImageKeyFor` y la firma nueva de `CoverImage`; la fila y la cabecera pasan los dos campos (5f.5) | Mappers copian `localCoverId`; `coverImageKeyFor`: ISBN → `Isbn`; solo local → `LocalRecord`; los dos (no debería pasar) → `Isbn`; ninguno → `null` |
+
+**Lo que el developer no decide (se detiene y lo anota):** cualquier ruta del OPAC distinta de
+`opac-image.pl?thumbnail=1&biblionumber=`; `opac-checklocalresources.pl`; los valores de
+`REDE_MIN_COVER_BYTES` y `REDE_COVER_MAX_AGE_SECONDS`; dependencias de test nuevas (por ejemplo,
+`MockWebServer`); cambios en `CoverDefaults` o en el diseño.
+
+**Comprobaciones manuales añadidas a la prueba del usuario** (además de las 8 de 7.8):
+
+| # | Paso | Qué se hace | Qué se espera |
+|---|------|-------------|---------------|
+| 9 | C9 | Buscar "batman caballero maldito" y abrir "Batman: caballero maldito" | La ficha muestra la portada de CEGAL (con marca de agua) junto al título |
+| 10 | C9 (sin C13) | Misma búsqueda, mirar la fila de esa obra | Relleno propio (la lista no tiene su ISBN) |
+| 11 | C13 | Misma búsqueda, mirar las 5 filas sin ISBN | La de "Batman: caballero maldito" con la portada de la Rede (sin marca de agua, con franjas laterales); las demás, portada real o relleno propio, **nunca** una caja vacía ni una imagen genérica |
+| 12 | C13 | Comparar la nitidez de una portada de la Rede con una de CEGAL, en la lista y en la ficha | El usuario decide si es aceptable (si no, pregunta para el designer) |
+| 13 | C13 | Cerrar la app, volver a abrirla y repetir la búsqueda | Las portadas de la Rede aparecen igual (desde la caché, sin que se note diferencia) |
 
 ## 8. Registro del debate
 
@@ -2540,6 +2632,16 @@ dispositivo:
   architect: fundido solo si el esqueleto llegó a verse; esqueleto de la ficha con la misma
   regla de apilado; separación vertical de 16 dp al apilar; timeouts por defecto sin cambios
   (respuestas al designer en `docs/open-questions.md`, 2026-12-17).
+- 2026-12-17, fallo de portadas visto por el usuario en su dispositivo (ficha de
+  978-84-15628-07-1 sin portada) y petición de portada local por `biblionumber`. El architect
+  propone ADR-050 (ISBN de la obra, Proposed) y ADR-051 (portada local de la Rede, Proposed);
+  añade 5f.5 y 7.8.1 (C9 a C13, **no listos**). C9 no depende de ADR-051. Sin cambios en lo
+  vigente de 5f ni de 7.8.
+- 2026-12-17, ADR-050 Accepted ("Acepto ADR-050, haz C9", palabras del usuario transmitidas
+  literalmente por la sesión principal): C9 pasa a **LISTO**, con el contrato en
+  `contracts.md`, 3d (vigente) y el valor esperado de `84-8431-474-X` corregido a
+  `9788484314745` (el plan decía `9788484314749`, mal calculado). C10 a C13 siguen **no listos**
+  (ADR-051 Proposed).
 
 ## Fuentes
 

@@ -1,6 +1,6 @@
 # Contratos de dominio y de datos
 
-Derived from: [ADR-001](adr/ADR-001-fuente-de-datos-catalogo.md), [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-005](adr/ADR-005-cliente-http-y-parseo-html.md), [ADR-007](adr/ADR-007-politica-de-red.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-009](adr/ADR-009-anotaciones-inyeccion-en-domain.md), [ADR-010](adr/ADR-010-data-como-libreria-android.md), [ADR-011](adr/ADR-011-modelo-de-errores.md), [ADR-014](adr/ADR-014-paginacion-de-resultados.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md), [ADR-022](adr/ADR-022-modelos-de-ui-propios.md), [ADR-023](adr/ADR-023-timeouts-por-defecto.md), [ADR-028](adr/ADR-028-paquete-raiz-de-app.md), [ADR-030](adr/ADR-030-busqueda-con-un-unico-resultado.md); [ADR-032](adr/ADR-032-busqueda-por-palabra-clave.md); [ADR-033](adr/ADR-033-datos-de-favoritos-y-peticiones.md), [ADR-034](adr/ADR-034-persistencia-local-room-3.md), [ADR-035](adr/ADR-035-fuente-unica-de-verdad-de-favoritos.md), [ADR-037](adr/ADR-037-orden-manual-de-favoritos.md); secciones 3c y 4c: [ADR-041](adr/ADR-041-almacenamiento-de-tarjetas-de-socio.md) y [ADR-043](adr/ADR-043-preparar-y-mostrar-la-imagen.md); sección 3d (vigente desde el diseño Approved del 2026-12-17): [ADR-046](adr/ADR-046-portadas-en-lista-y-ficha.md), [ADR-047](adr/ADR-047-libreria-de-imagenes-para-portadas.md), [ADR-048](adr/ADR-048-politica-de-red-de-las-portadas.md) y [ADR-049](adr/ADR-049-artefacto-coil-en-app.md) (los cuatro Accepted)
+Derived from: [ADR-001](adr/ADR-001-fuente-de-datos-catalogo.md), [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-005](adr/ADR-005-cliente-http-y-parseo-html.md), [ADR-007](adr/ADR-007-politica-de-red.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-009](adr/ADR-009-anotaciones-inyeccion-en-domain.md), [ADR-010](adr/ADR-010-data-como-libreria-android.md), [ADR-011](adr/ADR-011-modelo-de-errores.md), [ADR-014](adr/ADR-014-paginacion-de-resultados.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md), [ADR-022](adr/ADR-022-modelos-de-ui-propios.md), [ADR-023](adr/ADR-023-timeouts-por-defecto.md), [ADR-028](adr/ADR-028-paquete-raiz-de-app.md), [ADR-030](adr/ADR-030-busqueda-con-un-unico-resultado.md); [ADR-032](adr/ADR-032-busqueda-por-palabra-clave.md); [ADR-033](adr/ADR-033-datos-de-favoritos-y-peticiones.md), [ADR-034](adr/ADR-034-persistencia-local-room-3.md), [ADR-035](adr/ADR-035-fuente-unica-de-verdad-de-favoritos.md), [ADR-037](adr/ADR-037-orden-manual-de-favoritos.md); secciones 3c y 4c: [ADR-041](adr/ADR-041-almacenamiento-de-tarjetas-de-socio.md) y [ADR-043](adr/ADR-043-preparar-y-mostrar-la-imagen.md); sección 3d (vigente desde el diseño Approved del 2026-12-17): [ADR-046](adr/ADR-046-portadas-en-lista-y-ficha.md), [ADR-047](adr/ADR-047-libreria-de-imagenes-para-portadas.md), [ADR-048](adr/ADR-048-politica-de-red-de-las-portadas.md), [ADR-049](adr/ADR-049-artefacto-coil-en-app.md) y [ADR-050](adr/ADR-050-isbn-de-la-obra-para-la-portada.md) (los cinco Accepted; ADR-050 sustituye el origen del ISBN de ADR-048, punto 7); sección 3d.1, plan no vigente: [ADR-051](adr/ADR-051-portada-local-de-la-rede-por-biblionumber.md) (Proposed)
 
 > **Estado: Vigente.** Aprobado por el usuario el 2026-12-06; `BookId` cambiado a
 > `data class` con aprobación del usuario el 2026-12-07; nombres de modelos y
@@ -20,7 +20,9 @@ Derived from: [ADR-001](adr/ADR-001-fuente-de-datos-catalogo.md), [ADR-003](adr/
 > **Portadas (sección 3d): Vigente (2026-12-17).** ADR-046, ADR-047 y ADR-048 Accepted y
 > diseño [portadas.md](../design/screens/portadas.md) Approved. Se implementa en los pasos C2
 > a C5 de `ui-models.md`, 7.8 (rama `feature/covers`); hasta que se fusione, las secciones 3 y
-> 4 describen el código de `main`.
+> 4 describen el código de `main`. ADR-050 (Accepted, 2026-12-17) cambia el origen del ISBN de
+> portada (ISBN de la obra en lugar del hueco Qlees); se implementa en el paso C9
+> (`ui-models.md`, 7.8.1). La sección 3d.1 (ADR-051, Proposed) es plan, no vigente.
 
 El Kotlin de este documento es especificación, no código de producción. Los nombres de
 paquete son relativos a `com.javiervav.librarycatalog`.
@@ -1079,22 +1081,27 @@ internal class DefaultMemberCardRepository @Inject constructor(
 > 3.6.3) y [ADR-048](adr/ADR-048-politica-de-red-de-las-portadas.md) (Accepted, opción A;
 > caché en disco de 20 MB). Diseño [portadas.md](../design/screens/portadas.md) Approved el
 > 2026-12-17. La parte de `:presentation` está en `ui-models.md`, 5f.
+>
+> **2026-12-17, ADR-050 (Accepted, opción A; "Acepto ADR-050, haz C9"):** el origen del ISBN de
+> portada es el **ISBN de la obra**, no el hueco Qlees. Sustituye lo que C3 y C4 implementaron
+> con el hueco (`coverSlotIsbn`, `coverIsbnFor`, `coverSlotValue`); se implementa en el paso C9
+> (`ui-models.md`, 7.8.1). Ningún contrato público cambia de firma.
 
 ### Cambios en los modelos de dominio
 ```kotlin
 data class BookSummaryModel(
     // ...existing fields unchanged...
     /**
-     * Valid ISBN-13 (13 digits, ISBN-10 converted with recomputed check digit) taken from the
-     * result's cover slot (qlees-thumbnail), or null: no slot, invalid ISBN or covers disabled.
-     * Source-neutral: the image URL is built only in :data (ADR-048, point 7).
+     * Valid ISBN-13 (13 digits, ISBN-10 converted with recomputed check digit): the first valid
+     * ISBN among the result's COinS rft.isbn values, or null: none valid or covers disabled.
+     * Source-neutral: the image URL is built only in :data (ADR-048, point 7; origin, ADR-050).
      */
     val coverIsbn: String?,
 )
 
 data class BookDetailModel(
-    // ...existing fields unchanged (isbns keeps the COinS values as today)...
-    /** Same rule, from the slot inside div#bookcover. Independent of [isbns]. */
+    // ...existing fields unchanged (isbns: COinS rft.isbn, or the visible ISBN if the COinS has none)...
+    /** Same rule as in [BookSummaryModel], applied to [isbns] (ADR-050). */
     val coverIsbn: String?,
 )
 
@@ -1103,6 +1110,9 @@ data class BookDetailModel(
 data class CoverImageKey(val isbn13: String)
 ```
 
+- Los dos comentarios de `coverIsbn` de arriba son los únicos cambios de ADR-050 en `:domain`
+  (texto del KDoc; la firma no cambia). Los actuales del código citan el hueco ("cover slot") y C9
+  los sustituye por estos.
 - Sin error de dominio nuevo: una portada que falla no es un `CatalogError` (ADR-048,
   punto 8). Sin caso de uso nuevo con la opción A de ADR-047.
 - `FavoriteModel` no cambia (portadas en Favoritos fuera de alcance).
@@ -1113,25 +1123,41 @@ data class CoverImageKey(val isbn13: String)
 ```kotlin
 internal data class SearchResultDto(
     // ...existing fields unchanged...
-    /** Raw `class` attribute of span[id^=qlees-thumbnail] inside the row, or null. */
-    val coverSlotIsbn: String?,
+    /**
+     * Raw `rft.isbn` values of the row's COinS, in order, as parseCoins gives them (URL-decoded,
+     * trimmed, non-blank). Empty if none. No default value (ADR-050).
+     */
+    val isbns: List<String>,
+    // coverSlotIsbn: REMOVED (ADR-050)
 )
 
 internal data class BookDetailDto(
-    // ...existing fields unchanged...
-    /** Raw `class` of the qlees-thumbnail span inside div#bookcover, or null. */
-    val coverSlotIsbn: String?,
+    // ...existing fields unchanged; isbns stays as today: COinS rft.isbn, or the visible ISBN
+    // (trailing '.' and spaces removed) if the COinS has none...
+    // coverSlotIsbn: REMOVED (ADR-050)
 )
 
-// data.model, internal and pure (ADR-048, points 7 and 9) — file CoverRules.kt
-/** Returns the valid ISBN-13, or null if [raw] is not a valid ISBN-10/ISBN-13. */
+// data.model, internal and pure (ADR-048, points 7 and 9; ADR-050) — file CoverRules.kt
+/** Returns the valid ISBN-13, or null if [raw] is not a valid ISBN-10/ISBN-13. Unchanged. */
 internal fun normalizeCoverIsbn(raw: String?): String?
+
+/**
+ * Leading ISBN-like run of [raw] after trimming: characters '0'..'9', '-', 'X' or 'x', up to the
+ * first other character. "84-8431-310-7 (v. 1)" -> "84-8431-310-7";
+ * "978-84-15628-07-1." -> "978-84-15628-07-1"; "(v. 1) 84-..." -> null (nothing at the start).
+ * Null if the run is empty. No validation here.
+ */
+internal fun firstIsbnCandidate(raw: String): String?
 
 /** The single cover switch (exit plan, ADR-048 point 9). false = no cover ISBN anywhere. */
 internal const val COVERS_ENABLED: Boolean = true
 
-/** What the conversions store in coverIsbn: normalizeCoverIsbn(slot) if enabled, else null. */
-internal fun coverIsbnFor(slot: String?, enabled: Boolean = COVERS_ENABLED): String?
+/**
+ * What the conversions store in coverIsbn: if [enabled], the first value of [isbns] whose
+ * firstIsbnCandidate passes normalizeCoverIsbn (in list order); else, or if none, null.
+ */
+internal fun coverIsbnFrom(isbns: List<String>, enabled: Boolean = COVERS_ENABLED): String?
+// coverIsbnFor(slot, enabled): REMOVED (replaced by coverIsbnFrom, ADR-050)
 
 // data.cover, internal and pure
 /** https://static.cegal.es/imagenes/marcadas/{p7}/{k12}.gif from a valid ISBN-13. */
@@ -1228,15 +1254,21 @@ logs con datos del usuario (no hay logs de red).
   probar la rama del hash; `provideCoverImageLoader` lo construye solo con `failed`), y
   `FailedCoverUrls` lleva `@Singleton`.
 
-- **Parser (hoy no lo hace, verificado 2026-12-17):** `parseSearchResults` lee, dentro de
-  cada `td.bibliocol`, el atributo `class` de `span[id^=qlees-thumbnail]`; un hueco
-  `local-thumbnail` o ninguno da `null`. `parseBookDetail` lee el de
-  `div#bookcover span[id^=qlees-thumbnail]`. Un hueco ausente o raro **nunca** es
-  `SourceException`: es un dato menor (como el año o el total).
+- **Parser (ADR-050; sustituye a la lectura del hueco de C3):** `parseSearchResults` guarda
+  `coins["rft.isbn"].orEmpty()` (el mapa que ya da `parseCoins` para autores y año) en
+  `SearchResultDto.isbns`, y deja de leer `span[id^=qlees-thumbnail]`. `parseBookDetail` no
+  cambia su `isbns` y deja de leer `div#bookcover span[id^=qlees-thumbnail]`. `coverSlotValue()`
+  se retira (sus dos únicos usos son esos; verificado en el código el 2026-12-17). Un COinS
+  ausente, vacío o raro **nunca** es `SourceException`: da `isbns` vacía (dato menor, como el
+  año o el total). El hueco Qlees no se lee en ningún sitio.
 - **Conversiones:** `SearchResultDto.toModel()` y `BookDetailDto.toModel()` rellenan
-  `coverIsbn = coverIsbnFor(coverSlotIsbn)`: el ISBN normalizado si `COVERS_ENABLED`, y
-  `null` si no (ADR-048, punto 9). `BookDetailDto.toSearchResultDto()` (ADR-030) copia también
-  `coverSlotIsbn`.
+  `coverIsbn = coverIsbnFrom(isbns)`: el primer ISBN válido normalizado si `COVERS_ENABLED`, y
+  `null` si no (ADR-048, punto 9). `BookDetailDto.toSearchResultDto()` (ADR-030) copia
+  `isbns = isbns` (así la búsqueda con un único resultado da en la lista el mismo `coverIsbn` que
+  la ficha). `BookDetailModel.isbns` sigue siendo `BookDetailDto.isbns` sin cambios: lo que se
+  muestra en la ficha no cambia.
+- **Construcciones existentes de los DTO** (tests, datos de prueba): se quita `coverSlotIsbn`;
+  las de `SearchResultDto` pasan `isbns = emptyList()` salvo que el test necesite un valor.
 - **Cargador:** `ImageLoader` de Coil creado en `:data` con el `OkHttpClient` de imágenes
   (ADR-047, A; ADR-048, puntos 1 a 6 y 8) y un `Mapper` `CoverImageKey` → `cegalCoverUrl`
   (detalle en "Cliente de imágenes", arriba).
@@ -1245,11 +1277,40 @@ logs con datos del usuario (no hay logs de red).
   (ISSN) → `null`; vacío, con letras o de otra longitud → `null`; `979…` válido → se acepta
   (ejemplo sintético: `"9791034301232"` → igual; `"9791034301233"` → `null`; cálculo del
   architect); `" 9788496874213 "` (espacios) → `"9788496874213"`; `"978849687421X"` → `null`.
-- **Tests:** `normalizeCoverIsbn`, `coverIsbnFor` (activado y desactivado) y `cegalCoverUrl`
-  (tabla anterior; URL del ejemplo del usuario: `…/9788496/978849687421.gif`); parser con
-  `search-keyword-frank-miller.html` (huecos Qlees y locales) y `detail-1803751.html`
-  (`9788432236372`); `CoverResponseInterceptor` y `FailedCoverUrls` con los casos de
-  `ui-models.md`, 7.8, paso C5 (cadena de OkHttp sin red). Sin red real en ningún test.
+  (Tabla de `normalizeCoverIsbn`, sin cambios con ADR-050.)
+- **Casos límite de `firstIsbnCandidate`** (ADR-050): `"84-8431-310-7 (v. 1)"` →
+  `"84-8431-310-7"`; `"978-84-96874-21-3 (v.1)"` → `"978-84-96874-21-3"`; `"84-9814-218-0 (v.2)"`
+  → `"84-9814-218-0"`; `"84-8431-474-X"` → igual; `"84-8431-474-x"` → igual (la `x` minúscula la
+  acepta `normalizeCoverIsbn`, que pasa a mayúsculas); `" 9788496874213 "` → `"9788496874213"`;
+  `"978-84-15628-07-1."` → `"978-84-15628-07-1"`; `"(v. 1)"`, `"(v. 1) 84-8431-310-7"`, `""` y
+  `"   "` → `null`.
+- **Casos límite de `coverIsbn`** (ADR-050; con los HTML reales de `data/src/test/resources`;
+  cálculos del architect, comprobados a mano el 2026-12-17: dígito de control del ISBN-10
+  divisible entre 11 y el del ISBN-13 recalculado):
+
+| Entrada | `coverIsbn` |
+|---------|-------------|
+| Ficha `detail-9788415628071.html` (`biblionumber=1567555`; COinS `rft.isbn` vacío; ISBN visible `978-84-15628-07-1.` → `isbns = ["978-84-15628-07-1"]`) | `"9788415628071"` (con el hueco daba `null`: era el fallo) |
+| Ficha `detail-1803751.html` (COinS `978-84-322-3637-2`) | `"9788432236372"` (igual que con el hueco) |
+| Lista `search-batman-caballero-maldito.html`, fila `biblionumber=1567555` (COinS `rft.isbn` vacío → `isbns = []`; hueco local) | `null` |
+| Misma lista, fila con COinS `84-609-2712-1` | `"9788460927129"` |
+| Misma lista, fila con COinS `84-8431-474-X` | `"9788484314745"` |
+| Misma lista, fila con COinS `84-8431-310-7+(v.+1)` (decodificado por `parseCoins`: `84-8431-310-7 (v. 1)`) | `"9788484313106"` |
+| Misma lista, las 5 filas con COinS `rft.isbn` vacío | `null` (las otras 12 filas, no nulo) |
+| `search-keyword-frank-miller.html`, fila de `qlees-thumbnail6` (COinS `978-84-96874-21-3+(v.1)`) | `"9788496874213"` (igual que con el hueco) |
+| Misma lista, fila de `local-thumbnail2` (COinS `84-8914-219-9`, control erróneo) y de `local-thumbnail5` (`1130-9091`, ISSN) | `null` |
+| `isbns = ["1130-9091", "84-8431-151-1"]` (sintético) | `"9788484311515"` (el primero válido) |
+| `isbns = []`, `[""]`, `["(v. 1)"]` | `null` |
+| Cualquiera de las anteriores con `enabled = false` | `null` |
+
+- **Tests:** `normalizeCoverIsbn` y `cegalCoverUrl` (tabla anterior; URL del ejemplo del
+  usuario: `…/9788496/978849687421.gif`); `firstIsbnCandidate` y `coverIsbnFrom` (primer
+  válido, lista vacía, `enabled = false`) con las dos tablas de ADR-050; parser con
+  `search-batman-caballero-maldito.html`, `search-keyword-frank-miller.html`,
+  `detail-9788415628071.html` y `detail-1803751.html` (`isbns` de la lista y valores de la tabla
+  tras la conversión); `toSearchResultDto()` copia `isbns`; `CoverResponseInterceptor` y
+  `FailedCoverUrls` con los casos de `ui-models.md`, 7.8, paso C5 (cadena de OkHttp sin red).
+  Sin red real en ningún test.
 - **Fuentes de 3d (consultadas el 2026-12-17):** OkHttp `OkHttpClient.kt` (`parent-5.3.0`):
   `callTimeout` 0 ("imposes no timeout"), conexión, lectura y escritura de 10 s; Coil 3.6.3
   `coil-network-okhttp/.../internal/calls.kt`: `Call.await()` usa `enqueue` y
@@ -1260,6 +1321,98 @@ logs con datos del usuario (no hay logs de red).
   ejemplo oficial; la URL "will be handled later in the pipeline". No verificado en el código
   de 3.6.3 ni en dispositivo (se ve en C7: si las portadas no cargan por esto, el developer se
   detiene y lo anota).
+
+### 3d.1 Cambios propuestos (ADR-051, **Proposed: NO implementar**) — 2026-12-17
+
+> Plan, **no vigente**. Lo de arriba (3d, con ADR-050 ya integrado) es el contrato vigente;
+> lo de esta sección solo se implementa si el usuario acepta ADR-051 (pasos C10 a C13 de
+> `ui-models.md`, 7.8.1, después de C9).
+>
+> **2026-12-17:** la antigua "Parte ADR-050" de esta sección pasó a 3d al aceptarse ADR-050
+> ("Acepto ADR-050, haz C9"); el caso `84-8431-474-X` se corrigió allí a `9788484314745` (el
+> plan decía `9788484314749`, mal calculado).
+
+#### Parte ADR-051: portada local de la Rede por `biblionumber`
+```kotlin
+// domain.model, public — replaces data class CoverImageKey(val isbn13: String)
+sealed interface CoverImageKey {
+    data class Isbn(val isbn13: String) : CoverImageKey
+    /** The catalogue's own (local) cover of a record; [biblionumber] = BookId.value, digits only. */
+    data class LocalRecord(val biblionumber: String) : CoverImageKey
+}
+
+data class BookSummaryModel(
+    // ...existing fields unchanged, coverIsbn included...
+    /** Biblionumber whose local catalogue cover is shown, or null. Non-null only if coverIsbn is null. */
+    val localCoverId: String?,
+)
+
+data class BookDetailModel(
+    // ...existing fields unchanged, coverIsbn included...
+    val localCoverId: String?,   // same rule
+)
+
+// :data, internal
+internal data class SearchResultDto(/* ... */ val hasLocalCoverSlot: Boolean)  // span[id^=local-thumbnail] in td.bibliocol
+internal data class BookDetailDto(/* ... */ val hasLocalCoverSlot: Boolean)    // div#bookcover [id=local-thumbnail-preview] (span or div)
+
+// data.model, CoverRules.kt — pure
+/** Switch for the Rede's local covers only (exit plan, ADR-051 point 9). COVERS_ENABLED still turns off everything. */
+internal const val LOCAL_COVERS_ENABLED: Boolean = true
+
+/**
+ * biblionumber if coverIsbn is null, the page has a local slot, biblionumber is digits only and both
+ * switches are on; else null.
+ */
+internal fun localCoverIdFor(
+    coverIsbn: String?,
+    hasLocalCoverSlot: Boolean,
+    biblionumber: String,
+    enabled: Boolean = COVERS_ENABLED && LOCAL_COVERS_ENABLED,
+): String?
+
+// data.cover — pure
+internal const val REDE_LOCAL_COVER_PREFIX: String =
+    "https://catalogo-rbgalicia.xunta.gal/cgi-bin/koha/opac-image.pl?thumbnail=1&biblionumber="
+internal fun redeLocalCoverUrl(biblionumber: String): String = REDE_LOCAL_COVER_PREFIX + biblionumber
+internal const val REDE_MIN_COVER_BYTES: Int = 1_024          // smaller = "no local cover" (Koha NoImage is 43 bytes)
+internal const val REDE_COVER_MAX_AGE_SECONDS: Long = 2_592_000 // 30 days (ADR-051, point 7)
+
+// data.cover — Mapper (one for both variants; Coil applies it to subtypes)
+internal class CoverImageKeyMapper : Mapper<CoverImageKey, String> {
+    override fun map(data: CoverImageKey, options: Options): String = when (data) {
+        is CoverImageKey.Isbn -> cegalCoverUrl(data.isbn13)
+        is CoverImageKey.LocalRecord -> redeLocalCoverUrl(data.biblionumber)
+    }
+}
+
+// data.cover — NETWORK interceptor of the image client (only network responses, so the cache stores
+// the rewritten headers). For URLs starting with REDE_LOCAL_COVER_PREFIX and 200 image/* responses:
+// removes Expires and Pragma, sets Cache-Control: max-age=REDE_COVER_MAX_AGE_SECONDS. Anything else intact.
+internal class LocalCoverCacheInterceptor : Interceptor
+```
+- **`CoverResponseInterceptor`** (cambios): paso 1, se admiten **dos** prefijos
+  (`CEGAL_COVER_PREFIX` y `REDE_LOCAL_COVER_PREFIX`); el resto, "sin portada" sin salir. Paso 4,
+  reglas comunes (200, `image/*`, como mucho 1 MB) y, por fuente: CEGAL, su relleno (tamaño y
+  md5, sin cambios); Rede, cuerpo de menos de `REDE_MIN_COVER_BYTES`. Sigue siendo interceptor
+  de aplicación (filtra también lo servido desde la caché).
+- **`provideCoverImageLoader`:** añade `addNetworkInterceptor(LocalCoverCacheInterceptor())`;
+  todo lo demás igual (mismo cliente, misma caché de 20 MB, mismo `Dispatcher`).
+- **Conversiones:** `toModel()` de los dos DTO: `coverIsbn` como en 3d (ADR-050, vigente) y
+  `localCoverId = localCoverIdFor(coverIsbn, hasLocalCoverSlot, biblionumber)`.
+  `toSearchResultDto()` copia `hasLocalCoverSlot`. Datos de prueba de `testFixtures`:
+  `localCoverId: String? = null`.
+- **Casos límite:** lista batman, `1567555` → `coverIsbn = null`, `localCoverId = "1567555"`;
+  fila con COinS válido → `localCoverId = null` aunque hubiera hueco local (sintético);
+  frank-miller `local-thumbnail2` (COinS inválido, hueco local) → `localCoverId` = su
+  `biblionumber`; ficha `detail-9788415628071.html` → `coverIsbn = "9788415628071"`,
+  `localCoverId = null` (ISBN primero, ADR-051 punto 1); `biblionumber` con algo que no sea
+  dígito → `null`; cualquier interruptor apagado → `null`.
+- **Tests del interceptor de red** (cadena simulada sin red, como en C5): respuesta 200
+  `image/png` de la Rede con `Expires` → sale con `Cache-Control: max-age=2592000` y sin
+  `Expires` ni `Pragma`; la de CEGAL y una 404 de la Rede, intactas. No se prueba la caché de
+  extremo a extremo (haría falta `MockWebServer`, fuera de ADR-012); el orden de la cadena de
+  OkHttp que lo hace funcionar está verificado en su código (ADR-051, hechos).
 
 ## 5. Casos límite
 
