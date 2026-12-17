@@ -11,11 +11,29 @@ biblioteca, idioma, accesibilidad, condiciones de uso del servicio y mantenimien
 ## Alcance de la v1
 Incluido:
 - Búsqueda por palabras clave (título, autor, ISBN u otros datos), sin selector de campo.
-- Lista de resultados: título, autor, año y disponibilidad en la Biblioteca González
-  Garcés. Número total de resultados cuando el catálogo lo proporcione.
-- Detalle: título, autor, año, editorial, ISBN, resumen y disponibilidad en la
+- Lista de resultados: portada, título, autor, año y disponibilidad en la Biblioteca
+  González Garcés. Número total de resultados cuando el catálogo lo proporcione.
+- Detalle: portada, título, autor, año, editorial, ISBN, resumen y disponibilidad en la
   Biblioteca González Garcés. Para cada ejemplar de esa biblioteca: estado (disponible,
   prestado hasta una fecha u otro motivo), signatura y sala.
+- Portadas (ADR-046 a ADR-048):
+  - Se muestra la portada de cada obra en la lista de resultados y en el detalle. Se
+    obtiene por el ISBN del libro desde un servicio externo (static.cegal.es), no desde el
+    catálogo. La imagen incluye la marca de agua del servicio y se muestra entera, sin
+    recortarla ni taparla.
+  - Si el libro no tiene ISBN válido, el servicio no tiene su portada o la petición falla,
+    se muestra una imagen de relleno propia de la app, sin mensaje de error. Algunos ISBN mal
+    catalogados pueden mostrar la portada de otro libro: se acepta como limitación conocida.
+  - Las portadas solo se piden para lo que está en pantalla y a petición del usuario
+    (nunca en segundo plano). Se guardan en una caché de imágenes en el dispositivo, de 20 MB
+    como máximo, que la app y el sistema pueden vaciar sin perder favoritos ni tarjetas.
+  - Privacidad: cada portada que se pide envía al servicio externo la IP del dispositivo y
+    el ISBN del libro, es decir, qué libros mira el usuario. El catálogo de la Rede no
+    participa en esas peticiones.
+  - No hay permiso de la entidad que opera el servicio (CEGAL). Por eso la función es solo
+    para uso personal o, como mucho, con una persona más, sin publicar la app en ninguna
+    tienda, y se retira o se sustituye si el servicio cierra, bloquea o cambia la ruta. Si el
+    alcance pasa a público general, hace falta su permiso o quitar las portadas.
 - Favoritos:
   - Se añade o quita un libro desde su ficha. También se quita desde la pestaña Favoritos.
     En la lista de resultados no hay icono de favorito.
@@ -44,9 +62,10 @@ Incluido:
   a ningún servidor.
 - Estados de carga, vacío (sin resultados) y error (sin conexión o fallo del servicio).
 
-Excluido de la v1: historial de búsquedas, caché de búsquedas y fichas, uso sin conexión
-(salvo ver los datos guardados de los favoritos y las tarjetas de socio), selección de biblioteca, selector de
-campo de búsqueda (título, autor, ISBN).
+Excluido de la v1: historial de búsquedas, caché de búsquedas y fichas (la caché de
+portadas sí existe), uso sin conexión (salvo ver los datos guardados de los favoritos y las
+tarjetas de socio), selección de biblioteca, selector de campo de búsqueda (título, autor,
+ISBN).
 
 ## Restricciones
 - Funciona en línea. Sin conexión, muestra un error claro y permite reintentar; solo los
@@ -69,6 +88,9 @@ campo de búsqueda (título, autor, ISBN).
 
 ## Riesgos
 - La disponibilidad depende del HTML de la fuente; puede ser frágil si cambia la plantilla.
+- Las portadas dependen de un servicio externo sin permiso ni garantías (ruta no documentada,
+  condiciones de uso que piden consentimiento para reproducir las imágenes). Puede dejar de
+  funcionar sin aviso; la app seguiría funcionando con la imagen de relleno.
 
 ## Preguntas abiertas (resueltas por el architect)
 - Identificador de la Biblioteca González Garcés: `branch:BC`, verificado en la faceta de biblioteca del OPAC (ver docs/architecture/koha-opac.md). Resuelta 2026-12-04.

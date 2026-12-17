@@ -18,6 +18,11 @@ grande (fallback no necesario: "Buscar en el catálogo"). Paleta azul profundo y
 blanco.
 Mockup: [busqueda-y-resultados.html](../mockups/busqueda-y-resultados.html)
 
+Portadas (Approved, 2026-12-17): cambian el punto 3 de "Contenido" (portada a la izquierda de
+la tarjeta), el estado 2 (esqueletos con hueco de portada) y la accesibilidad (portada
+decorativa). Palabras del usuario: "Recomendadas las tres, apruebo el diseño". Detalle en
+[portadas.md](portadas.md) y mockup [portadas-lista.html](../mockups/portadas-lista.html).
+
 ## Propósito
 Buscar un libro por palabras clave (título, autor, ISBN u otros datos; sin selector de
 campo) en los fondos de la Biblioteca González Garcés y elegir un
@@ -43,10 +48,15 @@ De arriba abajo:
 2. **Total de resultados** (solo si se conoce): "124 resultados" o "1 resultado". Texto
    pequeño en color secundario, sobre la lista. Si el total falta, la línea no aparece.
 3. **Lista de resultados** (tarjetas tonales, 16 dp de esquina), cada una con:
+   - **Portada** a la izquierda: caja fija de 72 × 96 dp (3:4), alineada arriba con el título,
+     con 12 dp hasta el texto. La imagen se encaja entera; sin portada se muestra siempre el
+     relleno propio (libro abierto), también sin ISBN. Altura mínima de la tarjeta:
+     128 dp. Detalle en [portadas.md](portadas.md).
    - Título (máximo 2 líneas, con elipsis).
    - Autor y año en una línea: "Autor · 2019".
    - Disponibilidad en la Biblioteca González Garcés: "Disponible" o "No disponible", con
-     icono.
+     icono. Queda a la izquierda de la esquina inferior derecha de la portada: nada se
+     superpone a la imagen.
 4. **Pie de lista** (solo con scroll infinito): indicador de carga o error con reintento.
 5. **Barra de navegación inferior** (Búsqueda activa, Favoritos): esta pantalla es la
    pestaña Búsqueda. Ver screens/favoritos.md, sección 1. Las tarjetas **no llevan icono de
@@ -67,7 +77,7 @@ De arriba abajo:
 | # | Estado | Qué ve la persona usuaria |
 |---|--------|---------------------------|
 | 1 | Inicial | Barra vacía y botón de buscar desactivado. Centrado: icono, "Buscar un libro" y "Búsqueda por título, autor o ISBN en los fondos de la Biblioteca González Garcés." |
-| 2 | Cargando (primera búsqueda) | Esqueleto: 5 tarjetas fantasma con la forma de un resultado (barras para título, autor y disponibilidad) y un brillo suave animado. Se mantiene, sin cambios, hasta que llega la respuesta o el error. Sin texto visible; los lectores de pantalla oyen "Buscando…". Los controles de la barra siguen activos: lanzar otra búsqueda cancela la que está en curso. |
+| 2 | Cargando (primera búsqueda) | Esqueleto: 5 tarjetas fantasma con la forma de un resultado (bloque de 72 × 96 dp para la portada y barras para título, autor y disponibilidad) y un brillo suave animado. Se mantiene, sin cambios, hasta que llega la respuesta o el error. Sin texto visible; los lectores de pantalla oyen "Buscando…". Los controles de la barra siguen activos: lanzar otra búsqueda cancela la que está en curso. |
 | 3 | (Retirado) | Antes: espera larga con aviso y "Cancelar". Eliminado el 2026-12-07 (open-questions.md, entradas 22-23). Se conserva el número para no alterar las referencias. |
 | 4 | Resultados | Total (si existe) y lista de tarjetas. |
 | 5 | Resultados sin total | Igual que 4, sin la línea del total ni hueco. |
@@ -145,10 +155,15 @@ Notas:
   animaciones" activado, el esqueleto no brilla. Los errores se anuncian con prioridad
   alta (`alert`).
 - La disponibilidad nunca depende solo del color: icono + texto.
+- **La portada es decorativa:** sin descripción y fuera del orden de foco; la tarjeta se lee
+  igual que sin ella y no se anuncia que la portada cargue, falle o falte. Tocar la portada
+  es tocar la tarjeta.
 - Áreas táctiles de 48 dp como mínimo: botones de la barra, tarjetas y
   "Reintentar".
 - Con fuente al 200 %: los textos pasan a más líneas y nada se corta, salvo el título de la
-  tarjeta, que se limita a 2 líneas con elipsis también con fuente grande. El título
+  tarjeta, que se limita a 2 líneas con elipsis también con fuente grande. La caja de la
+  portada no escala con la fuente; a 200 % el texto, de unos 212 dp, queda muy estrecho (a
+  confirmar en la prueba del usuario). El título
   completo está en la ficha y TalkBack lo lee entero. (Aclaración del 2026-12-10, no un
   cambio de comportamiento: el código ya lo hace. Palabras del usuario: "A, y sigue con F8
   mientras tanto".)

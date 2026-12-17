@@ -15,6 +15,9 @@ el teclado. No quiero que haga eso, porque si quiero abrir la app e ir a favorit
 que cerrar primero el teclado y es un paso innecesario. Quiero que los cambios se hagan
 directamente en main."
 
+Cambio del 2026-12-17 (portadas en la lista y en la ficha; principios 2, 4 y 7 y "Sensación
+de uso"); palabras del usuario: "Recomendadas las tres, apruebo el diseño".
+
 ## Principios
 
 1. **Llegar rápido al libro.** El campo de búsqueda es lo primero y lo más visible. Buscar
@@ -35,7 +38,8 @@ directamente en main."
 6. **Moderna y tranquila.** Superficies suaves, formas redondeadas y mucho espacio, sin
    adornos. El contenido del catálogo es el protagonista.
 7. **Datos incompletos sin ruido.** Si falta un dato menor (autor, año, editorial), no se
-   muestra un hueco ni un "no disponible": simplemente no aparece.
+   muestra un hueco ni un "no disponible": simplemente no aparece. **Excepción (portada,
+   2026-12-17):** el hueco de la portada siempre está, con un relleno propio si falta.
 
 ## Tono
 
@@ -105,3 +109,21 @@ tras la prueba del usuario (visual-criteria.md, sección 5).
   háptico) y se puede arrastrar arriba o abajo; el orden se guarda al soltar y se conserva
   al cerrar la app, y los favoritos nuevos entran arriba. Sin asas, sin modo de edición y
   sin deshacer.
+
+## Portadas (Approved 2026-12-17)
+
+**Aprobado el 2026-12-17**; palabras del usuario: "Recomendadas las tres, apruebo el diseño".
+Detalle en [screens/portadas.md](screens/portadas.md). Efecto en los principios:
+
+- **Principio 7 ("Datos incompletos sin ruido"), excepción para la portada:** sin portada (o
+  sin ISBN) se muestra siempre un relleno tranquilo del mismo tamaño en lugar de omitir el
+  hueco, para que las filas queden alineadas y la lista no salte.
+- **Principio 4 ("Honestidad con la espera"):** una portada que tarda se ve como un esqueleto
+  dentro de su hueco, mientras el texto de la fila ya está completo; si falla, pasa al relleno
+  sin mensaje de error, sin reintento y sin culpar a nadie (principio 5).
+- **Principio 2 ("Lo importante, a la vista"):** la portada es decorativa; título y
+  disponibilidad siguen siendo lo importante en la lista y el ejemplar en la ficha.
+- **Sensación de uso:** las portadas se piden solo para lo que se ve y nunca bloquean la fila;
+  abrir una ficha no repite una portada ya vista. Tocar la portada es tocar la fila; en la
+  ficha no se amplía.
+- Sin cambios en la navegación ni en el tono; sin textos nuevos.

@@ -88,9 +88,9 @@ calculado su contraste, ver abajo).
 | surfaceTint | #0061A4 | #9FCAFF | Igual que primary |
 | surfaceDim | #D6DBE2 | #111418 | Sin uso previsto |
 | surfaceBright | #FFFFFF | #36393F | Sin uso previsto |
-| surfaceContainerLowest | #FFFFFF | #0C0F13 | Sin uso previsto |
+| surfaceContainerLowest | #FFFFFF | #0C0F13 | Fondo de la caja de portada (2026-12-17) |
 | surfaceContainerLow | #F4F7FB | #181B1F | Sin uso previsto |
-| surfaceContainerHighest | #DDE2E9 | #32353B | Sin uso previsto |
+| surfaceContainerHighest | #DDE2E9 | #32353B | Fondo del relleno propio de la portada (2026-12-17) |
 
 Notas:
 - surfaceContainer y surfaceContainerHigh siguen siendo los de la tabla aprobada; los
@@ -216,7 +216,9 @@ claro (4,66); surfaceDim no se usa en las pantallas aprobadas.
 - Esquinas muy redondeadas (aspecto moderno): campo de búsqueda en forma de píldora
   (totalmente redondeado); tarjetas y contenedores de 16 dp; botones y chips de 12 dp
   o totalmente redondeados según componente M3.
-- Sin bordes salvo `outline` donde sea necesario para distinguir un campo.
+- Sin bordes salvo `outline` donde sea necesario para distinguir un campo. Excepción
+  (portadas, 2026-12-17): la caja de la portada lleva esquina de 4 dp y borde decorativo de
+  1 dp `outlineVariant`.
 - Superficies tonales en lugar de sombras.
 
 ## 4. Espaciado
@@ -224,6 +226,8 @@ claro (4,66); surfaceDim no se usa en las pantallas aprobadas.
 - Cuadrícula de 8 dp (4 dp para ajustes finos).
 - Margen lateral de pantalla: 16 dp en móvil.
 - Separación entre resultados: 8 dp; relleno interior de tarjeta: 16 dp.
+- Portada (2026-12-17): caja de 72 × 96 dp en la lista (12 dp hasta el texto) y de 90 × 120 dp
+  en la ficha (16 dp hasta el texto).
 - Áreas táctiles de al menos 48 × 48 dp.
 
 ## 5. Componentes Material 3 previstos
@@ -231,7 +235,8 @@ claro (4,66); surfaceDim no se usa en las pantallas aprobadas.
 - Barra de búsqueda (SearchBar / campo de texto con forma de píldora).
 - Top app bar pequeña en la ficha, con atrás y el título al desplazar (el título del libro
   puede ser largo y va en el cuerpo, no en una barra grande).
-- Tarjetas tonales para resultados y para cada ejemplar.
+- Tarjetas tonales para resultados y para cada ejemplar. La de resultado lleva la portada a la
+  izquierda (2026-12-17; ver la sección 9).
 - Esqueletos de carga (primera búsqueda y ficha): bloques de esquina redondeada en un tono
   ligeramente más oscuro que la tarjeta (claro #D6DCE6, oscuro #2C323A, provisionales), con
   brillo suave (#E3E8EF / #383F48). Reproducen la forma real de tarjetas y cabecera.
@@ -360,6 +365,10 @@ sobre #0061A4 daría 2,66). Pendiente para el developer en docs/open-questions.m
 - Esqueletos: brillo de unos 1,4 s en bucle, sin parada, hasta que llega la respuesta o el
   error. Los esqueletos se ocultan a los lectores de pantalla y se anuncia el estado de
   carga en su lugar.
+- Portadas (2026-12-17): fundido de 150 ms del esqueleto a la imagen o al relleno; sin fundido
+  si la imagen ya está en la caché de memoria y con "reducir animaciones" (esqueleto sin
+  brillo). Su soporte en la librería de imágenes no está verificado (lo comprobará el
+  architect).
 - Reordenar favoritos (2026-12-10): al levantar y al soltar hay respuesta háptica; las
   tarjetas se apartan y se asientan en unos 150-200 ms. Con "reducir animaciones" saltan sin
   desplazamiento ni escala (el háptico y el hueco se mantienen). El soporte de háptico y de
@@ -378,6 +387,8 @@ sobre #0061A4 daría 2,66). Pendiente para el developer en docs/open-questions.m
   de pantalla; el foco no se pierde al cambiar el icono por el indicador ni al quitar una
   tarjeta (screens/favoritos.md, sección 6).
 - Mensajes de carga y error anunciados al lector de pantalla.
+- Portadas (2026-12-17): decorativas, sin foco ni texto hablado; no se anuncia su carga ni su
+  fallo.
 - Compatible con tamaño de fuente y de pantalla ampliados.
 
 ## 8. Pantallas anchas y horizontal
@@ -395,3 +406,29 @@ escenario de uso. No se diseña ninguna disposición específica para ellos.
 - Rotación y plegado: no deben perder la búsqueda, la lista cargada, la posición ni la
   ficha abierta. El architect confirmó que se conservan, con la orientación libre
   (docs/open-questions.md, preguntas 17(c) y 21).
+
+## 9. Portadas (Approved 2026-12-17)
+
+**Aprobado el 2026-12-17**; palabras del usuario: "Recomendadas las tres, apruebo el diseño".
+Detalle en [screens/portadas.md](screens/portadas.md). Efecto en este documento:
+
+- **Sección 1 (color):** ningún valor nuevo. Dos roles de la tabla ampliada que figuraban como
+  "sin uso previsto" pasan a usarse: `surfaceContainerLowest` (fondo de la caja de portada) y
+  `surfaceContainerHighest` (fondo del relleno propio, con icono `onSurfaceVariant`;
+  contraste 7,19 claro y 7,24 oscuro, cálculo a mano ya recogido arriba).
+- **Sección 3 (forma):** caja de portada con esquina de 4 dp y borde de 1 dp `outlineVariant`
+  (decorativo); excepción a las esquinas de 16 dp y a "sin bordes". La esquina de 4 dp frente
+  a la marca de agua no está verificada: a confirmar en la prueba del usuario (si se ve
+  tocada, 0 dp).
+- **Sección 4 (espaciado):** caja de 3:4 fija en dp (72 × 96 en la lista; 90 × 120 en la
+  ficha) y 12 dp (lista) o 16 dp (ficha) entre la portada y el texto.
+- **Sección 5 (componentes):** tarjeta de resultado con portada a la izquierda (altura mínima
+  128 dp); esqueletos de la lista y de la ficha con hueco de portada.
+- **Sección 6 (movimiento):** fundido de 150 ms del esqueleto a la imagen; sin fundido desde la
+  caché de memoria ni con "reducir animaciones" (esqueleto sin brillo).
+- **Sección 7 (accesibilidad):** portada decorativa, sin foco ni texto hablado.
+- **Sección 8:** sin cambios (horizontal y pantallas anchas siguen sin diseño propio).
+
+A confirmar en la prueba del usuario (no verificado): la esquina de 4 dp frente a la marca de
+agua, la altura real de la tarjeta, la fila con fuente al 200 %, los umbrales de 340 dp y
+130 % de la ficha apilada y los contrastes (calculados a mano, sin herramienta).

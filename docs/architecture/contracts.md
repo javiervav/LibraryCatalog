@@ -1,6 +1,6 @@
 # Contratos de dominio y de datos
 
-Derived from: [ADR-001](adr/ADR-001-fuente-de-datos-catalogo.md), [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-005](adr/ADR-005-cliente-http-y-parseo-html.md), [ADR-007](adr/ADR-007-politica-de-red.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-009](adr/ADR-009-anotaciones-inyeccion-en-domain.md), [ADR-010](adr/ADR-010-data-como-libreria-android.md), [ADR-011](adr/ADR-011-modelo-de-errores.md), [ADR-014](adr/ADR-014-paginacion-de-resultados.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md), [ADR-022](adr/ADR-022-modelos-de-ui-propios.md), [ADR-023](adr/ADR-023-timeouts-por-defecto.md), [ADR-028](adr/ADR-028-paquete-raiz-de-app.md), [ADR-030](adr/ADR-030-busqueda-con-un-unico-resultado.md); [ADR-032](adr/ADR-032-busqueda-por-palabra-clave.md); [ADR-033](adr/ADR-033-datos-de-favoritos-y-peticiones.md), [ADR-034](adr/ADR-034-persistencia-local-room-3.md), [ADR-035](adr/ADR-035-fuente-unica-de-verdad-de-favoritos.md), [ADR-037](adr/ADR-037-orden-manual-de-favoritos.md); secciones 3c y 4c: [ADR-041](adr/ADR-041-almacenamiento-de-tarjetas-de-socio.md) y [ADR-043](adr/ADR-043-preparar-y-mostrar-la-imagen.md)
+Derived from: [ADR-001](adr/ADR-001-fuente-de-datos-catalogo.md), [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-005](adr/ADR-005-cliente-http-y-parseo-html.md), [ADR-007](adr/ADR-007-politica-de-red.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-009](adr/ADR-009-anotaciones-inyeccion-en-domain.md), [ADR-010](adr/ADR-010-data-como-libreria-android.md), [ADR-011](adr/ADR-011-modelo-de-errores.md), [ADR-014](adr/ADR-014-paginacion-de-resultados.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md), [ADR-022](adr/ADR-022-modelos-de-ui-propios.md), [ADR-023](adr/ADR-023-timeouts-por-defecto.md), [ADR-028](adr/ADR-028-paquete-raiz-de-app.md), [ADR-030](adr/ADR-030-busqueda-con-un-unico-resultado.md); [ADR-032](adr/ADR-032-busqueda-por-palabra-clave.md); [ADR-033](adr/ADR-033-datos-de-favoritos-y-peticiones.md), [ADR-034](adr/ADR-034-persistencia-local-room-3.md), [ADR-035](adr/ADR-035-fuente-unica-de-verdad-de-favoritos.md), [ADR-037](adr/ADR-037-orden-manual-de-favoritos.md); secciones 3c y 4c: [ADR-041](adr/ADR-041-almacenamiento-de-tarjetas-de-socio.md) y [ADR-043](adr/ADR-043-preparar-y-mostrar-la-imagen.md); sección 3d (vigente desde el diseño Approved del 2026-12-17): [ADR-046](adr/ADR-046-portadas-en-lista-y-ficha.md), [ADR-047](adr/ADR-047-libreria-de-imagenes-para-portadas.md) y [ADR-048](adr/ADR-048-politica-de-red-de-las-portadas.md) (los tres Accepted)
 
 > **Estado: Vigente.** Aprobado por el usuario el 2026-12-06; `BookId` cambiado a
 > `data class` con aprobación del usuario el 2026-12-07; nombres de modelos y
@@ -16,6 +16,11 @@ Derived from: [ADR-001](adr/ADR-001-fuente-de-datos-catalogo.md), [ADR-003](adr/
 >
 > **Tarjetas de socio (secciones 3c y 4c): Vigente (2026-12-11)**, según ADR-041 y ADR-043
 > (Accepted). Usan los paquetes existentes de la sección 1; no hay paquetes nuevos.
+>
+> **Portadas (sección 3d): Vigente (2026-12-17).** ADR-046, ADR-047 y ADR-048 Accepted y
+> diseño [portadas.md](../design/screens/portadas.md) Approved. Se implementa en los pasos C2
+> a C5 de `ui-models.md`, 7.8 (rama `feature/covers`); hasta que se fusione, las secciones 3 y
+> 4 describen el código de `main`.
 
 El Kotlin de este documento es especificación, no código de producción. Los nombres de
 paquete son relativos a `com.javiervav.librarycatalog`.
@@ -35,7 +40,8 @@ necesiten.
 ```
 :domain  domain.common              Outcome
          domain.model               BookId, BookSummaryModel, SearchPageModel, BookDetailModel,
-                                    BookCopyModel, CopyStatusModel, FavoriteModel, ShelfMarkModel
+                                    BookCopyModel, CopyStatusModel, FavoriteModel, ShelfMarkModel,
+                                    CoverImageKey (sección 3d)
          domain.error               CatalogError
          domain.repository          CatalogRepository, FavoritesRepository
          domain.usecase             SearchBooksUseCase, GetBookDetailUseCase, casos de uso de
@@ -50,6 +56,8 @@ necesiten.
          data.network               infraestructura de OkHttp común a todas las fuentes
                                     remotas: LanguageInterceptor, UserAgentInterceptor y
                                     Call.await() (ADR-005, ADR-007)
+         data.cover                 portadas (sección 3d): cegalCoverUrl, FailedCoverUrls,
+                                    CoverResponseInterceptor, CoverImageKeyMapper (Coil)
          data.di                    @Module de Hilt, calificador del dispatcher (ADR-008) y
                                     AppInfo (único tipo público de :data fuera de los
                                     contratos de :domain; lo aporta :app)
@@ -1062,6 +1070,176 @@ internal class DefaultMemberCardRepository @Inject constructor(
   de la tabla de 3c y el orden de las operaciones de fichero (promovido borrado si no se
   inserta; fichero anterior borrado al sustituir; ninguna fila si falla la escritura).
 - El DAO y `AndroidMemberCardImagePreparer` sin tests unitarios (framework de Android).
+
+## 3d. Portadas (`:domain` y `:data`) — vigente (2026-12-17)
+
+> **2026-12-17, listo para el developer (pasos C2 a C5 de `ui-models.md`, 7.8).** Deriva de
+> [ADR-046](adr/ADR-046-portadas-en-lista-y-ficha.md) (Accepted, opción E),
+> [ADR-047](adr/ADR-047-libreria-de-imagenes-para-portadas.md) (Accepted, opción A, Coil
+> 3.6.3) y [ADR-048](adr/ADR-048-politica-de-red-de-las-portadas.md) (Accepted, opción A;
+> caché en disco de 20 MB). Diseño [portadas.md](../design/screens/portadas.md) Approved el
+> 2026-12-17. La parte de `:presentation` está en `ui-models.md`, 5f.
+
+### Cambios en los modelos de dominio
+```kotlin
+data class BookSummaryModel(
+    // ...existing fields unchanged...
+    /**
+     * Valid ISBN-13 (13 digits, ISBN-10 converted with recomputed check digit) taken from the
+     * result's cover slot (qlees-thumbnail), or null: no slot, invalid ISBN or covers disabled.
+     * Source-neutral: the image URL is built only in :data (ADR-048, point 7).
+     */
+    val coverIsbn: String?,
+)
+
+data class BookDetailModel(
+    // ...existing fields unchanged (isbns keeps the COinS values as today)...
+    /** Same rule, from the slot inside div#bookcover. Independent of [isbns]. */
+    val coverIsbn: String?,
+)
+
+// domain.model, public. Key that :presentation hands to the image loader (ADR-047, option A).
+// Not a business model (no Model suffix); never part of UIState, UIModel or callbacks.
+data class CoverImageKey(val isbn13: String)
+```
+
+- Sin error de dominio nuevo: una portada que falla no es un `CatalogError` (ADR-048,
+  punto 8). Sin caso de uso nuevo con la opción A de ADR-047.
+- `FavoriteModel` no cambia (portadas en Favoritos fuera de alcance).
+- Datos de prueba de `testFixtures` (`aBookSummaryModel()`, …) ganan `coverIsbn = null` por
+  defecto.
+
+### Cambios en `:data` (internos)
+```kotlin
+internal data class SearchResultDto(
+    // ...existing fields unchanged...
+    /** Raw `class` attribute of span[id^=qlees-thumbnail] inside the row, or null. */
+    val coverSlotIsbn: String?,
+)
+
+internal data class BookDetailDto(
+    // ...existing fields unchanged...
+    /** Raw `class` of the qlees-thumbnail span inside div#bookcover, or null. */
+    val coverSlotIsbn: String?,
+)
+
+// data.model, internal and pure (ADR-048, points 7 and 9) — file CoverRules.kt
+/** Returns the valid ISBN-13, or null if [raw] is not a valid ISBN-10/ISBN-13. */
+internal fun normalizeCoverIsbn(raw: String?): String?
+
+/** The single cover switch (exit plan, ADR-048 point 9). false = no cover ISBN anywhere. */
+internal const val COVERS_ENABLED: Boolean = true
+
+/** What the conversions store in coverIsbn: normalizeCoverIsbn(slot) if enabled, else null. */
+internal fun coverIsbnFor(slot: String?, enabled: Boolean = COVERS_ENABLED): String?
+
+// data.cover, internal and pure
+/** https://static.cegal.es/imagenes/marcadas/{p7}/{k12}.gif from a valid ISBN-13. */
+internal fun cegalCoverUrl(isbn13: String): String
+
+/** The only URL prefix the image client may request (ADR-048, point 1). */
+internal const val CEGAL_COVER_PREFIX: String = "https://static.cegal.es/imagenes/marcadas/"
+```
+
+### Cliente de imágenes (`:data`, internos; ADR-047 y ADR-048)
+```kotlin
+// data.cover — failed covers of this process run (ADR-048, point 8). Thread-safe
+// (ConcurrentHashMap.newKeySet()); never persisted; emptied when the process dies.
+internal class FailedCoverUrls @Inject constructor() {
+    fun contains(url: String): Boolean
+    fun add(url: String)
+}
+
+// data.cover — OkHttp APPLICATION interceptor of the image client (so it also filters
+// responses served from the HTTP cache). No android.*, no coil3.*.
+internal class CoverResponseInterceptor(private val failed: FailedCoverUrls) : Interceptor {
+    override fun intercept(chain: Interceptor.Chain): Response
+}
+
+// data.cover — Coil Mapper (coil3.* allowed here, ADR-047)
+internal class CoverImageKeyMapper : Mapper<CoverImageKey, String> {
+    override fun map(data: CoverImageKey, options: Options): String = cegalCoverUrl(data.isbn13)
+}
+
+// data.di — new @Module, @InstallIn(SingletonComponent::class). coil3.* and Context allowed
+// only in this file (ADR-047, ADR-048). The image OkHttpClient is built INSIDE this provider
+// and is not a Hilt binding (no clash with the OPAC OkHttpClient, no qualifier needed).
+@Provides @Singleton
+fun provideCoverImageLoader(
+    @ApplicationContext context: Context,
+    appInfo: AppInfo,
+    failed: FailedCoverUrls,
+): ImageLoader
+```
+
+**`CoverResponseInterceptor.intercept`, en este orden:**
+1. URL que no empieza por `CEGAL_COVER_PREFIX` → "sin portada", sin llamar a `proceed`.
+2. URL en `failed` → "sin portada", sin llamar a `proceed`.
+3. `proceed`. Si lanza `IOException` (sin red, timeout…): si `chain.call().isCanceled()` es
+   falso, añade la URL a `failed`; relanza siempre. Una cancelación (la fila salió de pantalla;
+   Coil 3.6.3 cancela la llamada al cancelarse la corrutina) **no** cuenta como fallo.
+4. Respuesta que no es "portada" → la cierra, añade la URL a `failed` y devuelve "sin
+   portada". No es portada si: código distinto de 200; `Content-Type` ausente o que no empieza
+   por `image/`; cuerpo de más de 1 MB (`peekBody(1 MB + 1)`); o relleno de CEGAL: primero el
+   tamaño (3.963 bytes) y solo entonces el md5 `9d8c20e7b08c5f398d82cbd4f1a55d97` (ADR-048,
+   punto 6).
+5. Si no, devuelve la respuesta intacta.
+
+"Sin portada" = respuesta sintética 404, cuerpo vacío, mensaje `"No cover"`, con la petición
+original; Coil la convierte en `Error` y la UI pinta el relleno. Nunca se registra la URL en
+logs con datos del usuario (no hay logs de red).
+
+**`provideCoverImageLoader`:**
+- `OkHttpClient` de imágenes: `UserAgentInterceptor` (de `data.network`, con `AppInfo`, el
+  mismo User-Agent de ADR-007) y `CoverResponseInterceptor` como interceptores de aplicación;
+  **sin** `LanguageInterceptor`; `followRedirects(false)`; `Dispatcher` con
+  `maxRequestsPerHost = 4` (Coil 3.6.3 usa `enqueue`, así que el límite aplica; verificado en
+  su código); `Cache(File(context.cacheDir, "covers"), 20L * 1024 * 1024)`; cookies por defecto
+  (ninguna); **timeouts por defecto de OkHttp** (conexión, lectura y escritura de 10 s; sin
+  límite total; ADR-048, punto 1, y ADR-023).
+- `ImageLoader.Builder(context)`: `diskCache(null)` (no se guarda dos veces), caché en memoria
+  por defecto de Coil, `components { add(OkHttpNetworkFetcherFactory(callFactory = { client }));
+  add(CoverImageKeyMapper()) }`. Sin `crossfade` (el fundido es de la UI, `ui-models.md`, 5f.2).
+- No se añade el permiso `ACCESS_NETWORK_STATE`: sin él, el comprobador de conectividad de
+  Coil 3.6.3 informa "en línea" y la petición la decide OkHttp y su caché (verificado en el
+  código de `ConnectivityChecker`).
+- `:app`: `LibraryCatalogApplication : SingletonImageLoader.Factory`;
+  `@Inject lateinit var imageLoader: dagger.Lazy<ImageLoader>` y
+  `newImageLoader(context) = imageLoader.get()`. El `ImageLoader` solo se crea al pintar la
+  primera portada.
+
+- **Parser (hoy no lo hace, verificado 2026-12-17):** `parseSearchResults` lee, dentro de
+  cada `td.bibliocol`, el atributo `class` de `span[id^=qlees-thumbnail]`; un hueco
+  `local-thumbnail` o ninguno da `null`. `parseBookDetail` lee el de
+  `div#bookcover span[id^=qlees-thumbnail]`. Un hueco ausente o raro **nunca** es
+  `SourceException`: es un dato menor (como el año o el total).
+- **Conversiones:** `SearchResultDto.toModel()` y `BookDetailDto.toModel()` rellenan
+  `coverIsbn = coverIsbnFor(coverSlotIsbn)`: el ISBN normalizado si `COVERS_ENABLED`, y
+  `null` si no (ADR-048, punto 9). `BookDetailDto.toSearchResultDto()` (ADR-030) copia también
+  `coverSlotIsbn`.
+- **Cargador:** `ImageLoader` de Coil creado en `:data` con el `OkHttpClient` de imágenes
+  (ADR-047, A; ADR-048, puntos 1 a 6 y 8) y un `Mapper` `CoverImageKey` → `cegalCoverUrl`
+  (detalle en "Cliente de imágenes", arriba).
+- **Casos límite:** `"8484311511"` → `"9788484311515"` (dígito recalculado, cálculo del architect);
+  `"9788496874213"` → igual; `"84-8914-219-9"` (control erróneo) → `null`; `"1130-9091"`
+  (ISSN) → `null`; vacío, con letras o de otra longitud → `null`; `979…` válido → se acepta
+  (ejemplo sintético: `"9791034301232"` → igual; `"9791034301233"` → `null`; cálculo del
+  architect); `" 9788496874213 "` (espacios) → `"9788496874213"`; `"978849687421X"` → `null`.
+- **Tests:** `normalizeCoverIsbn`, `coverIsbnFor` (activado y desactivado) y `cegalCoverUrl`
+  (tabla anterior; URL del ejemplo del usuario: `…/9788496/978849687421.gif`); parser con
+  `search-keyword-frank-miller.html` (huecos Qlees y locales) y `detail-1803751.html`
+  (`9788432236372`); `CoverResponseInterceptor` y `FailedCoverUrls` con los casos de
+  `ui-models.md`, 7.8, paso C5 (cadena de OkHttp sin red). Sin red real en ningún test.
+- **Fuentes de 3d (consultadas el 2026-12-17):** OkHttp `OkHttpClient.kt` (`parent-5.3.0`):
+  `callTimeout` 0 ("imposes no timeout"), conexión, lectura y escritura de 10 s; Coil 3.6.3
+  `coil-network-okhttp/.../internal/calls.kt`: `Call.await()` usa `enqueue` y
+  `invokeOnCancellation { cancel() }`; Coil 3.6.3 `coil-network-core/.../ConnectivityChecker.kt`:
+  sin `ACCESS_NETWORK_STATE` devuelve `ConnectivityChecker.ONLINE`; Coil 3.6.3
+  `OkHttpNetworkFetcher.kt`: `OkHttpNetworkFetcherFactory(callFactory: () -> Call.Factory)`.
+  Documentación de Coil ("Image pipeline"): un `Mapper<Item, String>` que devuelve la URL es el
+  ejemplo oficial; la URL "will be handled later in the pipeline". No verificado en el código
+  de 3.6.3 ni en dispositivo (se ve en C7: si las portadas no cargan por esto, el developer se
+  detiene y lo anota).
 
 ## 5. Casos límite
 

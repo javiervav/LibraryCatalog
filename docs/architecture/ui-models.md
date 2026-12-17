@@ -1,6 +1,6 @@
 # Modelos de UI: UIState, UIEvent, Mutation y UIModel por pantalla
 
-Derived from: [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-007](adr/ADR-007-politica-de-red.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-011](adr/ADR-011-modelo-de-errores.md), [ADR-012](adr/ADR-012-librerias-de-tests-unitarios.md), [ADR-014](adr/ADR-014-paginacion-de-resultados.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md), [ADR-021](adr/ADR-021-implementacion-por-pasos.md), [ADR-022](adr/ADR-022-modelos-de-ui-propios.md), [ADR-023](adr/ADR-023-timeouts-por-defecto.md), [ADR-024](adr/ADR-024-texto-de-busqueda-en-la-ui.md), [ADR-025](adr/ADR-025-estado-tras-cierre-del-proceso.md), [ADR-026](adr/ADR-026-revision-por-bloques.md), [ADR-030](adr/ADR-030-busqueda-con-un-unico-resultado.md) (solo sección 7), [ADR-032](adr/ADR-032-busqueda-por-palabra-clave.md) (solo sección 7.1, pasos 10 y 11); [ADR-033](adr/ADR-033-datos-de-favoritos-y-peticiones.md), [ADR-034](adr/ADR-034-persistencia-local-room-3.md) y [ADR-035](adr/ADR-035-fuente-unica-de-verdad-de-favoritos.md) (secciones 3, 5b, 5c y 7.3); [ADR-036](adr/ADR-036-navegacion-con-pestanas.md) (solo 7.3, paso F11); [ADR-037](adr/ADR-037-orden-manual-de-favoritos.md), [ADR-038](adr/ADR-038-arrastre-para-reordenar.md) y [ADR-039](adr/ADR-039-orden-provisional-en-la-pantalla.md) (solo las partes de reordenar de 5c.2 y 5c.6, la sección 5c.8 y la 7.4); [ADR-040](adr/ADR-040-comprobacion-solo-en-favoritos-de-un-bloque.md) (tarjeta de un bloque y de varios bloques en 5c.1 y 5c.4 a 5c.8, y la sección 7.5); [ADR-041](adr/ADR-041-almacenamiento-de-tarjetas-de-socio.md) a [ADR-045](adr/ADR-045-barra-inferior-propia.md) (secciones 5d, 5e y 7.7)
+Derived from: [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-007](adr/ADR-007-politica-de-red.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-011](adr/ADR-011-modelo-de-errores.md), [ADR-012](adr/ADR-012-librerias-de-tests-unitarios.md), [ADR-014](adr/ADR-014-paginacion-de-resultados.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md), [ADR-021](adr/ADR-021-implementacion-por-pasos.md), [ADR-022](adr/ADR-022-modelos-de-ui-propios.md), [ADR-023](adr/ADR-023-timeouts-por-defecto.md), [ADR-024](adr/ADR-024-texto-de-busqueda-en-la-ui.md), [ADR-025](adr/ADR-025-estado-tras-cierre-del-proceso.md), [ADR-026](adr/ADR-026-revision-por-bloques.md), [ADR-030](adr/ADR-030-busqueda-con-un-unico-resultado.md) (solo sección 7), [ADR-032](adr/ADR-032-busqueda-por-palabra-clave.md) (solo sección 7.1, pasos 10 y 11); [ADR-033](adr/ADR-033-datos-de-favoritos-y-peticiones.md), [ADR-034](adr/ADR-034-persistencia-local-room-3.md) y [ADR-035](adr/ADR-035-fuente-unica-de-verdad-de-favoritos.md) (secciones 3, 5b, 5c y 7.3); [ADR-036](adr/ADR-036-navegacion-con-pestanas.md) (solo 7.3, paso F11); [ADR-037](adr/ADR-037-orden-manual-de-favoritos.md), [ADR-038](adr/ADR-038-arrastre-para-reordenar.md) y [ADR-039](adr/ADR-039-orden-provisional-en-la-pantalla.md) (solo las partes de reordenar de 5c.2 y 5c.6, la sección 5c.8 y la 7.4); [ADR-040](adr/ADR-040-comprobacion-solo-en-favoritos-de-un-bloque.md) (tarjeta de un bloque y de varios bloques en 5c.1 y 5c.4 a 5c.8, y la sección 7.5); [ADR-041](adr/ADR-041-almacenamiento-de-tarjetas-de-socio.md) a [ADR-045](adr/ADR-045-barra-inferior-propia.md) (secciones 5d, 5e y 7.7); [ADR-046](adr/ADR-046-portadas-en-lista-y-ficha.md), [ADR-047](adr/ADR-047-libreria-de-imagenes-para-portadas.md) y [ADR-048](adr/ADR-048-politica-de-red-de-las-portadas.md), Accepted (secciones 5f y 7.8, vigentes desde el diseño Approved del 2026-12-17, [portadas.md](../design/screens/portadas.md))
 
 > **Estado: Vigente.** Aprobado por el usuario el 2026-12-07. Las decisiones están en la
 > sección 8 (Registro del debate).
@@ -25,6 +25,12 @@ Derived from: [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-004](adr/ADR-004-g
 > Minor del designer, a confirmar en la revisión del bloque (5e.6 y 7.7). **Implementado
 > (M1 a M14) y probado por el usuario en dispositivo el 2026-12-11** ("está todo
 > perfecto"); con ello quedan aceptadas esas decisiones Minor (7.7, "Estado del bloque").
+>
+> **Portadas (sección 5f y bloque 7.8): Vigente (2026-12-17).** ADR-046, ADR-047 (Coil
+> 3.6.3) y ADR-048 (caché en disco de 20 MB) Accepted; diseño
+> [portadas.md](../design/screens/portadas.md) **Approved** el 2026-12-17 (palabras del
+> usuario: "Recomendadas las tres, apruebo el diseño"). Pasos C1 a C8 **LISTOS para el
+> developer**, en orden, en la rama `feature/covers` (sección 7.8).
 >
 > **Teclado de Búsqueda sin foco inicial (sección 7.6, paso K1): Vigente (2026-12-11).**
 > Cambio de diseño aprobado por el usuario; K1 se hace directamente en `main` por petición
@@ -1431,6 +1437,175 @@ implementada y probada por el usuario:
 - **Imagen ilegible** (el fichero desapareció después de pintar la tarjeta): la pantalla se
   cierra sola llamando a `onClose`.
 
+## 5f. Portadas en la lista y en la ficha (vigente, 2026-12-17)
+
+> **2026-12-17, listo para el developer (pasos C1 a C8, sección 7.8).** Deriva de
+> [ADR-046](adr/ADR-046-portadas-en-lista-y-ficha.md) (Accepted),
+> [ADR-047](adr/ADR-047-libreria-de-imagenes-para-portadas.md) (Accepted, Coil 3.6.3) y
+> [ADR-048](adr/ADR-048-politica-de-red-de-las-portadas.md) (Accepted, opción A). Diseño:
+> [portadas.md](../design/screens/portadas.md) (**Approved**, 2026-12-17), integrado en
+> [busqueda-y-resultados.md](../design/screens/busqueda-y-resultados.md),
+> [ficha.md](../design/screens/ficha.md) y
+> [visual-criteria.md](../design/visual-criteria.md), sección 9. Contratos: `contracts.md`, 3d.
+
+### 5f.1 Modelos y composables
+
+```kotlin
+// search/SearchUIState.kt
+data class BookSummaryUIModel(
+    // ...existing fields unchanged...
+    val coverIsbn: String?,   // null = app placeholder, no request (ADR-048, points 7 and 9)
+)
+
+// detail/DetailUIState.kt
+data class BookDetailUIModel(
+    // ...existing fields unchanged...
+    val coverIsbn: String?,
+)
+
+// common/CoverDefaults.kt — every cover measure lives ONLY here (one-line changes after the
+// user's device test). Names are a Minor decision of the developer; values are fixed.
+internal object CoverDefaults {
+    val ListWidth: Dp = 72.dp            // list box, 3:4 (design 3.2, option A)
+    val ListHeight: Dp = 96.dp
+    val ListGap: Dp = 12.dp              // box -> text column in the result card
+    val DetailWidth: Dp = 90.dp          // detail box, 3:4 (design 4.1)
+    val DetailHeight: Dp = 120.dp
+    val DetailGap: Dp = 16.dp            // box -> title/authors/year (side by side and stacked)
+    val CornerRadius: Dp = 4.dp          // TO CONFIRM in the user's test (0.dp if the watermark looks clipped)
+    val BorderWidth: Dp = 1.dp           // outlineVariant, image state only
+    val ListPlaceholderIcon: Dp = 32.dp  // 45 % of 72 dp
+    val DetailPlaceholderIcon: Dp = 40.dp // 45 % of 90 dp
+    const val FADE_MILLIS: Int = 150
+    val DetailStackBelowWidth: Dp = 340.dp        // TO CONFIRM: stack the header if window width < this
+    const val DETAIL_STACK_FONT_SCALE: Float = 1.3f // TO CONFIRM: stack the header if fontScale >= this
+    const val FONT_SCALE_EPSILON: Float = 0.01f    // float tolerance for the comparison above
+}
+
+// common/CoverImage.kt — one composable for list and detail
+internal enum class CoverSize { LIST, DETAIL }
+
+@Composable
+internal fun CoverImage(
+    coverIsbn: String?,
+    size: CoverSize,
+    modifier: Modifier = Modifier,
+)
+
+/** Pure rule, unit-tested: fade only from a skeleton that was actually shown. */
+internal fun shouldFadeCover(
+    skeletonShown: Boolean,
+    fromMemoryCache: Boolean,
+    animationsEnabled: Boolean,
+): Boolean = skeletonShown && !fromMemoryCache && animationsEnabled
+
+// common/AnimationsEnabled.kt — extracted from search/SearchSkeleton.kt (same rule, no change
+// of behaviour): Settings.Global.ANIMATOR_DURATION_SCALE != 0f, read once with remember.
+// rememberShimmerProgress() calls it instead of reading the setting itself.
+@Composable
+internal fun rememberAnimationsEnabled(): Boolean
+
+// detail/DetailHeaderLayout.kt — pure rule, unit-tested
+internal fun shouldStackDetailHeader(windowWidth: Dp, fontScale: Float): Boolean =
+    windowWidth < CoverDefaults.DetailStackBelowWidth ||
+        fontScale >= CoverDefaults.DETAIL_STACK_FONT_SCALE - CoverDefaults.FONT_SCALE_EPSILON
+```
+
+- **Sin `UIEvent`, `Mutation` ni cambios de reducer:** la carga de cada portada es estado de
+  elemento de UI (como `StoredImage`, ADR-043), lo lleva Coil dentro de `CoverImage`. Una
+  portada nunca cambia `SearchUIState` ni `DetailUIState`.
+- **Mappers:** `BookSummaryModel.toUIModel()` y `BookDetailModel.toUIModel()` copian
+  `coverIsbn` tal cual.
+- **Favoritos:** sin portadas (fuera de alcance, ADR-046). La tarjeta de Favoritos no cambia.
+- **Textos:** ninguno nuevo, ni visible ni hablado (diseño, secciones 9 y 11).
+
+### 5f.2 `CoverImage`: comportamiento (diseño, secciones 5 a 9)
+
+Tamaño de la caja según `size` (`CoverDefaults`), fijo en dp; no escala con la fuente. La caja
+se recorta con esquina `CornerRadius`. Cuatro aspectos posibles:
+
+| Aspecto | Cuándo | Cómo se pinta |
+|---------|--------|---------------|
+| **Imagen** | Estado de Coil `Success` | Fondo `surfaceContainerLowest`, borde `BorderWidth` en `outlineVariant`, imagen con `ContentScale.Fit` centrada (nunca `Crop`: las franjas muestran el fondo; nada encima de la imagen) |
+| **Relleno propio** | `coverIsbn == null` (al instante, sin petición ni esqueleto) o estado `Error` | Fondo `surfaceContainerHighest`, sin borde; `ic_open_book` centrado, de `ListPlaceholderIcon`/`DetailPlaceholderIcon`, con `tint` `onSurfaceVariant` |
+| **Esqueleto** | Estado `Loading` | `SkeletonBlock` existente (`common/SkeletonBlock.kt`) con `rememberShimmerProgress()` y `cornerRadius = CornerRadius`, sin borde. Con "reducir animaciones", tono fijo (lo hace ya `rememberShimmerProgress`) |
+| **Caja vacía** | Estado `Empty` (solo la primera composición) | El aspecto "Imagen" con el `painter` dibujado: si la portada está en la caché de memoria, Coil la pinta ya en el primer fotograma (documentación de Coil); si no, se ve la caja vacía un fotograma y después el esqueleto |
+
+- **Carga:** `rememberAsyncImagePainter(model = CoverImageKey(coverIsbn), contentScale =
+  ContentScale.Fit)` y su `painter.state` (`StateFlow`) recogido con `collectAsState()`. No
+  se usan `AsyncImage` ni `SubcomposeAsyncImage` (la documentación de Coil desaconseja la
+  subcomposición en listas perezosas) ni `ImageRequest.crossfade` (el fundido es propio, ver
+  abajo). Con `coverIsbn == null` no se crea el `painter`. `CoverImageKey` es el único tipo de
+  `:domain` de este fichero y no sale de él (ADR-047, ADR-022).
+- **Fundido de 150 ms** (`FADE_MILLIS`, `tween`) del esqueleto a la imagen o al relleno,
+  **solo si** `shouldFadeCover(...)` es cierto: el esqueleto llegó a mostrarse (se observó
+  `Loading` en la composición), el resultado no viene de la caché de memoria
+  (`(state as Success).result.dataSource != DataSource.MEMORY_CACHE`) y las animaciones del
+  sistema están activas (`rememberAnimationsEnabled()`). En cualquier otro caso el cambio es
+  inmediato. El esqueleto se desvanece mientras aparece el contenido; sin escala ni
+  desplazamiento.
+- **ISBN que ya falló en esta ejecución:** no sale a la red (conjunto de fallidos de `:data`,
+  `contracts.md`, 3d); Coil devuelve `Error` en milisegundos. Si llega antes de que se vea el
+  esqueleto, el relleno aparece sin fundido; si el esqueleto llegó a verse uno o dos
+  fotogramas, aplica el fundido de 150 ms (decisión Minor del architect: es la regla del
+  diseño, sección 7, puntos 3 y 4; a confirmar en la prueba del usuario).
+- **Accesibilidad:** `contentDescription = null` en la imagen y el icono, y
+  `Modifier.clearAndSetSemantics { }` en la caja: fuera del orden de foco, sin texto hablado.
+  La caja no es clicable ni tiene `indication`: el toque lo recibe la tarjeta (lista) o nadie
+  (ficha).
+- **Recurso `ic_open_book`:** `presentation/src/main/res/drawable/ic_open_book.xml`, Vector
+  Drawable de 24 × 24 dp con `viewportWidth`/`viewportHeight` 24 y los dos trazados del
+  símbolo `i-book` del mockup aprobado (`docs/design/mockups/portadas-lista.html`), copiados
+  tal cual en `android:pathData` (solo `M`, `C`, `c`, `v`, `z`; sin arcos): 
+  `M11.4 6.7C9.9 5.5 7.5 5 4 5.3v11.5c3.5-.3 5.9.2 7.4 1.4z` y
+  `M12.6 6.7c1.5-1.2 3.9-1.7 7.4-1.4v11.5c-3.5-.3-5.9.2-7.4 1.4z`, relleno `#FF000000` (el
+  color lo pone el `tint`). Es un recurso **propio** (dibujado por el designer, mismo motivo
+  que el icono de la app): comentario de una línea "App's own open book icon (design
+  portadas.md, section 6)", **sin** entrada en `THIRD_PARTY_NOTICES.md` (`conventions.md`,
+  "Recursos gráficos"). No se reutiliza `ic_launcher_monochrome` de `:app`: está en otro
+  módulo, tiene la zona de seguridad de 108 unidades y una tercera forma (la base) que el
+  relleno no lleva.
+
+### 5f.3 Fila de resultados (`search/SearchResultsList.kt`; diseño 3)
+
+- La tarjeta pasa a `Row` con alineación superior: `CoverImage(coverIsbn, CoverSize.LIST)`,
+  separación `ListGap` y la columna de texto actual (título de 2 líneas con elipsis, autor y
+  año, disponibilidad) con `Modifier.weight(1f)`. Relleno interior de 16 dp, esquina de 16 dp,
+  fondo y separación de 8 dp entre tarjetas sin cambios.
+- **Sin altura fija ni `heightIn`:** la altura mínima de 128 dp (96 + 2 × 16) sale de la caja;
+  la tarjeta crece solo si el texto es más alto (fuente grande). La caja no cambia de tamaño
+  con la fuente.
+- La tarjeta sigue siendo un único destino táctil (`onBookClick`) y se lee igual que hoy.
+- **Esqueleto de la lista (`search/SearchSkeleton.kt`, estado 2):** cada una de las cinco
+  tarjetas fantasma pasa a `Row`: `SkeletonBlock` de `ListWidth` × `ListHeight` con
+  `CornerRadius`, separación `ListGap` y la columna de barras actual con `weight(1f)`. Mismo
+  brillo y mismo `progress` para todo el esqueleto.
+- Ancho de más de 640 dp: sin cambios (la caja no se ensancha).
+
+### 5f.4 Cabecera de la ficha (`detail/DetailContent.kt`; diseño 4)
+
+- **Lado a lado (por defecto):** `Row` con alineación superior: `CoverImage(coverIsbn,
+  CoverSize.DETAIL)`, separación `DetailGap` y la columna actual (título `headlineSmall` sin
+  límite de líneas, autores, año) con `weight(1f)`.
+- **Apilada** si `shouldStackDetailHeader(windowWidth, fontScale)`: `Column` con la caja
+  alineada a la izquierda, separación vertical `DetailGap` y el texto a todo el ancho.
+  - `windowWidth = with(LocalDensity.current) { LocalWindowInfo.current.containerSize.width.toDp() }`
+    (ancho de la ventana; `containerSize` está en píxeles, en Compose UI desde 1.8.0). No se usa
+    `containerDpSize` (la referencia no indica desde qué versión existe) ni
+    `LocalConfiguration.current.screenWidthDp` (según fuentes de la comunidad, Compose lint lo
+    marca desde 1.8, y `./gradlew lint` no admite avisos).
+  - `fontScale = LocalDensity.current.fontScale` (escala de fuente del sistema: 1,3 con 130 %).
+  - Se recalcula sola al rotar o cambiar la fuente (son `CompositionLocal`); no es `UIState`.
+- La portada no responde al toque. La barra superior y el corazón no cambian. Horizontal:
+  misma regla, dentro del contenido que se desplaza.
+- **Esqueleto de la ficha (`detail/DetailSkeleton.kt`, estado 2):** `SkeletonBlock` de
+  `DetailWidth` × `DetailHeight` con `CornerRadius` junto a las barras de título, autor y año,
+  con la **misma** regla de apilado que la cabecera real (decisión Minor del architect: así no
+  salta al llegar los datos). Durante el esqueleto no se pide ninguna imagen.
+- Estados de error y "Ya no está en el catálogo": sin portada, como hoy.
+- Si la portada ya se vio en la lista, sale de la caché de memoria: aparece sin esqueleto ni
+  fundido (5f.2).
+
 ## 6. D2: `BookId` y la inyección asistida (decidido)
 
 ADR-015 pasa el identificador al ViewModel de la ficha con la inyección asistida de
@@ -2029,6 +2204,68 @@ Comprobación manual del bloque tras M13 (y M14):
 | 17 | M14 | Con una captura real, ampliar el código y escanearlo con otro móvil o un lector | Se lee (la legibilidad depende de la captura, diseño sección 5) |
 | 18 | M2 | (Opcional, con `adb`) `adb shell bmgr backupnow <paquete>` y revisar la copia, o `run-as … ls databases no_backup` | `member_cards.db*` y las imágenes no están en la copia; nombres de los ficheros auxiliares de SQLite como en las reglas |
 
+### 7.8 Portadas en la lista y en la ficha (bloque `feature/covers`) — LISTO
+
+**Estado: LISTO para el developer (2026-12-17).** Requisitos cumplidos:
+[ADR-046](adr/ADR-046-portadas-en-lista-y-ficha.md),
+[ADR-047](adr/ADR-047-libreria-de-imagenes-para-portadas.md) (Coil 3.6.3) y
+[ADR-048](adr/ADR-048-politica-de-red-de-las-portadas.md) (caché en disco de 20 MB)
+**Accepted**; diseño [portadas.md](../design/screens/portadas.md) **Approved** (2026-12-17,
+"Recomendadas las tres, apruebo el diseño"). Sin decisiones de arquitectura abiertas que
+bloqueen el bloque. La spec (caché de imágenes y envío de IP e ISBN a CEGAL) la actualiza el
+usuario en `docs/product/`; no es tarea del developer y no bloquea.
+
+- **Rama:** `feature/covers`, nueva desde `main`.
+- **Orden:** C1 → C2 → C3 → C4 → C5 → C6 → C7 → C8, un paso por tarea; cada paso empieza
+  solo con el anterior aprobado por el reviewer (CLAUDE.md, "Implementation workflow").
+- **Done en cada paso** (CLAUDE.md): `./gradlew` compila, los tests unitarios pasan y
+  `./gradlew lint` sin errores ni avisos. Ningún paso deja el proyecto sin compilar: si un
+  campo nuevo obliga a tocar llamadas existentes, el mismo paso las ajusta con el valor
+  indicado.
+- **HTML del OPAC:** ya guardado (`search-keyword-frank-miller.html`, `search-quijote.html`,
+  `detail-1803751.html`); no hace falta guardar más para el parser.
+- Contratos: `contracts.md`, 3d. Modelos y composables: 5f. Reglas: `conventions.md`,
+  "Portadas".
+
+| Paso | Ámbito | Contenido | Tests |
+|------|--------|-----------|-------|
+| C1. Dependencias | Base común | Versión `coil = "3.6.3"` en `libs.versions.toml` (ADR-047) y tres alias: `io.coil-kt.coil3:coil-compose` en `:presentation`; `io.coil-kt.coil3:coil-core` y `io.coil-kt.coil3:coil-network-okhttp` en `:data`; `coil-core` en `:app`. Todas como `implementation`. Nada más (ni `coil-gif`, ni `coil-svg`, ni `coil-network-cache-control`, ni código). Comprobar además que el manifiesto fusionado de `:app` no gana ningún permiso nuevo (`app/build/intermediates/merged_manifest/…` o el informe de fusión). **Condición del usuario (ADR-047, Decisión):** si Coil 3.6.3 no encaja con OkHttp 5.5.1, Kotlin 2.4.21 o la Compose de la BOM 2026.12.00, si `./gradlew` o `./gradlew lint` dan cualquier aviso o error nuevo, o si aparece un permiso nuevo, el developer **se detiene**, lo anota en `docs/open-questions.md` con el aviso o error exacto, no suprime nada y no cambia de versión ni de librería; la sesión principal pide alternativas muy conocidas y usadas al architect y las presenta al usuario como Important | Ninguno nuevo; los existentes siguen pasando (compila, lint limpio) |
+| C2. Dominio | Base común | `coverIsbn: String?` (sin valor por defecto) en `BookSummaryModel` y `BookDetailModel`; `CoverImageKey` en `domain.model` (`contracts.md`, 3d). Para que compile: las conversiones actuales de `:data` pasan `coverIsbn = null` (C4 las sustituye), los datos de prueba de `testFixtures` (`aBookSummaryModel()`, `aBookDetailModel()`, …) ganan `coverIsbn: String? = null` como parámetro, y cualquier otra construcción de estos modelos (fakes, tests) pasa `null` | Los existentes siguen pasando |
+| C3. Parser | Base común | `coverSlotIsbn: String?` en `SearchResultDto` y `BookDetailDto`; lectura del atributo `class` del hueco en `parseSearchResults` (`span[id^=qlees-thumbnail]` dentro de `td.bibliocol`) y en `parseBookDetail` (`div#bookcover span[id^=qlees-thumbnail]`); `BookDetailDto.toSearchResultDto()` lo copia. El valor es crudo (sin validar: eso es C4) | Con `search-keyword-frank-miller.html` (huecos Qlees y locales, p. ej. `qlees-thumbnail6` → `"9788496874213"`, `local-thumbnail2` → `null`) y `detail-1803751.html` (`"9788432236372"`); hueco ausente → `null`, nunca `SourceException`; `toSearchResultDto()` copia el campo |
+| C4. Datos | Base común | En `data.model`: `normalizeCoverIsbn`, el interruptor `COVERS_ENABLED = true` y `coverIsbnFor(slot, enabled)`; en `data.cover`: `cegalCoverUrl` (`contracts.md`, 3d). `SearchResultDto.toModel()` y `BookDetailDto.toModel()` rellenan `coverIsbn = coverIsbnFor(coverSlotIsbn)` en lugar del `null` de C2 | Tabla de casos de `contracts.md`, 3d, para `normalizeCoverIsbn`; `cegalCoverUrl("9788496874213")` → `https://static.cegal.es/imagenes/marcadas/9788496/978849687421.gif`; `coverIsbnFor(válido, enabled = false)` → `null`; conversiones con hueco válido, inválido y ausente |
+| C5. Cliente de imágenes | Base común | En `data.cover`: `FailedCoverUrls`, `CoverResponseInterceptor` y `CoverImageKeyMapper`; en `data.di`: `CoverImageModule` con el `@Provides @Singleton` del `ImageLoader`, que construye dentro el `OkHttpClient` de imágenes (sin exponerlo como binding: no choca con el `OkHttpClient` del OPAC) con todo lo de `contracts.md`, 3d ("Cliente de imágenes"): `UserAgentInterceptor` de `AppInfo`, `CoverResponseInterceptor` como interceptor de aplicación, `followRedirects(false)`, `Dispatcher` con `maxRequestsPerHost = 4`, `Cache(File(cacheDir, "covers"), 20 MB)`, **timeouts por defecto** (ADR-048, punto 1: no se llama a ningún `*Timeout`); `ImageLoader` con `diskCache(null)`, caché en memoria por defecto, `OkHttpNetworkFetcherFactory(callFactory = { client })` y el `Mapper`. En `:app`, `LibraryCatalogApplication` implementa `SingletonImageLoader.Factory` y devuelve un `dagger.Lazy<ImageLoader>` inyectado (nada se construye al arrancar). Sin permisos nuevos | Interceptor sobre una cadena de OkHttp sin red: un `OkHttpClient` de test con `CoverResponseInterceptor` y, detrás, un interceptor que devuelve respuestas fijas. Casos: portada válida (200, `image/gif`, 30 KB) pasa; relleno (3.963 bytes y md5) → "sin portada" y URL en fallidos; 3.963 bytes con otro md5 → pasa; 403, 404, 301, 500, `text/html`, cuerpo > 1 MB → "sin portada"; URL ya fallida → "sin portada" sin llegar al interceptor de detrás; URL de otro host o `http` → "sin portada" sin llegar; `IOException` de detrás → relanzada y URL en fallidos. `FailedCoverUrls`: añadir y consultar. Sin peticiones reales. El `@Module`, el `Mapper` y la `Application`, sin test (Android) |
+| C6. Estado | Búsqueda y ficha | `coverIsbn: String?` en `BookSummaryUIModel` y `BookDetailUIModel` (5f.1); los mappers lo copian; las construcciones existentes de estos `UIModel` (tests, `@Preview`) pasan `null`. Sin cambios visibles | Mappers: copian `coverIsbn` (valor y `null`) |
+| C7. Lista | Búsqueda | `common/CoverDefaults.kt`, `common/AnimationsEnabled.kt` (y `rememberShimmerProgress` pasa a usarlo, mismo comportamiento), `common/CoverImage.kt` con `ic_open_book.xml` (5f.2), la tarjeta de resultado con portada y el esqueleto de la lista (5f.3), según el diseño Approved | `shouldFadeCover`: las 8 combinaciones (solo cierto con esqueleto mostrado, sin caché de memoria y animaciones activas). El resto es UI, sin test unitario |
+| C8. Ficha | Ficha | `detail/DetailHeaderLayout.kt` (`shouldStackDetailHeader`), la cabecera con portada lado a lado o apilada y el esqueleto de la ficha con el hueco (5f.4), según el diseño Approved | `shouldStackDetailHeader`: 360 dp y 1,0 → lado a lado; 339 dp → apilada; 340 dp → lado a lado; 1,15 → lado a lado; 1,3 → apilada; 2,0 → apilada. El resto es UI, sin test unitario |
+
+**Lo que el developer no decide (y si lo necesita, se detiene y lo anota):** versiones,
+dependencias o permisos distintos de C1; valores de `CoverDefaults` distintos de 5f.1;
+cualquier texto nuevo; tiempos de espera del cliente de imágenes (ADR-048, punto 1); usar
+`AsyncImage`, `SubcomposeAsyncImage` o `crossfade` de Coil en lugar de 5f.2. Nombres de
+ficheros y símbolos `internal` no fijados aquí, orden y formato son Minor (CLAUDE.md).
+
+**Criterio de aceptación del bloque (condición c de ADR-046):** la rama `feature/covers`
+**no se fusiona** hasta que el usuario, con la funcionalidad implementada, pruebe la
+cobertura con sus búsquedas reales y decida. La sesión principal lo recuerda en el resumen
+del bloque y en la PR (borrador). En esa misma prueba el usuario confirma los valores
+marcados "a confirmar" (todos en `CoverDefaults.kt`, un cambio de una línea cada uno):
+esquina de 4 dp frente a la marca de agua, umbrales de 340 dp y 130 % de la ficha apilada, y
+la fila con fuente al 200 % (si la columna de texto resulta demasiado estrecha, la
+alternativa de 56 × 75 dp de `portadas.md`, 3.4, es un cambio de diseño que decide el
+usuario; no se implementa en este bloque). Comprobaciones manuales mínimas en el
+dispositivo:
+
+| # | Qué se hace | Qué se espera |
+|---|-------------|---------------|
+| 1 | Buscar algo habitual y desplazarse por 2 o 3 páginas | Portadas en las filas con ISBN; relleno propio (libro abierto) en el resto; esqueleto mientras carga y fundido corto al aparecer; ninguna fila bloqueada ni error visible; marca de agua visible y no recortada por la esquina |
+| 2 | Volver hacia arriba en la misma lista | Las portadas ya vistas aparecen sin esqueleto ni fundido (caché de memoria) |
+| 3 | Abrir la ficha de un resultado con portada | La misma portada de 90 × 120 dp junto al título, sin esqueleto (caché) |
+| 4 | Fuente del sistema al 130 % y al 200 %; abrir una ficha y una lista | Ficha apilada (portada encima del título); en la lista la caja no crece y el texto baja; valorar si 200 % es aceptable |
+| 5 | "Quitar animaciones" en Accesibilidad del sistema; nueva búsqueda | Esqueletos sin brillo; las portadas aparecen sin fundido |
+| 6 | Modo avión con la lista abierta y nuevas filas | Relleno propio en las nuevas; las ya vistas siguen. Al volver la red, las que fallaron siguen con relleno hasta cerrar la app (conjunto de fallidos, ADR-048, punto 8) |
+| 7 | Tema claro y oscuro | Caja con fondo y borde visibles en los dos; relleno con contraste suficiente |
+| 8 | Contar a ojo, en esas búsquedas, cuántos resultados tienen portada real | El usuario decide si la cobertura le compensa (umbral suyo: al menos la mitad) |
+
 ## 8. Registro del debate
 
 - 2026-12-07: el architect redacta el borrador a partir de los diseños aprobados y de las
@@ -2294,6 +2531,15 @@ Comprobación manual del bloque tras M13 (y M14):
   usuario; altura de la opción 3 de ADR-045 confirmada; fila 16 precisada: sin barras de la
   app; decisiones Minor del bloque); 5d.6 y 5e.6 (decisiones Minor de los huecos de diseño
   aceptadas con el bloque).
+- 2026-12-17: diseño de portadas Approved (palabras del usuario, transmitidas literalmente por
+  la sesión principal: "Recomendadas las tres, apruebo el diseño"). 5f y 7.8 pasan a vigentes
+  y 7.8 queda LISTO: medidas exactas en `CoverDefaults` (un solo fichero para lo marcado "a
+  confirmar"), comportamiento de `CoverImage` con `rememberAsyncImagePainter` y fundido
+  propio, recurso `ic_open_book` del mockup (propio, sin aviso de terceros), cabecera apilada
+  con `containerSize` y `fontScale`, y pasos C1 a C8 con sus tests. Decisiones Minor del
+  architect: fundido solo si el esqueleto llegó a verse; esqueleto de la ficha con la misma
+  regla de apilado; separación vertical de 16 dp al apilar; timeouts por defecto sin cambios
+  (respuestas al designer en `docs/open-questions.md`, 2026-12-17).
 
 ## Fuentes
 
@@ -2310,5 +2556,11 @@ Comprobación manual del bloque tras M13 (y M14):
 | https://developer.android.com/guide/navigation/navigation-3/recipes/multiple-backstacks | El estado de la pestaña inactiva se conserva (sección 5c.6, con ADR-036) | 2026-12-09 |
 | Código de `material3` en androidx-main (`IconButton.kt` / `IconButtonDefaults`, `ColorScheme.kt`, `ContentColor.kt`, `Scaffold.kt`; android.googlesource.com) | `filledIconButtonColors(containerColor = Color.Unspecified, contentColor = contentColorFor(containerColor), ...)` aplicado con `copy` sobre los colores por defecto; `ColorScheme.contentColorFor` devuelve `Color.Unspecified` si el fondo no es un rol y el `contentColorFor` componible lo sustituye por `LocalContentColor.current`; `LocalContentColor` vale `Color.Black` por defecto; `Scaffold` usa `background` y `contentColorFor(background)` en su `Surface`. Rama `androidx-main`, no la etiqueta exacta del BOM `2026.12.00` (supuesto: mismo comportamiento) | 2026-12-09 |
 | https://raw.githubusercontent.com/androidx/androidx/androidx-main/compose/ui/ui/src/commonMain/kotlin/androidx/compose/ui/ComposeUiFlags.kt y https://developer.android.com/reference/kotlin/androidx/compose/ui/ComposeUiFlags | `isInitialFocusOnFocusableAvailable` (añadido en Compose UI 1.10.0): "Enable initial focus when a focusable is added to a screen with no focusable content", `= false` por defecto; `isFocusRestorationEnabled` depende de él y también vale `false` (sección 7.6). Rama `androidx-main`, no la etiqueta exacta del BOM `2026.12.00` | 2026-12-11 |
+| https://coil-kt.github.io/coil/compose/ | Con `rememberAsyncImagePainter` el estado es `Empty` en la primera composición "even if the image is present in the memory cache and it will be drawn in the first frame"; la subcomposición (`SubcomposeAsyncImage`) "may not be suitable" en `LazyList`; `crossfade` integrado (sección 5f.2) | 2026-12-17 |
+| https://raw.githubusercontent.com/coil-kt/coil/3.6.3/coil-compose-core/src/commonMain/kotlin/coil3/compose/AsyncImagePainter.kt | `state: StateFlow<State>` con `Empty`, `Loading`, `Success` y `Error` (Coil 3.6.3) | 2026-12-17 |
+| https://raw.githubusercontent.com/coil-kt/coil/3.6.3/coil-core/src/androidMain/kotlin/coil3/transition/CrossfadeTransition.kt | El fundido integrado no anima errores ni resultados con `DataSource.MEMORY_CACHE` (Coil 3.6.3); por eso el fundido hacia el relleno es propio | 2026-12-17 |
+| https://developer.android.com/reference/kotlin/androidx/compose/ui/platform/WindowInfo | `containerSize` (píxeles, desde Compose UI 1.8.0): tamaño de la ventana, "generally the correct signal to drive the overall layout structure"; `containerDpSize` sin versión indicada | 2026-12-17 |
+| https://slack-chats.kotlinlang.org/t/27601891 (comunidad, no oficial) | Compose lint 1.8 sugiere cambiar `LocalConfiguration.current.screenWidthDp` por `LocalWindowInfo.current.containerSize` | 2026-12-17 |
+| `presentation/.../search/SearchSkeleton.kt` (código del repositorio) | "Reducir animaciones" se detecta hoy con `Settings.Global.ANIMATOR_DURATION_SCALE != 0f`, leído una vez con `remember` | 2026-12-17 |
 | https://developer.android.com/develop/ui/compose/layouts/pager | `HorizontalPager` estable; páginas por clave (`key`); `settledPage`, `currentPage` y `scrollToPage` en `PagerState` (secciones 5d.7 y 7.7). Más detalle en ADR-044 | 2026-12-11 |
 | https://gitlab.e.foundation/e/os/android_frameworks_base/-/commit/bdc66cb5a0ef513f4306edf9156cc978b08e06e4 y commits relacionados (réplica de AOSP de un tercero, no oficial) | Con `targetSdk` >= 28 (`sAlwaysAssignFocus = mTargetSdkVersion < P`), en modo táctil ninguna vista recibe el foco inicial al arrancar la actividad (sección 7.6). No se ha leído la página oficial de cambios de Android 9 | 2026-12-11 |

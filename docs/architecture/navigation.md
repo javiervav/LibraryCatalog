@@ -684,6 +684,17 @@ usuario en dispositivo (2026-12-11). La UI no tiene tests unitarios; las funcion
   funciones puras de `TabNavigation.kt`; `MemberCardImage` tiene entrada y pantalla (M14);
   la altura de la opción 3 de ADR-045 queda confirmada por el usuario (la decisión de
   ADR-045 no cambia).
+- 2026-12-17: portadas en la lista y la ficha (ADR-046, Accepted; ADR-047 y ADR-048
+  Proposed). **Sin cambios de navegación:** ni rutas, ni claves, ni argumentos, ni atrás,
+  ni transiciones. La ficha sigue recibiendo solo `bookId` (ADR-015, pregunta 18): no se
+  pasa el ISBN ni la imagen en la clave; la ficha lee su propio ISBN del hueco de
+  `div#bookcover` y la imagen ya vista en la lista sale de la caché del cargador. Sin
+  transición compartida de la portada entre lista y ficha (la pregunta 17(b) sigue
+  vigente: transición por defecto); si el designer la propone, es una decisión aparte.
+- 2026-12-17: ADR-047 y ADR-048 Accepted y diseño de portadas Approved
+  ([portadas.md](../design/screens/portadas.md)): el diseño no propone transición compartida
+  ni cambios de navegación; la entrada anterior sigue valiendo. Tocar la portada de la fila
+  es tocar la tarjeta (mismo `onBookClick`); en la ficha la portada no responde al toque.
 
 ## Fuentes
 

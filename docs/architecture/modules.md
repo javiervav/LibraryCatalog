@@ -1,6 +1,6 @@
 # Módulos y capas
 
-Derived from: [ADR-001](adr/ADR-001-fuente-de-datos-catalogo.md), [ADR-002](adr/ADR-002-versiones-base-toolchain.md), [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-005](adr/ADR-005-cliente-http-y-parseo-html.md), [ADR-006](adr/ADR-006-version-kotlin-agp.md), [ADR-007](adr/ADR-007-politica-de-red.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-009](adr/ADR-009-anotaciones-inyeccion-en-domain.md), [ADR-010](adr/ADR-010-data-como-libreria-android.md), [ADR-011](adr/ADR-011-modelo-de-errores.md), [ADR-012](adr/ADR-012-librerias-de-tests-unitarios.md), [ADR-013](adr/ADR-013-criterio-de-seleccion-de-dependencias.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md), [ADR-016](adr/ADR-016-politica-de-parches-de-version.md), [ADR-017](adr/ADR-017-flags-de-gradle-properties.md), [ADR-019](adr/ADR-019-build-de-release.md), [ADR-020](adr/ADR-020-formato-y-analisis-estatico.md), [ADR-021](adr/ADR-021-implementacion-por-pasos.md), [ADR-022](adr/ADR-022-modelos-de-ui-propios.md), [ADR-023](adr/ADR-023-timeouts-por-defecto.md), [ADR-026](adr/ADR-026-revision-por-bloques.md), [ADR-027](adr/ADR-027-compilesdk-37-1.md), [ADR-028](adr/ADR-028-paquete-raiz-de-app.md), [ADR-029](adr/ADR-029-memoria-del-daemon-de-gradle.md), [ADR-030](adr/ADR-030-busqueda-con-un-unico-resultado.md), [ADR-034](adr/ADR-034-persistencia-local-room-3.md), [ADR-035](adr/ADR-035-fuente-unica-de-verdad-de-favoritos.md); [ADR-036](adr/ADR-036-navegacion-con-pestanas.md); [ADR-037](adr/ADR-037-orden-manual-de-favoritos.md) a [ADR-039](adr/ADR-039-orden-provisional-en-la-pantalla.md) (solo la lista de bloques); [ADR-041](adr/ADR-041-almacenamiento-de-tarjetas-de-socio.md) a [ADR-045](adr/ADR-045-barra-inferior-propia.md) (tarjeta de socio). Paquetes y contratos: [contracts.md](contracts.md)
+Derived from: [ADR-001](adr/ADR-001-fuente-de-datos-catalogo.md), [ADR-002](adr/ADR-002-versiones-base-toolchain.md), [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-005](adr/ADR-005-cliente-http-y-parseo-html.md), [ADR-006](adr/ADR-006-version-kotlin-agp.md), [ADR-007](adr/ADR-007-politica-de-red.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-009](adr/ADR-009-anotaciones-inyeccion-en-domain.md), [ADR-010](adr/ADR-010-data-como-libreria-android.md), [ADR-011](adr/ADR-011-modelo-de-errores.md), [ADR-012](adr/ADR-012-librerias-de-tests-unitarios.md), [ADR-013](adr/ADR-013-criterio-de-seleccion-de-dependencias.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md), [ADR-016](adr/ADR-016-politica-de-parches-de-version.md), [ADR-017](adr/ADR-017-flags-de-gradle-properties.md), [ADR-019](adr/ADR-019-build-de-release.md), [ADR-020](adr/ADR-020-formato-y-analisis-estatico.md), [ADR-021](adr/ADR-021-implementacion-por-pasos.md), [ADR-022](adr/ADR-022-modelos-de-ui-propios.md), [ADR-023](adr/ADR-023-timeouts-por-defecto.md), [ADR-026](adr/ADR-026-revision-por-bloques.md), [ADR-027](adr/ADR-027-compilesdk-37-1.md), [ADR-028](adr/ADR-028-paquete-raiz-de-app.md), [ADR-029](adr/ADR-029-memoria-del-daemon-de-gradle.md), [ADR-030](adr/ADR-030-busqueda-con-un-unico-resultado.md), [ADR-034](adr/ADR-034-persistencia-local-room-3.md), [ADR-035](adr/ADR-035-fuente-unica-de-verdad-de-favoritos.md); [ADR-036](adr/ADR-036-navegacion-con-pestanas.md); [ADR-037](adr/ADR-037-orden-manual-de-favoritos.md) a [ADR-039](adr/ADR-039-orden-provisional-en-la-pantalla.md) (solo la lista de bloques); [ADR-041](adr/ADR-041-almacenamiento-de-tarjetas-de-socio.md) a [ADR-045](adr/ADR-045-barra-inferior-propia.md) (tarjeta de socio); [ADR-046](adr/ADR-046-portadas-en-lista-y-ficha.md) a [ADR-048](adr/ADR-048-politica-de-red-de-las-portadas.md) (sección "Portadas", Accepted; vigente desde el diseño Approved del 2026-12-17). Paquetes y contratos: [contracts.md](contracts.md)
 
 ## Módulos
 
@@ -269,6 +269,34 @@ graph LR
     Screen -- "imagePath" --> Img["common/StoredImage<br/>(BitmapFactory.decodeFile)"]
 ```
 
+## Portadas (ADR-046 a ADR-048) — vigente (2026-12-17)
+
+> **2026-12-17.** ADR-046, ADR-047 (opción A, Coil 3.6.3) y ADR-048 (opción A, caché en
+> disco de 20 MB) **Accepted**; diseño [portadas.md](../design/screens/portadas.md)
+> **Approved**. Se implementa en el bloque `feature/covers` (pasos C1 a C8 de `ui-models.md`,
+> 7.8), listo para el developer.
+
+Sin módulos nuevos. Cambios:
+
+| Módulo | Cambio | ADR |
+|--------|--------|-----|
+| `:domain` | `coverIsbn` en `BookSummaryModel` y `BookDetailModel`; `CoverImageKey` en `domain.model` (`contracts.md`, 3d) | 046, 047 |
+| `:data` | Lectura del hueco en los parsers; `normalizeCoverIsbn`, `COVERS_ENABLED` y `coverIsbnFor` en `data.model` (`CoverRules.kt`); paquete nuevo **`data.cover`** con `cegalCoverUrl`, `FailedCoverUrls`, `CoverResponseInterceptor` y `CoverImageKeyMapper`; `data.di.CoverImageModule` con el `ImageLoader`, que construye dentro el **segundo `OkHttpClient`, solo para imágenes** (excepción a "un único cliente"; no es un binding de Hilt) con la caché HTTP en `cacheDir/covers/`. Amplía la excepción de ADR-010: `coil3.*` solo en `CoverImageKeyMapper.kt` y `CoverImageModule.kt`; `android.content.Context` solo en el `@Provides` de `CoverImageModule` | 047, 048 |
+| `:presentation` | `coil-compose`; en `common/`: `CoverDefaults.kt` (todas las medidas), `CoverImage.kt`, `AnimationsEnabled.kt`; `res/drawable/ic_open_book.xml` (recurso propio); `detail/DetailHeaderLayout.kt`; `coverIsbn` en los `UIModel` de búsqueda y ficha; fila, cabecera y esqueletos con el hueco (`ui-models.md`, 5f) | 047 |
+| `:app` | `coil-core`; `LibraryCatalogApplication` implementa `SingletonImageLoader.Factory` con un `dagger.Lazy<ImageLoader>` inyectado. Sin `@Module` nuevo ni permisos nuevos | 047 |
+
+```mermaid
+graph LR
+    subgraph presentation[":presentation"]
+        Row["Fila / ficha"] --> CI["common/CoverImage<br/>(rememberAsyncImagePainter)"]
+    end
+    subgraph data[":data"]
+        IL["ImageLoader (Coil)<br/>Mapper CoverImageKey -> URL"] --> IC["OkHttpClient de imágenes<br/>UA, 4 a la vez, sin redirecciones,<br/>caché HTTP 20 MB, filtro de relleno"]
+    end
+    CI -. "SingletonImageLoader<br/>(registrado en :app)" .-> IL
+    IC --> CEGAL[("static.cegal.es")]
+```
+
 ## Inyección de dependencias (ADR-008)
 
 Hilt 2.61 con KSP 2.3.15 (declarado en el `buildscript` raíz). Sin kapt.
@@ -442,6 +470,9 @@ graph TD
    7.7; ADR-041 a ADR-045, Accepted el 2026-12-11, sin decisiones pendientes): cambios de
    módulos en la sección "Tarjeta de socio". Implementado y probado por el usuario en
    dispositivo el 2026-12-11 (`ui-models.md`, 7.7, "Estado del bloque").
+   Portadas (rama `feature/covers` desde `main`; pasos C1 a C8 de `ui-models.md`, 7.8):
+   **listo** (ADR-046 a ADR-048 Accepted; diseño Approved el 2026-12-17); la rama no se
+   fusiona hasta la prueba de cobertura del usuario (ADR-046, condición c).
 2. **Revisión automática de cada paso:** el reviewer revisa los commits del paso. Solo
    los bloqueos vuelven al developer, como máximo dos vueltas. Desviaciones menores y
    sugerencias se acumulan para el usuario.

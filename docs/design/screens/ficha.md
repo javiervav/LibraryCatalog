@@ -8,6 +8,11 @@ del resultado (docs/open-questions.md, entradas 18 y 22-24) y para dejar el text
 seleccionable fuera de la v1 (entrada 25). Aprobada de nuevo por el usuario el 2026-12-07. Paleta azul profundo y fondo blanco.
 Mockup: [ficha.html](../mockups/ficha.html)
 
+Portadas (Approved, 2026-12-17): cambian el punto 1 de "Contenido" (cabecera con la portada de
+90 × 120 dp a la izquierda del título) y el estado 2 (esqueleto con hueco de portada).
+Palabras del usuario: "Recomendadas las tres, apruebo el diseño". Detalle en
+[portadas.md](portadas.md) y mockup [portadas-ficha.html](../mockups/portadas-ficha.html).
+
 ## Propósito
 Mostrar los datos de un libro y, sobre todo, si hay ejemplares disponibles en la Biblioteca
 González Garcés y dónde encontrarlos (estado, signatura y sala de cada uno).
@@ -22,7 +27,13 @@ Barra superior pequeña con flecha de atrás y, a la derecha, el **corazón de f
 con la ficha cargada; ver screens/favoritos.md, sección 2). Al desplazar, muestra el título
 del libro. La barra de navegación inferior **no se ve** en la ficha. El resto, de arriba abajo, en una sola columna con scroll:
 
-1. **Cabecera:** título (headlineSmall, sin límite de líneas), autores y año.
+1. **Cabecera:** a la izquierda, la **portada** en una caja fija de 90 × 120 dp (3:4), alineada
+   arriba; a su derecha, a 16 dp, título (headlineSmall, sin límite de líneas), autores y año.
+   Sin portada (o sin ISBN) se muestra el relleno propio del mismo tamaño. Con ancho de menos
+   de 340 dp o fuente del sistema de 130 % o más, la cabecera se apila: la portada, alineada
+   a la izquierda, encima del texto, que ocupa todo el ancho (umbrales provisionales, a
+   confirmar en la prueba del usuario). La portada no se amplía: tocarla no hace nada.
+   Detalle en [portadas.md](portadas.md), sección 4.
 2. **Dónde encontrarlo:**
    - Resumen de ejemplares, solo si hay más de uno: "1 de 3 ejemplares disponibles".
    - Una tarjeta por ejemplar, en el orden del OPAC (ver más abajo).
@@ -68,7 +79,7 @@ Los campos se apilan en vertical (no en columnas) para que aguanten fuentes gran
 | # | Estado | Qué ve la persona usuaria |
 |---|--------|---------------------------|
 | 1 | Ideal | Cabecera, ejemplares, datos y resumen (mockup 1 y 2). |
-| 2 | Cargando | Esqueleto completo de la ficha: barras para título, autor y año, un título de sección y dos tarjetas de ejemplar fantasma, con brillo suave animado. Se mantiene hasta que llega la respuesta o el error. Sin texto visible; los lectores de pantalla oyen "Cargando ficha…". La barra superior con atrás sigue activa y cancela la petición. |
+| 2 | Cargando | Esqueleto completo de la ficha: un bloque de 90 × 120 dp para la portada junto a las barras de título, autor y año, un título de sección y dos tarjetas de ejemplar fantasma, con brillo suave animado. Se mantiene hasta que llega la respuesta o el error. Sin texto visible; los lectores de pantalla oyen "Cargando ficha…". La barra superior con atrás sigue activa y cancela la petición. |
 | 3 | (Retirado) | Antes: espera larga con aviso y "Cancelar". Eliminado el 2026-12-07 (open-questions.md, entradas 22-23). |
 | 4 | (Descartado) | Antes: cargando con los datos del resultado (título, autores y año). Descartado el 2026-12-07 (open-questions.md, pregunta 18): a la ficha solo se le pasa el identificador del libro. Se podría retomar con un ADR nuevo si la carga resulta lenta en uso real. |
 | 5 | Error sin conexión | Icono, "Sin conexión", texto y "Reintentar". |
@@ -141,6 +152,8 @@ favoritos.html.
   anuncia con prioridad alta. La forma (contorno / relleno) distingue los estados además del
   color.
 - La disponibilidad no depende solo del color: icono + texto.
+- **La portada es decorativa:** sin descripción y fuera del orden de foco; no se anuncia si
+  carga, falla o falta. El título sigue siendo el encabezado.
 - Los esqueletos se ocultan a TalkBack y en su lugar se anuncia el estado de carga. Con
   "reducir animaciones" activado, el esqueleto no brilla. Errores con prioridad alta.
 - Áreas táctiles de 48 dp como mínimo (atrás, "Leer más" y "Reintentar").

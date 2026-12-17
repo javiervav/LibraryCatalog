@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portadas en la lista de resultados — mockup (Approved)</title>
+<style>
+  /* Web approximation, not a native Material 3 specification. Colours are provisional.
+     PROPOSED (2026-12-17): not approved. Covers are fake gradients; data is invented. */
+  :root {
+    --surface: #FFFFFF; --on-surface: #1A1C1E; --on-variant: #42474E;
+    --card: #EBEFF5; --bar: #E4E8EF; --outline: #73777F;
+    --primary: #0061A4; --on-primary: #FFFFFF; --on-primary-btn: #FFFFFF;
+    --ok: #1B6D2F; --error: #BA1A1A;
+    --skel: #D6DCE6; --skel-hi: #E3E8EF;
+    --lowest: #FFFFFF; --highest: #DDE2E9; --ovar: #C3C7CF;
+    --pill: #D7E3F8; --on-pill: #101C2B; --navbg: #EBEFF5;
+    --cw: 72px; --ch: 96px;
+  }
+  .dark {
+    --surface: #111418; --on-surface: #E1E2E8; --on-variant: #C2C7CF;
+    --card: #1C2025; --bar: #272A30; --outline: #8C9199;
+    --primary: #9FCAFF; --on-primary: #003258; --on-primary-btn: #003258;
+    --ok: #7FDA8E; --error: #FFB4AB;
+    --skel: #2C323A; --skel-hi: #383F48;
+    --lowest: #0C0F13; --highest: #32353B; --ovar: #42474E;
+    --pill: #3B4858; --on-pill: #D7E3F8; --navbg: #1C2025;
+  }
+  .b { --cw: 90px; --ch: 120px; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 24px; background: #CFD6D5; font-family: Roboto, "Segoe UI", system-ui, sans-serif; color: #161D1D; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  h2 { font-size: 18px; margin: 36px 0 4px; }
+  .note { font-size: 13px; color: #3F4948; max-width: 800px; margin: 0 0 8px; }
+  .grid { display: flex; flex-wrap: wrap; gap: 24px; margin-top: 16px; align-items: flex-start; }
+  .frame { width: 360px; }
+  .label { font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+  .annot { font-size: 12px; color: #3F4948; margin-top: 6px; }
+  .phone { width: 360px; height: 640px; background: var(--surface); color: var(--on-surface); border-radius: 28px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 2px 10px rgba(0,0,0,.25); }
+  .status { height: 24px; flex: none; display: flex; justify-content: space-between; padding: 6px 20px 0; font-size: 12px; color: var(--on-variant); }
+  .search { flex: none; margin: 8px 16px 8px; height: 56px; background: var(--bar); border-radius: 28px; display: flex; align-items: center; padding: 0 4px 0 18px; gap: 8px; }
+  .search .q { flex: 1; font-size: 16px; }
+  .icon { width: 24px; height: 24px; fill: currentColor; flex: none; }
+  .ibtn { width: 48px; height: 48px; border-radius: 24px; display: grid; place-items: center; color: var(--on-variant); }
+  .go { background: var(--primary); color: var(--on-primary-btn); }
+  .total { flex: none; padding: 4px 20px 8px; font-size: 14px; color: var(--on-variant); }
+  .list { flex: 1; overflow: hidden; padding: 0 16px 16px; display: flex; flex-direction: column; gap: 8px; }
+  .card { background: var(--card); border-radius: 16px; padding: 16px; }
+  .row { display: flex; gap: 12px; align-items: flex-start; flex: none; }
+  .txt { flex: 1; min-width: 0; }
+  .card h3 { margin: 0 0 4px; font-size: 16px; font-weight: 500; line-height: 22px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .meta { margin: 0 0 10px; font-size: 14px; color: var(--on-variant); line-height: 20px; }
+  .avail { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 500; line-height: 20px; }
+  .avail .icon { width: 20px; height: 20px; }
+  .avail.ok { color: var(--ok); }
+  .avail.no { color: var(--on-variant); }
+  /* Cover box: fixed size, neutral background, thin decorative border, image fitted (never cropped). */
+  .cv { width: var(--cw); height: var(--ch); flex: none; border: 1px solid var(--ovar); border-radius: 4px; background: var(--lowest); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  .cv.ph { background: var(--highest); border-color: transparent; color: var(--on-variant); }
+  .cv.ph .icon { width: calc(var(--cw) * .45); height: calc(var(--cw) * .45); }
+  .cv.load { border-color: transparent; background: transparent; }
+  .img { position: relative; height: 100%; aspect-ratio: var(--ar, .75); max-width: 100%; display: flex; align-items: center; justify-content: center; text-align: center; color: #fff; font-weight: 700; line-height: 1.1; padding: 6px; font-size: calc(var(--cw) * .1); }
+  .g1 { background: linear-gradient(160deg, #1F4E79, #0B2239); }
+  .g2 { background: linear-gradient(160deg, #3F7D4E, #16301E); }
+  .g3 { background: linear-gradient(160deg, #C46A2B, #5A2A0C); }
+  .g4 { background: linear-gradient(160deg, #7A3B5C, #2B1020); }
+  .wm { position: absolute; right: 0; bottom: 0; background: rgba(255,255,255,.88); color: #333; font-size: calc(var(--cw) * .05); line-height: 1.2; padding: 1px 2px; white-space: nowrap; font-weight: 400; }
+  .sk { border-radius: 8px; background: linear-gradient(90deg, var(--skel) 25%, var(--skel-hi) 50%, var(--skel) 75%); background-size: 200% 100%; animation: shimmer 1.4s linear infinite; }
+  .sk.fill { width: 100%; height: 100%; border-radius: 4px; }
+  @keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+  @media (prefers-reduced-motion: reduce) { .sk { animation: none; background: var(--skel); } }
+  .bar { height: 14px; margin-bottom: 8px; }
+  .navbar { flex: none; height: 64px; background: var(--navbg); display: flex; align-items: center; padding: 0 8px; }
+  .dest { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 11px; font-weight: 500; color: var(--on-variant); }
+  .dest.sel { color: var(--on-surface); }
+  .pill { width: 56px; height: 28px; border-radius: 14px; display: grid; place-items: center; }
+  .dest.sel .pill { background: var(--pill); color: var(--on-pill); }
+  .circle { width: 48px; height: 48px; border-radius: 24px; background: var(--primary); color: var(--on-primary-btn); display: grid; place-items: center; }
+  /* 200 % font simulation */
+  .xl .card h3 { font-size: 32px; line-height: 42px; }
+  .xl .meta { font-size: 28px; line-height: 38px; }
+  .xl .avail { font-size: 28px; line-height: 38px; }
+  .xl .avail .icon { width: 28px; height: 28px; }
+  .xl .total { font-size: 28px; }
+  /* Close-up strip */
+  .strip { display: flex; gap: 16px; flex-wrap: wrap; background: var(--surface); color: var(--on-surface); padding: 16px; border-radius: 16px; }
+  .strip .item { display: flex; flex-direction: column; gap: 6px; font-size: 12px; align-items: flex-start; max-width: 120px; }
+  .strip.dark { background: #111418; color: #E1E2E8; }
+  .cardbg { background: var(--card); padding: 12px; border-radius: 12px; display: flex; gap: 16px; flex-wrap: wrap; }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-search" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></symbol>
+  <symbol id="i-fav-o" viewBox="0 0 24 24"><path d="M16.5 3c-1.74 0-3.41.81-4.5 2.09C10.91 3.81 9.24 3 7.5 3 4.42 3 2 5.42 2 8.5c0 3.78 3.4 6.86 8.55 11.54L12 21.35l1.45-1.32C18.6 15.36 22 12.28 22 8.5 22 5.42 19.58 3 16.5 3zm-4.4 15.55l-.1.1-.1-.1C7.14 14.24 4 11.39 4 8.5 4 6.5 5.5 5 7.5 5c1.54 0 3.04.99 3.57 2.36h1.87C13.46 5.99 14.96 5 16.5 5c2 0 3.5 1.5 3.5 3.5 0 2.89-3.14 5.74-7.9 10.05z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></symbol>
+  <symbol id="i-block" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zM4 12c0-4.42 3.58-8 8-8 1.85 0 3.55.63 4.9 1.69L5.69 16.9A7.902 7.902 0 014 12zm8 8c-1.85 0-3.55-.63-4.9-1.69L18.31 7.1A7.902 7.902 0 0120 12c0 4.42-3.58 8-8 8z"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></symbol>
+  <symbol id="i-barcode" viewBox="0 0 24 24"><path d="M3 5h2v14H3zM7 5h1v14H7zM10 5h3v14h-3zM15 5h1v14h-1zM18 5h3v14h-3z"/></symbol>
+  <!-- Open-book glyph, same idea as the app icon (two pages and a spine) -->
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M11.4 6.7C9.9 5.5 7.5 5 4 5.3v11.5c3.5-.3 5.9.2 7.4 1.4z"/><path d="M12.6 6.7c1.5-1.2 3.9-1.7 7.4-1.4v11.5c-3.5-.3-5.9.2-7.4 1.4z"/></symbol>
+</svg>
+
+<h1>Portadas en la lista de resultados — Approved (2026-12-17)</h1>
+<p class="note">Aprobado el 2026-12-17: rige la alternativa A (72 × 96 dp); la B (90 × 120 dp) queda descartada y se conserva solo como registro. Palabras del usuario: "Recomendadas las tres, apruebo el diseño". Aproximación web, no una especificación nativa de Material 3. Colores provisionales. Las portadas son degradados inventados con una marca de agua simulada en la esquina inferior derecha; los títulos, autores y cifras son datos ficticios. La disponibilidad se muestra a la izquierda, bajo el texto: la esquina inferior derecha de la portada no la tapa nada. Los resultados de la lista no llevan corazón de favorito (diseño aprobado); aun así, ningún elemento futuro debe colocarse sobre esa esquina. Altura de la barra inferior: 64 dp (aprobada).</p>
+
+<h2>Alternativa A (APROBADA): miniatura de 72 × 96 dp, caja fija</h2>
+<p class="note">Fila de unos 128-130 dp (hoy 108-130). Texto de unos 212 dp de ancho a 360 dp de pantalla. Entran unas 4 filas completas.</p>
+<div class="grid">
+
+  <!-- A, claro -->
+  <div class="frame"><div class="label">A. Claro: cuatro tipos de fila (3:4, 2:3 y título largo, relleno propio, 120 × 190)</div>
+    <div class="phone">
+      <div class="status"><span>9:41</span><span>●●●</span></div>
+      <div class="search"><svg class="icon"><use href="#i-search"/></svg><span class="q">faro</span><span class="ibtn"><svg class="icon"><use href="#i-close"/></svg></span><span class="ibtn go"><svg class="icon"><use href="#i-search"/></svg></span></div>
+      <div class="total">124 resultados</div>
+      <div class="list">
+        <article class="card row"><div class="cv"><div class="img g1" style="--ar:.75"><span>El faro de la ría</span><span class="wm">TODOS TUS LIBROS .COM</span></div></div><div class="txt"><h3>El faro de la ría</h3><p class="meta">Marta Vilar Ferreiro · 2018</p><span class="avail ok"><svg class="icon"><use href="#i-check"/></svg>Disponible</span></div></article>
+        <article class="card row"><div class="cv"><div class="img g2" style="--ar:.667"><span>Crónica de un otoño</span><span class="wm">TODOS TUS LIBROS .COM</span></div></div><div class="txt"><h3>Crónica de un otoño en la costa atlántica durante los años de la posguerra</h3><p class="meta">Xoán Pazos y otros · 2004</p><span class="avail no"><svg class="icon"><use href="#i-block"/></svg>No disponible</span></div></article>
+        <article class="card row"><div class="cv ph" aria-hidden="true"><svg class="icon"><use href="#i-book"/></svg></div><div class="txt"><h3>Mapas del agua</h3><p class="meta">Lucía Ben Rial</p><span class="avail ok"><svg class="icon"><use href="#i-check"/></svg>Disponible</span></div></article>
+        <article class="card row"><div class="cv"><div class="img g3" style="--ar:.63"><span>Cociña de montaña</span><span class="wm">TODOS TUS LIBROS .COM</span></div></div><div class="txt"><h3>Cociña de montaña</h3><p class="meta">2011</p><span class="avail ok"><svg class="icon"><use href="#i-check"/></svg>Disponible</span></div></article>
+        <article class="card row"><div class="cv"><div class="img g4" style="--ar:.75"><span>Historia mínima</span><span class="wm">TODOS TUS LIBROS .COM</span></div></div><div class="txt"><h3>Historia mínima del viento</h3><p class="meta">Antón Souto · 1999</p><span class="avail no"><svg class="icon"><use href="#i-block"/></svg>No disponible</span></div></article>
+      </div>
+      <div class="navbar"><div class="dest sel"><span class="pill"><svg class="icon"><use href="#i-search"/></svg></span>Búsqueda</div><div class="dest"><span class="circle"><svg class="icon"><use href="#i-barcode"/></svg></span></div><div class="dest"><span class="pill"><svg class="icon"><use href="#i-fav-o"/></svg></span>Favoritos</div></div>
+    </div>
+    <div class="annot">Cada portada se encaja entera en la caja de 72 × 96 dp, centrada; las proporciones distintas dejan franjas laterales neutras. La caja es siempre del mismo tamaño: la fila no cambia de altura al llegar la imagen. La marca de agua queda dentro de la imagen y se ve (apenas legible a este tamaño).</div>
+  </div>
+
+  <!-- A, oscuro -->
+  <div class="frame"><div class="label">A. Oscuro</div>
+    <div class="phone dark">
+      <div class="status"><span>9:41</span><span>●●●</span></div>
+      <div class="search"><svg class="icon"><use href="#i-search"/></svg><span class="q">faro</span><span class="ibtn"><svg class="icon"><use href="#i-close"/></svg></span><span class="ibtn go"><svg class="icon"><use href="#i-search"/></svg></span></div>
+      <div class="total">124 resultados</div>
+      <div class="list">
+        <article class="card row"><div class="cv"><div class="img g1" style="--ar:.75"><span>El faro de la ría</span><span class="wm">TODOS TUS LIBROS .COM</span></div></div><div class="txt"><h3>El faro de la ría</h3><p class="meta">Marta Vilar Ferreiro · 2018</p><span class="avail ok"><svg class="icon"><use href="#i-check"/></svg>Disponible</span></div></article>
+        <article class="card row"><div class="cv"><div class="img g2" style="--ar:.667"><span>Crónica de un otoño</span><span class="wm">TODOS TUS LIBROS .COM</span></div></div><div class="txt"><h3>Crónica de un otoño en la costa atlántica durante los años de la posguerra</h3><p class="meta">Xoán Pazos y otros · 2004</p><span class="avail no"><svg class="icon"><use href="#i-block"/></svg>No disponible</span></div></article>
+        <article class="card row"><div class="cv ph" aria-hidden="true"><svg class="icon"><use href="#i-book"/></svg></div><div class="txt"><h3>Mapas del agua</h3><p class="meta">Lucía Ben Rial</p><span class="avail ok"><svg class="icon"><use href="#i-check"/></svg>Disponible</span></div></article>
+        <article class="card row"><div class="cv"><div class="img g3" style="--ar:.63"><span>Cociña de montaña</span><span class="wm">TODOS TUS LIBROS .COM</span></div></div><div class="txt"><h3>Cociña de montaña</h3><p class="meta">2011</p><span class="avail ok"><svg class="icon"><use href="#i-check"/></svg>Disponible</span></div></article>
+        <article class="card row"><div class="cv"><div class="img g4" style="--ar:.75"><span>Historia mínima</span><span class="wm">TODOS TUS LIBROS .COM</span></div></div><div class="txt"><h3>Historia mínima del viento</h3><p class="meta">Antón Souto · 1999</p><span class="avail no"><svg class="icon"><use href="#i-block"/></svg>No disponible</span></div></article>
+      </div>
+      <div class="navbar"><div class="dest sel"><span class="pill"><svg class="icon"><use href="#i-search"/></svg></span>Búsqueda</div><div class="dest"><span class="circle"><svg class="icon"><use href="#i-barcode"/></svg></span></div><div class="dest"><span class="pill"><svg class="icon"><use href="#i-fav-o"/></svg></span>Favoritos</div></div>
+    </div>
+    <div class="annot">La caja de portada usa surfaceContainerLowest (#0C0F13) y un borde outlineVariant; el relleno propio, surfaceContainerHighest (#32353B).</div>
+  </div>
+
+  <!-- A, cargando cada portada -->
+  <div class="frame"><div class="label">A. Portadas cargando (la lista ya está; llegan las imágenes)</div>
+    <div class="phone">
+      <div class="status"><span>9:41</span><span>●●●</span></div>
+      <div class="search"><svg class="icon"><use href="#i-search"/></svg><span class="q">faro</span><span class="ibtn"><svg class="icon"><use href="#i-close"/></svg></span><span class="ibtn go"><svg class="icon"><use href="#i-search"/></svg></span></div>
+      <div class="total">124 resultados</div>
+      <div class="list">
+        <article class="card row"><div class="cv load"><div class="sk fill"></div></div><div class="txt"><h3>El faro de la ría</h3><p class="meta">Marta Vilar Ferreiro · 2018</p><span class="avail ok"><svg class="icon"><use href="#i-check"/></svg>Disponible</span></div></article>
+        <article class="card row"><div class="cv load"><div class="sk fill"></div></div><div class="txt"><h3>Crónica de un otoño en la costa atlántica durante los años de la posguerra</h3><p class="meta">Xoán Pazos y otros · 2004</p><span class="avail no"><svg class="icon"><use href="#i-block"/></svg>No disponible</span></div></article>
+        <article class="card row"><div class="cv ph" aria-hidden="true"><svg class="icon"><use href="#i-book"/></svg></div><div class="txt"><h3>Mapas del agua</h3><p class="meta">Lucía Ben Rial</p><span class="avail ok"><svg class="icon"><use href="#i-check"/></svg>Disponible</span></div></article>
+        <article class="card row"><div class="cv"><div class="img g3" style="--ar:.63"><span>Cociña de montaña</span><span class="wm">TODOS TUS LIBROS .COM</span></div></div><div class="txt"><h3>Cociña de montaña</h3><p class="meta">2011</p><span class="avail ok"><svg class="icon"><use href="#i-check"/></svg>Disponible</span></div></article>
+        <article class="card row"><div class="cv load"><div class="sk fill"></div></div><div class="txt"><h3>Historia mínima del viento</h3><p class="meta">Antón Souto · 1999</p><span class="avail no"><svg class="icon"><use href="#i-block"/></svg>No disponible</span></div></article>
+      </div>
+      <div class="navbar"><div class="dest sel"><span class="pill"><svg class="icon"><use href="#i-search"/></svg></span>Búsqueda</div><div class="dest"><span class="circle"><svg class="icon"><use href="#i-barcode"/></svg></span></div><div class="dest"><span class="pill"><svg class="icon"><use href="#i-fav-o"/></svg></span>Favoritos</div></div>
+    </div>
+    <div class="annot">Fila 1, 2 y 5: con ISBN, esperando la imagen (esqueleto con el brillo existente). Fila 3: sin ISBN, relleno propio al instante, sin esqueleto. Fila 4: ya llegó. El texto de la fila nunca espera a la imagen.</div>
+  </div>
+
+  <!-- A, esqueleto de la primera búsqueda -->
+  <div class="frame"><div class="label">A. Primera búsqueda cargando (esqueleto de la lista, estado 2 actualizado)</div>
+    <div class="phone">
+      <div class="status"><span>9:41</span><span>●●●</span></div>
+      <div class="search"><svg class="icon"><use href="#i-search"/></svg><span class="q">faro</span><span class="ibtn"><svg class="icon"><use href="#i-close"/></svg></span><span class="ibtn go"><svg class="icon"><use href="#i-search"/></svg></span></div>
+      <div class="list" style="padding-top:8px">
+        <div class="card row"><div class="cv load"><div class="sk fill"></div></div><div class="txt"><div class="sk bar" style="width:90%"></div><div class="sk bar" style="width:60%"></div><div class="sk bar" style="width:45%;margin-top:14px"></div></div></div>
+        <div class="card row"><div class="cv load"><div class="sk fill"></div></div><div class="txt"><div class="sk bar" style="width:85%"></div><div class="sk bar" style="width:70%"></div><div class="sk bar" style="width:40%;margin-top:14px"></div></div></div>
+        <div class="card row"><div class="cv load"><div class="sk fill"></div></div><div class="txt"><div class="sk bar" style="width:95%"></div><div class="sk bar" style="width:50%"></div><div class="sk bar" style="width:45%;margin-top:14px"></div></div></div>
+        <div class="card row"><div class="cv load"><div class="sk fill"></div></div><div class="txt"><div class="sk bar" style="width:80%"></div><div class="sk bar" style="width:65%"></div><div class="sk bar" style="width:40%;margin-top:14px"></div></div></div>
+        <div class="card row"><div class="cv load"><div class="sk fill"></div></div><div class="txt"><div class="sk bar" style="width:88%"></div><div class="sk bar" style="width:55%"></div><div class="sk bar" style="width:42%;margin-top:14px"></div></div></div>
+      </div>
+      <div class="navbar"><div class="dest sel"><span class="pill"><svg class="icon"><use href="#i-search"/></svg></span>Búsqueda</div><div class="dest"><span class="circle"><svg class="icon"><use href="#i-barcode"/></svg></span></div><div class="dest"><span class="pill"><svg class="icon"><use href="#i-fav-o"/></svg></span>Favoritos</div></div>
+    </div>
+    <div class="annot">Las cinco tarjetas fantasma reservan la caja de la portada (72 × 96 dp), así que al llegar los resultados no hay salto de altura. Sin texto visible; los lectores de pantalla siguen oyendo "Buscando…".</div>
+  </div>
+
+  <!-- A, fuente 200 % -->
+  <div class="frame"><div class="label">A. Fuente del sistema al 200 % (simulada)</div>
+    <div class="phone xl">
+      <div class="status"><span>9:41</span><span>●●●</span></div>
+      <div class="search"><svg class="icon"><use href="#i-search"/></svg><span class="q">faro</span><span class="ibtn"><svg class="icon"><use href="#i-close"/></svg></span><span class="ibtn go"><svg class="icon"><use href="#i-search"/></svg></span></div>
+      <div class="total">124 resultados</div>
+      <div class="list">
+        <article class="card row"><div class="cv"><div class="img g1" style="--ar:.75"><span>El faro de la ría</span><span class="wm">TODOS TUS LIBROS .COM</span></div></div><div class="txt"><h3>El faro de la ría</h3><p class="meta">Marta Vilar Ferreiro · 2018</p><span class="avail ok"><svg class="icon"><use href="#i-check"/></svg>Disponible</span></div></article>
+        <article class="card row"><div class="cv ph" aria-hidden="true"><svg class="icon"><use href="#i-book"/></svg></div><div class="txt"><h3>Crónica de un otoño en la costa atlántica</h3><p class="meta">Xoán Pazos y otros · 2004</p><span class="avail no"><svg class="icon"><use href="#i-block"/></svg>No disponible</span></div></article>
+      </div>
+      <div class="navbar"><div class="dest sel"><span class="pill"><svg class="icon"><use href="#i-search"/></svg></span>Búsqueda</div><div class="dest"><span class="circle"><svg class="icon"><use href="#i-barcode"/></svg></span></div><div class="dest"><span class="pill"><svg class="icon"><use href="#i-fav-o"/></svg></span>Favoritos</div></div>
+    </div>
+    <div class="annot">La caja no escala con la fuente (es una imagen, no texto) y queda alineada arriba con el título. El texto pasa a más líneas; el título sigue limitado a 2 líneas con elipsis (regla aprobada). A este tamaño la columna de texto queda estrecha: es el punto débil de la alternativa A y más aún de la B.</div>
+  </div>
+</div>
+
+<h2>Alternativa B (descartada, solo registro): miniatura de 90 × 120 dp</h2>
+<p class="note">Más grande y más fiel a la resolución máxima de la imagen en pantallas de 3x, pero la fila mide unos 152 dp (+22 a +44 dp respecto a hoy), el texto queda en unos 194 dp y entran unas 3,5 filas.</p>
+<div class="grid">
+  <div class="frame"><div class="label">B. Claro</div>
+    <div class="phone b">
+      <div class="status"><span>9:41</span><span>●●●</span></div>
+      <div class="search"><svg class="icon"><use href="#i-search"/></svg><span class="q">faro</span><span class="ibtn"><svg class="icon"><use href="#i-close"/></svg></span><span class="ibtn go"><svg class="icon"><use href="#i-search"/></svg></span></div>
+      <div class="total">124 resultados</div>
+      <div class="list">
+        <article class="card row"><div class="cv"><div class="img g1" style="--ar:.75"><span>El faro de la ría</span><span class="wm">TODOS TUS LIBROS .COM</span></div></div><div class="txt"><h3>El faro de la ría</h3><p class="meta">Marta Vilar Ferreiro · 2018</p><span class="avail ok"><svg class="icon"><use href="#i-check"/></svg>Disponible</span></div></article>
+        <article class="card row"><div class="cv"><div class="img g2" style="--ar:.667"><span>Crónica de un otoño</span><span class="wm">TODOS TUS LIBROS .COM</span></div></div><div class="txt"><h3>Crónica de un otoño en la costa atlántica durante los años de la posguerra</h3><p class="meta">Xoán Pazos y otros · 2004</p><span class="avail no"><svg class="icon"><use href="#i-block"/></svg>No disponible</span></div></article>
+        <article class="card row"><div class="cv ph" aria-hidden="true"><svg class="icon"><use href="#i-book"/></svg></div><div class="txt"><h3>Mapas del agua</h3><p class="meta">Lucía Ben Rial</p><span class="avail ok"><svg class="icon"><use href="#i-check"/></svg>Disponible</span></div></article>
+        <article class="card row"><div class="cv"><div class="img g3" style="--ar:.63"><span>Cociña de montaña</span><span class="wm">TODOS TUS LIBROS .COM</span></div></div><div class="txt"><h3>Cociña de montaña</h3><p class="meta">2011</p><span class="avail ok"><svg class="icon"><use href="#i-check"/></svg>Disponible</span></div></article>
+      </div>
+      <div class="navbar"><div class="dest sel"><span class="pill"><svg class="icon"><use href="#i-search"/></svg></span>Búsqueda</div><div class="dest"><span class="circle"><svg class="icon"><use href="#i-barcode"/></svg></span></div><div class="dest"><span class="pill"><svg class="icon"><use href="#i-fav-o"/></svg></span>Favoritos</div></div>
+    </div>
+    <div class="annot">Misma lógica que A con la caja de 90 × 120 dp. Se ven unas 3,5 filas frente a las 4 de A; con 20 filas por página la página mide unos 3.200 dp frente a unos 2.760 dp.</div>
+  </div>
+
+  <div class="frame"><div class="label">B. Oscuro</div>
+    <div class="phone b dark">
+      <div class="status"><span>9:41</span><span>●●●</span></div>
+      <div class="search"><svg class="icon"><use href="#i-search"/></svg><span class="q">faro</span><span class="ibtn"><svg class="icon"><use href="#i-close"/></svg></span><span class="ibtn go"><svg class="icon"><use href="#i-search"/></svg></span></div>
+      <div class="total">124 resultados</div>
+      <div class="list">
+        <article class="card row"><div class="cv"><div class="img g1" style="--ar:.75"><span>El faro de la ría</span><span class="wm">TODOS TUS LIBROS .COM</span></div></div><div class="txt"><h3>El faro de la ría</h3><p class="meta">Marta Vilar Ferreiro · 2018</p><span class="avail ok"><svg class="icon"><use href="#i-check"/></svg>Disponible</span></div></article>
+        <article class="card row"><div class="cv ph" aria-hidden="true"><svg class="icon"><use href="#i-book"/></svg></div><div class="txt"><h3>Mapas del agua</h3><p class="meta">Lucía Ben Rial</p><span class="avail ok"><svg class="icon"><use href="#i-check"/></svg>Disponible</span></div></article>
+        <article class="card row"><div class="cv"><div class="img g4" style="--ar:.667"><span>Historia mínima</span><span class="wm">TODOS TUS LIBROS .COM</span></div></div><div class="txt"><h3>Historia mínima del viento</h3><p class="meta">Antón Souto · 1999</p><span class="avail no"><svg class="icon"><use href="#i-block"/></svg>No disponible</span></div></article>
+      </div>
+      <div class="navbar"><div class="dest sel"><span class="pill"><svg class="icon"><use href="#i-search"/></svg></span>Búsqueda</div><div class="dest"><span class="circle"><svg class="icon"><use href="#i-barcode"/></svg></span></div><div class="dest"><span class="pill"><svg class="icon"><use href="#i-fav-o"/></svg></span>Favoritos</div></div>
+    </div>
+  </div>
+</div>
+
+<h2>Detalle de la caja (72 × 96 dp y 90 × 120 dp): estados y proporciones</h2>
+<p class="note">Sobre el fondo de la tarjeta (claro y oscuro). De izquierda a derecha: esperando la imagen, 3:4, 2:3, 120 × 190 y relleno propio. Franjas laterales: surfaceContainerLowest. Esquina de la caja: 4 dp, para no comerse la marca de agua.</p>
+<div class="grid">
+  <div class="cardbg" style="background:#EBEFF5">
+    <div class="item" style="font-size:12px"><div class="cv load"><div class="sk fill"></div></div>Cargando</div>
+    <div class="item" style="font-size:12px"><div class="cv"><div class="img g1" style="--ar:.75"><span>3:4</span><span class="wm">TODOS TUS LIBROS .COM</span></div></div>3:4</div>
+    <div class="item" style="font-size:12px"><div class="cv"><div class="img g2" style="--ar:.667"><span>2:3</span><span class="wm">TODOS TUS LIBROS .COM</span></div></div>2:3</div>
+    <div class="item" style="font-size:12px"><div class="cv"><div class="img g3" style="--ar:.63"><span>120×190</span><span class="wm">TODOS TUS LIBROS .COM</span></div></div>120 × 190</div>
+    <div class="item" style="font-size:12px"><div class="cv ph"><svg class="icon"><use href="#i-book"/></svg></div>Relleno propio</div>
+  </div>
+  <div class="cardbg dark" style="background:#1C2025;color:#E1E2E8"><div class="dark" style="display:contents">
+    <div class="item" style="font-size:12px"><div class="cv load"><div class="sk fill"></div></div>Cargando</div>
+    <div class="item" style="font-size:12px"><div class="cv"><div class="img g1" style="--ar:.75"><span>3:4</span><span class="wm">TODOS TUS LIBROS .COM</span></div></div>3:4</div>
+    <div class="item" style="font-size:12px"><div class="cv"><div class="img g2" style="--ar:.667"><span>2:3</span><span class="wm">TODOS TUS LIBROS .COM</span></div></div>2:3</div>
+    <div class="item" style="font-size:12px"><div class="cv"><div class="img g3" style="--ar:.63"><span>120×190</span><span class="wm">TODOS TUS LIBROS .COM</span></div></div>120 × 190</div>
+    <div class="item" style="font-size:12px"><div class="cv ph"><svg class="icon"><use href="#i-book"/></svg></div>Relleno propio</div>
+  </div></div>
+</div>
+
+<h2>Transición al aparecer la imagen (secuencia)</h2>
+<p class="note">Esqueleto, fundido de 150 ms, imagen. Con "reducir animaciones" del sistema: el esqueleto no brilla y la imagen sustituye al esqueleto sin fundido. Si la imagen ya está en la caché de memoria al componerse la fila, aparece directamente, sin esqueleto ni fundido. El mismo fundido sirve para pasar de esqueleto a relleno propio cuando falla la carga.</p>
+<div class="grid">
+  <div class="cardbg" style="background:#EBEFF5;align-items:flex-end">
+    <div class="item" style="font-size:12px"><div class="cv load"><div class="sk fill"></div></div>0 ms: esqueleto</div>
+    <div class="item" style="font-size:12px"><div class="cv" style="position:relative"><div class="sk fill" style="position:absolute;inset:0;opacity:.5"></div><div class="img g1" style="--ar:.75;opacity:.5"><span>El faro</span><span class="wm">TODOS TUS LIBROS .COM</span></div></div>75 ms: mezcla</div>
+    <div class="item" style="font-size:12px"><div class="cv"><div class="img g1" style="--ar:.75"><span>El faro</span><span class="wm">TODOS TUS LIBROS .COM</span></div></div>150 ms: imagen</div>
+    <div class="item" style="font-size:12px;margin-left:24px"><div class="cv load"><div class="sk fill"></div></div>Si falla: esqueleto</div>
+    <div class="item" style="font-size:12px"><div class="cv ph"><svg class="icon"><use href="#i-book"/></svg></div>150 ms: relleno propio</div>
+  </div>
+</div>
+
+</body>
+</html>
