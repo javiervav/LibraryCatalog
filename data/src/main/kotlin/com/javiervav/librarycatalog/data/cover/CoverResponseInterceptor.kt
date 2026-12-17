@@ -15,7 +15,7 @@ private const val NOT_FOUND = 404
 /**
  * OkHttp application interceptor of the image client (ADR-048). Being an application interceptor,
  * it also filters responses served from the HTTP cache. Anything that is not a real cover becomes
- * a synthetic "no cover" response, which the image loader turns into an error (the UI then draws
+ * a synthetic "no cover" response (two allowed sources: CEGAL and the Rede, each with its own rule), which the image loader turns into an error (the UI then draws
  * its own placeholder).
  */
 internal class CoverResponseInterceptor(
@@ -30,7 +30,9 @@ internal class CoverResponseInterceptor(
         val request = chain.request()
         val url = request.url.toString()
 
-        if (!url.startsWith(CEGAL_COVER_PREFIX)) return noCover(request)
+        val isCegal = url.startsWith(CEGAL_COVER_PREFIX)
+        val isRede = url.startsWith(REDE_LOCAL_COVER_PREFIX)
+        if (!isCegal && !isRede) return noCover(request)
         if (failed.contains(url)) return noCover(request)
 
         val response = try {
@@ -42,7 +44,7 @@ internal class CoverResponseInterceptor(
         }
 
         val isCover = try {
-            isRealCover(response)
+            isRealCover(response, isRede)
         } catch (e: IOException) {
             response.close()
             if (!chain.call().isCanceled()) failed.add(url)
@@ -56,12 +58,16 @@ internal class CoverResponseInterceptor(
         return response
     }
 
-    private fun isRealCover(response: Response): Boolean {
+    private fun isRealCover(response: Response, isRede: Boolean): Boolean {
         if (response.code != 200) return false
         val contentType = response.header("Content-Type") ?: return false
         if (!contentType.startsWith("image/")) return false
         val bytes = response.peekBody(MAX_COVER_BYTES + 1).bytes()
         if (bytes.size > MAX_COVER_BYTES) return false
+        if (isRede) {
+            // The Rede answers 200 image/gif of 43 bytes when a record has no cover (ADR-051, point 6).
+            return bytes.size >= REDE_MIN_COVER_BYTES
+        }
         // Size first, hash only when the size matches (ADR-048, point 6).
         if (bytes.size == fillerSize && md5Hex(bytes) == fillerMd5) return false
         return true

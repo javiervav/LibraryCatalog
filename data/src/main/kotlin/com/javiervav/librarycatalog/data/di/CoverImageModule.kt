@@ -6,6 +6,7 @@ import coil3.network.okhttp.OkHttpNetworkFetcherFactory
 import com.javiervav.librarycatalog.data.cover.CoverImageKeyMapper
 import com.javiervav.librarycatalog.data.cover.CoverResponseInterceptor
 import com.javiervav.librarycatalog.data.cover.FailedCoverUrls
+import com.javiervav.librarycatalog.data.cover.LocalCoverCacheInterceptor
 import com.javiervav.librarycatalog.data.network.UserAgentInterceptor
 import dagger.Module
 import dagger.Provides
@@ -50,6 +51,8 @@ internal object CoverImageModule {
                 UserAgentInterceptor(UserAgentInterceptor.format(appInfo.versionName, appInfo.androidVersion)),
             )
             .addInterceptor(CoverResponseInterceptor(failed))
+            // Network interceptor so the HTTP cache stores the rewritten headers (ADR-051, point 7).
+            .addNetworkInterceptor(LocalCoverCacheInterceptor())
             .build()
         return ImageLoader.Builder(context)
             .diskCache(null)
