@@ -12,6 +12,4 @@ internal data class BookDetailDto(
     val summary: String?,
     /** Every copy of the record, from any library. Filtering is a later step. */
     val items: List<ItemDto>,
-    /** Raw `class` of the qlees-thumbnail span inside div#bookcover, or null. Not validated. */
-    val coverSlotIsbn: String?,
 )

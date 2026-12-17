@@ -64,15 +64,43 @@ class CoverRulesTest {
     @Test
     fun `covers are enabled by default`() {
         assertEquals(true, COVERS_ENABLED)
-        assertEquals("9788496874213", coverIsbnFor("9788496874213"))
+        assertEquals("9788496874213", coverIsbnFrom(listOf("9788496874213")))
     }
 
     @Test
-    fun `coverIsbnFor enabled normalises and disabled gives null`() {
-        assertEquals("9788484311515", coverIsbnFor("8484311511", enabled = true))
-        assertNull(coverIsbnFor("8484311511", enabled = false))
-        assertNull(coverIsbnFor("9788496874213", enabled = false))
-        assertNull(coverIsbnFor("not an isbn", enabled = true))
-        assertNull(coverIsbnFor(null, enabled = true))
+    fun `coverIsbnFrom enabled normalises and disabled gives null`() {
+        assertEquals("9788484311515", coverIsbnFrom(listOf("84-8431-151-1"), enabled = true))
+        assertNull(coverIsbnFrom(listOf("84-8431-151-1"), enabled = false))
+        assertNull(coverIsbnFrom(listOf("9788496874213"), enabled = false))
+        assertNull(coverIsbnFrom(listOf("not an isbn"), enabled = true))
+        assertNull(coverIsbnFrom(emptyList(), enabled = true))
+    }
+
+    @Test
+    fun `coverIsbnFrom takes the first valid value in list order`() {
+        assertEquals("9788484311515", coverIsbnFrom(listOf("1130-9091", "84-8914-219-9", "84-8431-151-1", "9788496874213")))
+        assertEquals("9788496874213", coverIsbnFrom(listOf("9788496874213", "84-8431-151-1")))
+        assertEquals("9788484313106", coverIsbnFrom(listOf("84-8431-310-7 (v. 1)")))
+    }
+
+    @Test
+    fun `firstIsbnCandidate keeps the leading run of digits, hyphens and X`() {
+        assertEquals("84-8431-310-7", firstIsbnCandidate("84-8431-310-7 (v. 1)"))
+        assertEquals("978-84-15628-07-1", firstIsbnCandidate("978-84-15628-07-1."))
+        assertEquals("84-8431-474-X", firstIsbnCandidate("  84-8431-474-X  "))
+        assertEquals("84-9814-218-0", firstIsbnCandidate("84-9814-218-0 (v.2)"))
+        assertEquals("9788496874213", firstIsbnCandidate("9788496874213"))
+        assertEquals("84-9814-065-x", firstIsbnCandidate("84-9814-065-x"))
+        assertNull(firstIsbnCandidate("(v. 1) 84-8431-310-7"))
+        assertNull(firstIsbnCandidate(""))
+        assertNull(firstIsbnCandidate("   "))
+        assertNull(firstIsbnCandidate("ISBN 84-8431-310-7"))
+    }
+
+    @Test
+    fun `candidate with a leading non-ISBN run is not valid`() {
+        assertNull(coverIsbnFrom(listOf("(v. 1) 84-8431-310-7")))
+        assertEquals("9788484314745", coverIsbnFrom(listOf("84-8431-474-X")))
+        assertEquals("9788460927129", coverIsbnFrom(listOf("84-609-2712-1")))
     }
 }

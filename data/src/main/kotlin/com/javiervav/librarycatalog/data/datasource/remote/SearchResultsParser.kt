@@ -69,7 +69,7 @@ private fun parseResult(row: Element): SearchResultDto? {
         authors = authors,
         rawDate = coins["rft.date"]?.firstOrNull(),
         availableAtTargetLibrary = isAvailableAtTargetLibrary(row),
-        coverSlotIsbn = row.selectFirst("span[id^=qlees-thumbnail]").coverSlotValue(),
+        isbns = coins["rft.isbn"].orEmpty(),
     )
 }
 

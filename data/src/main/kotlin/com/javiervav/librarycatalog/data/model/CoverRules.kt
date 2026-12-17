@@ -24,9 +24,27 @@ internal fun normalizeCoverIsbn(raw: String?): String? {
 /** The single cover switch (exit plan, ADR-048 point 9). false = no cover ISBN anywhere. */
 internal const val COVERS_ENABLED: Boolean = true
 
-/** What the conversions store in coverIsbn: normalizeCoverIsbn(slot) if enabled, else null. */
-internal fun coverIsbnFor(slot: String?, enabled: Boolean = COVERS_ENABLED): String? =
-    if (enabled) normalizeCoverIsbn(slot) else null
+private val ISBN_CANDIDATE_REGEX = Regex("^[0-9Xx-]+")
+
+/**
+ * Leading ISBN-like run of [raw] after trimming: characters '0'..'9', '-', 'X' or 'x', up to the
+ * first other character. "84-8431-310-7 (v. 1)" -> "84-8431-310-7";
+ * "978-84-15628-07-1." -> "978-84-15628-07-1"; "(v. 1) 84-..." -> null (nothing at the start).
+ * Null if the run is empty. No validation here.
+ */
+internal fun firstIsbnCandidate(raw: String): String? =
+    ISBN_CANDIDATE_REGEX.find(raw.trim())?.value
+
+/**
+ * What the conversions store in coverIsbn: if [enabled], the first value of [isbns] whose
+ * firstIsbnCandidate passes normalizeCoverIsbn (in list order); else, or if none, null.
+ */
+internal fun coverIsbnFrom(isbns: List<String>, enabled: Boolean = COVERS_ENABLED): String? =
+    if (enabled) {
+        isbns.firstNotNullOfOrNull { raw -> firstIsbnCandidate(raw)?.let(::normalizeCoverIsbn) }
+    } else {
+        null
+    }
 
 /** Nine digits followed by a digit or X, with weighted sum (10..1) divisible by 11. */
 private fun isValidIsbn10(isbn: String): Boolean {

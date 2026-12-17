@@ -8,8 +8,9 @@ data class BookSummaryModel(
     val year: String?, // display text, ISBD punctuation removed (", 2020" -> "2020")
     val isAvailable: Boolean, // available copies at González Garcés
     /**
-     * Valid ISBN-13 taken from the result's cover slot, or null (no slot, invalid ISBN or covers
-     * disabled). Source-neutral: the image URL is built only in :data.
+     * Valid ISBN-13 (13 digits, ISBN-10 converted with recomputed check digit): the first valid
+     * ISBN among the result's COinS rft.isbn values, or null: none valid or covers disabled.
+     * Source-neutral: the image URL is built only in :data (ADR-048, point 7; origin, ADR-050).
      */
     val coverIsbn: String?,
 )

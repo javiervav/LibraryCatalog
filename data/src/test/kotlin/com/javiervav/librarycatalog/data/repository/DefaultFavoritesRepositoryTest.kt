@@ -42,7 +42,7 @@ class DefaultFavoritesRepositoryTest {
 
     private val target = "Town – Miguel González Garcés"
 
-    private fun dto(items: List<ItemDto>) = BookDetailDto("9", "Title", listOf("Author"), ", 2020", null, emptyList(), null, items, null)
+    private fun dto(items: List<ItemDto>) = BookDetailDto("9", "Title", listOf("Author"), ", 2020", null, emptyList(), null, items)
 
     private fun item(library: String, call: String, available: Boolean) = ItemDto(
         homeLibrary = library,

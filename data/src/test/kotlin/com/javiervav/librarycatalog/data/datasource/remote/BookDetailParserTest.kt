@@ -196,19 +196,19 @@ class BookDetailParserTest {
     }
 
     @Test
-    fun `real page gives the raw cover slot`() {
-        assertEquals("9788432236372", parseBookDetail(realPage).coverSlotIsbn)
+    fun `real page gives the COinS ISBN`() {
+        assertEquals(listOf("978-84-322-3637-2"), parseBookDetail(realPage).isbns)
     }
 
     @Test
-    fun `page without cover slot gives null and not an error`() {
-        assertNull(parseBookDetail(minimalPage()).coverSlotIsbn)
+    fun `real page with empty COinS ISBN gives the visible ISBN without the final dot`() {
+        val detail = parseBookDetail(fixture("detail-9788415628071.html"))
+
+        assertEquals(listOf("978-84-15628-07-1"), detail.isbns)
     }
 
     @Test
-    fun `cover slot outside div bookcover is ignored`() {
-        val body = "<span id=\"qlees-thumbnail1\" class=\"9788432236372\"></span>"
-
-        assertNull(parseBookDetail(minimalPage(body = body)).coverSlotIsbn)
+    fun `page without ISBN gives an empty list and not an error`() {
+        assertEquals(emptyList(), parseBookDetail(minimalPage()).isbns)
     }
 }

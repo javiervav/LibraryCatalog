@@ -17,7 +17,7 @@ internal fun SearchResultDto.toModel(): BookSummaryModel = BookSummaryModel(
     authors = authors,
     year = rawDate?.let(::normalizeYear),
     isAvailable = availableAtTargetLibrary,
-    coverIsbn = coverIsbnFor(coverSlotIsbn),
+    coverIsbn = coverIsbnFrom(isbns),
 )
 
 /** Removes ISBD punctuation around a date (", 2020" -> "2020"). Blank gives null. */

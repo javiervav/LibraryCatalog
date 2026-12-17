@@ -43,7 +43,6 @@ internal fun parseBookDetail(html: String): BookDetailDto {
         isbns = isbns,
         summary = summaryText(document, "summary"),
         items = document.select("table#holdingst tr[typeof=Offer]").mapNotNull { parseItem(it) },
-        coverSlotIsbn = document.selectFirst("div#bookcover span[id^=qlees-thumbnail]").coverSlotValue(),
     )
 }
 
@@ -81,11 +80,5 @@ private fun parseItem(row: Element): ItemDto? {
         dueDate = row.selectFirst("td.date_due")?.text().blankToNull(),
     )
 }
-
-/**
- * Raw `class` of a Qlees thumbnail slot (it holds the ISBN as the OPAC wrote it). Absent slot or
- * blank class gives null. Validation and normalisation are not done here.
- */
-internal fun Element?.coverSlotValue(): String? = this?.attr("class").blankToNull()
 
 private fun String?.blankToNull(): String? = this?.trim()?.ifEmpty { null }

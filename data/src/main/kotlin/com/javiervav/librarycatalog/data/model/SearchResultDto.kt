@@ -7,6 +7,9 @@ internal data class SearchResultDto(
     /** Publication date as the OPAC gives it in COinS, with ISBD punctuation (e.g. ", 2005"). */
     val rawDate: String?,
     val availableAtTargetLibrary: Boolean,
-    /** Raw `class` attribute of span[id^=qlees-thumbnail] inside the row, or null. Not validated. */
-    val coverSlotIsbn: String?,
+    /**
+     * Raw `rft.isbn` values of the row's COinS, in order, as parseCoins gives them (URL-decoded,
+     * trimmed, non-blank). Empty if none. No default value (ADR-050).
+     */
+    val isbns: List<String>,
 )

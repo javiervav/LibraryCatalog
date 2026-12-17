@@ -20,7 +20,7 @@ internal fun BookDetailDto.toModel(): BookDetailModel = BookDetailModel(
     isbns = isbns,
     summary = summary,
     copies = items.filter { it.isFromTargetLibrary() }.map { it.toModel() },
-    coverIsbn = coverIsbnFor(coverSlotIsbn),
+    coverIsbn = coverIsbnFrom(isbns),
 )
 
 internal fun ItemDto.toModel(): BookCopyModel = BookCopyModel(
@@ -45,5 +45,5 @@ internal fun BookDetailDto.toSearchResultDto(): SearchResultDto = SearchResultDt
     authors = authors,
     rawDate = rawDate,
     availableAtTargetLibrary = items.any { it.isFromTargetLibrary() && it.isAvailable() },
-    coverSlotIsbn = coverSlotIsbn,
+    isbns = isbns,
 )

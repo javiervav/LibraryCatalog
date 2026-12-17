@@ -204,29 +204,49 @@ class SearchResultsParserTest {
     }
 
     @Test
-    fun `keyword page gives the raw cover slot of Qlees slots and null for local slots`() {
+    fun `keyword page gives the COinS ISBNs of each row, raw`() {
         val results = parseSearchResults(fixture("search-keyword-frank-miller.html")).results
 
-        assertEquals("8498144922", results[0].coverSlotIsbn)
-        assertNull(results[1].coverSlotIsbn) // local-thumbnail2
-        assertEquals("8484311511", results[2].coverSlotIsbn) // kept raw, not normalised
-        assertNull(results[4].coverSlotIsbn) // local-thumbnail5
-        assertEquals("9788496874213", results[5].coverSlotIsbn) // qlees-thumbnail6
+        assertEquals(listOf("84-9814-492-2"), results[0].isbns)
+        assertEquals(listOf("84-8914-219-9"), results[1].isbns) // local-thumbnail2, invalid check digit
+        assertEquals(listOf("84-8431-151-1"), results[2].isbns)
+        assertEquals(listOf("978-84-96874-21-3 (v.1)"), results[5].isbns) // qlees-thumbnail6
     }
 
     @Test
-    fun `missing cover slot gives null and not an error`() {
+    fun `quijote page keeps the ISBN of the row with a single ISBN and none for empty COinS`() {
+        val results = parseSearchResults(fixture("search-quijote.html")).results
+
+        assertEquals(listOf("978-84-322-3637-2"), results.single { it.biblionumber == "1803751" }.isbns)
+        assertEquals(emptyList(), results.single { it.biblionumber == "492216" }.isbns)
+    }
+
+    @Test
+    fun `batman page gives empty ISBNs for the five rows with empty COinS and one value for the rest`() {
+        val results = parseSearchResults(fixture("search-batman-caballero-maldito.html")).results
+
+        assertEquals(17, results.size)
+        val empty = results.filter { it.isbns.isEmpty() }.map { it.biblionumber }.toSet()
+        assertEquals(setOf("1567555", "961610", "446580", "1247575", "446591"), empty)
+        assertTrue(results.filter { it.isbns.isNotEmpty() }.all { it.isbns.size == 1 })
+        assertEquals(listOf("84-8431-310-7 (v. 1)"), results.single { it.biblionumber == "446555" }.isbns)
+        assertEquals(listOf("84-8431-474-X"), results.single { it.biblionumber == "446576" }.isbns)
+    }
+
+    @Test
+    fun `row without COinS gives no ISBNs and not an error`() {
         val result = parseSearchResults(page(row())).results.single()
 
-        assertNull(result.coverSlotIsbn)
+        assertEquals(emptyList(), result.isbns)
     }
 
     @Test
-    fun `blank cover slot class gives null`() {
-        val extra = "<span id=\"qlees-thumbnail1\" class=\" \"></span>"
+    fun `COinS ISBNs are URL-decoded and blank ones dropped`() {
+        val coins = "<span class=\"Z3988\" title=\"ctx_ver=Z39.88&amp;amp;rft.isbn=84-8431-310-7+(v.+1)" +
+            "&amp;amp;rft.isbn=&amp;amp;rft.isbn=978-84-15628-07-1\"></span>"
 
-        val result = parseSearchResults(page(row(extra = extra))).results.single()
+        val result = parseSearchResults(page(row(extra = coins))).results.single()
 
-        assertNull(result.coverSlotIsbn)
+        assertEquals(listOf("84-8431-310-7 (v. 1)", "978-84-15628-07-1"), result.isbns)
     }
 }

@@ -120,7 +120,6 @@ class BookDetailConversionsTest {
                 item(homeLibrary = "Another", callNumber = "Y"),
                 item(callNumber = "second"),
             ),
-            coverSlotIsbn = null,
         )
 
         val model = dto.toModel()
@@ -137,7 +136,7 @@ class BookDetailConversionsTest {
 
     @Test
     fun `no copies at the target library gives empty list`() {
-        val dto = BookDetailDto("1", "T", emptyList(), null, null, emptyList(), null, listOf(item(homeLibrary = "Other")), null)
+        val dto = BookDetailDto("1", "T", emptyList(), null, null, emptyList(), null, listOf(item(homeLibrary = "Other")))
 
         val model = dto.toModel()
 
@@ -173,14 +172,29 @@ class BookDetailConversionsTest {
     }
 
     @Test
-    fun `detail cover slot gives ISBN-13 and invalid or absent gives null`() {
-        fun cover(slot: String?) =
-            BookDetailDto("1", "T", emptyList(), null, null, emptyList(), null, emptyList(), slot).toModel().coverIsbn
+    fun `detail ISBNs give the first valid ISBN-13 and invalid or absent give null`() {
+        fun cover(vararg isbns: String) =
+            BookDetailDto("1", "T", emptyList(), null, null, isbns.toList(), null, emptyList()).toModel().coverIsbn
 
         assertEquals("9788432236372", cover("9788432236372"))
-        assertEquals("9788484311515", cover("8484311511"))
+        assertEquals("9788484311515", cover("84-8431-151-1"))
+        assertEquals("9788415628071", cover("978-84-15628-07-1"))
+        assertEquals("9788484311515", cover("1130-9091", "84-8431-151-1"))
         assertNull(cover("9788432236373"))
-        assertNull(cover(null))
+        assertNull(cover())
+    }
+
+    @Test
+    fun `real detail page without COinS ISBN uses the visible ISBN for the cover`() {
+        val html = checkNotNull(javaClass.classLoader?.getResourceAsStream("detail-9788415628071.html"))
+            .use { it.readBytes().toString(Charsets.UTF_8) }
+
+        val dto = parseBookDetail(html)
+
+        assertEquals(listOf("978-84-15628-07-1"), dto.isbns)
+        assertEquals("9788415628071", dto.toModel().coverIsbn)
+        assertEquals(listOf("978-84-15628-07-1"), dto.toSearchResultDto().isbns)
+        assertEquals("9788415628071", dto.toSearchResultDto().toModel().coverIsbn)
     }
 
     @Test

@@ -15,7 +15,7 @@ class SearchConversionsTest {
         title: String = "El Quijote / Cervantes",
         authors: List<String> = listOf("Cervantes, Miguel de"),
         available: Boolean = true,
-    ) = SearchResultDto("42", title, authors, rawDate, available, null)
+    ) = SearchResultDto("42", title, authors, rawDate, available, emptyList())
 
     @Test
     fun `result maps every field and keeps the raw title`() {
@@ -68,13 +68,32 @@ class SearchConversionsTest {
     }
 
     @Test
-    fun `cover slot is normalised to ISBN-13 and invalid or absent gives null`() {
-        fun cover(slot: String?) = SearchResultDto("42", "T", emptyList(), null, true, slot).toModel().coverIsbn
+    fun `ISBNs are normalised to ISBN-13 and invalid or absent give null`() {
+        fun cover(vararg isbns: String) =
+            SearchResultDto("42", "T", emptyList(), null, true, isbns.toList()).toModel().coverIsbn
 
-        assertEquals("9788484311515", cover("8484311511"))
+        assertEquals("9788484311515", cover("84-8431-151-1"))
         assertEquals("9788496874213", cover("9788496874213"))
-        assertNull(cover("8489142199"))
-        assertNull(cover(null))
+        assertEquals("9788496874213", cover("978-84-96874-21-3 (v.1)"))
+        assertNull(cover("84-8914-219-9"))
+        assertNull(cover())
+    }
+
+    @Test
+    fun `real batman page gives a cover ISBN for rows with ISBN and null for the five without`() {
+        val html = checkNotNull(javaClass.classLoader?.getResourceAsStream("search-batman-caballero-maldito.html"))
+            .use { it.readBytes().toString(Charsets.UTF_8) }
+
+        val models = parseSearchResults(html).results.map { it.toModel() }.associateBy { it.id.value }
+
+        assertEquals(17, models.size)
+        val withoutIsbn = setOf("1567555", "961610", "446580", "1247575", "446591")
+        assertEquals(withoutIsbn, models.filterValues { it.coverIsbn == null }.keys)
+        assertEquals(12, models.values.count { it.coverIsbn != null })
+        assertEquals("9788460927129", models.getValue("446564").coverIsbn)
+        assertEquals("9788484314745", models.getValue("446576").coverIsbn)
+        assertEquals("9788484313106", models.getValue("446555").coverIsbn)
+        assertEquals("9788467449051", models.getValue("785340").coverIsbn)
     }
 
     @Test
