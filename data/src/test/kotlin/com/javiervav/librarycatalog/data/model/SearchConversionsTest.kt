@@ -14,7 +14,7 @@ class SearchConversionsTest {
         title: String = "El Quijote / Cervantes",
         authors: List<String> = listOf("Cervantes, Miguel de"),
         available: Boolean = true,
-    ) = SearchResultDto("42", title, authors, rawDate, available)
+    ) = SearchResultDto("42", title, authors, rawDate, available, null)
 
     @Test
     fun `result maps every field and keeps the raw title`() {

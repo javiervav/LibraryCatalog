@@ -194,4 +194,21 @@ class BookDetailParserTest {
     fun `truncated real page throws SourceException`() {
         assertFailsWith<SourceException> { parseBookDetail(realPage.take(500)) }
     }
+
+    @Test
+    fun `real page gives the raw cover slot`() {
+        assertEquals("9788432236372", parseBookDetail(realPage).coverSlotIsbn)
+    }
+
+    @Test
+    fun `page without cover slot gives null and not an error`() {
+        assertNull(parseBookDetail(minimalPage()).coverSlotIsbn)
+    }
+
+    @Test
+    fun `cover slot outside div bookcover is ignored`() {
+        val body = "<span id=\"qlees-thumbnail1\" class=\"9788432236372\"></span>"
+
+        assertNull(parseBookDetail(minimalPage(body = body)).coverSlotIsbn)
+    }
 }

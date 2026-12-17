@@ -22,6 +22,7 @@ class CopyRulesTest {
         isbns = emptyList(),
         summary = null,
         items = items.toList(),
+        coverSlotIsbn = "9788432236372",
     )
 
     @Test
@@ -46,7 +47,7 @@ class CopyRulesTest {
         val result = detail(item()).toSearchResultDto()
 
         assertEquals(
-            SearchResultDto("42", "  Raw title / Author  ", listOf("Author, A"), ", 2020", true),
+            SearchResultDto("42", "  Raw title / Author  ", listOf("Author, A"), ", 2020", true, "9788432236372"),
             result,
         )
     }

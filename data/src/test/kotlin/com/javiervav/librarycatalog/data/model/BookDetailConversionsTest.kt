@@ -120,6 +120,7 @@ class BookDetailConversionsTest {
                 item(homeLibrary = "Another", callNumber = "Y"),
                 item(callNumber = "second"),
             ),
+            coverSlotIsbn = null,
         )
 
         val model = dto.toModel()
@@ -136,7 +137,7 @@ class BookDetailConversionsTest {
 
     @Test
     fun `no copies at the target library gives empty list`() {
-        val dto = BookDetailDto("1", "T", emptyList(), null, null, emptyList(), null, listOf(item(homeLibrary = "Other")))
+        val dto = BookDetailDto("1", "T", emptyList(), null, null, emptyList(), null, listOf(item(homeLibrary = "Other")), null)
 
         val model = dto.toModel()
 

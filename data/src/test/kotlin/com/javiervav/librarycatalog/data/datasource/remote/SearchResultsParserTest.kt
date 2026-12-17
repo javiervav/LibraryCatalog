@@ -202,4 +202,31 @@ class SearchResultsParserTest {
         assertEquals(53, page.totalCount)
         assertTrue(page.hasNextPage)
     }
+
+    @Test
+    fun `keyword page gives the raw cover slot of Qlees slots and null for local slots`() {
+        val results = parseSearchResults(fixture("search-keyword-frank-miller.html")).results
+
+        assertEquals("8498144922", results[0].coverSlotIsbn)
+        assertNull(results[1].coverSlotIsbn) // local-thumbnail2
+        assertEquals("8484311511", results[2].coverSlotIsbn) // kept raw, not normalised
+        assertNull(results[4].coverSlotIsbn) // local-thumbnail5
+        assertEquals("9788496874213", results[5].coverSlotIsbn) // qlees-thumbnail6
+    }
+
+    @Test
+    fun `missing cover slot gives null and not an error`() {
+        val result = parseSearchResults(page(row())).results.single()
+
+        assertNull(result.coverSlotIsbn)
+    }
+
+    @Test
+    fun `blank cover slot class gives null`() {
+        val extra = "<span id=\"qlees-thumbnail1\" class=\" \"></span>"
+
+        val result = parseSearchResults(page(row(extra = extra))).results.single()
+
+        assertNull(result.coverSlotIsbn)
+    }
 }

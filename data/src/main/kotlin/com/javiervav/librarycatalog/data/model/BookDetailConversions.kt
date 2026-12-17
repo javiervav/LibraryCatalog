@@ -45,4 +45,5 @@ internal fun BookDetailDto.toSearchResultDto(): SearchResultDto = SearchResultDt
     authors = authors,
     rawDate = rawDate,
     availableAtTargetLibrary = items.any { it.isFromTargetLibrary() && it.isAvailable() },
+    coverSlotIsbn = coverSlotIsbn,
 )
