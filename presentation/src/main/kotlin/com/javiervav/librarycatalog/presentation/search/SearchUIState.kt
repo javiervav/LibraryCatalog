@@ -11,6 +11,8 @@ data class BookSummaryUIModel(
     val hasMoreAuthors: Boolean,
     val year: String?,
     val isAvailable: Boolean,
+    /** Valid ISBN-13 for the cover, or null (no cover). */
+    val coverIsbn: String?,
 )
 
 sealed interface SearchUIState {

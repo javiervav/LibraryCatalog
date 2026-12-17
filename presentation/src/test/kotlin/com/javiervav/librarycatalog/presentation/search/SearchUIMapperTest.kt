@@ -49,6 +49,16 @@ class SearchUIMapperTest {
     }
 
     @Test
+    fun `coverIsbn is copied from the model`() {
+        assertEquals("9788498387087", aBookSummaryModel(coverIsbn = "9788498387087").toUIModel().coverIsbn)
+    }
+
+    @Test
+    fun `null coverIsbn stays null`() {
+        assertNull(aBookSummaryModel(coverIsbn = null).toUIModel().coverIsbn)
+    }
+
+    @Test
     fun `null year stays null`() {
         assertNull(aBookSummaryModel(year = null).toUIModel().year)
     }

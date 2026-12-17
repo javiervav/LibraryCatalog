@@ -17,6 +17,8 @@ data class BookDetailUIModel(
     val showCopiesSummary: Boolean,
     /** Design: only if publisher or ISBN exist. */
     val showDataSection: Boolean,
+    /** Valid ISBN-13 for the cover, or null (no cover). */
+    val coverIsbn: String?,
 )
 
 data class BookCopyUIModel(
