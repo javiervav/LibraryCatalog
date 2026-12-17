@@ -38,7 +38,7 @@ class CoverRulesTest {
 
     @Test
     fun `ISBN-13 without 978 or 979 prefix is rejected even with a valid check digit`() {
-        assertNull(normalizeCoverIsbn("9778496874219"))
+        assertNull(normalizeCoverIsbn("9778496874214"))
     }
 
     @Test

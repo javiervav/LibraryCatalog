@@ -36,9 +36,6 @@ internal object CoverDefaults {
 
     const val FADE_MILLIS: Int = 150
 
-    /** Minimum height of the result card: box + 2 x 16 dp padding (documentation only; not applied). */
-    val ListCardMinHeight: Dp = 128.dp
-
     /** TO CONFIRM: stack the detail header if the window width is below this. */
     val DetailStackBelowWidth: Dp = 340.dp
 
