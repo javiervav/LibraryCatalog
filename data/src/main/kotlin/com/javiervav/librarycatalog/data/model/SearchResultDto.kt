@@ -12,4 +12,6 @@ internal data class SearchResultDto(
      * trimmed, non-blank). Empty if none. No default value (ADR-050).
      */
     val isbns: List<String>,
+    /** True if the row (td.bibliocol) contains a span[id^=local-thumbnail]. The class is not read. */
+    val hasLocalCoverSlot: Boolean,
 )

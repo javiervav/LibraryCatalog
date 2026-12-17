@@ -15,7 +15,7 @@ class SearchConversionsTest {
         title: String = "El Quijote / Cervantes",
         authors: List<String> = listOf("Cervantes, Miguel de"),
         available: Boolean = true,
-    ) = SearchResultDto("42", title, authors, rawDate, available, emptyList())
+    ) = SearchResultDto("42", title, authors, rawDate, available, emptyList(), false)
 
     @Test
     fun `result maps every field and keeps the raw title`() {
@@ -70,7 +70,7 @@ class SearchConversionsTest {
     @Test
     fun `ISBNs are normalised to ISBN-13 and invalid or absent give null`() {
         fun cover(vararg isbns: String) =
-            SearchResultDto("42", "T", emptyList(), null, true, isbns.toList()).toModel().coverIsbn
+            SearchResultDto("42", "T", emptyList(), null, true, isbns.toList(), false).toModel().coverIsbn
 
         assertEquals("9788484311515", cover("84-8431-151-1"))
         assertEquals("9788496874213", cover("9788496874213"))
@@ -108,5 +108,24 @@ class SearchConversionsTest {
         assertEquals("9788484311515", models[2].coverIsbn)
         assertEquals("9788496874213", models[5].coverIsbn)
         assertEquals("9788498140651", models.single { it.id == BookId("557016") }.coverIsbn)
+    }
+
+    @Test
+    fun `real lists give the local cover id of the rows with a local slot and null for the rest`() {
+        fun models(name: String) = checkNotNull(javaClass.classLoader?.getResourceAsStream(name))
+            .use { parseSearchResults(it.readBytes().toString(Charsets.UTF_8)) }
+            .results.map { it.toModel() }
+
+        val batman = models("search-batman-caballero-maldito.html")
+        val batmanIds = setOf("1567555", "961610", "446580", "1247575", "446591")
+        assertEquals(batmanIds, batman.mapNotNull { it.localCoverId }.toSet())
+        assertTrue(batman.all { it.localCoverId == null || it.localCoverId == it.id.value })
+        assertEquals(12, batman.count { it.localCoverId == null })
+        assertTrue(batman.all { (it.localCoverId == null) != (it.coverIsbn == null) })
+
+        val miller = models("search-keyword-frank-miller.html")
+        assertEquals(setOf("610143", "1220971", "1220942"), miller.mapNotNull { it.localCoverId }.toSet())
+        assertTrue(miller.all { it.localCoverId == null || it.localCoverId == it.id.value })
+        assertEquals(17, miller.count { it.localCoverId == null })
     }
 }

@@ -249,4 +249,33 @@ class SearchResultsParserTest {
 
         assertEquals(listOf("84-8431-310-7 (v. 1)", "978-84-15628-07-1"), result.isbns)
     }
+
+    @Test
+    fun `batman page reads the local slot in the five rows without ISBN and in no other`() {
+        val results = parseSearchResults(fixture("search-batman-caballero-maldito.html")).results
+
+        val withSlot = results.filter { it.hasLocalCoverSlot }.map { it.biblionumber }.toSet()
+        assertEquals(setOf("1567555", "961610", "446580", "1247575", "446591"), withSlot)
+        assertEquals(12, results.count { !it.hasLocalCoverSlot })
+    }
+
+    @Test
+    fun `keyword page reads the local slot in three rows and in no other`() {
+        val results = parseSearchResults(fixture("search-keyword-frank-miller.html")).results
+
+        val withSlot = results.filter { it.hasLocalCoverSlot }.map { it.biblionumber }.toSet()
+        assertEquals(setOf("610143", "1220971", "1220942"), withSlot)
+        assertEquals(17, results.count { !it.hasLocalCoverSlot })
+    }
+
+    @Test
+    fun `local slot outside the row is ignored and the class is not read`() {
+        val outside = parseSearchResults(page(row() + "<tr><td><span id=\"local-thumbnail9\"></span></td></tr>"))
+        val classless = parseSearchResults(page(row(extra = "<span id=\"local-thumbnail1\" class=\"x y\"></span>")))
+        val none = parseSearchResults(page(row(extra = "<span id=\"qlees-thumbnail1\"></span>")))
+
+        assertFalse(outside.results.single().hasLocalCoverSlot)
+        assertTrue(classless.results.single().hasLocalCoverSlot)
+        assertFalse(none.results.single().hasLocalCoverSlot)
+    }
 }

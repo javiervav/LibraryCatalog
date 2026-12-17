@@ -77,3 +77,25 @@ private fun isbn13CheckDigit(first12: String): Char {
     }
     return '0' + (ISBN_13_MODULUS - sum % ISBN_13_MODULUS) % ISBN_13_MODULUS
 }
+
+/** Switch for the Rede's local covers only (exit plan, ADR-051 point 9). COVERS_ENABLED still turns off everything. */
+internal const val LOCAL_COVERS_ENABLED: Boolean = true
+
+/**
+ * [biblionumber] if [enabled], [coverIsbn] is null, [hasLocalCoverSlot] is true and [biblionumber]
+ * is non-empty and made only of the ASCII digits '0'..'9' (not Char.isDigit(), which accepts other
+ * Unicode digits); else null.
+ */
+internal fun localCoverIdFor(
+    coverIsbn: String?,
+    hasLocalCoverSlot: Boolean,
+    biblionumber: String,
+    enabled: Boolean = COVERS_ENABLED && LOCAL_COVERS_ENABLED,
+): String? =
+    if (enabled && coverIsbn == null && hasLocalCoverSlot && biblionumber.isNotEmpty() &&
+        biblionumber.all { it in '0'..'9' }
+    ) {
+        biblionumber
+    } else {
+        null
+    }

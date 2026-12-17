@@ -211,4 +211,22 @@ class BookDetailParserTest {
     fun `page without ISBN gives an empty list and not an error`() {
         assertEquals(emptyList(), parseBookDetail(minimalPage()).isbns)
     }
+
+    @Test
+    fun `real pages read the local slot`() {
+        assertEquals(true, parseBookDetail(fixture("detail-9788415628071.html")).hasLocalCoverSlot)
+        assertEquals(false, parseBookDetail(realPage).hasLocalCoverSlot)
+    }
+
+    @Test
+    fun `local slot as span or div inside bookcover is read and outside it is not`() {
+        val asSpan = parseBookDetail(minimalPage(body = "<div id=\"bookcover\"><span id=\"local-thumbnail-preview\"></span></div>"))
+        val asDiv = parseBookDetail(minimalPage(body = "<div id=\"bookcover\"><div id=\"local-thumbnail-preview\"></div></div>"))
+        val outside = parseBookDetail(minimalPage(body = "<div id=\"local-thumbnail-preview\"></div>"))
+
+        assertEquals(true, asSpan.hasLocalCoverSlot)
+        assertEquals(true, asDiv.hasLocalCoverSlot)
+        assertEquals(false, outside.hasLocalCoverSlot)
+        assertEquals(false, parseBookDetail(minimalPage()).hasLocalCoverSlot)
+    }
 }

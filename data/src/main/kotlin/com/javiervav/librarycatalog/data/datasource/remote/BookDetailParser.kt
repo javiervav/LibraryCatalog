@@ -43,6 +43,7 @@ internal fun parseBookDetail(html: String): BookDetailDto {
         isbns = isbns,
         summary = summaryText(document, "summary"),
         items = document.select("table#holdingst tr[typeof=Offer]").mapNotNull { parseItem(it) },
+        hasLocalCoverSlot = document.selectFirst("div#bookcover [id=local-thumbnail-preview]") != null,
     )
 }
 

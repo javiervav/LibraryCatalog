@@ -103,4 +103,16 @@ class CoverRulesTest {
         assertEquals("9788484314745", coverIsbnFrom(listOf("84-8431-474-X")))
         assertEquals("9788460927129", coverIsbnFrom(listOf("84-609-2712-1")))
     }
+
+    @Test
+    fun `localCoverIdFor gives the biblionumber only without ISBN, with slot and ASCII digits`() {
+        assertEquals("1567555", localCoverIdFor(null, true, "1567555"))
+        assertNull(localCoverIdFor("9788415628071", true, "1567555"))
+        assertNull(localCoverIdFor(null, false, "1567555"))
+        assertNull(localCoverIdFor(null, true, ""))
+        assertNull(localCoverIdFor(null, true, "15675a5"))
+        assertNull(localCoverIdFor(null, true, "1567555 "))
+        assertNull(localCoverIdFor(null, true, "\uFF11\uFF15\uFF16"))
+        assertNull(localCoverIdFor(null, true, "1567555", enabled = false))
+    }
 }
