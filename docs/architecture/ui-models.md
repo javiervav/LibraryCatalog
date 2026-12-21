@@ -1,6 +1,6 @@
 # Modelos de UI: UIState, UIEvent, Mutation y UIModel por pantalla
 
-Derived from: [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-007](adr/ADR-007-politica-de-red.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-011](adr/ADR-011-modelo-de-errores.md), [ADR-012](adr/ADR-012-librerias-de-tests-unitarios.md), [ADR-014](adr/ADR-014-paginacion-de-resultados.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md), [ADR-021](adr/ADR-021-implementacion-por-pasos.md), [ADR-022](adr/ADR-022-modelos-de-ui-propios.md), [ADR-023](adr/ADR-023-timeouts-por-defecto.md), [ADR-024](adr/ADR-024-texto-de-busqueda-en-la-ui.md), [ADR-025](adr/ADR-025-estado-tras-cierre-del-proceso.md), [ADR-026](adr/ADR-026-revision-por-bloques.md), [ADR-030](adr/ADR-030-busqueda-con-un-unico-resultado.md) (solo sección 7), [ADR-032](adr/ADR-032-busqueda-por-palabra-clave.md) (solo sección 7.1, pasos 10 y 11); [ADR-033](adr/ADR-033-datos-de-favoritos-y-peticiones.md), [ADR-034](adr/ADR-034-persistencia-local-room-3.md) y [ADR-035](adr/ADR-035-fuente-unica-de-verdad-de-favoritos.md) (secciones 3, 5b, 5c y 7.3); [ADR-036](adr/ADR-036-navegacion-con-pestanas.md) (solo 7.3, paso F11); [ADR-037](adr/ADR-037-orden-manual-de-favoritos.md), [ADR-038](adr/ADR-038-arrastre-para-reordenar.md) y [ADR-039](adr/ADR-039-orden-provisional-en-la-pantalla.md) (solo las partes de reordenar de 5c.2 y 5c.6, la sección 5c.8 y la 7.4); [ADR-040](adr/ADR-040-comprobacion-solo-en-favoritos-de-un-bloque.md) (tarjeta de un bloque y de varios bloques en 5c.1 y 5c.4 a 5c.8, y la sección 7.5); [ADR-041](adr/ADR-041-almacenamiento-de-tarjetas-de-socio.md) a [ADR-045](adr/ADR-045-barra-inferior-propia.md) (secciones 5d, 5e y 7.7); [ADR-046](adr/ADR-046-portadas-en-lista-y-ficha.md), [ADR-047](adr/ADR-047-libreria-de-imagenes-para-portadas.md) y [ADR-048](adr/ADR-048-politica-de-red-de-las-portadas.md) y [ADR-049](adr/ADR-049-artefacto-coil-en-app.md), Accepted (secciones 5f y 7.8, vigentes desde el diseño Approved del 2026-12-17, [portadas.md](../design/screens/portadas.md)); [ADR-050](adr/ADR-050-isbn-de-la-obra-para-la-portada.md), Accepted (solo 7.8.1, paso C9); [ADR-051](adr/ADR-051-portada-local-de-la-rede-por-biblionumber.md), Accepted el 2026-12-17 (5f.5 y pasos C10 a C13 de 7.8.1; diseño Approved mantenido para las imágenes de la Rede, decisión del usuario del 2026-12-17)
+Derived from: [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-007](adr/ADR-007-politica-de-red.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-011](adr/ADR-011-modelo-de-errores.md), [ADR-012](adr/ADR-012-librerias-de-tests-unitarios.md), [ADR-014](adr/ADR-014-paginacion-de-resultados.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md), [ADR-021](adr/ADR-021-implementacion-por-pasos.md), [ADR-022](adr/ADR-022-modelos-de-ui-propios.md), [ADR-023](adr/ADR-023-timeouts-por-defecto.md), [ADR-024](adr/ADR-024-texto-de-busqueda-en-la-ui.md), [ADR-025](adr/ADR-025-estado-tras-cierre-del-proceso.md), [ADR-026](adr/ADR-026-revision-por-bloques.md), [ADR-030](adr/ADR-030-busqueda-con-un-unico-resultado.md) (solo sección 7), [ADR-032](adr/ADR-032-busqueda-por-palabra-clave.md) (solo sección 7.1, pasos 10 y 11); [ADR-033](adr/ADR-033-datos-de-favoritos-y-peticiones.md), [ADR-034](adr/ADR-034-persistencia-local-room-3.md) y [ADR-035](adr/ADR-035-fuente-unica-de-verdad-de-favoritos.md) (secciones 3, 5b, 5c y 7.3); [ADR-036](adr/ADR-036-navegacion-con-pestanas.md) (solo 7.3, paso F11); [ADR-037](adr/ADR-037-orden-manual-de-favoritos.md), [ADR-038](adr/ADR-038-arrastre-para-reordenar.md) y [ADR-039](adr/ADR-039-orden-provisional-en-la-pantalla.md) (solo las partes de reordenar de 5c.2 y 5c.6, la sección 5c.8 y la 7.4); [ADR-040](adr/ADR-040-comprobacion-solo-en-favoritos-de-un-bloque.md) (tarjeta de un bloque y de varios bloques en 5c.1 y 5c.4 a 5c.8, y la sección 7.5); [ADR-041](adr/ADR-041-almacenamiento-de-tarjetas-de-socio.md) a [ADR-045](adr/ADR-045-barra-inferior-propia.md) (secciones 5d, 5e y 7.7); [ADR-046](adr/ADR-046-portadas-en-lista-y-ficha.md), [ADR-047](adr/ADR-047-libreria-de-imagenes-para-portadas.md) y [ADR-048](adr/ADR-048-politica-de-red-de-las-portadas.md) y [ADR-049](adr/ADR-049-artefacto-coil-en-app.md), Accepted (secciones 5f y 7.8, vigentes desde el diseño Approved del 2026-12-17, [portadas.md](../design/screens/portadas.md)); [ADR-050](adr/ADR-050-isbn-de-la-obra-para-la-portada.md), Accepted (solo 7.8.1, paso C9); [ADR-051](adr/ADR-051-portada-local-de-la-rede-por-biblionumber.md), Accepted el 2026-12-17 (5f.5 y pasos C10 a C13 de 7.8.1; diseño Approved mantenido para las imágenes de la Rede, decisión del usuario del 2026-12-17), [ADR-052](adr/ADR-052-abebooks-como-respaldo-de-cegal.md), Accepted el 2026-12-21 (paso C14 de 7.8.2, solo `:data`)
 
 > **Estado: Vigente.** Aprobado por el usuario el 2026-12-07. Las decisiones están en la
 > sección 8 (Registro del debate).
@@ -2440,6 +2440,46 @@ se fusiona sin ellas, ADR-046, condición c):
 | 13 | C13 | Cerrar la app del todo (quitarla de recientes), volver a abrirla y repetir la búsqueda | Las portadas de la Rede aparecen igual, con un esqueleto como mucho breve (salen de la caché en disco de 30 días, sin petición al OPAC; no medible a simple vista, es la única comprobación de extremo a extremo de la caché reescrita) y las filas locales sin portada siguen con el relleno |
 | 14 | C13 | Desde esa lista, abrir "Batman: caballero maldito" (1567555) | La fila muestra la portada de la Rede (sin marca de agua) y la ficha la de CEGAL (con marca de agua), con un esqueleto y un fundido breves en la ficha (no está en la caché de memoria; la comprobación 3 de 7.8 no aplica a estas obras). Consecuencia aceptada por el usuario (decisión 3, 2026-12-17); si al verlo no le convence, pregunta para el designer |
 
+### 7.8.2 Ampliación del bloque `feature/covers`: AbeBooks como respaldo de CEGAL (C14 **LISTO**)
+
+**Estado (2026-12-21): C14 LISTO para el developer, después de que el reviewer apruebe C13.**
+Depende de [ADR-052](adr/ADR-052-abebooks-como-respaldo-de-cegal.md), **Accepted** el 2026-12-21
+con la opción A en los diez puntos (palabras del usuario, transmitidas literalmente por la sesión
+principal: "Acepto ADR-052 con las tres recomendaciones"). Contrato: `contracts.md`, 3d.2. Reglas:
+`conventions.md`, "Portadas".
+
+- **Rama:** la misma, `feature/covers`. **Orden:** C14 después de C13 aprobado (no toca los
+  ficheros de C13, pero así el usuario prueba el bloque entero de una vez).
+- **Sin cambios en `:domain`, `:presentation` ni `:app`**, ni en `CoverImageModule`,
+  `CoverImageKeyMapper`, `LocalCoverCacheInterceptor` (código) ni en el diseño. Sin dependencias
+  nuevas. El cambio visible (más portadas en filas con ISBN, algunas sin marca de agua o fotos de un
+  ejemplar) es la consecuencia aceptada por el usuario con el ADR.
+- **Done** (CLAUDE.md): `./gradlew` compila, los tests unitarios pasan y `./gradlew lint` no da
+  errores ni avisos.
+- **Criterio de aceptación del bloque:** se suman las comprobaciones 15 a 18 de abajo a las de 7.8
+  y 7.8.1; la rama no se fusiona sin ellas (ADR-046, condición c).
+
+| Paso | Ámbito | Contenido | Tests |
+|------|--------|-----------|-------|
+| C14. Respaldo de AbeBooks (ADR-052) — **LISTO** (tras C13 aprobado) | Base común (`:data`) | En `data.model` (`CoverRules.kt`): `ABEBOOKS_COVERS_ENABLED = true`. En `data.cover`: `ABEBOOKS_COVER_PREFIX`, `abeBooksCoverUrl`, `isbn13FromCegalCoverUrl` (pura; recalcula el dígito de control) y `ABEBOOKS_MIN_COVER_BYTES = 1_024`. `CoverResponseInterceptor` gana el parámetro `abeBooksEnabled: Boolean = COVERS_ENABLED && ABEBOOKS_COVERS_ENABLED` (solo para tests; producción sigue pasando solo `failed`) y el algoritmo de 3d.2: con URL de CEGAL, si la respuesta no es portada por contenido (o la URL ya falló), cierra la respuesta, apunta la URL de CEGAL en fallidos y hace un segundo `chain.proceed` con `chain.request().newBuilder().url(abeBooksCoverUrl(isbn13)).build()`; con `IOException` de CEGAL o llamada cancelada, sin respaldo; reglas de AbeBooks: 200, `image/*`, como mucho 1 MB y al menos 1.024 bytes; fallo de AbeBooks → su URL a fallidos y "sin portada" (sintética, con la petición original). Una URL de AbeBooks como entrada es "sin portada". La Rede, sin cambios. Caché: se respetan las cabeceras de AbeBooks, sin reescribirlas | Los de `contracts.md`, 3d.2: tabla de `abeBooksCoverUrl` e `isbn13FromCegalCoverUrl` (incluida la ida y vuelta con `cegalCoverUrl`); los 15 casos de `CoverResponseInterceptor` con el respaldo (con un interceptor de detrás que registra las URL pedidas: portada de CEGAL sin pedir AbeBooks; relleno de CEGAL → AbeBooks 200 de 25.767 bytes devuelta; AbeBooks 404 → "sin portada" y las dos URL en fallidos; CEGAL 404, 302, `text/html` y > 1 MB → respaldo; `IOException` de CEGAL sin respaldo; URL de CEGAL ya fallida → solo AbeBooks; las dos fallidas → sin llegar al de detrás; `abeBooksEnabled = false`; límites de 1.023/1.024 bytes; `IOException` de AbeBooks; llamada cancelada; mismo `User-Agent` y sin `Referer`; URL de AbeBooks como entrada; la Rede sin respaldo; los de C5 y C12 siguen pasando); `LocalCoverCacheInterceptor` deja intacta una respuesta de AbeBooks. Sin red |
+
+**Lo que el developer no decide (se detiene y lo anota):** otra ruta, sufijo o formato de AbeBooks
+(ISBN-10, sin `-us`, otro tamaño); poner AbeBooks antes que CEGAL o usarla sin ISBN; pasar al
+respaldo con `IOException` de CEGAL; añadir la Rede a la cadena; reescribir las cabeceras de
+AbeBooks; cambiar `ABEBOOKS_MIN_COVER_BYTES`; un `Fetcher` propio de Coil o cambios en
+`:presentation`, `:domain`, el `Mapper` o `CoverImageModule`; dependencias de test nuevas (por
+ejemplo, `MockWebServer`). Nombres de símbolos `internal` no fijados aquí, orden y formato son
+Minor (CLAUDE.md).
+
+**Comprobaciones manuales añadidas a la prueba del usuario** (con C14 hecho):
+
+| # | Paso | Qué se hace | Qué se espera |
+|---|------|-------------|---------------|
+| 15 | C14 | Buscar "batman caballero maldito" y mirar las filas de "Batman: Silencio", "Batman: el largo Halloween" y "Batman: la sombra del murciélago" | Muestran portada **sin** marca de agua (AbeBooks); la de "el largo Halloween" es la foto de un ejemplar con etiqueta de precio. Si alguna se queda en relleno o en caja vacía, el respaldo no funciona con Coil (dato no verificado en `contracts.md`, 3d.2): anotarlo para el architect |
+| 16 | C14 | Misma lista: filas con portada de CEGAL ("la broma asesina", "el anillo, la flecha y el murciélago") y filas sin portada en ninguna de las dos (por ejemplo, la de ISBN `84-609-2712-1`) | Las de CEGAL siguen **con** marca de agua (CEGAL va primero); las demás, relleno propio, nunca caja vacía ni imagen genérica. Las 5 filas sin ISBN, como en la comprobación 11 (Rede o relleno) |
+| 17 | C14 | Abrir la ficha de "Batman: Silencio" desde la lista | La misma portada de AbeBooks, sin esqueleto ni fundido (caché de memoria) |
+| 18 | C14 | Cerrar la app del todo, volver a abrirla y repetir la búsqueda | Las portadas de AbeBooks vuelven a salir, con un esqueleto como mucho breve (caché en disco: la de CEGAL sale de la caché de 180 días y la de AbeBooks de la suya) |
+
 ## 8. Registro del debate
 
 - 2026-12-07: el architect redacta el borrador a partir de los diseños aprobados y de las
@@ -2733,6 +2773,10 @@ se fusiona sin ellas, ADR-046, condición c):
   nuevas (cambio interno mínimo de `CoverImage`, tabla de qué se ve, proporciones y franjas
   calculadas a mano descontando el borde de 1 dp) y C13 pasa a **LISTO** tras C12; comprobación 14
   nueva (misma obra con imagen de la Rede en la lista y de CEGAL en la ficha).
+- 2026-12-21, ADR-052 Accepted ("Acepto ADR-052 con las tres recomendaciones", palabras del usuario
+  transmitidas literalmente por la sesión principal): sección 7.8.2 nueva con el paso C14 (**LISTO**
+  tras C13 aprobado; solo `:data`) y las comprobaciones 15 a 18. Sin cambios en 5f, `UIState`,
+  `UIEvent`, `UIModel` ni en `CoverImage`.
 
 ## Fuentes
 

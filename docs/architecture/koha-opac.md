@@ -958,6 +958,38 @@ no verificado.
 - Propuesta de uso en [ADR-051](adr/ADR-051-portada-local-de-la-rede-por-biblionumber.md)
   (Proposed).
 
+### 6.11 Respaldo por ISBN: `pictures.abebooks.com` (2026-12-21)
+
+Origen: hallazgo del usuario (Batman: Silencio, `8498140625`, sin portada en CEGAL). Uso decidido
+en [ADR-052](adr/ADR-052-abebooks-como-respaldo-de-cegal.md) (**Accepted** el 2026-12-21: AbeBooks
+solo como respaldo de CEGAL, para filas con ISBN válido). Peticiones: 15 GET del architect con
+WebFetch a `pictures.abebooks.com`, 12 a `static.cegal.es` y 2 `curl -sI` de la sesión principal.
+**Ninguna al OPAC.** Leyenda: **[V]** verificado, **[I]** inferencia, **[NV]** no verificado.
+
+- **URL** [V]: `https://pictures.abebooks.com/isbn/{isbn13}-us.jpg` (formato que dio el usuario).
+  No documentada en ninguna página de AbeBooks; el sufijo `-us` no tiene explicación publicada.
+- **Con portada** [V]: 200, `image/jpeg`; Batman: Silencio, 25.767 bytes,
+  `cache-control: max-age=630720000,public` (20 años), `expires` en 2046, `last-modified` de
+  2013, 0,58 s (sesión principal). Imágenes de unos 255-360 × 385-500 px (estimado a ojo), sin
+  marca de agua; al menos 2 de 8 son fotos de un ejemplar (etiqueta de precio, fondo).
+- **Sin portada** [V]: 404 con `content-length: 0`, sin cuerpo, 0,50 s; 6 de 6 casos, sin imagen
+  genérica ni redirección. [I] Sin frescura informada, OkHttp no lo sirve desde la caché.
+- **Cobertura** [V] en los 12 ISBN válidos de `search-batman-caballero-maldito.html`: CEGAL 6,
+  AbeBooks 7, las dos juntas 9 (75 %). AbeBooks rescata 4 de 7 huecos de CEGAL medidos (con
+  *Os dous de sempre*, Galaxia; Wilson al 95 %: 25-84 %). Muestra pequeña y sesgada. El ISBN mal
+  catalogado `9788467449051` da la misma portada ajena en las dos fuentes. Tabla completa en
+  ADR-052.
+- **Quién y condiciones** [V]: AbeBooks es de Amazon desde 2008 (Wikipedia, fuente de terceros).
+  `pictures.abebooks.com/robots.txt` da 404. El "Customer Agreement" (22-7-2021) no habla de
+  imágenes ni de acceso automatizado y permite retirar el acceso a su criterio. La licencia de su
+  API de afiliados (15-4-2008) prohíbe robots, limita la caché a 24 h y exige enlazar a AbeBooks;
+  la app no la usa. Sin permiso de AbeBooks.
+- **Privacidad** [I]: cada petición envía a Amazon la IP, el User-Agent y el ISBN; con CEGAL
+  primero, solo de las obras que CEGAL no tiene. Misma lectura que 6.9.9 (excepción doméstica en
+  uso personal, sin certeza).
+- **Plan de salida:** si AbeBooks bloquea, cambia la ruta o pide retirarlas, se apaga
+  `ABEBOOKS_COVERS_ENABLED` y se borra la caché de portadas; no se prueban otras rutas.
+
 ## 7. Fragilidad identificada
 
 | Punto | Riesgo | Mitigación posible (a decidir en ADR) |
