@@ -97,4 +97,16 @@ class LocalCoverCacheInterceptorTest {
         val response = get(cegalCoverUrl("9788496874213"))
         assertEquals("public, max-age=60", response.header("Cache-Control"))
     }
+
+    @Test
+    fun `AbeBooks response is untouched`() {
+        behind = {
+            reply(
+                it.request(), 200, "image/jpeg", ByteArray(25_767),
+                mapOf("Cache-Control" to "max-age=630720000,public"),
+            )
+        }
+        val response = get("https://pictures.abebooks.com/isbn/9788498140620-us.jpg")
+        assertEquals(listOf("max-age=630720000,public"), response.headers("Cache-Control"))
+    }
 }

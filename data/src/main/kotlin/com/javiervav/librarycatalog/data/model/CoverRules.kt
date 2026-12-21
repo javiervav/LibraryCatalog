@@ -78,6 +78,9 @@ private fun isbn13CheckDigit(first12: String): Char {
     return '0' + (ISBN_13_MODULUS - sum % ISBN_13_MODULUS) % ISBN_13_MODULUS
 }
 
+/** Switch for the AbeBooks fallback only (exit plan, ADR-052 point 9). COVERS_ENABLED still turns off everything. */
+internal const val ABEBOOKS_COVERS_ENABLED: Boolean = true
+
 /** Switch for the Rede's local covers only (exit plan, ADR-051 point 9). COVERS_ENABLED still turns off everything. */
 internal const val LOCAL_COVERS_ENABLED: Boolean = true
 

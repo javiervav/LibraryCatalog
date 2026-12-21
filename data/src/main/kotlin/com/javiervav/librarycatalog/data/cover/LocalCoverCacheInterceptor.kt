@@ -7,8 +7,9 @@ import okhttp3.Response
  * OkHttp network interceptor of the image client (ADR-051, point 7). The Rede sends its covers
  * with headers that forbid caching; this makes the HTTP cache keep them for 30 days. Network
  * interceptors do not run for cached responses and the cache stores the response as rewritten
- * here. Only 200 image responses (Content-Type starting with "image/") of the Rede are touched (also the 43-byte "no cover" GIF,
- * which the application interceptor still turns into "no cover").
+ * here. Only 200 image responses (Content-Type starting with "image/") of the Rede are touched
+ * (also the 43-byte "no cover" GIF, which the application interceptor still turns into
+ * "no cover").
  */
 internal class LocalCoverCacheInterceptor : Interceptor {
 

@@ -15,6 +15,7 @@ import okhttp3.Request
 import okhttp3.Response
 import okhttp3.ResponseBody.Companion.toResponseBody
 
+// The C5 cases run with the AbeBooks fallback off (C14, Minor); the fallback has its own test class.
 class CoverResponseInterceptorTest {
 
     private val coverUrl = cegalCoverUrl("9788496874213")
@@ -24,7 +25,7 @@ class CoverResponseInterceptorTest {
     /** What the stub behind the interceptor does; it never touches the network. */
     private var behind: (Interceptor.Chain) -> Response = { reply(it.request(), 200, "image/gif", ByteArray(30_000)) }
 
-    private fun client(interceptor: CoverResponseInterceptor = CoverResponseInterceptor(failed)) =
+    private fun client(interceptor: CoverResponseInterceptor = CoverResponseInterceptor(failed, abeBooksEnabled = false)) =
         OkHttpClient.Builder()
             .addInterceptor(interceptor)
             .addInterceptor { chain ->
@@ -68,7 +69,7 @@ class CoverResponseInterceptorTest {
     fun `filler with the expected size and hash is no cover and is recorded`() {
         val filler = ByteArray(3_963) { (it % 7).toByte() }
         behind = { reply(it.request(), 200, "image/gif", filler) }
-        val interceptor = CoverResponseInterceptor(failed, fillerSize = 3_963, fillerMd5 = md5(filler))
+        val interceptor = CoverResponseInterceptor(failed, fillerSize = 3_963, fillerMd5 = md5(filler), abeBooksEnabled = false)
         assertNoCover(get(client = client(interceptor)))
         assertTrue(failed.contains(coverUrl))
     }
@@ -85,7 +86,7 @@ class CoverResponseInterceptorTest {
     fun `same hash but another size is not filler`() {
         val body = ByteArray(100)
         behind = { reply(it.request(), 200, "image/gif", body) }
-        val interceptor = CoverResponseInterceptor(failed, fillerSize = 3_963, fillerMd5 = md5(body))
+        val interceptor = CoverResponseInterceptor(failed, fillerSize = 3_963, fillerMd5 = md5(body), abeBooksEnabled = false)
         assertEquals(200, get(client = client(interceptor)).code)
     }
 
@@ -100,7 +101,7 @@ class CoverResponseInterceptorTest {
         for (code in listOf(403, 404, 301, 500)) {
             val localFailed = FailedCoverUrls()
             behind = { reply(it.request(), code, "image/gif", ByteArray(30_000)) }
-            assertNoCover(get(client = client(CoverResponseInterceptor(localFailed))))
+            assertNoCover(get(client = client(CoverResponseInterceptor(localFailed, abeBooksEnabled = false))))
             assertTrue(localFailed.contains(coverUrl), "code $code")
         }
     }
@@ -126,7 +127,7 @@ class CoverResponseInterceptorTest {
 
         val localFailed = FailedCoverUrls()
         behind = { reply(it.request(), 200, "image/jpeg", ByteArray(1024 * 1024)) }
-        assertEquals(200, get(client = client(CoverResponseInterceptor(localFailed))).code)
+        assertEquals(200, get(client = client(CoverResponseInterceptor(localFailed, abeBooksEnabled = false))).code)
     }
 
     @Test
