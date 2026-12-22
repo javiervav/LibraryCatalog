@@ -1,6 +1,6 @@
 # Modelos de UI: UIState, UIEvent, Mutation y UIModel por pantalla
 
-Derived from: [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-007](adr/ADR-007-politica-de-red.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-011](adr/ADR-011-modelo-de-errores.md), [ADR-012](adr/ADR-012-librerias-de-tests-unitarios.md), [ADR-014](adr/ADR-014-paginacion-de-resultados.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md), [ADR-021](adr/ADR-021-implementacion-por-pasos.md), [ADR-022](adr/ADR-022-modelos-de-ui-propios.md), [ADR-023](adr/ADR-023-timeouts-por-defecto.md), [ADR-024](adr/ADR-024-texto-de-busqueda-en-la-ui.md), [ADR-025](adr/ADR-025-estado-tras-cierre-del-proceso.md), [ADR-026](adr/ADR-026-revision-por-bloques.md), [ADR-030](adr/ADR-030-busqueda-con-un-unico-resultado.md) (solo sección 7), [ADR-032](adr/ADR-032-busqueda-por-palabra-clave.md) (solo sección 7.1, pasos 10 y 11); [ADR-033](adr/ADR-033-datos-de-favoritos-y-peticiones.md), [ADR-034](adr/ADR-034-persistencia-local-room-3.md) y [ADR-035](adr/ADR-035-fuente-unica-de-verdad-de-favoritos.md) (secciones 3, 5b, 5c y 7.3); [ADR-036](adr/ADR-036-navegacion-con-pestanas.md) (solo 7.3, paso F11); [ADR-037](adr/ADR-037-orden-manual-de-favoritos.md), [ADR-038](adr/ADR-038-arrastre-para-reordenar.md) y [ADR-039](adr/ADR-039-orden-provisional-en-la-pantalla.md) (solo las partes de reordenar de 5c.2 y 5c.6, la sección 5c.8 y la 7.4); [ADR-040](adr/ADR-040-comprobacion-solo-en-favoritos-de-un-bloque.md) (tarjeta de un bloque y de varios bloques en 5c.1 y 5c.4 a 5c.8, y la sección 7.5); [ADR-041](adr/ADR-041-almacenamiento-de-tarjetas-de-socio.md) a [ADR-045](adr/ADR-045-barra-inferior-propia.md) (secciones 5d, 5e y 7.7); [ADR-046](adr/ADR-046-portadas-en-lista-y-ficha.md), [ADR-047](adr/ADR-047-libreria-de-imagenes-para-portadas.md) y [ADR-048](adr/ADR-048-politica-de-red-de-las-portadas.md) y [ADR-049](adr/ADR-049-artefacto-coil-en-app.md), Accepted (secciones 5f y 7.8, vigentes desde el diseño Approved del 2026-12-17, [portadas.md](../design/screens/portadas.md)); [ADR-050](adr/ADR-050-isbn-de-la-obra-para-la-portada.md), Accepted (solo 7.8.1, paso C9); [ADR-051](adr/ADR-051-portada-local-de-la-rede-por-biblionumber.md), Accepted el 2026-12-17 (5f.5 y pasos C10 a C13 de 7.8.1; diseño Approved mantenido para las imágenes de la Rede, decisión del usuario del 2026-12-17), [ADR-052](adr/ADR-052-abebooks-como-respaldo-de-cegal.md), Accepted el 2026-12-21 (paso C14 de 7.8.2, solo `:data`); [ADR-053](adr/ADR-053-limpiar-gif-de-cegal-antes-de-decodificar.md), Accepted el 2026-12-22 (paso C15 de 7.8.3, solo `:data`)
+Derived from: [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-007](adr/ADR-007-politica-de-red.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-011](adr/ADR-011-modelo-de-errores.md), [ADR-012](adr/ADR-012-librerias-de-tests-unitarios.md), [ADR-014](adr/ADR-014-paginacion-de-resultados.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md), [ADR-021](adr/ADR-021-implementacion-por-pasos.md), [ADR-022](adr/ADR-022-modelos-de-ui-propios.md), [ADR-023](adr/ADR-023-timeouts-por-defecto.md), [ADR-024](adr/ADR-024-texto-de-busqueda-en-la-ui.md), [ADR-025](adr/ADR-025-estado-tras-cierre-del-proceso.md), [ADR-026](adr/ADR-026-revision-por-bloques.md), [ADR-030](adr/ADR-030-busqueda-con-un-unico-resultado.md) (solo sección 7), [ADR-032](adr/ADR-032-busqueda-por-palabra-clave.md) (solo sección 7.1, pasos 10 y 11); [ADR-033](adr/ADR-033-datos-de-favoritos-y-peticiones.md), [ADR-034](adr/ADR-034-persistencia-local-room-3.md) y [ADR-035](adr/ADR-035-fuente-unica-de-verdad-de-favoritos.md) (secciones 3, 5b, 5c y 7.3); [ADR-036](adr/ADR-036-navegacion-con-pestanas.md) (solo 7.3, paso F11); [ADR-037](adr/ADR-037-orden-manual-de-favoritos.md), [ADR-038](adr/ADR-038-arrastre-para-reordenar.md) y [ADR-039](adr/ADR-039-orden-provisional-en-la-pantalla.md) (solo las partes de reordenar de 5c.2 y 5c.6, la sección 5c.8 y la 7.4); [ADR-040](adr/ADR-040-comprobacion-solo-en-favoritos-de-un-bloque.md) (tarjeta de un bloque y de varios bloques en 5c.1 y 5c.4 a 5c.8, y la sección 7.5); [ADR-041](adr/ADR-041-almacenamiento-de-tarjetas-de-socio.md) a [ADR-045](adr/ADR-045-barra-inferior-propia.md) (secciones 5d, 5e y 7.7); [ADR-046](adr/ADR-046-portadas-en-lista-y-ficha.md), [ADR-047](adr/ADR-047-libreria-de-imagenes-para-portadas.md) y [ADR-048](adr/ADR-048-politica-de-red-de-las-portadas.md) y [ADR-049](adr/ADR-049-artefacto-coil-en-app.md), Accepted (secciones 5f y 7.8, vigentes desde el diseño Approved del 2026-12-17, [portadas.md](../design/screens/portadas.md)); [ADR-050](adr/ADR-050-isbn-de-la-obra-para-la-portada.md), Accepted (solo 7.8.1, paso C9); [ADR-051](adr/ADR-051-portada-local-de-la-rede-por-biblionumber.md), Accepted el 2026-12-17 (5f.5 y pasos C10 a C13 de 7.8.1; diseño Approved mantenido para las imágenes de la Rede, decisión del usuario del 2026-12-17), [ADR-052](adr/ADR-052-abebooks-como-respaldo-de-cegal.md), Accepted el 2026-12-21 (paso C14 de 7.8.2, solo `:data`); [ADR-053](adr/ADR-053-limpiar-gif-de-cegal-antes-de-decodificar.md), Accepted el 2026-12-22 (paso C15 de 7.8.3, solo `:data`); [ADR-054](adr/ADR-054-portadas-en-favoritos-clave-guardada.md), **Accepted** el 2026-12-22 con la opción A, puntos 3 y 5 incluidos (5c.10 y 7.9, pasos P1 a P3 **LISTOS**)
 
 > **Estado: Vigente.** Aprobado por el usuario el 2026-12-07. Las decisiones están en la
 > sección 8 (Registro del debate).
@@ -1029,6 +1029,85 @@ propia de la pantalla, con el nombre que elija el developer):
 cambian: la 6 pasa a ser "Pulsación larga sobre el corazón (y sobre el icono de actualizar
 en una tarjeta de un bloque)", y la 8 solo aplica a tarjetas de un bloque.
 
+### 5c.10 Portada en la tarjeta de favorito ([ADR-054](adr/ADR-054-portadas-en-favoritos-clave-guardada.md)) — **vigente** (2026-12-22; paso P3 **LISTO** tras P2)
+
+> **Vigente.** Se basa en dos aprobaciones:
+> - ADR-054 Accepted con la opción A: "Acepto ADR-054 con la opción A"; su punto 5 (peticiones desde
+>   Favoritos con la regla de la lista) se aceptó con "Acepto tus recomendaciones para las dos";
+> - el diseño [favoritos-portadas.md](../design/screens/favoritos-portadas.md), Approved con la
+>   alternativa A ("Apruebo el diseño A") e integrado en `favoritos.md`.
+>
+> La decisión 2 del diseño (sin conexión) queda en "relleno propio" con ADR-054. Es lo que el diseño
+> ya aplicaba mientras tanto; el designer solo tiene que cerrarla en su documento. Contratos:
+> `contracts.md`, 3b.1 y 4b.1.
+
+```kotlin
+// favorites/FavoritesUIState.kt — FavoriteUIModel gains the cover key (step P3)
+data class FavoriteUIModel(
+    val id: String,
+    val title: String,
+    val copies: FavoriteCopiesUIModel,
+    val coverIsbn: String?,      // copied from FavoriteModel; null = no key
+    val localCoverId: String?,   // copied from FavoriteModel; non-null only if coverIsbn is null
+)
+```
+
+- **Mapper (`FavoriteModel.toUIModel`)** copia `coverIsbn` y `localCoverId` tal cual, sin aplicar
+  reglas (las aplica `:data`, 4b.1).
+- **Sin `UIEvent`, `Mutation` ni cambios de reducer:** la carga de la portada es estado de elemento de
+  UI dentro de `CoverImage` (5f.1). Un cambio de clave llega como un `FavoritesLoaded` más. El reducer
+  ya conserva el `check` por id en cada emisión (5c.5), y la tarjeta solo cambia su `coverIsbn` o
+  `localCoverId`.
+- **Tarjeta (diseño A, `favoritos-portadas.md`, 3.1)**, las dos clases:
+  1. **Bloque superior:** `Row` alineado arriba con `CoverImage(coverIsbn = …, localCoverId = …,
+     size = CoverSize.LIST)`, separación `CoverDefaults.ListGap` y, con `weight(1f)`, la columna de
+     cabecera (título de 2 líneas y corazón) y el bloque de ejemplares de hoy; en `MultipleBlocks`,
+     también la línea "y {M} ejemplares más".
+  2. **Debajo, a todo el ancho del relleno:** la línea de disponibilidad con su icono (`SingleBlock`)
+     o el pie "Ver disponibilidad en la ficha" (`MultipleBlocks`).
+  3. Sin altura fija ni `heightIn`: el bloque superior mide lo que sea mayor, 96 dp o el texto. La
+     caja nunca se encoge.
+
+  Textos, colores, foco, lectura hablada y relleno de 16 dp, sin cambios. Medidas solo en
+  `CoverDefaults`; no se añade ninguna.
+- **Toque y reordenar:** la caja no tiene `clickable`, `indication` ni `pointerInput` propios y
+  lleva `clearAndSetSemantics { }` (5f.2). Por eso el toque y la pulsación larga llegan a la capa del
+  cuerpo de la tarjeta, donde está hoy el `pointerInput` del arrastre (`FavoritesScreen.kt`; 5c.8,
+  regla 3):
+  - tocar la portada abre la ficha;
+  - la pulsación larga inicia el reordenado;
+  - la portada viaja con la tarjeta levantada;
+  - el hueco discontinuo, que se dibuja detrás, no la lleva.
+
+  Sin cambios en 5c.8.
+- **Esqueleto de la pantalla (`favorites/FavoritesSkeleton.kt`, estado 2):** cada tarjeta fantasma
+  gana, a la izquierda del bloque superior, un `SkeletonBlock` de `ListWidth` × `ListHeight` con
+  `CornerRadius` y separación `ListGap`, como el esqueleto de la lista (5f.3). Usa el mismo
+  `progress` y el mismo brillo.
+- **Estado 5 del diseño (la clave llega después), único cambio en `common/CoverImage.kt`:**
+  - **Disparador:** una instancia de `CoverImage` que se compuso por primera vez **sin clave**
+    (`coverImageKeyFor(...) == null`) y después recibe una. Se recuerda con `remember` en la propia
+    instancia; en una `LazyColumn` con `key = id` dura mientras la tarjeta esté en la lista.
+  - Mientras está en `Loading`, muestra el **relleno propio** en lugar del esqueleto.
+  - Con `Success`, fundido de `FADE_MILLIS` del relleno a la imagen, si las animaciones están
+    activas. Sin la excepción de la caché de memoria: hay un cambio visible del relleno a la imagen.
+  - Con `Error`, el relleno se queda, sin cambio.
+  - En cualquier otro caso (la clave ya estaba al componerse), 5f.2 tal cual.
+  - **Regla pura con test**, por ejemplo `coverLoadingAppearance(startedWithoutKey: Boolean)` y su
+    fundido. Nombres Minor.
+  - Lista y ficha no cambian: sus claves no pasan de nulas a no nulas en pantalla.
+- **De dónde sale la imagen (ADR-054, hechos 1 y 2):**
+  - **Misma clave:** la `CoverImageKey` del favorito es la de su ficha, así que la memoria de Coil
+    acierta con la ficha (90 × 120 dp, mayor; `Precision.INEXACT`) y con la lista cuando la fila
+    tiene la misma clave (72 × 96 dp, mismo tamaño).
+  - **En memoria (misma ejecución):** imagen desde el primer fotograma, sin esqueleto ni fundido
+    (estado 1 del diseño).
+  - **Solo en disco:** esqueleto un instante y fundido (estado 2).
+  - **Sin red ni caché:** relleno tras el fallo (estado 3).
+  - **Sin clave:** relleno al instante (estado 4).
+- **Cuándo se pide (ADR-054, punto 5):** solo las tarjetas compuestas; al salir de la composición,
+  Coil cancela la petición. Ninguna petición al abrir el ViewModel.
+
 ## 5d. Pantalla Tarjeta de socio (paquete `membercards`)
 
 > **Vigente (2026-12-11).** Según ADR-041 a ADR-045 (Accepted). Diseño:
@@ -1520,6 +1599,8 @@ internal fun shouldStackDetailHeader(windowWidth: Dp, fontScale: Float): Boolean
 - **Mappers:** `BookSummaryModel.toUIModel()` y `BookDetailModel.toUIModel()` copian
   `coverIsbn` tal cual.
 - **Favoritos:** sin portadas (fuera de alcance, ADR-046). La tarjeta de Favoritos no cambia.
+  *(Sustituido el 2026-12-22 por ADR-054, Accepted: desde el paso P3, la tarjeta de Favoritos usa
+  `CoverImage` con `CoverSize.LIST`; ver 5c.10 y 7.9.)*
 - **Textos:** ninguno nuevo, ni visible ni hablado (diseño, secciones 9 y 11).
 
 ### 5f.2 `CoverImage`: comportamiento (diseño, secciones 5 a 9)
@@ -2524,6 +2605,62 @@ real del usuario; ADR-053, hecho 6: el fallo solo se reproduce con `BitmapFactor
 | 19 | C15 | Buscar `9788410287433` (*Los reinos silenciosos*) y abrir su ficha (`biblionumber` 2181928) | La fila y la ficha muestran la portada de CEGAL **con** marca de agua (no el relleno propio ni una imagen de AbeBooks); en la ficha, sin esqueleto ni fundido (caché de memoria). Si sigue el relleno, anotarlo para el architect con la versión de Android del dispositivo |
 | 20 | C15 | Buscar "batman caballero maldito" | Lo mismo que en las comprobaciones 15 y 16: las portadas de CEGAL (con marca) y las de AbeBooks se ven igual que antes de C15 |
 | 21 | C15 | Cerrar la app del todo, volver a abrirla y repetir la búsqueda de la comprobación 19 | La portada vuelve a salir (la caché en disco guarda el GIF original y la limpieza se repite al leerlo) |
+
+### 7.9 Portadas en Favoritos (bloque `feature/favorites-covers`) — **LISTO**
+
+**Estado (2026-12-22): P1, P2 y P3 LISTOS para el developer, en ese orden.** Se basa en dos
+aprobaciones:
+- [ADR-054](adr/ADR-054-portadas-en-favoritos-clave-guardada.md) **Accepted** con la opción A.
+  Palabras del usuario, transmitidas literalmente por la sesión principal: "Acepto ADR-054 con la
+  opción A" y, para sus puntos 3 (clave al abrir la ficha y al comprobar, sin peticiones nuevas) y 5
+  (Favoritos pide las portadas de las tarjetas compuestas con la regla de la lista, también las de la
+  Rede), "Acepto tus recomendaciones para las dos";
+- el diseño `favoritos-portadas.md` **Approved**, alternativa A, integrado en `favoritos.md`.
+
+La decisión 2 del diseño queda en "relleno propio" por ADR-054, sin cambio sobre lo que ya rige; el
+designer la cierra en su documento y no bloquea. Contratos: `contracts.md`, 3b.1 y 4b.1; pantalla:
+5c.10; reglas: `conventions.md` ("Portadas", filas "desde P1", "desde P2" y "desde P3").
+
+Cada paso es **una tarea del developer** (CLAUDE.md):
+- **P1** empieza ya;
+- **P2**, cuando el reviewer haya aprobado P1;
+- **P3**, cuando el reviewer haya aprobado P2.
+
+- **Rama:** `feature/favorites-covers`, desde `main` con `feature/covers` (PR n.º 9) ya fusionada.
+- **Orden:** P1 → P2 → P3. Cada paso, un commit propio y su revisión (CLAUDE.md).
+- **Sin dependencias ni versiones nuevas**, también en los tests (ni `room3-testing`).
+- **Done** (CLAUDE.md): `./gradlew` compila, los tests unitarios pasan y `./gradlew lint` no da
+  errores ni avisos.
+
+| Paso | Ámbito | Contenido | Tests |
+|------|--------|-----------|-------|
+| P1. Esquema 2 y clave guardada al añadir — **LISTO** | `:domain` + `:data` | `FavoriteModel` gana `coverIsbn` y `localCoverId` (3b.1), sin valor por defecto; `aFavoriteModel()` con `null` por defecto; el resto de construcciones pasan `null`. `FavoriteEntity` gana las dos columnas nulas; `FavoritesDatabase` versión 2 con `AutoMigration(1, 2)` y `2.json` en el mismo commit (4b.1). `toFavoriteWithShelfMarks` copia la clave; `toModel` la lee con `storedFavoriteCoverKey` | Tabla de `storedFavoriteCoverKey`; conversiones en los dos sentidos; `addFavorite` guarda la clave (fake de la fuente local) |
+| P2. Rellenar la clave con la ficha y la comprobación — **LISTO** (tras P1 aprobado) | `:data` | `refreshFromDetailIfFavorite` en la fuente local y en el DAO (una transacción: signaturas y clave), que sustituye a `replaceShelfMarksIfFavorite`. Lo llaman `DefaultCatalogRepository.getBookDetail` y `DefaultFavoritesRepository.checkAvailability` tras el éxito (4b.1). Ninguna petición nueva | Los de 4b.1, "Repositorios" y fake: ficha de un favorito con y sin clave (también a `null`), ficha de un no favorito, comprobación con éxito y con `Network`, `Source` y `NotFound` |
+| P3. Portada en la tarjeta y en el esqueleto — **LISTO** (tras P2 aprobado) | `:presentation` | `FavoriteUIModel` con la clave y el mapper (5c.10); `FavoriteCard` con el bloque superior en `Row` y la línea de estado o el pie a todo el ancho; `FavoritesSkeleton` con la caja; `CoverImage` con el estado 5 (relleno mientras carga y fundido desde el relleno si empezó sin clave). Textos, foco y lectura hablada sin cambios | Mapper (copia la clave); regla pura del estado 5 de `CoverImage`; los tests de `shouldFadeCover` y `coverImageKeyFor` siguen pasando |
+
+**Lo que el developer no decide (se detiene y lo anota):**
+- guardar bytes de imagen o URL;
+- pedir fichas o portadas para rellenar claves fuera de la ficha y la comprobación;
+- una migración destructiva o tocar `1.json`;
+- cambiar `CoverImageModule`, el interceptor, `FailedCoverUrls` o los tamaños de `CoverDefaults`;
+- textos o lectura hablada nuevos;
+- dependencias nuevas.
+
+Nombres `internal` no fijados aquí, orden y formato son Minor (CLAUDE.md).
+
+**Comprobaciones manuales** (prueba del usuario en su dispositivo, con P1 a P3 hechos; alturas y
+aspecto según el diseño Approved):
+
+| # | Paso | Qué se hace | Qué se espera |
+|---|------|-------------|---------------|
+| 1 | P1 | Instalar encima de la versión actual, con favoritos ya guardados (sin desinstalar) | Los favoritos siguen ahí, con su orden, signaturas y comprobación; todos con el relleno propio al instante (sin clave), sin esqueleto |
+| 2 | P2 | Abrir la ficha de un favorito antiguo con portada y volver a Favoritos | La tarjeta muestra la portada sin esqueleto (caché de memoria de la ficha) |
+| 3 | P2 | En una tarjeta de un bloque sin clave, pulsar el icono de actualizar (con red) | Al terminar, la tarjeta pasa del relleno a la portada con un fundido corto, sin esqueleto (estado 5) |
+| 4 | P3 | Buscar un libro, abrir su ficha, añadirlo a favoritos e ir a Favoritos | Su portada aparece al instante, sin esqueleto ni fundido |
+| 5 | P3 | Cerrar la app del todo, abrirla e ir a Favoritos | Esqueleto un instante y fundido (caché en disco); sin peticiones visibles de más |
+| 6 | P3 | Con el modo avión, cerrar y abrir la app e ir a Favoritos | Las portadas en caché se ven; las demás, relleno sin error ni aviso |
+| 7 | P3 | Reordenar con una pulsación larga sobre la portada | Empieza el arrastre; la portada viaja con la tarjeta; el hueco no la lleva |
+| 8 | P3 | Añadir un favorito cuya ficha no tenga ISBN válido y sí hueco local (por ejemplo, 610143 de "frank miller", ISBN con control erróneo, si su ficha da lo mismo que la lista; 1567555 no sirve, su ficha da ISBN) | Se ve la portada de la Rede, la misma que en su ficha |
 
 ## 8. Registro del debate
 

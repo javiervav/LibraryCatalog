@@ -7,11 +7,14 @@ quedan **descartadas** (solo registro). Cambios aplicados el mismo día en
 [visual-criteria.md](../visual-criteria.md) (secciones 4, 5 y 9) y
 [experience.md](../experience.md) ("Portadas").
 
-**Pendiente (no aprobado): la decisión 2 de la sección 9** (sin conexión y sin la imagen en
-caché: relleno propio o portada guardada en el dispositivo). El usuario ha abierto una pregunta
-técnica al architect (guardar la imagen o solo la URL). Mientras tanto rige el relleno propio
-recomendado, sin prometer portada sin conexión; si la decisión cambia, se revisarán el estado 3
-de la sección 4 y la sección 11.
+**Decisión 2 de la sección 9: CERRADA (2026-12-23).** Sin conexión y sin la imagen en caché, se
+ve el relleno propio, sin error visible y sin prometer portada sin conexión. Palabras del usuario,
+transmitidas literalmente por la sesión principal: "Acepto ADR-054 con la opción A" y "Acepto
+tus recomendaciones para las dos". ADR-054 (Accepted, opción A): el favorito guarda solo la clave
+de portada y la imagen sale de las cachés existentes; guardar la imagen (B) queda descartada por
+ahora. Además, Favoritos pide las portadas de las tarjetas visibles que no estén en caché, con la
+misma regla y fuentes que la lista (también la Rede), y la clave de los favoritos antiguos se
+rellena al abrir su ficha y al comprobar su disponibilidad.
 Mockup: [favoritos-portadas.html](../mockups/favoritos-portadas.html) (alternativa A aprobada;
 B y C descartadas).
 
@@ -189,7 +192,8 @@ cuando el usuario apruebe esta propuesta.
    bloque crece unos 10 dp; la de varios bloques no cambia; ningún texto aprobado cambia. B:
    tarjeta más parecida a la fila de la lista pero de altura variable según el estado y textos
    partidos; C: tamaño nuevo.
-2. **Sin conexión y sin la imagen en caché, relleno propio (recomendado) o guardar las portadas
+2. **(CERRADA el 2026-12-23: relleno propio; ADR-054, opción A.)** **Sin conexión y sin la imagen
+   en caché, relleno propio (recomendado) o guardar las portadas
    de los favoritos en el dispositivo.** Recomendación: **relleno propio**, sin promesa de
    portada sin conexión. Consecuencia: depende de que la portada siga en la caché de 20 MB (LRU)
    que ya existe; una portada vista hace tiempo puede no estar y se verá el relleno (no pasa nada

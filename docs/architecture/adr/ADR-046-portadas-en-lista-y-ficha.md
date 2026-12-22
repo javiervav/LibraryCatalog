@@ -1,5 +1,5 @@
 # ADR-046: Portadas en la lista de resultados y en la ficha: fuente y mecanismo
-- Status: Accepted (opción E, portadas de CEGAL por ISBN)
+- Status: Accepted (opción E, portadas de CEGAL por ISBN; "fuera de alcance: portadas en Favoritos" sustituido por ADR-054)
 - Date: 2026-12-17
 - Depends on: ADR-001, ADR-007, ADR-013, ADR-014, ADR-022, ADR-030, ADR-043
 

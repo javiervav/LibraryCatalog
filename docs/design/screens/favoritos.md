@@ -158,9 +158,11 @@ los ejemplares. La **línea de disponibilidad** con el icono de actualizar (un b
 **pie** (varios bloques) va debajo, a todo el ancho, bajo la portada. Alturas aproximadas (a
 mano): un bloque unos 164 dp (antes 154), varios bloques unos 166 dp. Tocar la portada abre la
 ficha; no tiene foco ni texto hablado; la tarjeta se lee igual. El esqueleto de la pantalla
-(estado 2) reserva la caja. Sin portada o sin clave: relleno propio al instante. **Pendiente de
-decisión:** qué se ve sin conexión y sin la imagen en caché (relleno propio, recomendado, o
-portada guardada en el dispositivo); mientras tanto rige el relleno propio. Las alternativas B y C
+(estado 2) reserva la caja. Sin portada o sin clave: relleno propio al instante. **Decidido
+(2026-12-23; ADR-054, opción A; palabras del usuario: "Acepto ADR-054 con la opción A" y "Acepto
+tus recomendaciones para las dos"):** sin conexión y sin la imagen en caché se ve el relleno
+propio, sin error visible; Favoritos pide las portadas visibles que no estén en caché, con la
+misma regla y fuentes que la lista. Las alternativas B y C
 quedan descartadas.
 
 ### Tarjeta de favorito

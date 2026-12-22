@@ -1,6 +1,6 @@
 # Contratos de dominio y de datos
 
-Derived from: [ADR-001](adr/ADR-001-fuente-de-datos-catalogo.md), [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-005](adr/ADR-005-cliente-http-y-parseo-html.md), [ADR-007](adr/ADR-007-politica-de-red.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-009](adr/ADR-009-anotaciones-inyeccion-en-domain.md), [ADR-010](adr/ADR-010-data-como-libreria-android.md), [ADR-011](adr/ADR-011-modelo-de-errores.md), [ADR-014](adr/ADR-014-paginacion-de-resultados.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md), [ADR-022](adr/ADR-022-modelos-de-ui-propios.md), [ADR-023](adr/ADR-023-timeouts-por-defecto.md), [ADR-028](adr/ADR-028-paquete-raiz-de-app.md), [ADR-030](adr/ADR-030-busqueda-con-un-unico-resultado.md); [ADR-032](adr/ADR-032-busqueda-por-palabra-clave.md); [ADR-033](adr/ADR-033-datos-de-favoritos-y-peticiones.md), [ADR-034](adr/ADR-034-persistencia-local-room-3.md), [ADR-035](adr/ADR-035-fuente-unica-de-verdad-de-favoritos.md), [ADR-037](adr/ADR-037-orden-manual-de-favoritos.md); secciones 3c y 4c: [ADR-041](adr/ADR-041-almacenamiento-de-tarjetas-de-socio.md) y [ADR-043](adr/ADR-043-preparar-y-mostrar-la-imagen.md); sección 3d (vigente desde el diseño Approved del 2026-12-17): [ADR-046](adr/ADR-046-portadas-en-lista-y-ficha.md), [ADR-047](adr/ADR-047-libreria-de-imagenes-para-portadas.md), [ADR-048](adr/ADR-048-politica-de-red-de-las-portadas.md), [ADR-049](adr/ADR-049-artefacto-coil-en-app.md) y [ADR-050](adr/ADR-050-isbn-de-la-obra-para-la-portada.md) (los cinco Accepted; ADR-050 sustituye el origen del ISBN de ADR-048, punto 7); secciones 3d (clave, `Mapper` e interceptores) y 3d.1: [ADR-051](adr/ADR-051-portada-local-de-la-rede-por-biblionumber.md) (Accepted, 2026-12-17; sustituye en parte a ADR-046 y ADR-048), [ADR-052](adr/ADR-052-abebooks-como-respaldo-de-cegal.md) (Accepted, 2026-12-21; sección 3d.2); sección 3d.3: [ADR-053](adr/ADR-053-limpiar-gif-de-cegal-antes-de-decodificar.md) (Accepted, 2026-12-22)
+Derived from: [ADR-001](adr/ADR-001-fuente-de-datos-catalogo.md), [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-005](adr/ADR-005-cliente-http-y-parseo-html.md), [ADR-007](adr/ADR-007-politica-de-red.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-009](adr/ADR-009-anotaciones-inyeccion-en-domain.md), [ADR-010](adr/ADR-010-data-como-libreria-android.md), [ADR-011](adr/ADR-011-modelo-de-errores.md), [ADR-014](adr/ADR-014-paginacion-de-resultados.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md), [ADR-022](adr/ADR-022-modelos-de-ui-propios.md), [ADR-023](adr/ADR-023-timeouts-por-defecto.md), [ADR-028](adr/ADR-028-paquete-raiz-de-app.md), [ADR-030](adr/ADR-030-busqueda-con-un-unico-resultado.md); [ADR-032](adr/ADR-032-busqueda-por-palabra-clave.md); [ADR-033](adr/ADR-033-datos-de-favoritos-y-peticiones.md), [ADR-034](adr/ADR-034-persistencia-local-room-3.md), [ADR-035](adr/ADR-035-fuente-unica-de-verdad-de-favoritos.md), [ADR-037](adr/ADR-037-orden-manual-de-favoritos.md); secciones 3c y 4c: [ADR-041](adr/ADR-041-almacenamiento-de-tarjetas-de-socio.md) y [ADR-043](adr/ADR-043-preparar-y-mostrar-la-imagen.md); sección 3d (vigente desde el diseño Approved del 2026-12-17): [ADR-046](adr/ADR-046-portadas-en-lista-y-ficha.md), [ADR-047](adr/ADR-047-libreria-de-imagenes-para-portadas.md), [ADR-048](adr/ADR-048-politica-de-red-de-las-portadas.md), [ADR-049](adr/ADR-049-artefacto-coil-en-app.md) y [ADR-050](adr/ADR-050-isbn-de-la-obra-para-la-portada.md) (los cinco Accepted; ADR-050 sustituye el origen del ISBN de ADR-048, punto 7); secciones 3d (clave, `Mapper` e interceptores) y 3d.1: [ADR-051](adr/ADR-051-portada-local-de-la-rede-por-biblionumber.md) (Accepted, 2026-12-17; sustituye en parte a ADR-046 y ADR-048), [ADR-052](adr/ADR-052-abebooks-como-respaldo-de-cegal.md) (Accepted, 2026-12-21; sección 3d.2); sección 3d.3: [ADR-053](adr/ADR-053-limpiar-gif-de-cegal-antes-de-decodificar.md) (Accepted, 2026-12-22); secciones 3b.1 y 4b.1: [ADR-054](adr/ADR-054-portadas-en-favoritos-clave-guardada.md) (Accepted, 2026-12-22)
 
 > **Estado: Vigente.** Aprobado por el usuario el 2026-12-06; `BookId` cambiado a
 > `data class` con aprobación del usuario el 2026-12-07; nombres de modelos y
@@ -380,6 +380,36 @@ implementan los pasos R1 y R2 de `ui-models.md` 7.4.
   `MutableStateFlow` (los ausentes en la petición, arriba en su orden; los ids
   desconocidos se ignoran) y registra las llamadas.
 
+### 3b.1 Portada de un favorito ([ADR-054](adr/ADR-054-portadas-en-favoritos-clave-guardada.md)) — **vigente** (2026-12-22)
+
+> **Vigente.** ADR-054 Accepted con la opción A (palabras del usuario, transmitidas literalmente por
+> la sesión principal: "Acepto ADR-054 con la opción A": solo la clave; la imagen sale de las cachés
+> de 3d). Sus puntos 3 y 5 se aceptaron con la opción recomendada: "Acepto tus recomendaciones para
+> las dos". Es el contrato de `:domain` del paso P1 (`ui-models.md`, 7.9).
+
+```kotlin
+// domain.model — FavoriteModel gains two fields (step P1). No default value, like BookDetailModel.
+data class FavoriteModel(
+    // ...existing fields unchanged (id, title, authors, year, shelfMarks)...
+    /** Same meaning and rule as BookDetailModel.coverIsbn (ADR-050), as of the last detail load. Null for favorites saved before ADR-054 until refreshed. */
+    val coverIsbn: String?,
+    /** Same meaning and rule as BookDetailModel.localCoverId (ADR-051). Non-null only if coverIsbn is null. */
+    val localCoverId: String?,
+)
+```
+
+- `FavoritesRepository` y los casos de uso **no cambian de firma**. `addFavorite(book)` guarda también
+  `book.coverIsbn` y `book.localCoverId`.
+- `observeFavorites()` emite también cuando cambia la clave. La clave se escribe junto con las
+  signaturas, así que no hay emisiones de más.
+- `checkAvailability(id)` actualiza la clave si el libro sigue siendo favorito, igual que las
+  signaturas. Ante un fallo no cambia nada.
+- Ningún `CatalogError` nuevo: una portada que falla no es un error de dominio (3d).
+- `testFixtures`: `aFavoriteModel(coverIsbn: String? = null, localCoverId: String? = null, …)`. El
+  resto de construcciones (fakes, tests de `:presentation`) pasan `null`.
+- **Invariante** (garantizado en `:data`, 4b.1): como mucho uno de los dos no es nulo, y
+  `localCoverId`, si no es nulo, es igual a `id.value`.
+
 ## 4. Datos del catálogo (`:data`, internos; paquetes según la sección 1)
 
 Todo lo de esta sección es `internal` y no sale de `:data`, salvo `AppInfo`.
@@ -751,6 +781,117 @@ internal class DefaultCatalogRepository @Inject constructor(
   `Source`, `NotFound`, y que las signaturas solo se actualizan si sigue siendo
   favorito) y del cambio en `DefaultCatalogRepository`. El DAO no tiene tests unitarios
   (ADR-034).
+
+### 4b.1 Clave de portada en la fuente local ([ADR-054](adr/ADR-054-portadas-en-favoritos-clave-guardada.md)) — **vigente** (2026-12-22)
+
+> **Vigente.** ADR-054 Accepted con la opción A en los siete puntos. El punto 3 (clave al cargar la
+> ficha y al comprobar, sin peticiones nuevas) se aceptó con "Acepto tus recomendaciones para las
+> dos". Contrato de `:data` de los pasos P1 y P2 (`ui-models.md`, 7.9).
+
+**Esquema, versión 2 (paso P1; ADR-054, punto 2):**
+- `favorites` gana `coverIsbn` (`TEXT`, nula) y `localCoverId` (`TEXT`, nula), sin `defaultValue`.
+  Las tablas hijas no cambian.
+- `@Database(version = 2, autoMigrations = [AutoMigration(from = 1, to = 2)], exportSchema = true)`,
+  sin `AutoMigrationSpec`.
+- `data/schemas/.../FavoritesDatabase/2.json`, generado por el compilador, se sube en el mismo commit;
+  `1.json` no se toca.
+- Nunca `fallbackToDestructiveMigration*`.
+- Si `@AutoMigration` no compila con Room 3.0.3: `Migration(1, 2)` manual con
+  `ALTER TABLE favorites ADD COLUMN coverIsbn TEXT` y lo mismo para `localCoverId`, registrada en
+  `Room.databaseBuilder(...).addMigrations(...)`. `2.json` debe salir igual (Minor del developer; lo
+  comprueba el reviewer).
+
+```kotlin
+// data.datasource.local
+@Entity(tableName = "favorites")
+internal data class FavoriteEntity(
+    @PrimaryKey val biblionumber: String,
+    val title: String,
+    val year: String?,
+    val addedOrder: Long,
+    val coverIsbn: String?,     // ADR-054; NULL for rows migrated from version 1
+    val localCoverId: String?,  // ADR-054; NULL for rows migrated from version 1
+)
+
+internal interface FavoritesLocalDataSource {
+    // ...observeAll, observeIsFavorite, insert, delete, reorder unchanged...
+    /**
+     * Step P2 (ADR-054, point 3). Replaces replaceShelfMarksIfFavorite: in ONE transaction and only
+     * if the favorite exists, replaces its shelf marks and sets its cover key (both columns, also to
+     * null). Otherwise does nothing.
+     */
+    suspend fun refreshFromDetailIfFavorite(
+        biblionumber: String,
+        shelfMarks: List<ShelfMarkEntity>,
+        coverIsbn: String?,
+        localCoverId: String?,
+    )
+    // replaceShelfMarksIfFavorite: REMOVED in P2 (its two callers move to the new function)
+}
+
+// data.model, CoverRules.kt — pure (step P1; ADR-054, point 4)
+/**
+ * Cover key of a stored favorite, with today's rules and switches: coverIsbn = normalizeCoverIsbn(stored)
+ * if [coversEnabled], else null; localCoverId = localCoverIdFor(coverIsbn, hasLocalCoverSlot =
+ * (storedLocalCoverId == biblionumber), biblionumber, enabled = coversEnabled && localCoversEnabled).
+ */
+internal fun storedFavoriteCoverKey(
+    storedCoverIsbn: String?,
+    storedLocalCoverId: String?,
+    biblionumber: String,
+    coversEnabled: Boolean = COVERS_ENABLED,
+    localCoversEnabled: Boolean = LOCAL_COVERS_ENABLED,
+): Pair<String?, String?>   // (coverIsbn, localCoverId); the developer may use a small internal data class instead (Minor)
+```
+
+- **DAO (P2):** `@Query("UPDATE favorites SET coverIsbn = :coverIsbn, localCoverId = :localCoverId
+  WHERE biblionumber = :biblionumber")` y una `@Transaction open suspend fun
+  refreshFromDetailIfFavorite(...)` en cuatro pasos:
+  1. Si no es favorito, termina.
+  2. Borra las signaturas.
+  3. Inserta las nuevas.
+  4. Actualiza la clave.
+
+  `insert` (insert-or-ignore) guarda la clave al añadir; un favorito ya guardado conserva lo suyo,
+  como hoy.
+- **Conversiones (P1):**
+  - `BookDetailModel.toFavoriteWithShelfMarks()` copia `coverIsbn` y `localCoverId` a la entidad.
+  - `FavoriteWithShelfMarks.toModel()` los lee con `storedFavoriteCoverKey(...)`, nunca tal cual.
+- **Repositorios (P2):**
+  - `DefaultCatalogRepository.getBookDetail`, tras el éxito, llama a
+    `refreshFromDetailIfFavorite(id.value, detail.copies.toShelfMarkEntities(id.value),
+    detail.coverIsbn, detail.localCoverId)`, con el `BookDetailModel` ya convertido.
+  - `DefaultFavoritesRepository.checkAvailability`, tras el éxito, hace lo mismo con las signaturas
+    de hoy y la clave de `detail.toModel()` (la misma conversión que usa la ficha). Así la clave
+    coincide con la de la ficha (ADR-050 y ADR-051).
+  - Con `Network`, `Source` o `NotFound` no se escribe nada (como hoy).
+- **Ninguna petición nueva**: la clave sale de la petición que ya se hace (ADR-054, punto 3).
+- **Casos límite** de `storedFavoriteCoverKey` (la tabla es la regla; ISBN de 3d):
+
+| `storedCoverIsbn` | `storedLocalCoverId` | `biblionumber` | Interruptores | Resultado `(coverIsbn, localCoverId)` |
+|-------------------|----------------------|----------------|---------------|----------------------------------------|
+| `null` | `null` (fila migrada de la versión 1) | `"1567555"` | encendidos | `(null, null)` |
+| `"9788415628071"` | `null` | `"1567555"` | encendidos | `("9788415628071", null)` |
+| `null` | `"1567555"` | `"1567555"` | encendidos | `(null, "1567555")` |
+| `"9788415628071"` | `"1567555"` (no debería darse) | `"1567555"` | encendidos | `("9788415628071", null)`: gana el ISBN |
+| `null` | `"961610"` (distinto del `biblionumber`) | `"1567555"` | encendidos | `(null, null)` |
+| `"9788484314749"` (control erróneo) | `null` | `"1567555"` | encendidos | `(null, null)` |
+| `"9788415628071"` | `null` | `"1567555"` | `coversEnabled = false` | `(null, null)` |
+| `null` | `"1567555"` | `"1567555"` | `localCoversEnabled = false` | `(null, null)` |
+
+- **Tests (ADR-012; sin red, sin base de datos real):**
+  - la tabla anterior;
+  - `toFavoriteWithShelfMarks` copia la clave;
+  - `toModel` usa la regla;
+  - `FakeFavoritesLocalDataSource.refreshFromDetailIfFavorite` (no hace nada si no es favorito;
+    sustituye signaturas y clave si lo es);
+  - `DefaultCatalogRepository` (la ficha de un favorito escribe signaturas y clave; la de un no
+    favorito no escribe; un fallo no escribe);
+  - `DefaultFavoritesRepository` (`addFavorite` guarda la clave; `checkAvailability` con éxito la
+    actualiza, también a `null`; con `Network`, `Source` o `NotFound` no).
+
+  El DAO y la migración siguen sin tests unitarios (ADR-034; `room3-testing` sería una dependencia
+  nueva).
 
 ## 3c. Dominio de tarjetas de socio (`:domain`; ADR-041 y ADR-043)
 
@@ -1143,7 +1284,10 @@ sealed interface CoverImageKey {
   los sustituye por estos.
 - Sin error de dominio nuevo: una portada que falla no es un `CatalogError` (ADR-048,
   punto 8). Sin caso de uso nuevo con la opción A de ADR-047.
-- `FavoriteModel` no cambia (portadas en Favoritos fuera de alcance).
+- `FavoriteModel` gana `coverIsbn` y `localCoverId` desde el paso P1 (ADR-054, Accepted el 2026-12-22;
+  ver 3b.1 y 4b.1). Antes, portadas en Favoritos fuera de alcance (ADR-046, sustituido en ese punto).
+  Favoritos usa la misma `CoverImageKey`, el mismo `Mapper` y el mismo cliente de imágenes; esta
+  sección no cambia.
 - Datos de prueba de `testFixtures` (`aBookSummaryModel()`, …) ganan `coverIsbn = null` por
   defecto.
 

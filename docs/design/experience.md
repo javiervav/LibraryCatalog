@@ -130,7 +130,8 @@ Detalle en [screens/portadas.md](screens/portadas.md). Efecto en los principios:
 - **Favoritos con portada (Approved 2026-12-22;** palabras del usuario, transmitidas por la
   sesión principal: "Apruebo el diseño A."**):** la tarjeta de favorito lleva la misma portada
   que la lista, a la izquierda; se muestra desde lo ya guardado o en caché, sin pedirla de nuevo
-  cuando es posible. Sin portada se ve el relleno propio. Qué ocurre sin conexión y sin la
-  imagen en caché (relleno propio, comportamiento recomendado, o portada guardada en el
-  dispositivo) **está pendiente de decisión**. Detalle en
+  cuando es posible. Sin portada se ve el relleno propio. Sin conexión y sin la
+  imagen en caché se ve el relleno propio, sin error visible (decidido el 2026-12-23, ADR-054,
+  opción A; palabras del usuario: "Acepto ADR-054 con la opción A" y "Acepto tus recomendaciones
+  para las dos"). Detalle en
   [screens/favoritos-portadas.md](screens/favoritos-portadas.md).
