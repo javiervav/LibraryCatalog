@@ -1,5 +1,5 @@
 # ADR-047: Librería de imágenes para las portadas
-- Status: Accepted (opción A, Coil 3.6.3, con la condición de versiones de la Decisión)
+- Status: Accepted (opción A, Coil 3.6.3, con la condición de versiones de la Decisión; artefacto Coil de `:app` sustituido en parte por ADR-049)
 - Date: 2026-12-17
 - Depends on: ADR-003, ADR-005, ADR-006, ADR-008, ADR-010, ADR-013, ADR-016, ADR-022, ADR-043, ADR-046
 

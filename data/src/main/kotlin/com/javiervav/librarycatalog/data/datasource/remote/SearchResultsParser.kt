@@ -69,6 +69,8 @@ private fun parseResult(row: Element): SearchResultDto? {
         authors = authors,
         rawDate = coins["rft.date"]?.firstOrNull(),
         availableAtTargetLibrary = isAvailableAtTargetLibrary(row),
+        isbns = coins["rft.isbn"].orEmpty(),
+        hasLocalCoverSlot = row.selectFirst("span[id^=local-thumbnail]") != null,
     )
 }
 

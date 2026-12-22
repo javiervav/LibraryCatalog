@@ -6,12 +6,16 @@ fun aBookSummaryModel(
     authors: List<String> = listOf("An Author"),
     year: String? = "2020",
     isAvailable: Boolean = true,
+    coverIsbn: String? = null,
+    localCoverId: String? = null,
 ): BookSummaryModel = BookSummaryModel(
     id = id,
     title = title,
     authors = authors,
     year = year,
     isAvailable = isAvailable,
+    coverIsbn = coverIsbn,
+    localCoverId = localCoverId,
 )
 
 fun aBookDetailModel(
@@ -29,6 +33,8 @@ fun aBookDetailModel(
             location = "Sala préstamo",
         ),
     ),
+    coverIsbn: String? = null,
+    localCoverId: String? = null,
 ): BookDetailModel = BookDetailModel(
     id = id,
     title = title,
@@ -38,6 +44,8 @@ fun aBookDetailModel(
     isbns = isbns,
     summary = summary,
     copies = copies,
+    coverIsbn = coverIsbn,
+    localCoverId = localCoverId,
 )
 
 fun aFavoriteModel(

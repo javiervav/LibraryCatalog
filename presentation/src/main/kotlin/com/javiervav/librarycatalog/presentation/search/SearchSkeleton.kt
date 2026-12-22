@@ -1,6 +1,5 @@
 package com.javiervav.librarycatalog.presentation.search
 
-import android.provider.Settings
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
@@ -10,6 +9,9 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -25,7 +27,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -35,6 +36,9 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.javiervav.librarycatalog.presentation.R
+import com.javiervav.librarycatalog.presentation.common.CoverDefaults
+import com.javiervav.librarycatalog.presentation.common.SkeletonBlock
+import com.javiervav.librarycatalog.presentation.common.rememberAnimationsEnabled
 
 private const val SKELETON_CARDS = 5
 private const val SHIMMER_MILLIS = 1400
@@ -74,18 +78,26 @@ internal fun SearchSkeleton(modifier: Modifier = Modifier) {
         ) {
             repeat(SKELETON_CARDS) { index ->
                 val (title, author, availability) = skeletonWidths[index]
-                Column(
+                Row(
                     modifier = Modifier
                         .fillMaxWidth()
                         .clip(RoundedCornerShape(16.dp))
                         .background(MaterialTheme.colorScheme.surfaceContainer)
                         .padding(16.dp),
                 ) {
-                    SkeletonBar(title, 16.dp, progress)
-                    Box(Modifier.height(12.dp))
-                    SkeletonBar(author, 14.dp, progress)
-                    Box(Modifier.height(14.dp))
-                    SkeletonBar(availability, 16.dp, progress)
+                    SkeletonBlock(
+                        progress = progress,
+                        modifier = Modifier.size(CoverDefaults.ListWidth, CoverDefaults.ListHeight),
+                        cornerRadius = CoverDefaults.CornerRadius,
+                    )
+                    Spacer(Modifier.width(CoverDefaults.ListGap))
+                    Column(modifier = Modifier.weight(1f)) {
+                        SkeletonBar(title, 16.dp, progress)
+                        Box(Modifier.height(12.dp))
+                        SkeletonBar(author, 14.dp, progress)
+                        Box(Modifier.height(14.dp))
+                        SkeletonBar(availability, 16.dp, progress)
+                    }
                 }
             }
         }
@@ -118,10 +130,7 @@ internal fun SkeletonBar(widthFraction: Float, height: Dp, progress: State<Float
 /** Shimmer position, 0 to 1, looping; fixed at 0 (no highlight on screen) with animations off. */
 @Composable
 internal fun rememberShimmerProgress(): State<Float> {
-    val context = LocalContext.current
-    val animationsEnabled = remember {
-        Settings.Global.getFloat(context.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) != 0f
-    }
+    val animationsEnabled = rememberAnimationsEnabled()
     if (!animationsEnabled) {
         return remember { mutableFloatStateOf(0f) }
     }

@@ -202,4 +202,80 @@ class SearchResultsParserTest {
         assertEquals(53, page.totalCount)
         assertTrue(page.hasNextPage)
     }
+
+    @Test
+    fun `keyword page gives the COinS ISBNs of each row, raw`() {
+        val results = parseSearchResults(fixture("search-keyword-frank-miller.html")).results
+
+        assertEquals(listOf("84-9814-492-2"), results[0].isbns)
+        assertEquals(listOf("84-8914-219-9"), results[1].isbns) // local-thumbnail2, invalid check digit
+        assertEquals(listOf("84-8431-151-1"), results[2].isbns)
+        assertEquals(listOf("978-84-96874-21-3 (v.1)"), results[5].isbns) // qlees-thumbnail6
+    }
+
+    @Test
+    fun `quijote page keeps the ISBN of the row with a single ISBN and none for empty COinS`() {
+        val results = parseSearchResults(fixture("search-quijote.html")).results
+
+        assertEquals(listOf("978-84-322-3637-2"), results.single { it.biblionumber == "1803751" }.isbns)
+        assertEquals(emptyList(), results.single { it.biblionumber == "492216" }.isbns)
+    }
+
+    @Test
+    fun `batman page gives empty ISBNs for the five rows with empty COinS and one value for the rest`() {
+        val results = parseSearchResults(fixture("search-batman-caballero-maldito.html")).results
+
+        assertEquals(17, results.size)
+        val empty = results.filter { it.isbns.isEmpty() }.map { it.biblionumber }.toSet()
+        assertEquals(setOf("1567555", "961610", "446580", "1247575", "446591"), empty)
+        assertTrue(results.filter { it.isbns.isNotEmpty() }.all { it.isbns.size == 1 })
+        assertEquals(listOf("84-8431-310-7 (v. 1)"), results.single { it.biblionumber == "446555" }.isbns)
+        assertEquals(listOf("84-8431-474-X"), results.single { it.biblionumber == "446576" }.isbns)
+    }
+
+    @Test
+    fun `row without COinS gives no ISBNs and not an error`() {
+        val result = parseSearchResults(page(row())).results.single()
+
+        assertEquals(emptyList(), result.isbns)
+    }
+
+    @Test
+    fun `COinS ISBNs are URL-decoded and blank ones dropped`() {
+        val coins = "<span class=\"Z3988\" title=\"ctx_ver=Z39.88&amp;amp;rft.isbn=84-8431-310-7+(v.+1)" +
+            "&amp;amp;rft.isbn=&amp;amp;rft.isbn=978-84-15628-07-1\"></span>"
+
+        val result = parseSearchResults(page(row(extra = coins))).results.single()
+
+        assertEquals(listOf("84-8431-310-7 (v. 1)", "978-84-15628-07-1"), result.isbns)
+    }
+
+    @Test
+    fun `batman page reads the local slot in the five rows without ISBN and in no other`() {
+        val results = parseSearchResults(fixture("search-batman-caballero-maldito.html")).results
+
+        val withSlot = results.filter { it.hasLocalCoverSlot }.map { it.biblionumber }.toSet()
+        assertEquals(setOf("1567555", "961610", "446580", "1247575", "446591"), withSlot)
+        assertEquals(12, results.count { !it.hasLocalCoverSlot })
+    }
+
+    @Test
+    fun `keyword page reads the local slot in three rows and in no other`() {
+        val results = parseSearchResults(fixture("search-keyword-frank-miller.html")).results
+
+        val withSlot = results.filter { it.hasLocalCoverSlot }.map { it.biblionumber }.toSet()
+        assertEquals(setOf("610143", "1220971", "1220942"), withSlot)
+        assertEquals(17, results.count { !it.hasLocalCoverSlot })
+    }
+
+    @Test
+    fun `local slot outside the row is ignored and the class is not read`() {
+        val outside = parseSearchResults(page(row() + "<tr><td><span id=\"local-thumbnail9\"></span></td></tr>"))
+        val classless = parseSearchResults(page(row(extra = "<span id=\"local-thumbnail1\" class=\"x y\"></span>")))
+        val none = parseSearchResults(page(row(extra = "<span id=\"qlees-thumbnail1\"></span>")))
+
+        assertFalse(outside.results.single().hasLocalCoverSlot)
+        assertTrue(classless.results.single().hasLocalCoverSlot)
+        assertFalse(none.results.single().hasLocalCoverSlot)
+    }
 }

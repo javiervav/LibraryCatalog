@@ -283,11 +283,18 @@ dinámicas del OPAC ni a `GetImage.php`.
 - Cada resultado tiene **exactamente un** hueco: `qlees-thumbnail{n}` **o**
   `local-thumbnail{n}`, nunca los dos ni ninguno (55 de 55). El servidor elige al generar
   el HTML; el parser no necesita saber la regla, le basta con ver qué hueco hay.
-- Regla **supuesta** (coherente con los 55 casos, no con el código, que es de Xercode y no
-  es público): Qlees si el registro tiene un ISBN **válido**; local en otro caso. Los 14
-  locales son: 11 sin ISBN, 2 con un ISSN en el campo ISBN (`1130-9091`) y 1 con un ISBN de
-  dígito de control erróneo (`84-8914-219-9`: el dígito correcto sería `X`, cálculo del
-  architect).
+- ~~Regla **supuesta** (coherente con los 55 casos, no con el código, que es de Xercode y no
+  es público): Qlees si el registro tiene un ISBN **válido**; local en otro caso.~~
+  **Falsa, corregida el 2026-12-17** (6.10): la ficha de `biblionumber=1567555` muestra un
+  ISBN válido (`978-84-15628-07-1`) y aun así lleva hueco local, porque el campo que usan el
+  COinS y el hueco está vacío. Regla corregida, coherente con los 55 casos de la tabla y con
+  la ficha de 1567555 (sigue siendo **supuesta**, el código no es público): **Qlees si el ISBN del COinS
+  (`rft.isbn`) es válido; local en otro caso**. Que ese campo sea `biblioitems.isbn` y el
+  ISBN visible salga del MARC (campo 020) es una **inferencia** (Koha 18.11 genera el COinS
+  desde `biblioitems`; no verificado en esta instancia). Los 14 locales de las tres primeras
+  páginas son: 11 con el COinS vacío, 2 con un ISSN en el campo ISBN (`1130-9091`) y 1 con un
+  ISBN de dígito de control erróneo (`84-8914-219-9`: el dígito correcto sería `X`, cálculo
+  del architect). "COinS vacío" **no** significa "registro sin ISBN".
 - El ISBN del hueco Qlees (atributo `class`) está **normalizado** por el servidor: sin
   guiones ni calificadores (`84-9814-218-0 (v.2)` → `8498142180`;
   `978-84-679-0331-7 (v. 1)` → `9788467903317`) y conservando su longitud (10 o 13
@@ -327,9 +334,11 @@ efecto) y en un carrusel de novedades (`tnscarousel`), ajeno a la lista.
 - Llamadas: `GetCoverFromBibnumber(120,'')` y
   `GetCoverPreviewFromIsbn('OPAC','','112','','span')`: una petición `checkresources` con
   un ISBN y la imagen; ancho máximo 112 px.
-- **No verificado:** que la ficha de un registro sin ISBN tenga un hueco
-  `local-thumbnail`. Se comprobaría guardando la ficha de uno de los resultados locales
-  (por ejemplo, `biblionumber=492216` de `search-quijote.html`).
+- ~~**No verificado:** que la ficha de un registro sin ISBN tenga un hueco
+  `local-thumbnail`.~~ Verificado el 2026-12-17 en `detail-9788415628071.html`
+  (`biblionumber=1567555`, con COinS vacío): `div#bookcover` lleva
+  `<div class="1567555" id="local-thumbnail-preview">` (un `div`, no un `span`; `class` =
+  `biblionumber`) y ningún hueco Qlees. Detalle en 6.10.
 
 ### 6.4 `opac-image.pl` sin portada (verificado en el código de Koha 18.11)
 - Con `biblionumber`, toma la primera imagen del registro; con `thumbnail=1`, la miniatura.
@@ -341,6 +350,9 @@ efecto) y en un carrusel de novedades (`tnscarousel`), ajeno a la lista.
 - `opac-checklocalresources.pl` **no existe** en Koha 18.11 de la comunidad (HTTP 404 en su
   repositorio): es un script propio de la personalización (supuesto: de Xercode).
 - Supuesto: que el servidor use el `opac-image.pl` de la comunidad sin cambios.
+  **Matizado el 2026-12-17** (6.10): la respuesta medida trae `Expires` igual a la fecha de
+  la petición (no +30 min) y una miniatura de 140 × 215 px (la comunidad reduce a 140 × 200
+  como máximo); inferencia: la instancia no usa el código de la comunidad tal cual.
 
 ### 6.5 Qué es Qlees (parcialmente verificado)
 - Documento de la Rede "Procedemento subir portadas en Qlees", v. 1, 27/08/2020
@@ -528,8 +540,8 @@ Resultado: 8 de 15 (53 %). Juntando la medición de la sesión principal (25 de 
 |------|--------------------|-------------------------------------|
 | Estabilidad | Ruta no documentada, sin contrato (verificado). CEGAL puede cambiarla, cerrarla o filtrar por `Referer` (inferencia) | Cualquier respuesta que no sea una imagen válida se trata como "sin portada": relleno propio, sin error visible ni reintento (boceto de ADR-046) |
 | Relleno de CEGAL | Siempre el mismo fichero: 3.963 bytes, md5 `9d8c20e7b08c5f398d82cbd4f1a55d97`, gris con el logotipo (verificado por la sesión principal; visto también por el architect, 250×375 aparente) | Comparar tamaño y hash antes de decodificar; si coincide, relleno propio. Si CEGAL cambia el fichero, se vería su relleno gris (degradación tolerable). Su `ETag` no se ha medido |
-| ISBN mal catalogado | ~3 % (intervalo amplio) muestra la portada de otro libro | Sin mitigación posible sin más peticiones: comparar el título exigiría pedir la ficha de todostuslibros.com (otra petición y otro HTML que parsear). Validar el dígito de control solo descarta ISBN basura. Se acepta como limitación conocida o se descarta la vía. **Aceptada por el usuario como limitación conocida, 2026-12-17** (`docs/open-questions.md`, entrada del 2026-12-17, punto 4) |
-| Origen del ISBN | Lista: el atributo `class` del hueco Qlees (normalizado por el servidor y, por la regla supuesta de 6.1, ya válido). También hay `rft.isbn` en el COinS de cada resultado (verificado: 18 en `search-quijote.html`, 6 vacíos). Ficha: el hueco de `div#bookcover` o el ISBN del detalle | Sin peticiones nuevas al OPAC: el parser lee un dato que ya descarga |
+| ISBN mal catalogado | ~3 % (intervalo amplio) muestra la portada de otro libro | Sin mitigación posible sin más peticiones: comparar el título exigiría pedir la ficha de todostuslibros.com (otra petición y otro HTML que parsear). Validar el dígito de control solo descarta ISBN basura. Se acepta como limitación conocida o se descarta la vía. **Aceptada por el usuario como limitación conocida, 2026-12-17** (`docs/open-questions.md`, entrada del 2026-12-17, punto 4). Análisis de formas de detectarlo en 6.9.10 (2026-12-17) |
+| Origen del ISBN | Lista: el atributo `class` del hueco Qlees (normalizado por el servidor y, por la regla supuesta de 6.1, ya válido). También hay `rft.isbn` en el COinS de cada resultado (verificado: 18 en `search-quijote.html`, 6 vacíos). Ficha: el hueco de `div#bookcover` o el ISBN del detalle. **2026-12-17:** el hueco no basta en la ficha (1567555: hueco local con ISBN visible válido); el primer ISBN del COinS coincide con el del hueco en 41 de 41 huecos Qlees (6.10) | Sin peticiones nuevas al OPAC: el parser lee un dato que ya descarga. Propuesta de leer el ISBN de la obra en [ADR-050](adr/ADR-050-isbn-de-la-obra-para-la-portada.md) (Proposed) |
 | Resultados sin ISBN (~25 %) | No tienen esta vía (verificado por la regla de 6.1) | Relleno propio de la app, o combinarlo con la portada local de la Rede (opción B), que sí pide al OPAC |
 | Tamaño y calidad | GIF de ~270×360 px (alguno de 120×190), 22-87 KB | Suficiente para una miniatura de lista de hasta ~90 dp de ancho a 3× (cálculo). En la ficha, por encima de ~90 dp se amplía y pierde nitidez. Decodificar reduciendo al tamaño del hueco (memoria) |
 | Marca de agua | Esquina inferior derecha; a veces tapa texto (verificado) | El designer no debe recortarla (ajuste "encajar", no "recortar"); afecta al aspecto de la fila |
@@ -644,6 +656,363 @@ pasa a público general.
 
 Fuentes de esta subsección en "Fuentes" (2026-12-17).
 
+#### 6.9.10 ¿Se puede detectar una portada de otro libro? (2026-12-17)
+Origen: petición del usuario, transmitida literalmente por la sesión principal: "Investiga una
+manera de saber si, aunque el resultado de la llamada sea ok, saber si la portada es correcta
+o no". El usuario ya aceptó la limitación ("Si hay errores en los isbn, no podemos hacer
+nada", 6.9.6); esto es un análisis, **no reabre ADR-046 ni ADR-048** y no hay ADR nuevo
+(la recomendación es no implementar nada ahora). Peticiones de esta subsección: 1 GET a
+`static.cegal.es` (la imagen de `9788467449051`), 2 GET a `www.todostuslibros.com/isbn/…` y
+su `robots.txt`, 1 a Open Library (404) y 1 a Google Books (429, sin datos); el resto,
+documentación oficial de ML Kit. **Ninguna petición al OPAC ni a Qlees.** Leyenda: **[V]**
+verificado, **[I]** inferencia, **[NV]** no verificado.
+
+##### Qué es el error: el caso medido
+| Dato | OPAC (`search-batman-caballero-maldito.html`, `biblionumber=785340`) | `https://www.todostuslibros.com/isbn/9788467449051` |
+|------|------|------|
+| Título | "Batman : año uno" | "NIGHTWING Nº 02: JUSTICIA VIOLENTA" |
+| Autores | Miller, Frank; Mazzucchelli, David | Chuck Dixon / Scott McDaniel |
+| Editorial | Planeta DeAgostini | Planeta DeAgostini |
+| Año | 2008 | 2008 ("01-02-2008") |
+| ISBN | `978-84-674-4905-1` (COinS) y `9788467449051` (hueco Qlees) | `978-84-674-4905-1` |
+| Portada | — | `static.cegal.es/…/9788467/978846744905.gif`: Nightwing (vista por el architect) |
+
+Todo **[V]** (2026-12-17). Consecuencias:
+- **[I, fuerte]** La imagen **sí** corresponde a su ISBN: lo que falla es el ISBN del registro
+  del OPAC (otro libro de la **misma editorial y el mismo año**, probablemente un error al
+  catalogar). Cualquier fuente indexada por ISBN (CEGAL, Amazon, Qlees, Open Library) da la
+  misma imagen "correcta para ese ISBN"; la sesión principal ya vio que Amazon coincide con
+  CEGAL. **Solo puede detectarlo algo que compare el contenido (título, autor) con el
+  catálogo**: los metadatos de otra fuente o el texto de la propia portada.
+- El ISBN inventado `9780000000000` (portada de otro libro) tiene el dígito de control
+  erróneo **[V]** y ya lo descarta la validación de C4 (ADR-048, punto 7). Ese tipo de caso
+  está resuelto; queda el de un ISBN válido pero de otra obra.
+- Frecuencia: 1 de 29 portadas (~3 %, intervalo de Wilson 0,6-17 %, 6.9.5). Con 20
+  resultados y ~57 % de portadas, unas **0,34 portadas erróneas por página** (cálculo: 20 ×
+  0,57 × 0,03), es decir, una cada tres páginas, con el título y el autor correctos siempre
+  al lado (diseño Approved).
+
+##### 1. Metadatos del servidor o de la imagen
+- La imagen de `9788467449051` es **GIF87a** **[V]**, firma leída en el fichero descargado
+  (72,2 KB). El formato GIF87a **no admite bloques de extensión** (comentarios ni de
+  aplicación; llegaron con GIF89a) **[V, especificación GIF89a conocida; no consultada en esta
+  sesión]**: no hay dónde guardar un título. La herramienta no vio texto legible en el
+  fichero **[V]**.
+- Cabeceras: la sesión principal midió `cache-control`, `last-modified` (2022) y `etag`
+  (6.9.6); el architect no puede leer cabeceras con sus herramientas. `Content-Disposition`
+  **[NV]** (se mide con `curl -sI` desde la sesión principal). Aunque existiera, a lo sumo
+  repetiría el nombre del fichero, que **ya es el ISBN** (`{k12}.gif`).
+- Conclusión **[I, fuerte]**: los metadatos identifican, como mucho, el ISBN de la imagen, y
+  la imagen sí es de ese ISBN. **No pueden detectar este error, por construcción.**
+
+##### 2. OCR en el dispositivo
+Candidatos (2026-12-17):
+| Dato | ML Kit Text Recognition v2 | Tesseract4Android |
+|------|-----------------------------|-------------------|
+| Artefacto y versión | Con el modelo dentro: `com.google.mlkit:text-recognition:16.0.1` (última actualización real, 2024-08-07, "16 KB page sizes"). Por Play Services: `play-services-mlkit-text-recognition:19.0.2` (2026-10-26, recompilado sin cambios de API) **[V]** | 4.9.0 (Tesseract 5.5.1), en JitPack, no en Maven Central **[NV]**: solo un espejo de la página de etiquetas y un artículo de terceros |
+| Tamaño en el APK | ~4 MB por escritura y por arquitectura (con el modelo) o ~260 KB (Play Services) **[V]**. El proyecto no filtra ABI (sin `abiFilters` en `app`, verificado): con el modelo dentro, ~4 MB por cada ABI que incluya la librería **[NV cuántas]** | Librería nativa más ficheros `traineddata` por idioma (tamaño **[NV]**) |
+| minSdk | API 23 **[V]**; ML Kit común 18.11.1 subió a 23 el 2026-12-08 **[V]**. Compatible con minSdk 26 (ADR-002) | **[NV]** |
+| Dónde corre el modelo | Con el modelo dentro: en el APK. Por Play Services: lo descarga Google Play services y, hasta que termina, "Requests you make before the download has completed produce no results" **[V]** | En el dispositivo |
+| Privacidad | Las imágenes y los resultados no salen del móvil ("does not send that data and the resultant outputs to Google servers"), **pero** "The ML Kit APIs also send metrics about the performance and utilization of the APIs in your app to Google" (dispositivo, latencia, configuración, eventos, identificador por instalación), y el desarrollador debe informar a los usuarios **[V, términos de ML Kit de 2025-05-14 y página de divulgación de datos]**. Un tercero nuevo (Google) en una app que hoy solo habla con el OPAC y CEGAL | Sin envíos **[I]** |
+| Licencia | Propietaria, gratuita (Términos de ML Kit sobre los de Google APIs; prohíbe ingeniería inversa) **[V]**. **Choca con ADR-013, punto 4** ("solo licencias permisivas" en lo que llega a la app): exigiría un ADR que lo sustituya en parte | Apache 2.0 **[NV]** |
+| Tests | El emparejamiento difuso (función pura) sí. El OCR no corre en la JVM (nativo o Play Services) **[I]**: la parte cara no se prueba con tests unitarios, los únicos que fija CLAUDE.md | Igual |
+
+Precisión esperada con estas portadas (todo **[I]**, sin dispositivo no se puede medir):
+- **Tamaño del texto:** las portadas tienen ~270 px de ancho (algunas 120×190). ML Kit pide
+  caracteres de al menos 16×16 px **[V]**. El título suele llegar; el autor, la colección o el
+  subtítulo, a menudo no. En las de 120×190, casi nada.
+- **Tipografías de cómic y logotipos** ("NIGHTWING" dibujado, "JUSTICIA VIOLENTA" caligrafiado,
+  vistos en la imagen) se leen mal o en parte. La marca de agua "TODOS TUS LIBROS .COM" y la
+  editorial ("PLANETA DeAGOSTINI") **sí** se leerán y hay que excluirlas: la editorial es la
+  misma en el caso medido, así que compararla daría un falso "correcto".
+- **Falsos positivos** (portada correcta marcada como errónea): portadas solo con
+  ilustración; ediciones españolas con el título original en inglés frente al título
+  traducido del catálogo (en la lista de "frank miller" hay "El regreso del señor de la
+  noche", "El contraataque del caballero oscuro"); títulos en gallego frente a portada en
+  castellano o al revés; logotipos ilegibles. La regla tendría que ser "marcar solo si se
+  leyeron al menos N palabras y ninguna coincide", que baja los falsos positivos y también la
+  detección.
+- **Falsos negativos:** errores dentro de la misma serie o personaje (otro número de Batman
+  con "BATMAN" en la portada) coinciden por palabra y no se detectan; es el tipo de error más
+  probable cuando el ISBN equivocado es de la misma editorial (como el medido).
+- El caso medido **probablemente** se detectaría (lee "NIGHTWING" o "JUSTICIA VIOLENTA" y
+  ninguna palabra de "Batman año uno" ni "Miller") **[I]**.
+- Rendimiento y batería: una pasada por portada cargada, con el resultado guardado por ISBN;
+  la latencia de ML Kit en una imagen de 270 px **[NV]**.
+
+Cómo lo mediría el usuario (si quisiera seguir): una compilación de prueba, fuera de `main`,
+que registre en el log el texto leído y el tiempo de cada portada en 5 páginas de búsquedas
+reales; luego anotar a mano qué portadas son correctas y contar aciertos, falsos positivos y
+falsos negativos frente al criterio de abajo.
+
+##### 3. Segunda fuente de metadatos por ISBN para cotejar el título
+- **todostuslibros.com (CEGAL):** `https://www.todostuslibros.com/isbn/{ISBN}` devuelve la
+  ficha con título, autores, editorial, fecha e ISBN **[V]**, y **detecta el caso medido**:
+  título y autores no comparten ninguna palabra con el registro del OPAC **[V]**, aunque
+  editorial y año coinciden. Segundo ejemplo, sin error: `9788498142181` da "SIN CITY 02:
+  MATARÍA POR ELLA", Frank Miller, Norma Editorial **[V]**, compatible con los dos registros
+  del OPAC que usan ese ISBN ("Sin City" y "Mataría por ella").
+  - `robots.txt` **no** veta `/isbn/` (veta `/cgi-bin`, `/busquedas`, `/cubiertas`,
+    `/libros/*/mapas*`, `/libros/*/librerias`; bloquea los robots de Amazon; `Crawl-delay: 1`
+    para algunos robots con nombre) **[V]**. Es el enlace que CEGAL ofrece a terceros en
+    "Enlázanos" (6.9.3), pero **para enlazarlo, no para leerlo de forma automática**; el aviso
+    legal no habla de acceso automatizado **[V]**. Leer el título no reproduce imágenes, pero
+    es raspado sin permiso de una segunda ruta de CEGAL **[I]**.
+  - Según la herramienta, la ficha no trae JSON-LD, `schema.org` ni metadatos `og:` **[V,
+    lectura de la herramienta]**: habría que parsear HTML visible de otro sitio, otro punto
+    frágil. Tamaño de la página **[NV]**; si `/isbn/` redirige a otra ruta **[NV]**.
+  - Coste: +1 GET por portada mostrada (~11 por página de 20) o +1 por ficha abierta si solo
+    se coteja en la ficha (pero la portada errónea seguiría en la lista).
+  - Privacidad: el destinatario es el mismo responsable (CEGAL) que ya recibe la IP y el ISBN
+    por la imagen **[I]**: el coste marginal es bajo, aunque es otro host.
+  - Sin ficha (libros antiguos, sin datos) → "no se puede cotejar" → se muestra la portada.
+- **Otras fuentes:** Open Library no tiene el ISBN (404) **[V]**; Google Books respondió 429
+  a una sola consulta **[V]** (sin datos; además manda el ISBN a Google); DILVE, descartada por
+  el usuario (de pago).
+- Falsos positivos **[I]**: títulos con número de serie, subtítulo o mención de
+  responsabilidad (el título del OPAC lleva "/ guión, Frank Miller…" y hay que cortarlo);
+  mayúsculas y tildes; título uniforme frente a título de la edición. Con "basta una palabra
+  significativa en común en el título o un apellido de autor", los dos ejemplos de arriba
+  salen bien. Falsos negativos: el mismo caso de "misma serie" que en el OCR.
+- Tests: sí (parser y comparación con HTML guardado, sin red).
+
+##### 4. Comparar imágenes de dos fuentes (portada local de la Rede frente a CEGAL)
+No es viable **[I, fuerte]**:
+- Los huecos son excluyentes (55 de 55, 6.1): `local-thumbnail` solo en registros **sin** ISBN
+  válido, que nunca piden a CEGAL. Para un registro con ISBN, `opac-image.pl` devuelve casi
+  siempre la imagen genérica de Koha, sin error (6.4): no habría con qué comparar.
+- Cuesta al menos +1 petición al OPAC por fila, justo lo que ADR-046 quiso evitar; Qlees está
+  vetado (`opac-checkresources.pl`) y, al ir por ISBN, coincidiría con CEGAL en el error.
+- Un hash perceptual sí se haría en Kotlin puro y con test, pero no resuelve nada aquí.
+
+##### 5. Heurísticas sin red ni OCR, contra lo medido
+| Heurística | ¿Detecta el caso de Batman? | Comentario |
+|------------|-----------------------------|------------|
+| Proporción o tamaño anómalos | No **[I]**: es una portada real de proporción normal (vista) | Solo detectaría rellenos raros, ya tratados |
+| Prefijo editorial del ISBN frente a la editorial del catálogo | **No [V]**: los dos libros son de Planeta DeAgostini | Además exige el registro de prefijos de la Agencia del ISBN, cuya descarga como tabla **[NV]**; solo cazaría ISBN de otra editorial |
+| Año del registro frente al ISBN | **No [V]**: los dos de 2008 | — |
+| Dígito de control | No (es válido) **[V]** | Ya hecho en C4; caza el ISBN inventado |
+| Mismo ISBN con títulos distintos en la lista | **No [V]**: en la lista de "batman" el ISBN aparece una sola vez | **Falso positivo [V]**: en `search-keyword-frank-miller.html`, `8498142180` está en "Sin City" (`712595`) y en "Mataría por ella" (`650234`), y los dos son correctos (vol. 2) |
+
+Ninguna detecta lo medido; una da un falso positivo medido.
+
+##### 6. Modelos de visión o IA
+- En el dispositivo (modelos multimodales tipo Gemini Nano a través de ML Kit GenAI): solo en
+  algunos móviles y con términos adicionales (según el resumen del buscador: mayores de 18
+  años y sin uso en producción de lo marcado como "Preview") **[NV en detalle]**.
+- Con una API externa: enviaría cada portada y el título a otro tercero, exigiría una clave
+  dentro del APK (un secreto expuesto, tema de seguridad), coste por llamada y red extra.
+- Para ~0,3 portadas erróneas por página en una app personal, **coste, privacidad y
+  complejidad desproporcionados**. No se recomienda.
+
+##### 7. No hacer nada o mitigar en la interfaz
+- **7a. Nada (estado actual):** el título y el autor del catálogo van siempre junto a la
+  portada (diseño Approved); una portada ajena es un fallo estético, no de datos.
+- **7b. Acción manual "esta portada no es de este libro"** que la oculte en ese móvil:
+  cambia el diseño Approved (acción nueva, texto, dónde va, cómo deshacer), añade un caso de
+  uso y un contrato, y persistencia local (otra tabla de Room con migración, ADR-034, u otro
+  almacén). Debe ir **por `biblionumber`, no por ISBN**: la Rede puede tener también el
+  Nightwing nº 2 bien catalogado con ese ISBN, y ocultar por ISBN le quitaría su portada
+  correcta. Important (diseño, contrato y persistencia).
+- **7c. Lista fija en el código de pares (`biblionumber`, ISBN) con portada ajena**, que el
+  usuario comunica y el developer añade (una línea por caso): sin cambio de diseño, con test,
+  sin red ni dependencias; solo arregla los casos que el usuario ve. Cambia la regla de
+  ADR-048, punto 7, y `coverIsbnFor` de `contracts.md` 3d: Important (ADR nuevo pequeño).
+
+##### Tabla comparativa
+| Opción | Detecta qué | Falsos positivos / negativos | Coste | Privacidad | Dependencias | Testeable (unitario) | Cambia el diseño aprobado |
+|--------|-------------|------------------------------|-------|------------|--------------|----------------------|---------------------------|
+| 1. Metadatos HTTP o GIF | Nada de este tipo de error (GIF87a, nombre = ISBN) | — / 100 % | Nulo | Nulo | Ninguna | Sí, pero inútil | No |
+| 2. OCR (ML Kit) | Probablemente el caso medido [I] | Altos en cómic, logotipos, títulos traducidos y portadas sin texto / altos en errores de la misma serie [I] | +~4 MB por ABI o descarga por Play Services; CPU por portada [NV] | Métricas de uso a Google y deber de informar [V] | Nueva, propietaria: choca con ADR-013 [V] | Solo la comparación, no el OCR | Sí (qué se muestra al marcarla: relleno) |
+| 3. Ficha de todostuslibros | El caso medido [V] | Bajos si la comparación es por palabras y apellidos [I, sin medir] / misma serie; sin ficha = no se coteja | +1 GET por portada (~11 por página) y un parser de HTML ajeno | Mismo responsable que ya recibe IP e ISBN [I] | Ninguna librería; otra ruta de CEGAL sin permiso | Sí | Sí (relleno al marcarla) |
+| 4. Imagen local frente a CEGAL | Nada (conjuntos disjuntos) | — | +1 al OPAC por fila | OPAC | Ninguna | Sí, pero inútil | Sí |
+| 5. Heurísticas offline | Nada de lo medido [V] | 1 falso positivo medido [V] | Nulo | Nulo | Ninguna (salvo tabla de prefijos) | Sí | No |
+| 6. IA de visión | Probable [I] | Desconocidos | Alto (API) o solo algunos móviles | Portada y título a un tercero; clave en el APK | Nueva | No | Sí |
+| 7a. Nada | — | 0 / todos (~3 %) | Nulo | Nulo | Ninguna | — | No |
+| 7b. Ocultar a mano | Lo que el usuario ve | 0 / lo no visto | Medio (UI, contrato, persistencia) | Nulo | Ninguna | Sí, la lógica | **Sí** |
+| 7c. Lista fija en el código | Lo que el usuario comunica | 0 / lo no comunicado | Una línea por caso | Nulo | Ninguna | Sí | No |
+
+##### Criterio: qué tasa de acierto justificaría un detector automático
+Sea `p` la proporción de portadas erróneas (~3 %), `s` la parte de ellas que el detector
+caza y `f` la parte de portadas **correctas** que marca por error (y que pasarían a mostrar el
+relleno). Por cada 100 portadas oculta `100·p·s` erróneas y `100·(1-p)·f` correctas. Si perder
+una portada correcta pesa lo mismo que ver una ajena, compensa solo si `f < p·s/(1-p)`:
+**con p = 3 % y s = 80 %, f debe quedar por debajo de ~2,5 %**; aunque una portada ajena
+molestara tres veces más que perder una buena, `f` < ~7,4 % (cálculo del architect). Para
+demostrar `f` ≤ 3 % con un 95 % de confianza hacen falta **unas 100 portadas correctas sin
+ningún falso positivo** (regla del tres, 3/n). Propuesta de umbral para reabrir el tema:
+- la tasa medida en la prueba de cobertura del usuario supera ~5 % de las portadas mostradas
+  (o más de una portada ajena cada dos páginas), o al usuario le molesta en la práctica; **y**
+- el detector candidato demuestra `s` ≥ 80 % y `f` ≤ 2,5 % sobre una muestra etiquetada de al
+  menos 100 portadas reales.
+Con lo que se sabe hoy, el OCR no se acerca a ese `f` en un fondo con muchos cómics **[I]**;
+la ficha de todostuslibros sí podría, pero no está medido.
+
+Cómo lo mide el usuario sin código: en la prueba de cobertura que ya es criterio de
+aceptación del bloque (ADR-046, condición c), anotar por cada portada real si corresponde al
+título de su fila; contar "ajenas / portadas mostradas". Con 100 portadas, el intervalo de
+la tasa ya es útil (por ejemplo, 3 de 100 → 1-8,5 %, Wilson).
+
+##### Recomendación del architect
+**No implementar detección ahora (7a) y medir la tasa en la prueba de cobertura.** Motivos:
+el error está en el catálogo y las fuentes por ISBN lo repiten (1, 4 y 5 no pueden verlo); el
+OCR añade una dependencia propietaria que choca con ADR-013, envía métricas a Google y tiene
+falsos positivos previsibles por encima del umbral; la segunda fuente es la única que detecta
+el caso medido, pero dobla las peticiones a CEGAL por una ruta sin permiso y un parser ajeno,
+para ~0,3 portadas por página que ya llevan al lado el título correcto. **Si el usuario quiere
+quitar las ajenas que vea**, la opción proporcionada es **7c** (lista fija por `biblionumber`
+e ISBN, sin diseño nuevo); si la tasa medida supera el umbral, la candidata a estudiar es **3**,
+con la muestra etiquetada antes de decidir. No se crea ADR: solo haría falta si el usuario
+elige 7b, 7c o 3.
+
+### 6.10 ISBN de la obra frente al hueco, y portada local por `biblionumber` (2026-12-17)
+Origen: fallo visto por el usuario en su dispositivo (palabras transmitidas literalmente por
+la sesión principal: "En el detalle de una obra se muestra el isbn 978-84-15628-07-1. No se
+está mostrando la imagen."). Datos: dos páginas guardadas por el usuario el 2026-12-17
+(`data/src/test/resources/detail-9788415628071.html` y
+`search-batman-caballero-maldito.html`), leídas por el architect; **una** petición de la
+sesión principal a `opac-image.pl`; código de Koha 18.11 de la comunidad. **El architect no ha
+hecho ninguna petición al OPAC.** Leyenda: **[V]** verificado, **[I]** inferencia, **[NV]**
+no verificado.
+
+#### 6.10.1 La ficha `biblionumber=1567555` ("Batman: caballero maldito")
+| Dato | Estado |
+|------|--------|
+| `div#bookcover` lleva solo `<div style="block" title="Batman" class="1567555" id="local-thumbnail-preview">`; ningún hueco Qlees | [V] |
+| COinS: `rft.isbn=` **vacío** (también `rft.issn=`) | [V] |
+| ISBN visible: `span.results_summary.isbn` = `ISBN: 978-84-15628-07-1.`; el parser ya lo lleva a `BookDetailDto.isbns` cuando el COinS está vacío (`BookDetailParser.kt`, código del repositorio) | [V] |
+| `coverIsbn` sale hoy solo del hueco Qlees (`coverSlotIsbn`), que aquí es `null`: por eso la ficha muestra el relleno | [V] (código y HTML) |
+| `9788415628071` tiene dígito de control válido (1; cálculo del architect) y `https://static.cegal.es/imagenes/marcadas/9788415/978841562807.gif` responde 200, `image/gif`, 43.557 bytes, no es el relleno de CEGAL | [V] (medición de la sesión principal) |
+| La ficha llama a `KOHA.LocalCover.GetCoverFromBibnumber(120,'')` y a `KOHA.Qlees.GetCoverPreviewFromIsbn('OPAC','','112','','span')`, como la de 6.3 | [V] |
+| El campo vacío es `biblioitems.isbn` y el visible sale del MARC 020 | [I] |
+
+#### 6.10.2 La lista `search-batman-caballero-maldito.html` (17 resultados)
+- 12 con `qlees-thumbnail{n}` y COinS `rft.isbn` relleno; 5 con `local-thumbnail{n}`
+  (`class` = `biblionumber`: `1567555`, `961610`, `446580`, `1247575`, `446591`) y COinS
+  vacío. [V]
+- Las cifras del ISBN de 1567555 no aparecen en ningún sitio de la página de lista: la lista
+  **no** tiene su ISBN. [V] (búsqueda de la sesión principal)
+- En los 12 Qlees, el **primer ISBN del COinS coincide** con el del hueco, una vez quitados
+  guiones y calificadores. El COinS no viene limpio: `84-8431-310-7+(v.+1)`, `84-8431-474-X`,
+  `84-609-2712-1`, `978-84-674-4905-1`. [V]
+- Comprobado también por el architect en las otras dos listas guardadas: 17 de 17 en
+  `search-keyword-frank-miller.html` (incluidos `84-9814-218-0+(v.2)` → `8498142180` y
+  `978-84-96874-21-3+(v.1)` → `9788496874213`) y 12 de 12 en `search-quijote.html`. **Total:
+  41 de 41 huecos Qlees**; el hueco no aporta nada que el COinS no tenga. [V]
+- Los 3 locales de `search-keyword-frank-miller.html` tienen COinS relleno pero no válido
+  (`84-8914-219-9`, `1130-9091` dos veces); los 6 de `search-quijote.html` y los 5 de esta
+  página, COinS vacío. Ningún caso en las tres listas ni en las dos fichas guardadas con COinS
+  válido y hueco local. [V]
+- El `biblionumber` de cada resultado está además en el enlace del título
+  (`opac-detail.pl?biblionumber=…`, que el parser ya lee) y en la casilla del resultado. [V]
+- Reparto local en esta página: 5 de 17 (29 %); en las tres listas del repositorio, 14 de 55
+  (25 %). [V] La página `q=batman` del 2026-12-07 (tabla de 6.1) tiene el mismo reparto (12 y
+  5); se supone que es esta misma búsqueda y no se cuenta dos veces. [I]
+
+#### 6.10.3 Petición única a `opac-image.pl` (sesión principal, 2026-12-17)
+`GET https://catalogo-rbgalicia.xunta.gal/cgi-bin/koha/opac-image.pl?thumbnail=1&biblionumber=1567555`:
+| Dato | Valor |
+|------|-------|
+| Respuesta | HTTP 200, HTTP/1.1, sin redirecciones |
+| Cabeceras | Solo `Content-Length`, `Content-Type: image/png; charset=ISO-8859-1` y `Expires` igual a la fecha de la propia petición (caduca al instante); **sin** `Cache-Control`, `ETag` ni `Last-Modified` |
+| Cuerpo | 44.950 bytes, PNG de 140 × 215 px; la portada real de la obra (coincide con el título), **sin marca de agua** |
+| No probado | Qué devuelve para un registro **sin** portada local; `opac-checklocalresources.pl` |
+
+#### 6.10.4 Código de Koha 18.11 de la comunidad (leído el 2026-12-17)
+- `opac/opac-image.pl`: cabeceras con `-type => $mimetype, -expires => '+30m',
+  -Content_Length`; con `thumbnail=1` sirve la miniatura; si el registro no tiene imagen (o
+  `OPACLocalCoverImages` está desactivada), sirve `C4::Images->NoImage`. [V]
+- `C4/Images.pm`, `NoImage`: devuelve una constante, un **GIF de 1 × 1 px de 43 bytes**
+  (`GIF89a`), con tipo `image/gif`. `PutImage` guarda siempre **PNG**: la miniatura reducida a
+  140 × 200 px como máximo y la imagen grande a 600 × 800. [V]
+- `charset=ISO-8859-1` lo añade, probablemente, `CGI.pm` por defecto a cualquier tipo
+  (comportamiento conocido de `CGI.pm`, no consultado). [I]
+- **Diferencias con lo medido:** `Expires` inmediato en lugar de +30 min, y 215 px de alto
+  frente a 200 como máximo. Inferencia: la instancia (personalizada por Xercode) no usa este
+  código tal cual; por tanto, que "sin portada" sea el GIF de 43 bytes es solo **probable**.
+  [I]
+
+#### 6.10.5 Cómo verificar lo que falta (lo hace el usuario en su navegador, sin la app)
+1. **"Sin portada local":** abrir en el navegador de escritorio, con las herramientas de
+   desarrollo (pestaña "Red"),
+   `https://catalogo-rbgalicia.xunta.gal/cgi-bin/koha/opac-image.pl?thumbnail=1&biblionumber=446564`
+   (un registro con hueco Qlees, así que probablemente sin portada local). Anotar tipo y tamaño:
+   si es `image/gif` de 43 bytes, la regla de detección propuesta (cuerpo de menos de 1 KB) es
+   correcta; si es otra imagen genérica más grande, hay que anotar su tamaño (y, si puede, su
+   md5) para detectarla como el relleno de CEGAL.
+2. **Cobertura local real:** abrir igual las cuatro de esta página (`961610`, `446580`,
+   `1247575`, `446591`) y contar cuántas son portadas reales. Hoy solo hay 1 caso verificado.
+3. En total, 5 peticiones del usuario al OPAC, de una en una. Son opcionales: la prueba en el
+   dispositivo con la funcionalidad implementada también lo muestra (filas con relleno frente a
+   filas con imagen genérica).
+
+#### 6.10.6 `robots.txt` y aviso legal para `opac-image.pl`
+- `opac-image.pl`, `opac-detail.pl` y `unapi` **no** están vetados; `opac-search.pl`,
+  `opac-checkresources.pl`, `opac-MARCdetail.pl` y otras sí; `Crawl-Delay: 300` y
+  `Visit-time: 0200-0745` para `*` (sección 2, verificado 2026-12-04). La app ya no cumple los
+  dos últimos (ADR-001). [V]
+- El aviso legal de la Rede (6.6) autoriza reutilizar la información del portal citando la
+  fuente; no habla de cubiertas ni del catálogo. Los derechos de una imagen que sube una
+  biblioteca no están claros (suelen ser de la editorial o del ilustrador). [V] lo que dice;
+  [I] la lectura. No hay permiso de la Rede y el usuario no le va a escribir por ahora.
+- Propuesta de uso en [ADR-051](adr/ADR-051-portada-local-de-la-rede-por-biblionumber.md)
+  (Proposed).
+
+### 6.11 Respaldo por ISBN: `pictures.abebooks.com` (2026-12-21)
+
+Origen: hallazgo del usuario (Batman: Silencio, `8498140625`, sin portada en CEGAL). Uso decidido
+en [ADR-052](adr/ADR-052-abebooks-como-respaldo-de-cegal.md) (**Accepted** el 2026-12-21: AbeBooks
+solo como respaldo de CEGAL, para filas con ISBN válido). Peticiones: 15 GET del architect con
+WebFetch a `pictures.abebooks.com`, 12 a `static.cegal.es` y 2 `curl -sI` de la sesión principal.
+**Ninguna al OPAC.** Leyenda: **[V]** verificado, **[I]** inferencia, **[NV]** no verificado.
+
+- **URL** [V]: `https://pictures.abebooks.com/isbn/{isbn13}-us.jpg` (formato que dio el usuario).
+  No documentada en ninguna página de AbeBooks; el sufijo `-us` no tiene explicación publicada.
+- **Con portada** [V]: 200, `image/jpeg`; Batman: Silencio, 25.767 bytes,
+  `cache-control: max-age=630720000,public` (20 años), `expires` en 2046, `last-modified` de
+  2013, 0,58 s (sesión principal). Imágenes de unos 255-360 × 385-500 px (estimado a ojo), sin
+  marca de agua; al menos 2 de 8 son fotos de un ejemplar (etiqueta de precio, fondo).
+- **Sin portada** [V]: 404 con `content-length: 0`, sin cuerpo, 0,50 s; 6 de 6 casos, sin imagen
+  genérica ni redirección. [I] Sin frescura informada, OkHttp no lo sirve desde la caché.
+- **Cobertura** [V] en los 12 ISBN válidos de `search-batman-caballero-maldito.html`: CEGAL 6,
+  AbeBooks 7, las dos juntas 9 (75 %). AbeBooks rescata 4 de 7 huecos de CEGAL medidos (con
+  *Os dous de sempre*, Galaxia; Wilson al 95 %: 25-84 %). Muestra pequeña y sesgada. El ISBN mal
+  catalogado `9788467449051` da la misma portada ajena en las dos fuentes. Tabla completa en
+  ADR-052.
+- **Quién y condiciones** [V]: AbeBooks es de Amazon desde 2008 (Wikipedia, fuente de terceros).
+  `pictures.abebooks.com/robots.txt` da 404. El "Customer Agreement" (22-7-2021) no habla de
+  imágenes ni de acceso automatizado y permite retirar el acceso a su criterio. La licencia de su
+  API de afiliados (15-4-2008) prohíbe robots, limita la caché a 24 h y exige enlazar a AbeBooks;
+  la app no la usa. Sin permiso de AbeBooks.
+- **Privacidad** [I]: cada petición envía a Amazon la IP, el User-Agent y el ISBN; con CEGAL
+  primero, solo de las obras que CEGAL no tiene. Misma lectura que 6.9.9 (excepción doméstica en
+  uso personal, sin certeza).
+- **Plan de salida:** si AbeBooks bloquea, cambia la ruta o pide retirarlas, se apaga
+  `ABEBOOKS_COVERS_ENABLED` y se borra la caché de portadas; no se prueban otras rutas.
+
+### 6.12 GIF de CEGAL que `BitmapFactory` no decodifica (2026-12-22)
+
+Origen: *Los reinos silenciosos* (ISBN `9788410287433`, `biblionumber` 2181928) sale sin portada en
+la app. Mediciones de la sesión principal (emulador, `curl` y la caché del emulador); el architect
+no hizo peticiones. Propuesta en [ADR-053](adr/ADR-053-limpiar-gif-de-cegal-antes-de-decodificar.md)
+(**Accepted** el 2026-12-22). Leyenda: **[V]** verificado, **[I]** inferencia, **[NV]** no verificado.
+
+- **Respuesta** [V]: `https://static.cegal.es/imagenes/marcadas/9788410/978841028743.gif` → 200,
+  `image/gif`, 74.442 bytes, GIF89a de 266 × 405 px, un fotograma, sin entrelazado, trailer correcto.
+  No es el relleno. El interceptor la acepta.
+- **Fallo** [V]: Coil 3.6.3 → `IllegalStateException: BitmapFactory returned a null bitmap`
+  (`BitmapFactoryDecoder`). El visor de imágenes del emulador sí abre el fichero.
+- **Causa probable** [V en el experimento; mecanismo NV]: ~9 KB de extensiones de aplicación
+  (`0x21 0xFF`) antes de la imagen: ImageMagick (gamma), Photoshop 8BIM/IPTC y un perfil ICC de
+  Adobe. Quitarlas (74.442 → 65.896 bytes) hace que Coil lo decodifique y la portada se vea. Qué
+  extensión exacta rechaza el decodificador GIF de Android y en qué versiones no se ha investigado.
+- **Frecuencia** [NV]: otros GIF reales de CEGAL de la caché (52-67 KB) traen de 0 a 3
+  extensiones y se ven bien. No se sabe cuántas portadas de CEGAL tienen esta forma.
+- **Consecuencia** [I]: CEGAL puede servir GIF generados con herramientas distintas (con o sin
+  metadatos de Photoshop o ImageMagick). El tamaño "22-87 KB" de 6.9.6 sigue siendo correcto, pero
+  "Android decodifica GIF de serie" no basta para todos: un GIF válido con estos bloques puede
+  fallar con `BitmapFactory`.
+
 ## 7. Fragilidad identificada
 
 | Punto | Riesgo | Mitigación posible (a decidir en ADR) |
@@ -688,6 +1057,15 @@ Fuentes de esta subsección en "Fuentes" (2026-12-17).
 | https://www.todostuslibros.com/ (portadas servidas desde `static.cegal.es`, prefijo 979 incluido; enlaces del pie) | 2026-12-17 |
 | https://www.todostuslibros.com/pages/aviso-legal, `/pages/politica-de-privacidad`, `/servicios/quienes_somos`, `/servicios/contacto`, `/servicios/compartir` | 2026-12-17 |
 | https://www.todostuslibros.com/robots.txt (`Disallow: /cubiertas`) | 2026-12-17 |
+| https://static.cegal.es/imagenes/marcadas/9788467/978846744905.gif (un GET con WebFetch: GIF87a, 72,2 KB, portada de Nightwing; 6.9.10) | 2026-12-17 |
+| https://www.todostuslibros.com/robots.txt (segunda lectura: `/isbn/` no vetado; `Crawl-delay: 1` para algunos robots con nombre) (6.9.10) | 2026-12-17 |
+| https://www.todostuslibros.com/isbn/9788467449051 ("NIGHTWING Nº 02: JUSTICIA VIOLENTA", Dixon / McDaniel, Planeta DeAgostini, 2008) y https://www.todostuslibros.com/isbn/9788498142181 ("SIN CITY 02: MATARÍA POR ELLA", Norma) (6.9.10) | 2026-12-17 |
+| https://openlibrary.org/isbn/9788467449051.json (404) y https://www.googleapis.com/books/v1/volumes?q=isbn:9788467449051 (429) (6.9.10) | 2026-12-17 |
+| https://developers.google.com/ml-kit/vision/text-recognition/v2/android (artefactos, tamaño, API 23, 16×16 px por carácter, descarga por Play Services) (6.9.10) | 2026-12-17 |
+| https://developers.google.com/ml-kit/release-notes (text-recognition 16.0.1 sin cambios desde 2024-08-07; play-services 19.0.2, 2026-10-26; ML Kit común 18.11.1 sube minSdk a 23, 2026-12-08) (6.9.10) | 2026-12-17 |
+| https://developers.google.com/ml-kit/terms (2025-05-14: datos y resultados no salen del móvil; métricas de uso a Google; deber de informar) y https://developers.google.com/ml-kit/android-data-disclosure (6.9.10) | 2026-12-17 |
+| Búsqueda web sobre Tesseract4Android (4.9.0 en JitPack, según un espejo y un artículo de terceros; no verificado en el repositorio oficial) y sobre los términos de ML Kit GenAI (solo resumen del buscador) (6.9.10) | 2026-12-17 |
+| `data/src/test/resources/search-batman-caballero-maldito.html` (`biblionumber=785340`, ISBN `9788467449051`) y `search-keyword-frank-miller.html` (`8498142180` en `712595` y `650234`) (6.9.10) | 2026-12-17 |
 | https://www.cegal.es/aviso-legal/ y https://www.cegal.es/que-hacemos/proyectos-tecnologicos-y-de-innovacion/cegal-en-red/ | 2026-12-17 |
 | https://web.dilve.es/dilve/dilve-para-librerias-y-tiendas-en-linea/ (descarga de cubiertas para librerías; tarifas) | 2026-12-17 |
 | https://parlamentarismo.unileon.es/bibliografia/ (enlace directo de terceros a `static.cegal.es`) | 2026-12-17 |
@@ -698,3 +1076,7 @@ Fuentes de esta subsección en "Fuentes" (2026-12-17).
 | https://gdpr-text.com/es/read/recital-18 (considerando 18, parafraseado por la herramienta) y art. 2.2.c del RGPD citado en https://www.aepd.es/preguntas-frecuentes/0-conceptos-basicos/FAQ-0012-sobre-datos-personales-tratados-por-un-particular-en-actividades-privadas (6.9.9) | 2026-12-17 |
 | TJUE C-40/17 (Fashion ID): resúmenes de https://www.osborneclarke.com/es/insights/sentencia-c-4017-del-tjue-que-implicaciones-tiene-el-boton-gusta-en-materia-de-proteccion-de-datos y Economist & Jurist; no se leyó la sentencia (6.9.9) | 2026-12-17 |
 | https://www.boe.es/buscar/act.php?id=BOE-A-1996-8930 (LPI, art. 31.1 y 31.2) (6.9.9) | 2026-12-17 |
+| `data/src/test/resources/detail-9788415628071.html` y `search-batman-caballero-maldito.html` (guardadas por el usuario; huecos, COinS e ISBN visible) y relectura de `search-keyword-frank-miller.html`, `search-quijote.html` y `detail-1803751.html` (COinS frente a hueco) (6.10) | 2026-12-17 |
+| `https://catalogo-rbgalicia.xunta.gal/cgi-bin/koha/opac-image.pl?thumbnail=1&biblionumber=1567555` (una petición de la sesión principal: 200, `image/png`, 44.950 bytes, 140 × 215 px, `Expires` inmediato) (6.10.3) | 2026-12-17 |
+| `https://static.cegal.es/imagenes/marcadas/9788415/978841562807.gif` (medición de la sesión principal: 200, `image/gif`, 43.557 bytes) (6.10.1) | 2026-12-17 |
+| https://git.koha-community.org/Koha-community/Koha/raw/branch/18.11.x/opac/opac-image.pl (segunda lectura: `-expires => '+30m'`, `NoImage` sin imagen) y https://git.koha-community.org/Koha-community/Koha/raw/branch/18.11.x/C4/Images.pm (`NoImage`: GIF de 1 × 1 px, 43 bytes, `image/gif`; miniatura PNG de 140 × 200 como máximo) (6.10.4) | 2026-12-17 |

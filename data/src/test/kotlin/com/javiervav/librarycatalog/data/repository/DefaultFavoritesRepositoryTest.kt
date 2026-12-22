@@ -42,7 +42,7 @@ class DefaultFavoritesRepositoryTest {
 
     private val target = "Town – Miguel González Garcés"
 
-    private fun dto(items: List<ItemDto>) = BookDetailDto("9", "Title", listOf("Author"), ", 2020", null, emptyList(), null, items)
+    private fun dto(items: List<ItemDto>) = BookDetailDto("9", "Title", listOf("Author"), ", 2020", null, emptyList(), null, items, false)
 
     private fun item(library: String, call: String, available: Boolean) = ItemDto(
         homeLibrary = library,
@@ -66,6 +66,8 @@ class DefaultFavoritesRepositoryTest {
             BookCopyModel(CopyStatusModel.Available, "N A", "Sala"),
             BookCopyModel(CopyStatusModel.CheckedOut("01/01/2027"), null, null),
         ),
+        coverIsbn = null,
+        localCoverId = null,
     )
 
     private val local = FakeFavoritesLocalDataSource()

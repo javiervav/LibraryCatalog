@@ -15,6 +15,8 @@ internal fun BookDetailModel.toUIModel(): BookDetailUIModel = BookDetailUIModel(
     availableCopies = copies.count { it.status is CopyStatusModel.Available },
     showCopiesSummary = copies.size >= 2,
     showDataSection = publisher != null || isbns.isNotEmpty(),
+    coverIsbn = coverIsbn,
+    localCoverId = localCoverId,
 )
 
 internal fun BookCopyModel.toUIModel(): BookCopyUIModel = BookCopyUIModel(

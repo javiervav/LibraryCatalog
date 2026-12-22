@@ -4,6 +4,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -21,6 +22,8 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.javiervav.librarycatalog.presentation.R
+import com.javiervav.librarycatalog.presentation.common.CoverDefaults
+import com.javiervav.librarycatalog.presentation.common.SkeletonBlock
 import com.javiervav.librarycatalog.presentation.search.SkeletonBar
 import com.javiervav.librarycatalog.presentation.search.rememberShimmerProgress
 
@@ -49,9 +52,22 @@ internal fun DetailSkeleton(modifier: Modifier = Modifier) {
                 .clearAndSetSemantics { },
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            SkeletonBar(0.72f, 28.dp, progress)
-            SkeletonBar(0.44f, 16.dp, progress)
-            SkeletonBar(0.16f, 14.dp, progress)
+            // Same stacking rule as the real header, so it does not jump (ui-models.md, 5f.4).
+            DetailHeaderLayout(
+                cover = {
+                    SkeletonBlock(
+                        progress = progress,
+                        modifier = Modifier.size(CoverDefaults.DetailWidth, CoverDefaults.DetailHeight),
+                        cornerRadius = CoverDefaults.CornerRadius,
+                    )
+                },
+            ) {
+                SkeletonBar(0.72f, 28.dp, progress)
+                Spacer(Modifier.height(8.dp))
+                SkeletonBar(0.44f, 16.dp, progress)
+                Spacer(Modifier.height(8.dp))
+                SkeletonBar(0.16f, 14.dp, progress)
+            }
             Box(Modifier.height(8.dp))
             SkeletonBar(0.40f, 18.dp, progress)
             repeat(2) {

@@ -1,6 +1,6 @@
 # Contratos de dominio y de datos
 
-Derived from: [ADR-001](adr/ADR-001-fuente-de-datos-catalogo.md), [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-005](adr/ADR-005-cliente-http-y-parseo-html.md), [ADR-007](adr/ADR-007-politica-de-red.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-009](adr/ADR-009-anotaciones-inyeccion-en-domain.md), [ADR-010](adr/ADR-010-data-como-libreria-android.md), [ADR-011](adr/ADR-011-modelo-de-errores.md), [ADR-014](adr/ADR-014-paginacion-de-resultados.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md), [ADR-022](adr/ADR-022-modelos-de-ui-propios.md), [ADR-023](adr/ADR-023-timeouts-por-defecto.md), [ADR-028](adr/ADR-028-paquete-raiz-de-app.md), [ADR-030](adr/ADR-030-busqueda-con-un-unico-resultado.md); [ADR-032](adr/ADR-032-busqueda-por-palabra-clave.md); [ADR-033](adr/ADR-033-datos-de-favoritos-y-peticiones.md), [ADR-034](adr/ADR-034-persistencia-local-room-3.md), [ADR-035](adr/ADR-035-fuente-unica-de-verdad-de-favoritos.md), [ADR-037](adr/ADR-037-orden-manual-de-favoritos.md); secciones 3c y 4c: [ADR-041](adr/ADR-041-almacenamiento-de-tarjetas-de-socio.md) y [ADR-043](adr/ADR-043-preparar-y-mostrar-la-imagen.md); sección 3d (vigente desde el diseño Approved del 2026-12-17): [ADR-046](adr/ADR-046-portadas-en-lista-y-ficha.md), [ADR-047](adr/ADR-047-libreria-de-imagenes-para-portadas.md) y [ADR-048](adr/ADR-048-politica-de-red-de-las-portadas.md) (los tres Accepted)
+Derived from: [ADR-001](adr/ADR-001-fuente-de-datos-catalogo.md), [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-005](adr/ADR-005-cliente-http-y-parseo-html.md), [ADR-007](adr/ADR-007-politica-de-red.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-009](adr/ADR-009-anotaciones-inyeccion-en-domain.md), [ADR-010](adr/ADR-010-data-como-libreria-android.md), [ADR-011](adr/ADR-011-modelo-de-errores.md), [ADR-014](adr/ADR-014-paginacion-de-resultados.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md), [ADR-022](adr/ADR-022-modelos-de-ui-propios.md), [ADR-023](adr/ADR-023-timeouts-por-defecto.md), [ADR-028](adr/ADR-028-paquete-raiz-de-app.md), [ADR-030](adr/ADR-030-busqueda-con-un-unico-resultado.md); [ADR-032](adr/ADR-032-busqueda-por-palabra-clave.md); [ADR-033](adr/ADR-033-datos-de-favoritos-y-peticiones.md), [ADR-034](adr/ADR-034-persistencia-local-room-3.md), [ADR-035](adr/ADR-035-fuente-unica-de-verdad-de-favoritos.md), [ADR-037](adr/ADR-037-orden-manual-de-favoritos.md); secciones 3c y 4c: [ADR-041](adr/ADR-041-almacenamiento-de-tarjetas-de-socio.md) y [ADR-043](adr/ADR-043-preparar-y-mostrar-la-imagen.md); sección 3d (vigente desde el diseño Approved del 2026-12-17): [ADR-046](adr/ADR-046-portadas-en-lista-y-ficha.md), [ADR-047](adr/ADR-047-libreria-de-imagenes-para-portadas.md), [ADR-048](adr/ADR-048-politica-de-red-de-las-portadas.md), [ADR-049](adr/ADR-049-artefacto-coil-en-app.md) y [ADR-050](adr/ADR-050-isbn-de-la-obra-para-la-portada.md) (los cinco Accepted; ADR-050 sustituye el origen del ISBN de ADR-048, punto 7); secciones 3d (clave, `Mapper` e interceptores) y 3d.1: [ADR-051](adr/ADR-051-portada-local-de-la-rede-por-biblionumber.md) (Accepted, 2026-12-17; sustituye en parte a ADR-046 y ADR-048), [ADR-052](adr/ADR-052-abebooks-como-respaldo-de-cegal.md) (Accepted, 2026-12-21; sección 3d.2); sección 3d.3: [ADR-053](adr/ADR-053-limpiar-gif-de-cegal-antes-de-decodificar.md) (Accepted, 2026-12-22)
 
 > **Estado: Vigente.** Aprobado por el usuario el 2026-12-06; `BookId` cambiado a
 > `data class` con aprobación del usuario el 2026-12-07; nombres de modelos y
@@ -20,7 +20,14 @@ Derived from: [ADR-001](adr/ADR-001-fuente-de-datos-catalogo.md), [ADR-003](adr/
 > **Portadas (sección 3d): Vigente (2026-12-17).** ADR-046, ADR-047 y ADR-048 Accepted y
 > diseño [portadas.md](../design/screens/portadas.md) Approved. Se implementa en los pasos C2
 > a C5 de `ui-models.md`, 7.8 (rama `feature/covers`); hasta que se fusione, las secciones 3 y
-> 4 describen el código de `main`.
+> 4 describen el código de `main`. ADR-050 (Accepted, 2026-12-17) cambia el origen del ISBN de
+> portada (ISBN de la obra en lugar del hueco Qlees); se implementa en el paso C9
+> (`ui-models.md`, 7.8.1). ADR-051 (Accepted, 2026-12-17) añade la portada local de la Rede por
+> `biblionumber` (3d y 3d.1, vigentes); se implementa en los pasos C10 a C12 (`:domain` y
+> `:data`) y C13 (`:presentation`, listo tras C12: el usuario mantiene el diseño Approved,
+> 2026-12-17). ADR-052 (Accepted, 2026-12-21): respaldo de AbeBooks (3d.2, vigente; paso C14).
+> ADR-053 (Accepted, 2026-12-22): GIF de CEGAL sin extensiones de aplicación (3d.3, vigente;
+> paso C15).
 
 El Kotlin de este documento es especificación, no código de producción. Los nombres de
 paquete son relativos a `com.javiervav.librarycatalog`.
@@ -56,8 +63,9 @@ necesiten.
          data.network               infraestructura de OkHttp común a todas las fuentes
                                     remotas: LanguageInterceptor, UserAgentInterceptor y
                                     Call.await() (ADR-005, ADR-007)
-         data.cover                 portadas (sección 3d): cegalCoverUrl, FailedCoverUrls,
-                                    CoverResponseInterceptor, CoverImageKeyMapper (Coil)
+         data.cover                 portadas (secciones 3d y 3d.1): cegalCoverUrl, FailedCoverUrls,
+                                    CoverResponseInterceptor, CoverImageKeyMapper (Coil);
+                                    redeLocalCoverUrl y LocalCoverCacheInterceptor (ADR-051)
          data.di                    @Module de Hilt, calificador del dispatcher (ADR-008) y
                                     AppInfo (único tipo público de :data fuera de los
                                     contratos de :domain; lo aporta :app)
@@ -1079,30 +1087,60 @@ internal class DefaultMemberCardRepository @Inject constructor(
 > 3.6.3) y [ADR-048](adr/ADR-048-politica-de-red-de-las-portadas.md) (Accepted, opción A;
 > caché en disco de 20 MB). Diseño [portadas.md](../design/screens/portadas.md) Approved el
 > 2026-12-17. La parte de `:presentation` está en `ui-models.md`, 5f.
+>
+> **2026-12-17, ADR-050 (Accepted, opción A; "Acepto ADR-050, haz C9"):** el origen del ISBN de
+> portada es el **ISBN de la obra**, no el hueco Qlees. Sustituye lo que C3 y C4 implementaron
+> con el hueco (`coverSlotIsbn`, `coverIsbnFor`, `coverSlotValue`); se implementa en el paso C9
+> (`ui-models.md`, 7.8.1). Ningún contrato público cambia de firma.
+>
+> **2026-12-17, ADR-051 (Accepted, opción A en los doce puntos; "Quiero utilizar biblionumber
+> para obtener la imagen"):** portada local de la Rede (`opac-image.pl`) para los resultados sin
+> ISBN válido y con hueco local. En esta sección cambian `CoverImageKey` (sellada), el `Mapper`
+> (dos ramas), `CoverResponseInterceptor` (dos prefijos y regla de menos de 1 KB para la Rede) y
+> `provideCoverImageLoader` (interceptor de red de caché); el resto (`localCoverId`,
+> `hasLocalCoverSlot`, reglas y constantes de la Rede, casos límite) está en 3d.1. Cambio de
+> contrato público aceptado con el ADR. Pasos C10 a C12 (`ui-models.md`, 7.8.1).
+>
+> **2026-12-21, ADR-052 (Accepted, opción A en los diez puntos; "Acepto ADR-052 con las tres
+> recomendaciones"):** AbeBooks como respaldo de CEGAL para las claves `Isbn`. Solo cambia
+> `CoverResponseInterceptor` (cadena CEGAL → AbeBooks dentro del interceptor, un parámetro nuevo
+> solo para tests) y se añaden funciones y constantes internas de `data.cover` y `data.model`;
+> detalle en 3d.2. **Ningún contrato público cambia** (`CoverImageKey`, modelos, `Mapper` y UI
+> igual). Paso C14 (`ui-models.md`, 7.8.2).
 
 ### Cambios en los modelos de dominio
 ```kotlin
 data class BookSummaryModel(
     // ...existing fields unchanged...
     /**
-     * Valid ISBN-13 (13 digits, ISBN-10 converted with recomputed check digit) taken from the
-     * result's cover slot (qlees-thumbnail), or null: no slot, invalid ISBN or covers disabled.
-     * Source-neutral: the image URL is built only in :data (ADR-048, point 7).
+     * Valid ISBN-13 (13 digits, ISBN-10 converted with recomputed check digit): the first valid
+     * ISBN among the result's COinS rft.isbn values, or null: none valid or covers disabled.
+     * Source-neutral: the image URL is built only in :data (ADR-048, point 7; origin, ADR-050).
      */
     val coverIsbn: String?,
 )
 
 data class BookDetailModel(
-    // ...existing fields unchanged (isbns keeps the COinS values as today)...
-    /** Same rule, from the slot inside div#bookcover. Independent of [isbns]. */
+    // ...existing fields unchanged (isbns: COinS rft.isbn, or the visible ISBN if the COinS has none)...
+    /** Same rule as in [BookSummaryModel], applied to [isbns] (ADR-050). */
     val coverIsbn: String?,
 )
 
 // domain.model, public. Key that :presentation hands to the image loader (ADR-047, option A).
 // Not a business model (no Model suffix); never part of UIState, UIModel or callbacks.
-data class CoverImageKey(val isbn13: String)
+// ADR-051 (step C10): sealed; replaces `data class CoverImageKey(val isbn13: String)`.
+// The domain only says "by ISBN" or "by catalogue record"; the source and the URL are :data's.
+sealed interface CoverImageKey {
+    data class Isbn(val isbn13: String) : CoverImageKey
+    /** The catalogue's own (local) cover of a record; [biblionumber] = BookId.value, digits only. */
+    data class LocalRecord(val biblionumber: String) : CoverImageKey
+}
 ```
 
+- `BookSummaryModel` y `BookDetailModel` ganan además `localCoverId` (ADR-051, 3d.1).
+- Los dos comentarios de `coverIsbn` de arriba son los únicos cambios de ADR-050 en `:domain`
+  (texto del KDoc; la firma no cambia). Los actuales del código citan el hueco ("cover slot") y C9
+  los sustituye por estos.
 - Sin error de dominio nuevo: una portada que falla no es un `CatalogError` (ADR-048,
   punto 8). Sin caso de uso nuevo con la opción A de ADR-047.
 - `FavoriteModel` no cambia (portadas en Favoritos fuera de alcance).
@@ -1113,31 +1151,50 @@ data class CoverImageKey(val isbn13: String)
 ```kotlin
 internal data class SearchResultDto(
     // ...existing fields unchanged...
-    /** Raw `class` attribute of span[id^=qlees-thumbnail] inside the row, or null. */
-    val coverSlotIsbn: String?,
+    /**
+     * Raw `rft.isbn` values of the row's COinS, in order, as parseCoins gives them (URL-decoded,
+     * trimmed, non-blank). Empty if none. No default value (ADR-050).
+     */
+    val isbns: List<String>,
+    // coverSlotIsbn: REMOVED (ADR-050)
 )
 
 internal data class BookDetailDto(
-    // ...existing fields unchanged...
-    /** Raw `class` of the qlees-thumbnail span inside div#bookcover, or null. */
-    val coverSlotIsbn: String?,
+    // ...existing fields unchanged; isbns stays as today: COinS rft.isbn, or the visible ISBN
+    // (trailing '.' and spaces removed) if the COinS has none...
+    // coverSlotIsbn: REMOVED (ADR-050)
 )
 
-// data.model, internal and pure (ADR-048, points 7 and 9) — file CoverRules.kt
-/** Returns the valid ISBN-13, or null if [raw] is not a valid ISBN-10/ISBN-13. */
+// data.model, internal and pure (ADR-048, points 7 and 9; ADR-050) — file CoverRules.kt
+/** Returns the valid ISBN-13, or null if [raw] is not a valid ISBN-10/ISBN-13. Unchanged. */
 internal fun normalizeCoverIsbn(raw: String?): String?
+
+/**
+ * Leading ISBN-like run of [raw] after trimming: characters '0'..'9', '-', 'X' or 'x', up to the
+ * first other character. "84-8431-310-7 (v. 1)" -> "84-8431-310-7";
+ * "978-84-15628-07-1." -> "978-84-15628-07-1"; "(v. 1) 84-..." -> null (nothing at the start).
+ * Null if the run is empty. No validation here.
+ */
+internal fun firstIsbnCandidate(raw: String): String?
 
 /** The single cover switch (exit plan, ADR-048 point 9). false = no cover ISBN anywhere. */
 internal const val COVERS_ENABLED: Boolean = true
 
-/** What the conversions store in coverIsbn: normalizeCoverIsbn(slot) if enabled, else null. */
-internal fun coverIsbnFor(slot: String?, enabled: Boolean = COVERS_ENABLED): String?
+/**
+ * What the conversions store in coverIsbn: if [enabled], the first value of [isbns] whose
+ * firstIsbnCandidate passes normalizeCoverIsbn (in list order); else, or if none, null.
+ */
+internal fun coverIsbnFrom(isbns: List<String>, enabled: Boolean = COVERS_ENABLED): String?
+// coverIsbnFor(slot, enabled): REMOVED (replaced by coverIsbnFrom, ADR-050)
 
 // data.cover, internal and pure
 /** https://static.cegal.es/imagenes/marcadas/{p7}/{k12}.gif from a valid ISBN-13. */
 internal fun cegalCoverUrl(isbn13: String): String
 
-/** The only URL prefix the image client may request (ADR-048, point 1). */
+/**
+ * URL prefix of CEGAL covers (ADR-048, point 1). Since step C12 it is one of the two prefixes the
+ * image client may request; the other is REDE_LOCAL_COVER_PREFIX (ADR-051, 3d.1).
+ */
 internal const val CEGAL_COVER_PREFIX: String = "https://static.cegal.es/imagenes/marcadas/"
 ```
 
@@ -1145,20 +1202,44 @@ internal const val CEGAL_COVER_PREFIX: String = "https://static.cegal.es/imagene
 ```kotlin
 // data.cover — failed covers of this process run (ADR-048, point 8). Thread-safe
 // (ConcurrentHashMap.newKeySet()); never persisted; emptied when the process dies.
+// @Singleton: one set per process; unscoped, Hilt would create one per injection point and
+// "never repeat a failed URL" would not hold.
+@Singleton
 internal class FailedCoverUrls @Inject constructor() {
     fun contains(url: String): Boolean
     fun add(url: String)
 }
 
+// data.cover — filler of CEGAL (ADR-048, point 6)
+internal const val CEGAL_FILLER_SIZE_BYTES: Int = 3_963
+internal const val CEGAL_FILLER_MD5: String = "9d8c20e7b08c5f398d82cbd4f1a55d97"
+
 // data.cover — OkHttp APPLICATION interceptor of the image client (so it also filters
 // responses served from the HTTP cache). No android.*, no coil3.*.
-internal class CoverResponseInterceptor(private val failed: FailedCoverUrls) : Interceptor {
+// fillerSize and fillerMd5 exist only so tests can exercise the hash branch without the real
+// filler file; production (provideCoverImageLoader) always uses the defaults.
+internal class CoverResponseInterceptor(
+    private val failed: FailedCoverUrls,
+    private val fillerSize: Int = CEGAL_FILLER_SIZE_BYTES,
+    private val fillerMd5: String = CEGAL_FILLER_MD5,
+) : Interceptor {
     override fun intercept(chain: Interceptor.Chain): Response
 }
 
-// data.cover — Coil Mapper (coil3.* allowed here, ADR-047)
+// data.cover — Coil Mapper (coil3.* allowed here, ADR-047). One Mapper for both variants:
+// Coil 3.6.3 applies a Mapper registered for a type to its subtypes (ADR-051, sources).
+// Two branches since step C10 (ADR-051); before, cegalCoverUrl(data.isbn13) only.
 internal class CoverImageKeyMapper : Mapper<CoverImageKey, String> {
-    override fun map(data: CoverImageKey, options: Options): String = cegalCoverUrl(data.isbn13)
+    override fun map(data: CoverImageKey, options: Options): String = when (data) {
+        is CoverImageKey.Isbn -> cegalCoverUrl(data.isbn13)
+        is CoverImageKey.LocalRecord -> redeLocalCoverUrl(data.biblionumber)
+    }
+}
+
+// data.cover — OkHttp NETWORK interceptor of the image client (ADR-051, point 7; step C12).
+// Detail in 3d.1.
+internal class LocalCoverCacheInterceptor : Interceptor {
+    override fun intercept(chain: Interceptor.Chain): Response
 }
 
 // data.di — new @Module, @InstallIn(SingletonComponent::class). coil3.* and Context allowed
@@ -1172,18 +1253,28 @@ fun provideCoverImageLoader(
 ): ImageLoader
 ```
 
-**`CoverResponseInterceptor.intercept`, en este orden:**
-1. URL que no empieza por `CEGAL_COVER_PREFIX` → "sin portada", sin llamar a `proceed`.
+**`CoverResponseInterceptor.intercept`, en este orden** (con ADR-051, paso C12, la fuente de
+cada URL se decide por su prefijo: CEGAL si empieza por `CEGAL_COVER_PREFIX`, Rede si empieza por
+`REDE_LOCAL_COVER_PREFIX`, 3d.1):
+1. URL que no empieza por **ninguno** de los dos prefijos → "sin portada", sin llamar a
+   `proceed`. (Hasta C12, solo se admite `CEGAL_COVER_PREFIX`.)
 2. URL en `failed` → "sin portada", sin llamar a `proceed`.
 3. `proceed`. Si lanza `IOException` (sin red, timeout…): si `chain.call().isCanceled()` es
    falso, añade la URL a `failed`; relanza siempre. Una cancelación (la fila salió de pantalla;
    Coil 3.6.3 cancela la llamada al cancelarse la corrutina) **no** cuenta como fallo.
 4. Respuesta que no es "portada" → la cierra, añade la URL a `failed` y devuelve "sin
    portada". No es portada si: código distinto de 200; `Content-Type` ausente o que no empieza
-   por `image/`; cuerpo de más de 1 MB (`peekBody(1 MB + 1)`); o relleno de CEGAL: primero el
-   tamaño (3.963 bytes) y solo entonces el md5 `9d8c20e7b08c5f398d82cbd4f1a55d97` (ADR-048,
-   punto 6).
+   por `image/`; cuerpo de más de 1 MB (`peekBody(1 MB + 1)`) — estas tres, para las dos
+   fuentes —; y, según la fuente: **CEGAL**, su relleno: primero el tamaño (3.963 bytes) y solo
+   entonces el md5 `9d8c20e7b08c5f398d82cbd4f1a55d97` (ADR-048, punto 6); **Rede**, cuerpo de
+   menos de `REDE_MIN_COVER_BYTES` (1.024) bytes (ADR-051, punto 6). La regla del relleno de CEGAL
+   no se aplica a la Rede, ni la de menos de 1.024 bytes a CEGAL.
 5. Si no, devuelve la respuesta intacta.
+
+**Desde C14 (ADR-052)**, para las URL de CEGAL, "sin portada" en los pasos 2 y 4 ya no se devuelve
+directamente: se pasa al respaldo de AbeBooks según el algoritmo de 3d.2, que sustituye a estos
+pasos para CEGAL. Con `IOException` (paso 3) no hay respaldo. Las URL de la Rede siguen
+exactamente los pasos 1 a 5.
 
 "Sin portada" = respuesta sintética 404, cuerpo vacío, mensaje `"No cover"`, con la petición
 original; Coil la convierte en `Error` y la UI pinta el relleno. Nunca se registra la URL en
@@ -1196,7 +1287,11 @@ logs con datos del usuario (no hay logs de red).
   `maxRequestsPerHost = 4` (Coil 3.6.3 usa `enqueue`, así que el límite aplica; verificado en
   su código); `Cache(File(context.cacheDir, "covers"), 20L * 1024 * 1024)`; cookies por defecto
   (ninguna); **timeouts por defecto de OkHttp** (conexión, lectura y escritura de 10 s; sin
-  límite total; ADR-048, punto 1, y ADR-023).
+  límite total; ADR-048, punto 1, y ADR-023). Desde C12, además,
+  `addNetworkInterceptor(LocalCoverCacheInterceptor())` (ADR-051, punto 7); es el único
+  interceptor de red. Mismo cliente, misma caché de 20 MB y mismo `Dispatcher` para las dos
+  fuentes (ADR-051, punto 5: `maxRequestsPerHost = 4` es por host, así que hasta 4 portadas a
+  la vez al OPAC, además de la búsqueda o la ficha, que van por su propio cliente).
 - `ImageLoader.Builder(context)`: `diskCache(null)` (no se guarda dos veces), caché en memoria
   por defecto de Coil, `components { add(OkHttpNetworkFetcherFactory(callFactory = { client }));
   add(CoverImageKeyMapper()) }`. Sin `crossfade` (el fundido es de la UI, `ui-models.md`, 5f.2).
@@ -1206,30 +1301,72 @@ logs con datos del usuario (no hay logs de red).
 - `:app`: `LibraryCatalogApplication : SingletonImageLoader.Factory`;
   `@Inject lateinit var imageLoader: dagger.Lazy<ImageLoader>` y
   `newImageLoader(context) = imageLoader.get()`. El `ImageLoader` solo se crea al pintar la
-  primera portada.
+  primera portada. `SingletonImageLoader` está en el artefacto `io.coil-kt.coil3:coil`, no en
+  `coil-core`: `:app` declara `libs.coil` en lugar de `libs.coil.core` (ADR-049; si no compila,
+  las dos).
+- **Diferencias con la primera versión de 3d, aceptadas por el usuario el 2026-12-17**
+  (palabras transmitidas literalmente por la sesión principal: "Acepto ambas"):
+  `CoverResponseInterceptor` gana `fillerSize` y `fillerMd5` con valor por defecto (solo para
+  probar la rama del hash; `provideCoverImageLoader` lo construye solo con `failed`), y
+  `FailedCoverUrls` lleva `@Singleton`.
 
-- **Parser (hoy no lo hace, verificado 2026-12-17):** `parseSearchResults` lee, dentro de
-  cada `td.bibliocol`, el atributo `class` de `span[id^=qlees-thumbnail]`; un hueco
-  `local-thumbnail` o ninguno da `null`. `parseBookDetail` lee el de
-  `div#bookcover span[id^=qlees-thumbnail]`. Un hueco ausente o raro **nunca** es
-  `SourceException`: es un dato menor (como el año o el total).
+- **Parser (ADR-050; sustituye a la lectura del hueco de C3):** `parseSearchResults` guarda
+  `coins["rft.isbn"].orEmpty()` (el mapa que ya da `parseCoins` para autores y año) en
+  `SearchResultDto.isbns`, y deja de leer `span[id^=qlees-thumbnail]`. `parseBookDetail` no
+  cambia su `isbns` y deja de leer `div#bookcover span[id^=qlees-thumbnail]`. `coverSlotValue()`
+  se retira (sus dos únicos usos son esos; verificado en el código el 2026-12-17). Un COinS
+  ausente, vacío o raro **nunca** es `SourceException`: da `isbns` vacía (dato menor, como el
+  año o el total). El hueco Qlees no se lee en ningún sitio.
 - **Conversiones:** `SearchResultDto.toModel()` y `BookDetailDto.toModel()` rellenan
-  `coverIsbn = coverIsbnFor(coverSlotIsbn)`: el ISBN normalizado si `COVERS_ENABLED`, y
-  `null` si no (ADR-048, punto 9). `BookDetailDto.toSearchResultDto()` (ADR-030) copia también
-  `coverSlotIsbn`.
+  `coverIsbn = coverIsbnFrom(isbns)`: el primer ISBN válido normalizado si `COVERS_ENABLED`, y
+  `null` si no (ADR-048, punto 9). `BookDetailDto.toSearchResultDto()` (ADR-030) copia
+  `isbns = isbns` (así la búsqueda con un único resultado da en la lista el mismo `coverIsbn` que
+  la ficha). `BookDetailModel.isbns` sigue siendo `BookDetailDto.isbns` sin cambios: lo que se
+  muestra en la ficha no cambia.
+- **Construcciones existentes de los DTO** (tests, datos de prueba): se quita `coverSlotIsbn`;
+  las de `SearchResultDto` pasan `isbns = emptyList()` salvo que el test necesite un valor.
 - **Cargador:** `ImageLoader` de Coil creado en `:data` con el `OkHttpClient` de imágenes
-  (ADR-047, A; ADR-048, puntos 1 a 6 y 8) y un `Mapper` `CoverImageKey` → `cegalCoverUrl`
-  (detalle en "Cliente de imágenes", arriba).
+  (ADR-047, A; ADR-048, puntos 1 a 6 y 8) y un `Mapper` `CoverImageKey` → URL
+  (`cegalCoverUrl` o, desde C10, `redeLocalCoverUrl`; detalle en "Cliente de imágenes", arriba).
 - **Casos límite:** `"8484311511"` → `"9788484311515"` (dígito recalculado, cálculo del architect);
   `"9788496874213"` → igual; `"84-8914-219-9"` (control erróneo) → `null`; `"1130-9091"`
   (ISSN) → `null`; vacío, con letras o de otra longitud → `null`; `979…` válido → se acepta
   (ejemplo sintético: `"9791034301232"` → igual; `"9791034301233"` → `null`; cálculo del
   architect); `" 9788496874213 "` (espacios) → `"9788496874213"`; `"978849687421X"` → `null`.
-- **Tests:** `normalizeCoverIsbn`, `coverIsbnFor` (activado y desactivado) y `cegalCoverUrl`
-  (tabla anterior; URL del ejemplo del usuario: `…/9788496/978849687421.gif`); parser con
-  `search-keyword-frank-miller.html` (huecos Qlees y locales) y `detail-1803751.html`
-  (`9788432236372`); `CoverResponseInterceptor` y `FailedCoverUrls` con los casos de
-  `ui-models.md`, 7.8, paso C5 (cadena de OkHttp sin red). Sin red real en ningún test.
+  (Tabla de `normalizeCoverIsbn`, sin cambios con ADR-050.)
+- **Casos límite de `firstIsbnCandidate`** (ADR-050): `"84-8431-310-7 (v. 1)"` →
+  `"84-8431-310-7"`; `"978-84-96874-21-3 (v.1)"` → `"978-84-96874-21-3"`; `"84-9814-218-0 (v.2)"`
+  → `"84-9814-218-0"`; `"84-8431-474-X"` → igual; `"84-8431-474-x"` → igual (la `x` minúscula la
+  acepta `normalizeCoverIsbn`, que pasa a mayúsculas); `" 9788496874213 "` → `"9788496874213"`;
+  `"978-84-15628-07-1."` → `"978-84-15628-07-1"`; `"(v. 1)"`, `"(v. 1) 84-8431-310-7"`, `""` y
+  `"   "` → `null`.
+- **Casos límite de `coverIsbn`** (ADR-050; con los HTML reales de `data/src/test/resources`;
+  cálculos del architect, comprobados a mano el 2026-12-17: dígito de control del ISBN-10
+  divisible entre 11 y el del ISBN-13 recalculado):
+
+| Entrada | `coverIsbn` |
+|---------|-------------|
+| Ficha `detail-9788415628071.html` (`biblionumber=1567555`; COinS `rft.isbn` vacío; ISBN visible `978-84-15628-07-1.` → `isbns = ["978-84-15628-07-1"]`) | `"9788415628071"` (con el hueco daba `null`: era el fallo) |
+| Ficha `detail-1803751.html` (COinS `978-84-322-3637-2`) | `"9788432236372"` (igual que con el hueco) |
+| Lista `search-batman-caballero-maldito.html`, fila `biblionumber=1567555` (COinS `rft.isbn` vacío → `isbns = []`; hueco local) | `null` |
+| Misma lista, fila con COinS `84-609-2712-1` | `"9788460927129"` |
+| Misma lista, fila con COinS `84-8431-474-X` | `"9788484314745"` |
+| Misma lista, fila con COinS `84-8431-310-7+(v.+1)` (decodificado por `parseCoins`: `84-8431-310-7 (v. 1)`) | `"9788484313106"` |
+| Misma lista, las 5 filas con COinS `rft.isbn` vacío | `null` (las otras 12 filas, no nulo) |
+| `search-keyword-frank-miller.html`, fila de `qlees-thumbnail6` (COinS `978-84-96874-21-3+(v.1)`) | `"9788496874213"` (igual que con el hueco) |
+| Misma lista, fila de `local-thumbnail2` (COinS `84-8914-219-9`, control erróneo) y de `local-thumbnail5` (`1130-9091`, ISSN) | `null` |
+| `isbns = ["1130-9091", "84-8431-151-1"]` (sintético) | `"9788484311515"` (el primero válido) |
+| `isbns = []`, `[""]`, `["(v. 1)"]` | `null` |
+| Cualquiera de las anteriores con `enabled = false` | `null` |
+
+- **Tests:** `normalizeCoverIsbn` y `cegalCoverUrl` (tabla anterior; URL del ejemplo del
+  usuario: `…/9788496/978849687421.gif`); `firstIsbnCandidate` y `coverIsbnFrom` (primer
+  válido, lista vacía, `enabled = false`) con las dos tablas de ADR-050; parser con
+  `search-batman-caballero-maldito.html`, `search-keyword-frank-miller.html`,
+  `detail-9788415628071.html` y `detail-1803751.html` (`isbns` de la lista y valores de la tabla
+  tras la conversión); `toSearchResultDto()` copia `isbns`; `CoverResponseInterceptor` y
+  `FailedCoverUrls` con los casos de `ui-models.md`, 7.8, paso C5 (cadena de OkHttp sin red).
+  Sin red real en ningún test.
 - **Fuentes de 3d (consultadas el 2026-12-17):** OkHttp `OkHttpClient.kt` (`parent-5.3.0`):
   `callTimeout` 0 ("imposes no timeout"), conexión, lectura y escritura de 10 s; Coil 3.6.3
   `coil-network-okhttp/.../internal/calls.kt`: `Call.await()` usa `enqueue` y
@@ -1240,6 +1377,409 @@ logs con datos del usuario (no hay logs de red).
   ejemplo oficial; la URL "will be handled later in the pipeline". No verificado en el código
   de 3.6.3 ni en dispositivo (se ve en C7: si las portadas no cargan por esto, el developer se
   detiene y lo anota).
+
+### 3d.1 Portada local de la Rede por `biblionumber` (ADR-051) — vigente (2026-12-17)
+
+> **Vigente.** [ADR-051](adr/ADR-051-portada-local-de-la-rede-por-biblionumber.md) Accepted el
+> 2026-12-17 con la opción A en los doce puntos (palabras del usuario, transmitidas literalmente
+> por la sesión principal: "Quiero utilizar biblionumber para obtener la imagen"). Sin permiso de
+> la Rede. Junto con los cambios de 3d (`CoverImageKey` sellada, `Mapper` con dos ramas,
+> `CoverResponseInterceptor` con dos prefijos, interceptor de red), es el contrato de los pasos
+> C10, C11 y C12 de `ui-models.md`, 7.8.1. La parte de `:presentation` (C13) está en
+> `ui-models.md`, 5f.5, lista tras C12 (el usuario mantiene el diseño Approved, 2026-12-17).
+>
+> **2026-12-17:** la antigua "Parte ADR-050" de esta sección pasó a 3d al aceptarse ADR-050
+> ("Acepto ADR-050, haz C9"); el caso `84-8431-474-X` se corrigió allí a `9788484314745` (el
+> plan decía `9788484314749`, mal calculado).
+
+**Regla de la fuente (ADR-051, punto 1), la misma en la lista y en la ficha:** ISBN válido
+(`coverIsbn`, ADR-050) → CEGAL; si no, y el HTML trae hueco local → portada local de la Rede
+(`localCoverId`); si no, relleno propio. Sin cadena de respaldo: si CEGAL no tiene portada, no se
+prueba la Rede. Como mucho uno de `coverIsbn` y `localCoverId` no es nulo; lo garantiza
+`localCoverIdFor` (con test).
+
+```kotlin
+// domain.model, public (step C10). CoverImageKey (sealed) is in 3d.
+data class BookSummaryModel(
+    // ...existing fields unchanged, coverIsbn included...
+    /**
+     * Biblionumber (BookId.value, ASCII digits only) of the record whose local catalogue cover is
+     * shown, or null. Non-null only if coverIsbn is null, the page had a local cover slot and both
+     * cover switches are on (ADR-051). Source-neutral: the image URL is built only in :data.
+     * No default value.
+     */
+    val localCoverId: String?,
+)
+
+data class BookDetailModel(
+    // ...existing fields unchanged, coverIsbn included...
+    /** Same rule as in [BookSummaryModel]. No default value. */
+    val localCoverId: String?,
+)
+
+// :data, internal (step C11). No default value in either DTO.
+internal data class SearchResultDto(
+    // ...existing fields unchanged, isbns included...
+    /** True if the row (td.bibliocol) contains a span[id^=local-thumbnail]. The class is not read. */
+    val hasLocalCoverSlot: Boolean,
+)
+internal data class BookDetailDto(
+    // ...existing fields unchanged...
+    /** True if div#bookcover contains an element [id=local-thumbnail-preview] (span or div). */
+    val hasLocalCoverSlot: Boolean,
+)
+
+// data.model, CoverRules.kt — pure (step C11)
+/** Switch for the Rede's local covers only (exit plan, ADR-051 point 9). COVERS_ENABLED still turns off everything. */
+internal const val LOCAL_COVERS_ENABLED: Boolean = true
+
+/**
+ * [biblionumber] if [enabled], [coverIsbn] is null, [hasLocalCoverSlot] is true and [biblionumber]
+ * is non-empty and made only of the ASCII digits '0'..'9' (not Char.isDigit(), which accepts other
+ * Unicode digits); else null.
+ */
+internal fun localCoverIdFor(
+    coverIsbn: String?,
+    hasLocalCoverSlot: Boolean,
+    biblionumber: String,
+    enabled: Boolean = COVERS_ENABLED && LOCAL_COVERS_ENABLED,
+): String?
+
+// data.cover — pure (step C10: prefix and URL; step C12: the two other constants)
+internal const val REDE_LOCAL_COVER_PREFIX: String =
+    "https://catalogo-rbgalicia.xunta.gal/cgi-bin/koha/opac-image.pl?thumbnail=1&biblionumber="
+internal fun redeLocalCoverUrl(biblionumber: String): String = REDE_LOCAL_COVER_PREFIX + biblionumber
+internal const val REDE_MIN_COVER_BYTES: Int = 1_024             // fewer bytes = "no local cover" (Koha NoImage: 43 bytes)
+internal const val REDE_COVER_MAX_AGE_SECONDS: Long = 2_592_000  // 30 days = 30 x 86,400 s (ADR-051, point 7)
+```
+
+**`LocalCoverCacheInterceptor.intercept`** (interceptor **de red** del cliente de imágenes, paso
+C12; los interceptores de red no se ejecutan con respuestas servidas desde la caché y la caché
+recibe la respuesta ya reescrita, ADR-051, hechos):
+1. Llama a `chain.proceed(chain.request())` una sola vez.
+2. Si la URL de la petición empieza por `REDE_LOCAL_COVER_PREFIX`, el código es 200 y
+   `Content-Type` empieza por `image/` (también el GIF de 43 bytes "sin portada", que así no se
+   vuelve a pedir en 30 días; el interceptor de aplicación lo sigue convirtiendo en relleno, también
+   desde la caché): devuelve la respuesta con `Expires` y `Pragma` quitados y `Cache-Control`
+   **sustituido** por `max-age=2592000` (`header(...)`, no `addHeader`), con el mismo cuerpo y las
+   demás cabeceras intactas.
+3. Cualquier otra respuesta (CEGAL, otro código, otro tipo), intacta.
+
+- **Parser (C11):** `parseSearchResults` rellena `hasLocalCoverSlot =
+  row.selectFirst("span[id^=local-thumbnail]") != null` (la fila es el `td.bibliocol` que ya
+  recorre); `parseBookDetail`, `document.selectFirst("div#bookcover [id=local-thumbnail-preview]")
+  != null`. El identificador **no** se lee del `class` del hueco: es el `biblionumber` que el parser
+  ya lee y valida (enlace del título en la lista; `input[name=biblionumber]` o `unapi` en la
+  ficha). Un hueco ausente o raro **nunca** es `SourceException`: da `false`.
+- **Conversiones (C10 y C11):** en C10, `toModel()` de los dos DTO pasa `localCoverId = null`; en
+  C11, `localCoverId = localCoverIdFor(coverIsbn, hasLocalCoverSlot, biblionumber)`, con el
+  `coverIsbn` ya calculado por `coverIsbnFrom(isbns)` (3d). `BookDetailDto.toSearchResultDto()`
+  (ADR-030) copia `hasLocalCoverSlot`. `BookDetailModel.isbns` y lo que se muestra no cambian.
+- **Construcciones existentes:** de los modelos de dominio (C10): datos de prueba de
+  `testFixtures` (`aBookSummaryModel()`, `aBookDetailModel()`, …) con `localCoverId: String? =
+  null` como parámetro, y el resto (fakes, tests, `:presentation`) pasan `null`; de los DTO (C11):
+  pasan `hasLocalCoverSlot = false` salvo que el test necesite `true`.
+- **Casos límite de `hasLocalCoverSlot` y `localCoverId`** (C11; con los HTML reales de
+  `data/src/test/resources`, revisados por el architect el 2026-12-17: en la lista, el hueco
+  `span#local-thumbnail{n}` está dentro del `td.bibliocol` de su fila, junto al enlace del título,
+  y su `class` coincide con el `biblionumber` del enlace en los 8 casos de las dos listas; ese
+  `class` no se lee):
+
+| Entrada | `hasLocalCoverSlot` | `coverIsbn` | `localCoverId` |
+|---------|---------------------|-------------|----------------|
+| Lista `search-batman-caballero-maldito.html`, filas 1567555 (`local-thumbnail1`), 961610 (`local-thumbnail6`), 446580 (`local-thumbnail11`), 1247575 (`local-thumbnail15`) y 446591 (`local-thumbnail17`); las 5 con COinS `rft.isbn` vacío | `true` | `null` | su `biblionumber`: `"1567555"`, `"961610"`, `"446580"`, `"1247575"`, `"446591"` |
+| Misma lista, las otras 12 filas (hueco Qlees, ISBN válido en el COinS) | `false` | no nulo (3d) | `null` |
+| `search-keyword-frank-miller.html`, fila 610143 (`local-thumbnail2`, COinS `84-8914-219-9`, control erróneo) | `true` | `null` | `"610143"` |
+| Misma lista, filas 1220971 (`local-thumbnail5`) y 1220942 (`local-thumbnail15`), COinS `1130-9091` (ISSN) | `true` | `null` | `"1220971"`, `"1220942"` |
+| Misma lista, las otras 17 filas (de 20) | `false` | (3d) | `null` |
+| Ficha `detail-9788415628071.html` (`div#local-thumbnail-preview` dentro de `div#bookcover`; `biblionumber` 1567555) | `true` | `"9788415628071"` | `null` (ISBN primero, ADR-051, punto 1) |
+| Ficha `detail-1803751.html` (hueco Qlees) | `false` | `"9788432236372"` | `null` |
+| `toSearchResultDto()` de `detail-9788415628071.html` y su `toModel()` | `true` (copiado) | `"9788415628071"` | `null` |
+| `localCoverIdFor(null, true, "1567555")` | — | — | `"1567555"` |
+| `localCoverIdFor("9788415628071", true, "1567555")` | — | — | `null` |
+| `localCoverIdFor(null, false, "1567555")` | — | — | `null` |
+| `localCoverIdFor(null, true, "")`, `"15675a5"`, `"1567555 "` (espacio) y `"１５６"` (dígitos de ancho completo) | — | — | `null` |
+| `localCoverIdFor(null, true, "1567555", enabled = false)` | — | — | `null` |
+
+  (Las conversiones usan el valor por defecto de `enabled`; con `LOCAL_COVERS_ENABLED = false` o
+  `COVERS_ENABLED = false`, `localCoverId` siempre es `null`. El interruptor se prueba con el
+  parámetro, como en `coverIsbnFrom`.)
+- **Tests de `redeLocalCoverUrl` (C10):** `redeLocalCoverUrl("1567555")` →
+  `https://catalogo-rbgalicia.xunta.gal/cgi-bin/koha/opac-image.pl?thumbnail=1&biblionumber=1567555`
+  (es la URL de la petición única de `koha-opac.md`, 6.10.3).
+- **Tests de `CoverResponseInterceptor` para la Rede (C12)**, como en C5 (un `OkHttpClient` de
+  test con el interceptor y, detrás, un interceptor que devuelve respuestas fijas; sin red), con la
+  URL `redeLocalCoverUrl("1567555")`:
+  - 200, `image/png; charset=ISO-8859-1` (el tipo que da el OPAC), 44.950 bytes → pasa intacta y
+    la URL no entra en fallidos.
+  - 200, `image/gif`, 43 bytes → "sin portada" y URL en fallidos.
+  - 200, `image/png`, 1.023 bytes → "sin portada"; 1.024 bytes → pasa (el límite es "menos de").
+  - 404; 302 (sin seguir); 200 `text/html` de 5.000 bytes; 200 `image/png` de 1 MB + 1 →
+    "sin portada".
+  - URL de la Rede ya en fallidos → "sin portada" sin llegar al interceptor de detrás.
+  - Sin llegar al de detrás: `https://catalogo-rbgalicia.xunta.gal/cgi-bin/koha/opac-search.pl?q=batman`,
+    `https://catalogo-rbgalicia.xunta.gal/cgi-bin/koha/opac-image.pl?biblionumber=1567555` (sin
+    `thumbnail=1`, no casa con el prefijo) y la URL de la Rede con `http://`.
+  - Regla por fuente: una respuesta de la Rede del tamaño y md5 del relleno de prueba (parámetros
+    `fillerSize`/`fillerMd5` del test) pasa; una de CEGAL de 500 bytes `image/gif` pasa.
+  - Los casos de C5 para CEGAL siguen pasando sin cambios.
+- **Tests de `LocalCoverCacheInterceptor` (C12)**, en un `OkHttpClient` de test donde se añade
+  como interceptor delante del que devuelve respuestas fijas (su lógica no depende de ser de red;
+  que `CoverImageModule` lo registre con `addNetworkInterceptor` lo comprueba el reviewer):
+  - Rede, 200 `image/png` con `Expires: <fecha>` y `Pragma: no-cache` → sale con `Cache-Control:
+    max-age=2592000`, sin `Expires` ni `Pragma`, con el mismo cuerpo, `Content-Type` y
+    `Content-Length`.
+  - Rede, 200 `image/png` con `Cache-Control: no-cache` → queda solo `Cache-Control:
+    max-age=2592000` (sustituida, un único valor).
+  - Rede, 200 `image/gif` de 43 bytes → también reescrita.
+  - Rede, 404 y 200 `text/html` → intactas (conservan su `Expires`).
+  - CEGAL, 200 `image/gif` con su `Cache-Control` → intacta.
+  - No se prueba la caché de extremo a extremo (haría falta `MockWebServer`, fuera de ADR-012); el
+    orden de la cadena de OkHttp que lo hace funcionar está verificado en su código (ADR-051,
+    hechos). Se comprueba en la prueba del usuario (`ui-models.md`, 7.8.1, comprobación 13).
+
+### 3d.2 AbeBooks como respaldo de CEGAL (ADR-052) — vigente (2026-12-21)
+
+> **Vigente.** [ADR-052](adr/ADR-052-abebooks-como-respaldo-de-cegal.md) Accepted el 2026-12-21
+> con la opción A en los diez puntos (palabras del usuario, transmitidas literalmente por la
+> sesión principal: "Acepto ADR-052 con las tres recomendaciones"). Sin permiso de AbeBooks. Es el
+> contrato del paso C14 (`ui-models.md`, 7.8.2). Solo `:data`; ningún contrato público cambia.
+
+**Orden de las fuentes (ADR-052, puntos 2 y 3), la misma regla en la lista y en la ficha:**
+1. `coverIsbn` no nulo (clave `Isbn`) → CEGAL; si no tiene portada → AbeBooks; si tampoco →
+   relleno propio.
+2. `coverIsbn` nulo y `localCoverId` no nulo (clave `LocalRecord`) → Rede; si no tiene portada →
+   relleno propio. **Sin** respaldo de AbeBooks (no hay ISBN).
+3. Ninguno → relleno propio, sin petición.
+
+`localCoverIdFor`, `coverImageKeyFor` y `CoverImageKeyMapper` no cambian: la cadena es invisible
+fuera de `CoverResponseInterceptor`.
+
+```kotlin
+// data.cover — pure (step C14)
+internal const val ABEBOOKS_COVER_PREFIX: String = "https://pictures.abebooks.com/isbn/"
+/** https://pictures.abebooks.com/isbn/{isbn13}-us.jpg from a valid ISBN-13 (no validation here). */
+internal fun abeBooksCoverUrl(isbn13: String): String = "$ABEBOOKS_COVER_PREFIX$isbn13-us.jpg"
+/**
+ * ISBN-13 rebuilt from a CEGAL cover URL: [url] must be exactly CEGAL_COVER_PREFIX + p7 + "/" +
+ * k12 + ".gif", with k12 made of 12 ASCII digits and p7 equal to the first 7 of k12; the result is
+ * k12 + its recomputed ISBN-13 check digit. Null otherwise.
+ */
+internal fun isbn13FromCegalCoverUrl(url: String): String?
+internal const val ABEBOOKS_MIN_COVER_BYTES: Int = 1_024   // fewer bytes = "no cover" (prudence; today AbeBooks answers 404)
+
+// data.model, CoverRules.kt (step C14) — exit plan (ADR-052, point 9). COVERS_ENABLED still turns off everything.
+internal const val ABEBOOKS_COVERS_ENABLED: Boolean = true
+
+// data.cover — one new parameter, only for tests (like fillerSize/fillerMd5). Production
+// (provideCoverImageLoader) keeps constructing it with `failed` only.
+internal class CoverResponseInterceptor(
+    private val failed: FailedCoverUrls,
+    private val fillerSize: Int = CEGAL_FILLER_SIZE_BYTES,
+    private val fillerMd5: String = CEGAL_FILLER_MD5,
+    private val abeBooksEnabled: Boolean = COVERS_ENABLED && ABEBOOKS_COVERS_ENABLED,
+) : Interceptor
+```
+
+**`CoverResponseInterceptor.intercept` desde C14:**
+1. URL que no empieza por `CEGAL_COVER_PREFIX` ni por `REDE_LOCAL_COVER_PREFIX` → "sin portada",
+   sin `proceed`. Una URL de AbeBooks como **entrada** también es "sin portada": solo la crea el
+   propio interceptor.
+2. URL de la Rede → pasos 1 a 5 de 3d, sin cambios y sin respaldo.
+3. URL de CEGAL:
+   1. **Pata de CEGAL.** Si la URL está en `failed`, se salta a 3.2. Si no, `proceed`. Con
+      `IOException`: a `failed` si la llamada no está cancelada; se relanza; **sin respaldo**.
+      Si la respuesta es portada (reglas comunes y relleno de CEGAL, 3d, paso 4) → se devuelve
+      intacta. Si no, se **cierra**, la URL entra en `failed` y se sigue en 3.2.
+   2. **Respaldo.** Solo si `abeBooksEnabled`, `chain.call().isCanceled()` es falso e
+      `isbn13FromCegalCoverUrl(url)` no es nulo; si no → "sin portada". Con la URL
+      `abeBooksCoverUrl(isbn13)`: si está en `failed` → "sin portada"; si no, `proceed` con
+      `chain.request().newBuilder().url(abeUrl).build()` (conserva las cabeceras ya puestas, como
+      el User-Agent de `UserAgentInterceptor`; no se añade ninguna). Con `IOException`: la URL de
+      AbeBooks a `failed` si no está cancelada; se relanza. Es portada si: código 200,
+      `Content-Type` que empieza por `image/`, cuerpo de como mucho 1 MB y de al menos
+      `ABEBOOKS_MIN_COVER_BYTES` (con `peekBody(1 MB + 1)`) → se devuelve intacta. Si no, se cierra,
+      la URL de AbeBooks entra en `failed` y se devuelve "sin portada".
+4. "Sin portada" es la misma respuesta sintética de 3d (404, cuerpo vacío, `"No cover"`) con la
+   petición **original** (la de CEGAL).
+
+- **Caché (ADR-052, punto 8):** misma caché HTTP de 20 MB; las cabeceras de AbeBooks se respetan,
+  **sin reescribirlas** (`LocalCoverCacheInterceptor` no las toca: solo actúa sobre el prefijo de la
+  Rede). Medido el 2026-12-21: la portada llega con `cache-control: max-age=630720000,public`, así
+  que queda en caché hasta que la desaloje el tope; el 404 llega con `content-length: 0` y sin
+  frescura informada, así que se vuelve a pedir una vez por ejecución (el conjunto de fallidos
+  evita repetirlo dentro de la misma). El relleno de CEGAL queda en caché 180 días: en la siguiente
+  ejecución la pata de CEGAL no sale a la red.
+- **Cliente:** el mismo `OkHttpClient` de imágenes (User-Agent de la app, sin `Referer`, sin
+  cookies, `followRedirects(false)`, timeouts por defecto, `maxRequestsPerHost = 4`, por host).
+  `provideCoverImageLoader` no cambia.
+- **Coil:** la caché en memoria guarda la imagen de AbeBooks bajo la clave de la URL de CEGAL (sin
+  efecto visible). Que Coil 3.6.3 acepte una respuesta cuya petición final no es la original no se
+  ha verificado en su código [NV]: se comprueba en la prueba del usuario (`ui-models.md`, 7.8.2,
+  comprobación 15). Si no carga, el developer o el usuario lo anotan y el architect lo revisa.
+- **Casos límite de las funciones puras** (cálculos del architect, 2026-12-21):
+
+| Entrada | Resultado |
+|---------|-----------|
+| `abeBooksCoverUrl("9788498140620")` | `https://pictures.abebooks.com/isbn/9788498140620-us.jpg` (la URL del usuario) |
+| `isbn13FromCegalCoverUrl("https://static.cegal.es/imagenes/marcadas/9788498/978849814062.gif")` | `"9788498140620"` |
+| `isbn13FromCegalCoverUrl(".../marcadas/9788484/978848431310.gif")` (URL completa) | `"9788484313106"` |
+| `isbn13FromCegalCoverUrl(".../marcadas/9788496/978849632590.gif")` | `"9788496325906"` |
+| `isbn13FromCegalCoverUrl(".../marcadas/9791388/979138841204.gif")` | `"9791388412042"` (suma ponderada 108, dígito 2; corregido el 2026-12-21, antes decía `…040`) |
+| `isbn13FromCegalCoverUrl(cegalCoverUrl(x))` para cada ISBN-13 válido `x` de la tabla de `coverIsbn` (3d) | `x` (ida y vuelta) |
+| `.../marcadas/9788499/978849814062.gif` (p7 no coincide) | `null` |
+| `.../marcadas/9788498/9788498140620.gif` (13 dígitos), `.../9788498/97884981406X.gif`, sin `.gif`, con `?a=1` al final | `null` |
+| `redeLocalCoverUrl("1567555")`, `http://static.cegal.es/imagenes/marcadas/9788498/978849814062.gif`, `""` | `null` |
+
+- **Tests de `CoverResponseInterceptor` con el respaldo (C14)**, como en C5 y C12 (un
+  `OkHttpClient` de test con el interceptor y, detrás, un interceptor que devuelve respuestas fijas
+  y **registra las URL pedidas**; sin red). URL de entrada: `cegalCoverUrl("9788498140620")`;
+  URL de respaldo esperada: `https://pictures.abebooks.com/isbn/9788498140620-us.jpg`.
+  1. CEGAL 200 `image/gif` de 74.300 bytes → se devuelve; solo se pidió CEGAL; nada en fallidos.
+  2. CEGAL relleno (parámetros `fillerSize`/`fillerMd5` del test) y AbeBooks 200 `image/jpeg` de
+     25.767 bytes → se devuelve la de AbeBooks (200, mismo cuerpo); se pidieron CEGAL y AbeBooks,
+     en ese orden; la URL de CEGAL en fallidos y la de AbeBooks no.
+  3. CEGAL relleno y AbeBooks 404 con cuerpo vacío → "sin portada"; las dos URL en fallidos.
+  4. CEGAL 404, CEGAL 302 (sin seguir), CEGAL 200 `text/html` y CEGAL 200 `image/gif` de 1 MB + 1,
+     cada uno con AbeBooks 200 `image/jpeg` de 25.767 bytes → se devuelve la de AbeBooks.
+  5. CEGAL lanza `IOException` con la llamada no cancelada → se relanza, CEGAL en fallidos y
+     **no** se pide AbeBooks.
+  6. URL de CEGAL ya en fallidos → se pide solo AbeBooks; con su 200, se devuelve.
+  7. CEGAL y AbeBooks ya en fallidos → "sin portada" sin llegar al interceptor de detrás.
+  8. `abeBooksEnabled = false` y CEGAL relleno → "sin portada"; no se pide AbeBooks.
+  9. AbeBooks 200 `image/jpeg` de 1.023 bytes → "sin portada"; de 1.024 → se devuelve; AbeBooks
+     200 `text/html`, 302 y 200 `image/jpeg` de 1 MB + 1 → "sin portada" (URL de AbeBooks en
+     fallidos).
+  10. CEGAL relleno y AbeBooks lanza `IOException` (no cancelada) → se relanza y la URL de
+      AbeBooks entra en fallidos.
+  11. CEGAL relleno con la llamada cancelada (`call.cancel()` antes de comprobar el respaldo) →
+      "sin portada", sin petición a AbeBooks y sin añadir la URL de AbeBooks a fallidos.
+  12. La petición a AbeBooks conserva el `User-Agent` de la original y no lleva `Referer`.
+  13. Entrada con URL de AbeBooks (`https://pictures.abebooks.com/isbn/9788498140620-us.jpg`) →
+      "sin portada" sin llegar al de detrás.
+  14. Rede "sin portada" (GIF de 43 bytes) → "sin portada"; no se pide AbeBooks.
+  15. Los casos de C5 (CEGAL) y C12 (Rede) siguen pasando; los de C5 que esperaban "sin portada"
+      de CEGAL se ejecutan con `abeBooksEnabled = false` o esperan ahora la petición a AbeBooks
+      (Minor del developer, siempre que los casos 1 a 14 estén cubiertos).
+- **Test de `LocalCoverCacheInterceptor` (C14):** una respuesta de AbeBooks 200 `image/jpeg` con
+  `cache-control: max-age=630720000,public` sale intacta.
+- **Tests de las funciones puras (C14):** la tabla de casos límite de arriba.
+
+### 3d.3 GIF de CEGAL sin extensiones de aplicación (ADR-053) — vigente (2026-12-22)
+
+> **Vigente.** [ADR-053](adr/ADR-053-limpiar-gif-de-cegal-antes-de-decodificar.md) Accepted el
+> 2026-12-22 con la opción A y los puntos de detalle recomendados (palabras del usuario,
+> transmitidas literalmente por la sesión principal: "Acepto ADR-053 con GIFs sintéticos"). Es el
+> contrato del paso C15 (`ui-models.md`, 7.8.3). Solo `:data`; ningún contrato público cambia.
+> Los tests usan **solo GIF sintéticos** construidos en el código del test: sin fichero real de
+> CEGAL en el repositorio y sin descargas.
+
+Motivo (ADR-053, hechos): un GIF real de CEGAL (`9788410287433`, 74.442 bytes) con ~9 KB de
+extensiones de aplicación no lo decodifica `BitmapFactory` (Coil 3.6.3, `BitmapFactoryDecoder`);
+sin ellas (65.896 bytes) sí.
+
+```kotlin
+// data.cover, its own file (e.g. GifApplicationExtensions.kt) — pure: no android.*, no okhttp3.*,
+// no coil3.*. Never throws.
+/**
+ * Returns [gif] without its Application Extension blocks (0x21 0xFF, block size 11, data
+ * sub-blocks, 0x00 terminator), keeping every other byte, in the same order and unchanged:
+ * header, logical screen descriptor, global colour table, Graphic Control (0xF9), Comment (0xFE)
+ * and Plain Text (0x01) extensions, image descriptors (0x2C) with their local colour tables and
+ * LZW data, the trailer (0x3B) and any byte after it.
+ *
+ * Returns the very same array instance ([gif] itself) when:
+ * - [gif] does not start with "GIF87a" or "GIF89a", or is shorter than 13 bytes;
+ * - it has no Application Extension;
+ * - its structure is unexpected: an unknown block introducer, a length or sub-block that runs past
+ *   the end of the array, or the end of the array reached before the trailer (truncated).
+ */
+internal fun stripGifApplicationExtensions(gif: ByteArray): ByteArray
+```
+
+**Recorrido** (especificación GIF89a, W3C; ADR-053, hecho 7):
+1. Cabecera (6) y descriptor de pantalla (7). Si el bit `0x80` del byte 10 está a 1, sigue la tabla
+   global de `3 × 2^((byte10 and 7) + 1)` bytes.
+2. Bloques hasta el trailer: `0x21` → etiqueta y subbloques hasta el terminador `0x00` (se omiten
+   si la etiqueta es `0xFF`; se copian si no); `0x2C` → descriptor de 10 bytes, tabla local si su
+   bit `0x80` está a 1 (`3 × 2^((flags and 7) + 1)`), un byte de tamaño mínimo de código LZW y
+   subbloques hasta `0x00`; `0x3B` → se copia desde ahí hasta el final y se termina; cualquier otro
+   byte → original.
+3. Cada lectura comprueba los límites del array antes de leer (un índice fuera de rango es
+   "estructura inesperada", nunca una excepción). Capturar excepciones genéricas como red de
+   seguridad no sustituye esas comprobaciones; si el developer añade una, es Minor siempre que
+   `./gradlew lint` y el análisis estático no den avisos.
+4. Salida ≤ entrada; la entrada ya está limitada a 1 MB por las reglas comunes (3d, paso 4). Un
+   solo array de salida, sin copias intermedias del fichero entero aparte de esa.
+
+**`CoverResponseInterceptor`: dónde se aplica** (amplía el paso 3.1 de 3d.2; el resto del algoritmo
+no cambia):
+- Solo a la respuesta de la **pata de CEGAL** ya **aceptada** como portada (200, `image/*`, ≤ 1 MB,
+  no es el relleno), justo antes de devolverla. Nunca a la respuesta de AbeBooks (paso 3.2 de 3d.2),
+  ni a la de la Rede, ni a "sin portada".
+- La función recibe el cuerpo completo. Como el cuerpo aceptado mide como mucho 1 MB, los bytes de
+  `peekBody(1 MB + 1)` que ya leen las reglas comunes **son** el cuerpo entero y pueden reutilizarse
+  (cómo se pasan de la comprobación a este paso es Minor del developer).
+- Si la función devuelve el **mismo** array (`===`): se devuelve la respuesta original intacta, sin
+  consumir su cuerpo.
+- Si devuelve otro array: se **cierra** la respuesta original y se devuelve
+  `response.newBuilder().body(stripped.toResponseBody(<MediaType del cuerpo original>))
+  .header("Content-Length", stripped.size.toString()).build()`. Se conservan el código, el mensaje,
+  la petición, `cacheResponse`/`networkResponse` y las demás cabeceras (`Content-Type`,
+  `Cache-Control`, `ETag`, `Last-Modified`…). `Content-Length` se **sustituye** (`header`, no
+  `addHeader`) por el tamaño nuevo, para no anunciar 74.442 bytes con un cuerpo de 65.896.
+- La URL **no** entra en `failed` (es una portada válida) y no se pide AbeBooks.
+
+**Caché (ADR-053, hecho 8):** la caché HTTP está por debajo de los interceptores de aplicación, así
+que guarda el GIF **original** de CEGAL con sus cabeceras (180 días); `LocalCoverCacheInterceptor`
+no cambia. La limpieza se repite en cada carga que llega al interceptor (red o caché en disco); la
+caché en memoria de Coil guarda el bitmap decodificado y no repite nada.
+
+**Casos límite** (sobre `stripGifApplicationExtensions`):
+
+| Entrada | Resultado |
+|---------|-----------|
+| GIF89a con tabla global, 4 extensiones de aplicación (identificadores `ImageMagick`, `MGK8BIM0000`, `MGKIPTC0000`, `ICCRGBG1012`, alguna con más de 255 bytes, es decir, varios subbloques), una de control gráfico, una imagen y trailer (la forma del GIF real) | Los mismos bytes sin las 4 extensiones; tamaño = original − suma exacta de las 4 |
+| GIF sin extensiones de aplicación (con control gráfico y comentario) | El mismo array (`===`) |
+| `GIF87a` sin extensiones | El mismo array |
+| Extensión de aplicación **después** de la imagen, antes del trailer | Se quita; el resto igual |
+| Bytes después del trailer | Se conservan tal cual |
+| Imagen con tabla local de colores y una extensión de aplicación delante | Se quita la extensión; la tabla local y los datos LZW, intactos |
+| Sin tabla global (bit `0x80` del byte 10 a 0) | Se recorre igual |
+| Varios fotogramas con `NETSCAPE2.0` (bucle) y control gráfico delante de cada uno | Se quita `NETSCAPE2.0`; los fotogramas y sus controles gráficos, intactos |
+| PNG, JPEG, `""`, `"GIF89"` (5 bytes), 12 bytes de cabecera | El mismo array |
+| Cortado dentro de una extensión de aplicación, dentro de los datos LZW o sin trailer | El mismo array |
+| Tabla global anunciada más larga que el array; subbloque cuya longitud pasa del final | El mismo array |
+| Byte de bloque desconocido (por ejemplo `0x00` donde se espera `0x21`, `0x2C` o `0x3B`) | El mismo array |
+
+- **Datos de prueba (ADR-053, punto 6, A, Accepted):** **solo** GIF sintéticos construidos por un
+  ayudante del test (cabecera, tablas, bloques y subbloques), con un GIF mínimo válido de 1 × 1 o
+  2 × 2 como base. Ningún fichero de terceros en el repositorio (tampoco el GIF real de CEGAL en
+  `data/src/test/resources/`) y ningún test descarga ni pide nada a la red.
+- **Comprobación opcional de validez:** si compila sin dependencias nuevas en los tests de `:data`,
+  el test puede decodificar la salida con `javax.imageio.ImageIO` (JDK) y comprobar el tamaño en
+  píxeles; si no compila, se omite (Minor). No sustituye a la prueba en el dispositivo: el fallo es
+  de `BitmapFactory` y no se reproduce en la JVM.
+
+**Tests de `CoverResponseInterceptor` (C15)**, como en C5, C12 y C14 (un `OkHttpClient` de test con
+el interceptor y, detrás, un interceptor de respuestas fijas que registra las URL; sin red), con la
+URL `cegalCoverUrl("9788410287433")`:
+1. CEGAL 200 `image/gif` con el GIF sintético con extensiones de aplicación (≥ 1.024 bytes, con
+   `Cache-Control`, `ETag` y `Content-Length` originales) → 200, cuerpo = la salida de la función,
+   `Content-Type` `image/gif`, `Content-Length` = tamaño nuevo (un único valor), `Cache-Control` y
+   `ETag` iguales; solo se pidió CEGAL; nada en fallidos.
+2. CEGAL 200 `image/gif` sin extensiones de aplicación → cuerpo y cabeceras idénticos a los
+   originales.
+3. CEGAL 200 `image/gif` cortado (estructura inesperada) → se devuelve intacto, como portada (no
+   "sin portada", no AbeBooks).
+4. CEGAL 200 `image/jpeg` con bytes de JPEG → intacto.
+5. CEGAL relleno → AbeBooks como en C14; una respuesta de AbeBooks 200 `image/gif` con extensiones
+   de aplicación se devuelve **intacta** (AbeBooks no se limpia).
+6. Rede 200 `image/gif` de ≥ 1.024 bytes con extensiones de aplicación → intacta.
+7. Los casos de C5, C12 y C14 siguen pasando sin cambios.
+
+No se prueba la caché de extremo a extremo (haría falta `MockWebServer`, fuera de ADR-012): se ve en
+la prueba del usuario (`ui-models.md`, 7.8.3, comprobación 21).
 
 ## 5. Casos límite
 

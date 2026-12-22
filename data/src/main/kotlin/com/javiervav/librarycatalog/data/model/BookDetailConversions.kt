@@ -11,16 +11,21 @@ internal const val UNAVAILABLE_FALLBACK_LABEL = "No disponible"
 private const val CHECKED_OUT_STATUS_CLASS = "checkedout"
 
 /** Keeps only the copies of the target library, in the original order. */
-internal fun BookDetailDto.toModel(): BookDetailModel = BookDetailModel(
-    id = BookId(biblionumber),
-    title = title,
-    authors = authors,
-    year = rawDate?.let(::normalizeYear),
-    publisher = publisher,
-    isbns = isbns,
-    summary = summary,
-    copies = items.filter { it.isFromTargetLibrary() }.map { it.toModel() },
-)
+internal fun BookDetailDto.toModel(): BookDetailModel {
+    val coverIsbn = coverIsbnFrom(isbns)
+    return BookDetailModel(
+        id = BookId(biblionumber),
+        title = title,
+        authors = authors,
+        year = rawDate?.let(::normalizeYear),
+        publisher = publisher,
+        isbns = isbns,
+        summary = summary,
+        copies = items.filter { it.isFromTargetLibrary() }.map { it.toModel() },
+        coverIsbn = coverIsbn,
+        localCoverId = localCoverIdFor(coverIsbn, hasLocalCoverSlot, biblionumber),
+    )
+}
 
 internal fun ItemDto.toModel(): BookCopyModel = BookCopyModel(
     status = toStatus(),
@@ -44,4 +49,6 @@ internal fun BookDetailDto.toSearchResultDto(): SearchResultDto = SearchResultDt
     authors = authors,
     rawDate = rawDate,
     availableAtTargetLibrary = items.any { it.isFromTargetLibrary() && it.isAvailable() },
+    isbns = isbns,
+    hasLocalCoverSlot = hasLocalCoverSlot,
 )

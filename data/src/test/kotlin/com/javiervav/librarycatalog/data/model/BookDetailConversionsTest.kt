@@ -6,7 +6,9 @@ import com.javiervav.librarycatalog.domain.model.BookId
 import com.javiervav.librarycatalog.domain.model.CopyStatusModel
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertNull
+import kotlin.test.assertTrue
 
 class BookDetailConversionsTest {
 
@@ -120,6 +122,7 @@ class BookDetailConversionsTest {
                 item(homeLibrary = "Another", callNumber = "Y"),
                 item(callNumber = "second"),
             ),
+            hasLocalCoverSlot = false,
         )
 
         val model = dto.toModel()
@@ -136,7 +139,7 @@ class BookDetailConversionsTest {
 
     @Test
     fun `no copies at the target library gives empty list`() {
-        val dto = BookDetailDto("1", "T", emptyList(), null, null, emptyList(), null, listOf(item(homeLibrary = "Other")))
+        val dto = BookDetailDto("1", "T", emptyList(), null, null, emptyList(), null, listOf(item(homeLibrary = "Other")), false)
 
         val model = dto.toModel()
 
@@ -169,5 +172,79 @@ class BookDetailConversionsTest {
         val checkedOut = parseBookDetail(html).items.single { !it.isAvailable() }
 
         assertEquals(CopyStatusModel.CheckedOut(checkedOut.dueDate), checkedOut.toModel().status)
+    }
+
+    @Test
+    fun `detail ISBNs give the first valid ISBN-13 and invalid or absent give null`() {
+        fun cover(vararg isbns: String) =
+            BookDetailDto("1", "T", emptyList(), null, null, isbns.toList(), null, emptyList(), false).toModel().coverIsbn
+
+        assertEquals("9788432236372", cover("9788432236372"))
+        assertEquals("9788484311515", cover("84-8431-151-1"))
+        assertEquals("9788415628071", cover("978-84-15628-07-1"))
+        assertEquals("9788484311515", cover("1130-9091", "84-8431-151-1"))
+        assertNull(cover("9788432236373"))
+        assertNull(cover())
+    }
+
+    @Test
+    fun `real detail page without COinS ISBN uses the visible ISBN for the cover`() {
+        val html = checkNotNull(javaClass.classLoader?.getResourceAsStream("detail-9788415628071.html"))
+            .use { it.readBytes().toString(Charsets.UTF_8) }
+
+        val dto = parseBookDetail(html)
+
+        assertEquals(listOf("978-84-15628-07-1"), dto.isbns)
+        assertEquals("9788415628071", dto.toModel().coverIsbn)
+        assertEquals(listOf("978-84-15628-07-1"), dto.toSearchResultDto().isbns)
+        assertEquals("9788415628071", dto.toSearchResultDto().toModel().coverIsbn)
+    }
+
+    @Test
+    fun `real detail page gives its cover ISBN-13 and the search conversion keeps it`() {
+        val html = checkNotNull(javaClass.classLoader?.getResourceAsStream("detail-1803751.html"))
+            .use { it.readBytes().toString(Charsets.UTF_8) }
+
+        val dto = parseBookDetail(html)
+
+        assertEquals("9788432236372", dto.toModel().coverIsbn)
+        assertEquals("9788432236372", dto.toSearchResultDto().toModel().coverIsbn)
+    }
+
+    private fun detailFixture(name: String) =
+        checkNotNull(javaClass.classLoader?.getResourceAsStream(name))
+            .use { parseBookDetail(it.readBytes().toString(Charsets.UTF_8)) }
+
+    @Test
+    fun `real detail page with ISBN and local slot keeps the ISBN and no local id`() {
+        val dto = detailFixture("detail-9788415628071.html")
+
+        assertTrue(dto.hasLocalCoverSlot)
+        assertTrue(dto.toSearchResultDto().hasLocalCoverSlot)
+        for (model in listOf(dto.toModel().let { it.coverIsbn to it.localCoverId },
+            dto.toSearchResultDto().toModel().let { it.coverIsbn to it.localCoverId })) {
+            assertEquals("9788415628071", model.first)
+            assertNull(model.second)
+        }
+    }
+
+    @Test
+    fun `real detail page with a Qlees slot has no local slot and no local id`() {
+        val dto = detailFixture("detail-1803751.html")
+
+        assertFalse(dto.hasLocalCoverSlot)
+        assertNull(dto.toModel().localCoverId)
+        assertNull(dto.toSearchResultDto().toModel().localCoverId)
+    }
+
+    @Test
+    fun `detail without ISBN and with a local slot gives its biblionumber as local id`() {
+        fun dto(isbns: List<String>, slot: Boolean) =
+            BookDetailDto("1567555", "T", emptyList(), null, null, isbns, null, emptyList(), slot)
+
+        assertEquals("1567555", dto(emptyList(), true).toModel().localCoverId)
+        assertEquals("1567555", dto(listOf("1130-9091"), true).toSearchResultDto().toModel().localCoverId)
+        assertNull(dto(emptyList(), false).toModel().localCoverId)
+        assertNull(dto(listOf("978-84-15628-07-1"), true).toModel().localCoverId)
     }
 }

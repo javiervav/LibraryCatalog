@@ -12,4 +12,6 @@ internal data class BookDetailDto(
     val summary: String?,
     /** Every copy of the record, from any library. Filtering is a later step. */
     val items: List<ItemDto>,
+    /** True if div#bookcover contains an element [id=local-thumbnail-preview] (span or div). */
+    val hasLocalCoverSlot: Boolean,
 )

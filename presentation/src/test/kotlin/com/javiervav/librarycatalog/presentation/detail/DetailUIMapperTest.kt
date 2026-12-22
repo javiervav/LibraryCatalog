@@ -136,6 +136,26 @@ class DetailUIMapperTest {
     }
 
     @Test
+    fun `coverIsbn is copied from the model`() {
+        assertEquals("9788498387087", aBookDetailModel(coverIsbn = "9788498387087").toUIModel().coverIsbn)
+    }
+
+    @Test
+    fun `localCoverId is copied from the model`() {
+        assertEquals("1567555", aBookDetailModel(localCoverId = "1567555").toUIModel().localCoverId)
+    }
+
+    @Test
+    fun `localCoverId is null by default`() {
+        assertNull(aBookDetailModel().toUIModel().localCoverId)
+    }
+
+    @Test
+    fun `null coverIsbn stays null`() {
+        assertNull(aBookDetailModel(coverIsbn = null).toUIModel().coverIsbn)
+    }
+
+    @Test
     fun `no copies gives an empty list`() {
         val ui = aBookDetailModel(copies = emptyList()).toUIModel()
 

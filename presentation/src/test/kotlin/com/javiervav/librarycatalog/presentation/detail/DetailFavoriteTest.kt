@@ -19,6 +19,8 @@ class DetailFavoriteTest {
         availableCopies = 0,
         showCopiesSummary = false,
         showDataSection = false,
+        coverIsbn = null,
+        localCoverId = null,
     )
     private val content = DetailLoadUIState.Content(book)
 

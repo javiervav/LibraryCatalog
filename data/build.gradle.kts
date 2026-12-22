@@ -37,6 +37,8 @@ dependencies {
     implementation(libs.kotlinx.coroutines.core)
 
     implementation(libs.okhttp)
+    implementation(libs.coil.core)
+    implementation(libs.coil.network.okhttp)
     implementation(libs.jsoup)
 
     implementation(libs.hilt.android)

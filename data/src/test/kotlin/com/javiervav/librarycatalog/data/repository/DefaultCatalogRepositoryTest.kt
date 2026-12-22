@@ -40,7 +40,7 @@ class DefaultCatalogRepositoryTest {
     }
 
     private val page = SearchPageDto(
-        results = listOf(SearchResultDto("7", "Title", listOf("Author"), ", 1999", true)),
+        results = listOf(SearchResultDto("7", "Title", listOf("Author"), ", 1999", true, emptyList(), false)),
         hasNextPage = true,
         totalCount = 1,
     )
@@ -102,6 +102,7 @@ class DefaultCatalogRepositoryTest {
             ItemDto("Town – Miguel González Garcés", "Sala", "N A", "InStock", "available", "Dispoñible", null),
             ItemDto("Other library", "Sala", "N B", "InStock", "available", "Dispoñible", null),
         ),
+        hasLocalCoverSlot = false,
     )
 
     @Test
