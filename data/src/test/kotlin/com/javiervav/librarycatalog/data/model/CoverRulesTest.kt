@@ -115,4 +115,31 @@ class CoverRulesTest {
         assertNull(localCoverIdFor(null, true, "\uFF11\uFF15\uFF16"))
         assertNull(localCoverIdFor(null, true, "1567555", enabled = false))
     }
+
+    @Test
+    fun `storedFavoriteCoverKey normalizes the ISBN and keeps the slot only without ISBN`() {
+        assertEquals("9788484311515" to null, storedFavoriteCoverKey("8484311511", null, "42"))
+        assertEquals("9788484311515" to null, storedFavoriteCoverKey("9788484311515", "42", "42"))
+        assertEquals(null to "42", storedFavoriteCoverKey(null, "42", "42"))
+        assertEquals(null to "42", storedFavoriteCoverKey("9788484311516", "42", "42"))
+    }
+
+    @Test
+    fun `storedFavoriteCoverKey drops a local id that is not the biblionumber or not ASCII digits`() {
+        assertEquals(null to null, storedFavoriteCoverKey(null, "41", "42"))
+        assertEquals(null to null, storedFavoriteCoverKey(null, null, "42"))
+        assertEquals(null to null, storedFavoriteCoverKey(null, "4a", "4a"))
+        assertEquals(null to null, storedFavoriteCoverKey(null, "", ""))
+    }
+
+    @Test
+    fun `storedFavoriteCoverKey follows the switches`() {
+        assertEquals(null to null, storedFavoriteCoverKey("9788484311515", null, "42", coversEnabled = false))
+        assertEquals(null to null, storedFavoriteCoverKey(null, "42", "42", coversEnabled = false))
+        assertEquals(null to null, storedFavoriteCoverKey(null, "42", "42", localCoversEnabled = false))
+        assertEquals(
+            "9788484311515" to null,
+            storedFavoriteCoverKey("9788484311515", null, "42", localCoversEnabled = false),
+        )
+    }
 }

@@ -11,4 +11,8 @@ data class FavoriteModel(
     val year: String?,
     /** González Garcés copies as of the last detail load; may be empty. */
     val shelfMarks: List<ShelfMarkModel>,
+    /** Same meaning and rule as BookDetailModel.coverIsbn (ADR-050), as of the last detail load. Null for favorites saved before ADR-054 until refreshed. */
+    val coverIsbn: String?,
+    /** Same meaning and rule as BookDetailModel.localCoverId (ADR-051). Non-null only if coverIsbn is null. */
+    val localCoverId: String?,
 )

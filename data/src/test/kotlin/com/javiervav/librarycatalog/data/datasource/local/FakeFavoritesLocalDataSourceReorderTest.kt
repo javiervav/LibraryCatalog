@@ -8,7 +8,7 @@ import kotlinx.coroutines.test.runTest
 class FakeFavoritesLocalDataSourceReorderTest {
 
     private fun stored(id: String) = FavoriteWithShelfMarks(
-        favorite = FavoriteEntity(biblionumber = id, title = "T$id", year = null, addedOrder = 0),
+        favorite = FavoriteEntity(biblionumber = id, title = "T$id", year = null, addedOrder = 0, coverIsbn = null, localCoverId = null),
         authors = emptyList(),
         shelfMarks = emptyList(),
     )

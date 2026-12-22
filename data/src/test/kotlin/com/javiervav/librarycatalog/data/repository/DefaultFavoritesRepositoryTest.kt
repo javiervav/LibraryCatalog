@@ -86,6 +86,21 @@ class DefaultFavoritesRepositoryTest {
     }
 
     @Test
+    fun `add stores the cover key of the book`() = runTest {
+        repository.addFavorite(book.copy(coverIsbn = "9788484311515", localCoverId = null))
+        repository.addFavorite(book.copy(id = BookId("10"), coverIsbn = null, localCoverId = "10"))
+
+        val stored = local.stored.associate { it.favorite.biblionumber to it.favorite }
+        assertEquals("9788484311515", stored.getValue("9").coverIsbn)
+        assertEquals(null, stored.getValue("9").localCoverId)
+        assertEquals(null, stored.getValue("10").coverIsbn)
+        assertEquals("10", stored.getValue("10").localCoverId)
+        val observed = repository.observeFavorites().first().associateBy { it.id.value }
+        assertEquals("9788484311515", observed.getValue("9").coverIsbn)
+        assertEquals("10", observed.getValue("10").localCoverId)
+    }
+
+    @Test
     fun `add is idempotent`() = runTest {
         repository.addFavorite(book)
         repository.addFavorite(book.copy(title = "Other"))

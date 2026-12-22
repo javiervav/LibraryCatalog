@@ -102,3 +102,26 @@ internal fun localCoverIdFor(
     } else {
         null
     }
+
+/**
+ * Cover key of a stored favorite (ADR-054, point 4), with today's rules and switches:
+ * coverIsbn = normalizeCoverIsbn(stored) if [coversEnabled], else null; localCoverId =
+ * localCoverIdFor(coverIsbn, hasLocalCoverSlot = (storedLocalCoverId == biblionumber), biblionumber,
+ * enabled = coversEnabled && localCoversEnabled). Returns (coverIsbn, localCoverId).
+ */
+internal fun storedFavoriteCoverKey(
+    storedCoverIsbn: String?,
+    storedLocalCoverId: String?,
+    biblionumber: String,
+    coversEnabled: Boolean = COVERS_ENABLED,
+    localCoversEnabled: Boolean = LOCAL_COVERS_ENABLED,
+): Pair<String?, String?> {
+    val coverIsbn = if (coversEnabled) normalizeCoverIsbn(storedCoverIsbn) else null
+    val localCoverId = localCoverIdFor(
+        coverIsbn = coverIsbn,
+        hasLocalCoverSlot = storedLocalCoverId == biblionumber,
+        biblionumber = biblionumber,
+        enabled = coversEnabled && localCoversEnabled,
+    )
+    return coverIsbn to localCoverId
+}
