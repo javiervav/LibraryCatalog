@@ -50,7 +50,7 @@ internal class CoverResponseInterceptor(
     private fun interceptCegal(chain: Interceptor.Chain, request: Request, url: String): Response {
         if (!failed.contains(url)) {
             // An IOException here is rethrown by fetch: no fallback (ADR-052, point 7).
-            fetch(chain, request, url) { isCegalCover(it) }?.let { return it }
+            fetch(chain, request, url) { isCegalCover(it) }?.let { return withoutGifExtensions(it) }
         }
         if (!abeBooksEnabled || chain.call().isCanceled()) return noCover(request)
         val isbn13 = isbn13FromCegalCoverUrl(url) ?: return noCover(request)
@@ -117,6 +117,24 @@ internal class CoverResponseInterceptor(
         val bytes = commonBody(response) ?: return false
         // Size first, hash only when the size matches (ADR-048, point 6).
         return !(bytes.size == fillerSize && md5Hex(bytes) == fillerMd5)
+    }
+
+    /**
+     * Drops the GIF application extensions from an accepted CEGAL response (ADR-053). The body was
+     * already accepted (at most 1 MB), so peeking it whole is safe. The HTTP cache below keeps the
+     * original; an unchanged result leaves the response untouched.
+     */
+    private fun withoutGifExtensions(response: Response): Response {
+        val original = response.peekBody(MAX_COVER_BYTES + 1).bytes()
+        val stripped = stripGifApplicationExtensions(original)
+        if (stripped === original) return response
+        val body = response.body
+        val clean = response.newBuilder()
+            .body(stripped.toResponseBody(body.contentType()))
+            .header("Content-Length", stripped.size.toString())
+            .build()
+        response.close()
+        return clean
     }
 
     private fun md5Hex(bytes: ByteArray): String =
