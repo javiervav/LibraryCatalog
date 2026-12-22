@@ -68,6 +68,8 @@ class FavoritesOrderTest {
                 first = ShelfMarkGroupUIModel(callNumber = "COM IBA mor 29", location = "Infantil", copies = 2),
                 moreCopies = 37,
             ),
+            coverIsbn = null,
+            localCoverId = null,
         )
         val mixed = listOf(card("1"), multiple, card("3"))
 

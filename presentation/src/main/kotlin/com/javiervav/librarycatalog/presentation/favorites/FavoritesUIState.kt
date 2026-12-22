@@ -7,6 +7,8 @@ data class FavoriteUIModel(
     val id: String,
     val title: String,
     val copies: FavoriteCopiesUIModel,
+    val coverIsbn: String?, // copied from FavoriteModel; null = no key
+    val localCoverId: String?, // copied from FavoriteModel; non-null only if coverIsbn is null
 )
 
 /** A block = saved copies with the same call number and the same room. */

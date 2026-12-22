@@ -52,4 +52,39 @@ class CoverImageTest {
     fun `no key without ISBN and local record`() {
         assertNull(coverImageKeyFor(null, null))
     }
+
+    @Test
+    fun `a box that started without a key shows the filler while loading`() {
+        assertEquals(CoverLoadingAppearance.PLACEHOLDER, coverLoadingAppearance(startedWithoutKey = true))
+    }
+
+    @Test
+    fun `a box that started with a key shows the skeleton while loading`() {
+        assertEquals(CoverLoadingAppearance.SKELETON, coverLoadingAppearance(startedWithoutKey = false))
+    }
+
+    @Test
+    fun `a late key fades from the filler whenever animations are on, even from the memory cache`() {
+        for (skeletonShown in listOf(false, true)) {
+            for (fromMemoryCache in listOf(false, true)) {
+                assertEquals(true, shouldFadeCoverOverlay(true, skeletonShown, fromMemoryCache, true))
+                assertEquals(false, shouldFadeCoverOverlay(true, skeletonShown, fromMemoryCache, false))
+            }
+        }
+    }
+
+    @Test
+    fun `without a late key the overlay fade is the usual rule`() {
+        val booleans = listOf(false, true)
+        for (skeletonShown in booleans) {
+            for (fromMemoryCache in booleans) {
+                for (animationsEnabled in booleans) {
+                    assertEquals(
+                        shouldFadeCover(skeletonShown, fromMemoryCache, animationsEnabled),
+                        shouldFadeCoverOverlay(false, skeletonShown, fromMemoryCache, animationsEnabled),
+                    )
+                }
+            }
+        }
+    }
 }

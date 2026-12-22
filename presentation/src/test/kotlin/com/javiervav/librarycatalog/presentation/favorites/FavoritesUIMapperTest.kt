@@ -210,4 +210,28 @@ class FavoritesUIMapperTest {
             aFavoriteModel(shelfMarks = listOf(a)).toUIModel(AvailabilityCheckUIModel.Available).copies,
         )
     }
+
+    @Test
+    fun `copies the ISBN cover key as it is`() {
+        val ui = aFavoriteModel(coverIsbn = "9788415628071", localCoverId = null)
+            .toUIModel(AvailabilityCheckUIModel.NotChecked)
+        assertEquals("9788415628071", ui.coverIsbn)
+        assertEquals(null, ui.localCoverId)
+    }
+
+    @Test
+    fun `copies the local cover key as it is`() {
+        val ui = aFavoriteModel(coverIsbn = null, localCoverId = "1567555")
+            .toUIModel(AvailabilityCheckUIModel.NotChecked)
+        assertEquals(null, ui.coverIsbn)
+        assertEquals("1567555", ui.localCoverId)
+    }
+
+    @Test
+    fun `copies no cover key when there is none`() {
+        val ui = aFavoriteModel(coverIsbn = null, localCoverId = null)
+            .toUIModel(AvailabilityCheckUIModel.NotChecked)
+        assertEquals(null, ui.coverIsbn)
+        assertEquals(null, ui.localCoverId)
+    }
 }

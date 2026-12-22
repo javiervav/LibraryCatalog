@@ -75,16 +75,23 @@ internal fun CoverImage(
             .clearAndSetSemantics { },
     ) {
         val key = coverImageKeyFor(coverIsbn, localCoverId)
+        // Design state 5: remembered on this instance; the key may arrive after the first composition.
+        val startedWithoutKey = remember { key == null }
         if (key == null) {
             CoverPlaceholder(iconSize)
         } else {
-            RemoteCover(key, iconSize, shape)
+            RemoteCover(key, iconSize, shape, startedWithoutKey)
         }
     }
 }
 
 @Composable
-private fun RemoteCover(key: CoverImageKey, iconSize: Dp, shape: RoundedCornerShape) {
+private fun RemoteCover(
+    key: CoverImageKey,
+    iconSize: Dp,
+    shape: RoundedCornerShape,
+    startedWithoutKey: Boolean,
+) {
     val painter = rememberAsyncImagePainter(
         model = key,
         contentScale = ContentScale.Fit,
@@ -99,18 +106,25 @@ private fun RemoteCover(key: CoverImageKey, iconSize: Dp, shape: RoundedCornerSh
         if (loading) skeletonShown = true
     }
 
-    val fade = shouldFadeCover(
+    val appearance = coverLoadingAppearance(startedWithoutKey)
+    // The cover on top of the image: the skeleton, or (key arrived late) the filler until Success.
+    val overlayVisible = when (appearance) {
+        CoverLoadingAppearance.SKELETON -> loading
+        CoverLoadingAppearance.PLACEHOLDER -> state !is AsyncImagePainter.State.Success
+    }
+    val fade = shouldFadeCoverOverlay(
+        startedWithoutKey = startedWithoutKey,
         skeletonShown = skeletonShown,
         fromMemoryCache = (state as? AsyncImagePainter.State.Success)?.result?.dataSource == DataSource.MEMORY_CACHE,
         animationsEnabled = animationsEnabled,
     )
     // The skeleton appears at once and, if [fade] holds, fades out while the content shows below.
     val animatedAlpha by animateFloatAsState(
-        targetValue = if (loading) 1f else 0f,
-        animationSpec = if (!loading && fade) tween(CoverDefaults.FADE_MILLIS) else snap(),
+        targetValue = if (overlayVisible) 1f else 0f,
+        animationSpec = if (!overlayVisible && fade) tween(CoverDefaults.FADE_MILLIS) else snap(),
         label = "coverSkeletonAlpha",
     )
-    val skeletonAlpha = if (loading) 1f else if (fade) animatedAlpha else 0f
+    val overlayAlpha = if (overlayVisible) 1f else if (fade) animatedAlpha else 0f
 
     // The painter is always drawn (even while loading, when it paints nothing): Coil waits for
     // the draw size before it starts the request.
@@ -134,8 +148,12 @@ private fun RemoteCover(key: CoverImageKey, iconSize: Dp, shape: RoundedCornerSh
             )
         }
     }
-    if (skeletonAlpha > 0f) {
-        CoverSkeleton(Modifier.graphicsLayer { alpha = skeletonAlpha })
+    if (overlayAlpha > 0f) {
+        val overlayModifier = Modifier.graphicsLayer { alpha = overlayAlpha }
+        when (appearance) {
+            CoverLoadingAppearance.SKELETON -> CoverSkeleton(overlayModifier)
+            CoverLoadingAppearance.PLACEHOLDER -> Box(overlayModifier) { CoverPlaceholder(iconSize) }
+        }
     }
 }
 
@@ -176,3 +194,21 @@ internal fun shouldFadeCover(
     fromMemoryCache: Boolean,
     animationsEnabled: Boolean,
 ): Boolean = skeletonShown && !fromMemoryCache && animationsEnabled
+
+/** What the cover box shows while the image loads. */
+internal enum class CoverLoadingAppearance { SKELETON, PLACEHOLDER }
+
+/** Pure rule, unit-tested: a box that started without a key shows the filler, not a skeleton (design state 5). */
+internal fun coverLoadingAppearance(startedWithoutKey: Boolean): CoverLoadingAppearance =
+    if (startedWithoutKey) CoverLoadingAppearance.PLACEHOLDER else CoverLoadingAppearance.SKELETON
+
+/**
+ * Pure rule, unit-tested: with a late key the fade from the filler to the image needs only active
+ * animations (no memory-cache exception: the change is visible); otherwise [shouldFadeCover].
+ */
+internal fun shouldFadeCoverOverlay(
+    startedWithoutKey: Boolean,
+    skeletonShown: Boolean,
+    fromMemoryCache: Boolean,
+    animationsEnabled: Boolean,
+): Boolean = if (startedWithoutKey) animationsEnabled else shouldFadeCover(skeletonShown, fromMemoryCache, animationsEnabled)
