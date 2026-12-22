@@ -227,7 +227,8 @@ claro (4,66); surfaceDim no se usa en las pantallas aprobadas.
 - Margen lateral de pantalla: 16 dp en móvil.
 - Separación entre resultados: 8 dp; relleno interior de tarjeta: 16 dp.
 - Portada (2026-12-17): caja de 72 × 96 dp en la lista (12 dp hasta el texto) y de 90 × 120 dp
-  en la ficha (16 dp hasta el texto).
+  en la ficha (16 dp hasta el texto). Misma caja de 72 × 96 dp y 12 dp en la tarjeta de
+  favorito (2026-12-22, ver sección 9).
 - Áreas táctiles de al menos 48 × 48 dp.
 
 ## 5. Componentes Material 3 previstos
@@ -428,6 +429,14 @@ Detalle en [screens/portadas.md](screens/portadas.md). Efecto en este documento:
   caché de memoria ni con "reducir animaciones" (esqueleto sin brillo).
 - **Sección 7 (accesibilidad):** portada decorativa, sin foco ni texto hablado.
 - **Sección 8:** sin cambios (horizontal y pantallas anchas siguen sin diseño propio).
+
+**Portadas en Favoritos (Approved 2026-12-22).** Palabras del usuario, transmitidas por la
+sesión principal: "Apruebo el diseño A." Detalle en
+[screens/favoritos-portadas.md](screens/favoritos-portadas.md). Sección 4: la misma caja de
+72 × 96 dp con 12 dp hasta el texto en la tarjeta de favorito. Sección 5: tarjeta de favorito con
+la caja a la izquierda de la cabecera y los ejemplares, y la línea de comprobación o el pie a
+todo el ancho debajo; el esqueleto de la pantalla de Favoritos reserva la caja. Sin colores
+nuevos.
 
 A confirmar en la prueba del usuario (no verificado): la esquina de 4 dp frente a la marca de
 agua, la altura real de la tarjeta, la fila con fuente al 200 %, los umbrales de 340 dp y

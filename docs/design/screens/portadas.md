@@ -29,7 +29,7 @@ problema por la marca de agua. Si hay errores en los isbn, no podemos hacer nada
 | screens/busqueda-y-resultados.md | Accesibilidad | La portada es decorativa; la tarjeta se lee igual que hoy |
 | screens/ficha.md | Contenido, punto 1 (cabecera) | La cabecera lleva la portada a la izquierda del título |
 | screens/ficha.md | Estados, 2 (cargando) | El esqueleto reserva el hueco de la portada |
-| screens/favoritos.md | Ninguna | Favoritos sigue sin portadas (fuera de alcance, ADR-046) |
+| screens/favoritos.md | Secciones 3 y 12 (2026-12-22) | Favoritos pasa a tener portadas: antes "fuera de alcance, ADR-046"; ahora la misma caja de 72 × 96 dp a la izquierda de la cabecera y los ejemplares (palabras del usuario: "Apruebo el diseño A."; ver [favoritos-portadas.md](favoritos-portadas.md)) |
 | experience.md | Principio 7 ("Datos incompletos sin ruido") | Excepción: sin portada se muestra el relleno propio, no se omite el hueco |
 | experience.md | Principio 4 ("Honestidad con la espera") | La portada que tarda se anuncia con un esqueleto; si falla no hay error visible |
 | experience.md | Sensación de uso | Una línea sobre las portadas (carga perezosa, sin errores) |

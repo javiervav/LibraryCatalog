@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portadas en Favoritos — mockup (Proposed)</title>
+<style>
+  /* Web approximation, not a native Material 3 specification. Colours are provisional.
+     PROPOSED (2026-12-22): not approved. Covers are fake gradients; data is invented. */
+  :root {
+    --surface: #FFFFFF; --on-surface: #1A1C1E; --on-variant: #42474E;
+    --card: #EBEFF5; --card-hi: #E4E8EF; --bar: #E4E8EF; --outline: #73777F;
+    --primary: #0061A4; --ok: #1B6D2F; --error: #BA1A1A;
+    --skel: #D6DCE6; --skel-hi: #E3E8EF;
+    --lowest: #FFFFFF; --highest: #DDE2E9; --ovar: #C3C7CF;
+    --pill: #D7E3F8; --on-pill: #101C2B; --navbg: #EBEFF5; --on-primary-btn: #FFFFFF;
+    --cw: 72px; --ch: 96px;
+  }
+  .dark {
+    --surface: #111418; --on-surface: #E1E2E8; --on-variant: #C2C7CF;
+    --card: #1C2025; --card-hi: #272A30; --bar: #272A30; --outline: #8C9199;
+    --primary: #9FCAFF; --ok: #7FDA8E; --error: #FFB4AB;
+    --skel: #2C323A; --skel-hi: #383F48;
+    --lowest: #0C0F13; --highest: #32353B; --ovar: #42474E;
+    --pill: #3B4858; --on-pill: #D7E3F8; --navbg: #1C2025; --on-primary-btn: #003258;
+  }
+  .c { --cw: 56px; --ch: 75px; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 24px; background: #CFD6D5; font-family: Roboto, "Segoe UI", system-ui, sans-serif; color: #161D1D; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  h2 { font-size: 18px; margin: 36px 0 4px; }
+  .note { font-size: 13px; color: #3F4948; max-width: 820px; margin: 0 0 8px; }
+  .grid { display: flex; flex-wrap: wrap; gap: 24px; margin-top: 16px; align-items: flex-start; }
+  .frame { width: 360px; }
+  .label { font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+  .annot { font-size: 12px; color: #3F4948; margin-top: 6px; }
+  .phone { width: 360px; height: 700px; background: var(--surface); color: var(--on-surface); border-radius: 28px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 2px 10px rgba(0,0,0,.25); }
+  .status { height: 24px; flex: none; display: flex; justify-content: space-between; padding: 6px 20px 0; font-size: 12px; color: var(--on-variant); }
+  .top { flex: none; height: 56px; display: flex; align-items: center; padding: 0 16px; font-size: 22px; }
+  .total { flex: none; padding: 4px 20px 8px; font-size: 14px; color: var(--on-variant); }
+  .icon { width: 24px; height: 24px; fill: currentColor; flex: none; }
+  .ibtn { width: 48px; height: 48px; border-radius: 24px; display: grid; place-items: center; color: var(--on-variant); flex: none; }
+  .ibtn.heart { color: var(--primary); }
+  .ibtn.err { color: var(--error); }
+  .list { flex: 1; overflow: hidden; padding: 0 16px 16px; display: flex; flex-direction: column; gap: 8px; position: relative; }
+  .card { background: var(--card); border-radius: 16px; padding: 16px; flex: none; }
+  .card.lift { background: var(--card-hi); transform: scale(1.03); box-shadow: 0 6px 14px rgba(0,0,0,.28); }
+  .gap { border: 2px dashed var(--outline); border-radius: 16px; flex: none; }
+  /* Top block: cover on the left, header + copies on the right. Bottom row spans the full width. */
+  .row { display: flex; gap: 12px; align-items: flex-start; }
+  .txt { flex: 1; min-width: 0; }
+  .head { display: flex; align-items: flex-start; gap: 0; }
+  .head h3 { flex: 1; margin: 0; padding-top: 1px; font-size: 16px; font-weight: 500; line-height: 22px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .head .ibtn { margin: -12px -12px 0 0; }
+  .ej { margin-top: 2px; }
+  .sig { font-size: 14px; color: var(--on-variant); line-height: 24px; }
+  .sig b { font-size: 18px; font-weight: 500; color: var(--on-surface); white-space: nowrap; }
+  .sala { font-size: 14px; color: var(--on-variant); line-height: 20px; margin-top: 2px; }
+  .sala span { color: var(--on-surface); }
+  .resto { font-size: 14px; color: var(--on-variant); line-height: 20px; margin-top: 2px; }
+  .none { font-size: 14px; color: var(--on-variant); line-height: 20px; margin-top: 6px; }
+  .stat { display: flex; align-items: center; justify-content: space-between; margin: 0 -12px -12px 0; min-height: 48px; }
+  .st { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 500; line-height: 20px; color: var(--on-variant); }
+  .st .icon { width: 20px; height: 20px; }
+  .st.ok { color: var(--ok); }
+  .st.er { color: var(--error); }
+  .pie { display: flex; align-items: center; gap: 4px; margin-top: 8px; font-size: 14px; font-weight: 500; line-height: 20px; color: var(--on-variant); }
+  .pie .icon { width: 20px; height: 20px; }
+  /* Cover box: same rule as the approved list. */
+  .cv { width: var(--cw); height: var(--ch); flex: none; border: 1px solid var(--ovar); border-radius: 4px; background: var(--lowest); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  .cv.ph { background: var(--highest); border-color: transparent; color: var(--on-variant); }
+  .cv.ph .icon { width: calc(var(--cw) * .45); height: calc(var(--cw) * .45); }
+  .cv.load { border-color: transparent; background: transparent; }
+  .lift .cv { opacity: .9; }
+  .lift .ibtn { opacity: .38; }
+  .img { position: relative; height: 100%; aspect-ratio: var(--ar, .75); max-width: 100%; display: flex; align-items: center; justify-content: center; text-align: center; color: #fff; font-weight: 700; line-height: 1.1; padding: 6px; font-size: calc(var(--cw) * .1); }
+  .g1 { background: linear-gradient(160deg, #1F4E79, #0B2239); }
+  .g2 { background: linear-gradient(160deg, #3F7D4E, #16301E); }
+  .g3 { background: linear-gradient(160deg, #C46A2B, #5A2A0C); }
+  .g4 { background: linear-gradient(160deg, #7A3B5C, #2B1020); }
+  .wm { position: absolute; right: 0; bottom: 0; background: rgba(255,255,255,.88); color: #333; font-size: calc(var(--cw) * .05); line-height: 1.2; padding: 1px 2px; white-space: nowrap; font-weight: 400; }
+  .sk { border-radius: 8px; background: linear-gradient(90deg, var(--skel) 25%, var(--skel-hi) 50%, var(--skel) 75%); background-size: 200% 100%; animation: shimmer 1.4s linear infinite; }
+  .sk.fill { width: 100%; height: 100%; border-radius: 4px; }
+  @keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+  @media (prefers-reduced-motion: reduce) { .sk { animation: none; background: var(--skel); } }
+  .bar { height: 14px; margin-bottom: 8px; }
+  .navbar { flex: none; height: 64px; background: var(--navbg); display: flex; align-items: center; padding: 0 8px; }
+  .dest { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 11px; font-weight: 500; color: var(--on-variant); }
+  .dest.sel { color: var(--on-surface); }
+  .pill { width: 56px; height: 28px; border-radius: 14px; display: grid; place-items: center; }
+  .dest.sel .pill { background: var(--pill); color: var(--on-pill); }
+  .circle { width: 48px; height: 48px; border-radius: 24px; background: var(--primary); color: var(--on-primary-btn); display: grid; place-items: center; }
+  .xl .head h3 { font-size: 32px; line-height: 42px; }
+  .xl .sig { font-size: 28px; line-height: 40px; } .xl .sig b { font-size: 36px; }
+  .xl .sala, .xl .st, .xl .resto { font-size: 28px; line-height: 38px; }
+  .tag { display: inline-block; font-size: 11px; background: #fff7d6; color: #5b4a00; border: 1px dashed #b39a2d; padding: 1px 6px; border-radius: 4px; margin-left: 6px; }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-search" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></symbol>
+  <symbol id="i-fav" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></symbol>
+  <symbol id="i-fav-o" viewBox="0 0 24 24"><path d="M16.5 3c-1.74 0-3.41.81-4.5 2.09C10.91 3.81 9.24 3 7.5 3 4.42 3 2 5.42 2 8.5c0 3.78 3.4 6.86 8.55 11.54L12 21.35l1.45-1.32C18.6 15.36 22 12.28 22 8.5 22 5.42 19.58 3 16.5 3zm-4.4 15.55l-.1.1-.1-.1C7.14 14.24 4 11.39 4 8.5 4 6.5 5.5 5 7.5 5c1.54 0 3.04.99 3.57 2.36h1.87C13.46 5.99 14.96 5 16.5 5c2 0 3.5 1.5 3.5 3.5 0 2.89-3.14 5.74-7.9 10.05z"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M17.65 6.35A7.958 7.958 0 0012 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0112 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H8c0-2.21 1.79-4 4-4s4 1.79 4 4c0 .88-.36 1.68-.93 2.25z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></symbol>
+  <symbol id="i-err" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6z"/></symbol>
+  <symbol id="i-barcode" viewBox="0 0 24 24"><path d="M3 5h2v14H3zM7 5h1v14H7zM10 5h3v14h-3zM15 5h1v14h-1zM18 5h3v14h-3z"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M11.4 6.7C9.9 5.5 7.5 5 4 5.3v11.5c3.5-.3 5.9.2 7.4 1.4z"/><path d="M12.6 6.7c1.5-1.2 3.9-1.7 7.4-1.4v11.5c-3.5-.3-5.9.2-7.4 1.4z"/></symbol>
+</svg>
+
+<h1>Portadas en Favoritos — Proposed (2026-12-22)</h1>
+<p class="note">Propuesta pendiente de decisión del usuario: nada de esto está aprobado. Aproximación web, no una especificación nativa de Material 3. Colores provisionales (los de visual-criteria.md). Las portadas son degradados inventados con una marca de agua simulada; títulos, signaturas y cifras son datos ficticios. Alternativa A (recomendada): la caja de 72 × 96 dp de la lista, a la izquierda, junto a la cabecera y los ejemplares; la línea de comprobación (o el pie) ocupa todo el ancho debajo.</p>
+
+<!-- Helper pieces are repeated by hand: static mockup. -->
+
+<h2>A (recomendada): caja de 72 × 96 dp a la izquierda, línea de estado a todo el ancho</h2>
+<div class="grid">
+
+  <!-- A light -->
+  <div class="frame"><div class="label">A. Claro: un bloque (sin comprobar y disponible), varios bloques, relleno propio</div>
+    <div class="phone">
+      <div class="status"><span>9:41</span><span>●●●</span></div>
+      <div class="top">Favoritos</div>
+      <div class="total">4 favoritos</div>
+      <div class="list">
+        <article class="card">
+          <div class="row"><div class="cv"><div class="img g1" style="--ar:.75"><span>El faro de la ría</span><span class="wm">TODOS TUS LIBROS .COM</span></div></div>
+            <div class="txt"><div class="head"><h3>El faro de la ría</h3><span class="ibtn heart"><svg class="icon"><use href="#i-fav"/></svg></span></div>
+              <div class="ej"><div class="sig">Signatura: <b>N RUSH qui</b></div><div class="sala">Sala: <span>Sala préstamo</span></div></div></div></div>
+          <div class="stat"><span class="st"><svg class="icon"><use href="#i-help"/></svg>Disponibilidad sin comprobar</span><span class="ibtn"><svg class="icon"><use href="#i-refresh"/></svg></span></div>
+        </article>
+        <article class="card">
+          <div class="row"><div class="cv"><div class="img g2" style="--ar:.667"><span>Crónica de un otoño</span><span class="wm">TODOS TUS LIBROS .COM</span></div></div>
+            <div class="txt"><div class="head"><h3>Crónica de un otoño en la costa atlántica</h3><span class="ibtn heart"><svg class="icon"><use href="#i-fav"/></svg></span></div>
+              <div class="ej"><div class="sig">Signatura: <b>CRO PAZ cro</b></div><div class="sala">Sala: <span>Sala préstamo · 2 ejemplares</span></div></div></div></div>
+          <div class="stat"><span class="st ok"><svg class="icon"><use href="#i-check"/></svg>Disponible</span><span class="ibtn"><svg class="icon"><use href="#i-refresh"/></svg></span></div>
+        </article>
+        <article class="card">
+          <div class="row"><div class="cv"><div class="img g3" style="--ar:.63"><span>Mortadelo</span><span class="wm">TODOS TUS LIBROS .COM</span></div></div>
+            <div class="txt"><div class="head"><h3>Mortadelo</h3><span class="ibtn heart"><svg class="icon"><use href="#i-fav"/></svg></span></div>
+              <div class="ej"><div class="sig">Signatura: <b>COM IBA mor 29</b></div><div class="sala">Sala: <span>Infantil e Xuvenil</span></div><div class="resto">y 37 ejemplares más</div></div></div></div>
+          <div class="pie">Ver disponibilidad en la ficha<svg class="icon"><use href="#i-arrow"/></svg></div>
+        </article>
+        <article class="card">
+          <div class="row"><div class="cv ph" aria-hidden="true"><svg class="icon"><use href="#i-book"/></svg></div>
+            <div class="txt"><div class="head"><h3>Mapas del agua</h3><span class="ibtn heart"><svg class="icon"><use href="#i-fav"/></svg></span></div>
+              <div class="ej"><div class="sig">Signatura: <b>N BEN map</b></div><div class="sala">Sala: <span>Sala préstamo</span></div></div></div></div>
+          <div class="stat"><span class="st"><svg class="icon"><use href="#i-help"/></svg>Disponibilidad sin comprobar</span><span class="ibtn"><svg class="icon"><use href="#i-refresh"/></svg></span></div>
+        </article>
+      </div>
+      <div class="navbar"><div class="dest"><span class="pill"><svg class="icon"><use href="#i-search"/></svg></span>Búsqueda</div><div class="dest"><span class="circle"><svg class="icon"><use href="#i-barcode"/></svg></span></div><div class="dest sel"><span class="pill"><svg class="icon"><use href="#i-fav"/></svg></span>Favoritos</div></div>
+    </div>
+    <div class="annot">La tarjeta de un bloque mide unos 164 dp (antes unos 154): la caja de 96 dp es algo más alta que cabecera y ejemplares (unos 86 dp). La de varios bloques no cambia (unos 166 dp). La línea de estado y el pie empiezan bajo la portada, en el borde del relleno. La 4.ª es un favorito antiguo o sin portada: relleno propio, igual que en la lista. Cálculo a mano.</div>
+  </div>
+
+  <!-- A dark -->
+  <div class="frame"><div class="label">A. Oscuro: error de red y "Ya no está" no cambian; portada cargando</div>
+    <div class="phone dark">
+      <div class="status"><span>9:41</span><span>●●●</span></div>
+      <div class="top">Favoritos</div>
+      <div class="total">3 favoritos</div>
+      <div class="list">
+        <article class="card">
+          <div class="row"><div class="cv load"><div class="sk fill"></div></div>
+            <div class="txt"><div class="head"><h3>El faro de la ría</h3><span class="ibtn heart"><svg class="icon"><use href="#i-fav"/></svg></span></div>
+              <div class="ej"><div class="sig">Signatura: <b>N RUSH qui</b></div><div class="sala">Sala: <span>Sala préstamo</span></div></div></div></div>
+          <div class="stat"><span class="st er"><svg class="icon"><use href="#i-err"/></svg>No se pudo comprobar: sin conexión</span><span class="ibtn err"><svg class="icon"><use href="#i-refresh"/></svg></span></div>
+        </article>
+        <article class="card">
+          <div class="row"><div class="cv"><div class="img g4" style="--ar:.75"><span>Historia mínima</span><span class="wm">TODOS TUS LIBROS .COM</span></div></div>
+            <div class="txt"><div class="head"><h3>Historia mínima del viento</h3><span class="ibtn heart"><svg class="icon"><use href="#i-fav"/></svg></span></div>
+              <div class="ej"><div class="sig">Signatura: <b>H SOU his</b></div><div class="sala">Sala: <span>Sala préstamo</span></div></div></div></div>
+          <div class="stat"><span class="st"><svg class="icon"><use href="#i-err"/></svg>Ya no está en el catálogo</span></div>
+        </article>
+        <article class="card">
+          <div class="row"><div class="cv ph" aria-hidden="true"><svg class="icon"><use href="#i-book"/></svg></div>
+            <div class="txt"><div class="head"><h3>Cociña de montaña</h3><span class="ibtn heart"><svg class="icon"><use href="#i-fav"/></svg></span></div>
+              <div class="none">Sin ejemplares en la Biblioteca González Garcés</div></div></div>
+          <div class="stat"><span class="st"><svg class="icon"><use href="#i-help"/></svg>Disponibilidad sin comprobar</span><span class="ibtn"><svg class="icon"><use href="#i-refresh"/></svg></span></div>
+        </article>
+      </div>
+      <div class="navbar"><div class="dest"><span class="pill"><svg class="icon"><use href="#i-search"/></svg></span>Búsqueda</div><div class="dest"><span class="circle"><svg class="icon"><use href="#i-barcode"/></svg></span></div><div class="dest sel"><span class="pill"><svg class="icon"><use href="#i-fav"/></svg></span>Favoritos</div></div>
+    </div>
+    <div class="annot">Tarjeta 1: la portada está pendiente (esqueleto), el texto y la comprobación ya están. Sin conexión y sin la imagen en caché, el esqueleto pasa enseguida al relleno propio. Tarjeta 2: "Ya no está en el catálogo" (ya no hay icono de actualizar); la portada se muestra igual. Tarjeta 3: sin ejemplares; el texto de 20 dp deja la caja como elemento más alto (la tarjeta crece unos 20 dp).</div>
+  </div>
+
+  <!-- Loading screen -->
+  <div class="frame"><div class="label">A. Pantalla cargando (estado 2): tres tarjetas fantasma con hueco de portada</div>
+    <div class="phone">
+      <div class="status"><span>9:41</span><span>●●●</span></div>
+      <div class="top">Favoritos</div>
+      <div class="total"></div>
+      <div class="list">
+        <article class="card"><div class="row"><div class="cv load"><div class="sk fill"></div></div><div class="txt"><div class="sk bar" style="width:70%"></div><div class="sk bar" style="width:55%"></div><div class="sk bar" style="width:40%"></div></div></div><div class="sk bar" style="width:60%; margin-top:14px; margin-bottom:0"></div></article>
+        <article class="card"><div class="row"><div class="cv load"><div class="sk fill"></div></div><div class="txt"><div class="sk bar" style="width:62%"></div><div class="sk bar" style="width:55%"></div><div class="sk bar" style="width:40%"></div></div></div><div class="sk bar" style="width:60%; margin-top:14px; margin-bottom:0"></div></article>
+        <article class="card"><div class="row"><div class="cv load"><div class="sk fill"></div></div><div class="txt"><div class="sk bar" style="width:78%"></div><div class="sk bar" style="width:55%"></div><div class="sk bar" style="width:40%"></div></div></div><div class="sk bar" style="width:60%; margin-top:14px; margin-bottom:0"></div></article>
+      </div>
+      <div class="navbar"><div class="dest"><span class="pill"><svg class="icon"><use href="#i-search"/></svg></span>Búsqueda</div><div class="dest"><span class="circle"><svg class="icon"><use href="#i-barcode"/></svg></span></div><div class="dest sel"><span class="pill"><svg class="icon"><use href="#i-fav"/></svg></span>Favoritos</div></div>
+    </div>
+    <div class="annot">Cada tarjeta fantasma reserva la caja de 72 × 96 dp, con el mismo brillo. Dura un instante (los datos están en el dispositivo).</div>
+  </div>
+
+  <!-- Reorder -->
+  <div class="frame"><div class="label">A. Reordenar: la tarjeta levantada lleva su portada</div>
+    <div class="phone">
+      <div class="status"><span>9:41</span><span>●●●</span></div>
+      <div class="top">Favoritos</div>
+      <div class="total">3 favoritos</div>
+      <div class="list">
+        <article class="card">
+          <div class="row"><div class="cv"><div class="img g1" style="--ar:.75"><span>El faro de la ría</span><span class="wm">TODOS TUS LIBROS .COM</span></div></div>
+            <div class="txt"><div class="head"><h3>El faro de la ría</h3><span class="ibtn heart"><svg class="icon"><use href="#i-fav"/></svg></span></div>
+              <div class="ej"><div class="sig">Signatura: <b>N RUSH qui</b></div><div class="sala">Sala: <span>Sala préstamo</span></div></div></div></div>
+          <div class="stat"><span class="st"><svg class="icon"><use href="#i-help"/></svg>Disponibilidad sin comprobar</span><span class="ibtn"><svg class="icon"><use href="#i-refresh"/></svg></span></div>
+        </article>
+        <div class="gap" style="height:164px"></div>
+        <article class="card lift" style="margin-top:-90px; position:relative; z-index:2; margin-left:0">
+          <div class="row"><div class="cv"><div class="img g2" style="--ar:.667"><span>Crónica de un otoño</span><span class="wm">TODOS TUS LIBROS .COM</span></div></div>
+            <div class="txt"><div class="head"><h3>Crónica de un otoño en la costa atlántica</h3><span class="ibtn heart"><svg class="icon"><use href="#i-fav"/></svg></span></div>
+              <div class="ej"><div class="sig">Signatura: <b>CRO PAZ cro</b></div><div class="sala">Sala: <span>Sala préstamo</span></div></div></div></div>
+          <div class="stat"><span class="st ok"><svg class="icon"><use href="#i-check"/></svg>Disponible</span><span class="ibtn"><svg class="icon"><use href="#i-refresh"/></svg></span></div>
+        </article>
+      </div>
+      <div class="navbar"><div class="dest"><span class="pill"><svg class="icon"><use href="#i-search"/></svg></span>Búsqueda</div><div class="dest"><span class="circle"><svg class="icon"><use href="#i-barcode"/></svg></span></div><div class="dest sel"><span class="pill"><svg class="icon"><use href="#i-fav"/></svg></span>Favoritos</div></div>
+    </div>
+    <div class="annot">La portada es parte del cuerpo de la tarjeta: la pulsación larga sobre ella inicia el arrastre y viaja con la tarjeta (escala 103 %, fondo surfaceContainerHigh). El hueco discontinuo no lleva portada. Solo se atenúan los botones (corazón y actualizar). Las alturas del hueco y de la tarjeta levantada son aproximadas en este mockup.</div>
+  </div>
+</div>
+
+<h2>B (descartada si se elige A): portada de altura completa, estado a su derecha</h2>
+<div class="grid">
+  <div class="frame"><div class="label">B. Como la tarjeta de la lista: toda la tarjeta a la derecha de la portada</div>
+    <div class="phone">
+      <div class="status"><span>9:41</span><span>●●●</span></div>
+      <div class="top">Favoritos</div>
+      <div class="total">2 favoritos</div>
+      <div class="list">
+        <article class="card"><div class="row"><div class="cv"><div class="img g1" style="--ar:.75"><span>El faro de la ría</span><span class="wm">TODOS TUS LIBROS .COM</span></div></div>
+          <div class="txt"><div class="head"><h3>El faro de la ría</h3><span class="ibtn heart"><svg class="icon"><use href="#i-fav"/></svg></span></div>
+            <div class="ej"><div class="sig">Signatura: <b>N RUSH qui</b></div><div class="sala">Sala: <span>Sala préstamo</span></div></div>
+            <div class="stat" style="margin-right:-12px"><span class="st"><svg class="icon"><use href="#i-help"/></svg>Sin comprobar</span><span class="ibtn"><svg class="icon"><use href="#i-refresh"/></svg></span></div></div></div></article>
+        <article class="card"><div class="row"><div class="cv"><div class="img g2" style="--ar:.667"><span>Crónica de un otoño</span><span class="wm">TODOS TUS LIBROS .COM</span></div></div>
+          <div class="txt"><div class="head"><h3>Crónica de un otoño en la costa atlántica</h3><span class="ibtn heart"><svg class="icon"><use href="#i-fav"/></svg></span></div>
+            <div class="ej"><div class="sig">Signatura: <b>CRO PAZ cro</b></div><div class="sala">Sala: <span>Sala préstamo · 2 ejemplares</span></div></div>
+            <div class="stat" style="margin-right:-12px"><span class="st er"><svg class="icon"><use href="#i-err"/></svg>No se pudo comprobar: sin conexión</span><span class="ibtn err"><svg class="icon"><use href="#i-refresh"/></svg></span></div></div></div></article>
+      </div>
+      <div class="navbar"><div class="dest"><span class="pill"><svg class="icon"><use href="#i-search"/></svg></span>Búsqueda</div><div class="dest"><span class="circle"><svg class="icon"><use href="#i-barcode"/></svg></span></div><div class="dest sel"><span class="pill"><svg class="icon"><use href="#i-fav"/></svg></span>Favoritos</div></div>
+    </div>
+    <div class="annot">Los textos de comprobación se parten en 2-3 líneas (212 dp menos 48 dp del icono) y la altura de la tarjeta varía mucho entre estados (de unos 150 a unos 200 dp). El texto de "Disponibilidad sin comprobar" tendría que acortarse (cambia un texto aprobado).</div>
+  </div>
+
+  <div class="frame"><div class="label">C (descartada): miniatura de 56 × 75 dp, mismo esquema que A</div>
+    <div class="phone c">
+      <div class="status"><span>9:41</span><span>●●●</span></div>
+      <div class="top">Favoritos</div>
+      <div class="total">2 favoritos</div>
+      <div class="list">
+        <article class="card"><div class="row"><div class="cv"><div class="img g1" style="--ar:.75"><span>El faro</span><span class="wm"></span></div></div>
+          <div class="txt"><div class="head"><h3>El faro de la ría</h3><span class="ibtn heart"><svg class="icon"><use href="#i-fav"/></svg></span></div>
+            <div class="ej"><div class="sig">Signatura: <b>N RUSH qui</b></div><div class="sala">Sala: <span>Sala préstamo</span></div></div></div></div>
+          <div class="stat"><span class="st"><svg class="icon"><use href="#i-help"/></svg>Disponibilidad sin comprobar</span><span class="ibtn"><svg class="icon"><use href="#i-refresh"/></svg></span></div></article>
+        <article class="card"><div class="row"><div class="cv ph"><svg class="icon"><use href="#i-book"/></svg></div>
+          <div class="txt"><div class="head"><h3>Mapas del agua</h3><span class="ibtn heart"><svg class="icon"><use href="#i-fav"/></svg></span></div>
+            <div class="ej"><div class="sig">Signatura: <b>N BEN map</b></div><div class="sala">Sala: <span>Sala préstamo</span></div></div></div></div>
+          <div class="stat"><span class="st"><svg class="icon"><use href="#i-help"/></svg>Disponibilidad sin comprobar</span><span class="ibtn"><svg class="icon"><use href="#i-refresh"/></svg></span></div></article>
+      </div>
+      <div class="navbar"><div class="dest"><span class="pill"><svg class="icon"><use href="#i-search"/></svg></span>Búsqueda</div><div class="dest"><span class="circle"><svg class="icon"><use href="#i-barcode"/></svg></span></div><div class="dest sel"><span class="pill"><svg class="icon"><use href="#i-fav"/></svg></span>Favoritos</div></div>
+    </div>
+    <div class="annot">La altura de la tarjeta no cambia (la caja cabe en el bloque de texto). A cambio, es un tamaño nuevo, distinto del de la lista, la imagen se reconoce peor y la marca de agua es ilegible.</div>
+  </div>
+
+  <div class="frame"><div class="label">A con fuente al 200 % (aproximación)</div>
+    <div class="phone xl">
+      <div class="status"><span>9:41</span><span>●●●</span></div>
+      <div class="top">Favoritos</div>
+      <div class="total" style="font-size:28px">2 favoritos</div>
+      <div class="list">
+        <article class="card"><div class="row"><div class="cv"><div class="img g1" style="--ar:.75"><span>El faro de la ría</span><span class="wm">TODOS TUS LIBROS .COM</span></div></div>
+          <div class="txt"><div class="head"><h3>El faro de la ría</h3><span class="ibtn heart"><svg class="icon"><use href="#i-fav"/></svg></span></div>
+            <div class="ej"><div class="sig">Signatura: <b>N RUSH qui</b></div><div class="sala">Sala: <span>Sala préstamo</span></div></div></div></div>
+          <div class="stat"><span class="st"><svg class="icon"><use href="#i-help"/></svg>Disponibilidad sin comprobar</span><span class="ibtn"><svg class="icon"><use href="#i-refresh"/></svg></span></div></article>
+      </div>
+      <div class="navbar"><div class="dest"><span class="pill"><svg class="icon"><use href="#i-search"/></svg></span>Búsqueda</div><div class="dest"><span class="circle"><svg class="icon"><use href="#i-barcode"/></svg></span></div><div class="dest sel"><span class="pill"><svg class="icon"><use href="#i-fav"/></svg></span>Favoritos</div></div>
+    </div>
+    <div class="annot">La caja no escala con la fuente y queda arriba. Con A la columna de texto es de unos 164 dp (con el corazón), más estrecha que en la lista (212 dp); la línea de estado a todo el ancho no se estrecha. Se aprueba como en la lista y se mira en el móvil. Cálculo a mano.</div>
+  </div>
+</div>
+
+</body>
+</html>

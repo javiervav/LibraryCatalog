@@ -127,3 +127,10 @@ Detalle en [screens/portadas.md](screens/portadas.md). Efecto en los principios:
   abrir una ficha no repite una portada ya vista. Tocar la portada es tocar la fila; en la
   ficha no se amplía.
 - Sin cambios en la navegación ni en el tono; sin textos nuevos.
+- **Favoritos con portada (Approved 2026-12-22;** palabras del usuario, transmitidas por la
+  sesión principal: "Apruebo el diseño A."**):** la tarjeta de favorito lleva la misma portada
+  que la lista, a la izquierda; se muestra desde lo ya guardado o en caché, sin pedirla de nuevo
+  cuando es posible. Sin portada se ve el relleno propio. Qué ocurre sin conexión y sin la
+  imagen en caché (relleno propio, comportamiento recomendado, o portada guardada en el
+  dispositivo) **está pendiente de decisión**. Detalle en
+  [screens/favoritos-portadas.md](screens/favoritos-portadas.md).

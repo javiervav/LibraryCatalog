@@ -149,6 +149,20 @@ Registro de descartadas: más antiguo primero (el reciente queda abajo, fuera de
 muchos favoritos) y alfabético por título (exige ordenar con acentos y mayúsculas, y el
 libro recién añadido "desaparece" entre los demás).
 
+### Portada en la tarjeta (Approved, 2026-12-22)
+Origen: [favoritos-portadas.md](favoritos-portadas.md), alternativa A; palabras del usuario,
+transmitidas por la sesión principal: "Apruebo el diseño A." Las dos clases de tarjeta llevan la
+**caja de portada de la lista** (72 × 96 dp, 12 dp de separación, relleno propio, esqueleto y
+fundido de [portadas.md](portadas.md)) a la **izquierda** de la cabecera (título y corazón) y de
+los ejemplares. La **línea de disponibilidad** con el icono de actualizar (un bloque) o el
+**pie** (varios bloques) va debajo, a todo el ancho, bajo la portada. Alturas aproximadas (a
+mano): un bloque unos 164 dp (antes 154), varios bloques unos 166 dp. Tocar la portada abre la
+ficha; no tiene foco ni texto hablado; la tarjeta se lee igual. El esqueleto de la pantalla
+(estado 2) reserva la caja. Sin portada o sin clave: relleno propio al instante. **Pendiente de
+decisión:** qué se ve sin conexión y sin la imagen en caché (relleno propio, recomendado, o
+portada guardada en el dispositivo); mientras tanto rige el relleno propio. Las alternativas B y C
+quedan descartadas.
+
 ### Tarjeta de favorito
 Versión B3 (Approved, 2026-12-09). **Sin autor ni año**: se ven en la ficha. Altura
 aproximada con un ejemplar y título de una línea: unos 154 dp (cálculo a mano).
@@ -628,6 +642,9 @@ cambia. Consecuencia asumida: el gesto no se descubre solo.
   desplazamiento animado y sin escala; el háptico y el hueco se mantienen.
 
 ### 12.3 Convivencia con la tarjeta actual
+- **Portada (Approved 2026-12-22, "Apruebo el diseño A."):** la portada es parte del cuerpo de la
+  tarjeta; la pulsación larga sobre ella inicia el reordenado y viaja con la tarjeta levantada. El
+  hueco discontinuo no lleva portada. Tocarla (pulsación corta) abre la ficha.
 - **Tocar** (pulsación corta) sigue abriendo la ficha; el icono de actualizar y el corazón
   conservan su toque. La pulsación larga solo se reconoce fuera de los iconos de 48 dp (dos en la tarjeta de un
   solo bloque; solo el corazón en la de varios bloques; el pie no es un botón).
