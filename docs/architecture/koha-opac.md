@@ -990,6 +990,29 @@ WebFetch a `pictures.abebooks.com`, 12 a `static.cegal.es` y 2 `curl -sI` de la 
 - **Plan de salida:** si AbeBooks bloquea, cambia la ruta o pide retirarlas, se apaga
   `ABEBOOKS_COVERS_ENABLED` y se borra la caché de portadas; no se prueban otras rutas.
 
+### 6.12 GIF de CEGAL que `BitmapFactory` no decodifica (2026-12-22)
+
+Origen: *Los reinos silenciosos* (ISBN `9788410287433`, `biblionumber` 2181928) sale sin portada en
+la app. Mediciones de la sesión principal (emulador, `curl` y la caché del emulador); el architect
+no hizo peticiones. Propuesta en [ADR-053](adr/ADR-053-limpiar-gif-de-cegal-antes-de-decodificar.md)
+(**Accepted** el 2026-12-22). Leyenda: **[V]** verificado, **[I]** inferencia, **[NV]** no verificado.
+
+- **Respuesta** [V]: `https://static.cegal.es/imagenes/marcadas/9788410/978841028743.gif` → 200,
+  `image/gif`, 74.442 bytes, GIF89a de 266 × 405 px, un fotograma, sin entrelazado, trailer correcto.
+  No es el relleno. El interceptor la acepta.
+- **Fallo** [V]: Coil 3.6.3 → `IllegalStateException: BitmapFactory returned a null bitmap`
+  (`BitmapFactoryDecoder`). El visor de imágenes del emulador sí abre el fichero.
+- **Causa probable** [V en el experimento; mecanismo NV]: ~9 KB de extensiones de aplicación
+  (`0x21 0xFF`) antes de la imagen: ImageMagick (gamma), Photoshop 8BIM/IPTC y un perfil ICC de
+  Adobe. Quitarlas (74.442 → 65.896 bytes) hace que Coil lo decodifique y la portada se vea. Qué
+  extensión exacta rechaza el decodificador GIF de Android y en qué versiones no se ha investigado.
+- **Frecuencia** [NV]: otros GIF reales de CEGAL de la caché (52-67 KB) traen de 0 a 3
+  extensiones y se ven bien. No se sabe cuántas portadas de CEGAL tienen esta forma.
+- **Consecuencia** [I]: CEGAL puede servir GIF generados con herramientas distintas (con o sin
+  metadatos de Photoshop o ImageMagick). El tamaño "22-87 KB" de 6.9.6 sigue siendo correcto, pero
+  "Android decodifica GIF de serie" no basta para todos: un GIF válido con estos bloques puede
+  fallar con `BitmapFactory`.
+
 ## 7. Fragilidad identificada
 
 | Punto | Riesgo | Mitigación posible (a decidir en ADR) |

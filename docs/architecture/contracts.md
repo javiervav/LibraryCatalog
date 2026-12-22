@@ -1,6 +1,6 @@
 # Contratos de dominio y de datos
 
-Derived from: [ADR-001](adr/ADR-001-fuente-de-datos-catalogo.md), [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-005](adr/ADR-005-cliente-http-y-parseo-html.md), [ADR-007](adr/ADR-007-politica-de-red.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-009](adr/ADR-009-anotaciones-inyeccion-en-domain.md), [ADR-010](adr/ADR-010-data-como-libreria-android.md), [ADR-011](adr/ADR-011-modelo-de-errores.md), [ADR-014](adr/ADR-014-paginacion-de-resultados.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md), [ADR-022](adr/ADR-022-modelos-de-ui-propios.md), [ADR-023](adr/ADR-023-timeouts-por-defecto.md), [ADR-028](adr/ADR-028-paquete-raiz-de-app.md), [ADR-030](adr/ADR-030-busqueda-con-un-unico-resultado.md); [ADR-032](adr/ADR-032-busqueda-por-palabra-clave.md); [ADR-033](adr/ADR-033-datos-de-favoritos-y-peticiones.md), [ADR-034](adr/ADR-034-persistencia-local-room-3.md), [ADR-035](adr/ADR-035-fuente-unica-de-verdad-de-favoritos.md), [ADR-037](adr/ADR-037-orden-manual-de-favoritos.md); secciones 3c y 4c: [ADR-041](adr/ADR-041-almacenamiento-de-tarjetas-de-socio.md) y [ADR-043](adr/ADR-043-preparar-y-mostrar-la-imagen.md); sección 3d (vigente desde el diseño Approved del 2026-12-17): [ADR-046](adr/ADR-046-portadas-en-lista-y-ficha.md), [ADR-047](adr/ADR-047-libreria-de-imagenes-para-portadas.md), [ADR-048](adr/ADR-048-politica-de-red-de-las-portadas.md), [ADR-049](adr/ADR-049-artefacto-coil-en-app.md) y [ADR-050](adr/ADR-050-isbn-de-la-obra-para-la-portada.md) (los cinco Accepted; ADR-050 sustituye el origen del ISBN de ADR-048, punto 7); secciones 3d (clave, `Mapper` e interceptores) y 3d.1: [ADR-051](adr/ADR-051-portada-local-de-la-rede-por-biblionumber.md) (Accepted, 2026-12-17; sustituye en parte a ADR-046 y ADR-048), [ADR-052](adr/ADR-052-abebooks-como-respaldo-de-cegal.md) (Accepted, 2026-12-21; sección 3d.2)
+Derived from: [ADR-001](adr/ADR-001-fuente-de-datos-catalogo.md), [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-005](adr/ADR-005-cliente-http-y-parseo-html.md), [ADR-007](adr/ADR-007-politica-de-red.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-009](adr/ADR-009-anotaciones-inyeccion-en-domain.md), [ADR-010](adr/ADR-010-data-como-libreria-android.md), [ADR-011](adr/ADR-011-modelo-de-errores.md), [ADR-014](adr/ADR-014-paginacion-de-resultados.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md), [ADR-022](adr/ADR-022-modelos-de-ui-propios.md), [ADR-023](adr/ADR-023-timeouts-por-defecto.md), [ADR-028](adr/ADR-028-paquete-raiz-de-app.md), [ADR-030](adr/ADR-030-busqueda-con-un-unico-resultado.md); [ADR-032](adr/ADR-032-busqueda-por-palabra-clave.md); [ADR-033](adr/ADR-033-datos-de-favoritos-y-peticiones.md), [ADR-034](adr/ADR-034-persistencia-local-room-3.md), [ADR-035](adr/ADR-035-fuente-unica-de-verdad-de-favoritos.md), [ADR-037](adr/ADR-037-orden-manual-de-favoritos.md); secciones 3c y 4c: [ADR-041](adr/ADR-041-almacenamiento-de-tarjetas-de-socio.md) y [ADR-043](adr/ADR-043-preparar-y-mostrar-la-imagen.md); sección 3d (vigente desde el diseño Approved del 2026-12-17): [ADR-046](adr/ADR-046-portadas-en-lista-y-ficha.md), [ADR-047](adr/ADR-047-libreria-de-imagenes-para-portadas.md), [ADR-048](adr/ADR-048-politica-de-red-de-las-portadas.md), [ADR-049](adr/ADR-049-artefacto-coil-en-app.md) y [ADR-050](adr/ADR-050-isbn-de-la-obra-para-la-portada.md) (los cinco Accepted; ADR-050 sustituye el origen del ISBN de ADR-048, punto 7); secciones 3d (clave, `Mapper` e interceptores) y 3d.1: [ADR-051](adr/ADR-051-portada-local-de-la-rede-por-biblionumber.md) (Accepted, 2026-12-17; sustituye en parte a ADR-046 y ADR-048), [ADR-052](adr/ADR-052-abebooks-como-respaldo-de-cegal.md) (Accepted, 2026-12-21; sección 3d.2); sección 3d.3: [ADR-053](adr/ADR-053-limpiar-gif-de-cegal-antes-de-decodificar.md) (Accepted, 2026-12-22)
 
 > **Estado: Vigente.** Aprobado por el usuario el 2026-12-06; `BookId` cambiado a
 > `data class` con aprobación del usuario el 2026-12-07; nombres de modelos y
@@ -25,7 +25,9 @@ Derived from: [ADR-001](adr/ADR-001-fuente-de-datos-catalogo.md), [ADR-003](adr/
 > (`ui-models.md`, 7.8.1). ADR-051 (Accepted, 2026-12-17) añade la portada local de la Rede por
 > `biblionumber` (3d y 3d.1, vigentes); se implementa en los pasos C10 a C12 (`:domain` y
 > `:data`) y C13 (`:presentation`, listo tras C12: el usuario mantiene el diseño Approved,
-> 2026-12-17).
+> 2026-12-17). ADR-052 (Accepted, 2026-12-21): respaldo de AbeBooks (3d.2, vigente; paso C14).
+> ADR-053 (Accepted, 2026-12-22): GIF de CEGAL sin extensiones de aplicación (3d.3, vigente;
+> paso C15).
 
 El Kotlin de este documento es especificación, no código de producción. Los nombres de
 paquete son relativos a `com.javiervav.librarycatalog`.
@@ -1662,6 +1664,122 @@ internal class CoverResponseInterceptor(
 - **Test de `LocalCoverCacheInterceptor` (C14):** una respuesta de AbeBooks 200 `image/jpeg` con
   `cache-control: max-age=630720000,public` sale intacta.
 - **Tests de las funciones puras (C14):** la tabla de casos límite de arriba.
+
+### 3d.3 GIF de CEGAL sin extensiones de aplicación (ADR-053) — vigente (2026-12-22)
+
+> **Vigente.** [ADR-053](adr/ADR-053-limpiar-gif-de-cegal-antes-de-decodificar.md) Accepted el
+> 2026-12-22 con la opción A y los puntos de detalle recomendados (palabras del usuario,
+> transmitidas literalmente por la sesión principal: "Acepto ADR-053 con GIFs sintéticos"). Es el
+> contrato del paso C15 (`ui-models.md`, 7.8.3). Solo `:data`; ningún contrato público cambia.
+> Los tests usan **solo GIF sintéticos** construidos en el código del test: sin fichero real de
+> CEGAL en el repositorio y sin descargas.
+
+Motivo (ADR-053, hechos): un GIF real de CEGAL (`9788410287433`, 74.442 bytes) con ~9 KB de
+extensiones de aplicación no lo decodifica `BitmapFactory` (Coil 3.6.3, `BitmapFactoryDecoder`);
+sin ellas (65.896 bytes) sí.
+
+```kotlin
+// data.cover, its own file (e.g. GifApplicationExtensions.kt) — pure: no android.*, no okhttp3.*,
+// no coil3.*. Never throws.
+/**
+ * Returns [gif] without its Application Extension blocks (0x21 0xFF, block size 11, data
+ * sub-blocks, 0x00 terminator), keeping every other byte, in the same order and unchanged:
+ * header, logical screen descriptor, global colour table, Graphic Control (0xF9), Comment (0xFE)
+ * and Plain Text (0x01) extensions, image descriptors (0x2C) with their local colour tables and
+ * LZW data, the trailer (0x3B) and any byte after it.
+ *
+ * Returns the very same array instance ([gif] itself) when:
+ * - [gif] does not start with "GIF87a" or "GIF89a", or is shorter than 13 bytes;
+ * - it has no Application Extension;
+ * - its structure is unexpected: an unknown block introducer, a length or sub-block that runs past
+ *   the end of the array, or the end of the array reached before the trailer (truncated).
+ */
+internal fun stripGifApplicationExtensions(gif: ByteArray): ByteArray
+```
+
+**Recorrido** (especificación GIF89a, W3C; ADR-053, hecho 7):
+1. Cabecera (6) y descriptor de pantalla (7). Si el bit `0x80` del byte 10 está a 1, sigue la tabla
+   global de `3 × 2^((byte10 and 7) + 1)` bytes.
+2. Bloques hasta el trailer: `0x21` → etiqueta y subbloques hasta el terminador `0x00` (se omiten
+   si la etiqueta es `0xFF`; se copian si no); `0x2C` → descriptor de 10 bytes, tabla local si su
+   bit `0x80` está a 1 (`3 × 2^((flags and 7) + 1)`), un byte de tamaño mínimo de código LZW y
+   subbloques hasta `0x00`; `0x3B` → se copia desde ahí hasta el final y se termina; cualquier otro
+   byte → original.
+3. Cada lectura comprueba los límites del array antes de leer (un índice fuera de rango es
+   "estructura inesperada", nunca una excepción). Capturar excepciones genéricas como red de
+   seguridad no sustituye esas comprobaciones; si el developer añade una, es Minor siempre que
+   `./gradlew lint` y el análisis estático no den avisos.
+4. Salida ≤ entrada; la entrada ya está limitada a 1 MB por las reglas comunes (3d, paso 4). Un
+   solo array de salida, sin copias intermedias del fichero entero aparte de esa.
+
+**`CoverResponseInterceptor`: dónde se aplica** (amplía el paso 3.1 de 3d.2; el resto del algoritmo
+no cambia):
+- Solo a la respuesta de la **pata de CEGAL** ya **aceptada** como portada (200, `image/*`, ≤ 1 MB,
+  no es el relleno), justo antes de devolverla. Nunca a la respuesta de AbeBooks (paso 3.2 de 3d.2),
+  ni a la de la Rede, ni a "sin portada".
+- La función recibe el cuerpo completo. Como el cuerpo aceptado mide como mucho 1 MB, los bytes de
+  `peekBody(1 MB + 1)` que ya leen las reglas comunes **son** el cuerpo entero y pueden reutilizarse
+  (cómo se pasan de la comprobación a este paso es Minor del developer).
+- Si la función devuelve el **mismo** array (`===`): se devuelve la respuesta original intacta, sin
+  consumir su cuerpo.
+- Si devuelve otro array: se **cierra** la respuesta original y se devuelve
+  `response.newBuilder().body(stripped.toResponseBody(<MediaType del cuerpo original>))
+  .header("Content-Length", stripped.size.toString()).build()`. Se conservan el código, el mensaje,
+  la petición, `cacheResponse`/`networkResponse` y las demás cabeceras (`Content-Type`,
+  `Cache-Control`, `ETag`, `Last-Modified`…). `Content-Length` se **sustituye** (`header`, no
+  `addHeader`) por el tamaño nuevo, para no anunciar 74.442 bytes con un cuerpo de 65.896.
+- La URL **no** entra en `failed` (es una portada válida) y no se pide AbeBooks.
+
+**Caché (ADR-053, hecho 8):** la caché HTTP está por debajo de los interceptores de aplicación, así
+que guarda el GIF **original** de CEGAL con sus cabeceras (180 días); `LocalCoverCacheInterceptor`
+no cambia. La limpieza se repite en cada carga que llega al interceptor (red o caché en disco); la
+caché en memoria de Coil guarda el bitmap decodificado y no repite nada.
+
+**Casos límite** (sobre `stripGifApplicationExtensions`):
+
+| Entrada | Resultado |
+|---------|-----------|
+| GIF89a con tabla global, 4 extensiones de aplicación (identificadores `ImageMagick`, `MGK8BIM0000`, `MGKIPTC0000`, `ICCRGBG1012`, alguna con más de 255 bytes, es decir, varios subbloques), una de control gráfico, una imagen y trailer (la forma del GIF real) | Los mismos bytes sin las 4 extensiones; tamaño = original − suma exacta de las 4 |
+| GIF sin extensiones de aplicación (con control gráfico y comentario) | El mismo array (`===`) |
+| `GIF87a` sin extensiones | El mismo array |
+| Extensión de aplicación **después** de la imagen, antes del trailer | Se quita; el resto igual |
+| Bytes después del trailer | Se conservan tal cual |
+| Imagen con tabla local de colores y una extensión de aplicación delante | Se quita la extensión; la tabla local y los datos LZW, intactos |
+| Sin tabla global (bit `0x80` del byte 10 a 0) | Se recorre igual |
+| Varios fotogramas con `NETSCAPE2.0` (bucle) y control gráfico delante de cada uno | Se quita `NETSCAPE2.0`; los fotogramas y sus controles gráficos, intactos |
+| PNG, JPEG, `""`, `"GIF89"` (5 bytes), 12 bytes de cabecera | El mismo array |
+| Cortado dentro de una extensión de aplicación, dentro de los datos LZW o sin trailer | El mismo array |
+| Tabla global anunciada más larga que el array; subbloque cuya longitud pasa del final | El mismo array |
+| Byte de bloque desconocido (por ejemplo `0x00` donde se espera `0x21`, `0x2C` o `0x3B`) | El mismo array |
+
+- **Datos de prueba (ADR-053, punto 6, A, Accepted):** **solo** GIF sintéticos construidos por un
+  ayudante del test (cabecera, tablas, bloques y subbloques), con un GIF mínimo válido de 1 × 1 o
+  2 × 2 como base. Ningún fichero de terceros en el repositorio (tampoco el GIF real de CEGAL en
+  `data/src/test/resources/`) y ningún test descarga ni pide nada a la red.
+- **Comprobación opcional de validez:** si compila sin dependencias nuevas en los tests de `:data`,
+  el test puede decodificar la salida con `javax.imageio.ImageIO` (JDK) y comprobar el tamaño en
+  píxeles; si no compila, se omite (Minor). No sustituye a la prueba en el dispositivo: el fallo es
+  de `BitmapFactory` y no se reproduce en la JVM.
+
+**Tests de `CoverResponseInterceptor` (C15)**, como en C5, C12 y C14 (un `OkHttpClient` de test con
+el interceptor y, detrás, un interceptor de respuestas fijas que registra las URL; sin red), con la
+URL `cegalCoverUrl("9788410287433")`:
+1. CEGAL 200 `image/gif` con el GIF sintético con extensiones de aplicación (≥ 1.024 bytes, con
+   `Cache-Control`, `ETag` y `Content-Length` originales) → 200, cuerpo = la salida de la función,
+   `Content-Type` `image/gif`, `Content-Length` = tamaño nuevo (un único valor), `Cache-Control` y
+   `ETag` iguales; solo se pidió CEGAL; nada en fallidos.
+2. CEGAL 200 `image/gif` sin extensiones de aplicación → cuerpo y cabeceras idénticos a los
+   originales.
+3. CEGAL 200 `image/gif` cortado (estructura inesperada) → se devuelve intacto, como portada (no
+   "sin portada", no AbeBooks).
+4. CEGAL 200 `image/jpeg` con bytes de JPEG → intacto.
+5. CEGAL relleno → AbeBooks como en C14; una respuesta de AbeBooks 200 `image/gif` con extensiones
+   de aplicación se devuelve **intacta** (AbeBooks no se limpia).
+6. Rede 200 `image/gif` de ≥ 1.024 bytes con extensiones de aplicación → intacta.
+7. Los casos de C5, C12 y C14 siguen pasando sin cambios.
+
+No se prueba la caché de extremo a extremo (haría falta `MockWebServer`, fuera de ADR-012): se ve en
+la prueba del usuario (`ui-models.md`, 7.8.3, comprobación 21).
 
 ## 5. Casos límite
 

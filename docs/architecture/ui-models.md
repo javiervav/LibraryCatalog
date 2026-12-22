@@ -1,6 +1,6 @@
 # Modelos de UI: UIState, UIEvent, Mutation y UIModel por pantalla
 
-Derived from: [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-007](adr/ADR-007-politica-de-red.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-011](adr/ADR-011-modelo-de-errores.md), [ADR-012](adr/ADR-012-librerias-de-tests-unitarios.md), [ADR-014](adr/ADR-014-paginacion-de-resultados.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md), [ADR-021](adr/ADR-021-implementacion-por-pasos.md), [ADR-022](adr/ADR-022-modelos-de-ui-propios.md), [ADR-023](adr/ADR-023-timeouts-por-defecto.md), [ADR-024](adr/ADR-024-texto-de-busqueda-en-la-ui.md), [ADR-025](adr/ADR-025-estado-tras-cierre-del-proceso.md), [ADR-026](adr/ADR-026-revision-por-bloques.md), [ADR-030](adr/ADR-030-busqueda-con-un-unico-resultado.md) (solo sección 7), [ADR-032](adr/ADR-032-busqueda-por-palabra-clave.md) (solo sección 7.1, pasos 10 y 11); [ADR-033](adr/ADR-033-datos-de-favoritos-y-peticiones.md), [ADR-034](adr/ADR-034-persistencia-local-room-3.md) y [ADR-035](adr/ADR-035-fuente-unica-de-verdad-de-favoritos.md) (secciones 3, 5b, 5c y 7.3); [ADR-036](adr/ADR-036-navegacion-con-pestanas.md) (solo 7.3, paso F11); [ADR-037](adr/ADR-037-orden-manual-de-favoritos.md), [ADR-038](adr/ADR-038-arrastre-para-reordenar.md) y [ADR-039](adr/ADR-039-orden-provisional-en-la-pantalla.md) (solo las partes de reordenar de 5c.2 y 5c.6, la sección 5c.8 y la 7.4); [ADR-040](adr/ADR-040-comprobacion-solo-en-favoritos-de-un-bloque.md) (tarjeta de un bloque y de varios bloques en 5c.1 y 5c.4 a 5c.8, y la sección 7.5); [ADR-041](adr/ADR-041-almacenamiento-de-tarjetas-de-socio.md) a [ADR-045](adr/ADR-045-barra-inferior-propia.md) (secciones 5d, 5e y 7.7); [ADR-046](adr/ADR-046-portadas-en-lista-y-ficha.md), [ADR-047](adr/ADR-047-libreria-de-imagenes-para-portadas.md) y [ADR-048](adr/ADR-048-politica-de-red-de-las-portadas.md) y [ADR-049](adr/ADR-049-artefacto-coil-en-app.md), Accepted (secciones 5f y 7.8, vigentes desde el diseño Approved del 2026-12-17, [portadas.md](../design/screens/portadas.md)); [ADR-050](adr/ADR-050-isbn-de-la-obra-para-la-portada.md), Accepted (solo 7.8.1, paso C9); [ADR-051](adr/ADR-051-portada-local-de-la-rede-por-biblionumber.md), Accepted el 2026-12-17 (5f.5 y pasos C10 a C13 de 7.8.1; diseño Approved mantenido para las imágenes de la Rede, decisión del usuario del 2026-12-17), [ADR-052](adr/ADR-052-abebooks-como-respaldo-de-cegal.md), Accepted el 2026-12-21 (paso C14 de 7.8.2, solo `:data`)
+Derived from: [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-007](adr/ADR-007-politica-de-red.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-011](adr/ADR-011-modelo-de-errores.md), [ADR-012](adr/ADR-012-librerias-de-tests-unitarios.md), [ADR-014](adr/ADR-014-paginacion-de-resultados.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md), [ADR-021](adr/ADR-021-implementacion-por-pasos.md), [ADR-022](adr/ADR-022-modelos-de-ui-propios.md), [ADR-023](adr/ADR-023-timeouts-por-defecto.md), [ADR-024](adr/ADR-024-texto-de-busqueda-en-la-ui.md), [ADR-025](adr/ADR-025-estado-tras-cierre-del-proceso.md), [ADR-026](adr/ADR-026-revision-por-bloques.md), [ADR-030](adr/ADR-030-busqueda-con-un-unico-resultado.md) (solo sección 7), [ADR-032](adr/ADR-032-busqueda-por-palabra-clave.md) (solo sección 7.1, pasos 10 y 11); [ADR-033](adr/ADR-033-datos-de-favoritos-y-peticiones.md), [ADR-034](adr/ADR-034-persistencia-local-room-3.md) y [ADR-035](adr/ADR-035-fuente-unica-de-verdad-de-favoritos.md) (secciones 3, 5b, 5c y 7.3); [ADR-036](adr/ADR-036-navegacion-con-pestanas.md) (solo 7.3, paso F11); [ADR-037](adr/ADR-037-orden-manual-de-favoritos.md), [ADR-038](adr/ADR-038-arrastre-para-reordenar.md) y [ADR-039](adr/ADR-039-orden-provisional-en-la-pantalla.md) (solo las partes de reordenar de 5c.2 y 5c.6, la sección 5c.8 y la 7.4); [ADR-040](adr/ADR-040-comprobacion-solo-en-favoritos-de-un-bloque.md) (tarjeta de un bloque y de varios bloques en 5c.1 y 5c.4 a 5c.8, y la sección 7.5); [ADR-041](adr/ADR-041-almacenamiento-de-tarjetas-de-socio.md) a [ADR-045](adr/ADR-045-barra-inferior-propia.md) (secciones 5d, 5e y 7.7); [ADR-046](adr/ADR-046-portadas-en-lista-y-ficha.md), [ADR-047](adr/ADR-047-libreria-de-imagenes-para-portadas.md) y [ADR-048](adr/ADR-048-politica-de-red-de-las-portadas.md) y [ADR-049](adr/ADR-049-artefacto-coil-en-app.md), Accepted (secciones 5f y 7.8, vigentes desde el diseño Approved del 2026-12-17, [portadas.md](../design/screens/portadas.md)); [ADR-050](adr/ADR-050-isbn-de-la-obra-para-la-portada.md), Accepted (solo 7.8.1, paso C9); [ADR-051](adr/ADR-051-portada-local-de-la-rede-por-biblionumber.md), Accepted el 2026-12-17 (5f.5 y pasos C10 a C13 de 7.8.1; diseño Approved mantenido para las imágenes de la Rede, decisión del usuario del 2026-12-17), [ADR-052](adr/ADR-052-abebooks-como-respaldo-de-cegal.md), Accepted el 2026-12-21 (paso C14 de 7.8.2, solo `:data`); [ADR-053](adr/ADR-053-limpiar-gif-de-cegal-antes-de-decodificar.md), Accepted el 2026-12-22 (paso C15 de 7.8.3, solo `:data`)
 
 > **Estado: Vigente.** Aprobado por el usuario el 2026-12-07. Las decisiones están en la
 > sección 8 (Registro del debate).
@@ -2480,6 +2480,51 @@ Minor (CLAUDE.md).
 | 17 | C14 | Abrir la ficha de "Batman: Silencio" desde la lista | La misma portada de AbeBooks, sin esqueleto ni fundido (caché de memoria) |
 | 18 | C14 | Cerrar la app del todo, volver a abrirla y repetir la búsqueda | Las portadas de AbeBooks vuelven a salir, con un esqueleto como mucho breve (caché en disco: la de CEGAL sale de la caché de 180 días y la de AbeBooks de la suya) |
 
+### 7.8.3 Ampliación del bloque `feature/covers`: GIF de CEGAL sin extensiones de aplicación (C15 **LISTO**)
+
+**Estado (2026-12-22): C15 LISTO para el developer.** Depende de
+[ADR-053](adr/ADR-053-limpiar-gif-de-cegal-antes-de-decodificar.md), **Accepted** el 2026-12-22 con
+la opción A y los puntos de detalle recomendados (palabras del usuario, transmitidas literalmente
+por la sesión principal: "Acepto ADR-053 con GIFs sintéticos"). Contrato: `contracts.md`, 3d.3.
+Reglas: `conventions.md`, "Portadas" (filas marcadas "desde C15").
+
+- **Rama:** la misma, `feature/covers`. **Orden:** después de C14 (aprobado por el reviewer;
+  commit `7fce625`).
+- **Antes de empezar:** la copia de trabajo tiene cambios de diagnóstico sin commit de la sesión
+  principal (`println("COVERLOG ...")` en `CoverResponseInterceptor.kt` y `.logger(DebugLogger())`
+  en `CoverImageModule.kt`, vistos el 2026-12-22). Se descartan; C15 parte del último commit de la
+  rama. Nada del experimento
+  se copia sin pasar por el contrato y sus tests.
+- **Sin cambios en `:domain`, `:presentation` ni `:app`**, ni en `CoverImageModule`,
+  `CoverImageKeyMapper`, `LocalCoverCacheInterceptor`, ni en el diseño. Sin dependencias nuevas
+  (tampoco de test).
+- **Done** (CLAUDE.md): `./gradlew` compila, los tests unitarios pasan y `./gradlew lint` no da
+  errores ni avisos.
+- **Criterio de aceptación del bloque:** se suman las comprobaciones 19 a 21 de abajo.
+
+| Paso | Ámbito | Contenido | Tests |
+|------|--------|-----------|-------|
+| C15. GIF de CEGAL sin extensiones de aplicación (ADR-053) — **LISTO** (tras C14, aprobado) | Base común (`:data`) | En `data.cover`, en un fichero propio: `stripGifApplicationExtensions(gif: ByteArray): ByteArray`, pura (sin `android.*`, `okhttp3.*` ni `coil3.*`), que nunca lanza y devuelve el **mismo** array si no es GIF (`GIF87a`/`GIF89a`), no tiene extensiones `0x21 0xFF` o la estructura es inesperada o está cortada; si no, los mismos bytes sin esas extensiones (recorrido de 3d.3, con comprobación de límites en cada lectura). En `CoverResponseInterceptor`, solo para la respuesta de la pata de CEGAL ya aceptada: si la función devuelve el mismo array, la respuesta sale intacta; si no, se cierra la original y se devuelve `newBuilder()` con el cuerpo nuevo (mismo `MediaType`) y `Content-Length` sustituida por el tamaño nuevo, con el resto de cabeceras, código y petición iguales. AbeBooks, la Rede y "sin portada", sin cambios. La URL no entra en fallidos. La caché HTTP sigue guardando el original | Los de `contracts.md`, 3d.3: la tabla de casos límite de la función con GIF sintéticos construidos en el test (forma del GIF real con 4 extensiones de aplicación y varios subbloques; sin extensiones → mismo array; `GIF87a`; extensión tras la imagen; bytes tras el trailer; tabla local; sin tabla global; varios fotogramas con `NETSCAPE2.0`; no GIF; cortado; longitudes fuera del array; byte desconocido) y los 7 casos del interceptor (limpieza con `Content-Length` nuevo y cabeceras conservadas; sin extensiones → idéntica; cortado → intacto y aceptado; JPEG intacto; AbeBooks y Rede con extensiones, intactas; C5, C12 y C14 siguen pasando). **Solo GIF sintéticos** construidos en el código del test (ADR-053, punto 6): sin el GIF real de CEGAL ni ningún otro fichero de terceros en el repositorio, sin descargas y sin red |
+
+**Lo que el developer no decide (se detiene y lo anota):** quitar otros bloques (comentarios,
+control gráfico, perfiles en otras fuentes) o tocar los píxeles o los datos LZW; aplicarlo a
+AbeBooks, a la Rede o según el `Content-Type` en lugar de la firma; convertir un GIF raro en "sin
+portada" o pasar a AbeBooks por un fallo de decodificación (opción B de ADR-053, descartada por
+ahora); reescribir cabeceras de caché o guardar el GIF limpio en la caché; un decodificador propio
+de Coil o cambios fuera de `:data`; dependencias nuevas; guardar el GIF real de CEGAL (u otro fichero
+de terceros) en el repositorio o descargarlo en un test. Nombres de símbolos `internal` no fijados aquí, el nombre del
+fichero, cómo se pasan los bytes ya leídos de la comprobación a la limpieza, orden y formato son
+Minor (CLAUDE.md).
+
+**Comprobaciones manuales añadidas a la prueba del usuario** (con C15 hecho, en el dispositivo
+real del usuario; ADR-053, hecho 6: el fallo solo se reproduce con `BitmapFactory`):
+
+| # | Paso | Qué se hace | Qué se espera |
+|---|------|-------------|---------------|
+| 19 | C15 | Buscar `9788410287433` (*Los reinos silenciosos*) y abrir su ficha (`biblionumber` 2181928) | La fila y la ficha muestran la portada de CEGAL **con** marca de agua (no el relleno propio ni una imagen de AbeBooks); en la ficha, sin esqueleto ni fundido (caché de memoria). Si sigue el relleno, anotarlo para el architect con la versión de Android del dispositivo |
+| 20 | C15 | Buscar "batman caballero maldito" | Lo mismo que en las comprobaciones 15 y 16: las portadas de CEGAL (con marca) y las de AbeBooks se ven igual que antes de C15 |
+| 21 | C15 | Cerrar la app del todo, volver a abrirla y repetir la búsqueda de la comprobación 19 | La portada vuelve a salir (la caché en disco guarda el GIF original y la limpieza se repite al leerlo) |
+
 ## 8. Registro del debate
 
 - 2026-12-07: el architect redacta el borrador a partir de los diseños aprobados y de las
@@ -2777,6 +2822,13 @@ Minor (CLAUDE.md).
   transmitidas literalmente por la sesión principal): sección 7.8.2 nueva con el paso C14 (**LISTO**
   tras C13 aprobado; solo `:data`) y las comprobaciones 15 a 18. Sin cambios en 5f, `UIState`,
   `UIEvent`, `UIModel` ni en `CoverImage`.
+- 2026-12-22, ADR-053 Proposed (el usuario elige la opción 1, "Sí, pásaselo al architect con la
+  opción 1", palabras transmitidas literalmente por la sesión principal; falta confirmar el ADR):
+  sección 7.8.3 nueva con el paso C15 (**no listo**; solo `:data`) y las comprobaciones 19 a 21.
+  Sin cambios en 5f, `UIState`, `UIEvent`, `UIModel` ni en `CoverImage`.
+- 2026-12-22, ADR-053 Accepted ("Acepto ADR-053 con GIFs sintéticos", palabras del usuario
+  transmitidas literalmente por la sesión principal): C15 **LISTO** tras C14 (aprobado, `7fce625`);
+  los tests usan solo GIF sintéticos.
 
 ## Fuentes
 
