@@ -15,8 +15,12 @@ internal class RoomFavoritesLocalDataSource @Inject constructor(
 
     override suspend fun delete(biblionumber: String) = dao.delete(biblionumber)
 
-    override suspend fun replaceShelfMarksIfFavorite(biblionumber: String, shelfMarks: List<ShelfMarkEntity>) =
-        dao.replaceShelfMarksIfFavorite(biblionumber, shelfMarks)
+    override suspend fun refreshFromDetailIfFavorite(
+        biblionumber: String,
+        shelfMarks: List<ShelfMarkEntity>,
+        coverIsbn: String?,
+        localCoverId: String?,
+    ) = dao.refreshFromDetailIfFavorite(biblionumber, shelfMarks, coverIsbn, localCoverId)
 
     override suspend fun reorder(orderedIds: List<String>) = dao.reorder(orderedIds)
 }

@@ -14,7 +14,12 @@ internal interface FavoritesLocalDataSource {
     suspend fun delete(biblionumber: String)
 
     /** Replaces the shelf marks only if the favorite exists; otherwise does nothing. */
-    suspend fun replaceShelfMarksIfFavorite(biblionumber: String, shelfMarks: List<ShelfMarkEntity>)
+    suspend fun refreshFromDetailIfFavorite(
+        biblionumber: String,
+        shelfMarks: List<ShelfMarkEntity>,
+        coverIsbn: String?,
+        localCoverId: String?,
+    )
 
     /** Rewrites the position key in one transaction (ADR-037). See [mergeOrder]. */
     suspend fun reorder(orderedIds: List<String>)

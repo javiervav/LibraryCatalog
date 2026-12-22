@@ -1,6 +1,9 @@
 package com.javiervav.librarycatalog.data.repository
 
 import com.javiervav.librarycatalog.data.datasource.local.FakeFavoritesLocalDataSource
+import com.javiervav.librarycatalog.data.datasource.local.FavoriteEntity
+import com.javiervav.librarycatalog.data.datasource.local.FavoriteWithShelfMarks
+import com.javiervav.librarycatalog.data.datasource.local.ShelfMarkEntity
 import com.javiervav.librarycatalog.data.datasource.remote.CatalogRemoteDataSource
 import com.javiervav.librarycatalog.data.datasource.remote.NotFoundException
 import com.javiervav.librarycatalog.data.datasource.remote.SourceException
@@ -90,19 +93,25 @@ class DefaultCatalogRepositoryTest {
         assertFailsWith<CancellationException> { repository.searchBooks("a", 0) }
     }
 
-    private fun detailDto() = BookDetailDto(
+    private fun storedFavorite(id: String, coverIsbn: String? = null) = FavoriteWithShelfMarks(
+        favorite = FavoriteEntity(id, "T", null, addedOrder = 0, coverIsbn = coverIsbn, localCoverId = null),
+        authors = emptyList(),
+        shelfMarks = listOf(ShelfMarkEntity(id, 0, "OLD", "Sala")),
+    )
+
+    private fun detailDto(isbns: List<String> = listOf("1"), slot: Boolean = false) = BookDetailDto(
         biblionumber = "9",
         title = "Title",
         authors = listOf("Author"),
         rawDate = ", 2020",
         publisher = "Publisher",
-        isbns = listOf("1"),
+        isbns = isbns,
         summary = null,
         items = listOf(
             ItemDto("Town – Miguel González Garcés", "Sala", "N A", "InStock", "available", "Dispoñible", null),
             ItemDto("Other library", "Sala", "N B", "InStock", "available", "Dispoñible", null),
         ),
-        hasLocalCoverSlot = false,
+        hasLocalCoverSlot = slot,
     )
 
     @Test
@@ -168,9 +177,84 @@ class DefaultCatalogRepositoryTest {
         repository.getBookDetail(BookId("9"))
 
         assertEquals(1, remote.detailCalls.size)
-        assertEquals(listOf("9"), local.replaceCalls.map { it.first })
-        assertEquals(listOf("N A"), local.replaceCalls.single().second.map { it.callNumber })
+        assertEquals(listOf("9"), local.refreshCalls.map { it.biblionumber })
+        assertEquals(listOf("N A"), local.refreshCalls.single().shelfMarks.map { it.callNumber })
         assertEquals(0, local.stored.size)
+    }
+
+    @Test
+    fun `detail of a favorite without key writes shelf marks and key together`() = runTest {
+        val local = FakeFavoritesLocalDataSource()
+        local.insert(storedFavorite("9"))
+        val repository = DefaultCatalogRepository(
+            FakeRemote(detailBehavior = { detailDto(isbns = listOf("8484311511")) }) { page },
+            local,
+        )
+
+        repository.getBookDetail(BookId("9"))
+
+        val favorite = local.stored.single()
+        assertEquals("9788484311515", favorite.favorite.coverIsbn)
+        assertEquals(null, favorite.favorite.localCoverId)
+        assertEquals(listOf("N A"), favorite.shelfMarks.map { it.callNumber })
+    }
+
+    @Test
+    fun `detail of a favorite with local slot stores the local cover id`() = runTest {
+        val local = FakeFavoritesLocalDataSource()
+        local.insert(storedFavorite("9"))
+        val repository = DefaultCatalogRepository(
+            FakeRemote(detailBehavior = { detailDto(isbns = emptyList(), slot = true) }) { page },
+            local,
+        )
+
+        repository.getBookDetail(BookId("9"))
+
+        assertEquals(null, local.stored.single().favorite.coverIsbn)
+        assertEquals("9", local.stored.single().favorite.localCoverId)
+    }
+
+    @Test
+    fun `detail of a favorite can set the stored key back to null`() = runTest {
+        val local = FakeFavoritesLocalDataSource()
+        local.insert(storedFavorite("9", coverIsbn = "9788484311515"))
+        val repository = DefaultCatalogRepository(
+            FakeRemote(detailBehavior = { detailDto(isbns = emptyList()) }) { page },
+            local,
+        )
+
+        repository.getBookDetail(BookId("9"))
+
+        assertEquals(null, local.stored.single().favorite.coverIsbn)
+        assertEquals(null, local.stored.single().favorite.localCoverId)
+    }
+
+    @Test
+    fun `detail of a non favorite writes nothing`() = runTest {
+        val local = FakeFavoritesLocalDataSource()
+        local.insert(storedFavorite("5"))
+        val repository = DefaultCatalogRepository(
+            FakeRemote(detailBehavior = { detailDto(isbns = listOf("8484311511")) }) { page },
+            local,
+        )
+
+        repository.getBookDetail(BookId("9"))
+
+        assertEquals(listOf(storedFavorite("5")), local.stored)
+    }
+
+    @Test
+    fun `detail failure leaves the stored favorite untouched`() = runTest {
+        val local = FakeFavoritesLocalDataSource()
+        local.insert(storedFavorite("9", coverIsbn = "9788484311515"))
+        val repository = DefaultCatalogRepository(
+            FakeRemote(detailBehavior = { throw SourceException("bad") }) { page },
+            local,
+        )
+
+        repository.getBookDetail(BookId("9"))
+
+        assertEquals(listOf(storedFavorite("9", coverIsbn = "9788484311515")), local.stored)
     }
 
     @Test
@@ -183,7 +267,7 @@ class DefaultCatalogRepositoryTest {
 
         repository.getBookDetail(BookId("9"))
 
-        assertEquals(emptyList(), local.replaceCalls)
+        assertEquals(emptyList(), local.refreshCalls)
     }
 
     @Test
@@ -192,6 +276,6 @@ class DefaultCatalogRepositoryTest {
 
         DefaultCatalogRepository(FakeRemote { page }, local).searchBooks("a", 0)
 
-        assertEquals(emptyList(), local.replaceCalls)
+        assertEquals(emptyList(), local.refreshCalls)
     }
 }

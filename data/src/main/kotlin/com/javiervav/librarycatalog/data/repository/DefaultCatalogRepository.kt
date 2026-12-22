@@ -29,8 +29,14 @@ internal class DefaultCatalogRepository @Inject constructor(
     override suspend fun getBookDetail(id: BookId): Outcome<BookDetailModel, CatalogError> =
         outcomeOf {
             val detail = remote.getBookDetail(id.value).toModel()
-            // Refreshes the stored shelf marks if the book is a favorite; no extra request (ADR-033, ADR-035).
-            favoritesLocal.replaceShelfMarksIfFavorite(id.value, detail.copies.toShelfMarkEntities(id.value))
+            // Refreshes the stored shelf marks and cover key if the book is a favorite; no extra request
+            // (ADR-033, ADR-035, ADR-054).
+            favoritesLocal.refreshFromDetailIfFavorite(
+                biblionumber = id.value,
+                shelfMarks = detail.copies.toShelfMarkEntities(id.value),
+                coverIsbn = detail.coverIsbn,
+                localCoverId = detail.localCoverId,
+            )
             detail
         }
 }

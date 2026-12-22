@@ -122,6 +122,7 @@ class CoverRulesTest {
         assertEquals("9788484311515" to null, storedFavoriteCoverKey("9788484311515", "42", "42"))
         assertEquals(null to "42", storedFavoriteCoverKey(null, "42", "42"))
         assertEquals(null to "42", storedFavoriteCoverKey("9788484311516", "42", "42"))
+        assertEquals(null to null, storedFavoriteCoverKey("9788484311516", null, "42"))
     }
 
     @Test

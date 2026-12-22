@@ -93,7 +93,11 @@ class FavoriteConversionsTest {
 
     @Test
     fun `entity to model with empty relations and null year`() {
-        val model = FavoriteWithShelfMarks(FavoriteEntity("1", "T", null, 1, null, null), emptyList(), emptyList()).toModel()
+        val model = FavoriteWithShelfMarks(
+            favorite = FavoriteEntity("1", "T", null, 1, null, null),
+            authors = emptyList(),
+            shelfMarks = emptyList(),
+        ).toModel()
 
         assertNull(model.year)
         assertTrue(model.authors.isEmpty())

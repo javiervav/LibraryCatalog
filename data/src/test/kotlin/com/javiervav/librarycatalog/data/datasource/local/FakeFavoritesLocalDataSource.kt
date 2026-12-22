@@ -10,8 +10,15 @@ internal class FakeFavoritesLocalDataSource : FavoritesLocalDataSource {
 
     val stored: List<FavoriteWithShelfMarks> get() = state.value
 
-    /** Every call to [replaceShelfMarksIfFavorite], also those that changed nothing. */
-    val replaceCalls = mutableListOf<Pair<String, List<ShelfMarkEntity>>>()
+    /** Every call to [refreshFromDetailIfFavorite], also those that changed nothing. */
+    val refreshCalls = mutableListOf<RefreshCall>()
+
+    data class RefreshCall(
+        val biblionumber: String,
+        val shelfMarks: List<ShelfMarkEntity>,
+        val coverIsbn: String?,
+        val localCoverId: String?,
+    )
 
     override fun observeAll(): Flow<List<FavoriteWithShelfMarks>> = state
 
@@ -27,10 +34,22 @@ internal class FakeFavoritesLocalDataSource : FavoritesLocalDataSource {
         state.value = state.value.filterNot { it.favorite.biblionumber == biblionumber }
     }
 
-    override suspend fun replaceShelfMarksIfFavorite(biblionumber: String, shelfMarks: List<ShelfMarkEntity>) {
-        replaceCalls += biblionumber to shelfMarks
+    override suspend fun refreshFromDetailIfFavorite(
+        biblionumber: String,
+        shelfMarks: List<ShelfMarkEntity>,
+        coverIsbn: String?,
+        localCoverId: String?,
+    ) {
+        refreshCalls += RefreshCall(biblionumber, shelfMarks, coverIsbn, localCoverId)
         state.value = state.value.map {
-            if (it.favorite.biblionumber == biblionumber) it.copy(shelfMarks = shelfMarks) else it
+            if (it.favorite.biblionumber == biblionumber) {
+                it.copy(
+                    favorite = it.favorite.copy(coverIsbn = coverIsbn, localCoverId = localCoverId),
+                    shelfMarks = shelfMarks,
+                )
+            } else {
+                it
+            }
         }
     }
 
