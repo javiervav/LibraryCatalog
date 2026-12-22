@@ -36,7 +36,7 @@ tarjeta de varios bloques) pasa **debajo, a todo el ancho de la tarjeta**.
 |---|---|---|---|
 | Qué es | Caja de 72 × 96 dp a la izquierda de cabecera y ejemplares; estado/pie a todo el ancho debajo | Caja de 72 × 96 dp a la izquierda de **toda** la tarjeta (como en la lista), también del estado | Caja de 56 × 75 dp, esquema de A |
 | Ancho del título (360 dp, con corazón) | unos 164 dp; la línea de estado conserva el ancho completo (unos 296 dp) | unos 164 dp; el estado también a unos 212 dp, con el icono de actualizar de 48 dp, unos 164 dp de texto | unos 180 dp |
-| Altura de la tarjeta (cálculo a mano, 360 dp, fuente normal, título de una línea) | un bloque: unos 164 dp (hoy 154); varios bloques: unos 166 dp (sin cambio) | de unos 150 a unos 200 dp según el estado ("No se pudo comprobar: el catálogo no responde" en 3 líneas) | sin cambio |
+| Altura de la tarjeta (cálculo a mano, 360 dp, fuente normal, título de una línea) | un bloque: unos 176 dp (hoy 154; corregido el 2026-12-23, antes decía 164); varios bloques: unos 166 dp (sin cambio) | de unos 150 a unos 200 dp según el estado ("No se pudo comprobar: el catálogo no responde" en 3 líneas) | sin cambio |
 | Coherencia con la lista | Mismo tamaño y misma regla; la portada queda a la izquierda, arriba | Más parecida a la fila de la lista | Tamaño nuevo, distinto del de la lista |
 | Textos de comprobación | Sin cambios | Se partirían en 2-3 líneas; "Disponibilidad sin comprobar" habría que acortarlo (cambia un texto aprobado) | Sin cambios |
 | Reconocer la portada | Aceptable (igual que en la lista) | Aceptable | Peor; marca de agua ilegible |
@@ -44,10 +44,10 @@ tarjeta de varios bloques) pasa **debajo, a todo el ancho de la tarjeta**.
 **Recomendación: A.** Es el menor cambio sobre dos diseños aprobados: reutiliza la caja de la
 lista sin tamaños nuevos, no toca ningún texto aprobado, el estado de disponibilidad y su icono
 de actualizar conservan el ancho de hoy (importa con fuente grande) y las tarjetas quedan casi
-igual de altas (la de un bloque +10 dp; la de varios bloques igual). La caja de 96 dp queda
-alineada con el bloque de cabecera + ejemplares (unos 86 dp en un bloque; unos 108 dp en varios
-bloques); la caja es mayor que ese bloque solo en el caso de un bloque, así que la tarjeta crece
-unos 10 dp, y unos 20 dp en la tarjeta sin ejemplares.
+igual de altas (la de un bloque +22 dp, corregido el 2026-12-23: antes decía +10; la de varios
+bloques igual). La caja de 96 dp queda alineada con el bloque de cabecera + ejemplares (unos 86 dp
+en un bloque; unos 108 dp en varios bloques); la caja es mayor que ese bloque solo en el caso de
+un bloque, así que la tarjeta crece unos 22 dp, y unos 46 dp en la tarjeta sin ejemplares.
 B se parece más a la fila de la lista, pero la altura de la tarjeta depende del estado de la
 comprobación (la lista "baila" al comprobar) y se parte el texto de estado. C ahorra poco: el
 texto ya cabe y añade un tamaño que solo existe aquí.
@@ -77,16 +77,26 @@ la tarjeta (B) el texto quedaría en unos 164 dp y la tarjeta cambiaría de altu
 
 ### 3.2 Alturas aproximadas (cálculo a mano, no medidas)
 
-| Tarjeta | Hoy | Con A |
-|---|---|---|
-| Un bloque, un ejemplar, título de 1 línea | unos 154 dp | unos 164 dp |
-| Un bloque, título de 2 líneas | unos 176 dp | unos 176 dp (el texto ya supera la caja) |
-| Varios bloques | unos 166 dp | unos 166 dp |
-| Sin ejemplares (un bloque) | unos 130 dp | unos 164 dp (la caja de 96 dp fija el alto) |
+**Corrección del 2026-12-23.** Origen: la revisión de P3 (commit 8438b79) halló que las cifras de
+esta tabla no coincidían con el código. El código deja la portada a 16 dp del borde de la
+tarjeta (alineada con el título y con la lista) y su borde inferior queda en y = 112 dp; el diseño
+contaba con ~164 dp. Palabras del usuario, transmitidas literalmente por la sesión principal:
+"Ya lo he probado y funciona" y, ante la pregunta de si se ajustan las alturas del diseño, "Sí,
+ajusta las alturas y actualiza la PR". Cambian solo las cifras, no el comportamiento, los estados,
+los textos ni los colores. Las cifras nuevas son **cálculo a mano del reviewer y del designer a
+partir del código, no medidas** en un dispositivo.
 
-Resultado práctico: las tarjetas de un bloque y de varios bloques (las dos clases del híbrido)
-quedan casi a la misma altura, así que la lista es más regular que hoy. La altura no cambia
-cuando llega la imagen (la caja es fija) ni al comprobar la disponibilidad (el estado ya
+| Tarjeta | Hoy | Con A (corregido) |
+|---|---|---|
+| Un bloque, un ejemplar, título de 1 línea | unos 154 dp | unos 176 dp (antes decía 164) |
+| Un bloque, título de 2 líneas | unos 176 dp | unos 176 dp (el texto ya supera la caja o casi) |
+| Varios bloques | unos 166 dp | unos 166 dp (lo fija el texto, no la caja) |
+| Sin ejemplares (un bloque) | unos 130 dp | unos 176 dp (antes decía 164; la caja con su margen fija el alto) |
+
+Resultado práctico: la tarjeta de un bloque queda unos 10 dp más alta que la de varios bloques
+(176 frente a 166 dp), no "casi igual" como se dijo; la lista es algo menos regular de lo
+previsto, pero más que con la diferencia de hoy entre 140-154 y 166 dp. La **imagen** no cambia
+la altura al llegar (la caja es fija) ni tampoco al comprobar la disponibilidad (el estado ya
 tenía 48 dp). La diferencia entre fuente normal y grande se ve en el móvil.
 
 ### 3.3 Ancho del texto
@@ -114,8 +124,10 @@ dato** (decisión del architect; aquí solo el efecto visible).
 | 7 | "Reducir animaciones" | Sin brillo en el esqueleto y sin fundido, como en portadas.md 7.6 |
 
 - **Pantalla cargando (estado 2 de la pantalla):** las tres tarjetas fantasma incluyen un bloque
-  fantasma de la caja (72 × 96 dp) con el brillo existente. La altura no cambia al llegar los
-  datos.
+  fantasma de la caja (72 × 96 dp) con el brillo existente. La caja de portada reserva su sitio
+  y la imagen no hace saltar la tarjeta. Cada tarjeta fantasma mide unos 128 dp (96 + 32), más baja
+  que la real (unos 166-176 dp), como ya ocurría antes: al llegar los datos la tarjeta crece
+  (cálculo a mano, no medido). Corregido el 2026-12-23 (antes decía que la altura no cambiaba).
 - **Pantalla vacía y errores:** sin portada (no hay tarjetas).
 - **Ficha desde la tarjeta:** la portada ya vista aparece sin esqueleto (caché de memoria,
   portadas.md 4.4).
@@ -171,7 +183,7 @@ conservan sus textos (favoritos.md, sección 5).
 
 | Documento (Approved) | Cambio |
 |---|---|
-| screens/favoritos.md, sección 3 ("Tarjeta de favorito", "Tarjeta de varios bloques" y estados de la pantalla) | La tarjeta gana la caja de portada a la izquierda del bloque superior; la línea de estado y el pie van a todo el ancho; el esqueleto de la pantalla (estado 2) reserva la caja. Alturas: unos 164 dp (un bloque) y unos 166 dp (varios) |
+| screens/favoritos.md, sección 3 ("Tarjeta de favorito", "Tarjeta de varios bloques" y estados de la pantalla) | La tarjeta gana la caja de portada a la izquierda del bloque superior; la línea de estado y el pie van a todo el ancho; el esqueleto de la pantalla (estado 2) reserva la caja. Alturas: unos 176 dp (un bloque; corregido el 2026-12-23) y unos 166 dp (varios) |
 | screens/favoritos.md, sección 12 (reordenar) | Una frase: la portada viaja con la tarjeta; el hueco no lleva portada |
 | screens/portadas.md, sección 1 | La fila de "screens/favoritos.md: Ninguna; Favoritos sigue sin portadas (fuera de alcance, ADR-046)" queda sustituida por esta propuesta; la caja, el relleno y los estados no cambian |
 | visual-criteria.md, secciones 4 y 5 | Una línea: la caja de la lista también se usa en la tarjeta de favorito; la tarjeta de favorito con portada |
@@ -189,7 +201,7 @@ cuando el usuario apruebe esta propuesta.
 
 1. **Disposición de la tarjeta: A, B o C (sección 2).** Recomendación: **A** (caja de 72 × 96 dp
    junto a cabecera y ejemplares; estado y pie a todo el ancho). Consecuencia: la tarjeta de un
-   bloque crece unos 10 dp; la de varios bloques no cambia; ningún texto aprobado cambia. B:
+   bloque crece unos 22 dp (corregido el 2026-12-23; decía 10); la de varios bloques no cambia; ningún texto aprobado cambia. B:
    tarjeta más parecida a la fila de la lista pero de altura variable según el estado y textos
    partidos; C: tamaño nuevo.
 2. **(CERRADA el 2026-12-23: relleno propio; ADR-054, opción A.)** **Sin conexión y sin la imagen
@@ -222,7 +234,8 @@ cuando el usuario apruebe esta propuesta.
 
 - Las alturas de las tarjetas son cálculos a mano (360 dp, fuente normal), no medidas del
   dispositivo. El bloque superior de 86 dp se ha derivado de las alturas ya aprobadas (154 dp,
-  166 dp) y puede variar unos dp.
+  166 dp) y puede variar unos dp. Las cifras de 176 dp (corrección del 2026-12-23) salen del
+  código (portada a 16 dp del borde, borde inferior en y = 112 dp) y tampoco están medidas.
 - Si la portada de un favorito llega de la caché al abrir la pestaña sin esqueleto visible
   depende de cómo se obtenga (memoria o disco) y de qué guarde el favorito: lo decide el
   architect.

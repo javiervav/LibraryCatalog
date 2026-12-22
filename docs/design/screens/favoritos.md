@@ -156,7 +156,8 @@ transmitidas por la sesión principal: "Apruebo el diseño A." Las dos clases de
 fundido de [portadas.md](portadas.md)) a la **izquierda** de la cabecera (título y corazón) y de
 los ejemplares. La **línea de disponibilidad** con el icono de actualizar (un bloque) o el
 **pie** (varios bloques) va debajo, a todo el ancho, bajo la portada. Alturas aproximadas (a
-mano): un bloque unos 164 dp (antes 154), varios bloques unos 166 dp. Tocar la portada abre la
+mano, corregido el 2026-12-23 tras la revisión de P3; ver favoritos-portadas.md 3.2): un bloque
+unos 176 dp (antes 154), varios bloques unos 166 dp. El esqueleto mide unos 128 dp por tarjeta. Tocar la portada abre la
 ficha; no tiene foco ni texto hablado; la tarjeta se lee igual. El esqueleto de la pantalla
 (estado 2) reserva la caja. Sin portada o sin clave: relleno propio al instante. **Decidido
 (2026-12-23; ADR-054, opción A; palabras del usuario: "Acepto ADR-054 con la opción A" y "Acepto
