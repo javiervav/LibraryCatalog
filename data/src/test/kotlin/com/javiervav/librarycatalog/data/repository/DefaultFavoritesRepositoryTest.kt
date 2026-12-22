@@ -42,7 +42,11 @@ class DefaultFavoritesRepositoryTest {
 
     private val target = "Town – Miguel González Garcés"
 
-    private fun dto(items: List<ItemDto>) = BookDetailDto("9", "Title", listOf("Author"), ", 2020", null, emptyList(), null, items, false)
+    private fun dto(
+        items: List<ItemDto>,
+        isbns: List<String> = emptyList(),
+        slot: Boolean = false,
+    ) = BookDetailDto("9", "Title", listOf("Author"), ", 2020", null, isbns, null, items, slot)
 
     private fun item(library: String, call: String, available: Boolean) = ItemDto(
         homeLibrary = library,
@@ -86,6 +90,21 @@ class DefaultFavoritesRepositoryTest {
     }
 
     @Test
+    fun `add stores the cover key of the book`() = runTest {
+        repository.addFavorite(book.copy(coverIsbn = "9788484311515", localCoverId = null))
+        repository.addFavorite(book.copy(id = BookId("10"), coverIsbn = null, localCoverId = "10"))
+
+        val stored = local.stored.associate { it.favorite.biblionumber to it.favorite }
+        assertEquals("9788484311515", stored.getValue("9").coverIsbn)
+        assertEquals(null, stored.getValue("9").localCoverId)
+        assertEquals(null, stored.getValue("10").coverIsbn)
+        assertEquals("10", stored.getValue("10").localCoverId)
+        val observed = repository.observeFavorites().first().associateBy { it.id.value }
+        assertEquals("9788484311515", observed.getValue("9").coverIsbn)
+        assertEquals("10", observed.getValue("10").localCoverId)
+    }
+
+    @Test
     fun `add is idempotent`() = runTest {
         repository.addFavorite(book)
         repository.addFavorite(book.copy(title = "Other"))
@@ -124,6 +143,32 @@ class DefaultFavoritesRepositoryTest {
     }
 
     @Test
+    fun `check with success fills the cover key of an old favorite`() = runTest {
+        repository.addFavorite(book)
+        remote.detail = { dto(listOf(item(target, "N A", true)), isbns = listOf("8484311511")) }
+
+        repository.checkAvailability(BookId("9"))
+
+        val favorite = repository.observeFavorites().first().single()
+        assertEquals("9788484311515", favorite.coverIsbn)
+        assertEquals(null, favorite.localCoverId)
+    }
+
+    @Test
+    fun `check with success stores the local cover id and can reset the key to null`() = runTest {
+        repository.addFavorite(book.copy(coverIsbn = "9788484311515"))
+        remote.detail = { dto(listOf(item(target, "N A", true)), slot = true) }
+
+        repository.checkAvailability(BookId("9"))
+        assertEquals("9", repository.observeFavorites().first().single().localCoverId)
+        assertEquals(null, repository.observeFavorites().first().single().coverIsbn)
+
+        remote.detail = { dto(listOf(item(target, "N A", true))) }
+        repository.checkAvailability(BookId("9"))
+        assertEquals(null, repository.observeFavorites().first().single().localCoverId)
+    }
+
+    @Test
     fun `check with only unavailable copies returns false`() = runTest {
         repository.addFavorite(book)
         remote.detail = { dto(listOf(item(target, "N A", false), item("Other library", "N X", true))) }
@@ -146,12 +191,12 @@ class DefaultFavoritesRepositoryTest {
 
         assertEquals(Outcome.Success(true), repository.checkAvailability(BookId("9")))
         assertEquals(emptyList(), repository.observeFavorites().first())
-        assertEquals(1, local.replaceCalls.size)
+        assertEquals(1, local.refreshCalls.size)
     }
 
     @Test
     fun `check failures map to errors and keep the stored copy`() = runTest {
-        repository.addFavorite(book)
+        repository.addFavorite(book.copy(coverIsbn = "9788484311515"))
         val cases = listOf(
             IOException("down") to CatalogError.Network,
             SourceException("bad") to CatalogError.Source,
@@ -163,8 +208,9 @@ class DefaultFavoritesRepositoryTest {
             assertEquals(Outcome.Failure(error), repository.checkAvailability(BookId("9")))
         }
 
-        assertEquals(0, local.replaceCalls.size)
+        assertEquals(0, local.refreshCalls.size)
         assertEquals(2, repository.observeFavorites().first().single().shelfMarks.size)
+        assertEquals("9788484311515", repository.observeFavorites().first().single().coverIsbn)
     }
 
     @Test

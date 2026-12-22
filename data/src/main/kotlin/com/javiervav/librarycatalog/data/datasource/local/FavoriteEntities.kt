@@ -17,6 +17,8 @@ internal data class FavoriteEntity(
     val title: String,
     val year: String?,
     val addedOrder: Long,
+    val coverIsbn: String?, // ADR-054; NULL for rows migrated from version 1
+    val localCoverId: String?, // ADR-054; NULL for rows migrated from version 1
 )
 
 @Entity(

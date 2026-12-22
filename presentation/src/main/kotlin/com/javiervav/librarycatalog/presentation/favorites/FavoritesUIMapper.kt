@@ -13,6 +13,8 @@ internal fun FavoriteModel.toUIModel(check: AvailabilityCheckUIModel): FavoriteU
         id = id.value,
         title = title,
         copies = shelfMarks.toCopiesUIModel(check),
+        coverIsbn = coverIsbn,
+        localCoverId = localCoverId,
     )
 
 /**

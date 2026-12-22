@@ -54,12 +54,21 @@ internal abstract class FavoritesDao {
         insertShelfMarks(favorite.shelfMarks)
     }
 
-    /** Replaces the shelf marks in one transaction, only if the favorite exists. */
+    @Query("UPDATE favorites SET coverIsbn = :coverIsbn, localCoverId = :localCoverId WHERE biblionumber = :biblionumber")
+    abstract suspend fun updateCoverKey(biblionumber: String, coverIsbn: String?, localCoverId: String?)
+
+    /** Replaces the shelf marks and sets the cover key in one transaction, only if the favorite exists (ADR-054). */
     @Transaction
-    open suspend fun replaceShelfMarksIfFavorite(biblionumber: String, shelfMarks: List<ShelfMarkEntity>) {
+    open suspend fun refreshFromDetailIfFavorite(
+        biblionumber: String,
+        shelfMarks: List<ShelfMarkEntity>,
+        coverIsbn: String?,
+        localCoverId: String?,
+    ) {
         if (!isFavorite(biblionumber)) return
         deleteShelfMarks(biblionumber)
         insertShelfMarks(shelfMarks)
+        updateCoverKey(biblionumber, coverIsbn, localCoverId)
     }
 
     /** Rewrites the position key in one transaction; writes nothing if the order does not change. */

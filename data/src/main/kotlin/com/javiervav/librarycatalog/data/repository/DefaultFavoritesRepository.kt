@@ -43,10 +43,14 @@ internal class DefaultFavoritesRepository @Inject constructor(
     override suspend fun checkAvailability(id: BookId): Outcome<Boolean, CatalogError> =
         outcomeOf {
             val detail = remote.getBookDetail(id.value)
+            val model = detail.toModel()
             val targetItems = detail.items.filter { it.isFromTargetLibrary() }
-            local.replaceShelfMarksIfFavorite(
+            // Same cover key as the detail screen (ADR-050, ADR-051, ADR-054).
+            local.refreshFromDetailIfFavorite(
                 biblionumber = id.value,
-                shelfMarks = targetItems.map { it.toModel() }.toShelfMarkEntities(id.value),
+                shelfMarks = model.copies.toShelfMarkEntities(id.value),
+                coverIsbn = model.coverIsbn,
+                localCoverId = model.localCoverId,
             )
             targetItems.any { it.isAvailable() }
         }

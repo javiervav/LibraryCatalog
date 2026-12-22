@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularProgressIndicator
@@ -59,6 +60,9 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.javiervav.librarycatalog.presentation.R
+import com.javiervav.librarycatalog.presentation.common.CoverDefaults
+import com.javiervav.librarycatalog.presentation.common.CoverImage
+import com.javiervav.librarycatalog.presentation.common.CoverSize
 import com.javiervav.librarycatalog.presentation.common.ErrorUIModel
 import com.javiervav.librarycatalog.presentation.search.availableColor
 
@@ -190,41 +194,60 @@ internal fun FavoriteCard(
         )
         // Right padding is 4 dp: the 48 dp buttons keep their area and the icons sit 16 dp in.
         Column(modifier = Modifier.padding(start = 16.dp, top = 4.dp, end = 4.dp, bottom = 4.dp)) {
+            // Top block: cover box on the left (design A, 3.1), header and copies on the right.
             Row(verticalAlignment = Alignment.Top) {
-                Text(
-                    text = favorite.title,
-                    modifier = Modifier
-                        .weight(1f)
-                        .padding(vertical = 12.dp)
-                        .clearAndSetSemantics { },
-                    style = MaterialTheme.typography.titleMedium,
-                    color = MaterialTheme.colorScheme.onSurface,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis,
+                // The box is decorative and has no touch of its own: the body layer receives it.
+                CoverImage(
+                    coverIsbn = favorite.coverIsbn,
+                    localCoverId = favorite.localCoverId,
+                    size = CoverSize.LIST,
+                    modifier = Modifier.padding(top = 12.dp),
                 )
-                IconButton(
-                    onClick = onRemoveClick,
-                    modifier = Modifier
-                        .size(48.dp)
-                        .alpha(iconAlpha)
-                        .semantics { traversalIndex = 2f },
-                ) {
-                    Icon(
-                        imageVector = ImageVector.vectorResource(R.drawable.ic_favorite),
-                        contentDescription = stringResource(R.string.favorites_action_remove, favorite.title),
-                        tint = MaterialTheme.colorScheme.primary,
+                Spacer(Modifier.width(CoverDefaults.ListGap))
+                Column(modifier = Modifier.weight(1f)) {
+                    Row(verticalAlignment = Alignment.Top) {
+                        Text(
+                            text = favorite.title,
+                            modifier = Modifier
+                                .weight(1f)
+                                .padding(vertical = 12.dp)
+                                .clearAndSetSemantics { },
+                            style = MaterialTheme.typography.titleMedium,
+                            color = MaterialTheme.colorScheme.onSurface,
+                            maxLines = 2,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                        IconButton(
+                            onClick = onRemoveClick,
+                            modifier = Modifier
+                                .size(48.dp)
+                                .alpha(iconAlpha)
+                                .semantics { traversalIndex = 2f },
+                        ) {
+                            Icon(
+                                imageVector = ImageVector.vectorResource(R.drawable.ic_favorite),
+                                contentDescription = stringResource(R.string.favorites_action_remove, favorite.title),
+                                tint = MaterialTheme.colorScheme.primary,
+                            )
+                        }
+                    }
+                    ShelfMarks(
+                        groups = groups,
+                        modifier = Modifier
+                            .padding(end = 12.dp)
+                            .clearAndSetSemantics { },
                     )
+                    if (copies is FavoriteCopiesUIModel.MultipleBlocks) {
+                        MoreCopiesLine(
+                            moreCopies = copies.moreCopies,
+                            modifier = Modifier.padding(end = 12.dp),
+                        )
+                    }
                 }
             }
-            ShelfMarks(
-                groups = groups,
-                modifier = Modifier
-                    .padding(end = 12.dp)
-                    .clearAndSetSemantics { },
-            )
+            // Bottom row, full width of the card, under the cover.
             when (copies) {
-                is FavoriteCopiesUIModel.MultipleBlocks -> MoreCopiesAndFooter(
-                    moreCopies = copies.moreCopies,
+                is FavoriteCopiesUIModel.MultipleBlocks -> SeeAvailabilityFooter(
                     modifier = Modifier.padding(end = 12.dp, bottom = 12.dp),
                 )
                 is FavoriteCopiesUIModel.SingleBlock -> if (check == null || style == null) {
@@ -280,40 +303,43 @@ private fun copiesSpoken(groups: List<ShelfMarkGroupUIModel>): List<String> {
 }
 
 /**
- * Rest line and footer of a multiple-block card (design 14.3). Neither is a button: no click, no
- * focus, no semantics of their own (the body reads them). The footer arrow is not dimmed.
+ * Rest line of a multiple-block card (design 14.3). Not a button: no click, no focus, no semantics
+ * of their own (the body reads it).
  */
 @Composable
-private fun MoreCopiesAndFooter(moreCopies: Int, modifier: Modifier = Modifier) {
+private fun MoreCopiesLine(moreCopies: Int, modifier: Modifier = Modifier) {
+    Text(
+        text = pluralStringResource(R.plurals.favorites_more_copies, moreCopies, moreCopies),
+        modifier = modifier.padding(top = 2.dp).clearAndSetSemantics { },
+        fontSize = 14.sp,
+        lineHeight = 20.sp,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
+}
+
+/** Footer of a multiple-block card (design 14.3): no click, no focus; the arrow is not dimmed. */
+@Composable
+private fun SeeAvailabilityFooter(modifier: Modifier = Modifier) {
     val variant = MaterialTheme.colorScheme.onSurfaceVariant
-    Column(modifier = modifier.clearAndSetSemantics { }) {
+    Row(
+        modifier = modifier.fillMaxWidth().padding(top = 12.dp).clearAndSetSemantics { },
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(4.dp),
+    ) {
         Text(
-            text = pluralStringResource(R.plurals.favorites_more_copies, moreCopies, moreCopies),
-            modifier = Modifier.padding(top = 2.dp),
+            text = stringResource(R.string.favorites_see_availability_in_detail),
+            modifier = Modifier.weight(1f),
             fontSize = 14.sp,
             lineHeight = 20.sp,
+            fontWeight = FontWeight.Medium,
             color = variant,
         )
-        Row(
-            modifier = Modifier.fillMaxWidth().padding(top = 12.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(4.dp),
-        ) {
-            Text(
-                text = stringResource(R.string.favorites_see_availability_in_detail),
-                modifier = Modifier.weight(1f),
-                fontSize = 14.sp,
-                lineHeight = 20.sp,
-                fontWeight = FontWeight.Medium,
-                color = variant,
-            )
-            Icon(
-                imageVector = ImageVector.vectorResource(R.drawable.ic_chevron_right),
-                contentDescription = null,
-                modifier = Modifier.size(20.dp),
-                tint = variant,
-            )
-        }
+        Icon(
+            imageVector = ImageVector.vectorResource(R.drawable.ic_chevron_right),
+            contentDescription = null,
+            modifier = Modifier.size(20.dp),
+            tint = variant,
+        )
     }
 }
 

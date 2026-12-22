@@ -8,7 +8,15 @@ internal fun aSingleBlockCard(
     title: String = id,
     check: AvailabilityCheckUIModel = AvailabilityCheckUIModel.NotChecked,
     group: ShelfMarkGroupUIModel? = null,
-) = FavoriteUIModel(id = id, title = title, copies = FavoriteCopiesUIModel.SingleBlock(group, check))
+    coverIsbn: String? = null,
+    localCoverId: String? = null,
+) = FavoriteUIModel(
+    id = id,
+    title = title,
+    copies = FavoriteCopiesUIModel.SingleBlock(group, check),
+    coverIsbn = coverIsbn,
+    localCoverId = localCoverId,
+)
 
 /** The check of a single-block card; fails the test if the card has several blocks. */
 internal val FavoriteUIModel.check: AvailabilityCheckUIModel

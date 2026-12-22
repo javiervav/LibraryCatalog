@@ -64,7 +64,7 @@ class FavoriteConversionsTest {
     @Test
     fun `entity to model sorts authors and shelf marks by position`() {
         val stored = FavoriteWithShelfMarks(
-            favorite = FavoriteEntity("42", "Title", "2020", addedOrder = 3),
+            favorite = FavoriteEntity("42", "Title", "2020", addedOrder = 3, coverIsbn = null, localCoverId = null),
             authors = listOf(AuthorEntity("42", 1, "Second"), AuthorEntity("42", 0, "First")),
             shelfMarks = listOf(
                 ShelfMarkEntity("42", 2, "C", "L3"),
@@ -84,6 +84,8 @@ class FavoriteConversionsTest {
                     ShelfMarkModel(null, null),
                     ShelfMarkModel("C", "L3"),
                 ),
+                coverIsbn = null,
+                localCoverId = null,
             ),
             stored.toModel(),
         )
@@ -91,7 +93,11 @@ class FavoriteConversionsTest {
 
     @Test
     fun `entity to model with empty relations and null year`() {
-        val model = FavoriteWithShelfMarks(FavoriteEntity("1", "T", null, 1), emptyList(), emptyList()).toModel()
+        val model = FavoriteWithShelfMarks(
+            favorite = FavoriteEntity("1", "T", null, 1, null, null),
+            authors = emptyList(),
+            shelfMarks = emptyList(),
+        ).toModel()
 
         assertNull(model.year)
         assertTrue(model.authors.isEmpty())
@@ -112,8 +118,31 @@ class FavoriteConversionsTest {
             FavoriteModel(
                 BookId("9"), "T", listOf("X", "Y"), "1999",
                 listOf(ShelfMarkModel("N 1", "Sala A"), ShelfMarkModel("N 2", "Sala B")),
+                coverIsbn = null,
+                localCoverId = null,
             ),
             detail.toFavoriteWithShelfMarks().toModel(),
         )
+    }
+
+    @Test
+    fun `detail to entity copies the cover key`() {
+        val withIsbn = aBookDetailModel(id = BookId("5"), coverIsbn = "9788484311515", localCoverId = null)
+        val withLocal = aBookDetailModel(id = BookId("6"), coverIsbn = null, localCoverId = "6")
+
+        assertEquals("9788484311515", withIsbn.toFavoriteWithShelfMarks().favorite.coverIsbn)
+        assertNull(withIsbn.toFavoriteWithShelfMarks().favorite.localCoverId)
+        assertNull(withLocal.toFavoriteWithShelfMarks().favorite.coverIsbn)
+        assertEquals("6", withLocal.toFavoriteWithShelfMarks().favorite.localCoverId)
+    }
+
+    @Test
+    fun `entity to model reads the cover key through the stored rules`() {
+        fun model(isbn: String?, local: String?) =
+            FavoriteWithShelfMarks(FavoriteEntity("7", "T", null, 1, isbn, local), emptyList(), emptyList()).toModel()
+
+        assertEquals("9788484311515" to null, model("9788484311515", null).let { it.coverIsbn to it.localCoverId })
+        assertEquals(null to "7", model(null, "7").let { it.coverIsbn to it.localCoverId })
+        assertEquals(null to null, model("9788484311516", null).let { it.coverIsbn to it.localCoverId })
     }
 }

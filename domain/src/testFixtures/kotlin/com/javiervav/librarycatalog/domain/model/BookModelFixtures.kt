@@ -56,10 +56,14 @@ fun aFavoriteModel(
     shelfMarks: List<ShelfMarkModel> = listOf(
         ShelfMarkModel(callNumber = "N AUT tit", location = "Sala préstamo"),
     ),
+    coverIsbn: String? = null,
+    localCoverId: String? = null,
 ): FavoriteModel = FavoriteModel(
     id = id,
     title = title,
     authors = authors,
     year = year,
     shelfMarks = shelfMarks,
+    coverIsbn = coverIsbn,
+    localCoverId = localCoverId,
 )
