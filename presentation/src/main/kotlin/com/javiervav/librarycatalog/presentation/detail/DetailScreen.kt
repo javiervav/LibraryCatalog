@@ -1,5 +1,12 @@
 package com.javiervav.librarycatalog.presentation.detail
 
+import androidx.activity.compose.BackHandler
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -28,8 +35,10 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
@@ -42,7 +51,10 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.javiervav.librarycatalog.presentation.R
+import com.javiervav.librarycatalog.presentation.common.EnlargedCover
 import com.javiervav.librarycatalog.presentation.common.ErrorUIModel
+import com.javiervav.librarycatalog.presentation.common.enlargedCoverFadeMillis
+import com.javiervav.librarycatalog.presentation.common.rememberAnimationsEnabled
 import com.javiervav.librarycatalog.presentation.search.CenteredMessage
 import com.javiervav.librarycatalog.presentation.search.MaxContentWidth
 
@@ -81,38 +93,78 @@ internal fun DetailScreen(
     }
     val barTitle = (state.load as? DetailLoadUIState.Content)?.book?.title?.takeIf { titleVisibleInBar }
 
-    Scaffold(
-        modifier = modifier,
-        contentWindowInsets = WindowInsets.safeDrawing,
-    ) { innerPadding ->
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(innerPadding),
-            contentAlignment = Alignment.TopCenter,
-        ) {
-            Column(modifier = Modifier.widthIn(max = MaxContentWidth).fillMaxSize()) {
-                DetailTopBar(
-                    title = barTitle,
-                    onBack = onBack,
-                    favorite = state.isFavorite.takeIf { state.showHeart() },
-                    onHeartClick = { isFavorite -> onEvent(heartEvent(isFavorite)) },
-                )
-                when (val load = state.load) {
-                    DetailLoadUIState.Loading -> DetailSkeleton()
-                    is DetailLoadUIState.Content -> DetailContent(
-                        book = load.book,
-                        listState = listState,
+    // Enlarged cover layer (ui-models.md, 5g.3): element state of this screen, no ViewModel involved.
+    var coverEnlarged by rememberSaveable { mutableStateOf(false) }
+    val overlayShown = isCoverOverlayShown(coverEnlarged, state.load)
+    val isContent = state.load is DetailLoadUIState.Content
+    // After process death the detail comes back loading: the layer is not recovered.
+    LaunchedEffect(isContent) { if (!isContent) coverEnlarged = false }
+    val coverFocusRequester = remember { FocusRequester() }
+    // Closing returns the focus to the cover box that opened the layer.
+    var wasOverlayShown by remember { mutableStateOf(false) }
+    LaunchedEffect(overlayShown) {
+        if (wasOverlayShown && !overlayShown) {
+            // The box may not be composed any more; then the system decides where the focus goes.
+            runCatching { coverFocusRequester.requestFocus() }
+        }
+        wasOverlayShown = overlayShown
+    }
+    BackHandler(enabled = overlayShown) { coverEnlarged = false }
+    val fadeMillis = enlargedCoverFadeMillis(rememberAnimationsEnabled())
+
+    Box(modifier = modifier) {
+        Scaffold(
+            modifier = if (overlayShown) Modifier.clearAndSetSemantics { } else Modifier,
+            contentWindowInsets = WindowInsets.safeDrawing,
+        ) { innerPadding ->
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(innerPadding),
+                contentAlignment = Alignment.TopCenter,
+            ) {
+                Column(modifier = Modifier.widthIn(max = MaxContentWidth).fillMaxSize()) {
+                    DetailTopBar(
+                        title = barTitle,
+                        onBack = onBack,
+                        favorite = state.isFavorite.takeIf { state.showHeart() },
+                        onHeartClick = { isFavorite -> onEvent(heartEvent(isFavorite)) },
                     )
-                    DetailLoadUIState.NotFound -> DetailNotFound(
-                        showRemoveButton = state.showRemoveButton(),
-                        onRemoveClick = { onEvent(DetailUIEvent.RemoveFavorite) },
-                    )
-                    is DetailLoadUIState.Error -> DetailError(
-                        error = load.error,
-                        onRetryClick = { onEvent(DetailUIEvent.Retry) },
-                    )
+                    when (val load = state.load) {
+                        DetailLoadUIState.Loading -> DetailSkeleton()
+                        is DetailLoadUIState.Content -> DetailContent(
+                            book = load.book,
+                            listState = listState,
+                            onCoverEnlarge = { coverEnlarged = true },
+                            coverFocusRequester = coverFocusRequester,
+                        )
+                        DetailLoadUIState.NotFound -> DetailNotFound(
+                            showRemoveButton = state.showRemoveButton(),
+                            onRemoveClick = { onEvent(DetailUIEvent.RemoveFavorite) },
+                        )
+                        is DetailLoadUIState.Error -> DetailError(
+                            error = load.error,
+                            onRetryClick = { onEvent(DetailUIEvent.Retry) },
+                        )
+                    }
                 }
+            }
+        }
+        val book = (state.load as? DetailLoadUIState.Content)?.book
+        AnimatedVisibility(
+            visible = overlayShown,
+            enter = if (fadeMillis > 0) fadeIn(tween(fadeMillis)) else EnterTransition.None,
+            exit = if (fadeMillis > 0) fadeOut(tween(fadeMillis)) else ExitTransition.None,
+        ) {
+            // Kept while the exit fade runs, when the book may already be gone from the state.
+            val shownBook = remember { book }
+            shownBook?.let {
+                EnlargedCover(
+                    coverIsbn = it.coverIsbn,
+                    localCoverId = it.localCoverId,
+                    title = it.title,
+                    onClose = { coverEnlarged = false },
+                )
             }
         }
     }

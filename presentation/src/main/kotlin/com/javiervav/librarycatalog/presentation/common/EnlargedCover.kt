@@ -69,7 +69,8 @@ internal fun EnlargedCover(
     )
     val state by painter.state.collectAsState()
     var anythingPainted by remember { mutableStateOf(false) }
-    if (state.painter != null) anythingPainted = true
+    val hasPainter = state.painter != null
+    LaunchedEffect(hasPainter) { if (hasPainter) anythingPainted = true }
 
     val close by rememberUpdatedState(onClose)
     val failed = state is AsyncImagePainter.State.Error

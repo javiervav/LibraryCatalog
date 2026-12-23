@@ -32,4 +32,12 @@ class EnlargedCoverTest {
     fun `no fade without animations`() {
         assertEquals(0, enlargedCoverFadeMillis(animationsEnabled = false))
     }
+
+    @Test
+    fun `cover is enlargeable only with a callback and a painted image`() {
+        assertTrue(isCoverEnlargeable(hasOnEnlarge = true, imagePainted = true))
+        assertFalse(isCoverEnlargeable(hasOnEnlarge = true, imagePainted = false))
+        assertFalse(isCoverEnlargeable(hasOnEnlarge = false, imagePainted = true))
+        assertFalse(isCoverEnlargeable(hasOnEnlarge = false, imagePainted = false))
+    }
 }
