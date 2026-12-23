@@ -44,4 +44,13 @@ internal object CoverDefaults {
 
     /** Float tolerance for the font scale comparison above. */
     const val FONT_SCALE_EPSILON: Float = 0.01f
+
+    /** Cap of the enlarged image (4x the detail box; design portada-ampliada.md, section 3). */
+    val EnlargedMaxWidth: Dp = 360.dp
+    val EnlargedMaxHeight: Dp = 480.dp
+
+    /** Around the enlarged image, inside the safe drawing area. */
+    val EnlargedMargin: Dp = 16.dp
+
+    const val ENLARGED_FADE_MILLIS: Int = 200
 }
