@@ -1,7 +1,7 @@
 # Diseño
 
 Índice de documentos y pantallas. Estados posibles: Draft | Approved (y "Proposed" para una
-propuesta pendiente de decisión del usuario; ninguna lo está ahora). Una pantalla o
+propuesta pendiente de decisión del usuario; ahora no hay ninguna). Una pantalla o
 documento pasa a Approved solo cuando el usuario lo confirma de forma explícita.
 
 ## Documentos base
@@ -22,14 +22,16 @@ documento pasa a Approved solo cuando el usuario lo confirma de forma explícita
 | Icono de la app (lanzador) | **Approved** (2026-12-11), **opción 1, libro abierto** (páginas #FFFFFF y #D1E4FF sobre el azul #0061A4, tapa #9FCAFF); palabras del usuario: "escojo la opción 1". Las opciones 2, 3, 4 y 5 quedan descartadas, conservadas como registro. Criterios de implementación con coordenadas exactas en la sección 6 del documento | 2026-12-11 | [screens/icono-de-la-app.md](screens/icono-de-la-app.md) | [mockups/icono-app-opciones.html](mockups/icono-app-opciones.html) |
 | Portadas en la lista de resultados y en la ficha | **Approved** (2026-12-17); palabras del usuario: "Recomendadas las tres, apruebo el diseño". Decisiones: lista con la miniatura A de 72 × 96 dp (la B de 90 × 120 dp queda descartada, solo registro); ficha con la portada de 90 × 120 dp junto al título (no grande y centrada); hueco siempre presente con relleno propio aunque no haya ISBN (excepción al principio 7 de experience.md); sin atribución. Integrada en Búsqueda y resultados, Ficha, experience.md y visual-criteria.md (tabla de la sección 1 del documento). Origen: ADR-046, ADR-047 y ADR-048 (Accepted). A confirmar en la prueba del usuario: esquina de 4 dp frente a la marca de agua, altura real, fuente al 200 %, umbrales de 340 dp y 130 %, contrastes | 2026-12-17 | [screens/portadas.md](screens/portadas.md) | [mockups/portadas-lista.html](mockups/portadas-lista.html), [mockups/portadas-ficha.html](mockups/portadas-ficha.html) |
 | Portadas en Favoritos | **Approved** (2026-12-22), alternativa A; palabras del usuario, transmitidas por la sesión principal: "Apruebo el diseño A." B y C descartadas. Integrado en favoritos.md (3 y 12), portadas.md (1), visual-criteria.md y experience.md. **Decisión 2 CERRADA (2026-12-23):** sin conexión y sin la imagen en caché, relleno propio, sin error visible (ADR-054, opción A, Accepted; palabras del usuario, transmitidas por la sesión principal: "Acepto ADR-054 con la opción A" y "Acepto tus recomendaciones para las dos"). El favorito guarda solo la clave de portada; Favoritos pide las portadas visibles que no estén en caché con la misma regla y fuentes que la lista; la clave de los favoritos antiguos se rellena al abrir su ficha y al comprobar su disponibilidad. Diseño A: caja de 72 × 96 dp de la lista a la izquierda de cabecera y ejemplares; línea de comprobación y pie a todo el ancho; relleno propio sin conexión o sin clave de portada. Si se aprueba, cambia favoritos.md, portadas.md (sección 1), visual-criteria.md y experience.md (siguen Approved hasta entonces). Tres decisiones del usuario en la sección 9 | 2026-12-22 | [screens/favoritos-portadas.md](screens/favoritos-portadas.md) | [mockups/favoritos-portadas.html](mockups/favoritos-portadas.html) |
+| Portada ampliada en la ficha | **Approved** (2026-12-23); palabras del usuario, transmitidas literalmente por la sesión principal: "Apruebo el diseño con las tres recomendaciones". Petición original: "Quiero otra funcionalidad: En la pantalla de detalle, cuando se haga click sobre la imagen, se muestre en grande". Decisiones cerradas (opción A de cada una): sin indicador de pulsable; sin zoom con gestos; tamaño encajado en pantalla con 16 dp de margen y tope de 360 × 480 dp. Capa negra a pantalla completa con la X y las barras del sistema de la imagen ampliada de la tarjeta de socio, tocar en cualquier punto cierra. Integrada en portadas.md (4.3, 9, 11 y 12), ficha.md, experience.md y visual-criteria.md (6, 7 y 9), que siguen Approved. A confirmar en la prueba del usuario: nitidez a 3,6x (CEGAL) y a unos 7x (Rede), tamaño real, fundido de 200 ms (sección 13 del documento) | 2026-12-23 | [screens/portada-ampliada.md](screens/portada-ampliada.md) | [mockups/portada-ampliada.html](mockups/portada-ampliada.html) | 2026-12-23 | [screens/portada-ampliada.md](screens/portada-ampliada.md) | [mockups/portada-ampliada.html](mockups/portada-ampliada.html) |
 
 **Portadas (Approved, 2026-12-17).** Palabras del usuario: "Recomendadas las tres, apruebo el
 diseño". Los cuatro documentos afectados (experience.md, visual-criteria.md,
 screens/busqueda-y-resultados.md y screens/ficha.md) se reescribieron para describir el diseño
 final y siguen Approved; ya no llevan la nota "Propuesta pendiente". Decisiones Minor tomadas
 por el designer (relleno de libro abierto sin texto, caja con fondo y borde de 1 dp, esqueleto
-y fundido de 150 ms, sin distinguir "sin ISBN" de "falló", portada de la ficha no ampliable,
-portada decorativa para TalkBack, sin atribución, ficha apilada con ancho menor de 340 dp o
+y fundido de 150 ms, sin distinguir "sin ISBN" de "falló", portada de la ficha no ampliable
+(sustituido el 2026-12-23: ahora se amplía, ver portada-ampliada.md), portada decorativa para
+TalkBack (salvo el botón "Ampliar portada" de la ficha), sin atribución, ficha apilada con ancho menor de 340 dp o
 fuente de 130 % o más): sección 12 de screens/portadas.md. Con el diseño Approved, el developer
 puede recibir la tarea de ui-models.md, 7.8, cuando el architect lo indique.
 

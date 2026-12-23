@@ -5,6 +5,7 @@ import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -26,7 +27,11 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.unit.Dp
 import coil3.compose.AsyncImagePainter
@@ -42,8 +47,10 @@ internal enum class CoverSize { LIST, DETAIL }
 /**
  * Cover box (design portadas.md, sections 5 to 9): fixed size in dp, the image shown whole
  * (never cropped, nothing drawn over it), the app's own filler without a cover key or on any failure,
- * a skeleton while it loads. Decorative: no spoken text, out of the focus order, no click of its
- * own (the card that contains it receives the touch).
+ * a skeleton while it loads. Decorative by default: no spoken text, out of the focus order, no click
+ * of its own (the card that contains it receives the touch). Only with [onEnlarge] (the detail header)
+ * and a painted image (Coil `Success`) is the whole box a single button "Ampliar portada"
+ * (ui-models.md, 5g.1); skeleton, filler and error never respond nor take focus.
  */
 @Composable
 internal fun CoverImage(
@@ -51,6 +58,7 @@ internal fun CoverImage(
     localCoverId: String?,
     size: CoverSize,
     modifier: Modifier = Modifier,
+    onEnlarge: (() -> Unit)? = null,
 ) {
     val boxWidth: Dp
     val boxHeight: Dp
@@ -68,19 +76,20 @@ internal fun CoverImage(
         }
     }
     val shape = RoundedCornerShape(CoverDefaults.CornerRadius)
+    val key = coverImageKeyFor(coverIsbn, localCoverId)
     Box(
         modifier
             .size(boxWidth, boxHeight)
             .clip(shape)
-            .clearAndSetSemantics { },
+            // With a key, RemoteCover sets the semantics (button or decorative) once it knows the state.
+            .then(if (key == null) Modifier.clearAndSetSemantics { } else Modifier),
     ) {
-        val key = coverImageKeyFor(coverIsbn, localCoverId)
         // Design state 5: remembered on this instance; the key may arrive after the first composition.
         val startedWithoutKey = remember { key == null }
         if (key == null) {
             CoverPlaceholder(iconSize)
         } else {
-            RemoteCover(key, iconSize, shape, startedWithoutKey)
+            RemoteCover(key, iconSize, shape, startedWithoutKey, onEnlarge)
         }
     }
 }
@@ -91,6 +100,7 @@ private fun RemoteCover(
     iconSize: Dp,
     shape: RoundedCornerShape,
     startedWithoutKey: Boolean,
+    onEnlarge: (() -> Unit)?,
 ) {
     val painter = rememberAsyncImagePainter(
         model = key,
@@ -126,33 +136,51 @@ private fun RemoteCover(
     )
     val overlayAlpha = if (overlayVisible) 1f else if (fade) animatedAlpha else 0f
 
-    // The painter is always drawn (even while loading, when it paints nothing): Coil waits for
-    // the draw size before it starts the request.
-    if (state is AsyncImagePainter.State.Error) {
-        CoverPlaceholder(iconSize)
+    val enlargeable = isCoverEnlargeable(
+        hasOnEnlarge = onEnlarge != null,
+        imagePainted = state is AsyncImagePainter.State.Success,
+    )
+    val enlargeDescription = stringResource(R.string.detail_cover_enlarge_description)
+    val semanticsModifier = if (enlargeable && onEnlarge != null) {
+        Modifier
+            .clickable(role = Role.Button, onClick = onEnlarge)
+            .clearAndSetSemantics {
+                role = Role.Button
+                contentDescription = enlargeDescription
+            }
     } else {
-        Box(
-            Modifier
-                .fillMaxSize()
-                .background(MaterialTheme.colorScheme.surfaceContainerLowest)
-                .border(CoverDefaults.BorderWidth, MaterialTheme.colorScheme.outlineVariant, shape),
-        ) {
-            Image(
-                painter = painter,
-                contentDescription = null,
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(CoverDefaults.BorderWidth),
-                alignment = Alignment.Center,
-                contentScale = ContentScale.Fit,
-            )
-        }
+        Modifier.clearAndSetSemantics { }
     }
-    if (overlayAlpha > 0f) {
-        val overlayModifier = Modifier.graphicsLayer { alpha = overlayAlpha }
-        when (appearance) {
-            CoverLoadingAppearance.SKELETON -> CoverSkeleton(overlayModifier)
-            CoverLoadingAppearance.PLACEHOLDER -> Box(overlayModifier) { CoverPlaceholder(iconSize) }
+
+    Box(Modifier.fillMaxSize().then(semanticsModifier)) {
+        // The painter is always drawn (even while loading, when it paints nothing): Coil waits for
+        // the draw size before it starts the request.
+        if (state is AsyncImagePainter.State.Error) {
+            CoverPlaceholder(iconSize)
+        } else {
+            Box(
+                Modifier
+                    .fillMaxSize()
+                    .background(MaterialTheme.colorScheme.surfaceContainerLowest)
+                    .border(CoverDefaults.BorderWidth, MaterialTheme.colorScheme.outlineVariant, shape),
+            ) {
+                Image(
+                    painter = painter,
+                    contentDescription = null,
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(CoverDefaults.BorderWidth),
+                    alignment = Alignment.Center,
+                    contentScale = ContentScale.Fit,
+                )
+            }
+        }
+        if (overlayAlpha > 0f) {
+            val overlayModifier = Modifier.graphicsLayer { alpha = overlayAlpha }
+            when (appearance) {
+                CoverLoadingAppearance.SKELETON -> CoverSkeleton(overlayModifier)
+                CoverLoadingAppearance.PLACEHOLDER -> Box(overlayModifier) { CoverPlaceholder(iconSize) }
+            }
         }
     }
 }
@@ -183,6 +211,10 @@ private fun CoverPlaceholder(iconSize: Dp) {
         )
     }
 }
+
+/** Pure rule, unit-tested: a button only where asked and only with a painted image (Success). */
+internal fun isCoverEnlargeable(hasOnEnlarge: Boolean, imagePainted: Boolean): Boolean =
+    hasOnEnlarge && imagePainted
 
 /** Pure rule, unit-tested: ISBN first, then the local record, else null (app placeholder, no request). */
 internal fun coverImageKeyFor(coverIsbn: String?, localCoverId: String?): CoverImageKey? =

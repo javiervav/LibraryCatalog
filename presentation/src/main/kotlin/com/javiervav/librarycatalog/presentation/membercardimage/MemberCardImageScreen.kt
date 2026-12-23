@@ -1,8 +1,5 @@
 package com.javiervav.librarycatalog.presentation.membercardimage
 
-import android.app.Activity
-import android.content.Context
-import android.content.ContextWrapper
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.gestures.rememberTransformableState
@@ -16,7 +13,6 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -34,14 +30,13 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onSizeChanged
-import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.toSize
-import androidx.core.view.WindowCompat
 import com.javiervav.librarycatalog.presentation.R
+import com.javiervav.librarycatalog.presentation.common.LightSystemBarIcons
 import com.javiervav.librarycatalog.presentation.common.StoredImage
 import kotlin.math.max
 import kotlin.math.min
@@ -205,37 +200,4 @@ fun MemberCardImageScreen(
             )
         }
     }
-}
-
-/**
- * The background is black in both themes, so the system bar icons must be light while this screen
- * is shown. The previous appearance is restored when it leaves. The bars themselves stay visible
- * (no immersive mode).
- */
-@Composable
-private fun LightSystemBarIcons() {
-    val view = LocalView.current
-    if (view.isInEditMode) return
-    DisposableEffect(view) {
-        val window = view.context.findActivity()?.window
-        if (window == null) {
-            onDispose {}
-        } else {
-            val controller = WindowCompat.getInsetsController(window, view)
-            val lightStatus = controller.isAppearanceLightStatusBars
-            val lightNavigation = controller.isAppearanceLightNavigationBars
-            controller.isAppearanceLightStatusBars = false
-            controller.isAppearanceLightNavigationBars = false
-            onDispose {
-                controller.isAppearanceLightStatusBars = lightStatus
-                controller.isAppearanceLightNavigationBars = lightNavigation
-            }
-        }
-    }
-}
-
-private tailrec fun Context.findActivity(): Activity? = when (this) {
-    is Activity -> this
-    is ContextWrapper -> baseContext.findActivity()
-    else -> null
 }

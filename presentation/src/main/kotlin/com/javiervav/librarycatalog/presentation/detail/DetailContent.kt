@@ -37,6 +37,8 @@ import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.javiervav.librarycatalog.presentation.R
@@ -52,6 +54,8 @@ private const val SUMMARY_COLLAPSED_LINES = 6
 internal fun DetailContent(
     book: BookDetailUIModel,
     listState: LazyListState,
+    onCoverEnlarge: () -> Unit,
+    coverFocusRequester: FocusRequester,
     modifier: Modifier = Modifier,
 ) {
     LazyColumn(
@@ -60,7 +64,7 @@ internal fun DetailContent(
         contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 0.dp, bottom = 16.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        item(key = "header") { Header(book) }
+        item(key = "header") { Header(book, onCoverEnlarge, coverFocusRequester) }
         item(key = "copies-title") { SectionTitle(R.string.detail_section_copies) }
         if (book.showCopiesSummary) {
             item(key = "copies-summary") {
@@ -95,9 +99,17 @@ internal fun DetailContent(
 
 /** Cover, then title (heading, no line limit), all authors one per line, and year. */
 @Composable
-private fun Header(book: BookDetailUIModel) {
+private fun Header(book: BookDetailUIModel, onCoverEnlarge: () -> Unit, coverFocusRequester: FocusRequester) {
     DetailHeaderLayout(
-        cover = { CoverImage(coverIsbn = book.coverIsbn, localCoverId = book.localCoverId, size = CoverSize.DETAIL) },
+        cover = {
+            CoverImage(
+                coverIsbn = book.coverIsbn,
+                localCoverId = book.localCoverId,
+                size = CoverSize.DETAIL,
+                modifier = Modifier.focusRequester(coverFocusRequester),
+                onEnlarge = onCoverEnlarge,
+            )
+        },
         modifier = Modifier.padding(top = 8.dp),
     ) {
         Text(

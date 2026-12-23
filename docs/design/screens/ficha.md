@@ -32,8 +32,10 @@ del libro. La barra de navegación inferior **no se ve** en la ficha. El resto, 
    Sin portada (o sin ISBN) se muestra el relleno propio del mismo tamaño. Con ancho de menos
    de 340 dp o fuente del sistema de 130 % o más, la cabecera se apila: la portada, alineada
    a la izquierda, encima del texto, que ocupa todo el ancho (umbrales provisionales, a
-   confirmar en la prueba del usuario). La portada no se amplía: tocarla no hace nada.
-   Detalle en [portadas.md](portadas.md), sección 4.
+   confirmar en la prueba del usuario). Con una imagen pintada, tocar la portada la amplía en
+   una capa negra a pantalla completa (Approved 2026-12-23; sin indicador de pulsable ni zoom
+   con gestos); el esqueleto y el relleno no responden al toque. Detalle en
+   [portadas.md](portadas.md), sección 4, y [portada-ampliada.md](portada-ampliada.md).
 2. **Dónde encontrarlo:**
    - Resumen de ejemplares, solo si hay más de uno: "1 de 3 ejemplares disponibles".
    - Una tarjeta por ejemplar, en el orden del OPAC (ver más abajo).
@@ -105,6 +107,10 @@ favoritos.html.
 - **Sin texto seleccionable en la v1:** el usuario no necesita copiar ningún dato
   (open-questions.md, entrada 25). Si se retoma, la opción preferida es hacer seleccionables
   solo la signatura, el ISBN y el título, cada uno por separado.
+- **Ampliar la portada (2026-12-23):** tocar la portada, solo si hay una imagen pintada, abre
+  la capa ampliada; se cierra tocando en cualquier punto, con la X o con atrás, y vuelve a la
+  ficha. Si la imagen no se puede pintar, la capa se cierra sola, sin mensaje. Rotar con la
+  capa abierta la mantiene. Ver [portada-ampliada.md](portada-ampliada.md).
 - **Marcar o quitar favorito:** el corazón de la barra superior. Sin confirmación, sin
   snackbar; el icono refleja lo guardado y el lector de pantalla anuncia el cambio. Añadir
   guarda la copia de la ficha cargada sin hacer ninguna petición.
@@ -130,6 +136,7 @@ favoritos.html.
 | Etiquetas de datos | Editorial / ISBN |
 | Sección resumen | Resumen |
 | Ampliar / recortar | Leer más / Leer menos |
+| Portada con imagen (descripción, solo voz) | Ampliar portada |
 | Cargando (solo anuncio para lector de pantalla, no visible) | Cargando ficha… |
 | Sin conexión, título | Sin conexión |
 | Sin conexión, texto | No se pudo conectar con el catálogo. Comprobar la conexión e intentar de nuevo. |
@@ -152,8 +159,12 @@ favoritos.html.
   anuncia con prioridad alta. La forma (contorno / relleno) distingue los estados además del
   color.
 - La disponibilidad no depende solo del color: icono + texto.
-- **La portada es decorativa:** sin descripción y fuera del orden de foco; no se anuncia si
-  carga, falla o falta. El título sigue siendo el encabezado.
+- **Portada (2026-12-23):** con imagen pintada es un botón con descripción "Ampliar portada",
+  en el orden normal de lectura (antes del título). El esqueleto y el relleno son decorativos,
+  sin descripción y fuera del orden de foco; no se anuncia si carga, falla o falta. El título
+  sigue siendo el encabezado. La capa ampliada se anuncia como panel "Portada de «{título}»",
+  con el foco inicial en "Cerrar" (detalle en [portada-ampliada.md](portada-ampliada.md),
+  sección 9).
 - Los esqueletos se ocultan a TalkBack y en su lugar se anuncia el estado de carga. Con
   "reducir animaciones" activado, el esqueleto no brilla. Errores con prioridad alta.
 - Áreas táctiles de 48 dp como mínimo (atrás, "Leer más" y "Reintentar").

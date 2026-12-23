@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portada ampliada en la ficha — mockup (Approved)</title>
+<style>
+  /* Web approximation, not a native Material 3 specification. Colours are provisional.
+     APPROVED (2026-12-23). Covers are fake gradients; data is invented.
+     The blur filter only hints at the softness of an upscaled 270 px image. */
+  :root {
+    --surface: #FFFFFF; --on-surface: #1A1C1E; --on-variant: #42474E;
+    --card: #EBEFF5; --primary: #0061A4; --ok: #1B6D2F;
+    --lowest: #FFFFFF; --highest: #DDE2E9; --ovar: #C3C7CF;
+    --skel: #D6DCE6; --skel-hi: #E3E8EF;
+  }
+  .dark {
+    --surface: #111418; --on-surface: #E1E2E8; --on-variant: #C2C7CF;
+    --card: #1C2025; --primary: #9FCAFF; --ok: #7FDA8E;
+    --lowest: #0C0F13; --highest: #32353B; --ovar: #42474E;
+    --skel: #2C323A; --skel-hi: #383F48;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 24px; background: #CFD6D5; font-family: Roboto, "Segoe UI", system-ui, sans-serif; color: #161D1D; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  .note { font-size: 13px; color: #3F4948; max-width: 800px; margin: 0 0 8px; }
+  .grid { display: flex; flex-wrap: wrap; gap: 24px; margin-top: 16px; align-items: flex-start; }
+  .frame { width: 360px; }
+  .frame.land { width: 640px; }
+  .label { font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+  .annot { font-size: 12px; color: #3F4948; margin-top: 6px; }
+  .phone { position: relative; width: 360px; height: 640px; background: var(--surface); color: var(--on-surface); border-radius: 28px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 2px 10px rgba(0,0,0,.25); }
+  .land .phone { width: 640px; height: 360px; border-radius: 20px; }
+  .status { height: 24px; flex: none; display: flex; justify-content: space-between; padding: 6px 20px 0; font-size: 12px; color: var(--on-variant); }
+  .topbar { flex: none; height: 56px; display: flex; align-items: center; padding: 0 4px; gap: 4px; }
+  .topbar .sp { flex: 1; }
+  .icon { width: 24px; height: 24px; fill: currentColor; flex: none; }
+  .ibtn { width: 48px; height: 48px; border-radius: 24px; display: grid; place-items: center; color: var(--on-surface); flex: none; }
+  .ibtn.fav { color: var(--on-variant); }
+  .body { flex: 1; overflow: hidden; padding: 0 16px 16px; display: flex; flex-direction: column; gap: 8px; }
+  .head { display: flex; gap: 16px; align-items: flex-start; margin-top: 8px; }
+  .htxt { flex: 1; min-width: 0; }
+  .htxt h1 { font-size: 24px; line-height: 32px; font-weight: 400; margin: 0 0 4px; }
+  .htxt .authors { font-size: 16px; line-height: 24px; margin: 0; }
+  .htxt .year { font-size: 14px; color: var(--on-variant); margin: 2px 0 0; }
+  h2.sec { font-size: 16px; font-weight: 500; margin: 16px 0 0; }
+  .card { background: var(--card); border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+  .st { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 500; color: var(--ok); }
+  .st .icon { width: 20px; height: 20px; }
+  .fld .k { font-size: 12px; line-height: 16px; color: var(--on-variant); }
+  .fld .v { font-size: 22px; line-height: 28px; font-weight: 500; }
+  /* Cover box of the detail (same as portadas-ficha.html). */
+  .cv { position: relative; width: 90px; height: 120px; flex: none; border: 1px solid var(--ovar); border-radius: 4px; background: var(--lowest); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  .cv.ph { background: var(--highest); border-color: transparent; color: var(--on-variant); }
+  .cv.ph .icon { width: 40px; height: 40px; }
+  .cv.load { border-color: transparent; background: transparent; }
+  .cv.press::after { content: ""; position: absolute; inset: 0; background: rgba(0,0,0,.14); }
+  .dark .cv.press::after { background: rgba(255,255,255,.16); }
+  .img { position: relative; display: flex; align-items: center; justify-content: center; text-align: center; color: #fff; font-weight: 700; line-height: 1.1; padding: 6px; }
+  .g1 { background: linear-gradient(160deg, #1F4E79, #0B2239); }
+  .g2 { background: linear-gradient(160deg, #3F7D4E, #16301E); }
+  .g3 { background: linear-gradient(160deg, #8A5A2B, #3A2410); }
+  .wm { position: absolute; right: 0; bottom: 0; background: rgba(255,255,255,.88); color: #333; font-weight: 400; line-height: 1.2; padding: 1px 3px; white-space: nowrap; }
+  .sk { border-radius: 8px; background: linear-gradient(90deg, var(--skel) 25%, var(--skel-hi) 50%, var(--skel) 75%); background-size: 200% 100%; animation: shimmer 1.4s linear infinite; }
+  .sk.fill { width: 100%; height: 100%; border-radius: 4px; }
+  @keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+  @media (prefers-reduced-motion: reduce) { .sk { animation: none; background: var(--skel); } }
+  .bar { height: 16px; margin-bottom: 10px; }
+  /* Enlarged layer: opaque black in both themes, white X, system bars visible with light icons. */
+  .zoom { background: #000; color: #fff; }
+  .zoom .status { color: #fff; position: relative; z-index: 2; }
+  .zoom .x { position: absolute; top: 24px; left: 4px; width: 48px; height: 48px; display: grid; place-items: center; color: #fff; z-index: 2; }
+  .zoom .stage { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+  .zoom .navbar { position: absolute; left: 50%; bottom: 8px; width: 108px; height: 4px; margin-left: -54px; border-radius: 2px; background: #fff; opacity: .7; }
+  .zoom .img { padding: 12px; font-size: 22px; }
+  .zoom .wm { font-size: 9px; }
+  .soft { filter: blur(.5px); }
+  .softer { filter: blur(1.1px); }
+  .ghost { position: absolute; inset: 0; background: #000; opacity: .0; }
+  .tag { position: absolute; left: 8px; bottom: 16px; z-index: 3; font-size: 11px; background: rgba(255,255,255,.14); color: #fff; padding: 3px 6px; border-radius: 4px; }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></symbol>
+  <symbol id="i-fav-o" viewBox="0 0 24 24"><path d="M16.5 3c-1.74 0-3.41.81-4.5 2.09C10.91 3.81 9.24 3 7.5 3 4.42 3 2 5.42 2 8.5c0 3.78 3.4 6.86 8.55 11.54L12 21.35l1.45-1.32C18.6 15.36 22 12.28 22 8.5 22 5.42 19.58 3 16.5 3zm-4.4 15.55l-.1.1-.1-.1C7.14 14.24 4 11.39 4 8.5 4 6.5 5.5 5 7.5 5c1.54 0 3.04.99 3.57 2.36h1.87C13.46 5.99 14.96 5 16.5 5c2 0 3.5 1.5 3.5 3.5 0 2.89-3.14 5.74-7.9 10.05z"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M11.4 6.7C9.9 5.5 7.5 5 4 5.3v11.5c3.5-.3 5.9.2 7.4 1.4z"/><path d="M12.6 6.7c1.5-1.2 3.9-1.7 7.4-1.4v11.5c-3.5-.3-5.9.2-7.4 1.4z"/></symbol>
+</svg>
+
+<h1>Portada ampliada en la ficha — Approved (2026-12-23)</h1>
+<p class="note">Aprobado el 2026-12-23; palabras del usuario: "Apruebo el diseño con las tres recomendaciones". Aproximación web, no una especificación nativa de Material 3. Colores provisionales. Portadas simuladas con degradados y una marca de agua inventada; todos los datos son ficticios. La capa ampliada reutiliza el patrón de la imagen ampliada de la tarjeta de socio (fondo negro, X blanca, barras del sistema visibles) sin pellizco ni doble toque. El desenfoque ligero de las imágenes solo sugiere que una imagen de unos 270 px ampliada se ve blanda. Tamaños de la imagen en el mockup: 1 px = 1 dp.</p>
+
+<div class="grid">
+
+  <div class="frame"><div class="label">1. Ficha, claro: la portada se puede pulsar (sin indicador)</div>
+    <div class="phone">
+      <div class="status"><span>9:41</span><span>●●●</span></div>
+      <div class="topbar"><span class="ibtn"><svg class="icon"><use href="#i-back"/></svg></span><span class="sp"></span><span class="ibtn fav"><svg class="icon"><use href="#i-fav-o"/></svg></span></div>
+      <div class="body">
+        <div class="head"><div class="cv press"><div class="img g1" style="height:100%;aspect-ratio:.75;font-size:9px"><span>El faro de la ría</span><span class="wm" style="font-size:4.5px">TODOS TUS LIBROS .COM</span></div></div><div class="htxt"><h1>El faro de la ría</h1><p class="authors">Marta Vilar Ferreiro</p><p class="year">2018</p></div></div>
+        <h2 class="sec">Dónde encontrarlo</h2>
+        <article class="card"><span class="st"><svg class="icon"><use href="#i-check"/></svg>Disponible</span><div class="fld"><div class="k">Signatura</div><div class="v">N VIL far</div></div></article>
+      </div>
+    </div>
+    <div class="annot">La ficha no cambia de aspecto: ningún icono ni insignia sobre la portada (la esquina inferior derecha sigue libre para la marca de agua). Se ve solo la respuesta al toque: velo de pulsado sobre toda la caja, incluido el borde (aquí dibujado, es transitorio). Para TalkBack pasa a ser un botón "Ampliar portada".</div>
+  </div>
+
+  <div class="frame"><div class="label">2. Ampliada con una portada de CEGAL (3:4, marca de agua)</div>
+    <div class="phone zoom">
+      <div class="status"><span>9:41</span><span>●●●</span></div>
+      <span class="x" aria-label="Cerrar"><svg class="icon"><use href="#i-close"/></svg></span>
+      <div class="stage"><div class="img g1 soft" style="width:328px;height:437px"><span>El faro de la ría</span><span class="wm">TODOS TUS LIBROS .COM</span></div></div>
+      <div class="navbar"></div>
+    </div>
+    <div class="annot">Fondo negro opaco (igual en tema claro y oscuro), imagen entera encajada con 16 dp de margen lateral: unos 328 × 437 dp en un móvil de 360 dp. Sin borde ni esquina redondeada; la marca de agua se ve entera. X blanca de 48 dp arriba a la izquierda. Tocar en cualquier punto cierra.</div>
+  </div>
+
+  <div class="frame"><div class="label">3. Ampliada, dispositivo en oscuro, portada de AbeBooks (2:3, sin marca)</div>
+    <div class="phone zoom dark">
+      <div class="status"><span>9:41</span><span>●●●</span></div>
+      <span class="x" aria-label="Cerrar"><svg class="icon"><use href="#i-close"/></svg></span>
+      <div class="stage"><div class="img g2 soft" style="width:320px;height:480px"><span>Crónica de un otoño</span></div></div>
+      <div class="navbar"></div>
+    </div>
+    <div class="annot">Misma capa. El tope de tamaño (360 × 480 dp, 4 veces la caja de la ficha) limita una imagen alta a 480 dp de alto: 320 × 480 dp para 2:3. En el mockup el tema del dispositivo no cambia nada de la capa.</div>
+  </div>
+
+  <div class="frame"><div class="label">4. Ampliada con la portada local de la Rede (140 × 215 px)</div>
+    <div class="phone zoom">
+      <div class="status"><span>9:41</span><span>●●●</span></div>
+      <span class="x" aria-label="Cerrar"><svg class="icon"><use href="#i-close"/></svg></span>
+      <div class="stage"><div class="img g3 softer" style="width:312px;height:480px"><span>Mapas del agua</span></div></div>
+      <div class="navbar"></div>
+    </div>
+    <div class="annot">Proporción de 0,65: se ve entera sin las franjas laterales de la caja de la ficha (la caja solo existe en la ficha, no en la capa). Es la fuente más baja en resolución: ampliada se ve notablemente más blanda y sin marca de agua. Se acepta; es lo que el usuario ya aceptó para la Rede.</div>
+  </div>
+
+  <div class="frame"><div class="label">5. Ampliada mientras llega la versión grande (si hiciera falta)</div>
+    <div class="phone zoom">
+      <div class="status"><span>9:41</span><span>●●●</span></div>
+      <span class="x" aria-label="Cerrar"><svg class="icon"><use href="#i-close"/></svg></span>
+      <div class="stage"><div class="img g1 softer" style="width:328px;height:437px"><span>El faro de la ría</span><span class="wm">TODOS TUS LIBROS .COM</span></div></div>
+      <div class="navbar"></div>
+    </div>
+    <div class="annot">La imagen ya visible en la ficha se ve ampliada desde el primer fotograma; si hay una versión mejor se sustituye sin parpadeo ni esqueleto. Nunca un negro vacío con un indicador de carga. Si ni siquiera eso se puede pintar, la capa se cierra sola, sin mensaje (como la imagen ampliada de la tarjeta de socio).</div>
+  </div>
+
+  <div class="frame"><div class="label">6. Ficha sin portada, cargando o con fallo: no se puede pulsar</div>
+    <div class="phone">
+      <div class="status"><span>9:41</span><span>●●●</span></div>
+      <div class="topbar"><span class="ibtn"><svg class="icon"><use href="#i-back"/></svg></span><span class="sp"></span><span class="ibtn fav"><svg class="icon"><use href="#i-fav-o"/></svg></span></div>
+      <div class="body">
+        <div class="head"><div class="cv ph"><svg class="icon"><use href="#i-book"/></svg></div><div class="htxt"><h1>Mapas del agua</h1><p class="authors">Lucía Ben Rial</p></div></div>
+        <div class="head"><div class="cv load"><div class="sk fill"></div></div><div class="htxt"><div class="sk bar" style="width:80%;height:24px"></div><div class="sk bar" style="width:55%"></div></div></div>
+      </div>
+    </div>
+    <div class="annot">Arriba, relleno propio (sin ISBN, sin portada o fallo); abajo, esqueleto mientras llega la imagen. En ninguno hay respuesta al toque, ni velo, ni foco, ni texto hablado de botón: siguen siendo decorativos. Solo una imagen realmente pintada se puede ampliar.</div>
+  </div>
+
+  <div class="frame land"><div class="label">7. Ampliada en horizontal (sin diseño específico)</div>
+    <div class="phone zoom">
+      <div class="status"><span>9:41</span><span>●●●</span></div>
+      <span class="x" aria-label="Cerrar"><svg class="icon"><use href="#i-close"/></svg></span>
+      <div class="stage" style="padding-top:24px"><div class="img g1 soft" style="width:216px;height:288px;font-size:16px"><span>El faro de la ría</span><span class="wm" style="font-size:7px">TODOS TUS LIBROS .COM</span></div></div>
+    </div>
+    <div class="annot">La imagen se encaja por la altura libre (unos 288 dp con la barra de estado y 16 dp de margen). No se conserva el zoom porque no hay zoom: al rotar, la capa sigue abierta y la imagen se vuelve a encajar. Un toque fuera de la imagen cierra.</div>
+  </div>
+
+</div>
+
+</body>
+</html>
