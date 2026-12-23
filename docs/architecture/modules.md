@@ -1,6 +1,6 @@
 # Módulos y capas
 
-Derived from: [ADR-001](adr/ADR-001-fuente-de-datos-catalogo.md), [ADR-002](adr/ADR-002-versiones-base-toolchain.md), [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-005](adr/ADR-005-cliente-http-y-parseo-html.md), [ADR-006](adr/ADR-006-version-kotlin-agp.md), [ADR-007](adr/ADR-007-politica-de-red.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-009](adr/ADR-009-anotaciones-inyeccion-en-domain.md), [ADR-010](adr/ADR-010-data-como-libreria-android.md), [ADR-011](adr/ADR-011-modelo-de-errores.md), [ADR-012](adr/ADR-012-librerias-de-tests-unitarios.md), [ADR-013](adr/ADR-013-criterio-de-seleccion-de-dependencias.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md), [ADR-016](adr/ADR-016-politica-de-parches-de-version.md), [ADR-017](adr/ADR-017-flags-de-gradle-properties.md), [ADR-019](adr/ADR-019-build-de-release.md), [ADR-020](adr/ADR-020-formato-y-analisis-estatico.md), [ADR-021](adr/ADR-021-implementacion-por-pasos.md), [ADR-022](adr/ADR-022-modelos-de-ui-propios.md), [ADR-023](adr/ADR-023-timeouts-por-defecto.md), [ADR-026](adr/ADR-026-revision-por-bloques.md), [ADR-027](adr/ADR-027-compilesdk-37-1.md), [ADR-028](adr/ADR-028-paquete-raiz-de-app.md), [ADR-029](adr/ADR-029-memoria-del-daemon-de-gradle.md), [ADR-030](adr/ADR-030-busqueda-con-un-unico-resultado.md), [ADR-034](adr/ADR-034-persistencia-local-room-3.md), [ADR-035](adr/ADR-035-fuente-unica-de-verdad-de-favoritos.md); [ADR-036](adr/ADR-036-navegacion-con-pestanas.md); [ADR-037](adr/ADR-037-orden-manual-de-favoritos.md) a [ADR-039](adr/ADR-039-orden-provisional-en-la-pantalla.md) (solo la lista de bloques); [ADR-041](adr/ADR-041-almacenamiento-de-tarjetas-de-socio.md) a [ADR-045](adr/ADR-045-barra-inferior-propia.md) (tarjeta de socio); [ADR-046](adr/ADR-046-portadas-en-lista-y-ficha.md) a [ADR-050](adr/ADR-050-isbn-de-la-obra-para-la-portada.md), [ADR-051](adr/ADR-051-portada-local-de-la-rede-por-biblionumber.md), [ADR-052](adr/ADR-052-abebooks-como-respaldo-de-cegal.md) (sección "Portadas", Accepted; vigente desde el diseño Approved del 2026-12-17); [ADR-053](adr/ADR-053-limpiar-gif-de-cegal-antes-de-decodificar.md) y [ADR-054](adr/ADR-054-portadas-en-favoritos-clave-guardada.md) (portadas en Favoritos, Accepted el 2026-12-22). Paquetes y contratos: [contracts.md](contracts.md)
+Derived from: [ADR-001](adr/ADR-001-fuente-de-datos-catalogo.md), [ADR-002](adr/ADR-002-versiones-base-toolchain.md), [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-005](adr/ADR-005-cliente-http-y-parseo-html.md), [ADR-006](adr/ADR-006-version-kotlin-agp.md), [ADR-007](adr/ADR-007-politica-de-red.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-009](adr/ADR-009-anotaciones-inyeccion-en-domain.md), [ADR-010](adr/ADR-010-data-como-libreria-android.md), [ADR-011](adr/ADR-011-modelo-de-errores.md), [ADR-012](adr/ADR-012-librerias-de-tests-unitarios.md), [ADR-013](adr/ADR-013-criterio-de-seleccion-de-dependencias.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md), [ADR-016](adr/ADR-016-politica-de-parches-de-version.md), [ADR-017](adr/ADR-017-flags-de-gradle-properties.md), [ADR-019](adr/ADR-019-build-de-release.md), [ADR-020](adr/ADR-020-formato-y-analisis-estatico.md), [ADR-021](adr/ADR-021-implementacion-por-pasos.md), [ADR-022](adr/ADR-022-modelos-de-ui-propios.md), [ADR-023](adr/ADR-023-timeouts-por-defecto.md), [ADR-026](adr/ADR-026-revision-por-bloques.md), [ADR-027](adr/ADR-027-compilesdk-37-1.md), [ADR-028](adr/ADR-028-paquete-raiz-de-app.md), [ADR-029](adr/ADR-029-memoria-del-daemon-de-gradle.md), [ADR-030](adr/ADR-030-busqueda-con-un-unico-resultado.md), [ADR-034](adr/ADR-034-persistencia-local-room-3.md), [ADR-035](adr/ADR-035-fuente-unica-de-verdad-de-favoritos.md); [ADR-036](adr/ADR-036-navegacion-con-pestanas.md); [ADR-037](adr/ADR-037-orden-manual-de-favoritos.md) a [ADR-039](adr/ADR-039-orden-provisional-en-la-pantalla.md) (solo la lista de bloques); [ADR-041](adr/ADR-041-almacenamiento-de-tarjetas-de-socio.md) a [ADR-045](adr/ADR-045-barra-inferior-propia.md) (tarjeta de socio); [ADR-046](adr/ADR-046-portadas-en-lista-y-ficha.md) a [ADR-050](adr/ADR-050-isbn-de-la-obra-para-la-portada.md), [ADR-051](adr/ADR-051-portada-local-de-la-rede-por-biblionumber.md), [ADR-052](adr/ADR-052-abebooks-como-respaldo-de-cegal.md) (sección "Portadas", Accepted; vigente desde el diseño Approved del 2026-12-17); [ADR-053](adr/ADR-053-limpiar-gif-de-cegal-antes-de-decodificar.md) y [ADR-054](adr/ADR-054-portadas-en-favoritos-clave-guardada.md) (portadas en Favoritos, Accepted el 2026-12-22); [ADR-055](adr/ADR-055-portada-ampliada-en-la-ficha.md) (portada ampliada en la ficha, Accepted el 2026-12-23). Paquetes y contratos: [contracts.md](contracts.md)
 
 ## Módulos
 
@@ -307,6 +307,17 @@ graph LR
 > - **P3:** `:presentation`, tarjeta y esqueleto; tras P2 aprobado.
 >
 > Sin módulos, dependencias ni versiones nuevas; el cliente de imágenes no cambia.
+>
+> **2026-12-23.** [ADR-055](adr/ADR-055-portada-ampliada-en-la-ficha.md) **Accepted** ("Acepto
+> ADR-055 con las dos recomendaciones"): portada ampliada en la ficha, capa dentro de `DetailScreen`
+> con `BackHandler` y la imagen de la misma petición que la ficha, desde memoria. Solo cambia `:presentation`
+> (en `common/`: `EnlargedCover.kt` y `LightSystemBarIcons.kt`, movida desde `membercardimage/`;
+> constantes nuevas en `CoverDefaults.kt`; `onEnlarge` en `CoverImage`; en `detail/`, la capa y su
+> regla en `DetailScreen`). Sin módulos, paquetes, dependencias ni versiones nuevas; `:domain`,
+> `:data` y el cliente de imágenes no cambian. Bloque `feature/detail-cover-zoom`, pasos Z1 → Z2
+> (`ui-models.md`, 7.10): Z1 **LISTO**; Z2 tras Z1 aprobado. Contingencia: si falla la comprobación
+> 4 de 7.10 (atrás), un ADR nuevo con un destino de navegación propio (opción B del punto 1); tampoco
+> añadiría módulos ni dependencias.
 
 Sin módulos nuevos. Cambios:
 
@@ -509,6 +520,9 @@ graph TD
    fusiona hasta la prueba de cobertura del usuario (ADR-046, condición c). Ampliación en la
    misma rama (`ui-models.md`, 7.8.1): C9 hecho (ADR-050); C10 a C12 listos (ADR-051, Accepted
    el 2026-12-17); C13 listo tras C12 (diseño Approved mantenido por el usuario, 2026-12-17).
+   Portada ampliada en la ficha (rama `feature/detail-cover-zoom` desde `main`; pasos Z1 y Z2
+   de `ui-models.md`, 7.10): **Z1 listo**, Z2 tras Z1 aprobado (ADR-055 Accepted, 2026-12-23;
+   diseño aprobado).
 2. **Revisión automática de cada paso:** el reviewer revisa los commits del paso. Solo
    los bloqueos vuelven al developer, como máximo dos vueltas. Desviaciones menores y
    sugerencias se acumulan para el usuario.

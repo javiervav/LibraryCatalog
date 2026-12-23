@@ -1,6 +1,6 @@
 # Navegación
 
-Derived from: [ADR-002](adr/ADR-002-versiones-base-toolchain.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md), [ADR-022](adr/ADR-022-modelos-de-ui-propios.md), [ADR-025](adr/ADR-025-estado-tras-cierre-del-proceso.md); sección 6 además de [ADR-033](adr/ADR-033-datos-de-favoritos-y-peticiones.md), [ADR-035](adr/ADR-035-fuente-unica-de-verdad-de-favoritos.md) y [ADR-036](adr/ADR-036-navegacion-con-pestanas.md); sección 6b de [ADR-042](adr/ADR-042-selector-de-imagen.md), [ADR-044](adr/ADR-044-tercer-destino-tarjeta-de-socio.md) y [ADR-045](adr/ADR-045-barra-inferior-propia.md)
+Derived from: [ADR-002](adr/ADR-002-versiones-base-toolchain.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md), [ADR-022](adr/ADR-022-modelos-de-ui-propios.md), [ADR-025](adr/ADR-025-estado-tras-cierre-del-proceso.md); sección 6 además de [ADR-033](adr/ADR-033-datos-de-favoritos-y-peticiones.md), [ADR-035](adr/ADR-035-fuente-unica-de-verdad-de-favoritos.md) y [ADR-036](adr/ADR-036-navegacion-con-pestanas.md); sección 6b de [ADR-042](adr/ADR-042-selector-de-imagen.md), [ADR-044](adr/ADR-044-tercer-destino-tarjeta-de-socio.md) y [ADR-045](adr/ADR-045-barra-inferior-propia.md); nota de la sección 7 del 2026-12-23 de [ADR-055](adr/ADR-055-portada-ampliada-en-la-ficha.md) (Accepted el 2026-12-23, sin cambios de navegación)
 
 > **Estado: Vigente.** Aprobado por el usuario el 2026-12-07. La **sección 6b** (tercer
 > destino "Tarjeta de socio" y barra propia, ADR-044 y ADR-045, Accepted el 2026-12-11)
@@ -695,6 +695,16 @@ usuario en dispositivo (2026-12-11). La UI no tiene tests unitarios; las funcion
   ([portadas.md](../design/screens/portadas.md)): el diseño no propone transición compartida
   ni cambios de navegación; la entrada anterior sigue valiendo. Tocar la portada de la fila
   es tocar la tarjeta (mismo `onBookClick`); en la ficha la portada no responde al toque.
+- 2026-12-23: portada ampliada en la ficha ([ADR-055](adr/ADR-055-portada-ampliada-en-la-ficha.md),
+  **Accepted** el 2026-12-23: "Acepto ADR-055 con las dos recomendaciones"). **No cambia la
+  navegación**: la capa no es un destino ni una clave, sino un composable de `DetailScreen`
+  (`ui-models.md`, 5g.3). Atrás con la capa abierta la cierra (`BackHandler` habilitado dentro de la
+  ficha, que gana al de `NavDisplay` por "last composed wins"; a comprobar en el dispositivo) y un
+  segundo atrás quita la ficha como siempre. Sin atrás predictivo propio: con la capa abierta no se
+  ve la animación de `NavDisplay`. Las transiciones de la sección 4 y la 6.4 no cambian.
+  Contingencia (no vigente): si la comprobación 4 de `ui-models.md`, 7.10 falla en el dispositivo,
+  la salida es la opción B del punto 1 de ADR-055 (destino propio, como `MemberCardImage`), con un
+  ADR nuevo; solo entonces se añaden aquí la clave, la entrada y su atrás.
 
 ## Fuentes
 

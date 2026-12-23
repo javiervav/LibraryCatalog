@@ -1,6 +1,6 @@
 # Modelos de UI: UIState, UIEvent, Mutation y UIModel por pantalla
 
-Derived from: [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-007](adr/ADR-007-politica-de-red.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-011](adr/ADR-011-modelo-de-errores.md), [ADR-012](adr/ADR-012-librerias-de-tests-unitarios.md), [ADR-014](adr/ADR-014-paginacion-de-resultados.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md), [ADR-021](adr/ADR-021-implementacion-por-pasos.md), [ADR-022](adr/ADR-022-modelos-de-ui-propios.md), [ADR-023](adr/ADR-023-timeouts-por-defecto.md), [ADR-024](adr/ADR-024-texto-de-busqueda-en-la-ui.md), [ADR-025](adr/ADR-025-estado-tras-cierre-del-proceso.md), [ADR-026](adr/ADR-026-revision-por-bloques.md), [ADR-030](adr/ADR-030-busqueda-con-un-unico-resultado.md) (solo sección 7), [ADR-032](adr/ADR-032-busqueda-por-palabra-clave.md) (solo sección 7.1, pasos 10 y 11); [ADR-033](adr/ADR-033-datos-de-favoritos-y-peticiones.md), [ADR-034](adr/ADR-034-persistencia-local-room-3.md) y [ADR-035](adr/ADR-035-fuente-unica-de-verdad-de-favoritos.md) (secciones 3, 5b, 5c y 7.3); [ADR-036](adr/ADR-036-navegacion-con-pestanas.md) (solo 7.3, paso F11); [ADR-037](adr/ADR-037-orden-manual-de-favoritos.md), [ADR-038](adr/ADR-038-arrastre-para-reordenar.md) y [ADR-039](adr/ADR-039-orden-provisional-en-la-pantalla.md) (solo las partes de reordenar de 5c.2 y 5c.6, la sección 5c.8 y la 7.4); [ADR-040](adr/ADR-040-comprobacion-solo-en-favoritos-de-un-bloque.md) (tarjeta de un bloque y de varios bloques en 5c.1 y 5c.4 a 5c.8, y la sección 7.5); [ADR-041](adr/ADR-041-almacenamiento-de-tarjetas-de-socio.md) a [ADR-045](adr/ADR-045-barra-inferior-propia.md) (secciones 5d, 5e y 7.7); [ADR-046](adr/ADR-046-portadas-en-lista-y-ficha.md), [ADR-047](adr/ADR-047-libreria-de-imagenes-para-portadas.md) y [ADR-048](adr/ADR-048-politica-de-red-de-las-portadas.md) y [ADR-049](adr/ADR-049-artefacto-coil-en-app.md), Accepted (secciones 5f y 7.8, vigentes desde el diseño Approved del 2026-12-17, [portadas.md](../design/screens/portadas.md)); [ADR-050](adr/ADR-050-isbn-de-la-obra-para-la-portada.md), Accepted (solo 7.8.1, paso C9); [ADR-051](adr/ADR-051-portada-local-de-la-rede-por-biblionumber.md), Accepted el 2026-12-17 (5f.5 y pasos C10 a C13 de 7.8.1; diseño Approved mantenido para las imágenes de la Rede, decisión del usuario del 2026-12-17), [ADR-052](adr/ADR-052-abebooks-como-respaldo-de-cegal.md), Accepted el 2026-12-21 (paso C14 de 7.8.2, solo `:data`); [ADR-053](adr/ADR-053-limpiar-gif-de-cegal-antes-de-decodificar.md), Accepted el 2026-12-22 (paso C15 de 7.8.3, solo `:data`); [ADR-054](adr/ADR-054-portadas-en-favoritos-clave-guardada.md), **Accepted** el 2026-12-22 con la opción A, puntos 3 y 5 incluidos (5c.10 y 7.9, pasos P1 a P3 **LISTOS**)
+Derived from: [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-007](adr/ADR-007-politica-de-red.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-011](adr/ADR-011-modelo-de-errores.md), [ADR-012](adr/ADR-012-librerias-de-tests-unitarios.md), [ADR-014](adr/ADR-014-paginacion-de-resultados.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md), [ADR-021](adr/ADR-021-implementacion-por-pasos.md), [ADR-022](adr/ADR-022-modelos-de-ui-propios.md), [ADR-023](adr/ADR-023-timeouts-por-defecto.md), [ADR-024](adr/ADR-024-texto-de-busqueda-en-la-ui.md), [ADR-025](adr/ADR-025-estado-tras-cierre-del-proceso.md), [ADR-026](adr/ADR-026-revision-por-bloques.md), [ADR-030](adr/ADR-030-busqueda-con-un-unico-resultado.md) (solo sección 7), [ADR-032](adr/ADR-032-busqueda-por-palabra-clave.md) (solo sección 7.1, pasos 10 y 11); [ADR-033](adr/ADR-033-datos-de-favoritos-y-peticiones.md), [ADR-034](adr/ADR-034-persistencia-local-room-3.md) y [ADR-035](adr/ADR-035-fuente-unica-de-verdad-de-favoritos.md) (secciones 3, 5b, 5c y 7.3); [ADR-036](adr/ADR-036-navegacion-con-pestanas.md) (solo 7.3, paso F11); [ADR-037](adr/ADR-037-orden-manual-de-favoritos.md), [ADR-038](adr/ADR-038-arrastre-para-reordenar.md) y [ADR-039](adr/ADR-039-orden-provisional-en-la-pantalla.md) (solo las partes de reordenar de 5c.2 y 5c.6, la sección 5c.8 y la 7.4); [ADR-040](adr/ADR-040-comprobacion-solo-en-favoritos-de-un-bloque.md) (tarjeta de un bloque y de varios bloques en 5c.1 y 5c.4 a 5c.8, y la sección 7.5); [ADR-041](adr/ADR-041-almacenamiento-de-tarjetas-de-socio.md) a [ADR-045](adr/ADR-045-barra-inferior-propia.md) (secciones 5d, 5e y 7.7); [ADR-046](adr/ADR-046-portadas-en-lista-y-ficha.md), [ADR-047](adr/ADR-047-libreria-de-imagenes-para-portadas.md) y [ADR-048](adr/ADR-048-politica-de-red-de-las-portadas.md) y [ADR-049](adr/ADR-049-artefacto-coil-en-app.md), Accepted (secciones 5f y 7.8, vigentes desde el diseño Approved del 2026-12-17, [portadas.md](../design/screens/portadas.md)); [ADR-050](adr/ADR-050-isbn-de-la-obra-para-la-portada.md), Accepted (solo 7.8.1, paso C9); [ADR-051](adr/ADR-051-portada-local-de-la-rede-por-biblionumber.md), Accepted el 2026-12-17 (5f.5 y pasos C10 a C13 de 7.8.1; diseño Approved mantenido para las imágenes de la Rede, decisión del usuario del 2026-12-17), [ADR-052](adr/ADR-052-abebooks-como-respaldo-de-cegal.md), Accepted el 2026-12-21 (paso C14 de 7.8.2, solo `:data`); [ADR-053](adr/ADR-053-limpiar-gif-de-cegal-antes-de-decodificar.md), Accepted el 2026-12-22 (paso C15 de 7.8.3, solo `:data`); [ADR-054](adr/ADR-054-portadas-en-favoritos-clave-guardada.md), **Accepted** el 2026-12-22 con la opción A, puntos 3 y 5 incluidos (5c.10 y 7.9, pasos P1 a P3 **LISTOS**); [ADR-055](adr/ADR-055-portada-ampliada-en-la-ficha.md), **Accepted** el 2026-12-23 con las dos recomendaciones (5g y 7.10; Z1 **LISTO**, Z2 tras Z1 aprobado)
 
 > **Estado: Vigente.** Aprobado por el usuario el 2026-12-07. Las decisiones están en la
 > sección 8 (Registro del debate).
@@ -34,6 +34,13 @@ Derived from: [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-004](adr/ADR-004-g
 > (ADR-050) hecho; C10 a C12 (ADR-051, Accepted el 2026-12-17) **LISTOS**, sin cambio visible;
 > C13 (5f.5) **LISTO** tras C12: el usuario mantiene el diseño Approved para las imágenes de la
 > Rede ("Sí, commitea la documentación y mantén el diseño", 2026-12-17).
+>
+> **Portada ampliada en la ficha (sección 5g y bloque 7.10): Vigente (2026-12-23).**
+> Diseño [portada-ampliada.md](../design/screens/portada-ampliada.md) aprobado por el usuario
+> ("Apruebo el diseño con las tres recomendaciones"); ADR-055 **Accepted** ("Acepto ADR-055 con las
+> dos recomendaciones"): capa dentro de `DetailScreen` cerrada con `BackHandler` y la imagen de la
+> misma petición que la ficha, desde la caché en memoria. Z1 **LISTO para el developer**; Z2, tras
+> Z1 aprobado por el reviewer.
 >
 > **Teclado de Búsqueda sin foco inicial (sección 7.6, paso K1): Vigente (2026-12-11).**
 > Cambio de diseño aprobado por el usuario; K1 se hace directamente en `main` por petición
@@ -1778,6 +1785,151 @@ internal fun coverImageKeyFor(coverIsbn: String?, localCoverId: String?): CoverI
 - **Sin cambios** de textos (visibles ni hablados), accesibilidad, Favoritos, esqueletos de
   pantalla (5f.3 y 5f.4), `UIState`, `UIEvent`, `Mutation` ni reducers.
 
+## 5g. Portada ampliada en la ficha ([ADR-055](adr/ADR-055-portada-ampliada-en-la-ficha.md)) — **vigente** (2026-12-23)
+
+> **Vigente.** ADR-055 **Accepted** el 2026-12-23 ("Acepto ADR-055 con las dos recomendaciones"):
+> punto 1 A, capa dentro de la ficha cerrada con `BackHandler`; punto 2 A, la misma petición que la
+> ficha desde la caché en memoria. **Contingencia:** si la comprobación 4 de 7.10 falla (atrás
+> cierra la ficha en vez de la capa), se detiene el bloque y el architect propone un ADR nuevo con
+> la opción B del punto 1 (destino de navegación); hasta entonces, esta sección no cambia. Diseño:
+> [portada-ampliada.md](../design/screens/portada-ampliada.md), aprobado por el usuario ("Apruebo el
+> diseño con las tres recomendaciones": sin indicador de pulsable, sin zoom con gestos, tope de
+> 360 × 480 dp). Pasos: 7.10 (Z1 y Z2).
+
+Sin `UIState`, `UIEvent`, `Mutation`, `UIModel` ni cambios de reducer o ViewModel: la capa es
+estado de elemento de UI de la pantalla de la ficha (ADR-055, punto de detalle 1). Los datos
+salen del `BookDetailUIModel` ya cargado (`coverIsbn`, `localCoverId`, `title`).
+
+```kotlin
+// common/CoverDefaults.kt — new constants; the values come from the Approved design
+internal object CoverDefaults {
+    // ...existing constants unchanged...
+    val EnlargedMaxWidth: Dp = 360.dp      // cap of the enlarged image (4x the detail box)
+    val EnlargedMaxHeight: Dp = 480.dp
+    val EnlargedMargin: Dp = 16.dp         // around the image, inside the safe drawing area
+    const val ENLARGED_FADE_MILLIS: Int = 200
+}
+
+// common/CoverImage.kt — new optional parameter; the list and Favorites do not pass it
+@Composable
+internal fun CoverImage(
+    coverIsbn: String?,
+    localCoverId: String?,
+    size: CoverSize,
+    modifier: Modifier = Modifier,
+    onEnlarge: (() -> Unit)? = null,   // only the detail header passes it
+)
+
+/** Pure rule, unit-tested: a button only where asked and only with a painted image (Success). */
+internal fun isCoverEnlargeable(hasOnEnlarge: Boolean, imagePainted: Boolean): Boolean =
+    hasOnEnlarge && imagePainted
+
+// common/EnlargedCover.kt — the enlarged layer; with CoverImage, the only composables that
+// request covers (conventions.md, "Portadas", from Z1)
+@Composable
+internal fun EnlargedCover(
+    coverIsbn: String?,
+    localCoverId: String?,
+    title: String,
+    onClose: () -> Unit,
+    modifier: Modifier = Modifier,
+)
+
+/** Pure rule, unit-tested: closes by itself only if it failed before painting anything (state 6). */
+internal fun shouldCloseEnlargedCover(failed: Boolean, anythingPainted: Boolean): Boolean =
+    failed && !anythingPainted
+
+/** Pure rule, unit-tested: 200 ms, or no fade with system animations off. */
+internal fun enlargedCoverFadeMillis(animationsEnabled: Boolean): Int =
+    if (animationsEnabled) CoverDefaults.ENLARGED_FADE_MILLIS else 0
+
+// common/LightSystemBarIcons.kt — moved without changes from membercardimage/MemberCardImageScreen.kt
+// (the private findActivity() moves with it)
+@Composable
+internal fun LightSystemBarIcons()
+
+// detail/DetailCoverOverlay.kt — pure rule, unit-tested
+/** The layer shows only if requested, over a loaded detail whose book has a cover key. */
+internal fun isCoverOverlayShown(requested: Boolean, load: DetailLoadUIState): Boolean =
+    requested && load is DetailLoadUIState.Content &&
+        (load.book.coverIsbn != null || load.book.localCoverId != null)
+```
+
+### 5g.1 Caja de la ficha (`common/CoverImage.kt`, `detail/DetailContent.kt`)
+
+- Con `onEnlarge != null` y el estado de Coil en `Success`, la caja (toda, 90 × 120 dp, borde y
+  franjas incluidos) es un único nodo con rol botón, descripción "Ampliar portada" y acción de
+  clic que llama a `onEnlarge`; el `clearAndSetSemantics { }` actual se sustituye en ese caso por
+  uno que fija esos tres datos. Respuesta al toque: el `clickable` estándar con la indicación del
+  tema (velo de pulsado), recortado por la esquina de 4 dp. Sin pulsación larga.
+- Esqueleto, relleno propio (sin clave o `Error`) y la caja de la lista y de Favoritos: sin cambios
+  (decorativos, sin clic).
+- `DetailContent` recibe `onCoverEnlarge: () -> Unit` y lo pasa como `onEnlarge` a su
+  `CoverImage`; la lista (`SearchResultsList.kt`) y Favoritos (`FavoriteCard.kt`) no cambian.
+- Para devolver el foco al cerrar, `DetailContent` pone un `FocusRequester` en la caja (por
+  `modifier`) que le da `DetailScreen`.
+
+### 5g.2 Capa (`common/EnlargedCover.kt`)
+
+- **Imagen:** `rememberAsyncImagePainter(model = key, contentScale = ContentScale.Fit, filterQuality =
+  FilterQuality.High)` con `key = coverImageKeyFor(coverIsbn, localCoverId)`: la **misma** clave y
+  las mismas opciones que la caja (sin `ImageRequest`, sin tamaño, sin política de caché propia;
+  ADR-055, punto 2 A). Acierta en la caché en memoria con la imagen original. `CoverImageKey` no
+  sale de este fichero ni de `CoverImage.kt`.
+- **Disposición:** caja raíz a pantalla completa, fondo `Color.Black` en los dos temas, también
+  detrás de las barras del sistema. Dentro, el área de la imagen con
+  `windowInsetsPadding(WindowInsets.safeDrawing)` y `padding(EnlargedMargin)`, imagen centrada con
+  `sizeIn(maxWidth = EnlargedMaxWidth, maxHeight = EnlargedMaxHeight)` y `fillMaxSize()`,
+  `ContentScale.Fit`: entera, sin recorte, sin borde ni esquina, sin franjas propias. En horizontal o
+  con más de 640 dp de ancho, la misma regla (encaja en la altura libre; el tope solo actúa en
+  pantallas grandes).
+- **X:** `IconButton` de 48 dp con `ic_close` blanco (`Color.White`), arriba al inicio, con
+  `windowInsetsPadding(WindowInsets.safeDrawing)` y `padding(4.dp)`, como la tarjeta de socio;
+  descripción "Cerrar"; llama a `onClose`.
+- **Toques:** en la caja raíz, `pointerInput` con `detectTapGestures(onTap = { onClose() })`, sin
+  semántica propia. La capa recibe todos los toques: la ficha de debajo no recibe ninguno.
+- **Barras del sistema:** `LightSystemBarIcons()` mientras la capa está compuesta (iconos claros y
+  restauración al salir de la composición, al final del fundido de cierre).
+- **Fallo:** se recuerda si llegó a pintarse algo (`state.painter != null` en algún momento). Si el
+  estado pasa a `Error` y `shouldCloseEnlargedCover(failed = true, anythingPainted)` es cierto,
+  `LaunchedEffect` llama a `onClose` (estado 6 del diseño, sin mensaje). Con algo ya pintado, la capa
+  no se cierra.
+- **Accesibilidad:** raíz con `semantics { paneTitle = "Portada de «{título}»" }`; foco inicial en la
+  X (`FocusRequester` y `LaunchedEffect(Unit)`); la imagen con `contentDescription` "Portada de
+  «{título}»" (título completo de la ficha); la tecla Escape cierra (`onKeyEvent`/`onPreviewKeyEvent`
+  en la raíz). Sin texto visible.
+
+### 5g.3 Pantalla de la ficha (`detail/DetailScreen.kt`)
+
+- Estado en el composable sin estado: `var coverEnlarged by rememberSaveable { mutableStateOf(false) }`
+  y `val overlayShown = isCoverOverlayShown(coverEnlarged, state.load)`.
+- `LaunchedEffect(state.load is DetailLoadUIState.Content) { if (state.load !is Content)
+  coverEnlarged = false }`: tras el cierre del proceso (la ficha vuelve en `Loading`) la capa no se
+  recupera; al rotar, el ViewModel sigue en `Content` y la capa sigue abierta.
+- `onCoverEnlarge = { coverEnlarged = true }`. Cerrar (X, toque, atrás, Escape o fallo) pone
+  `coverEnlarged = false` y, tras cerrar, pide el foco para la caja (si no está compuesta, el foco
+  queda donde lo deje el sistema).
+- `BackHandler(enabled = overlayShown) { coverEnlarged = false }` (activity-compose, ya dependencia),
+  compuesto dentro de la ficha: gana al de `NavDisplay` (ADR-055, hecho 8). Sin
+  `PredictiveBackHandler`.
+- Composición: un `Box` raíz con el `Scaffold` actual y, encima,
+  `AnimatedVisibility(visible = overlayShown, enter = fadeIn(tween(ms)), exit = fadeOut(tween(ms)))`
+  con `ms = enlargedCoverFadeMillis(rememberAnimationsEnabled())` (con `0`,
+  `EnterTransition.None`/`ExitTransition.None`), que contiene `EnlargedCover` con los datos de
+  `(state.load as Content).book`.
+- Mientras `overlayShown`, el `Scaffold` lleva `clearAndSetSemantics { }` (fuera de TalkBack) y no
+  recibe toques (los recibe la capa). La barra superior, el corazón y el contenido no cambian.
+
+### 5g.4 Textos nuevos (`presentation/src/main/res/values/strings.xml`)
+
+Solo hablados, del diseño aprobado (sección 10); nombres Minor:
+
+| Uso | Texto |
+|-----|-------|
+| Caja de la ficha con imagen | Ampliar portada |
+| Título del panel y descripción de la imagen | Portada de «%1$s» |
+| X de la capa | Cerrar (cadena propia de la ficha; no se reutiliza la de "Nueva tarjeta") |
+
 ## 6. D2: `BookId` y la inyección asistida (decidido)
 
 ADR-015 pasa el identificador al ViewModel de la ficha con la inyección asistida de
@@ -2662,6 +2814,70 @@ aspecto según el diseño Approved):
 | 7 | P3 | Reordenar con una pulsación larga sobre la portada | Empieza el arrastre; la portada viaja con la tarjeta; el hueco no la lleva |
 | 8 | P3 | Añadir un favorito cuya ficha no tenga ISBN válido y sí hueco local (por ejemplo, 610143 de "frank miller", ISBN con control erróneo, si su ficha da lo mismo que la lista; 1567555 no sirve, su ficha da ISBN) | Se ve la portada de la Rede, la misma que en su ficha |
 
+### 7.10 Portada ampliada en la ficha (bloque `feature/detail-cover-zoom`)
+
+**Estado (2026-12-23): Z1 LISTO para el developer; Z2 tras Z1 aprobado.**
+[ADR-055](adr/ADR-055-portada-ampliada-en-la-ficha.md) **Accepted** el 2026-12-23 (palabras del
+usuario, transmitidas literalmente por la sesión principal: "Acepto ADR-055 con las dos
+recomendaciones"). El diseño [portada-ampliada.md](../design/screens/portada-ampliada.md) está
+aprobado ("Apruebo el diseño con las tres recomendaciones"). Modelos y comportamiento: 5g; reglas:
+`conventions.md` ("Portadas", filas "desde Z1" y "desde Z2").
+
+Cada paso es **una tarea del developer** (CLAUDE.md):
+- **Z1**, listo;
+- **Z2**, cuando el reviewer haya aprobado Z1.
+
+**Contingencia (plan B, no vigente):** si la comprobación manual 4 falla en el dispositivo (atrás
+cierra la ficha o muestra la animación que reduce la pantalla), la sesión principal se detiene y lo
+presenta como decisión Important. La salida prevista es la opción B del punto 1 de ADR-055 (destino
+de navegación propio, como la tarjeta de socio), que exige un **ADR nuevo** que sustituya ese punto,
+cambios en `navigation.md` y un paso nuevo del developer. Z1 se conserva en los dos casos (las piezas
+comunes valen también para un destino).
+
+- **Rama:** `feature/detail-cover-zoom`, desde `main` (con `feature/favorites-covers`, PR n.º 10, ya
+  fusionada).
+- **Orden:** Z1 → Z2. Cada paso, un commit propio y su revisión (CLAUDE.md).
+- **Sin dependencias ni versiones nuevas** (`BackHandler` es de activity-compose, ya en
+  `:presentation`); sin cambios en `:domain`, `:data`, `contracts.md` ni `navigation`.
+- **Done** (CLAUDE.md): `./gradlew` compila, los tests unitarios pasan y `./gradlew lint` no da
+  errores ni avisos.
+
+| Paso | Ámbito | Contenido | Tests |
+|------|--------|-----------|-------|
+| Z1. Piezas comunes de la capa — **LISTO** | `:presentation` (`common/`, `membercardimage/`) | `LightSystemBarIcons` (y `findActivity`) se mueve de `MemberCardImageScreen.kt` a `common/LightSystemBarIcons.kt` como `internal`, sin cambiar su comportamiento, y `MemberCardImageScreen` la usa desde allí. Constantes nuevas de `CoverDefaults` (5g). `common/EnlargedCover.kt` completo (5g.2) con `shouldCloseEnlargedCover` y `enlargedCoverFadeMillis`. Las cadenas "Portada de «%1$s»" y "Cerrar" de 5g.4 ("Ampliar portada" entra en Z2, donde se usa, para que lint no avise de un recurso sin uso). Todavía no se usa desde la ficha | Tabla de `shouldCloseEnlargedCover` (falla sin nada pintado → cierra; falla con algo pintado → no; sin fallo → no) y de `enlargedCoverFadeMillis` (200 con animaciones; 0 sin ellas). `MemberCardImageZoomTest` y los tests de `CoverImage` siguen pasando |
+| Z2. Ficha: caja pulsable y capa — tras Z1 aprobado | `:presentation` (`common/CoverImage.kt`, `detail/`) | Cadena "Ampliar portada" (5g.4). `CoverImage` con `onEnlarge` e `isCoverEnlargeable` (5g.1); `DetailContent` con `onCoverEnlarge` y el `FocusRequester` de la caja; `DetailScreen` con el estado, `isCoverOverlayShown`, el `LaunchedEffect` de cierre fuera de `Content`, `BackHandler`, `AnimatedVisibility`, la ficha fuera de TalkBack mientras la capa está abierta y el foco devuelto a la caja (5g.3). La lista y Favoritos no cambian | Tabla de `isCoverEnlargeable` (con/sin callback × con/sin imagen) y de `isCoverOverlayShown` (sin pedir; pedida con `Loading`, `Error`, `NotFound`; pedida con `Content` con ISBN, con `localCoverId` y sin ninguno). Los tests de `coverImageKeyFor`, `shouldFadeCover`, `shouldFadeCoverOverlay` y del reducer de la ficha siguen pasando |
+
+**Lo que el developer no decide (se detiene y lo anota en `docs/open-questions.md`):**
+- convertir la capa en destino de navegación o en `Dialog`;
+- un `ImageRequest` propio, otro tamaño, otra política de caché o cualquier petición distinta de la
+  de la caja (ADR-055, punto 2);
+- zoom, gestos de deslizar para cerrar, indicador de pulsable o ampliar desde la lista o Favoritos;
+- textos visibles, colores o medidas distintos de los de 5g;
+- cambiar `CoverImageModule`, el interceptor, `FailedCoverUrls` o el comportamiento de la tarjeta de
+  socio;
+- dependencias nuevas.
+
+Nombres `internal` no fijados aquí, orden y formato son Minor (CLAUDE.md).
+
+**Comprobaciones manuales** (prueba del usuario en su dispositivo, con Z1 y Z2 hechos; aspecto según
+el diseño aprobado):
+
+| # | Paso | Qué se hace | Qué se espera |
+|---|------|-------------|---------------|
+| 1 | Z1 | Abrir la imagen ampliada de una tarjeta de socio, en tema claro y oscuro, y cerrarla | Igual que antes de Z1: iconos de las barras claros sobre el negro y restaurados al cerrar |
+| 2 | Z2 | Abrir la ficha de un libro con portada de CEGAL y tocar la portada | La capa aparece con un fundido corto; la imagen entera y centrada desde el primer fotograma (sin negro vacío ni esqueleto), suavizada, sin escalones; la marca de agua entera |
+| 3 | Z2 | Con la capa abierta: tocar la imagen; volver a abrir y tocar el negro; volver a abrir y pulsar la X | Cada vez se cierra con el mismo fundido y se vuelve a la ficha, sin moverse de posición |
+| 4 | Z2 | Con la capa abierta, atrás del sistema (gesto y botón) | Se cierra la capa (sin la animación que reduce la pantalla) y se queda en la ficha; un segundo atrás vuelve a la lista o a Favoritos |
+| 5 | Z2 | Tocar la portada mientras se ve el esqueleto y en una ficha con el relleno propio (sin ISBN) | No pasa nada |
+| 6 | Z2 | Abrir la capa, girar el móvil a horizontal y volver a vertical | La capa sigue abierta y la imagen se vuelve a encajar |
+| 7 | Z2 | Abrir la capa, ir al inicio del móvil y volver a la app | La capa sigue abierta |
+| 8 | Z2 | Abrir la capa y, en Opciones para desarrolladores, "No conservar actividades"; ir al inicio y volver (simula el cierre del proceso; desactivarlo al terminar) | Se ve la ficha cargándose, sin la capa |
+| 9 | Z2 | Desactivar las animaciones del sistema (Accesibilidad, "Quitar animaciones") y abrir y cerrar la capa | Aparece y desaparece al instante, sin fundido |
+| 10 | Z2 | Con el modo avión, abrir una ficha vista antes (portada en pantalla) y ampliarla | Se ve igual que con red, sin mensaje |
+| 11 | Z2 | Ampliar una portada de la Rede (sin ISBN válido) y una de AbeBooks | Enteras, con su proporción; la de la Rede más blanda (aceptado en el diseño) |
+| 12 | Z2 | Con TalkBack: llegar a la portada, abrirla, recorrer la capa y cerrarla | Se lee "Ampliar portada, botón"; al abrir, "Portada de «…»" y el foco en "Cerrar"; la ficha no se lee detrás; al cerrar, el foco vuelve a la portada |
+| 13 | Z2 | Valorar la nitidez a ese tamaño | Si no convence, el ajuste es el tope de `CoverDefaults` (decisión del usuario), no el zoom |
+
 ## 8. Registro del debate
 
 - 2026-12-07: el architect redacta el borrador a partir de los diseños aprobados y de las
@@ -2966,6 +3182,22 @@ aspecto según el diseño Approved):
 - 2026-12-22, ADR-053 Accepted ("Acepto ADR-053 con GIFs sintéticos", palabras del usuario
   transmitidas literalmente por la sesión principal): C15 **LISTO** tras C14 (aprobado, `7fce625`);
   los tests usan solo GIF sintéticos.
+- 2026-12-23, portada ampliada en la ficha. Petición del usuario: "Quiero otra funcionalidad: En la
+  pantalla de detalle, cuando se haga click sobre la imagen, se muestre en grande"; diseño aprobado
+  con "Apruebo el diseño con las tres recomendaciones" (palabras transmitidas literalmente por la
+  sesión principal). El architect redacta ADR-055 (**Proposed**) y añade 5g y 7.10 (Z1 y Z2, **plan,
+  no listos**). Hallazgo verificado: `rememberAsyncImagePainter` ya carga las portadas a su tamaño
+  original, así que la capa reutiliza la imagen de la caché en memoria sin decodificar ni pedir nada
+  (ADR-055, hechos 2 y 3). Decisiones Minor del architect, dentro del ADR (puntos de detalle 1 a 5):
+  estado con `rememberSaveable` que se anula fuera de `Content`, fundido con `AnimatedVisibility`,
+  `LightSystemBarIcons` a `common/`, ficha fuera de TalkBack con `clearAndSetSemantics`, toque sin
+  semántica propia; además, "Ampliar portada" entra en Z2 (no en Z1) para que lint no avise de un
+  recurso sin uso, y "Cerrar" de la capa es una cadena propia de la ficha.
+- 2026-12-23, ADR-055 **Accepted** ("Acepto ADR-055 con las dos recomendaciones", palabras del
+  usuario transmitidas literalmente por la sesión principal): punto 1 A (capa dentro de
+  `DetailScreen` con `BackHandler`) y punto 2 A (misma petición que la ficha, desde memoria). 5g y
+  7.10 pasan a vigentes; Z1 **LISTO**, Z2 tras Z1 aprobado. Se conserva como contingencia la opción
+  B del punto 1 (destino de navegación, con ADR nuevo) si falla la comprobación 4 de 7.10.
 
 ## Fuentes
 
