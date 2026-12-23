@@ -39,6 +39,7 @@ problema por la marca de agua. Si hay errores en los isbn, no podemos hacer nada
 | visual-criteria.md | Sección 5 (componentes) | Tarjeta de resultado con portada; esqueletos con hueco de portada |
 | visual-criteria.md | Sección 6 (movimiento) | Fundido de 150 ms al aparecer la imagen; sin él con "reducir animaciones" |
 | visual-criteria.md | Sección 7 (accesibilidad) | Portada decorativa, sin foco ni texto hablado |
+| portadas.md (4.3, 9, 11, 12), ficha.md, experience.md, visual-criteria.md (6 y 7) | Cambio del 2026-12-23 | En la ficha, con imagen pintada, tocar la portada la amplía (botón "Ampliar portada"); fundido de 200 ms de la capa. Ver [portada-ampliada.md](portada-ampliada.md) |
 
 No cambian: paleta (ningún color nuevo), tipografía, navegación, barra inferior (64 dp), la
 tarjeta de Favoritos, la tarjeta de socio y el icono de la app. Los cuatro documentos
@@ -154,13 +155,18 @@ hacia abajo y obliga a ampliar la imagen por encima de su resolución (borrosa).
   lateral (mockup 6). No se fija ni se oculta.
 - **Rotar** conserva la ficha y la portada (la imagen sale de la caché de memoria).
 
-### 4.3 Ampliar: no
+### 4.3 Ampliar: sí, solo en la ficha y con imagen pintada (cambiado el 2026-12-23)
 
-Tocar la portada de la ficha **no hace nada**: no se amplía. El hueco ya está a la resolución
-máxima útil de la imagen (ampliarla sería borrosa), la marca de agua se agranda con ella y la
-spec no pide ver la portada, solo identificar el libro. Coincide con la recomendación del
-architect. Se puede reabrir con un diseño nuevo (como la imagen ampliada de la tarjeta de
-socio) si en el uso resulta necesaria. Es Minor.
+Tocar la portada de la ficha, **si hay una imagen pintada**, abre la capa de portada ampliada:
+negra, a pantalla completa, sin zoom con gestos y sin indicador de que es pulsable (palabras del
+usuario: "Apruebo el diseño con las tres recomendaciones"). Detalle en
+[portada-ampliada.md](portada-ampliada.md). El esqueleto y el relleno propio no responden al
+toque. En la lista y en Favoritos no cambia nada: tocar la portada sigue siendo tocar la fila o la
+tarjeta.
+
+*Historia:* el 2026-12-17 se decidió (Minor) que tocarla no hacía nada, porque el hueco ya está a
+la resolución útil de la imagen; la propia sección preveía reabrirlo "con un diseño nuevo, como la
+imagen ampliada de la tarjeta de socio". El usuario pidió la función el 2026-12-23.
 
 ### 4.4 Estados de la ficha
 
@@ -250,15 +256,17 @@ ruta, toda la app muestra el relleno sin romper nada. Es Minor.
 ## 9. Interacción y accesibilidad
 
 - **Tocar la portada = tocar la fila:** la tarjeta es un único destino (como hoy), sin foco,
-  sin ripple ni respuesta propia sobre la caja; abre la ficha. En la ficha la portada no
-  responde al toque (sección 4.3).
+  sin ripple ni respuesta propia sobre la caja; abre la ficha. En la ficha, con imagen
+  pintada, la caja es un botón que abre la portada ampliada (sección 4.3); el esqueleto y el
+  relleno no responden al toque.
 - **TalkBack (decisión Minor del designer, conforme a la pauta "no preguntar sobre
-  TalkBack"):** la portada, el esqueleto y el relleno son **decorativos**: sin descripción de
-  contenido y fuera del orden de foco. La tarjeta se lee exactamente igual que hoy
-  ("Quichotte. Salman Rushdie, 2019. Disponible.") y no se anuncia que cargue, falle o falte
-  una portada. En la ficha ocurre lo mismo: el título es el encabezado y la portada no se
-  lee. El anuncio de carga de la lista ("Buscando…") y de la ficha ("Cargando ficha…") no
-  cambia.
+  TalkBack"):** en la lista y en Favoritos la portada, el esqueleto y el relleno son
+  **decorativos**: sin descripción de contenido y fuera del orden de foco. La tarjeta se lee
+  exactamente igual que hoy ("Quichotte. Salman Rushdie, 2019. Disponible.") y no se anuncia que
+  cargue, falle o falte una portada. En la ficha, con imagen pintada, la caja es un botón
+  "Ampliar portada" (cambiado el 2026-12-23; ver [portada-ampliada.md](portada-ampliada.md),
+  sección 9); el esqueleto y el relleno siguen decorativos. El título es el encabezado. El
+  anuncio de carga de la lista ("Buscando…") y de la ficha ("Cargando ficha…") no cambia.
 - **La portada no transmite información que no esté ya en el texto** (título, autor): no hay
   nada que perder si no se ve. Nunca se usa la portada como único indicador de nada.
 - **Contraste:** el relleno es decorativo; el borde de la caja es decorativo; el texto sigue
@@ -275,8 +283,9 @@ publicara alguna vez, habría que reabrirlo junto con el permiso de CEGAL.
 ## 11. Textos
 
 La propuesta **no añade ningún texto visible** (el relleno no lleva texto). No cambian los
-textos de las dos pantallas ni de los esqueletos. Sin texto hablado nuevo (la portada es
-decorativa).
+textos de las dos pantallas ni de los esqueletos. Sin texto hablado nuevo salvo el de la
+portada ampliada de la ficha (2026-12-23): "Ampliar portada", en [portada-ampliada.md](portada-ampliada.md),
+sección 10.
 
 ## 12. Decisiones
 
@@ -287,8 +296,11 @@ decorativa).
 3. Esqueleto de la portada con el brillo existente; fundido de 150 ms; sin fundido desde la
    caché de memoria y con "reducir animaciones".
 4. Sin distinguir "sin ISBN", "sin portada" y "falló".
-5. Portada de la ficha no ampliable; tocarla no hace nada.
-6. Portada decorativa para el lector de pantalla (sin texto hablado).
+5. ~~Portada de la ficha no ampliable; tocarla no hace nada.~~ **Sustituida el 2026-12-23:**
+   en la ficha, con imagen pintada, tocarla abre la portada ampliada (4.3).
+6. Portada decorativa para el lector de pantalla (sin texto hablado), salvo en la ficha con
+   imagen pintada, donde es el botón "Ampliar portada" (2026-12-23). Lista, Favoritos,
+   esqueleto y relleno siguen decorativos.
 7. Sin atribución.
 8. Portada alineada arriba, a la izquierda, con 12 dp (lista) y 16 dp (ficha) de separación.
 9. Ficha apilada con ancho menor de 340 dp o fuente de 130 % o más (umbrales provisionales).

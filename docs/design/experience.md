@@ -125,7 +125,10 @@ Detalle en [screens/portadas.md](screens/portadas.md). Efecto en los principios:
   disponibilidad siguen siendo lo importante en la lista y el ejemplar en la ficha.
 - **Sensación de uso:** las portadas se piden solo para lo que se ve y nunca bloquean la fila;
   abrir una ficha no repite una portada ya vista. Tocar la portada es tocar la fila; en la
-  ficha no se amplía.
+  ficha, tocar una portada pintada la amplía (Approved 2026-12-23; palabras del usuario:
+  "Apruebo el diseño con las tres recomendaciones"): capa negra a pantalla completa, sin
+  indicador de pulsable ni zoom con gestos, que se cierra tocando en cualquier punto. Detalle
+  en [screens/portada-ampliada.md](screens/portada-ampliada.md).
 - Sin cambios en la navegación ni en el tono; sin textos nuevos.
 - **Favoritos con portada (Approved 2026-12-22;** palabras del usuario, transmitidas por la
   sesión principal: "Apruebo el diseño A."**):** la tarjeta de favorito lleva la misma portada

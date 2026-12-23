@@ -370,6 +370,9 @@ sobre #0061A4 daría 2,66). Pendiente para el developer en docs/open-questions.m
   si la imagen ya está en la caché de memoria y con "reducir animaciones" (esqueleto sin
   brillo). Su soporte en la librería de imágenes no está verificado (lo comprobará el
   architect).
+- Portada ampliada de la ficha (2026-12-23): fundido de 200 ms de toda la capa al abrir y al
+  cerrar (también con atrás, sin animación predictiva); sin fundido con "reducir animaciones".
+  Sin movimiento ni escala.
 - Reordenar favoritos (2026-12-10): al levantar y al soltar hay respuesta háptica; las
   tarjetas se apartan y se asientan en unos 150-200 ms. Con "reducir animaciones" saltan sin
   desplazamiento ni escala (el háptico y el hueco se mantienen). El soporte de háptico y de
@@ -389,7 +392,9 @@ sobre #0061A4 daría 2,66). Pendiente para el developer en docs/open-questions.m
   tarjeta (screens/favoritos.md, sección 6).
 - Mensajes de carga y error anunciados al lector de pantalla.
 - Portadas (2026-12-17): decorativas, sin foco ni texto hablado; no se anuncia su carga ni su
-  fallo.
+  fallo. Excepción (2026-12-23): en la ficha, con imagen pintada, la caja es un botón
+  "Ampliar portada"; la capa ampliada es un panel "Portada de «{título}»" con foco inicial en
+  la X ("Cerrar"), X blanca de 48 dp sobre negro (21:1).
 - Compatible con tamaño de fuente y de pantalla ampliados.
 
 ## 8. Pantallas anchas y horizontal
@@ -427,7 +432,8 @@ Detalle en [screens/portadas.md](screens/portadas.md). Efecto en este documento:
   128 dp); esqueletos de la lista y de la ficha con hueco de portada.
 - **Sección 6 (movimiento):** fundido de 150 ms del esqueleto a la imagen; sin fundido desde la
   caché de memoria ni con "reducir animaciones" (esqueleto sin brillo).
-- **Sección 7 (accesibilidad):** portada decorativa, sin foco ni texto hablado.
+- **Sección 7 (accesibilidad):** portada decorativa, sin foco ni texto hablado (salvo la
+  ficha con imagen pintada, 2026-12-23: botón "Ampliar portada").
 - **Sección 8:** sin cambios (horizontal y pantallas anchas siguen sin diseño propio).
 
 **Portadas en Favoritos (Approved 2026-12-22).** Palabras del usuario, transmitidas por la
@@ -437,6 +443,12 @@ sesión principal: "Apruebo el diseño A." Detalle en
 la caja a la izquierda de la cabecera y los ejemplares, y la línea de comprobación o el pie a
 todo el ancho debajo; el esqueleto de la pantalla de Favoritos reserva la caja. Sin colores
 nuevos.
+
+**Portada ampliada en la ficha (Approved 2026-12-23).** Palabras del usuario, transmitidas por
+la sesión principal: "Apruebo el diseño con las tres recomendaciones". Detalle en
+[screens/portada-ampliada.md](screens/portada-ampliada.md). Sección 1 (color): ningún valor
+nuevo (negro #000000 y blanco puros, como la imagen ampliada de la tarjeta de socio). Sección 6:
+fundido de 200 ms de la capa. Sección 7: botón "Ampliar portada" y capa con panel titulado.
 
 A confirmar en la prueba del usuario (no verificado): la esquina de 4 dp frente a la marca de
 agua, la altura real de la tarjeta, la fila con fuente al 200 %, los umbrales de 340 dp y
