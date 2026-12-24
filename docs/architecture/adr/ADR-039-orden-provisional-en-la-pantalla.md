@@ -1,6 +1,6 @@
 # ADR-039: Orden provisional del arrastre en la pantalla, fuera del UIState
-- Status: Accepted
-- Date: 2026-12-10
+- Status: Accepted (sustituido en parte por ADR-056: el arrastre en curso pasa a ser el modo Mover)
+- Date: 2026-12-24
 - Depends on: ADR-004, ADR-022, ADR-025, ADR-033, ADR-035, ADR-037, ADR-038
 
 ## Context
