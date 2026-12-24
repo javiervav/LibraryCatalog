@@ -8,8 +8,8 @@ sealed interface FavoritesUIEvent {
     data class Remove(val id: String) : FavoritesUIEvent
 
     /**
-     * ADR-039: a drag was dropped in a new slot. Full list as shown, top first.
-     * Sent once per gesture; never on cancel or when dropped in the original slot.
+     * ADR-056: full list as shown, top first. Sent once when the move mode ends with "Listo" or
+     * back and the order changed, or once per TalkBack move action. Never on "Cancelar" (X).
      */
     data class Reorder(val orderedIds: List<String>) : FavoritesUIEvent
 }

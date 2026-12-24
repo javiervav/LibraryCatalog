@@ -1,0 +1,171 @@
+package com.javiervav.librarycatalog.presentation.favorites
+
+import androidx.annotation.DrawableRes
+import androidx.annotation.StringRes
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.NavigationBarDefaults
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.res.vectorResource
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import com.javiervav.librarycatalog.presentation.R
+
+/** Minimum height of the move bar, without the system bar inset (favoritos.md, 12.2; M14). */
+private val MoveBarHeight = 64.dp
+
+/** Opacity of a step that cannot change the order (design 1.4). */
+private const val DisabledStepAlpha = 0.38f
+
+/**
+ * Contextual top bar of the move mode (design 1.1): X "Cancelar", the title and "Listo". It takes
+ * the place of the "Favoritos" bar, with the same 56 dp.
+ */
+@Composable
+internal fun FavoritesMoveTopBar(onCancel: () -> Unit, onDone: () -> Unit, modifier: Modifier = Modifier) {
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .height(56.dp)
+            .padding(start = 4.dp, end = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        IconButton(onClick = onCancel) {
+            Icon(
+                imageVector = ImageVector.vectorResource(R.drawable.ic_close),
+                contentDescription = stringResource(R.string.favorites_move_cancel),
+                tint = MaterialTheme.colorScheme.onSurface,
+            )
+        }
+        Text(
+            text = stringResource(R.string.favorites_move_title),
+            modifier = Modifier
+                .weight(1f)
+                .padding(start = 4.dp)
+                .semantics { heading() },
+            style = MaterialTheme.typography.titleLarge,
+            color = MaterialTheme.colorScheme.onSurface,
+        )
+        TextButton(onClick = onDone) {
+            Text(stringResource(R.string.favorites_move_done))
+        }
+    }
+}
+
+/**
+ * Bottom bar of the move mode (ui-models.md, 5c.11, M14): 64 dp plus the system bar inset, four
+ * tonal buttons that do not change in height unless the font grows. Steps not in [available] are
+ * drawn at 38 % and do not answer.
+ */
+@Composable
+internal fun FavoritesMoveBar(
+    available: Set<MoveStep>,
+    onStep: (MoveStep) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Surface(modifier = modifier, color = MaterialTheme.colorScheme.surfaceContainer) {
+        Row(
+            modifier = Modifier
+                .windowInsetsPadding(NavigationBarDefaults.windowInsets)
+                .heightIn(min = MoveBarHeight)
+                // Gives every button the full row height, also when the labels take two lines.
+                .height(IntrinsicSize.Min)
+                .fillMaxWidth()
+                .padding(horizontal = 8.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            MoveBarButton(
+                icon = R.drawable.ic_vertical_align_top,
+                label = R.string.favorites_move_top,
+                enabled = MoveStep.TOP in available,
+                onClick = { onStep(MoveStep.TOP) },
+                modifier = Modifier.weight(1f),
+            )
+            MoveBarButton(
+                icon = R.drawable.ic_arrow_upward,
+                label = R.string.favorites_move_up,
+                enabled = MoveStep.UP in available,
+                onClick = { onStep(MoveStep.UP) },
+                modifier = Modifier.weight(1f),
+            )
+            MoveBarButton(
+                icon = R.drawable.ic_arrow_downward,
+                label = R.string.favorites_move_down,
+                enabled = MoveStep.DOWN in available,
+                onClick = { onStep(MoveStep.DOWN) },
+                modifier = Modifier.weight(1f),
+            )
+            MoveBarButton(
+                icon = R.drawable.ic_vertical_align_bottom,
+                label = R.string.favorites_move_bottom,
+                enabled = MoveStep.BOTTOM in available,
+                onClick = { onStep(MoveStep.BOTTOM) },
+                modifier = Modifier.weight(1f),
+            )
+        }
+    }
+}
+
+@Composable
+private fun MoveBarButton(
+    @DrawableRes icon: Int,
+    @StringRes label: Int,
+    enabled: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Box(
+        modifier = modifier
+            .fillMaxHeight()
+            .padding(vertical = 6.dp)
+            .alpha(if (enabled) 1f else DisabledStepAlpha)
+            .clip(RoundedCornerShape(16.dp))
+            .background(MaterialTheme.colorScheme.secondaryContainer)
+            .clickable(enabled = enabled, role = Role.Button, onClick = onClick),
+        contentAlignment = Alignment.Center,
+    ) {
+        Column(
+            modifier = Modifier.padding(horizontal = 4.dp, vertical = 4.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            Icon(
+                imageVector = ImageVector.vectorResource(icon),
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.onSecondaryContainer,
+            )
+            Text(
+                text = stringResource(label),
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.onSecondaryContainer,
+                textAlign = TextAlign.Center,
+            )
+        }
+    }
+}

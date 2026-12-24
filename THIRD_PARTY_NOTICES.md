@@ -26,6 +26,10 @@ resource, its origin, its licence, links and whether it was modified.
 | `presentation/src/main/res/drawable/ic_add.xml` | icon `add`: https://github.com/google/material-design-icons/blob/master/src/content/add/materialicons/24px.svg | Apache 2.0 | Yes: converted from SVG to Android Vector Drawable; geometry unchanged |
 | `presentation/src/main/res/drawable/ic_delete.xml` | icon `delete`: https://github.com/google/material-design-icons/blob/master/src/action/delete/materialicons/24px.svg | Apache 2.0 | Yes: converted from SVG to Android Vector Drawable; geometry unchanged |
 | `presentation/src/main/res/drawable/ic_edit.xml` | icon `edit`: https://github.com/google/material-design-icons/blob/master/src/image/edit/materialicons/24px.svg | Apache 2.0 | Yes: converted from SVG to Android Vector Drawable; geometry unchanged |
+| `presentation/src/main/res/drawable/ic_vertical_align_top.xml` | icon `vertical_align_top`: https://github.com/google/material-design-icons/blob/master/src/editor/vertical_align_top/materialicons/24px.svg | Apache 2.0 | Yes: converted from SVG to Android Vector Drawable; geometry unchanged |
+| `presentation/src/main/res/drawable/ic_vertical_align_bottom.xml` | icon `vertical_align_bottom`: https://github.com/google/material-design-icons/blob/master/src/editor/vertical_align_bottom/materialicons/24px.svg | Apache 2.0 | Yes: converted from SVG to Android Vector Drawable; geometry unchanged |
+| `presentation/src/main/res/drawable/ic_arrow_upward.xml` | icon `arrow_upward`: https://github.com/google/material-design-icons/blob/master/src/navigation/arrow_upward/materialicons/24px.svg | Apache 2.0 | Yes: converted from SVG to Android Vector Drawable; geometry unchanged |
+| `presentation/src/main/res/drawable/ic_arrow_downward.xml` | icon `arrow_downward`: https://github.com/google/material-design-icons/blob/master/src/navigation/arrow_downward/materialicons/24px.svg | Apache 2.0 | Yes: converted from SVG to Android Vector Drawable; geometry unchanged |
 
 ## Material Symbols (Google)
 

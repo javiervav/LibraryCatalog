@@ -33,7 +33,7 @@ internal class FavoritesMoveState(
     val isActive: Boolean get() = movingId != null
 
     /** Rule 11 of 5c.8 and M9: taps are ignored while an order is pending. */
-    val tapsEnabled: Boolean get() = !isActive && pendingOrder == null
+    val tapsEnabled: Boolean get() = tapsEnabled(isActive, pendingOrder != null)
 
     /** Order to paint: the draft in the mode, else the pending one, else null (the UIState's). */
     val displayOrder: List<String>? get() = draftOrder ?: pendingOrder

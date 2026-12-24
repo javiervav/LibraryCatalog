@@ -110,6 +110,15 @@
     <string name="favorites_empty_text">Los libros se añaden con el corazón de su ficha.</string>
     <string name="favorites_loading_announcement">Cargando favoritos…</string>
 
+    <!-- Move mode. Texts fixed by docs/design/screens/favoritos-orden.md, section 3 (Spanish). -->
+    <string name="favorites_move_title">Mover favorito</string>
+    <string name="favorites_move_cancel">Cancelar</string>
+    <string name="favorites_move_done">Listo</string>
+    <string name="favorites_move_top">Al principio</string>
+    <string name="favorites_move_up">Subir</string>
+    <string name="favorites_move_down">Bajar</string>
+    <string name="favorites_move_bottom">Al final</string>
+
     <!-- Spoken forms (design, "Accesibilidad"): not visible texts. -->
     <string name="favorites_action_open_detail">Abrir ficha</string>
     <string name="favorites_action_check">Comprobar disponibilidad, %1$s</string>

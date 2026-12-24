@@ -49,11 +49,4 @@ class FavoritesTextTest {
             ),
         )
     }
-
-    @Test
-    fun `buttons are fully opaque at rest and dimmed to 60 percent when lifted`() {
-        assertEquals(1f, buttonAlpha(0f))
-        assertEquals(LiftedIconAlpha, buttonAlpha(1f), 1e-6f)
-        assertEquals(0.8f, buttonAlpha(0.5f), 1e-6f)
-    }
 }

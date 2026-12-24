@@ -113,7 +113,7 @@ class FavoritesMoveTest {
             repeatTimes += held
         }
         assertEquals(400L, repeatTimes.first())
-        // Between 1 s and 2 s there are 8 repeats; between 400 ms and 1 s about 3 per second.
+        // Up to 1 s there are 2 repeats (400 and 733 ms, about 3 per second); between 1 s and 2 s, 8.
         assertEquals(8, repeatTimes.count { it in 1_001..2_000 })
         assertEquals(listOf(400L, 733L), repeatTimes.filter { it <= 1_000 })
     }

@@ -1,7 +1,10 @@
 package com.javiervav.librarycatalog.presentation.favorites
 
+import androidx.activity.compose.BackHandler
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.focusable
-import androidx.compose.foundation.gestures.detectDragGesturesAfterLongPress
+import androidx.compose.foundation.gestures.animateScrollBy
+import androidx.compose.foundation.gestures.scrollBy
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -14,9 +17,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.animation.core.animate
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.MaterialTheme
@@ -30,31 +32,18 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.withFrameNanos
-import android.animation.ValueAnimator
-import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.geometry.CornerRadius
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.PathEffect
-import androidx.compose.ui.graphics.drawscope.DrawScope
-import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
-import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.platform.LocalHapticFeedback
-import androidx.compose.ui.zIndex
-import androidx.compose.foundation.shape.RoundedCornerShape
-import kotlinx.coroutines.isActive
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
@@ -67,6 +56,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.javiervav.librarycatalog.presentation.R
+import com.javiervav.librarycatalog.presentation.common.rememberAnimationsEnabled
 import com.javiervav.librarycatalog.presentation.search.CenteredMessage
 import com.javiervav.librarycatalog.presentation.search.MaxContentWidth
 import kotlinx.coroutines.flow.drop
@@ -74,13 +64,15 @@ import kotlinx.coroutines.flow.drop
 /**
  * Favorites screen with state: gets its [FavoritesViewModel] and collects its state.
  * [scrollToTopRequest] is a counter: the list goes to the top when it changes after the screen
- * entered the composition (navigation.md, 6.3; connected in step F11).
+ * entered the composition (navigation.md, 6.3; connected in step F11). [onMoveModeChange] reports
+ * whether the move mode is on, so the navigation can hide its bottom bar (ADR-056, point 3a).
  */
 @Composable
 fun FavoritesScreen(
     onBookClick: (bookId: String) -> Unit,
     modifier: Modifier = Modifier,
     scrollToTopRequest: Int = 0,
+    onMoveModeChange: (Boolean) -> Unit = {},
     viewModel: FavoritesViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -90,13 +82,15 @@ fun FavoritesScreen(
         onBookClick = onBookClick,
         modifier = modifier,
         scrollToTopRequest = scrollToTopRequest,
+        onMoveModeChange = onMoveModeChange,
     )
 }
 
 /**
  * Favorites screen without state: renders every state of the design (favoritos.md, section 3).
  * The announcement and the focus after removing a favorite are UI logic kept here (ui-models.md,
- * 5c.7): they are not part of the UIState.
+ * 5c.7): they are not part of the UIState. The move mode (ui-models.md, 5c.11) is UI-element state
+ * kept here too (ADR-056); the list reads it and the two bars act on it.
  */
 @Composable
 internal fun FavoritesScreen(
@@ -105,6 +99,7 @@ internal fun FavoritesScreen(
     onBookClick: (bookId: String) -> Unit,
     modifier: Modifier = Modifier,
     scrollToTopRequest: Int = 0,
+    onMoveModeChange: (Boolean) -> Unit = {},
 ) {
     var pendingRemoval by remember { mutableStateOf<PendingRemoval?>(null) }
     var focusTarget by remember { mutableStateOf<FocusTarget?>(null) }
@@ -112,6 +107,69 @@ internal fun FavoritesScreen(
     val titleFocus = remember { FocusRequester() }
     val cardFocus = remember { FocusRequester() }
     val ids = (state as? FavoritesUIState.Content)?.favorites?.map { it.id }.orEmpty()
+
+    // Move mode (ADR-056): the marked card and the draft order survive rotation and process death.
+    val move = rememberSaveable(saver = FavoritesMoveState.Saver) { FavoritesMoveState() }
+    val listState = rememberLazyListState()
+    val haptic = LocalHapticFeedback.current
+    val animationsEnabled = rememberAnimationsEnabled()
+    val keepVisibleMarginPx = with(LocalDensity.current) { KeepVisibleMargin.toPx() }
+    // Order painted (M1): the draft in the mode, the pending one after it, else the state's.
+    val displayed = remember(state, move.displayOrder) {
+        val favorites = (state as? FavoritesUIState.Content)?.favorites.orEmpty()
+        move.displayOrder?.let { favorites.arrangedBy(it) } ?: favorites
+    }
+    val currentOnMoveModeChange by rememberUpdatedState(onMoveModeChange)
+    LaunchedEffect(move.isActive) { currentOnMoveModeChange(move.isActive) }
+
+    // M9 and M10: drop the pending order once the state has it (also when it was just set); leave
+    // the mode without saving if the card vanished or fewer than two favorites are left. Never
+    // with Loading: its empty list would end a mode restored after process death.
+    LaunchedEffect(state, move.pendingOrder) {
+        when (state) {
+            is FavoritesUIState.Content -> move.onFavoritesChanged(state.favorites)
+            FavoritesUIState.Empty -> move.onFavoritesChanged(emptyList())
+            FavoritesUIState.Loading -> Unit
+        }
+    }
+
+    // M6: after a step, bring the marked card back into view once the new order is laid out.
+    var keepVisibleRequest by remember { mutableIntStateOf(0) }
+    LaunchedEffect(keepVisibleRequest) {
+        if (keepVisibleRequest == 0) return@LaunchedEffect
+        val id = move.movingId ?: return@LaunchedEffect
+        withFrameNanos { }
+        listState.keepVisible(id, displayed.map { it.id }, keepVisibleMarginPx, animate = animationsEnabled)
+    }
+
+    fun enterMove(id: String) {
+        if (move.enter(id, displayed.map { it.id })) focusTarget = FocusTarget.Card(id)
+    }
+
+    fun applyStep(step: MoveStep) {
+        if (!move.step(step)) return
+        val id = move.movingId ?: return
+        val order = move.draftOrder ?: return
+        // M4: a brief tick when the card reaches the first or the last position.
+        if (order.first() == id || order.last() == id) haptic.performHapticFeedback(HapticFeedbackType.SegmentTick)
+        keepVisibleRequest++
+    }
+
+    /** M7: "Listo" and back keep what was done and send one Reorder, only if the order changed. */
+    fun finishMove() {
+        val id = move.movingId ?: return
+        move.done(ids)?.let { onEvent(FavoritesUIEvent.Reorder(it)) }
+        focusTarget = FocusTarget.Card(id)
+    }
+
+    /** M8: the X discards the draft and sends nothing. */
+    fun cancelMove() {
+        val id = move.movingId ?: return
+        move.cancel()
+        focusTarget = FocusTarget.Card(id)
+    }
+
+    BackHandler(enabled = move.isActive) { finishMove() }
 
     // When the list no longer has the removed card: announce it and move the focus.
     LaunchedEffect(state) {
@@ -140,6 +198,13 @@ internal fun FavoritesScreen(
 
     Scaffold(
         modifier = modifier,
+        bottomBar = {
+            val markedId = move.movingId
+            val order = move.draftOrder
+            if (markedId != null && order != null) {
+                FavoritesMoveBar(available = availableSteps(order, markedId), onStep = ::applyStep)
+            }
+        },
         contentWindowInsets = WindowInsets.safeDrawing,
     ) { innerPadding ->
         Box(
@@ -149,12 +214,19 @@ internal fun FavoritesScreen(
             contentAlignment = Alignment.TopCenter,
         ) {
             Column(modifier = Modifier.widthIn(max = MaxContentWidth).fillMaxSize()) {
-                FavoritesTopBar(titleFocus = titleFocus)
+                if (move.isActive) {
+                    FavoritesMoveTopBar(onCancel = ::cancelMove, onDone = ::finishMove)
+                } else {
+                    FavoritesTopBar(titleFocus = titleFocus)
+                }
                 when (state) {
                     FavoritesUIState.Loading -> FavoritesSkeleton()
                     FavoritesUIState.Empty -> FavoritesEmpty()
                     is FavoritesUIState.Content -> FavoritesList(
-                        favorites = state.favorites,
+                        favorites = displayed,
+                        listState = listState,
+                        move = move,
+                        animationsEnabled = animationsEnabled,
                         scrollToTopRequest = scrollToTopRequest,
                         focusTarget = focusTarget,
                         cardFocus = cardFocus,
@@ -164,7 +236,7 @@ internal fun FavoritesScreen(
                             pendingRemoval = PendingRemoval(removedId = id, idsBefore = ids)
                             onEvent(FavoritesUIEvent.Remove(id))
                         },
-                        onReorder = { orderedIds -> onEvent(FavoritesUIEvent.Reorder(orderedIds)) },
+                        onEnterMove = ::enterMove,
                     )
                 }
             }
@@ -220,66 +292,36 @@ private fun FavoritesEmpty(modifier: Modifier = Modifier) {
 }
 
 /**
- * Design state 1: count and list of cards. The order painted is the provisional one while a card
- * is dragged, the pending one after dropping it, and the one of the state otherwise (ui-models.md,
- * 5c.8, rule 1). The drag is UI-element state kept here (ADR-039).
+ * Design state 1: count and list of cards. [favorites] is already in the order to paint (the draft
+ * in the move mode, the pending one after it, else the state's: ui-models.md, 5c.11, M1).
  */
 @Composable
 private fun FavoritesList(
     favorites: List<FavoriteUIModel>,
+    listState: LazyListState,
+    move: FavoritesMoveState,
+    animationsEnabled: Boolean,
     scrollToTopRequest: Int,
     focusTarget: FocusTarget?,
     cardFocus: FocusRequester,
     onBookClick: (String) -> Unit,
     onRefreshClick: (String) -> Unit,
     onRemoveClick: (String) -> Unit,
-    onReorder: (List<String>) -> Unit,
+    onEnterMove: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val listState = rememberLazyListState()
-    // `remember`, not `rememberSaveable`: leaving the composition (rotation, tab change) cancels
-    // the drag without saving anything (rule 7).
-    val reorder = remember { FavoritesReorderState() }
     val currentRequest by rememberUpdatedState(scrollToTopRequest)
     // Only changes after entering the composition move the list (navigation.md, 6.3).
-    // Ignored during a drag (rule 12).
+    // Ignored in the move mode (M3).
     LaunchedEffect(listState) {
         snapshotFlow { currentRequest }
             .drop(1)
-            .collect { if (!reorder.isDragActive) listState.scrollToItem(0) }
+            .collect { if (!move.isActive) listState.scrollToItem(0) }
     }
 
-    // Rules 8 and 9: drop the pending order once the state has it (checked also when it is set on
-    // drop); cancel if the card vanished or fewer than two favorites are left.
-    LaunchedEffect(favorites, reorder.pendingOrder) { reorder.onFavoritesChanged(favorites) }
-
-    val density = LocalDensity.current
-    val bandPx = with(density) { AutoscrollBand.toPx() }
-    val maxScrollPx = with(density) { AutoscrollMaxPerFrame.toPx() }
-    val activeDragId = if (reorder.isDragging) reorder.draggedId else null
-    LaunchedEffect(activeDragId) {
-        if (activeDragId == null) return@LaunchedEffect
-        while (isActive) {
-            withFrameNanos { }
-            reorder.dragFrame(listState, bandPx, maxScrollPx)
-        }
-    }
-    // The dropped card goes down to its slot (follows the system animation scale by itself).
-    val settlingId = if (reorder.released) reorder.draggedId else null
-    LaunchedEffect(settlingId) {
-        if (settlingId == null) return@LaunchedEffect
-        animate(initialValue = 1f, targetValue = 0f, animationSpec = tween(SettleMillis)) { value, _ ->
-            reorder.settleTo(value)
-        }
-        reorder.finishSettle()
-    }
-
-    val displayed = remember(favorites, reorder.displayOrder) {
-        reorder.displayOrder?.let { favorites.arrangedBy(it) } ?: favorites
-    }
-    val haptic = LocalHapticFeedback.current
-    val currentDisplayedIds by rememberUpdatedState(displayed.map { it.id })
-    val currentOnReorder by rememberUpdatedState(onReorder)
+    // M4: neighbours glide only in the mode or with a pending order, and not with reduced
+    // animations; otherwise adding and removing stay instant (F7).
+    val glide = (move.isActive || move.pendingOrder != null) && animationsEnabled
 
     Column(modifier = modifier.fillMaxWidth()) {
         Text(
@@ -294,102 +336,54 @@ private fun FavoritesList(
             contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 0.dp, bottom = 16.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            items(displayed, key = { it.id }) { favorite ->
+            items(favorites, key = { it.id }) { favorite ->
                 val id = favorite.id
-                val isDragged = reorder.draggedId == id
-                val enabled = canDrag(favorites.size, reorder.pendingOrder != null, reorder.draggedId, id)
-                // Rule 3: the long press goes on the body layer; the heart and the refresh icon sit
-                // above it and keep their touch. The pointer input is restarted only when `enabled`
-                // changes, which for the dragged card does not happen during its drag.
-                val dragModifier = Modifier.pointerInput(id, enabled) {
-                    if (!enabled) return@pointerInput
-                    detectDragGesturesAfterLongPress(
-                        onDragStart = {
-                            val started = reorder.start(id, currentDisplayedIds, ValueAnimator.areAnimatorsEnabled())
-                            if (started) haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                        },
-                        onDragEnd = {
-                            if (reorder.draggedId == id && reorder.isDragging) {
-                                val newOrder = reorder.release()
-                                haptic.performHapticFeedback(HapticFeedbackType.GestureEnd)
-                                if (newOrder != null) currentOnReorder(newOrder)
-                            }
-                        },
-                        onDragCancel = { if (reorder.draggedId == id && reorder.isDragging) reorder.cancel() },
-                        onDrag = { change, dragAmount ->
-                            if (reorder.draggedId == id) {
-                                change.consume()
-                                reorder.dragBy(dragAmount.y)
-                            }
-                        },
-                    )
-                }
-                // Rule 5: others glide only while dragging or with a pending order; otherwise
-                // adding and removing stay instant (F7). The dragged card does not animate its slot.
-                val glide = (reorder.isDragActive || reorder.pendingOrder != null) && !isDragged
-                val outline = MaterialTheme.colorScheme.outline
-                Box(
-                    modifier = Modifier
-                        .animateItem(
-                            fadeInSpec = null,
-                            fadeOutSpec = null,
-                            placementSpec = if (glide) tween(PlacementMillis) else null,
-                        )
-                        .then(if (isDragged) Modifier.zIndex(1f).drawBehind { drawSlot(outline) } else Modifier),
-                ) {
-                    val lift = if (isDragged) reorder.lift else 0f
-                    val effects = reorder.liftEffects
-                    FavoriteCard(
-                        favorite = favorite,
-                        // Rule 11: during a drag, its settle and while an order is pending, every tap is ignored.
-                        onClick = { if (reorder.tapsEnabled) onBookClick(id) },
-                        onRefreshClick = { if (reorder.tapsEnabled) onRefreshClick(id) },
-                        onRemoveClick = { if (reorder.tapsEnabled) onRemoveClick(id) },
-                        modifier = if (isDragged) {
-                            Modifier.graphicsLayer {
-                                translationY = reorder.offset * reorder.lift
-                                if (effects) {
-                                    val scale = 1f + (LiftedScale - 1f) * reorder.lift
-                                    scaleX = scale
-                                    scaleY = scale
-                                    shadowElevation = LiftedElevation.toPx() * reorder.lift
-                                    shape = RoundedCornerShape(16.dp)
-                                    clip = false
-                                }
-                            }
-                        } else {
-                            Modifier
-                        },
-                        bodyFocusRequester = cardFocus.takeIf { focusTarget == FocusTarget.Card(id) },
-                        bodyModifier = dragModifier,
-                        liftProgress = lift,
-                    )
-                }
+                // M2: the long press goes on the body layer; the heart and the refresh icon sit above
+                // it and keep their touch. Null when the mode cannot start.
+                val canEnter = canEnterMoveMode(favorites.size, move.pendingOrder != null, move.isActive)
+                FavoriteCard(
+                    favorite = favorite,
+                    // M9: while an order is pending every tap is ignored (and in the mode there are none).
+                    onClick = { if (move.tapsEnabled) onBookClick(id) },
+                    onRefreshClick = { if (move.tapsEnabled) onRefreshClick(id) },
+                    onRemoveClick = { if (move.tapsEnabled) onRemoveClick(id) },
+                    modifier = Modifier.animateItem(
+                        fadeInSpec = null,
+                        fadeOutSpec = null,
+                        placementSpec = if (glide) tween(MovePlacementMillis) else null,
+                    ),
+                    bodyFocusRequester = cardFocus.takeIf { focusTarget == FocusTarget.Card(id) },
+                    onLongClick = if (canEnter) ({ onEnterMove(id) }) else null,
+                    moveMode = move.isActive,
+                    marked = move.movingId == id,
+                )
             }
         }
     }
 }
 
-/** The slot of the dragged card: dashed outline border, 16 dp corners, the real height of the card. */
-private fun DrawScope.drawSlot(color: Color) {
-    val stroke = SlotStroke.toPx()
-    drawRoundRect(
-        color = color,
-        topLeft = Offset(stroke / 2f, stroke / 2f),
-        size = Size(size.width - stroke, size.height - stroke),
-        cornerRadius = CornerRadius(16.dp.toPx()),
-        style = Stroke(
-            width = stroke,
-            pathEffect = PathEffect.dashPathEffect(floatArrayOf(8.dp.toPx(), 6.dp.toPx())),
-        ),
+/**
+ * M6: brings the card [id] fully into view with [marginPx] (animated after a tap). If it is not
+ * among the visible items (to the first or the last position of a long list), jumps to it.
+ */
+private suspend fun LazyListState.keepVisible(id: String, order: List<String>, marginPx: Float, animate: Boolean) {
+    val info = layoutInfo
+    val item = info.visibleItemsInfo.firstOrNull { it.key == id }
+    if (item == null) {
+        scrollToItem(order.indexOf(id).coerceAtLeast(0))
+        return
+    }
+    val delta = keepVisibleDelta(
+        itemTop = item.offset.toFloat(),
+        itemBottom = (item.offset + item.size).toFloat(),
+        viewportStart = 0f,
+        viewportEnd = info.viewportSize.height.toFloat(),
+        marginPx = marginPx,
     )
+    if (delta == 0f) return
+    if (animate) animateScrollBy(delta) else scrollBy(delta)
 }
 
-// Values of ui-models.md, 5c.8 and favoritos.md, 12.2.
-private val AutoscrollBand = 72.dp
-private val AutoscrollMaxPerFrame = 10.dp
-private val LiftedElevation = 6.dp
-private val SlotStroke = 2.dp
-private const val LiftedScale = 1.03f
-private const val PlacementMillis = 180
-private const val SettleMillis = 150
+// Values of ui-models.md, 5c.11.
+private val KeepVisibleMargin = 16.dp
+private const val MovePlacementMillis = 100

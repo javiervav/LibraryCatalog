@@ -37,6 +37,9 @@ fun AppNavigation() {
     var currentTab by rememberSaveable { mutableStateOf(TopLevelTab.SEARCH) }
     // "Back to top" request per tab (tab tapped again). UI signal, not saved.
     val scrollToTopRequests = remember { TopLevelTab.entries.associateWith { mutableIntStateOf(0) } }
+    // True while the Favorites move mode is on (ADR-056, point 3a): hides the bottom bar. Saved so
+    // the bar does not flicker on rotation; the screen reports it again when it is composed.
+    var favoritesMoveMode by rememberSaveable { mutableStateOf(false) }
     val popTransition = defaultPopTransitionSpec<NavKey>()
 
     fun stackOf(tab: TopLevelTab) = when (tab) {
@@ -79,9 +82,14 @@ fun AppNavigation() {
             }
         }
         entry<Favorites> {
-            TopLevelScaffold(selectedTab = TopLevelTab.FAVORITES, onTabClick = ::selectTab) {
+            TopLevelScaffold(
+                selectedTab = TopLevelTab.FAVORITES,
+                onTabClick = ::selectTab,
+                showBottomBar = !favoritesMoveMode,
+            ) {
                 FavoritesScreen(
                     onBookClick = ::openDetail,
+                    onMoveModeChange = { favoritesMoveMode = it },
                     scrollToTopRequest = scrollToTopRequests.getValue(TopLevelTab.FAVORITES).intValue,
                 )
             }

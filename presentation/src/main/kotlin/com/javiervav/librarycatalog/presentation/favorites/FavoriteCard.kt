@@ -3,7 +3,10 @@ package com.javiervav.librarycatalog.presentation.favorites
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -38,7 +41,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -65,6 +67,13 @@ import com.javiervav.librarycatalog.presentation.common.CoverImage
 import com.javiervav.librarycatalog.presentation.common.CoverSize
 import com.javiervav.librarycatalog.presentation.common.ErrorUIModel
 import com.javiervav.librarycatalog.presentation.search.availableColor
+
+/** Outline of the marked card in the move mode (favoritos.md, 12.2). */
+private val MarkedOutline = 3.dp
+
+/** In the move mode the card's buttons are neither drawn nor read, but keep their space. */
+private fun Modifier.hiddenInMoveMode(hidden: Boolean): Modifier =
+    if (hidden) alpha(0f).clearAndSetSemantics { } else this
 
 /** Colour role of the status line; never the only cue (an icon and a text always go with it). */
 private enum class StatusTone { Neutral, Available, Error }
@@ -116,10 +125,11 @@ private fun AvailabilityCheckUIModel.isResult(): Boolean = when (this) {
  * availability line. Tapping the card (outside the two buttons) opens the detail. Accessibility
  * order: body, refresh icon, heart.
  *
- * Reordering (ui-models.md, 5c.8): [bodyModifier] goes on the body layer, the one with the click,
- * and carries the long-press drag gesture. [liftProgress] (0 to 1) is how lifted the card is: the
- * background goes from surfaceContainer to surfaceContainerHigh and the icons are dimmed. Scale,
- * shadow and offset are applied by the list, outside the card.
+ * Move mode (ui-models.md, 5c.11): [onLongClick] (null when the mode cannot start) goes on the
+ * body layer next to the click and enters the mode. With [moveMode] on, the heart, the refresh
+ * icon and "Quitar de favoritos" are not drawn nor answer (their space stays, so the list does not
+ * jump) and the body has neither click nor long click. The [marked] card is the one that moves:
+ * secondaryContainer background and a 3 dp primary outline.
  */
 @Composable
 internal fun FavoriteCard(
@@ -129,10 +139,10 @@ internal fun FavoriteCard(
     onRemoveClick: () -> Unit,
     modifier: Modifier = Modifier,
     bodyFocusRequester: FocusRequester? = null,
-    bodyModifier: Modifier = Modifier,
-    liftProgress: Float = 0f,
+    onLongClick: (() -> Unit)? = null,
+    moveMode: Boolean = false,
+    marked: Boolean = false,
 ) {
-    val iconAlpha = buttonAlpha(liftProgress)
     val copies = favorite.copies
     val groups = when (copies) {
         is FavoriteCopiesUIModel.SingleBlock -> listOfNotNull(copies.group)
@@ -172,12 +182,9 @@ internal fun FavoriteCard(
             .fillMaxWidth()
             .clip(shape)
             .background(
-                lerp(
-                    MaterialTheme.colorScheme.surfaceContainer,
-                    MaterialTheme.colorScheme.surfaceContainerHigh,
-                    liftProgress,
-                ),
+                if (marked) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surfaceContainer,
             )
+            .then(if (marked) Modifier.border(MarkedOutline, MaterialTheme.colorScheme.primary, shape) else Modifier)
             .semantics { isTraversalGroup = true },
     ) {
         // Body: a layer behind the content, so that the two buttons are separate elements.
@@ -185,8 +192,19 @@ internal fun FavoriteCard(
             modifier = Modifier
                 .matchParentSize()
                 .then(if (bodyFocusRequester != null) Modifier.focusRequester(bodyFocusRequester) else Modifier)
-                .then(bodyModifier)
-                .clickable(onClickLabel = stringResource(R.string.favorites_action_open_detail), onClick = onClick)
+                .then(
+                    if (moveMode) {
+                        // No click in the mode; the marked card stays focusable for the accessibility focus.
+                        if (marked) Modifier.focusable() else Modifier
+                    } else {
+                        Modifier.combinedClickable(
+                            onClickLabel = stringResource(R.string.favorites_action_open_detail),
+                            onLongClickLabel = onLongClick?.let { stringResource(R.string.favorites_move_title) },
+                            onLongClick = onLongClick,
+                            onClick = onClick,
+                        )
+                    },
+                )
                 .semantics {
                     contentDescription = bodyDescription
                     traversalIndex = 0f
@@ -219,9 +237,10 @@ internal fun FavoriteCard(
                         )
                         IconButton(
                             onClick = onRemoveClick,
+                            enabled = !moveMode,
                             modifier = Modifier
                                 .size(48.dp)
-                                .alpha(iconAlpha)
+                                .hiddenInMoveMode(moveMode)
                                 .semantics { traversalIndex = 2f },
                         ) {
                             Icon(
@@ -257,7 +276,7 @@ internal fun FavoriteCard(
                         style = style,
                         onRemoveClick = onRemoveClick,
                         modifier = Modifier.padding(top = 8.dp, end = 12.dp, bottom = 12.dp),
-                        contentAlpha = iconAlpha,
+                        hidden = moveMode,
                     )
                 } else {
                     AvailabilityLine(
@@ -265,7 +284,7 @@ internal fun FavoriteCard(
                         style = style,
                         title = favorite.title,
                         onRefreshClick = onRefreshClick,
-                        iconAlpha = iconAlpha,
+                        hidden = moveMode,
                     )
                 }
             }
@@ -464,7 +483,7 @@ private fun AvailabilityLine(
     style: StatusStyle,
     title: String,
     onRefreshClick: () -> Unit,
-    iconAlpha: Float,
+    hidden: Boolean,
 ) {
     val checking = check == AvailabilityCheckUIModel.Checking
     val description = check.refreshDescription()
@@ -485,9 +504,11 @@ private fun AvailabilityLine(
         Box(
             modifier = Modifier
                 .size(48.dp)
-                .alpha(iconAlpha)
+                .hiddenInMoveMode(hidden)
                 .clip(CircleShape)
-                .then(if (checking) Modifier else Modifier.clickable(role = Role.Button, onClick = onRefreshClick))
+                .then(
+                    if (checking || hidden) Modifier else Modifier.clickable(role = Role.Button, onClick = onRefreshClick),
+                )
                 .semantics(mergeDescendants = true) {
                     contentDescription = description
                     traversalIndex = 1f
@@ -513,7 +534,7 @@ private fun NotInCatalogLine(
     style: StatusStyle,
     onRemoveClick: () -> Unit,
     modifier: Modifier = Modifier,
-    contentAlpha: Float = 1f,
+    hidden: Boolean = false,
 ) {
     Column(modifier = modifier.fillMaxWidth()) {
         StatusText(style = style, modifier = Modifier.heightIn(min = 24.dp))
@@ -525,11 +546,12 @@ private fun NotInCatalogLine(
         )
         TextButton(
             onClick = onRemoveClick,
+            enabled = !hidden,
             modifier = Modifier
                 .padding(top = 4.dp)
                 .offset(x = (-12).dp)
                 .heightIn(min = 48.dp)
-                .alpha(contentAlpha)
+                .hiddenInMoveMode(hidden)
                 .semantics { traversalIndex = 1f },
             contentPadding = PaddingValues(horizontal = 12.dp),
         ) {
