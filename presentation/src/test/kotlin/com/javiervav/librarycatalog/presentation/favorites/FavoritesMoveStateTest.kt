@@ -131,6 +131,37 @@ class FavoritesMoveStateTest {
     }
 
     @Test
+    fun `a TalkBack action moves outside the mode and sets the pending order`() {
+        val state = FavoritesMoveState()
+        assertEquals(listOf("a", "c", "b"), state.moveOutsideMode("b", MoveStep.DOWN, order))
+        assertEquals(listOf("a", "c", "b"), state.pendingOrder)
+        assertFalse(state.isActive)
+        assertEquals(listOf("a", "c", "b"), state.displayOrder)
+    }
+
+    @Test
+    fun `a TalkBack action does nothing in the mode, with a pending order or without a change`() {
+        assertNull(entered().moveOutsideMode("b", MoveStep.UP, order))
+        val pending = FavoritesMoveState()
+        pending.moveOutsideMode("b", MoveStep.TOP, order)
+        assertEquals(listOf("b", "a", "c"), pending.pendingOrder)
+        assertNull(pending.moveOutsideMode("c", MoveStep.TOP, order))
+        assertEquals(listOf("b", "a", "c"), pending.pendingOrder)
+        val fresh = FavoritesMoveState()
+        assertNull(fresh.moveOutsideMode("a", MoveStep.UP, order))
+        assertNull(fresh.moveOutsideMode("a", MoveStep.TOP, listOf("a")))
+        assertNull(fresh.pendingOrder)
+    }
+
+    @Test
+    fun `the pending order of a TalkBack action ends when the list reaches it`() {
+        val state = FavoritesMoveState()
+        state.moveOutsideMode("a", MoveStep.BOTTOM, order)
+        state.onFavoritesChanged(listOf("b", "c", "a").map(::aSingleBlockCard))
+        assertNull(state.pendingOrder)
+    }
+
+    @Test
     fun `saver saves and restores the marked card and the draft`() {
         val state = entered()
         state.step(MoveStep.TOP)

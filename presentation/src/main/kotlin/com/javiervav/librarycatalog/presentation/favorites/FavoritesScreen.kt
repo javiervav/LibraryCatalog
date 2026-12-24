@@ -120,7 +120,12 @@ internal fun FavoritesScreen(
         move.displayOrder?.let { favorites.arrangedBy(it) } ?: favorites
     }
     val currentOnMoveModeChange by rememberUpdatedState(onMoveModeChange)
+    // The enter, "Listo" and X handlers report the change themselves, in the same frame as the
+    // screen's own bars swap, so the navigation bar does not show for one frame next to the move
+    // bar. This effect only reconciles the other paths (M10 and restore after rotation); it is
+    // idempotent for the navigation indicator.
     LaunchedEffect(move.isActive) { currentOnMoveModeChange(move.isActive) }
+    val announcer = remember { MoveAnnouncer() }
 
     // M9 and M10: drop the pending order once the state has it (also when it was just set); leave
     // the mode without saving if the card vanished or fewer than two favorites are left. Never
@@ -134,39 +139,78 @@ internal fun FavoritesScreen(
     }
 
     // M6: after a step, bring the marked card back into view once the new order is laid out.
-    var keepVisibleRequest by remember { mutableIntStateOf(0) }
+    // Each step makes a new request: a newer one cancels the previous effect (and its scroll), so
+    // a fast repetition never queues scrolls. The delta is always taken from the latest layout.
+    var keepVisibleRequest by remember { mutableStateOf<KeepVisibleRequest?>(null) }
     LaunchedEffect(keepVisibleRequest) {
-        if (keepVisibleRequest == 0) return@LaunchedEffect
+        val request = keepVisibleRequest ?: return@LaunchedEffect
         val id = move.movingId ?: return@LaunchedEffect
         withFrameNanos { }
-        listState.keepVisible(id, displayed.map { it.id }, keepVisibleMarginPx, animate = animationsEnabled)
+        listState.keepVisible(
+            id = id,
+            order = displayed.map { it.id },
+            marginPx = keepVisibleMarginPx,
+            animate = request.animate && animationsEnabled,
+        )
+    }
+
+    /** M13: announces the position of [id] in [order] if the rules say so. */
+    fun announceMove(id: String, order: List<String>, repeating: Boolean, released: Boolean) {
+        val title = (state as? FavoritesUIState.Content)?.favorites?.firstOrNull { it.id == id }?.title ?: return
+        announcer.announce(title, order.indexOf(id) + 1, order.size, repeating, released)
     }
 
     fun enterMove(id: String) {
-        if (move.enter(id, displayed.map { it.id })) focusTarget = FocusTarget.Card(id)
+        if (move.enter(id, displayed.map { it.id })) {
+            announcer.reset()
+            focusTarget = FocusTarget.Card(id)
+            currentOnMoveModeChange(true)
+        }
     }
 
-    fun applyStep(step: MoveStep) {
-        if (!move.step(step)) return
-        val id = move.movingId ?: return
-        val order = move.draftOrder ?: return
+    /** One step of a tap ([repeating] false) or of the hold-to-repeat. Returns whether the order changed. */
+    fun applyStep(step: MoveStep, repeating: Boolean): Boolean {
+        if (!move.step(step)) return false
+        val id = move.movingId ?: return false
+        val order = move.draftOrder ?: return false
         // M4: a brief tick when the card reaches the first or the last position.
         if (order.first() == id || order.last() == id) haptic.performHapticFeedback(HapticFeedbackType.SegmentTick)
-        keepVisibleRequest++
+        announceMove(id, order, repeating = repeating, released = false)
+        // M6: animated after a tap, instant during the repetition.
+        keepVisibleRequest = KeepVisibleRequest((keepVisibleRequest?.sequence ?: 0) + 1, animate = !repeating)
+        return true
+    }
+
+    /** M13: a press that repeated has ended; announce where the card is, once. */
+    fun endRepeat() {
+        val id = move.movingId ?: return
+        val order = move.draftOrder ?: return
+        announceMove(id, order, repeating = true, released = true)
+    }
+
+    /** M12: a TalkBack action outside the mode moves, saves and announces at once. */
+    fun moveFromAction(id: String, step: MoveStep) {
+        val sent = move.moveOutsideMode(id, step, displayed.map { it.id }) ?: return
+        onEvent(FavoritesUIEvent.Reorder(sent))
+        announceMove(id, sent, repeating = false, released = false)
     }
 
     /** M7: "Listo" and back keep what was done and send one Reorder, only if the order changed. */
     fun finishMove() {
         val id = move.movingId ?: return
         move.done(ids)?.let { onEvent(FavoritesUIEvent.Reorder(it)) }
+        announcer.reset()
         focusTarget = FocusTarget.Card(id)
+        currentOnMoveModeChange(false)
     }
 
     /** M8: the X discards the draft and sends nothing. */
     fun cancelMove() {
         val id = move.movingId ?: return
         move.cancel()
+        announcer.reset()
         focusTarget = FocusTarget.Card(id)
+        currentOnMoveModeChange(false)
     }
 
     BackHandler(enabled = move.isActive) { finishMove() }
@@ -202,7 +246,12 @@ internal fun FavoritesScreen(
             val markedId = move.movingId
             val order = move.draftOrder
             if (markedId != null && order != null) {
-                FavoritesMoveBar(available = availableSteps(order, markedId), onStep = ::applyStep)
+                FavoritesMoveBar(
+                    available = availableSteps(order, markedId),
+                    onStep = { applyStep(it, repeating = false) },
+                    onRepeatStep = { applyStep(it, repeating = true) },
+                    onRepeatEnd = ::endRepeat,
+                )
             }
         },
         contentWindowInsets = WindowInsets.safeDrawing,
@@ -237,6 +286,26 @@ internal fun FavoritesScreen(
                             onEvent(FavoritesUIEvent.Remove(id))
                         },
                         onEnterMove = ::enterMove,
+                        onMoveAction = ::moveFromAction,
+                    )
+                }
+            }
+            announcer.current?.let { announcement ->
+                // Invisible node with a polite live region; recreated for each announcement (M13).
+                key(announcement.sequence) {
+                    val text = stringResource(
+                        R.string.favorites_move_announcement,
+                        announcement.title,
+                        announcement.position,
+                        announcement.total,
+                    )
+                    Box(
+                        Modifier
+                            .size(1.dp)
+                            .semantics {
+                                liveRegion = LiveRegionMode.Polite
+                                contentDescription = text
+                            },
                     )
                 }
             }
@@ -308,6 +377,7 @@ private fun FavoritesList(
     onRefreshClick: (String) -> Unit,
     onRemoveClick: (String) -> Unit,
     onEnterMove: (String) -> Unit,
+    onMoveAction: (id: String, step: MoveStep) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val currentRequest by rememberUpdatedState(scrollToTopRequest)
@@ -341,6 +411,8 @@ private fun FavoritesList(
                 // M2: the long press goes on the body layer; the heart and the refresh icon sit above
                 // it and keep their touch. Null when the mode cannot start.
                 val canEnter = canEnterMoveMode(favorites.size, move.pendingOrder != null, move.isActive)
+                // M12: the TalkBack steps that make sense here; none in the mode or with a pending order.
+                val steps = if (canEnter) availableSteps(favorites.map { it.id }, id) else emptySet()
                 FavoriteCard(
                     favorite = favorite,
                     // M9: while an order is pending every tap is ignored (and in the mode there are none).
@@ -356,6 +428,8 @@ private fun FavoritesList(
                     onLongClick = if (canEnter) ({ onEnterMove(id) }) else null,
                     moveMode = move.isActive,
                     marked = move.movingId == id,
+                    moveSteps = steps,
+                    onMoveStep = { step -> onMoveAction(id, step) },
                 )
             }
         }
@@ -383,6 +457,9 @@ private suspend fun LazyListState.keepVisible(id: String, order: List<String>, m
     if (delta == 0f) return
     if (animate) animateScrollBy(delta) else scrollBy(delta)
 }
+
+/** M6: a request to bring the marked card into view; [sequence] makes each one different. */
+private data class KeepVisibleRequest(val sequence: Int, val animate: Boolean)
 
 // Values of ui-models.md, 5c.11.
 private val KeepVisibleMargin = 16.dp

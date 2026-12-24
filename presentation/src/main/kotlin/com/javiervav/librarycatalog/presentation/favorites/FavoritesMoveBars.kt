@@ -3,7 +3,10 @@ package com.javiervav.librarycatalog.presentation.favorites
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.compose.foundation.background
+import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.PressInteraction
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -24,6 +27,10 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -37,6 +44,10 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.javiervav.librarycatalog.presentation.R
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import kotlin.time.TimeSource
 
 /** Minimum height of the move bar, without the system bar inset (favoritos.md, 12.2; M14). */
 private val MoveBarHeight = 64.dp
@@ -82,12 +93,16 @@ internal fun FavoritesMoveTopBar(onCancel: () -> Unit, onDone: () -> Unit, modif
 /**
  * Bottom bar of the move mode (ui-models.md, 5c.11, M14): 64 dp plus the system bar inset, four
  * tonal buttons that do not change in height unless the font grows. Steps not in [available] are
- * drawn at 38 % and do not answer.
+ * drawn at 38 % and do not answer. Up and Down repeat while held (M5): [onRepeatStep] applies one
+ * repeated step and returns whether the order changed (false stops the repetition), and
+ * [onRepeatEnd] is called once when a press that repeated ends. A plain tap calls [onStep].
  */
 @Composable
 internal fun FavoritesMoveBar(
     available: Set<MoveStep>,
     onStep: (MoveStep) -> Unit,
+    onRepeatStep: (MoveStep) -> Boolean,
+    onRepeatEnd: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Surface(modifier = modifier, color = MaterialTheme.colorScheme.surfaceContainer) {
@@ -114,6 +129,8 @@ internal fun FavoritesMoveBar(
                 enabled = MoveStep.UP in available,
                 onClick = { onStep(MoveStep.UP) },
                 modifier = Modifier.weight(1f),
+                onRepeat = { onRepeatStep(MoveStep.UP) },
+                onRepeatEnd = onRepeatEnd,
             )
             MoveBarButton(
                 icon = R.drawable.ic_arrow_downward,
@@ -121,6 +138,8 @@ internal fun FavoritesMoveBar(
                 enabled = MoveStep.DOWN in available,
                 onClick = { onStep(MoveStep.DOWN) },
                 modifier = Modifier.weight(1f),
+                onRepeat = { onRepeatStep(MoveStep.DOWN) },
+                onRepeatEnd = onRepeatEnd,
             )
             MoveBarButton(
                 icon = R.drawable.ic_vertical_align_bottom,
@@ -140,7 +159,41 @@ private fun MoveBarButton(
     enabled: Boolean,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
+    onRepeat: (() -> Boolean)? = null,
+    onRepeatEnd: () -> Unit = {},
 ) {
+    val interactionSource = remember { MutableInteractionSource() }
+    val hold = remember { HoldState() }
+    val currentRepeat by rememberUpdatedState(onRepeat)
+    val currentRepeatEnd by rememberUpdatedState(onRepeatEnd)
+    // A button that was disabled while pressed (the end of the list) may leave the flag set.
+    LaunchedEffect(enabled) { hold.ignoreNextClick = false }
+    if (onRepeat != null) {
+        // M5: while pressed, repeat the step; a tap that follows a repeating press is ignored.
+        LaunchedEffect(interactionSource) {
+            var loop: Job? = null
+            interactionSource.interactions.collect { interaction ->
+                when (interaction) {
+                    is PressInteraction.Press -> {
+                        loop?.cancel()
+                        hold.ignoreNextClick = false
+                        loop = launch {
+                            repeatWhileHeld(
+                                hold = hold,
+                                onRepeat = { currentRepeat?.invoke() ?: false },
+                                onEnd = { currentRepeatEnd() },
+                            )
+                        }
+                    }
+                    is PressInteraction.Release -> loop?.cancel()
+                    is PressInteraction.Cancel -> {
+                        loop?.cancel()
+                        hold.ignoreNextClick = false
+                    }
+                }
+            }
+        }
+    }
     Box(
         modifier = modifier
             .fillMaxHeight()
@@ -148,7 +201,16 @@ private fun MoveBarButton(
             .alpha(if (enabled) 1f else DisabledStepAlpha)
             .clip(RoundedCornerShape(16.dp))
             .background(MaterialTheme.colorScheme.secondaryContainer)
-            .clickable(enabled = enabled, role = Role.Button, onClick = onClick),
+            .clickable(
+                interactionSource = interactionSource,
+                indication = LocalIndication.current,
+                enabled = enabled,
+                role = Role.Button,
+                onClick = {
+                    // Without a press (TalkBack, keyboard) this is always one step.
+                    if (hold.ignoreNextClick) hold.ignoreNextClick = false else onClick()
+                },
+            ),
         contentAlignment = Alignment.Center,
     ) {
         Column(
@@ -167,5 +229,30 @@ private fun MoveBarButton(
                 textAlign = TextAlign.Center,
             )
         }
+    }
+}
+
+/** Per-button flag of the hold-to-repeat: the click that ends a press that repeated is ignored. */
+private class HoldState {
+    var ignoreNextClick = false
+}
+
+/**
+ * M5: waits [nextRepeatDelayMillis] for the time held and applies one step, until [onRepeat]
+ * returns false (the end of the list) or the press ends (cancellation). [onEnd] runs once if at
+ * least one step was repeated. The only wait loop allowed in the UI (ADR-056, 3(b)).
+ */
+private suspend fun repeatWhileHeld(hold: HoldState, onRepeat: () -> Boolean, onEnd: () -> Unit) {
+    val start = TimeSource.Monotonic.markNow()
+    var repeated = false
+    try {
+        while (true) {
+            delay(nextRepeatDelayMillis(start.elapsedNow().inWholeMilliseconds))
+            if (!onRepeat()) break
+            repeated = true
+            hold.ignoreNextClick = true
+        }
+    } finally {
+        if (repeated) onEnd()
     }
 }

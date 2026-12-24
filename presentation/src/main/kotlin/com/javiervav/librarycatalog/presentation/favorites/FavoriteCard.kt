@@ -45,10 +45,12 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
+import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.isTraversalGroup
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
@@ -130,6 +132,10 @@ private fun AvailabilityCheckUIModel.isResult(): Boolean = when (this) {
  * icon and "Quitar de favoritos" are not drawn nor answer (their space stays, so the list does not
  * jump) and the body has neither click nor long click. The [marked] card is the one that moves:
  * secondaryContainer background and a 3 dp primary outline.
+ *
+ * TalkBack (M12): [moveSteps] are the steps that make sense for this card outside the mode (empty
+ * when the mode is on, an order is pending or there is nothing to move); each one becomes a custom
+ * action on the body that calls [onMoveStep].
  */
 @Composable
 internal fun FavoriteCard(
@@ -142,6 +148,8 @@ internal fun FavoriteCard(
     onLongClick: (() -> Unit)? = null,
     moveMode: Boolean = false,
     marked: Boolean = false,
+    moveSteps: Set<MoveStep> = emptySet(),
+    onMoveStep: (MoveStep) -> Unit = {},
 ) {
     val copies = favorite.copies
     val groups = when (copies) {
@@ -163,6 +171,7 @@ internal fun FavoriteCard(
         )
     }
     val shape = RoundedCornerShape(16.dp)
+    val moveActions = moveActions(if (moveMode) emptySet() else moveSteps, onMoveStep)
 
     // The result is announced only when a check ends while the card is on screen, not every time
     // the card is composed again (for example when it scrolls back into view).
@@ -208,6 +217,7 @@ internal fun FavoriteCard(
                 .semantics {
                     contentDescription = bodyDescription
                     traversalIndex = 0f
+                    if (moveActions.isNotEmpty()) customActions = moveActions
                 },
         )
         // Right padding is 4 dp: the 48 dp buttons keep their area and the icons sit 16 dp in.
@@ -301,6 +311,27 @@ internal fun FavoriteCard(
                         traversalIndex = 3f
                     },
             )
+        }
+    }
+}
+
+/** M12: the custom actions of [steps], in the order top, up, down, bottom. Each saves at once. */
+@Composable
+private fun moveActions(steps: Set<MoveStep>, onMoveStep: (MoveStep) -> Unit): List<CustomAccessibilityAction> {
+    val top = stringResource(R.string.favorites_move_action_top)
+    val up = stringResource(R.string.favorites_move_action_up)
+    val down = stringResource(R.string.favorites_move_action_down)
+    val bottom = stringResource(R.string.favorites_move_action_bottom)
+    return MoveStep.entries.filter { it in steps }.map { step ->
+        val label = when (step) {
+            MoveStep.TOP -> top
+            MoveStep.UP -> up
+            MoveStep.DOWN -> down
+            MoveStep.BOTTOM -> bottom
+        }
+        CustomAccessibilityAction(label) {
+            onMoveStep(step)
+            true
         }
     }
 }
@@ -509,10 +540,17 @@ private fun AvailabilityLine(
                 .then(
                     if (checking || hidden) Modifier else Modifier.clickable(role = Role.Button, onClick = onRefreshClick),
                 )
-                .semantics(mergeDescendants = true) {
-                    contentDescription = description
-                    traversalIndex = 1f
-                },
+                // Hidden: no description at all (the clearing modifier above also drops it).
+                .then(
+                    if (hidden) {
+                        Modifier
+                    } else {
+                        Modifier.semantics(mergeDescendants = true) {
+                            contentDescription = description
+                            traversalIndex = 1f
+                        }
+                    },
+                ),
             contentAlignment = Alignment.Center,
         ) {
             if (checking) {

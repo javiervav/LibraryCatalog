@@ -68,6 +68,20 @@ internal class FavoritesMoveState(
         return draft
     }
 
+    /**
+     * M12: a TalkBack action outside the mode. Moves [id] by [step] over [currentOrder] (the ids
+     * as painted), sets [pendingOrder] and returns the order to send. Null (nothing changes) if
+     * the mode is on, an order is pending, there are fewer than two favorites or the step does
+     * not change the order.
+     */
+    fun moveOutsideMode(id: String, step: MoveStep, currentOrder: List<String>): List<String>? {
+        if (!canEnterMoveMode(currentOrder.size, pendingOrder != null, isActive)) return null
+        val next = currentOrder.moved(id, step)
+        if (next == currentOrder) return null
+        pendingOrder = next
+        return next
+    }
+
     /** X (M8): discards the draft without sending anything and leaves the mode. */
     fun cancel() = clearMode()
 

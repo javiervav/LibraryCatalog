@@ -118,6 +118,12 @@
     <string name="favorites_move_up">Subir</string>
     <string name="favorites_move_down">Bajar</string>
     <string name="favorites_move_bottom">Al final</string>
+    <!-- TalkBack custom actions of the card (spoken, not visible) and the position announcement. -->
+    <string name="favorites_move_action_top">Mover al principio</string>
+    <string name="favorites_move_action_up">Subir</string>
+    <string name="favorites_move_action_down">Bajar</string>
+    <string name="favorites_move_action_bottom">Mover al final</string>
+    <string name="favorites_move_announcement">%1$s, posición %2$d de %3$d</string>
 
     <!-- Spoken forms (design, "Accesibilidad"): not visible texts. -->
     <string name="favorites_action_open_detail">Abrir ficha</string>
