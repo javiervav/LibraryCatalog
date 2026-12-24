@@ -2,8 +2,9 @@
 
 Estado: **Approved (2026-12-09)**; tarjeta híbrida (sección 14, integrada en las secciones 3,
 5, 6, 7 y 12) **Approved (2026-12-10)** con las palabras del usuario: "Recomendadas las tres,
-apruebo el diseño"; reordenar (sección 12) **Approved (2026-12-10)** con las
-palabras del usuario: "Apruebo el diseño de reordenar, pásaselo al designer". La tarjeta es la **B3** (sin autor ni año; signatura y
+apruebo el diseño"; reordenar (sección 12) sustituido el **2026-12-24** por el modo "Mover"
+(**Approved**, palabras del usuario: "Apruebo M1 con las otras dos recomendaciones"; el
+arrastre aprobado el 2026-12-10 queda retirado). La tarjeta es la **B3** (sin autor ni año; signatura y
 sala en dos líneas), aprobada el 2026-12-09 con las palabras del usuario: "Apruebo B3,
 actualiza el spec. No va a haber ejemplares con el mismo título. Actualiza tú las specs"
 (la sesión principal actualiza `docs/product/spec.md`). Las variantes A, B2 y B quedan solo
@@ -35,8 +36,9 @@ Biblioteca González Garcés (signatura y sala), también sin conexión, y compr
 si hay un ejemplar disponible, libro a libro.
 
 ## Qué dice la spec (resumen verificado)
-- Se puede reordenar la lista con una pulsación larga y arrastrando; el orden se guarda y
-  los nuevos entran arriba (añadido a la spec el 2026-12-10).
+- Se puede reordenar la lista; el orden se guarda y los nuevos entran arriba. La spec dice hoy
+  "con una pulsación larga y arrastrando" (2026-12-10); el diseño vigente es el modo "Mover"
+  (sección 12) y la viñeta de la spec la reescribe el usuario.
 - Se marca y desmarca solo desde la ficha; se quita también desde Favoritos. **En la lista
   de resultados no hay icono** (la parte de la entrada 45 que pedía icono en la lista está
   obsoleta).
@@ -134,16 +136,19 @@ serviría). Si el libro es favorito, botón "Quitar de favoritos". Sin corazón 
 
 ### Contenido (de arriba abajo)
 1. **Barra superior pequeña** con el título "Favoritos" (la pestaña de búsqueda no tiene
-   barra superior porque su primer elemento es la barra de búsqueda).
+   barra superior porque su primer elemento es la barra de búsqueda). Sin icono de orden. Con el
+   modo "Mover" (sección 12) activo es una barra contextual (X "Cancelar", "Mover favorito",
+   "Listo") y la barra de navegación inferior (punto 4) se sustituye por la de cuatro botones.
 2. **Recuento** (si hay favoritos): "3 favoritos" / "1 favorito", texto pequeño en color
    secundario, como el total de resultados.
 3. **Lista de tarjetas** (tarjeta tonal de 16 dp, separación de 8 dp, relleno de 16 dp).
 4. **Barra de navegación inferior.**
 
 ### Orden de la lista
-Los favoritos nuevos entran **arriba**. La persona puede reordenarlos con una pulsación
-larga y arrastrando (sección 12); el orden manual se guarda y se mantiene al cerrar la app.
-Sin selector de orden ni botón de restablecer en la v1.
+Los favoritos nuevos entran **arriba**. La persona puede reordenarlos con una pulsación larga que
+abre el modo "Mover", con botones para subir, bajar, llevar al principio o al final (sección 12);
+el orden manual se guarda y se mantiene al cerrar la app. Sin selector de orden (ni por título ni
+por signatura, decisión del usuario del 2026-12-24) ni botón de restablecer en la v1.
 
 Registro de descartadas: más antiguo primero (el reciente queda abajo, fuera de vista con
 muchos favoritos) y alfabético por título (exige ordenar con acentos y mayúsculas, y el
@@ -191,7 +196,7 @@ signaturas guardadas al cargar (ADR-033). El resultado de "Comprobar disponibili
 tarjeta no cambia por abrir la ficha (solo lo cambia su propia acción).
 
 La **pulsación larga** sobre el cuerpo de la tarjeta (no sobre el corazón ni, en la tarjeta
-de un solo bloque, sobre el icono de actualizar) inicia el reordenado (sección 12).
+de un solo bloque, sobre el icono de actualizar) entra en el modo "Mover" (sección 12).
 
 #### Ejemplares: varias signaturas o ninguna
 - Un bloque (el único en la tarjeta de un solo bloque; el primero del orden guardado en la de
@@ -398,7 +403,8 @@ actualizar (esquina inferior derecha), y ambos tienen 48 dp.
 - **Icono de actualizar** (solo en la tarjeta de un solo bloque; comprobar, volver a comprobar, reintentar): una petición solo de
   ese libro por pulsación; ninguna automática (ADR-001, ADR-007). Al pulsarlo se
   convierte en indicador de carga y luego aparece el resultado.
-- **Pulsación larga y arrastrar:** reordena el favorito; se guarda al soltar; sin deshacer
+- **Pulsación larga:** entra en el modo "Mover" (botones Al principio, Subir, Bajar, Al final;
+  mantener Subir o Bajar repite); "Listo" y atrás guardan una vez, la X cancela; sin deshacer
   (sección 12).
 - **Corazón de la tarjeta:** quita el favorito al instante, sin confirmación ni deshacer.
 - **"Quitar de favoritos" (libro que ya no está):** igual que el corazón.
@@ -410,7 +416,9 @@ actualizar (esquina inferior derecha), y ambos tienen 48 dp.
 - Icono de favorito en la lista de resultados (la spec lo excluye).
 - Fecha de la última comprobación (decisión del usuario, ADR-033).
 - Comprobar todos los favoritos a la vez; gesto de recargar.
-- Buscar o filtrar dentro de favoritos; compartir. (Reordenar entró el 2026-12-10, sección 12.)
+- Buscar o filtrar dentro de favoritos; compartir. Selector de orden automático (título o
+  signatura): descartado por ahora el 2026-12-24 (favoritos-orden.md, sección 5). (Reordenar
+  entró el 2026-12-10 y se rehízo como modo "Mover" el 2026-12-24, sección 12.)
 
 ## 9. Preguntas para el architect
 Ver [../../open-questions.md](../../open-questions.md), entrada del designer del 2026-12-09
@@ -434,6 +442,20 @@ diseño") y aplicados en cada documento, que sigue Approved.
 | screens/ficha.md, "Interacciones" | Se quita "No hay acciones de reserva, favoritos ni compartir": favoritos pasa a ser un icono de la ficha; reserva y compartir siguen fuera. Nueva interacción: marcar y desmarcar. |
 | screens/ficha.md, "Textos" y "Accesibilidad" | Textos nuevos del corazón y del estado 9; anuncio del estado del corazón. |
 | mockups/busqueda-y-resultados.html y ficha.html | El de búsqueda se mostraría con la barra inferior; el de ficha, con el corazón. En esta propuesta se ilustran en favoritos.html sin tocar los aprobados. |
+
+**Cambios del 2026-12-24 (modo "Mover", sección 12; palabras del usuario: "Apruebo M1 con las otras dos recomendaciones"):**
+
+| Dónde | Cambio |
+|-------|--------|
+| favoritos.md, encabezado | Reordenar pasa de "arrastre, Approved 2026-12-10" a "modo Mover, Approved 2026-12-24" |
+| favoritos.md, "Qué dice la spec" | La spec aún dice "arrastrando"; la reescribe el usuario |
+| favoritos.md, 3 (contenido, barra superior) | Barra contextual del modo; barra de navegación sustituida mientras dura |
+| favoritos.md, 3 (orden y tarjeta) | Pulsación larga entra en el modo; sin selector de orden |
+| favoritos.md, 7 y 8 | Interacción de pulsación larga; selector de orden fuera de la v1 |
+| favoritos.md, 12 | Sustituida entera; el arrastre queda como registro (12.8) |
+| experience.md, "Sensación de uso" | La línea de reordenar describe el modo Mover |
+| visual-criteria.md, 5 y 6 | Componentes y movimiento del modo; fuera tarjeta levantada y hueco |
+| Colores | Ninguno nuevo |
 
 ---
 
@@ -598,134 +620,89 @@ mano): A unos 216 dp, B unos 132 dp, B3 unos 154 dp.
 
 ---
 
-## 12. Reordenar favoritos arrastrando
+## 12. Reordenar favoritos con el modo "Mover"
 
-Estado: **Approved (2026-12-10)**. Palabras del usuario: "Apruebo el diseño de reordenar,
-pásaselo al designer". La aprobación incluye los cambios de 12.7, ya aplicados el mismo día
-en este documento, en experience.md y en visual-criteria.md. Origen: petición del usuario, palabras
-literales: "Quiero otra funcionalidad sobre los favoritos, que se puedan reordenar. Quiero
-decir, que pueda hacer long click sobre un elemento y deslizarlo arriba o abajo." Indicación
-posterior del usuario: "No tengas en cuenta Talkback", así que esta propuesta **no diseña
-nada para TalkBack** (ni alternativa de acciones ni anuncios hablados). Mockup:
-[favoritos-reordenar.html](../mockups/favoritos-reordenar.html).
+Estado: **Approved (2026-12-24)**. Palabras del usuario, transmitidas literalmente por la sesión
+principal: "Apruebo M1 con las otras dos recomendaciones". **Sustituye** al reordenado por
+pulsación larga y arrastre (Approved el 2026-12-10, "Apruebo el diseño de reordenar, pásaselo al
+designer"), que queda retirado. El diseño completo, los estados, los textos y el registro de lo
+descartado están en [favoritos-orden.md](favoritos-orden.md); esta sección es su resumen en el
+contexto de la pantalla. Mockup: [favoritos-orden-alternativas.html](../mockups/favoritos-orden-alternativas.html)
+(M1a y M1b). Origen: "Quiero modificar la funcionalidad de ordenar la lista de favoritos, no
+funciona bien. Dame otras opciones" y "Arrastrar es incómodo".
 
-Decisiones del usuario sobre el diseño (2026-12-10, palabras literales): "Quiero que
-si reordeno algo, ese reordenado se mantenga aunque cierre la app" y "A y sin deshacer,
-prepara tú la viñeta del spec". La sesión principal ya actualizó `docs/product/spec.md` con
-la viñeta. El usuario aprobó después el diseño completo de la sección 12.
+### 12.1 Gesto: cómo se entra
+**Pulsación larga sobre el cuerpo de la tarjeta** (también sobre la portada; fuera del corazón y
+del icono de actualizar). No hay arrastre, ni asas, ni icono nuevo en la barra superior ni pista
+visible; la tarjeta B3 no cambia en la lista normal. Consecuencia asumida: el gesto no se
+descubre solo. Con un solo favorito, cargando o vacío, la pulsación larga no hace nada.
 
-### 12.1 Gesto: cómo se activa (decidido)
-**Pulsación larga sobre el cuerpo de la tarjeta y arrastrar** (opción A del usuario). Sin
-asa de arrastre, sin modo "Reordenar" y sin ninguna pista en pantalla; la tarjeta B3 no
-cambia. Consecuencia asumida: el gesto no se descubre solo.
-
-### 12.2 Comportamiento del arrastre
-- **Levantar:** al mantener pulsado (el tiempo de pulsación larga del sistema) sobre el
-  cuerpo de la tarjeta, esta se levanta con respuesta háptica. Si el dedo se mueve antes de
-  que se cumpla ese tiempo, es un desplazamiento normal de la lista, no un arrastre.
-- **Qué se levanta:** la tarjeta pasa a un fondo un escalón más claro (surfaceContainerHigh,
-  coherente con "superficies tonales en lugar de sombras"), escala 103 % y una sombra suave;
-  sus botones (el corazón y, en la tarjeta de un solo bloque, el icono de actualizar) se
-  atenúan y no responden al toque mientras se arrastra.
-- **Arrastrar:** la tarjeta sigue al dedo **solo en vertical**. Las demás se apartan con un
-  movimiento corto (unos 150-200 ms) y se deja un **hueco con borde discontinuo** (outline,
-  16 dp de esquina) del alto de la tarjeta arrastrada, que marca el destino. La tarjeta
-  cambia de sitio cuando su centro pasa por el de la vecina.
-- **Autodesplazamiento:** si el borde de la tarjeta entra en una franja de unos 72 dp en la
-  parte superior o inferior de la lista, esta se desplaza, más rápido cuanto más cerca del
-  borde. Se detiene al salir de la franja o al soltar. La franja inferior termina sobre la
-  barra de navegación, nunca debajo.
-- **Soltar:** la tarjeta baja a su hueco (unos 150 ms), pierde la elevación y hay un toque
-  háptico breve. El orden se guarda en ese momento. Sin snackbar ni confirmación.
-- **Cancelar (decidido):** soltar en el hueco original deja el orden como estaba. Si el
-  sistema interrumpe el gesto (llamada, etc.), la tarjeta vuelve a su posición anterior y
-  no se guarda ningún cambio.
-- **Sin deshacer (decidido):** no hay snackbar ni "Deshacer" tras reordenar.
-- **Movimiento reducido:** con "reducir animaciones", las tarjetas saltan a su sitio sin
-  desplazamiento animado y sin escala; el háptico y el hueco se mantienen.
+### 12.2 El modo
+- **Barra superior contextual** (sustituye a la de "Favoritos" mientras dura): X "Cancelar",
+  título "Mover favorito" y acción "Listo".
+- **Tarjeta marcada:** fondo `secondaryContainer` y contorno de 3 dp `primary`. Las demás no
+  cambian, pero sin corazón ni icono de actualizar, que no responden durante el modo.
+- **Barra inferior fija de 64 dp** (sustituye a la de navegación, que se oculta): Al principio,
+  Subir, Bajar, Al final. Los imposibles (en la primera o última tarjeta) al 38 % y sin respuesta.
+- **Mantener pulsado:** Subir o Bajar mueven 1 con un toque; al mantener, a los 0,4 s repiten
+  (unas 3 posiciones por segundo) y a 1 s aceleran (unas 8); se paran al soltar o al llegar al
+  extremo. Cifras sin probar en el dispositivo (Minor).
+- **La lista se desplaza** para que la tarjeta marcada no salga de la vista. Cada movimiento es
+  visual hasta salir.
+- **Salir:** "Listo" y atrás (botón o gesto) conservan lo hecho y guardan **una sola vez**; la
+  **X** descarta todo y deja el orden de antes de entrar. Sin deshacer global.
+- Rotar conserva el modo. No se pide nada a la red. Movimiento reducido: la tarjeta salta a su
+  sitio sin desplazamiento animado.
 
 ### 12.3 Convivencia con la tarjeta actual
-- **Portada (Approved 2026-12-22, "Apruebo el diseño A."):** la portada es parte del cuerpo de la
-  tarjeta; la pulsación larga sobre ella inicia el reordenado y viaja con la tarjeta levantada. El
-  hueco discontinuo no lleva portada. Tocarla (pulsación corta) abre la ficha.
-- **Tocar** (pulsación corta) sigue abriendo la ficha; el icono de actualizar y el corazón
-  conservan su toque. La pulsación larga solo se reconoce fuera de los iconos de 48 dp (dos en la tarjeta de un
-  solo bloque; solo el corazón en la de varios bloques; el pie no es un botón).
-- **Tarjeta de varios bloques:** mide unos 166 dp como máximo (no crece con el número de
-  ejemplares), así que el arrastre no necesita un autodesplazamiento largo; el hueco usa su alto
-  real y se mueve entera.
-- **Comprobaciones en curso** (solo tarjetas de un solo bloque): se puede arrastrar una tarjeta que está "Comprobando…" y se
-  pueden arrastrar otras mientras alguna comprueba. El resultado de cada comprobación
-  (disponible, no disponible, error) viaja con su tarjeta; si llega durante el arrastre, la
-  línea de estado cambia en su sitio (la tarjeta puede variar de alto; es poco frecuente y
-  se acepta).
-- **Quitar durante un arrastre:** no es posible (el corazón no responde mientras se arrastra).
-- **Cambiar de pestaña** no es posible durante un arrastre (el dedo está ocupado).
+- **Tocar** (pulsación corta) fuera del modo sigue abriendo la ficha; el corazón y el icono de
+  actualizar conservan su toque. La pulsación larga solo se reconoce fuera de los iconos de 48 dp
+  (dos en la tarjeta de un solo bloque; solo el corazón en la de varios bloques; el pie no es un
+  botón).
+- **Portada (Approved 2026-12-22):** es parte del cuerpo de la tarjeta; la pulsación larga sobre
+  ella entra en el modo y la portada viaja con la tarjeta marcada.
+- **Comprobaciones en curso** (un solo bloque): no impiden entrar ni mover; el resultado viaja
+  con su tarjeta. Las tarjetas de varios bloques (unos 166 dp como máximo) se mueven enteras.
+- **Quitar y cambiar de pestaña** no son posibles durante el modo.
 
-### 12.4 Orden y persistencia (decidido)
-Palabras del usuario: "Quiero que si reordeno algo, ese reordenado se mantenga aunque
-cierre la app". Por tanto:
+### 12.4 Orden y persistencia (decidido, sin cambios)
+Palabras del usuario (2026-12-10): "Quiero que si reordeno algo, ese reordenado se mantenga
+aunque cierre la app". Por tanto:
 - El orden manual **se guarda** y se mantiene al cerrar y abrir la app.
-- Un favorito nuevo entra **arriba** (como hoy) y el resto conserva su orden.
-- **Sin botón "Restablecer orden"** en la v1.
-- Un favorito que se quita y se vuelve a añadir entra arriba.
-- Cambia el esquema de datos y el contrato: lo decide el architect (open-questions.md).
-- Al reordenar no se hace ninguna petición de red.
+- Un favorito nuevo entra **arriba** y el resto conserva su orden; uno que se quita y se vuelve a
+  añadir entra arriba.
+- **Sin botón "Restablecer orden"** y **sin selector de orden** en la v1 (decisión 2 del usuario,
+  2026-12-24: sin selector automático por ahora).
+- Cómo se guarda (solo al salir o cada paso) lo decide el architect (open-questions.md).
 
-### 12.5 Estados límite
-- **Un solo favorito:** la pulsación larga no hace nada (sin elevación ni háptico).
-- **Cargando (esqueleto) y vacío:** sin arrastre.
-- **Fuente al 200 %:** caben una o dos tarjetas por pantalla, así que el arrastre largo
-  depende del autodesplazamiento; el comportamiento es el mismo y nada se corta (el título
-  sigue limitado a 2 líneas con elipsis).
-- **Modo oscuro:** la sombra se ve poco; el escalón de color de la tarjeta levantada
-  (surfaceContainerHigh oscuro #272A30) y el borde discontinuo del hueco (outline #8C9199) la
-  distinguen. Sin colores nuevos.
-- **Contraste** (estimación a mano, sin herramienta): el borde discontinuo con outline sobre
-  surface, 4,49:1 claro y 5,83:1 oscuro (calculado en visual-criteria.md).
+### 12.5 Accesibilidad (Minor)
+Cuatro acciones personalizadas en la tarjeta (Mover al principio / Subir / Bajar / Mover al
+final) que mueven y guardan sin entrar en el modo; en el modo, botones normales (sin repetición
+con TalkBack), foco en la tarjeta marcada y anuncio "{título}, posición {n} de {m}" al soltar o
+cada 1 s. Detalle en favoritos-orden.md, 1.5. **Sustituye a "No tengas en cuenta Talkback"** del
+2026-12-10 para esta función.
 
 ### 12.6 Textos
-No hay textos nuevos visibles: el gesto no tiene etiquetas ni pistas. (Ninguna descripción
-hablada: fuera de esta propuesta por indicación del usuario.)
+Mover favorito (título) / Cancelar (X) / Listo / Al principio / Subir / Bajar / Al final. Tabla
+completa en favoritos-orden.md, sección 3.
 
-### 12.7 Cambios en los diseños aprobados (aplicados el 2026-12-10)
-- **Spec:** ya actualizada por la sesión principal (no la toca el designer).
-- **favoritos.md, sección 3, "Orden de la lista":** sustituir el párrafo actual
-  ("**Recomendación: el último añadido, primero** (lo que el contrato ya prevé, ADR-035).
-  Alternativas: ... Sin selector de orden en la v1.") por: "Los favoritos nuevos entran
-  **arriba**. La persona puede reordenarlos con una pulsación larga y arrastrando (sección
-  12); el orden manual se guarda y se mantiene al cerrar la app. Sin selector de orden ni
-  botón de restablecer en la v1." Dejar las alternativas de orden (más antiguo primero,
-  alfabético) en un registro de descartadas.
-- **favoritos.md, sección 3, "Tarjeta de favorito":** añadir una frase: "La pulsación larga
-  sobre el cuerpo de la tarjeta (no sobre el corazón ni el icono de actualizar) inicia el
-  reordenado (sección 12)." Y en "Qué dice la spec": añadir el reordenado.
-- **favoritos.md, sección 7 (Interacciones):** añadir "**Pulsación larga y arrastrar:**
-  reordena el favorito; se guarda al soltar; sin deshacer."
-- **favoritos.md, sección 8 (Qué se ha dejado fuera):** quitar "Reordenar" de "Reordenar,
-  buscar o filtrar dentro de favoritos; compartir" (quedaría "Buscar o filtrar ...").
-- **favoritos.md, encabezado:** la sección 12 pasa de Draft a Approved, con las palabras del
-  usuario y la fecha.
-- **experience.md, "Sensación de uso":** añadir: "Favoritos: una pulsación larga sobre una
-  tarjeta la levanta (con un toque háptico) y se puede arrastrar arriba o abajo para
-  reordenar; el orden se guarda al soltar y se conserva al cerrar la app. Sin asas, sin modo
-  de edición y sin deshacer."
-- **visual-criteria.md, sección 5 (componentes):** añadir "Tarjeta levantada al reordenar
-  (Favoritos): fondo surfaceContainerHigh, escala 103 %, sombra suave; las demás se apartan y
-  queda un hueco con borde discontinuo outline de 16 dp de esquina." **Sección 6
-  (movimiento):** añadir "Reordenar: las tarjetas se apartan y se asientan en unos 150-200
-  ms; con 'reducir animaciones' saltan sin desplazamiento ni escala. Háptico al levantar y
-  al soltar."
-- **busqueda-y-resultados.md y ficha.md:** sin cambios. Ningún cambio de colores.
+### 12.7 Cambios en los diseños aprobados (aplicados el 2026-12-24)
+Aprobados con las palabras del usuario de arriba y ya aplicados:
+- **favoritos.md:** sección 3 ("Orden de la lista" y el párrafo de la tarjeta), 7 (interacciones),
+  8 (fuera de la v1), la barra superior (sección 3, contenido) y esta sección 12.
+- **experience.md, "Sensación de uso":** la línea de reordenar.
+- **visual-criteria.md, secciones 5 y 6:** componentes y movimiento del modo; fuera la tarjeta
+  levantada y el hueco discontinuo.
+- **Spec:** la viñeta de reordenar (docs/product/spec.md, línea 54) la reescribe el usuario.
+- **busqueda-y-resultados.md y ficha.md:** sin cambios. Ningún color nuevo.
 
-### 12.8 Registro de alternativas descartadas
-- Activación: asa de arrastre siempre visible (B) y modo "Reordenar" con botón en la barra
-  superior (C). Descartadas por el usuario ("A").
-- Persistencia: orden solo de la sesión (B) y orden guardado con "Restablecer orden" (C).
-  Descartadas por el usuario (orden guardado, sin restablecer).
-- Deshacer: snackbar "Deshacer" tras reordenar. Descartado por el usuario ("sin deshacer").
-- TalkBack y alternativa de teclado o switch: no se diseñan (indicación del usuario: "No
-  tengas en cuenta Talkback").
+### 12.8 Registro: el arrastre retirado (2026-12-24)
+El reordenado por pulsación larga y arrastre (levantar la tarjeta con escala 103 % y sombra, hueco
+discontinuo, autodesplazamiento de bordes, soltar para guardar) queda retirado: "Arrastrar es
+incómodo". Las alternativas B (asas), C (selector) y D (A + C), la A con hoja inferior, M2 y M3
+están descartadas (favoritos-orden.md, sección 5). Del arrastre se conservan el orden guardado, la
+entrada arriba y la ausencia de deshacer y de restablecer. El mockup
+[favoritos-reordenar.html](../mockups/favoritos-reordenar.html) es solo registro.
 
 ---
 
@@ -895,8 +872,8 @@ De arriba abajo, relleno de 16 dp (cabecera y corazón sin cambios):
    primary (B3) no se recomienda.
 4. **Sin icono de actualizar, sin estado de disponibilidad, sin "Ya no está".**
 
-Toda la tarjeta (salvo el corazón) abre la ficha, como hoy. La pulsación larga inicia el
-reordenado. Altura (cálculo a mano, 360 dp, título de una línea): unos 166 dp
+Toda la tarjeta (salvo el corazón) abre la ficha, como hoy. La pulsación larga entra en el
+modo "Mover". Altura (cálculo a mano, 360 dp, título de una línea): unos 166 dp
 (antes: más de 2.000 dp con 38 ejemplares). La tarjeta de un solo bloque no cambia (unos 154 dp).
 
 ### 14.4 Incoherencias del modelo híbrido (el usuario debe conocerlas)
@@ -1014,7 +991,7 @@ De arriba abajo, relleno de 16 dp, sin cambios en cabecera ni en el corazón:
 **Toda la tarjeta (salvo el corazón) abre la ficha**, como hoy. El pie **no es un botón**: no
 tiene área táctil propia, no recibe foco aparte y no cambia de color al pulsar distinto del
 resto de la tarjeta. Solo dice adónde lleva y qué se encuentra allí. La pulsación larga sigue
-iniciando el reordenado y solo se excluye sobre el corazón.
+entrando en el modo "Mover" y solo se excluye sobre el corazón.
 
 **Texto del pie.** Recomendado: **"Ver disponibilidad en la ficha"** (30 caracteres; cabe en
 una línea a 360 dp). El texto del usuario, "Ir al detalle para comprobar disponibilidad" (44),
@@ -1087,11 +1064,10 @@ contenido guardado (con o sin línea de resto, sin ejemplares, datos ausentes).
 - **Error de red al comprobar:** deja de existir en la tarjeta; lo cubre el error de la ficha.
 
 ### 14.6 Reordenar (sección 12) con la nueva tarjeta
-- El gesto no cambia. **El único icono atenuado al levantar es el corazón** (antes eran el
-  corazón y el de actualizar). La flecha del pie no es un botón y no se atenúa.
-- El hueco punteado mide lo que la tarjeta levantada (unos 140 a 166 dp). La sección 12.3
-  sobre comprobaciones en curso queda sin objeto: la tarjeta ya no cambia de alto durante el
-  arrastre.
+- (Redactado para el arrastre, retirado el 2026-12-24; ver sección 12.) En el modo "Mover" la
+  tarjeta de varios bloques se mueve entera (unos 140 a 166 dp), sin corazón mientras dura el
+  modo, y la flecha del pie no es un botón. Las comprobaciones en curso solo existen en las de
+  un solo bloque.
 
 ### 14.7 Decisiones que necesita el usuario (máximo 3)
 1. **¿Vale para todas las tarjetas o solo para las de varios ejemplares?** Recomendación:

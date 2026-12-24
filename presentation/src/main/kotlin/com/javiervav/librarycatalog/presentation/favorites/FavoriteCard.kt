@@ -3,7 +3,10 @@ package com.javiervav.librarycatalog.presentation.favorites
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -38,15 +41,16 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
+import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.isTraversalGroup
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
@@ -65,6 +69,13 @@ import com.javiervav.librarycatalog.presentation.common.CoverImage
 import com.javiervav.librarycatalog.presentation.common.CoverSize
 import com.javiervav.librarycatalog.presentation.common.ErrorUIModel
 import com.javiervav.librarycatalog.presentation.search.availableColor
+
+/** Outline of the marked card in the move mode (favoritos.md, 12.2). */
+private val MarkedOutline = 3.dp
+
+/** In the move mode the card's buttons are neither drawn nor read, but keep their space. */
+private fun Modifier.hiddenInMoveMode(hidden: Boolean): Modifier =
+    if (hidden) alpha(0f).clearAndSetSemantics { } else this
 
 /** Colour role of the status line; never the only cue (an icon and a text always go with it). */
 private enum class StatusTone { Neutral, Available, Error }
@@ -116,10 +127,15 @@ private fun AvailabilityCheckUIModel.isResult(): Boolean = when (this) {
  * availability line. Tapping the card (outside the two buttons) opens the detail. Accessibility
  * order: body, refresh icon, heart.
  *
- * Reordering (ui-models.md, 5c.8): [bodyModifier] goes on the body layer, the one with the click,
- * and carries the long-press drag gesture. [liftProgress] (0 to 1) is how lifted the card is: the
- * background goes from surfaceContainer to surfaceContainerHigh and the icons are dimmed. Scale,
- * shadow and offset are applied by the list, outside the card.
+ * Move mode (ui-models.md, 5c.11): [onLongClick] (null when the mode cannot start) goes on the
+ * body layer next to the click and enters the mode. With [moveMode] on, the heart, the refresh
+ * icon and "Quitar de favoritos" are not drawn nor answer (their space stays, so the list does not
+ * jump) and the body has neither click nor long click. The [marked] card is the one that moves:
+ * secondaryContainer background and a 3 dp primary outline.
+ *
+ * TalkBack (M12): [moveSteps] are the steps that make sense for this card outside the mode (empty
+ * when the mode is on, an order is pending or there is nothing to move); each one becomes a custom
+ * action on the body that calls [onMoveStep].
  */
 @Composable
 internal fun FavoriteCard(
@@ -129,10 +145,12 @@ internal fun FavoriteCard(
     onRemoveClick: () -> Unit,
     modifier: Modifier = Modifier,
     bodyFocusRequester: FocusRequester? = null,
-    bodyModifier: Modifier = Modifier,
-    liftProgress: Float = 0f,
+    onLongClick: (() -> Unit)? = null,
+    moveMode: Boolean = false,
+    marked: Boolean = false,
+    moveSteps: Set<MoveStep> = emptySet(),
+    onMoveStep: (MoveStep) -> Unit = {},
 ) {
-    val iconAlpha = buttonAlpha(liftProgress)
     val copies = favorite.copies
     val groups = when (copies) {
         is FavoriteCopiesUIModel.SingleBlock -> listOfNotNull(copies.group)
@@ -153,6 +171,7 @@ internal fun FavoriteCard(
         )
     }
     val shape = RoundedCornerShape(16.dp)
+    val moveActions = moveActions(if (moveMode) emptySet() else moveSteps, onMoveStep)
 
     // The result is announced only when a check ends while the card is on screen, not every time
     // the card is composed again (for example when it scrolls back into view).
@@ -172,12 +191,9 @@ internal fun FavoriteCard(
             .fillMaxWidth()
             .clip(shape)
             .background(
-                lerp(
-                    MaterialTheme.colorScheme.surfaceContainer,
-                    MaterialTheme.colorScheme.surfaceContainerHigh,
-                    liftProgress,
-                ),
+                if (marked) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surfaceContainer,
             )
+            .then(if (marked) Modifier.border(MarkedOutline, MaterialTheme.colorScheme.primary, shape) else Modifier)
             .semantics { isTraversalGroup = true },
     ) {
         // Body: a layer behind the content, so that the two buttons are separate elements.
@@ -185,11 +201,23 @@ internal fun FavoriteCard(
             modifier = Modifier
                 .matchParentSize()
                 .then(if (bodyFocusRequester != null) Modifier.focusRequester(bodyFocusRequester) else Modifier)
-                .then(bodyModifier)
-                .clickable(onClickLabel = stringResource(R.string.favorites_action_open_detail), onClick = onClick)
+                .then(
+                    if (moveMode) {
+                        // No click in the mode; the marked card stays focusable for the accessibility focus.
+                        if (marked) Modifier.focusable() else Modifier
+                    } else {
+                        Modifier.combinedClickable(
+                            onClickLabel = stringResource(R.string.favorites_action_open_detail),
+                            onLongClickLabel = onLongClick?.let { stringResource(R.string.favorites_move_title) },
+                            onLongClick = onLongClick,
+                            onClick = onClick,
+                        )
+                    },
+                )
                 .semantics {
                     contentDescription = bodyDescription
                     traversalIndex = 0f
+                    if (moveActions.isNotEmpty()) customActions = moveActions
                 },
         )
         // Right padding is 4 dp: the 48 dp buttons keep their area and the icons sit 16 dp in.
@@ -219,9 +247,10 @@ internal fun FavoriteCard(
                         )
                         IconButton(
                             onClick = onRemoveClick,
+                            enabled = !moveMode,
                             modifier = Modifier
                                 .size(48.dp)
-                                .alpha(iconAlpha)
+                                .hiddenInMoveMode(moveMode)
                                 .semantics { traversalIndex = 2f },
                         ) {
                             Icon(
@@ -257,7 +286,7 @@ internal fun FavoriteCard(
                         style = style,
                         onRemoveClick = onRemoveClick,
                         modifier = Modifier.padding(top = 8.dp, end = 12.dp, bottom = 12.dp),
-                        contentAlpha = iconAlpha,
+                        hidden = moveMode,
                     )
                 } else {
                     AvailabilityLine(
@@ -265,7 +294,7 @@ internal fun FavoriteCard(
                         style = style,
                         title = favorite.title,
                         onRefreshClick = onRefreshClick,
-                        iconAlpha = iconAlpha,
+                        hidden = moveMode,
                     )
                 }
             }
@@ -282,6 +311,27 @@ internal fun FavoriteCard(
                         traversalIndex = 3f
                     },
             )
+        }
+    }
+}
+
+/** M12: the custom actions of [steps], in the order top, up, down, bottom. Each saves at once. */
+@Composable
+private fun moveActions(steps: Set<MoveStep>, onMoveStep: (MoveStep) -> Unit): List<CustomAccessibilityAction> {
+    val top = stringResource(R.string.favorites_move_action_top)
+    val up = stringResource(R.string.favorites_move_action_up)
+    val down = stringResource(R.string.favorites_move_action_down)
+    val bottom = stringResource(R.string.favorites_move_action_bottom)
+    return MoveStep.entries.filter { it in steps }.map { step ->
+        val label = when (step) {
+            MoveStep.TOP -> top
+            MoveStep.UP -> up
+            MoveStep.DOWN -> down
+            MoveStep.BOTTOM -> bottom
+        }
+        CustomAccessibilityAction(label) {
+            onMoveStep(step)
+            true
         }
     }
 }
@@ -464,7 +514,7 @@ private fun AvailabilityLine(
     style: StatusStyle,
     title: String,
     onRefreshClick: () -> Unit,
-    iconAlpha: Float,
+    hidden: Boolean,
 ) {
     val checking = check == AvailabilityCheckUIModel.Checking
     val description = check.refreshDescription()
@@ -485,13 +535,22 @@ private fun AvailabilityLine(
         Box(
             modifier = Modifier
                 .size(48.dp)
-                .alpha(iconAlpha)
+                .hiddenInMoveMode(hidden)
                 .clip(CircleShape)
-                .then(if (checking) Modifier else Modifier.clickable(role = Role.Button, onClick = onRefreshClick))
-                .semantics(mergeDescendants = true) {
-                    contentDescription = description
-                    traversalIndex = 1f
-                },
+                .then(
+                    if (checking || hidden) Modifier else Modifier.clickable(role = Role.Button, onClick = onRefreshClick),
+                )
+                // Hidden: no description at all (the clearing modifier above also drops it).
+                .then(
+                    if (hidden) {
+                        Modifier
+                    } else {
+                        Modifier.semantics(mergeDescendants = true) {
+                            contentDescription = description
+                            traversalIndex = 1f
+                        }
+                    },
+                ),
             contentAlignment = Alignment.Center,
         ) {
             if (checking) {
@@ -513,7 +572,7 @@ private fun NotInCatalogLine(
     style: StatusStyle,
     onRemoveClick: () -> Unit,
     modifier: Modifier = Modifier,
-    contentAlpha: Float = 1f,
+    hidden: Boolean = false,
 ) {
     Column(modifier = modifier.fillMaxWidth()) {
         StatusText(style = style, modifier = Modifier.heightIn(min = 24.dp))
@@ -525,11 +584,12 @@ private fun NotInCatalogLine(
         )
         TextButton(
             onClick = onRemoveClick,
+            enabled = !hidden,
             modifier = Modifier
                 .padding(top = 4.dp)
                 .offset(x = (-12).dp)
                 .heightIn(min = 48.dp)
-                .alpha(contentAlpha)
+                .hiddenInMoveMode(hidden)
                 .semantics { traversalIndex = 1f },
             contentPadding = PaddingValues(horizontal = 12.dp),
         ) {

@@ -1,8 +1,9 @@
 # Criterios visuales
 
 Estado: Approved (2026-12-09). Tarjeta levantada y movimiento al reordenar favoritos
-(secciones 5 y 6) añadidos el 2026-12-10; palabras del usuario: "Apruebo el diseño de
-reordenar, pásaselo al designer". Ampliado el 2026-12-09 con los componentes y estados de
+(secciones 5 y 6) añadidos el 2026-12-10 y **sustituidos el 2026-12-24 por el modo "Mover"**
+(secciones 5 y 6); palabras del usuario: "Apruebo M1 con las otras dos recomendaciones"
+(antes: "Apruebo el diseño de reordenar, pásaselo al designer"). Ampliado el 2026-12-09 con los componentes y estados de
 Favoritos (secciones 1, 5 y 7); palabras del usuario: "Confirmo la recomendada, apruebo el
 diseño". Botón de buscar (sección 5): se mantiene el original
 (primary / onPrimary), aprobado con las palabras del usuario: "Perdón, me equivoqué de
@@ -270,9 +271,15 @@ claro (4,66); surfaceDim no se usa en las pantallas aprobadas.
   (14 sp, peso medio, onSurfaceVariant). El pie no es un botón: sin área táctil ni foco
   propios. Sin colores nuevos.
 
-- Tarjeta levantada al reordenar (Favoritos, 2026-12-10): fondo surfaceContainerHigh, escala
-  103 % y sombra suave; las demás tarjetas se apartan y queda un hueco con borde discontinuo
-  outline de 16 dp de esquina. Sin colores nuevos.
+- Modo "Mover" de Favoritos (2026-12-24, sustituye a la tarjeta levantada y al hueco
+  discontinuo del arrastre, retirado; palabras del usuario: "Apruebo M1 con las otras dos
+  recomendaciones"): barra superior contextual (X de 48 dp, título "Mover favorito" y acción de
+  texto "Listo" en primary) con el fondo de la barra superior habitual; tarjeta marcada con
+  fondo secondaryContainer y contorno de 3 dp primary (el contorno evita depender solo del
+  color); barra inferior fija de 64 dp, mismo contenedor surfaceContainer que la de
+  navegación, con cuatro botones iguales de 64 dp de alto (icono de 24 dp y etiqueta de 11 sp,
+  onSurface); los imposibles al 38 % de opacidad. Las demás tarjetas, sin corazón ni icono de
+  actualizar durante el modo. Sin colores nuevos. Detalle: screens/favoritos-orden.md.
 
 ### Barra inferior de tres elementos y botón de la tarjeta de socio (Approved 2026-12-11; altura CONFIRMADA)
 
@@ -373,10 +380,14 @@ sobre #0061A4 daría 2,66). Pendiente para el developer en docs/open-questions.m
 - Portada ampliada de la ficha (2026-12-23): fundido de 200 ms de toda la capa al abrir y al
   cerrar (también con atrás, sin animación predictiva); sin fundido con "reducir animaciones".
   Sin movimiento ni escala.
-- Reordenar favoritos (2026-12-10): al levantar y al soltar hay respuesta háptica; las
-  tarjetas se apartan y se asientan en unos 150-200 ms. Con "reducir animaciones" saltan sin
-  desplazamiento ni escala (el háptico y el hueco se mantienen). El soporte de háptico y de
-  "reducir animaciones" no está verificado; lo comprobará el architect al implementar.
+- Modo "Mover" de Favoritos (2026-12-24, sustituye al movimiento del arrastre): la tarjeta
+  marcada cambia de sitio con un desplazamiento corto (unos 150 ms) y la lista se desplaza para
+  mantenerla a la vista; mantener Subir o Bajar repite a unas 3 posiciones por segundo tras 0,4
+  s y a unas 8 tras 1 s (cifras sin probar en el dispositivo; se ajustan al probar). Respuesta
+  háptica breve al entrar y al llegar a un extremo. Con "reducir animaciones" la tarjeta salta
+  a su sitio sin desplazamiento animado. La entrada y salida del modo, y el cambio de barras,
+  son un fundido breve de M3. El soporte de háptico y de "reducir animaciones" no está
+  verificado; lo comprobará el architect al implementar.
 
 ## 7. Accesibilidad
 

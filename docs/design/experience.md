@@ -1,7 +1,10 @@
 # Experiencia
 
-Estado: Approved (2026-12-09). Reordenar favoritos añadido el 2026-12-10; palabras del
-usuario: "Apruebo el diseño de reordenar, pásaselo al designer". Navegación y teclado actualizados el 2026-12-09 por la
+Estado: Approved (2026-12-09). Reordenar favoritos añadido el 2026-12-10 (arrastre; palabras
+del usuario: "Apruebo el diseño de reordenar, pásaselo al designer") y **sustituido el
+2026-12-24 por el modo "Mover"**; palabras del usuario, transmitidas por la sesión principal:
+"Apruebo M1 con las otras dos recomendaciones" ("Sensación de uso", screens/favoritos-orden.md).
+Navegación y teclado actualizados el 2026-12-09 por la
 pantalla de Favoritos; palabras del usuario: "Confirmo la recomendada, apruebo el diseño"
 (screens/favoritos.md, sección 10). Revisado el principio 4 y la navegación
 (docs/open-questions.md, entradas 17, 22-24) y aprobado de nuevo por el usuario el
@@ -105,10 +108,14 @@ tras la prueba del usuario (visual-criteria.md, sección 5).
   varios idénticos). Con varios ejemplares distintos la tarjeta muestra solo la primera
   signatura, cuántos ejemplares más hay y un pie "Ver disponibilidad en la ficha": se mira en
   la ficha (aprobado el 2026-12-10). Quitar un favorito es inmediato, sin confirmación ni deshacer.
-- Favoritos, reordenar: una pulsación larga sobre una tarjeta la levanta (con un toque
-  háptico) y se puede arrastrar arriba o abajo; el orden se guarda al soltar y se conserva
-  al cerrar la app, y los favoritos nuevos entran arriba. Sin asas, sin modo de edición y
-  sin deshacer.
+- Favoritos, reordenar (sustituido el 2026-12-24 por el modo "Mover"; el arrastre queda
+  retirado porque "arrastrar es incómodo"): una pulsación larga sobre una tarjeta abre un
+  modo con cuatro botones (Al principio, Subir, Bajar, Al final); mantener pulsado Subir o
+  Bajar repite el movimiento, así que mover varias posiciones es un gesto continuo y no
+  exige precisión. "Listo" y atrás guardan una sola vez; la X cancela y deja el orden de
+  antes. El orden se conserva al cerrar la app y los favoritos nuevos entran arriba. Sin
+  arrastre, sin hoja inferior, sin selector de orden y sin deshacer. Dentro del modo la
+  persona solo mueve: no abre fichas ni quita favoritos hasta salir.
 
 ## Portadas (Approved 2026-12-17)
 

@@ -1,6 +1,6 @@
 # Navegación
 
-Derived from: [ADR-002](adr/ADR-002-versiones-base-toolchain.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md), [ADR-022](adr/ADR-022-modelos-de-ui-propios.md), [ADR-025](adr/ADR-025-estado-tras-cierre-del-proceso.md); sección 6 además de [ADR-033](adr/ADR-033-datos-de-favoritos-y-peticiones.md), [ADR-035](adr/ADR-035-fuente-unica-de-verdad-de-favoritos.md) y [ADR-036](adr/ADR-036-navegacion-con-pestanas.md); sección 6b de [ADR-042](adr/ADR-042-selector-de-imagen.md), [ADR-044](adr/ADR-044-tercer-destino-tarjeta-de-socio.md) y [ADR-045](adr/ADR-045-barra-inferior-propia.md); nota de la sección 7 del 2026-12-23 de [ADR-055](adr/ADR-055-portada-ampliada-en-la-ficha.md) (Accepted el 2026-12-23, sin cambios de navegación)
+Derived from: [ADR-002](adr/ADR-002-versiones-base-toolchain.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md), [ADR-022](adr/ADR-022-modelos-de-ui-propios.md), [ADR-025](adr/ADR-025-estado-tras-cierre-del-proceso.md); sección 6 además de [ADR-033](adr/ADR-033-datos-de-favoritos-y-peticiones.md), [ADR-035](adr/ADR-035-fuente-unica-de-verdad-de-favoritos.md) y [ADR-036](adr/ADR-036-navegacion-con-pestanas.md); sección 6b de [ADR-042](adr/ADR-042-selector-de-imagen.md), [ADR-044](adr/ADR-044-tercer-destino-tarjeta-de-socio.md) y [ADR-045](adr/ADR-045-barra-inferior-propia.md); nota de la sección 7 del 2026-12-23 de [ADR-055](adr/ADR-055-portada-ampliada-en-la-ficha.md) (Accepted el 2026-12-23, sin cambios de navegación); nota de la sección 7 del 2026-12-24 de [ADR-056](adr/ADR-056-modo-mover-para-reordenar-favoritos.md) (Accepted el 2026-12-24, vigente desde O2: barra oculta y atrás durante el modo Mover)
 
 > **Estado: Vigente.** Aprobado por el usuario el 2026-12-07. La **sección 6b** (tercer
 > destino "Tarjeta de socio" y barra propia, ADR-044 y ADR-045, Accepted el 2026-12-11)
@@ -705,6 +705,22 @@ usuario en dispositivo (2026-12-11). La UI no tiene tests unitarios; las funcion
   Contingencia (no vigente): si la comprobación 4 de `ui-models.md`, 7.10 falla en el dispositivo,
   la salida es la opción B del punto 1 de ADR-055 (destino propio, como `MemberCardImage`), con un
   ADR nuevo; solo entonces se añaden aquí la clave, la entrada y su atrás.
+- 2026-12-24: modo "Mover" de Favoritos
+  ([ADR-056](adr/ADR-056-modo-mover-para-reordenar-favoritos.md), Accepted el 2026-12-24, "Acepto
+  ADR-056 con las tres recomendaciones"; **vigente desde O2**). Sin claves, rutas ni entradas nuevas.
+  Punto 3a aceptado (A1, nota a ADR-036, P2):
+  - `FavoritesScreen` gana `onMoveModeChange: (Boolean) -> Unit = {}` (callback de UI, no `UIEvent`);
+  - `AppNavigation` guarda `favoritesMoveMode` con `rememberSaveable` y lo pasa a la raíz de Favoritos
+    como `TopLevelScaffold(showBottomBar = !favoritesMoveMode)`. La barra desaparece y aparece al
+    instante, y no parpadea al rotar;
+  - mientras dura el modo, atrás lo cierra como "Listo", con un `BackHandler` habilitado dentro de
+    `FavoritesScreen`, el mismo mecanismo que la portada ampliada, comprobado en el dispositivo
+    (ADR-055). **No** va a Búsqueda ni sale de la app. Un segundo atrás, ya fuera del modo, sigue la
+    regla de 6.4 (raíz de Favoritos → Búsqueda);
+  - sin barra no se puede cambiar de pestaña, así que `scrollToTopRequest` no llega durante el modo;
+  - la decisión P2 de ADR-036 (la barra dentro de cada raíz de pestaña) no cambia.
+
+  Detalle en `ui-models.md`, 5c.11 (regla M7 y "Navegación").
 
 ## Fuentes
 

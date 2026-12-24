@@ -1,6 +1,6 @@
 # Modelos de UI: UIState, UIEvent, Mutation y UIModel por pantalla
 
-Derived from: [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-007](adr/ADR-007-politica-de-red.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-011](adr/ADR-011-modelo-de-errores.md), [ADR-012](adr/ADR-012-librerias-de-tests-unitarios.md), [ADR-014](adr/ADR-014-paginacion-de-resultados.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md), [ADR-021](adr/ADR-021-implementacion-por-pasos.md), [ADR-022](adr/ADR-022-modelos-de-ui-propios.md), [ADR-023](adr/ADR-023-timeouts-por-defecto.md), [ADR-024](adr/ADR-024-texto-de-busqueda-en-la-ui.md), [ADR-025](adr/ADR-025-estado-tras-cierre-del-proceso.md), [ADR-026](adr/ADR-026-revision-por-bloques.md), [ADR-030](adr/ADR-030-busqueda-con-un-unico-resultado.md) (solo sección 7), [ADR-032](adr/ADR-032-busqueda-por-palabra-clave.md) (solo sección 7.1, pasos 10 y 11); [ADR-033](adr/ADR-033-datos-de-favoritos-y-peticiones.md), [ADR-034](adr/ADR-034-persistencia-local-room-3.md) y [ADR-035](adr/ADR-035-fuente-unica-de-verdad-de-favoritos.md) (secciones 3, 5b, 5c y 7.3); [ADR-036](adr/ADR-036-navegacion-con-pestanas.md) (solo 7.3, paso F11); [ADR-037](adr/ADR-037-orden-manual-de-favoritos.md), [ADR-038](adr/ADR-038-arrastre-para-reordenar.md) y [ADR-039](adr/ADR-039-orden-provisional-en-la-pantalla.md) (solo las partes de reordenar de 5c.2 y 5c.6, la sección 5c.8 y la 7.4); [ADR-040](adr/ADR-040-comprobacion-solo-en-favoritos-de-un-bloque.md) (tarjeta de un bloque y de varios bloques en 5c.1 y 5c.4 a 5c.8, y la sección 7.5); [ADR-041](adr/ADR-041-almacenamiento-de-tarjetas-de-socio.md) a [ADR-045](adr/ADR-045-barra-inferior-propia.md) (secciones 5d, 5e y 7.7); [ADR-046](adr/ADR-046-portadas-en-lista-y-ficha.md), [ADR-047](adr/ADR-047-libreria-de-imagenes-para-portadas.md) y [ADR-048](adr/ADR-048-politica-de-red-de-las-portadas.md) y [ADR-049](adr/ADR-049-artefacto-coil-en-app.md), Accepted (secciones 5f y 7.8, vigentes desde el diseño Approved del 2026-12-17, [portadas.md](../design/screens/portadas.md)); [ADR-050](adr/ADR-050-isbn-de-la-obra-para-la-portada.md), Accepted (solo 7.8.1, paso C9); [ADR-051](adr/ADR-051-portada-local-de-la-rede-por-biblionumber.md), Accepted el 2026-12-17 (5f.5 y pasos C10 a C13 de 7.8.1; diseño Approved mantenido para las imágenes de la Rede, decisión del usuario del 2026-12-17), [ADR-052](adr/ADR-052-abebooks-como-respaldo-de-cegal.md), Accepted el 2026-12-21 (paso C14 de 7.8.2, solo `:data`); [ADR-053](adr/ADR-053-limpiar-gif-de-cegal-antes-de-decodificar.md), Accepted el 2026-12-22 (paso C15 de 7.8.3, solo `:data`); [ADR-054](adr/ADR-054-portadas-en-favoritos-clave-guardada.md), **Accepted** el 2026-12-22 con la opción A, puntos 3 y 5 incluidos (5c.10 y 7.9, pasos P1 a P3 **LISTOS**); [ADR-055](adr/ADR-055-portada-ampliada-en-la-ficha.md), **Accepted** el 2026-12-23 con las dos recomendaciones (5g y 7.10; Z1 **LISTO**, Z2 tras Z1 aprobado)
+Derived from: [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-007](adr/ADR-007-politica-de-red.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-011](adr/ADR-011-modelo-de-errores.md), [ADR-012](adr/ADR-012-librerias-de-tests-unitarios.md), [ADR-014](adr/ADR-014-paginacion-de-resultados.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md), [ADR-021](adr/ADR-021-implementacion-por-pasos.md), [ADR-022](adr/ADR-022-modelos-de-ui-propios.md), [ADR-023](adr/ADR-023-timeouts-por-defecto.md), [ADR-024](adr/ADR-024-texto-de-busqueda-en-la-ui.md), [ADR-025](adr/ADR-025-estado-tras-cierre-del-proceso.md), [ADR-026](adr/ADR-026-revision-por-bloques.md), [ADR-030](adr/ADR-030-busqueda-con-un-unico-resultado.md) (solo sección 7), [ADR-032](adr/ADR-032-busqueda-por-palabra-clave.md) (solo sección 7.1, pasos 10 y 11); [ADR-033](adr/ADR-033-datos-de-favoritos-y-peticiones.md), [ADR-034](adr/ADR-034-persistencia-local-room-3.md) y [ADR-035](adr/ADR-035-fuente-unica-de-verdad-de-favoritos.md) (secciones 3, 5b, 5c y 7.3); [ADR-036](adr/ADR-036-navegacion-con-pestanas.md) (solo 7.3, paso F11); [ADR-037](adr/ADR-037-orden-manual-de-favoritos.md), [ADR-038](adr/ADR-038-arrastre-para-reordenar.md) y [ADR-039](adr/ADR-039-orden-provisional-en-la-pantalla.md) (solo las partes de reordenar de 5c.2 y 5c.6, la sección 5c.8 y la 7.4); [ADR-040](adr/ADR-040-comprobacion-solo-en-favoritos-de-un-bloque.md) (tarjeta de un bloque y de varios bloques en 5c.1 y 5c.4 a 5c.8, y la sección 7.5); [ADR-041](adr/ADR-041-almacenamiento-de-tarjetas-de-socio.md) a [ADR-045](adr/ADR-045-barra-inferior-propia.md) (secciones 5d, 5e y 7.7); [ADR-046](adr/ADR-046-portadas-en-lista-y-ficha.md), [ADR-047](adr/ADR-047-libreria-de-imagenes-para-portadas.md) y [ADR-048](adr/ADR-048-politica-de-red-de-las-portadas.md) y [ADR-049](adr/ADR-049-artefacto-coil-en-app.md), Accepted (secciones 5f y 7.8, vigentes desde el diseño Approved del 2026-12-17, [portadas.md](../design/screens/portadas.md)); [ADR-050](adr/ADR-050-isbn-de-la-obra-para-la-portada.md), Accepted (solo 7.8.1, paso C9); [ADR-051](adr/ADR-051-portada-local-de-la-rede-por-biblionumber.md), Accepted el 2026-12-17 (5f.5 y pasos C10 a C13 de 7.8.1; diseño Approved mantenido para las imágenes de la Rede, decisión del usuario del 2026-12-17), [ADR-052](adr/ADR-052-abebooks-como-respaldo-de-cegal.md), Accepted el 2026-12-21 (paso C14 de 7.8.2, solo `:data`); [ADR-053](adr/ADR-053-limpiar-gif-de-cegal-antes-de-decodificar.md), Accepted el 2026-12-22 (paso C15 de 7.8.3, solo `:data`); [ADR-054](adr/ADR-054-portadas-en-favoritos-clave-guardada.md), **Accepted** el 2026-12-22 con la opción A, puntos 3 y 5 incluidos (5c.10 y 7.9, pasos P1 a P3 **LISTOS**); [ADR-055](adr/ADR-055-portada-ampliada-en-la-ficha.md), **Accepted** el 2026-12-23 con las dos recomendaciones (5g y 7.10; Z1 **LISTO**, Z2 tras Z1 aprobado); [ADR-056](adr/ADR-056-modo-mover-para-reordenar-favoritos.md), **Accepted** el 2026-12-24 (5c.11 y 7.11 vigentes, O1 listo; 5c.8 sustituida, rige hasta O2)
 
 > **Estado: Vigente.** Aprobado por el usuario el 2026-12-07. Las decisiones están en la
 > sección 8 (Registro del debate).
@@ -41,6 +41,13 @@ Derived from: [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-004](adr/ADR-004-g
 > dos recomendaciones"): capa dentro de `DetailScreen` cerrada con `BackHandler` y la imagen de la
 > misma petición que la ficha, desde la caché en memoria. Z1 **LISTO para el developer**; Z2, tras
 > Z1 aprobado por el reviewer.
+>
+> **Reordenar con el modo "Mover" (sección 5c.11 y bloque 7.11): Vigente (2026-12-24).**
+> Diseño M1 aprobado por el usuario ("Apruebo M1 con las otras dos recomendaciones"); ADR-056
+> **Accepted** ("Acepto ADR-056 con las tres recomendaciones"): modo en la pantalla con un solo
+> `Reorder` al salir, arrastre retirado entero, y las excepciones acotadas de `onMoveModeChange` y
+> del temporizador de repetición. O1 **LISTO para el developer** (rama `feature/favorites-move-mode`);
+> O2 tras O1 aprobado, O3 tras O2 aprobado. El arrastre (5c.8 y 7.4) sigue en el código hasta O2.
 >
 > **Teclado de Búsqueda sin foco inicial (sección 7.6, paso K1): Vigente (2026-12-11).**
 > Cambio de diseño aprobado por el usuario; K1 se hace directamente en `main` por petición
@@ -935,6 +942,10 @@ class FavoritesViewModel @Inject constructor(
 
 ### 5c.8 Reordenar arrastrando (ADR-037, ADR-038 y ADR-039, Accepted 2026-12-10; pasos R3 a R5)
 
+> **Sustituida por 5c.11 (ADR-056 Accepted, 2026-12-24; ADR-038 Superseded by ADR-056).** Describe el
+> código solo hasta O2, que retira el arrastre. Desde entonces queda como registro, salvo las reglas
+> que 5c.11 reutiliza (8 y 11(c), `arrangedBy`, `tapsEnabled` y `pendingOrderReached`).
+
 Origen: [favoritos.md](../design/screens/favoritos.md), sección 12 (Approved
 2026-12-10); `visual-criteria.md`, secciones 5 y 6. Sin nada para TalkBack, teclado ni
 switch (indicación del usuario: "No tengas en cuenta Talkback").
@@ -1114,6 +1125,141 @@ data class FavoriteUIModel(
   - **Sin clave:** relleno al instante (estado 4).
 - **Cuándo se pide (ADR-054, punto 5):** solo las tarjetas compuestas; al salir de la composición,
   Coil cancela la petición. Ninguna petición al abrir el ViewModel.
+
+### 5c.11 Reordenar con el modo "Mover" ([ADR-056](adr/ADR-056-modo-mover-para-reordenar-favoritos.md)) — **vigente** (ADR-056 Accepted, 2026-12-24)
+
+> **Vigente.** ADR-056 Accepted ("Acepto ADR-056 con las tres recomendaciones"). Esta sección
+> sustituye a 5c.8, que describe el código solo hasta O2 y luego queda como registro. Diseño: [favoritos-orden.md](../design/screens/favoritos-orden.md),
+> secciones 1 a 3, variante M1, Approved el 2026-12-24 ("Apruebo M1 con las otras dos
+> recomendaciones": sin selector automático; atrás = "Listo" y la X cancela). Ya está integrado en
+> [favoritos.md](../design/screens/favoritos.md), sección 12. Lo escrito abajo aplica las opciones
+> aceptadas de ADR-056 (1A, 2A, 3 A1 + B1).
+
+**Qué no cambia:**
+- `FavoritesUIState`, `FavoriteUIModel`, `FavoritesMutation`, el reducer y el ViewModel (la fila
+  `Reorder` de 5c.6);
+- `arrangedBy`, `ReorderFavoritesUseCase` y todo `:domain` y `:data`;
+- `contracts.md`.
+
+El modo es estado de elemento de UI, como lo era el arrastre (ADR-039). Solo cambia el KDoc del
+evento:
+
+```kotlin
+sealed interface FavoritesUIEvent {
+    // CheckAvailability and Remove unchanged.
+    /**
+     * ADR-056: full list as shown, top first. Sent once when the move mode ends with "Listo" or
+     * back and the order changed, or once per TalkBack move action. Never on "Cancelar" (X).
+     */
+    data class Reorder(val orderedIds: List<String>) : FavoritesUIEvent
+}
+```
+
+**Funciones puras** (paquete `favorites`, `internal`, con tests; fichero a criterio del developer):
+
+```kotlin
+/** One step of the move mode or of a TalkBack action (design M1). */
+internal enum class MoveStep { TOP, UP, DOWN, BOTTOM }
+
+/**
+ * [this] with [id] moved [delta] positions (negative = up), clamped to the list.
+ * Unchanged if [id] is missing or already at the limit.
+ */
+internal fun List<String>.movedBy(id: String, delta: Int): List<String>
+
+/** [this] with [id] at [index] (clamped). Unchanged if [id] is missing or already there. */
+internal fun List<String>.movedTo(id: String, index: Int): List<String>
+
+/** TOP = movedTo(0), UP = movedBy(-1), DOWN = movedBy(+1), BOTTOM = movedTo(lastIndex). */
+internal fun List<String>.moved(id: String, step: MoveStep): List<String>
+
+/** Steps that change the order of [id] in [order]: none of TOP/UP at the top, none of DOWN/BOTTOM at the bottom. */
+internal fun availableSteps(order: List<String>, id: String): Set<MoveStep>
+
+/** Whether the move mode can start: 2 or more favorites, no pending order and no mode on. */
+internal fun canEnterMoveMode(favoritesCount: Int, hasPendingOrder: Boolean, inMoveMode: Boolean): Boolean
+
+/**
+ * Hold to repeat (design M1; Minor values, tuned on the device): delay before the next repeat
+ * for a button held for [heldMillis]. 400 - heldMillis before the first repeat; 333 until 1000 ms
+ * held (about 3 per second); 125 afterwards (about 8 per second).
+ */
+internal fun nextRepeatDelayMillis(heldMillis: Long): Long
+
+/**
+ * Scroll in px that brings the marked card fully inside the viewport with [marginPx]: 0 if it
+ * already is; negative = scroll up; positive = scroll down. A card taller than the viewport is
+ * aligned to its top edge.
+ */
+internal fun keepVisibleDelta(
+    itemTop: Float,
+    itemBottom: Float,
+    viewportStart: Float,
+    viewportEnd: Float,
+    marginPx: Float,
+): Float
+
+/** Whether to announce the position now: on every single step; while repeating, at most once per [intervalMillis] and once on release. */
+internal fun shouldAnnounceMove(repeating: Boolean, released: Boolean, millisSinceLastAnnouncement: Long, intervalMillis: Long = 1_000): Boolean
+```
+
+Se conservan `tapsEnabled` y `pendingOrderReached` (5c.8, reglas 8 y 11). `canDrag` se sustituye por
+`canEnterMoveMode`.
+
+**Estado en la pantalla** (`FavoritesMoveState`, nombre Minor):
+- `movingId: String?` y `draftOrder: List<String>?`, guardados con `rememberSaveable` y un `Saver`
+  propio que solo guarda esos dos valores;
+- `pendingOrder: List<String>?` en `remember`, como hoy.
+
+Operaciones, en una clase sin Compose salvo `mutableStateOf`, con test en JVM como
+`FavoritesReorderStateTest`:
+- `enter(id, currentOrder)`;
+- `step(step): Boolean`: devuelve si el orden cambió;
+- `done(stateOrder): List<String>?`: el orden que hay que enviar, o `null`;
+- `cancel()`;
+- `onFavoritesChanged(favorites)`.
+
+**Reglas:**
+
+| # | Situación | Comportamiento |
+|---|-----------|----------------|
+| M1 | Qué se pinta | `state.favorites.arrangedBy(orden)`: el orden es `draftOrder` en el modo, `pendingOrder` después de salir, o el del `UIState` si no hay ninguno. Los `check` y las claves de portada salen del `UIState` por id |
+| M2 | Entrada | `combinedClickable` en la capa del cuerpo: `onClick` abre la ficha y `onLongClick` entra en el modo, con `onLongClickLabel` "Mover favorito". `onLongClick = null` si `canEnterMoveMode` es falso. Al entrar, `draftOrder` = orden pintado, la tarjeta se marca y el foco va a ella. Háptico por defecto de `combinedClickable`; ninguno más. El corazón y "actualizar" quedan encima y conservan su toque (como la regla 3 de 5c.8, también en `MultipleBlocks`) |
+| M3 | Durante el modo | `onMoveModeChange(true)`: se oculta la barra de navegación. La barra superior contextual sustituye al título. En **todas** las tarjetas se quitan el corazón, "actualizar" y "Quitar de favoritos", y el cuerpo no tiene `onClick` ni `onLongClick`. Una comprobación en curso sigue; su resultado llega por id. `scrollToTopRequest` se ignora |
+| M4 | Un paso | Botón: `draftOrder = draftOrder.moved(movingId, step)`. Los botones cuyo paso no está en `availableSteps` se desactivan (aspecto del diseño). Cuando el paso deja la tarjeta en la primera o en la última posición, suena un háptico breve una vez (`SegmentTick`; diseño 1.4, Minor). Las vecinas animan su colocación con `animateItem(placementSpec = tween(MovePlacementMillis ≈ 100))` solo en el modo o con `pendingOrder`; fuera de eso, `null` |
+| M5 | Mantener Subir o Bajar | Con el `MutableInteractionSource` del botón: mientras está pulsado, un bucle con `delay(nextRepeatDelayMillis(pulsado))` aplica el paso. Se para al soltar, al cancelarse la pulsación o cuando el paso no cambia el orden (extremo). Si hubo al menos una repetición, se ignora el `onClick` del final de esa pulsación. Sin pulsación (TalkBack, teclado), el `onClick` mueve 1. Al principio y Al final no repiten. Es la **única** excepción a "sin temporizadores en la UI" (ADR-056, 3(b)) |
+| M6 | Tarjeta marcada a la vista | En el fotograma siguiente a cada paso: si la tarjeta está entre los elementos visibles, `keepVisibleDelta` con un margen de 16 dp, aplicado con `scrollBy` durante la repetición y con `animateScrollBy` tras un toque; si no está (Al principio o Al final con la lista larga), `scrollToItem(índice)`. Con "reducir animaciones" (`rememberAnimationsEnabled()`), siempre sin animación |
+| M7 | "Listo" y atrás | Atrás con `BackHandler(enabled = modo activo)`, que hace lo mismo que "Listo": `done`. Si `draftOrder` es distinto del orden del `UIState`, se fija `pendingOrder = draftOrder` y se envía **un** `Reorder(draftOrder)`; si es igual, nada. Se sale del modo, `onMoveModeChange(false)`, y el foco vuelve a la tarjeta movida |
+| M8 | X "Cancelar" | `cancel`: se descarta `draftOrder` sin enviar nada, vuelve el orden del `UIState`, se sale del modo y el foco vuelve a la tarjeta |
+| M9 | Fin de `pendingOrder` | Como la regla 8 de 5c.8 (`pendingOrderReached`, reevaluado al fijarlo y al cambiar la lista). Mientras exista: no se entra en el modo, no hay acciones de TalkBack y se ignoran los toques de todas las tarjetas (regla 11(c) de 5c.8). Fallo de escritura: no se gestiona (decisión del usuario del 2026-12-10) |
+| M10 | Cambios de la lista durante el modo | `onFavoritesChanged`: si `movingId` ya no está, quedan menos de 2 favoritos o el estado deja de ser `Content`, se sale del modo **sin guardar**. Una tarjeta que cambia de clase o de clave de portada se redibuja en su sitio |
+| M11 | Rotación y cierre del proceso | El modo se conserva (`rememberSaveable`). Al volver, la regla M10 reconcilia en cuanto llega `Content`. `onMoveModeChange` vuelve a informar en cuanto la pantalla entra en la composición; el indicador de `AppNavigation` también es `rememberSaveable`, así que la barra no parpadea al rotar |
+| M12 | TalkBack fuera del modo | En la capa del cuerpo, `customActions` con las acciones de `availableSteps`: "Mover al principio", "Subir", "Bajar" y "Mover al final". Cada una calcula `ordenPintado.moved(id, step)`, fija `pendingOrder` y envía un `Reorder`. No hay acciones con `pendingOrder` ni en el modo |
+| M13 | Anuncio | Un nodo de región activa `Polite`, como el de quitar, recreado en cada anuncio, con "{título}, posición {n} de {m}". Se anuncia cuando `shouldAnnounceMove` lo diga: en cada toque, en cada acción de TalkBack y, durante la repetición, como mucho uno por segundo y uno al soltar. Textos hablados: Minor del developer |
+| M14 | Barra de mover | En el `bottomBar` del `Scaffold` de `FavoritesScreen`: 64 dp más el inset de la barra del sistema (`NavigationBarDefaults.windowInsets`, como `AppBottomBar`), con cuatro botones e iconos `ic_vertical_align_top`, `ic_arrow_upward`, `ic_arrow_downward` e `ic_vertical_align_bottom`. Con la fuente al 200 %, las etiquetas pasan a dos líneas y la barra crece (sin altura fija) |
+
+**Aspecto:** el del diseño aprobado (tarjeta marcada con `secondaryContainer` y contorno `primary` de
+3 dp, barra superior contextual, barra inferior y botones desactivados al 38 %). Medidas y colores
+solo de `favoritos.md` (sección 12), `favoritos-orden.md` (sección 1) y `visual-criteria.md`; sin
+colores nuevos.
+
+**Navegación** ([navigation.md](navigation.md), sección 7, entrada del 2026-12-24):
+- `FavoritesScreen(…, onMoveModeChange: (Boolean) -> Unit = {})`;
+- `TopLevelScaffold(…, showBottomBar: Boolean = true)`;
+- en `AppNavigation`, `var favoritesMoveMode by rememberSaveable { mutableStateOf(false) }`,
+  conectado a los dos.
+
+Sin claves, rutas ni entradas nuevas.
+
+**Textos nuevos** (`strings.xml` de `:presentation`; nombres Minor), del diseño aprobado:
+- "Mover favorito": título del modo y etiqueta de la pulsación larga;
+- "Cancelar" (descripción de la X) y "Listo";
+- "Al principio", "Subir", "Bajar" y "Al final";
+- las acciones "Mover al principio", "Subir", "Bajar" y "Mover al final";
+- el anuncio "%1$s, posición %2$d de %3$d".
+
+Una cadena que solo use un paso posterior entra en ese paso, para que lint no avise de recursos sin
+uso.
 
 ## 5d. Pantalla Tarjeta de socio (paquete `membercards`)
 
@@ -2878,6 +3024,77 @@ el diseño aprobado):
 | 12 | Z2 | Con TalkBack: llegar a la portada, abrirla, recorrer la capa y cerrarla | Se lee "Ampliar portada, botón"; al abrir, "Portada de «…»" y el foco en "Cerrar"; la ficha no se lee detrás; al cerrar, el foco vuelve a la portada |
 | 13 | Z2 | Valorar la nitidez a ese tamaño | Si no convence, el ajuste es el tope de `CoverDefaults` (decisión del usuario), no el zoom |
 
+### 7.11 Reordenar con el modo "Mover" (bloque `feature/favorites-move-mode`) — **LISTO** (O1)
+
+**Estado (2026-12-24): O1 LISTO para el developer; O2 tras O1 aprobado; O3 tras O2 aprobado.**
+[ADR-056](adr/ADR-056-modo-mover-para-reordenar-favoritos.md) está **Accepted** ("Acepto ADR-056 con
+las tres recomendaciones"). Modelos y reglas: 5c.11. El diseño: M1, Approved el 2026-12-24 e
+integrado en `favoritos.md`, sección 12, y en `experience.md` y `visual-criteria.md`. Las filas
+"desde O2" y "desde O3" de `conventions.md` están vigentes desde su paso.
+
+Requisitos del bloque:
+- **Una tarea del developer por paso** (CLAUDE.md): O1 → O2 → O3, cada uno con su commit y su
+  revisión; un paso empieza cuando el reviewer aprueba el anterior;
+- **Rama:** `feature/favorites-move-mode`, desde `main` (ya creada; contiene el commit del diseño
+  aprobado);
+- **Sin dependencias ni versiones nuevas**, y ninguna que quitar (no hay librería de arrastre). Sin
+  cambios en `:domain`, `:data`, `contracts.md`, el esquema, el `UIState`, las `Mutation`, el reducer
+  ni el ViewModel;
+- **Sin HTML del OPAC:** no hay paso de parser;
+- **Done** (CLAUDE.md): `./gradlew` compila, los tests unitarios pasan y `./gradlew lint` no da
+  errores ni avisos.
+
+Cada paso deja la app compilando y usable:
+- tras O1 sigue el arrastre;
+- tras O2, el modo funciona con toques sueltos;
+- O3 añade la repetición, mantener la tarjeta a la vista durante la repetición y TalkBack.
+
+| Paso | Ámbito | Contenido | Criterios de aceptación | Tests |
+|------|--------|-----------|-------------------------|-------|
+| O1. Lógica pura y estado del modo | `:presentation` (`favorites/`) | `MoveStep`, `movedBy`, `movedTo`, `moved`, `availableSteps`, `canEnterMoveMode`, `nextRepeatDelayMillis`, `keepVisibleDelta` y `shouldAnnounceMove` (5c.11). `FavoritesMoveState` con su `Saver` (solo `movingId` y `draftOrder`) y las operaciones de 5c.11. Todavía no se usa desde la pantalla | Sin Compose en las funciones puras (solo tipos de Kotlin); el arrastre sigue funcionando igual; sin cadenas ni iconos | **`movedBy`:** subir 1; bajar 1; bajar 5; bajar más allá del final (se queda en el último); subir más allá del principio; en el extremo, misma lista; id ausente, misma lista; lista de 2. **`movedTo`:** 0 y `lastIndex`; índice fuera de rango (limitado); ya en su sitio. **`moved`:** los cuatro pasos. **`availableSteps`:** primera, última, intermedia y lista de 2. **`canEnterMoveMode`:** tabla de 1 y 2 favoritos × `pendingOrder` × modo activo. **`nextRepeatDelayMillis`:** 0 → 400; 399 → 1; 400 → 333; 999 → 333; 1000 → 125; 5000 → 125; y que la secuencia simulada da la primera repetición a 400 ms, unas 3 por segundo y unas 8 desde 1 s. **`keepVisibleDelta`:** dentro → 0; asoma por arriba → negativo; asoma por abajo → positivo; justo en el margen → 0; más alta que el viewport → alinea arriba. **`shouldAnnounceMove`:** toque → sí; repitiendo a 300 ms → no; a 1000 ms → sí; al soltar → sí. **`FavoritesMoveState`:** `enter` y `step` cambian `draftOrder`; un `step` en el extremo devuelve `false`; `done` con el orden cambiado devuelve el borrador y fija `pendingOrder`; `done` sin cambios devuelve `null`; `cancel` no fija nada; `onFavoritesChanged` sin el id marcado, con menos de 2 o con lista vacía sale sin guardar; el `Saver` guarda y restaura `movingId` y `draftOrder` (y `null` sin modo) |
+| O2. Modo "Mover" en la pantalla y retirada del arrastre | `:presentation` (`favorites/`, `navigation/`, `res/`) | **Se quita el arrastre** (ADR-056, hecho 1). Se borran `FavoritesDragFrame.kt` y `FavoritesDragMath.kt` con `FavoritesDragMathTest`. De `FavoritesReorder.kt` salen `swapped`, `layoutMatchesOrder`, `layoutTopAfterSwap`, `offsetAfterSwap`, `shouldPinScroll` y `canDrag`, con sus tests; quedan `tapsEnabled` y `pendingOrderReached`. `FavoritesReorderState` y su test se sustituyen por `FavoritesMoveState` (O1). De `FavoriteCard` sale `liftProgress`, de `FavoritesText.kt` sale `buttonAlpha` con su test, y de `FavoritesScreen` salen el `pointerInput`, el bucle por fotograma, la bajada, `drawSlot`, la tarjeta levantada, los hápticos y sus constantes. **Se añade el modo**, reglas M1 a M4, M6 (solo tras un toque, con `animateScrollBy` o `scrollToItem`), M7 a M11 y M14 de 5c.11: entrada con `combinedClickable`, barra superior contextual, tarjeta marcada, barra inferior con los cuatro botones (un toque, un paso), `BackHandler`, X, "Listo" y reconciliación. **Navegación:** `onMoveModeChange`, `TopLevelScaffold(showBottomBar)` y el indicador `rememberSaveable` de `AppNavigation` (5c.11, "Navegación"). Iconos `ic_vertical_align_top`, `ic_vertical_align_bottom`, `ic_arrow_upward` e `ic_arrow_downward`, cada uno con su comentario de origen y licencia y su entrada en `THIRD_PARTY_NOTICES.md` en el mismo commit; `ic_close` se reutiliza. Cadenas visibles y "Mover favorito" (5c.11, "Textos nuevos") | No queda ninguna referencia a `detectDragGesturesAfterLongPress`, `swapTarget`, `autoscrollDelta` ni `liftProgress`. Sin dependencias nuevas ni cambios en `libs.versions.toml`. La lista fuera del modo es igual que hoy (quitar y añadir, instantáneos). `./gradlew lint` sin avisos (`UnusedResources` incluido) | Los de O1 siguen pasando; se borran los tests del código retirado; `FavoritesViewModelTest` sin cambios. Sin tests de UI: comprobaciones manuales 1 a 12 |
+| O3. Repetición, anuncio y TalkBack | `:presentation` (`favorites/`, `res/`) | Reglas M5 (mantener pulsado, con la excepción de temporizador de ADR-056 3(b)), M6 durante la repetición (`scrollBy`), M12 (`customActions` fuera del modo) y M13 (anuncio limitado). Cadenas de las acciones y del anuncio | El `onClick` que llega tras una pulsación que repitió no mueve una posición más; la repetición se para sola en el extremo; con TalkBack no hay repetición; las acciones de TalkBack no aparecen en el modo ni con `pendingOrder` | Los de O1 cubren los intervalos, la parada en el extremo (`movedBy` sin cambios) y la frecuencia del anuncio. Si las acciones disponibles se construyen con una función nueva, lleva su test. Comprobaciones manuales 13 a 20 |
+
+**Lo que el developer no decide** (se detiene y lo anota en `docs/open-questions.md`):
+- guardar en cada paso, mover el modo al `UIState` o al ViewModel, o cambiar `Reorder`, el contrato o
+  `:data`;
+- mantener el arrastre o añadir cualquier librería de reordenado o de botón con repetición;
+- otra forma de ocultar la barra (por ejemplo, rellenar su hueco desde `TopLevelScaffold`);
+- temporizadores fuera del bucle de M5;
+- textos visibles, colores o medidas distintos del diseño integrado; selector automático de orden.
+
+Los tiempos de M5, la duración de M4, el margen de M6, los nombres `internal` y los textos hablados
+son Minor: se ajustan en la revisión del bloque y se registran.
+
+**Comprobaciones manuales** (prueba del usuario en su dispositivo, al terminar el bloque):
+
+| # | Paso | Qué se hace | Qué se espera |
+|---|------|-------------|---------------|
+| 1 | O2 | Con 3 o más favoritos, pulsación larga en el cuerpo de una tarjeta (también sobre la portada) | Entra en el modo con un háptico: barra superior "Mover favorito" con X y "Listo", tarjeta marcada y barra inferior con cuatro botones en lugar de la de navegación |
+| 2 | O2 | Pulsación larga sobre el corazón o "actualizar" | No entra en el modo; el icono hace su acción |
+| 3 | O2 | En el modo, tocar Bajar 5 veces y "Listo"; cerrar la app del todo y abrirla | La tarjeta bajó 5 posiciones y se mantiene |
+| 4 | O2 | En el modo, mover y pulsar la X | Vuelve el orden de antes de entrar; al reabrir la app, el orden anterior |
+| 5 | O2 | En el modo, mover y pulsar atrás (gesto y botón) | Igual que "Listo": se guarda, se sale del modo y se queda en Favoritos (no va a Búsqueda) |
+| 6 | O2 | Al principio y Al final con la lista larga | La tarjeta va al extremo, con un háptico breve, y la lista se desplaza hasta ella |
+| 7 | O2 | En la primera y en la última tarjeta | Al principio y Subir (o Bajar y Al final) desactivados y sin respuesta |
+| 8 | O2 | En el modo, tocar otra tarjeta, su corazón (no se ve) o su cuerpo | No pasa nada; no se abre la ficha |
+| 9 | O2 | Rotar en el modo, con movimientos hechos | Sigue en el modo, con la misma tarjeta marcada y el orden movido; la barra de navegación no reaparece |
+| 10 | O2 | Comprobar la disponibilidad de una tarjeta y entrar en el modo antes de que termine | El resultado aparece en su tarjeta, en su sitio nuevo |
+| 11 | O2 | Con un solo favorito, pulsación larga | No pasa nada (sin háptico) |
+| 12 | O2 | Fuera del modo: quitar un favorito y añadir otro desde una ficha | Quitar, instantáneo; el nuevo, arriba; el resto conserva el orden manual |
+| 13 | O3 | Mantener Bajar unos 2 s con 10 o más favoritos | A los 0,4 s empieza a repetir y a 1 s acelera; la lista sigue a la tarjeta **sin saltos ni tirones**; al soltar se para, sin una posición de más |
+| 14 | O3 | Mantener Bajar hasta el final | Se para sola en la última posición, con un háptico breve; Bajar y Al final se desactivan |
+| 15 | O3 | Mantener Subir con la fuente al 200 % | Igual que 13; las etiquetas pueden ir a dos líneas y la barra crece |
+| 16 | O3 | Con "Quitar animaciones" activado, tocar y mantener | Las tarjetas se colocan y la lista se desplaza al instante; la repetición funciona |
+| 17 | O3 | Con TalkBack, fuera del modo: menú de acciones de una tarjeta intermedia, "Bajar" | Baja una posición, se guarda sin entrar en el modo y se anuncia "{título}, posición n de m" |
+| 18 | O3 | Con TalkBack, en la primera tarjeta | No ofrece "Mover al principio" ni "Subir" |
+| 19 | O3 | Con TalkBack: doble toque mantenido sobre una tarjeta (pulsación larga), y luego doble toque en "Bajar" varias veces y en "Listo" | Entra en el modo con el foco en la tarjeta; cada doble toque baja 1, sin repetición; al salir, el foco vuelve a la tarjeta |
+| 20 | O3 | Con TalkBack, en el modo, doble toque en "Bajar" tres veces seguidas | Cada paso se anuncia con su posición, sin anuncios repetidos ni acumulados (el límite durante la repetición lo cubren los tests de `shouldAnnounceMove`: con TalkBack no hay repetición) |
+
+Si la comprobación 13 no es fluida y el ajuste de los tiempos (Minor) no basta, la sesión principal se
+detiene y lo presenta como decisión Important: el respaldo previsto es M3 (saltos fijos de 1 y 5), que
+cambia el diseño aprobado y exige un ADR nuevo que sustituya el punto 3(b) de ADR-056.
+
 ## 8. Registro del debate
 
 - 2026-12-07: el architect redacta el borrador a partir de los diseños aprobados y de las
@@ -3198,6 +3415,29 @@ el diseño aprobado):
   `DetailScreen` con `BackHandler`) y punto 2 A (misma petición que la ficha, desde memoria). 5g y
   7.10 pasan a vigentes; Z1 **LISTO**, Z2 tras Z1 aprobado. Se conserva como contingencia la opción
   B del punto 1 (destino de navegación, con ADR nuevo) si falla la comprobación 4 de 7.10.
+- 2026-12-24, reordenar Favoritos sin arrastre. Palabras del usuario transmitidas literalmente por
+  la sesión principal: "Arrastrar es incómodo"; diseño M1 aprobado con "Apruebo M1 con las otras dos
+  recomendaciones". El architect redacta ADR-056 (entonces **Proposed**) y añade 5c.11 y 7.11 (O1 a O3,
+  **plan, no listos**), con una nota en 5c.8.
+  - Decisiones Important para el usuario: los puntos 1, 2 y 3 de ADR-056.
+  - Decisiones Minor del architect, en el ADR (puntos de detalle 1 a 10):
+    - `movedBy`/`movedTo`, con el destino limitado a la lista;
+    - `Saver` solo con `movingId` y `draftOrder`; el modo se recupera también tras el cierre del
+      proceso y se reconcilia al llegar `Content`;
+    - intervalos de 400, 333 y 125 ms en una función pura, y el `onClick` ignorado tras repetir;
+    - `keepVisibleDelta` con 16 dp de margen; colocación de unos 100 ms solo en el modo;
+    - `combinedClickable` con su háptico por defecto y ninguno más;
+    - en el modo, tocar otra tarjeta no hace nada;
+    - acciones de TalkBack solo si son posibles; anuncio limitado con `shouldAnnounceMove`;
+    - la barra de mover en el `Scaffold` de la pantalla, con el inset del sistema.
+  - Ninguna dependencia que quitar: el arrastre usaba solo Compose Foundation.
+- 2026-12-24, ADR-056 **Accepted** ("Acepto ADR-056 con las tres recomendaciones", palabras del
+  usuario transmitidas literalmente por la sesión principal): punto 1 A (modo en la pantalla, un solo
+  `Reorder` al salir), punto 2 A (se quita el arrastre entero) y punto 3 A1 + B1 (`onMoveModeChange`
+  para ocultar la barra, nota a ADR-036 P2; temporizador solo para la repetición de Subir y Bajar).
+  ADR-038 pasa a Superseded by ADR-056 y ADR-039 a sustituido en parte. 5c.11 y 7.11 pasan a
+  vigentes; 5c.8 rige hasta O2. O1 **LISTO**. Rama corregida: `feature/favorites-move-mode` (no
+  `feature/favorites-move`).
 
 ## Fuentes
 
@@ -3222,3 +3462,4 @@ el diseño aprobado):
 | `presentation/.../search/SearchSkeleton.kt` (código del repositorio) | "Reducir animaciones" se detecta hoy con `Settings.Global.ANIMATOR_DURATION_SCALE != 0f`, leído una vez con `remember` | 2026-12-17 |
 | https://developer.android.com/develop/ui/compose/layouts/pager | `HorizontalPager` estable; páginas por clave (`key`); `settledPage`, `currentPage` y `scrollToPage` en `PagerState` (secciones 5d.7 y 7.7). Más detalle en ADR-044 | 2026-12-11 |
 | https://gitlab.e.foundation/e/os/android_frameworks_base/-/commit/bdc66cb5a0ef513f4306edf9156cc978b08e06e4 y commits relacionados (réplica de AOSP de un tercero, no oficial) | Con `targetSdk` >= 28 (`sAlwaysAssignFocus = mTargetSdkVersion < P`), en modo táctil ninguna vista recibe el foco inicial al arrancar la actividad (sección 7.6). No se ha leído la página oficial de cambios de Android 9 | 2026-12-11 |
+| Las fuentes de [ADR-056](adr/ADR-056-modo-mover-para-reordenar-favoritos.md): `combinedClickable`, la repetición al pulsar de la guía de botones de icono, `customActions` y regiones activas, y los trazados de los cuatro iconos | Secciones 5c.11 y 7.11 | 2026-12-24 |

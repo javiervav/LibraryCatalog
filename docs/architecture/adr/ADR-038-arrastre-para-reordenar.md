@@ -1,6 +1,6 @@
 # ADR-038: Arrastre para reordenar: código propio sobre Compose Foundation
-- Status: Accepted
-- Date: 2026-12-10
+- Status: Superseded by ADR-056
+- Date: 2026-12-24
 - Depends on: ADR-002, ADR-004, ADR-012, ADR-013, ADR-016, ADR-037
 
 ## Context
