@@ -22,6 +22,13 @@ Petición del usuario, palabras literales (transmitidas por la sesión principal
 la pantalla de favoritos también se muestre la imagen. Se podría ya obtener de la caché (o de
 donde la tengamos almacenada) para no pedirla de nuevo?"
 
+**Cambio por la lista compacta (Approved, 2026-12-28; respuesta literal: "1. A 2. Apruebo.").**
+La disposición A y la caja de 72 × 96 dp de Favoritos quedan **sustituidas**: la fila compacta
+lleva una caja de **48 × 64 dp** a la izquierda ([favoritos-cuadricula.md](favoritos-cuadricula.md)).
+Siguen vigentes los estados de la portada (sección 4), la decisión de relleno propio sin
+conexión, el origen de la imagen y la accesibilidad (decorativa). Las secciones 2, 3 y las
+menciones al corazón y a la escala al arrastrar quedan como registro.
+
 ## 1. Qué se propone (resumen)
 
 Reutilizar **exactamente** la caja de portada de la lista de resultados (72 × 96 dp, esquina de

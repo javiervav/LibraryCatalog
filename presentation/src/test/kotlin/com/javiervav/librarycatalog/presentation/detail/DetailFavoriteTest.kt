@@ -24,25 +24,48 @@ class DetailFavoriteTest {
     )
     private val content = DetailLoadUIState.Content(book)
 
-    @Test
-    fun `heart is shown with content and a known flag`() {
-        assertTrue(DetailUIState(content, isFavorite = false).showHeart())
-        assertTrue(DetailUIState(content, isFavorite = true).showHeart())
+    private val networkError = DetailLoadUIState.Error(ErrorUIModel.NoConnection)
+    private val serviceError = DetailLoadUIState.Error(ErrorUIModel.ServiceUnavailable)
+    private val flags = listOf(true, false, null)
+
+    /** Expected result for isFavorite true, false and null. */
+    private fun assertByFlag(
+        load: DetailLoadUIState,
+        expected: List<Boolean>,
+        decision: (DetailUIState) -> Boolean,
+    ) {
+        assertEquals(expected, flags.map { decision(DetailUIState(load, it)) }, "$load")
     }
 
     @Test
-    fun `heart is hidden while the flag is unknown`() {
-        assertFalse(DetailUIState(content, isFavorite = null).showHeart())
+    fun `heart with content needs a known flag, on error a favorite, never otherwise`() {
+        val show = DetailUIState::showHeart
+
+        assertByFlag(content, listOf(true, true, false), show)
+        assertByFlag(networkError, listOf(true, false, false), show)
+        assertByFlag(serviceError, listOf(true, false, false), show)
+        assertByFlag(DetailLoadUIState.NotFound, listOf(false, false, false), show)
+        assertByFlag(DetailLoadUIState.Loading, listOf(false, false, false), show)
     }
 
     @Test
-    fun `heart is hidden in loading, not found and error`() {
-        listOf(
-            DetailLoadUIState.Loading,
-            DetailLoadUIState.NotFound,
-            DetailLoadUIState.Error(ErrorUIModel.NoConnection),
-        ).forEach { load ->
-            assertFalse(DetailUIState(load, isFavorite = true).showHeart())
+    fun `a favorite can be removed in any load state except loading`() {
+        val canRemove = DetailUIState::canRemoveFavorite
+
+        assertByFlag(content, listOf(true, false, false), canRemove)
+        assertByFlag(networkError, listOf(true, false, false), canRemove)
+        assertByFlag(serviceError, listOf(true, false, false), canRemove)
+        assertByFlag(DetailLoadUIState.NotFound, listOf(true, false, false), canRemove)
+        assertByFlag(DetailLoadUIState.Loading, listOf(false, false, false), canRemove)
+    }
+
+    @Test
+    fun `announced flag is followed with content and on error only`() {
+        listOf(content, networkError, serviceError).forEach { load ->
+            flags.forEach { assertEquals(it, DetailUIState(load, it).announcedFavorite()) }
+        }
+        listOf(DetailLoadUIState.NotFound, DetailLoadUIState.Loading).forEach { load ->
+            flags.forEach { assertNull(DetailUIState(load, it).announcedFavorite()) }
         }
     }
 

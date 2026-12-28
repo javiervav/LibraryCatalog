@@ -10,7 +10,6 @@ import com.javiervav.librarycatalog.domain.repository.FakeFavoritesRepository
 import com.javiervav.librarycatalog.domain.repository.FavoritesRepository
 import com.javiervav.librarycatalog.domain.usecase.CheckFavoriteAvailabilityUseCase
 import com.javiervav.librarycatalog.domain.usecase.ObserveFavoritesUseCase
-import com.javiervav.librarycatalog.domain.usecase.RemoveFavoriteUseCase
 import com.javiervav.librarycatalog.domain.usecase.ReorderFavoritesUseCase
 import com.javiervav.librarycatalog.presentation.MainDispatcherRule
 import com.javiervav.librarycatalog.presentation.common.ErrorUIModel
@@ -34,8 +33,6 @@ class FavoritesViewModelTest {
 
         override fun observeFavorites() = fake.observeFavorites()
 
-        override suspend fun removeFavorite(id: BookId) = fake.removeFavorite(id)
-
         /** When false, a reorder is only recorded and the list does not emit (database not yet updated). */
         var reorderEmits = true
         val reorderCalls = mutableListOf<List<BookId>>()
@@ -58,7 +55,6 @@ class FavoritesViewModelTest {
     private fun viewModel() = FavoritesViewModel(
         ObserveFavoritesUseCase(repository),
         CheckFavoriteAvailabilityUseCase(repository),
-        RemoveFavoriteUseCase(repository),
         ReorderFavoritesUseCase(repository),
     )
 
@@ -77,7 +73,6 @@ class FavoritesViewModelTest {
         val viewModel = FavoritesViewModel(
             ObserveFavoritesUseCase(neverEmits),
             CheckFavoriteAvailabilityUseCase(neverEmits),
-            RemoveFavoriteUseCase(neverEmits),
             ReorderFavoritesUseCase(neverEmits),
         )
 
@@ -202,45 +197,28 @@ class FavoritesViewModelTest {
     }
 
     @Test
-    fun `remove calls the use case and the card disappears when the list emits`() {
+    fun `a favorite missing from a new emission disappears and the others keep their check`() {
         repository.fake.favorites.value = listOf(one, two)
         val viewModel = viewModel()
-
-        viewModel.onEvent(FavoritesUIEvent.Remove("1"))
-        assertEquals(listOf(BookId("1")), repository.fake.removeCalls)
-        assertEquals(2, assertIs<FavoritesUIState.Content>(viewModel.state.value).favorites.size)
+        viewModel.onEvent(FavoritesUIEvent.CheckAvailability("2"))
+        repository.pending.getValue(BookId("2")).complete(Outcome.Success(true))
 
         repository.fake.favorites.value = listOf(two)
-        assertEquals(
-            listOf("2"),
-            assertIs<FavoritesUIState.Content>(viewModel.state.value).favorites.map { it.id },
-        )
+
+        assertEquals(listOf("2"), viewModel.ids())
+        assertEquals(AvailabilityCheckUIModel.Available, viewModel.checkOf("2"))
     }
 
     @Test
-    fun `remove of an absent id is ignored`() {
-        repository.fake.favorites.value = listOf(one)
-        val viewModel = viewModel()
-
-        viewModel.onEvent(FavoritesUIEvent.Remove("9"))
-
-        assertTrue(repository.fake.removeCalls.isEmpty())
-    }
-
-    @Test
-    fun `removing during a check does not bring the card back`() {
+    fun `a check that finishes after its card left the list does not bring it back`() {
         repository.fake.favorites.value = listOf(one, two)
         val viewModel = viewModel()
         viewModel.onEvent(FavoritesUIEvent.CheckAvailability("1"))
 
-        viewModel.onEvent(FavoritesUIEvent.Remove("1"))
         repository.fake.favorites.value = listOf(two)
         repository.pending.getValue(BookId("1")).complete(Outcome.Success(true))
 
-        assertEquals(
-            listOf("2"),
-            assertIs<FavoritesUIState.Content>(viewModel.state.value).favorites.map { it.id },
-        )
+        assertEquals(listOf("2"), viewModel.ids())
     }
 
     @Test
@@ -330,7 +308,6 @@ class FavoritesViewModelTest {
         val viewModel = FavoritesViewModel(
             ObserveFavoritesUseCase(loading),
             CheckFavoriteAvailabilityUseCase(loading),
-            RemoveFavoriteUseCase(loading),
             ReorderFavoritesUseCase(loading),
         )
 

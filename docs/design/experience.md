@@ -28,7 +28,8 @@ de uso"); palabras del usuario: "Recomendadas las tres, apruebo el diseño".
 2. **Lo importante, a la vista.** En la lista: título y disponibilidad. En la ficha: dónde
    está el ejemplar (estado, signatura y sala). El resto es secundario.
 3. **Nunca solo color.** La disponibilidad se comunica siempre con icono y texto además de
-   color.
+   color. **Excepción (lista de Favoritos, 2026-12-28):** solo icono, con formas distintas para
+   cada estado, y texto para el lector de pantalla.
 4. **Honestidad con la espera.** El catálogo puede tardar. La app siempre muestra que
    trabaja y permite salir (lanzar otra búsqueda o volver atrás cancela la petición). No se
    queda en blanco ni bloquea. Las cargas iniciales (primera búsqueda y ficha) usan
@@ -51,7 +52,8 @@ de uso"); palabras del usuario: "Recomendadas las tres, apruebo el diseño".
 - Frases cortas, sin tecnicismos (nada de "HTML", "HTTP" o "timeout").
 - Sin exclamaciones ni humor. Neutro y amable.
 - El contenido del catálogo (títulos, resúmenes, estados del OPAC) se muestra tal como lo
-  devuelve la fuente, sin traducir ni reescribir.
+  devuelve la fuente, sin traducir ni reescribir. **Excepción (Favoritos, ADR-057):** el título
+  se muestra sin la mención de responsabilidad (lo anterior a la primera " / ").
 
 ## Navegación
 
@@ -105,9 +107,10 @@ tras la prueba del usuario (visual-criteria.md, sección 5).
 - Favoritos: lo guardado se ve siempre, también sin conexión. La disponibilidad empieza
   "sin comprobar" (estado neutro, no un error) y solo se consulta cuando la persona lo pide,
   libro a libro, desde la lista en los favoritos con un solo bloque de ejemplar (uno, o
-  varios idénticos). Con varios ejemplares distintos la tarjeta muestra solo la primera
-  signatura, cuántos ejemplares más hay y un pie "Ver disponibilidad en la ficha": se mira en
-  la ficha (aprobado el 2026-12-10). Quitar un favorito es inmediato, sin confirmación ni deshacer.
+  varios idénticos). Con varios ejemplares distintos la fila muestra solo la primera
+  signatura, cuántos ejemplares más hay y "Ver ficha": se mira en la ficha. La lista es
+  compacta para ver muchas obras a la vez (Approved 2026-12-28) y no tiene acción de quitar:
+  se quita desde la ficha, también si no carga, sin confirmación ni deshacer.
 - Favoritos, reordenar (sustituido el 2026-12-24 por el modo "Mover"; el arrastre queda
   retirado porque "arrastrar es incómodo"): una pulsación larga sobre una tarjeta abre un
   modo con cuatro botones (Al principio, Subir, Bajar, Al final); mantener pulsado Subir o
@@ -137,6 +140,7 @@ Detalle en [screens/portadas.md](screens/portadas.md). Efecto en los principios:
   indicador de pulsable ni zoom con gestos, que se cierra tocando en cualquier punto. Detalle
   en [screens/portada-ampliada.md](screens/portada-ampliada.md).
 - Sin cambios en la navegación ni en el tono; sin textos nuevos.
+- **Desde el 2026-12-28** la portada de Favoritos mide 48 × 64 dp (lista compacta).
 - **Favoritos con portada (Approved 2026-12-22;** palabras del usuario, transmitidas por la
   sesión principal: "Apruebo el diseño A."**):** la tarjeta de favorito lleva la misma portada
   que la lista, a la izquierda; se muestra desde lo ya guardado o en caché, sin pedirla de nuevo

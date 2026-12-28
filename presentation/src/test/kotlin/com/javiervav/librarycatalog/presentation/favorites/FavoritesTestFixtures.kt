@@ -13,6 +13,7 @@ internal fun aSingleBlockCard(
 ) = FavoriteUIModel(
     id = id,
     title = title,
+    shortTitle = shortTitleOf(title),
     copies = FavoriteCopiesUIModel.SingleBlock(group, check),
     coverIsbn = coverIsbn,
     localCoverId = localCoverId,

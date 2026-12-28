@@ -39,6 +39,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusProperties
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
@@ -111,6 +113,7 @@ internal fun DetailScreen(
     }
     BackHandler(enabled = overlayShown) { coverEnlarged = false }
     val fadeMillis = enlargedCoverFadeMillis(rememberAnimationsEnabled())
+    val retryFocusRequester = remember { FocusRequester() }
 
     Box(modifier = modifier) {
         Scaffold(
@@ -145,9 +148,17 @@ internal fun DetailScreen(
                         is DetailLoadUIState.Error -> DetailError(
                             error = load.error,
                             onRetryClick = { onEvent(DetailUIEvent.Retry) },
+                            retryFocusRequester = retryFocusRequester,
                         )
                     }
                 }
+                // Outside the top bar: on an error the heart is gone once the book is removed.
+                FavoriteAnnouncer(
+                    favorite = state.announcedFavorite(),
+                    onRemoved = {
+                        if (state.load is DetailLoadUIState.Error) retryFocusRequester.requestFocus()
+                    },
+                )
             }
         }
         val book = (state.load as? DetailLoadUIState.Content)?.book
@@ -221,17 +232,10 @@ private fun DetailTopBar(
 
 /**
  * Heart button: outline when not a favorite, filled in primary when it is (shape, not only
- * colour). The icon mirrors the database (no optimistic state); a change of the known value is
- * announced politely.
+ * colour). The icon mirrors the database (no optimistic state).
  */
 @Composable
 private fun FavoriteHeart(isFavorite: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
-    var previous by remember { mutableStateOf<Boolean?>(null) }
-    var announcement by remember { mutableStateOf<FavoriteAnnouncement?>(null) }
-    LaunchedEffect(isFavorite) {
-        announcement = favoriteAnnouncement(previous, isFavorite)
-        previous = isFavorite
-    }
     IconButton(onClick = onClick, modifier = modifier.size(48.dp)) {
         Icon(
             imageVector = ImageVector.vectorResource(
@@ -243,6 +247,18 @@ private fun FavoriteHeart(isFavorite: Boolean, onClick: () -> Unit, modifier: Mo
             tint = if (isFavorite) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
         )
     }
+}
+
+/** Politely announces a change of the known favorite flag; [onRemoved] runs after a removal. */
+@Composable
+private fun FavoriteAnnouncer(favorite: Boolean?, onRemoved: () -> Unit, modifier: Modifier = Modifier) {
+    var previous by remember { mutableStateOf<Boolean?>(null) }
+    var announcement by remember { mutableStateOf<FavoriteAnnouncement?>(null) }
+    LaunchedEffect(favorite) {
+        announcement = favoriteAnnouncement(previous, favorite)
+        previous = favorite
+        if (announcement == FavoriteAnnouncement.Removed) onRemoved()
+    }
     announcement?.let { which ->
         val text = stringResource(
             when (which) {
@@ -252,7 +268,7 @@ private fun FavoriteHeart(isFavorite: Boolean, onClick: () -> Unit, modifier: Mo
         )
         // Invisible node that carries the live region.
         Box(
-            Modifier
+            modifier
                 .size(1.dp)
                 .semantics {
                     liveRegion = LiveRegionMode.Polite
@@ -289,6 +305,7 @@ private fun DetailNotFound(
 private fun DetailError(
     error: ErrorUIModel,
     onRetryClick: () -> Unit,
+    retryFocusRequester: FocusRequester,
     modifier: Modifier = Modifier,
 ) {
     val (title, text) = when (error) {
@@ -306,7 +323,11 @@ private fun DetailError(
     ) {
         Button(
             onClick = onRetryClick,
-            modifier = Modifier.heightIn(min = 48.dp),
+            modifier = Modifier
+                .heightIn(min = 48.dp)
+                .focusRequester(retryFocusRequester)
+                // A button is not focusable in touch mode, also the mode with TalkBack.
+                .focusProperties { canFocus = true },
         ) {
             Text(stringResource(R.string.detail_action_retry))
         }

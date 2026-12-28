@@ -4,7 +4,6 @@ import androidx.lifecycle.viewModelScope
 import com.javiervav.librarycatalog.domain.model.BookId
 import com.javiervav.librarycatalog.domain.usecase.CheckFavoriteAvailabilityUseCase
 import com.javiervav.librarycatalog.domain.usecase.ObserveFavoritesUseCase
-import com.javiervav.librarycatalog.domain.usecase.RemoveFavoriteUseCase
 import com.javiervav.librarycatalog.domain.usecase.ReorderFavoritesUseCase
 import com.javiervav.librarycatalog.presentation.mvi.MviViewModel
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -17,7 +16,6 @@ import javax.inject.Inject
 class FavoritesViewModel @Inject constructor(
     observeFavorites: ObserveFavoritesUseCase,
     private val checkFavoriteAvailability: CheckFavoriteAvailabilityUseCase,
-    private val removeFavorite: RemoveFavoriteUseCase,
     private val reorderFavorites: ReorderFavoritesUseCase,
 ) : MviViewModel<FavoritesUIState, FavoritesUIEvent, FavoritesMutation>(
     FavoritesUIState.Loading,
@@ -34,7 +32,6 @@ class FavoritesViewModel @Inject constructor(
     override fun onEvent(event: FavoritesUIEvent) {
         when (event) {
             is FavoritesUIEvent.CheckAvailability -> checkAvailability(event.id)
-            is FavoritesUIEvent.Remove -> remove(event.id)
             is FavoritesUIEvent.Reorder -> reorder(event.orderedIds)
         }
     }
@@ -51,18 +48,11 @@ class FavoritesViewModel @Inject constructor(
         }
         val bookId = BookId(id)
         mutate(FavoritesMutation.CheckStarted(bookId))
-        // One independent coroutine per check; removing the favorite does not cancel it
-        // and the reducer ignores the result of an absent id.
+        // One independent coroutine per check; removing the favorite (in its detail) does not
+        // cancel it and the reducer ignores the result of an absent id.
         viewModelScope.launch {
             mutate(FavoritesMutation.CheckFinished(bookId, checkFavoriteAvailability(bookId)))
         }
-    }
-
-    private fun remove(id: String) {
-        val present = (state.value as? FavoritesUIState.Content)?.favorites?.any { it.id == id } == true
-        if (!present) return
-        // The card disappears when the observed list emits.
-        viewModelScope.launch { removeFavorite(BookId(id)) }
     }
 
     private fun reorder(orderedIds: List<String>) {

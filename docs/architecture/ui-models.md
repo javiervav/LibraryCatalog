@@ -1,6 +1,6 @@
 # Modelos de UI: UIState, UIEvent, Mutation y UIModel por pantalla
 
-Derived from: [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-007](adr/ADR-007-politica-de-red.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-011](adr/ADR-011-modelo-de-errores.md), [ADR-012](adr/ADR-012-librerias-de-tests-unitarios.md), [ADR-014](adr/ADR-014-paginacion-de-resultados.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md), [ADR-021](adr/ADR-021-implementacion-por-pasos.md), [ADR-022](adr/ADR-022-modelos-de-ui-propios.md), [ADR-023](adr/ADR-023-timeouts-por-defecto.md), [ADR-024](adr/ADR-024-texto-de-busqueda-en-la-ui.md), [ADR-025](adr/ADR-025-estado-tras-cierre-del-proceso.md), [ADR-026](adr/ADR-026-revision-por-bloques.md), [ADR-030](adr/ADR-030-busqueda-con-un-unico-resultado.md) (solo sección 7), [ADR-032](adr/ADR-032-busqueda-por-palabra-clave.md) (solo sección 7.1, pasos 10 y 11); [ADR-033](adr/ADR-033-datos-de-favoritos-y-peticiones.md), [ADR-034](adr/ADR-034-persistencia-local-room-3.md) y [ADR-035](adr/ADR-035-fuente-unica-de-verdad-de-favoritos.md) (secciones 3, 5b, 5c y 7.3); [ADR-036](adr/ADR-036-navegacion-con-pestanas.md) (solo 7.3, paso F11); [ADR-037](adr/ADR-037-orden-manual-de-favoritos.md), [ADR-038](adr/ADR-038-arrastre-para-reordenar.md) y [ADR-039](adr/ADR-039-orden-provisional-en-la-pantalla.md) (solo las partes de reordenar de 5c.2 y 5c.6, la sección 5c.8 y la 7.4); [ADR-040](adr/ADR-040-comprobacion-solo-en-favoritos-de-un-bloque.md) (tarjeta de un bloque y de varios bloques en 5c.1 y 5c.4 a 5c.8, y la sección 7.5); [ADR-041](adr/ADR-041-almacenamiento-de-tarjetas-de-socio.md) a [ADR-045](adr/ADR-045-barra-inferior-propia.md) (secciones 5d, 5e y 7.7); [ADR-046](adr/ADR-046-portadas-en-lista-y-ficha.md), [ADR-047](adr/ADR-047-libreria-de-imagenes-para-portadas.md) y [ADR-048](adr/ADR-048-politica-de-red-de-las-portadas.md) y [ADR-049](adr/ADR-049-artefacto-coil-en-app.md), Accepted (secciones 5f y 7.8, vigentes desde el diseño Approved del 2026-12-17, [portadas.md](../design/screens/portadas.md)); [ADR-050](adr/ADR-050-isbn-de-la-obra-para-la-portada.md), Accepted (solo 7.8.1, paso C9); [ADR-051](adr/ADR-051-portada-local-de-la-rede-por-biblionumber.md), Accepted el 2026-12-17 (5f.5 y pasos C10 a C13 de 7.8.1; diseño Approved mantenido para las imágenes de la Rede, decisión del usuario del 2026-12-17), [ADR-052](adr/ADR-052-abebooks-como-respaldo-de-cegal.md), Accepted el 2026-12-21 (paso C14 de 7.8.2, solo `:data`); [ADR-053](adr/ADR-053-limpiar-gif-de-cegal-antes-de-decodificar.md), Accepted el 2026-12-22 (paso C15 de 7.8.3, solo `:data`); [ADR-054](adr/ADR-054-portadas-en-favoritos-clave-guardada.md), **Accepted** el 2026-12-22 con la opción A, puntos 3 y 5 incluidos (5c.10 y 7.9, pasos P1 a P3 **LISTOS**); [ADR-055](adr/ADR-055-portada-ampliada-en-la-ficha.md), **Accepted** el 2026-12-23 con las dos recomendaciones (5g y 7.10; Z1 **LISTO**, Z2 tras Z1 aprobado); [ADR-056](adr/ADR-056-modo-mover-para-reordenar-favoritos.md), **Accepted** el 2026-12-24 (5c.11 y 7.11 vigentes, O1 listo; 5c.8 sustituida, rige hasta O2)
+Derived from: [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-007](adr/ADR-007-politica-de-red.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-011](adr/ADR-011-modelo-de-errores.md), [ADR-012](adr/ADR-012-librerias-de-tests-unitarios.md), [ADR-014](adr/ADR-014-paginacion-de-resultados.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md), [ADR-021](adr/ADR-021-implementacion-por-pasos.md), [ADR-022](adr/ADR-022-modelos-de-ui-propios.md), [ADR-023](adr/ADR-023-timeouts-por-defecto.md), [ADR-024](adr/ADR-024-texto-de-busqueda-en-la-ui.md), [ADR-025](adr/ADR-025-estado-tras-cierre-del-proceso.md), [ADR-026](adr/ADR-026-revision-por-bloques.md), [ADR-030](adr/ADR-030-busqueda-con-un-unico-resultado.md) (solo sección 7), [ADR-032](adr/ADR-032-busqueda-por-palabra-clave.md) (solo sección 7.1, pasos 10 y 11); [ADR-033](adr/ADR-033-datos-de-favoritos-y-peticiones.md), [ADR-034](adr/ADR-034-persistencia-local-room-3.md) y [ADR-035](adr/ADR-035-fuente-unica-de-verdad-de-favoritos.md) (secciones 3, 5b, 5c y 7.3); [ADR-036](adr/ADR-036-navegacion-con-pestanas.md) (solo 7.3, paso F11); [ADR-037](adr/ADR-037-orden-manual-de-favoritos.md), [ADR-038](adr/ADR-038-arrastre-para-reordenar.md) y [ADR-039](adr/ADR-039-orden-provisional-en-la-pantalla.md) (solo las partes de reordenar de 5c.2 y 5c.6, la sección 5c.8 y la 7.4); [ADR-040](adr/ADR-040-comprobacion-solo-en-favoritos-de-un-bloque.md) (tarjeta de un bloque y de varios bloques en 5c.1 y 5c.4 a 5c.8, y la sección 7.5); [ADR-041](adr/ADR-041-almacenamiento-de-tarjetas-de-socio.md) a [ADR-045](adr/ADR-045-barra-inferior-propia.md) (secciones 5d, 5e y 7.7); [ADR-046](adr/ADR-046-portadas-en-lista-y-ficha.md), [ADR-047](adr/ADR-047-libreria-de-imagenes-para-portadas.md) y [ADR-048](adr/ADR-048-politica-de-red-de-las-portadas.md) y [ADR-049](adr/ADR-049-artefacto-coil-en-app.md), Accepted (secciones 5f y 7.8, vigentes desde el diseño Approved del 2026-12-17, [portadas.md](../design/screens/portadas.md)); [ADR-050](adr/ADR-050-isbn-de-la-obra-para-la-portada.md), Accepted (solo 7.8.1, paso C9); [ADR-051](adr/ADR-051-portada-local-de-la-rede-por-biblionumber.md), Accepted el 2026-12-17 (5f.5 y pasos C10 a C13 de 7.8.1; diseño Approved mantenido para las imágenes de la Rede, decisión del usuario del 2026-12-17), [ADR-052](adr/ADR-052-abebooks-como-respaldo-de-cegal.md), Accepted el 2026-12-21 (paso C14 de 7.8.2, solo `:data`); [ADR-053](adr/ADR-053-limpiar-gif-de-cegal-antes-de-decodificar.md), Accepted el 2026-12-22 (paso C15 de 7.8.3, solo `:data`); [ADR-054](adr/ADR-054-portadas-en-favoritos-clave-guardada.md), **Accepted** el 2026-12-22 con la opción A, puntos 3 y 5 incluidos (5c.10 y 7.9, pasos P1 a P3 **LISTOS**); [ADR-055](adr/ADR-055-portada-ampliada-en-la-ficha.md), **Accepted** el 2026-12-23 con las dos recomendaciones (5g y 7.10; Z1 **LISTO**, Z2 tras Z1 aprobado); [ADR-056](adr/ADR-056-modo-mover-para-reordenar-favoritos.md), **Accepted** el 2026-12-24 (5c.11 y 7.11 vigentes, O1 listo; 5c.8 sustituida, rige hasta O2); [ADR-057](adr/ADR-057-titulo-corto-en-favoritos.md), **Accepted** el 2026-12-28 (5c.12 y 7.12, paso T1 **LISTO**); [ADR-058](adr/ADR-058-quitar-favoritos-solo-desde-la-ficha.md) y [ADR-059](adr/ADR-059-tamano-de-portada-en-favoritos.md), **Accepted** el 2026-12-28 (5c.13 y 7.13, pasos T5 y T6 **LISTOS**)
 
 > **Estado: Vigente.** Aprobado por el usuario el 2026-12-07. Las decisiones están en la
 > sección 8 (Registro del debate).
@@ -48,6 +48,9 @@ Derived from: [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-004](adr/ADR-004-g
 > `Reorder` al salir, arrastre retirado entero, y las excepciones acotadas de `onMoveModeChange` y
 > del temporizador de repetición. O1 **LISTO para el developer** (rama `feature/favorites-move-mode`);
 > O2 tras O1 aprobado, O3 tras O2 aprobado. El arrastre (5c.8 y 7.4) sigue en el código hasta O2.
+>
+> **Lista compacta de Favoritos (5c.12, 5c.13, 7.12 y 7.13): 2026-12-28.** Diseño Approved ("1. A
+> 2. Apruebo."). T1 a T6 vigentes y listos en orden (ADR-057, ADR-058 y ADR-059 Accepted). Rama `feature/favorites-compact-list`.
 >
 > **Teclado de Búsqueda sin foco inicial (sección 7.6, paso K1): Vigente (2026-12-11).**
 > Cambio de diseño aprobado por el usuario; K1 se hace directamente en `main` por petición
@@ -479,6 +482,9 @@ sealed interface DetailLoadUIState {
 | 2. Cargando | `load = Loading` | No | No |
 | 5, 6. Errores | `load = Error` | No | No |
 | 9. Ya no está en el catálogo | `load = NotFound` | No | Solo si `isFavorite == true` |
+
+**Desde T2** (2026-12-28), la fila "5, 6. Errores" cambia: corazón relleno si `isFavorite == true`. Rige
+la tabla de 5c.13, también para la fila `RemoveFavorite` de 5b.5.
 
 ### 5b.2 UIEvent (`DetailUIEvent.kt`)
 
@@ -1260,6 +1266,146 @@ Sin claves, rutas ni entradas nuevas.
 
 Una cadena que solo use un paso posterior entra en ese paso, para que lint no avise de recursos sin
 uso.
+
+### 5c.12 Título corto ([ADR-057](adr/ADR-057-titulo-corto-en-favoritos.md)) — **vigente** (ADR-057 Accepted, 2026-12-28; paso T1)
+
+`FavoriteUIModel` gana `shortTitle`, sin valor por defecto. El resto del modelo no cambia.
+
+```kotlin
+// favorites/FavoritesUIState.kt
+data class FavoriteUIModel(
+    val id: String,
+    val title: String,       // full catalogue text; used by screen readers
+    val shortTitle: String,  // shortTitleOf(title); the visible title
+    val copies: FavoriteCopiesUIModel,
+    val coverIsbn: String?,
+    val localCoverId: String?,
+)
+
+// favorites/FavoritesUIMapper.kt
+/**
+ * Text before the first "/" that has whitespace before it and whitespace or the end after it.
+ * If there is no such slash, or nothing precedes it, returns [title] unchanged.
+ */
+internal fun shortTitleOf(title: String): String
+// Reference: Regex("""\s/(?:\s|$)"""), first match only, result trimmed.
+```
+
+- El mapper rellena `shortTitle = shortTitleOf(title)`.
+- El texto visible del título en la tarjeta usa `shortTitle`, con el mismo estilo y las mismas 2
+  líneas con elipsis.
+- Las descripciones y los anuncios de lectores de pantalla siguen usando `title` (Minor).
+- No cambian `FavoriteModel`, Room, los parsers, la búsqueda ni la ficha.
+
+La lista compacta (5c.13) usa el mismo `shortTitle`. La cuadrícula quedó descartada el 2026-12-28.
+
+### 5c.13 Lista compacta y quitar desde la ficha (pasos T2 a T6)
+
+Diseño: [favoritos-cuadricula.md](../design/screens/favoritos-cuadricula.md) y
+[ficha.md](../design/screens/ficha.md), estados 5 y 6, Approved el 2026-12-28 ("1. A 2. Apruebo.").
+Desde cada paso, esta sección sustituye lo que contradiga de 5b.1, 5b.5, 5b.6, 5c.2, 5c.6, 5c.7 y
+5c.10. `contracts.md`, `navigation.md`, `:domain` y `:data` no cambian.
+
+**Ficha: corazón en los errores (T2).** `DetailUIState`, `DetailUIEvent`, `DetailMutation` y el
+reducer no cambian. Cambian dos reglas puras de `DetailFavorite.kt`:
+
+```kotlin
+/**
+ * Content: any known flag. Error: only if it is a favorite (it can be removed, not added).
+ * Loading and NotFound: never (NotFound has its own button).
+ */
+internal fun DetailUIState.showHeart(): Boolean
+
+/** Guard of RemoveFavorite in the ViewModel: a favorite, in any load state except Loading. */
+internal fun DetailUIState.canRemoveFavorite(): Boolean
+```
+
+| `load` | `isFavorite` | Corazón | `RemoveFavorite` | `AddFavorite` |
+|--------|--------------|---------|------------------|---------------|
+| `Content` | `true` / `false` / `null` | Relleno / contorno / no | Sí / no / no | No / sí / no |
+| `Error` (los dos) | `true` / `false` / `null` | Relleno / **no** / no | **Sí** / no / no | Nunca |
+| `NotFound` | cualquiera | No (botón propio si `true`) | Solo con `true` | Nunca |
+| `Loading` | cualquiera | No | Nunca | Nunca |
+
+- Al quitar en un error, el `Flow` emite `false`, el corazón desaparece y la pantalla sigue en el
+  error. La escritura sigue en `NonCancellable`.
+- Hoy el anuncio "Quitado de favoritos" vive dentro de `FavoriteHeart`, que en ese momento deja de
+  componerse. El nodo del anuncio pasa a un nivel que siga en pantalla, y el foco va a "Reintentar"
+  (ficha.md, Accesibilidad). Detalle Minor.
+
+**Favoritos: modelo.** `FavoritesUIState`, `FavoriteUIModel`, `FavoriteCopiesUIModel`,
+`AvailabilityCheckUIModel`, las `Mutation`, el mapper y el reducer no cambian. ADR-040 sigue igual:
+un bloque, con comprobación; varios, sin ella.
+
+**Hueco de disponibilidad (T3).** Regla pura con test (nombres Minor):
+
+```kotlin
+/** What the 48 dp slot of a favorite shows (favoritos-cuadricula.md, section 3). */
+internal enum class AvailabilitySlot { CHECK, CHECKING, AVAILABLE, UNAVAILABLE, ERROR, NOT_IN_CATALOG, SEE_DETAIL }
+
+/** MultipleBlocks -> SEE_DETAIL; SingleBlock -> from its check. */
+internal fun FavoriteCopiesUIModel.availabilitySlot(): AvailabilitySlot
+```
+
+| Valor | Aspecto | Toque en el hueco |
+|-------|---------|-------------------|
+| `CHECK` | `ic_refresh` (24 dp) en `onSecondaryContainer`, círculo de 40 dp `secondaryContainer` | `onRefreshClick` |
+| `CHECKING` | Indicador de 24 dp en `primary` | Ninguno |
+| `AVAILABLE` | `ic_check_circle` (28 dp) en `availableColor()`, círculo de 40 dp con borde de 1 dp `outline` | `onRefreshClick` |
+| `UNAVAILABLE` | `ic_block` (28 dp) en `error`, mismo borde | `onRefreshClick` |
+| `ERROR` | `ic_warning` (24 dp, nuevo) en `onSurfaceVariant`, mismo borde | `onRefreshClick` |
+| `NOT_IN_CATALOG` | Texto "Ya no está", 12 sp medio, `onSurfaceVariant`, centrado, sin círculo | Sin `clickable` propio: lo recibe el cuerpo, que abre la ficha |
+| `SEE_DETAIL` | Texto "Ver ficha", igual | Igual |
+
+- El área es de 48 dp. En los dos casos de texto es `widthIn(min = 48.dp)`, para que con fuente
+  grande no se parta una palabra (Minor). Los tamaños de icono y el borde salen del mockup (Minor).
+- El icono y el indicador siguen siendo un solo elemento con foco.
+- El rojo de `UNAVAILABLE` es solo de Favoritos. Búsqueda y ficha siguen en tono neutro.
+- La descripción de cada botón es la de la sección 8 del diseño: incluye el resultado y la acción.
+
+**Fila compacta (T4).** `FavoriteCard` pasa a ser una sola fila, centrada en vertical:
+- Relleno de 8 dp (4 dp a la derecha), 8 dp entre elementos y 4 dp entre filas. Sin altura fija.
+- Columna de texto con `weight(1f)`:
+  - `shortTitle`: 14 sp medio, 2 líneas con elipsis;
+  - signatura: 14 sp en negrita, sin etiqueta;
+  - sala: 12 sp `onSurfaceVariant`, sin etiqueta; con varios bloques, " · y {M} más".
+- Signatura y sala, sin `maxLines` ni elipsis. Se quita `withNonBreakingSpaces`: con espacios
+  normales, la signatura solo se parte si no cabe entera, y lo hace entre palabras.
+- Datos ausentes en cursiva. Sin ejemplares, "Sin ejemplares" en lugar de las dos líneas.
+- El cuerpo sigue siendo una capa propia con `combinedClickable`, las acciones de mover y la lectura
+  con el `title` completo.
+- Modo "Mover": mismas reglas M1 a M14 de 5c.11. El hueco de disponibilidad se oculta y conserva su
+  sitio.
+- Esqueleto: filas con portada, tres barras y un círculo de 40 dp. El número de filas es Minor.
+
+**Estado intermedio de T4.** T4 se definió antes de aceptarse ADR-058 y ADR-059, así que conserva dos
+cosas que el diseño final no tiene y que quitan T5 y T6:
+- el **corazón** para quitar, de 48 dp, entre el texto y el hueco de disponibilidad (ADR-033), con su
+  evento, foco y anuncio de hoy, y oculto en el modo "Mover" como hoy;
+- la **portada de 72 × 96 dp** (`CoverSize.LIST`, ADR-054, punto 7).
+
+No son desviaciones que el reviewer deba bloquear. Con ellas la fila es más alta y el texto más
+estrecho que en el diseño: la densidad se valora después de T6.
+
+**Sin corazón en la lista (T5; [ADR-058](adr/ADR-058-quitar-favoritos-solo-desde-la-ficha.md), Accepted).**
+
+```kotlin
+sealed interface FavoritesUIEvent {
+    data class CheckAvailability(val id: String) : FavoritesUIEvent
+    data class Reorder(val orderedIds: List<String>) : FavoritesUIEvent
+    // Remove is deleted.
+}
+// FavoritesViewModel no longer receives RemoveFavoriteUseCase (the detail still uses it).
+```
+
+Al volver de la ficha, la fila ya no está porque el `Flow` ha emitido. Se borran `PendingRemoval`,
+`focusTargetAfterRemoval`, `FocusTarget.Title` y el anuncio de quitar. `FocusTarget.Card` se queda: lo
+usa el modo "Mover".
+
+**Portada de 48 × 64 dp (T6; [ADR-059](adr/ADR-059-tamano-de-portada-en-favoritos.md), Accepted).**
+`CoverSize.FAVORITE` y, en `CoverDefaults`, `FavoriteWidth = 48.dp`, `FavoriteHeight = 64.dp` y
+`FavoritePlaceholderIcon = 24.dp` (Minor, del mockup). La usan la fila y el esqueleto. El resto de
+`CoverImage` no cambia.
 
 ## 5d. Pantalla Tarjeta de socio (paquete `membercards`)
 
@@ -3094,6 +3240,59 @@ son Minor: se ajustan en la revisión del bloque y se registran.
 Si la comprobación 13 no es fluida y el ajuste de los tiempos (Minor) no basta, la sesión principal se
 detiene y lo presenta como decisión Important: el respaldo previsto es M3 (saltos fijos de 1 y 5), que
 cambia el diseño aprobado y exige un ADR nuevo que sustituya el punto 3(b) de ADR-056.
+
+### 7.12 Título corto en Favoritos (paso T1) — **LISTO**
+
+[ADR-057](adr/ADR-057-titulo-corto-en-favoritos.md) está **Accepted**. Modelo y regla: 5c.12. Es el
+primer paso del bloque de la lista compacta (7.13), rama `feature/favorites-compact-list`. Aquí no se
+implementa nada de la fila compacta.
+
+| Paso | Ámbito | Contenido | Criterios de aceptación | Tests |
+|------|--------|-----------|-------------------------|-------|
+| T1. Título corto | `:presentation` (`favorites/`) | `shortTitleOf` y `shortTitle` (5c.12); `FavoriteCard` pinta `shortTitle`; se ajustan los constructores de `FavoriteUIModel` en los tests | La tarjeta muestra el título sin autores. Los textos hablados no cambian. Sin cambios en `:domain`, `:data`, búsqueda, ficha, cadenas ni dependencias. `./gradlew` compila, los tests pasan y `./gradlew lint` sin avisos | **`shortTitleOf`:** una prueba por fila de la tabla de la opción A de ADR-057, con los textos reales copiados completos de los HTML guardados y los espacios normalizados, como los deja el parser. **Mapper:** `title` completo y `shortTitle` cortado |
+
+**Comprobación manual:** en la lista de Favoritos, los favoritos guardados antes del cambio muestran
+solo el título, y su ficha sigue mostrando el texto completo. Si algún favorito real se corta mal, se
+anota su texto en `docs/open-questions.md` (la regla se midió con una muestra pequeña).
+
+### 7.13 Lista compacta de Favoritos (bloque `feature/favorites-compact-list`, pasos T1 a T6)
+
+**Estado (2026-12-28):**
+
+| Paso | Estado |
+|------|--------|
+| T1 (7.12) a T4 | **LISTOS**, en este orden, cada uno tras aprobar el reviewer el anterior |
+| T5 | **LISTO** tras T4 aprobado (ADR-058 Accepted) |
+| T6 | **LISTO** tras T5 aprobado (ADR-059 Accepted) |
+
+Diseño Approved ("1. A 2. Apruebo."). Modelos y reglas: 5c.13.
+
+Requisitos: una tarea y un commit por paso; solo `:presentation` (y `THIRD_PARTY_NOTICES.md`); sin
+dependencias, HTML del OPAC, ni cambios en `:domain`, `:data` o `contracts.md`. Las cadenas e iconos
+que queden sin uso se borran en el paso que los deja así, con su entrada en
+`THIRD_PARTY_NOTICES.md`. Done según CLAUDE.md.
+
+| Paso | Ámbito | Contenido | Criterios de aceptación | Tests |
+|------|--------|-----------|-------------------------|-------|
+| T2. Ficha: quitar con error | `detail/` | `showHeart` y `canRemoveFavorite` según la tabla de 5c.13; el ViewModel usa `canRemoveFavorite`; el anuncio sale de `FavoriteHeart` y el foco pasa a "Reintentar" | Con error y favorito, corazón relleno que quita sin petición; con error y no favorito, sin corazón; nunca se puede añadir en error; tras quitar, sigue el error. `Loading` y `NotFound` como hoy | `DetailFavoriteTest`: la tabla completa de las dos funciones (se cambia "heart is hidden in loading, not found and error"). `DetailViewModelTest`: `RemoveFavorite` con `Network` y con `Source` quita y `load` sigue en `Error`; en `Loading` se ignora; `AddFavorite` en error se ignora |
+| T3. Hueco de disponibilidad | `favorites/`, `res/` | `AvailabilitySlot`, `availabilitySlot()` y su composable con los siete aspectos. En la tarjeta actual sustituye al icono de actualizar (los cinco primeros); el texto de estado, el pie y "Quitar de favoritos" siguen hasta T4. `ic_warning` (Material Icons `alert/warning`, Filled, `materialicons/24px.svg`, sin arcos) con su acreditación. Descripciones habladas de la sección 8 del diseño | Rojo solo en "No disponible" y gris en error; `CHECKING` no responde; en el modo "Mover", oculto y con su sitio. Búsqueda y ficha, sin cambios | `availabilitySlot`: una prueba por cada `check` (los dos errores incluidos), sin ejemplares y varios bloques |
+| T4. Fila compacta | `favorites/`, `common/CoverDefaults.kt` (solo `FavoriteGap = 8.dp`), `res/` | La fila y el esqueleto de 5c.13, con "Ver ficha" y "Ya no está" en el hueco. Conserva el corazón y `CoverSize.LIST` ("Estado intermedio"). Salen la línea de estado, el pie, "Se puede quitar de favoritos.", el botón de texto "Quitar de favoritos", las etiquetas, el recuento de iguales visible y `withNonBreakingSpaces` | Signatura y sala siempre enteras; tocar la fila, "Ver ficha" o "Ya no está" abre la ficha; el modo "Mover" se comporta igual; el resultado se sigue anunciando | Se borran los de `withNonBreakingSpaces`. Los del mapper, reducer, ViewModel y modo "Mover" pasan sin cambios |
+| T5. Sin corazón en la lista | `favorites/`, `res/` | Lo de 5c.13: fuera el corazón, `Remove`, `RemoveFavoriteUseCase` en este ViewModel, el foco y el anuncio de quitar | Ninguna acción de quitar en Favoritos; quitar en la ficha y volver actualiza la lista y el recuento | Se borran los de `Remove` y `focusTargetAfterRemoval`; uno nuevo: si el `Flow` emite sin un favorito, desaparece y los demás conservan su `check` (si no existe ya) |
+| T6. Portada de 48 × 64 dp | `common/`, `favorites/` | `CoverSize.FAVORITE` y sus medidas; fila y esqueleto | Fila de unos 80 dp; la lista de resultados y la ficha no cambian | Sin tests nuevos: solo medidas |
+
+**Lo que el developer no decide:** cambiar colores o textos visibles, ni permitir añadir a favoritos desde un error.
+
+**Comprobaciones manuales** (el usuario, en su dispositivo):
+
+| # | Paso | Qué se hace | Qué se espera |
+|---|------|-------------|---------------|
+| 1 | T2 | En modo avión, abrir la ficha de un favorito y tocar el corazón | El corazón desaparece y sigue "Sin conexión"; al volver, la obra ya no está |
+| 2 | T2 | En modo avión, abrir la ficha de un libro que no es favorito | Sin corazón |
+| 3 | T3 | Comprobar una obra disponible, otra que no y otra sin conexión | Disco verde, aro rojo y triángulo gris; se distinguen también en tema oscuro |
+| 4 | T4 | Lista con signaturas y salas largas, sin dato y con varios ejemplares | Nada con elipsis salvo el título; "y {M} más" y "Ver ficha" |
+| 5 | T4 | Fuente al 200 % | Nada cortado; "Ver ficha" sin palabras partidas |
+| 6 | T4 | Modo "Mover": subir, bajar, mantener, "Listo" y X | Igual que antes; las filas no saltan al entrar ni al salir |
+| 7 | T6 | Lista completa | Unas 7 obras a la vista; portadas reconocibles |
 
 ## 8. Registro del debate
 

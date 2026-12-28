@@ -49,7 +49,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlin.time.TimeSource
 
-/** Minimum height of the move bar, without the system bar inset (favoritos.md, 12.2; M14). */
+/** Minimum height of the move bar, without the system bar inset (favoritos-orden.md, 1.1; M14). */
 private val MoveBarHeight = 64.dp
 
 /** Opacity of a step that cannot change the order (design 1.4). */

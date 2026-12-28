@@ -2,10 +2,14 @@ package com.javiervav.librarycatalog.presentation.favorites
 
 import com.javiervav.librarycatalog.presentation.common.ErrorUIModel
 
-/** Card B3 (no authors, no year). Its class depends on the saved copies (design, sections 3 and 14; ADR-040). */
+/**
+ * A favorite of the list (no authors, no year). Its class depends on the saved copies
+ * (favoritos-cuadricula.md, section 4; ADR-040).
+ */
 data class FavoriteUIModel(
     val id: String,
-    val title: String,
+    val title: String, // full catalogue text; used by screen readers
+    val shortTitle: String, // shortTitleOf(title); the visible title
     val copies: FavoriteCopiesUIModel,
     val coverIsbn: String?, // copied from FavoriteModel; null = no key
     val localCoverId: String?, // copied from FavoriteModel; non-null only if coverIsbn is null
@@ -13,14 +17,14 @@ data class FavoriteUIModel(
 
 /** A block = saved copies with the same call number and the same room. */
 sealed interface FavoriteCopiesUIModel {
-    /** One block or no copies: full B3 card with its availability check. */
+    /** One block or no copies: it has its availability check. */
     data class SingleBlock(
-        /** Null means "Sin ejemplares en la Biblioteca…". */
+        /** Null means "Sin ejemplares". */
         val group: ShelfMarkGroupUIModel?,
         val check: AvailabilityCheckUIModel,
     ) : FavoriteCopiesUIModel
 
-    /** Two or more distinct blocks: first block, "y {moreCopies} ejemplares más" and the footer. No check. */
+    /** Two or more distinct blocks: first block, "y {moreCopies} más" and "Ver ficha". No check. */
     data class MultipleBlocks(
         val first: ShelfMarkGroupUIModel,
         /** At least 1: saved copies that are not in [first]. */
@@ -28,44 +32,44 @@ sealed interface FavoriteCopiesUIModel {
     ) : FavoriteCopiesUIModel
 }
 
-/** Identical copies (same call number and same room) shown as one two-line block. */
+/** Identical copies (same call number and same room) shown as one block. */
 data class ShelfMarkGroupUIModel(
     /** Null means "Signatura no indicada". */
     val callNumber: String?,
     /** Null means "Sala no indicada". */
     val location: String?,
-    /** At least 1; "· {n} ejemplares" is shown only if >= 2. */
+    /** At least 1; the count is only spoken, if >= 2. */
     val copies: Int,
 )
 
-/** Design table "Estados de la comprobación de disponibilidad". Single-block cards only. */
+/**
+ * States of the availability check (favoritos-cuadricula.md, section 3). Single-block rows only.
+ */
 sealed interface AvailabilityCheckUIModel {
-    /** Row 1. Initial state of every single-block card. */
+    /** Initial state of every single-block row. */
     data object NotChecked : AvailabilityCheckUIModel
 
-    /** Row 2. The refresh icon becomes a progress indicator; taps are ignored. */
+    /** The availability button becomes a progress indicator; taps are ignored. */
     data object Checking : AvailabilityCheckUIModel
 
-    /** Row 3. */
     data object Available : AvailabilityCheckUIModel
 
-    /** Rows 4 and 8 (row 8 when SingleBlock.group is null; no state of its own). */
+    /** Also used when SingleBlock.group is null (no state of its own). */
     data object Unavailable : AvailabilityCheckUIModel
 
-    /** Rows 5 and 6. */
+    /** No connection or the catalogue does not answer. */
     data class Failed(val error: ErrorUIModel) : AvailabilityCheckUIModel
 
-    /** Row 7. No refresh icon; "Quitar de favoritos" button. */
+    /** No availability button; "Ya no está" opens the detail. */
     data object NotInCatalog : AvailabilityCheckUIModel
 }
 
 sealed interface FavoritesUIState {
-    /** Design state 2 (skeleton) until the first value of the Flow. */
+    /** Skeleton (favoritos-cuadricula.md, section 6) until the first value of the Flow. */
     data object Loading : FavoritesUIState
 
-    /** Design state 3. */
     data object Empty : FavoritesUIState
 
-    /** Design state 1. Never empty; the count line is favorites.size. Most recent first. */
+    /** Never empty; the count line is favorites.size. Manual order, new ones on top. */
     data class Content(val favorites: List<FavoriteUIModel>) : FavoritesUIState
 }

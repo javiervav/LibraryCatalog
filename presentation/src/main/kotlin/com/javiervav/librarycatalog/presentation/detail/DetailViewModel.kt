@@ -63,10 +63,7 @@ class DetailViewModel @AssistedInject constructor(
                 }
             }
             DetailUIEvent.RemoveFavorite -> {
-                val current = state.value
-                val removable = current.load is DetailLoadUIState.Content ||
-                    current.load == DetailLoadUIState.NotFound
-                if (current.isFavorite == true && removable) {
+                if (state.value.canRemoveFavorite()) {
                     viewModelScope.launch { withContext(NonCancellable) { removeFavorite(bookId) } }
                 }
             }

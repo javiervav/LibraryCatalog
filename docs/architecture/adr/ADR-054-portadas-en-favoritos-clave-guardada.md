@@ -1,5 +1,5 @@
 # ADR-054: Portadas en Favoritos: el favorito guarda la clave de portada y la imagen sale de la caché existente
-- Status: Accepted (opción A; "Acepto ADR-054 con la opción A"; puntos 3 y 5 resueltos después con la opción A recomendada, "Acepto tus recomendaciones para las dos", 2026-12-22, ver `docs/open-questions.md`; pasos P1 a P3 listos)
+- Status: Accepted (opción A; "Acepto ADR-054 con la opción A"; puntos 3 y 5 resueltos después con la opción A recomendada, "Acepto tus recomendaciones para las dos", 2026-12-22, ver `docs/open-questions.md`; pasos P1 a P3 listos; caja del punto 7, `CoverSize.LIST` "sin tamaños nuevos", sustituida por ADR-059)
 - Date: 2026-12-22
 - Depends on: ADR-001, ADR-033, ADR-034, ADR-035, ADR-041, ADR-046, ADR-047, ADR-048, ADR-050, ADR-051, ADR-052, ADR-053
 

@@ -2,7 +2,6 @@ package com.javiervav.librarycatalog.presentation.favorites
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.focusable
 import androidx.compose.foundation.gestures.animateScrollBy
 import androidx.compose.foundation.gestures.scrollBy
 import androidx.compose.foundation.layout.Arrangement
@@ -28,7 +27,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
@@ -39,7 +37,6 @@ import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalDensity
@@ -87,10 +84,10 @@ fun FavoritesScreen(
 }
 
 /**
- * Favorites screen without state: renders every state of the design (favoritos.md, section 3).
- * The announcement and the focus after removing a favorite are UI logic kept here (ui-models.md,
- * 5c.7): they are not part of the UIState. The move mode (ui-models.md, 5c.11) is UI-element state
- * kept here too (ADR-056); the list reads it and the two bars act on it.
+ * Favorites screen without state: renders every state of the design
+ * (favoritos-cuadricula.md, section 6). A favorite is only removed from its detail (ADR-058). The
+ * move mode (ui-models.md, 5c.11) is UI-element state kept here (ADR-056); the list reads it and
+ * the two bars act on it.
  */
 @Composable
 internal fun FavoritesScreen(
@@ -101,10 +98,7 @@ internal fun FavoritesScreen(
     scrollToTopRequest: Int = 0,
     onMoveModeChange: (Boolean) -> Unit = {},
 ) {
-    var pendingRemoval by remember { mutableStateOf<PendingRemoval?>(null) }
     var focusTarget by remember { mutableStateOf<FocusTarget?>(null) }
-    var removalCount by remember { mutableIntStateOf(0) }
-    val titleFocus = remember { FocusRequester() }
     val cardFocus = remember { FocusRequester() }
     val ids = (state as? FavoritesUIState.Content)?.favorites?.map { it.id }.orEmpty()
 
@@ -215,21 +209,12 @@ internal fun FavoritesScreen(
 
     BackHandler(enabled = move.isActive) { finishMove() }
 
-    // When the list no longer has the removed card: announce it and move the focus.
-    LaunchedEffect(state) {
-        val pending = pendingRemoval ?: return@LaunchedEffect
-        val target = focusTargetAfterRemoval(pending, ids) ?: return@LaunchedEffect
-        pendingRemoval = null
-        focusTarget = target
-        removalCount++
-    }
     LaunchedEffect(focusTarget) {
         val target = focusTarget ?: return@LaunchedEffect
         // Wait for the frame in which the target has its focus modifier applied and laid out.
         withFrameNanos { }
         try {
             when (target) {
-                FocusTarget.Title -> titleFocus.requestFocus()
                 is FocusTarget.Card -> cardFocus.requestFocus()
             }
         } catch (_: IllegalStateException) {
@@ -237,8 +222,6 @@ internal fun FavoritesScreen(
         }
         focusTarget = null
     }
-
-    val removedText = stringResource(R.string.favorites_removed_announcement)
 
     Scaffold(
         modifier = modifier,
@@ -266,7 +249,7 @@ internal fun FavoritesScreen(
                 if (move.isActive) {
                     FavoritesMoveTopBar(onCancel = ::cancelMove, onDone = ::finishMove)
                 } else {
-                    FavoritesTopBar(titleFocus = titleFocus)
+                    FavoritesTopBar()
                 }
                 when (state) {
                     FavoritesUIState.Loading -> FavoritesSkeleton()
@@ -281,10 +264,6 @@ internal fun FavoritesScreen(
                         cardFocus = cardFocus,
                         onBookClick = onBookClick,
                         onRefreshClick = { id -> onEvent(FavoritesUIEvent.CheckAvailability(id)) },
-                        onRemoveClick = { id ->
-                            pendingRemoval = PendingRemoval(removedId = id, idsBefore = ids)
-                            onEvent(FavoritesUIEvent.Remove(id))
-                        },
                         onEnterMove = ::enterMove,
                         onMoveAction = ::moveFromAction,
                     )
@@ -309,26 +288,13 @@ internal fun FavoritesScreen(
                     )
                 }
             }
-            if (removalCount > 0) {
-                // Invisible node with a polite live region; recreated for each removal.
-                key(removalCount) {
-                    Box(
-                        Modifier
-                            .size(1.dp)
-                            .semantics {
-                                liveRegion = LiveRegionMode.Polite
-                                contentDescription = removedText
-                            },
-                    )
-                }
-            }
         }
     }
 }
 
-/** Small top bar with the title (a heading that can take the focus when no card is left). */
+/** Small top bar with the title (a heading). */
 @Composable
-private fun FavoritesTopBar(titleFocus: FocusRequester, modifier: Modifier = Modifier) {
+private fun FavoritesTopBar(modifier: Modifier = Modifier) {
     Box(
         modifier = modifier
             .fillMaxWidth()
@@ -338,17 +304,17 @@ private fun FavoritesTopBar(titleFocus: FocusRequester, modifier: Modifier = Mod
     ) {
         Text(
             text = stringResource(R.string.favorites_title),
-            modifier = Modifier
-                .focusRequester(titleFocus)
-                .focusable()
-                .semantics { heading() },
+            modifier = Modifier.semantics { heading() },
             style = MaterialTheme.typography.titleLarge,
             color = MaterialTheme.colorScheme.onSurface,
         )
     }
 }
 
-/** Design state 3: no button (the Search tab is in the bottom bar). */
+/**
+ * Empty state (favoritos-cuadricula.md, section 6): no button (the Search tab is in the bottom
+ * bar).
+ */
 @Composable
 private fun FavoritesEmpty(modifier: Modifier = Modifier) {
     CenteredMessage(
@@ -361,8 +327,9 @@ private fun FavoritesEmpty(modifier: Modifier = Modifier) {
 }
 
 /**
- * Design state 1: count and list of cards. [favorites] is already in the order to paint (the draft
- * in the move mode, the pending one after it, else the state's: ui-models.md, 5c.11, M1).
+ * Ideal state (favoritos-cuadricula.md, section 6): count and list of rows. [favorites] is already
+ * in the order to paint (the draft in the move mode, the pending one after it, else the state's:
+ * ui-models.md, 5c.11, M1).
  */
 @Composable
 private fun FavoritesList(
@@ -375,7 +342,6 @@ private fun FavoritesList(
     cardFocus: FocusRequester,
     onBookClick: (String) -> Unit,
     onRefreshClick: (String) -> Unit,
-    onRemoveClick: (String) -> Unit,
     onEnterMove: (String) -> Unit,
     onMoveAction: (id: String, step: MoveStep) -> Unit,
     modifier: Modifier = Modifier,
@@ -404,12 +370,12 @@ private fun FavoritesList(
             state = listState,
             modifier = Modifier.fillMaxWidth(),
             contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 0.dp, bottom = 16.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp),
         ) {
             items(favorites, key = { it.id }) { favorite ->
                 val id = favorite.id
-                // M2: the long press goes on the body layer; the heart and the refresh icon sit above
-                // it and keep their touch. Null when the mode cannot start.
+                // M2: the long press goes on the body layer; the availability button sits above it and
+                // keeps its touch. Null when the mode cannot start.
                 val canEnter = canEnterMoveMode(favorites.size, move.pendingOrder != null, move.isActive)
                 // M12: the TalkBack steps that make sense here; none in the mode or with a pending order.
                 val steps = if (canEnter) availableSteps(favorites.map { it.id }, id) else emptySet()
@@ -418,7 +384,6 @@ private fun FavoritesList(
                     // M9: while an order is pending every tap is ignored (and in the mode there are none).
                     onClick = { if (move.tapsEnabled) onBookClick(id) },
                     onRefreshClick = { if (move.tapsEnabled) onRefreshClick(id) },
-                    onRemoveClick = { if (move.tapsEnabled) onRemoveClick(id) },
                     modifier = Modifier.animateItem(
                         fadeInSpec = null,
                         fadeOutSpec = null,

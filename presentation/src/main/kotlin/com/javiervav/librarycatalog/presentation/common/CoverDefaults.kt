@@ -15,6 +15,13 @@ internal object CoverDefaults {
     /** Box to text column in the result card. */
     val ListGap: Dp = 12.dp
 
+    /** Favorites row box, 3:4 (ADR-059). */
+    val FavoriteWidth: Dp = 48.dp
+    val FavoriteHeight: Dp = 64.dp
+
+    /** Between the elements of a favorite row, cover included (ui-models.md, 5c.13). */
+    val FavoriteGap: Dp = 8.dp
+
     /** Detail box, 3:4 (design 4.1). */
     val DetailWidth: Dp = 90.dp
     val DetailHeight: Dp = 120.dp
@@ -33,6 +40,9 @@ internal object CoverDefaults {
 
     /** 45 % of 90 dp. */
     val DetailPlaceholderIcon: Dp = 40.dp
+
+    /** 50 % of 48 dp (mockup). */
+    val FavoritePlaceholderIcon: Dp = 24.dp
 
     const val FADE_MILLIS: Int = 150
 
