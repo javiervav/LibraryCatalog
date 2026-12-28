@@ -97,6 +97,9 @@
     <string name="favorites_call_number_missing">Signatura no indicada</string>
     <string name="favorites_location_missing">Sala no indicada</string>
     <string name="favorites_no_copies">Sin ejemplares en la Biblioteca González Garcés</string>
+    <!-- Texts inside the availability slot (favoritos-cuadricula.md, section 8). -->
+    <string name="favorites_slot_not_in_catalog">Ya no está</string>
+    <string name="favorites_slot_see_detail">Ver ficha</string>
     <string name="favorites_status_not_checked">Disponibilidad sin comprobar</string>
     <string name="favorites_status_checking">Comprobando…</string>
     <string name="favorites_status_available">Disponible</string>
@@ -128,8 +131,10 @@
     <!-- Spoken forms (design, "Accesibilidad"): not visible texts. -->
     <string name="favorites_action_open_detail">Abrir ficha</string>
     <string name="favorites_action_check">Comprobar disponibilidad, %1$s</string>
-    <string name="favorites_action_recheck">Volver a comprobar disponibilidad, %1$s</string>
-    <string name="favorites_action_retry">Reintentar comprobar disponibilidad, %1$s</string>
+    <string name="favorites_action_recheck_available">Disponible. Volver a comprobar, %1$s</string>
+    <string name="favorites_action_recheck_unavailable">No disponible. Volver a comprobar, %1$s</string>
+    <string name="favorites_action_retry_no_connection">No se pudo comprobar: sin conexión. Reintentar, %1$s</string>
+    <string name="favorites_action_retry_service">No se pudo comprobar: el catálogo no responde. Reintentar, %1$s</string>
     <string name="favorites_checking_description">Comprobando disponibilidad</string>
     <string name="favorites_action_remove">Quitar de favoritos, %1$s</string>
     <string name="favorites_removed_announcement">Quitado de favoritos</string>

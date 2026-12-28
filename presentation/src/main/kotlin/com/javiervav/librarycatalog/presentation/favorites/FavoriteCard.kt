@@ -5,7 +5,6 @@ import androidx.annotation.StringRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.combinedClickable
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -20,9 +19,7 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -47,7 +44,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.LiveRegionMode
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.customActions
@@ -74,7 +70,7 @@ import com.javiervav.librarycatalog.presentation.search.availableColor
 private val MarkedOutline = 3.dp
 
 /** In the move mode the card's buttons are neither drawn nor read, but keep their space. */
-private fun Modifier.hiddenInMoveMode(hidden: Boolean): Modifier =
+internal fun Modifier.hiddenInMoveMode(hidden: Boolean): Modifier =
     if (hidden) alpha(0f).clearAndSetSemantics { } else this
 
 /** Colour role of the status line; never the only cue (an icon and a text always go with it). */
@@ -104,16 +100,6 @@ private fun AvailabilityCheckUIModel.statusStyle(): StatusStyle = when (this) {
     }
     AvailabilityCheckUIModel.NotInCatalog ->
         StatusStyle(R.string.favorites_status_not_in_catalog, R.drawable.ic_info, StatusTone.Neutral)
-}
-
-/** Description of the refresh icon, which changes with the state (design, "Accesibilidad"). */
-@StringRes
-private fun AvailabilityCheckUIModel.refreshDescription(): Int? = when (this) {
-    AvailabilityCheckUIModel.NotChecked -> R.string.favorites_action_check
-    AvailabilityCheckUIModel.Checking -> null
-    AvailabilityCheckUIModel.Available, AvailabilityCheckUIModel.Unavailable -> R.string.favorites_action_recheck
-    is AvailabilityCheckUIModel.Failed -> R.string.favorites_action_retry
-    AvailabilityCheckUIModel.NotInCatalog -> null
 }
 
 /** A finished check (result or error) whose text is announced when it arrives. */
@@ -290,7 +276,7 @@ internal fun FavoriteCard(
                     )
                 } else {
                     AvailabilityLine(
-                        check = check,
+                        copies = copies,
                         style = style,
                         title = favorite.title,
                         onRefreshClick = onRefreshClick,
@@ -507,62 +493,27 @@ private fun StatusText(style: StatusStyle, modifier: Modifier = Modifier) {
     }
 }
 
-/** State on the left and the 48 dp refresh slot on the right (rows 1 to 6 and 8). */
+/** State on the left and the availability slot on the right (rows 1 to 6 and 8). */
 @Composable
 private fun AvailabilityLine(
-    check: AvailabilityCheckUIModel,
+    copies: FavoriteCopiesUIModel.SingleBlock,
     style: StatusStyle,
     title: String,
     onRefreshClick: () -> Unit,
     hidden: Boolean,
 ) {
-    val checking = check == AvailabilityCheckUIModel.Checking
-    val description = check.refreshDescription()
-        ?.let { stringResource(it, title) }
-        ?: stringResource(R.string.favorites_checking_description)
-    val tint = if (check is AvailabilityCheckUIModel.Failed) {
-        MaterialTheme.colorScheme.error
-    } else {
-        MaterialTheme.colorScheme.onSurfaceVariant
-    }
     Row(
         modifier = Modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         StatusText(style = style, modifier = Modifier.weight(1f).padding(end = 8.dp))
-        // One element for both the icon and the progress indicator, so that the accessibility
-        // focus stays on it while the check runs and when it ends.
-        Box(
-            modifier = Modifier
-                .size(48.dp)
-                .hiddenInMoveMode(hidden)
-                .clip(CircleShape)
-                .then(
-                    if (checking || hidden) Modifier else Modifier.clickable(role = Role.Button, onClick = onRefreshClick),
-                )
-                // Hidden: no description at all (the clearing modifier above also drops it).
-                .then(
-                    if (hidden) {
-                        Modifier
-                    } else {
-                        Modifier.semantics(mergeDescendants = true) {
-                            contentDescription = description
-                            traversalIndex = 1f
-                        }
-                    },
-                ),
-            contentAlignment = Alignment.Center,
-        ) {
-            if (checking) {
-                CircularProgressIndicator(modifier = Modifier.size(24.dp), strokeWidth = 3.dp)
-            } else {
-                Icon(
-                    imageVector = ImageVector.vectorResource(R.drawable.ic_refresh),
-                    contentDescription = null,
-                    tint = tint,
-                )
-            }
-        }
+        AvailabilitySlotBox(
+            slot = copies.availabilitySlot(),
+            title = title,
+            error = (copies.check as? AvailabilityCheckUIModel.Failed)?.error,
+            onRefreshClick = onRefreshClick,
+            hidden = hidden,
+        )
     }
 }
 
