@@ -42,7 +42,7 @@ import com.javiervav.librarycatalog.presentation.R
 import com.javiervav.librarycatalog.presentation.search.rememberShimmerProgress
 
 /** Where the cover box is used; the measures come from [CoverDefaults]. */
-internal enum class CoverSize { LIST, DETAIL }
+internal enum class CoverSize { LIST, FAVORITE, DETAIL }
 
 /**
  * Cover box (design portadas.md, sections 5 to 9): fixed size in dp, the image shown whole
@@ -68,6 +68,11 @@ internal fun CoverImage(
             boxWidth = CoverDefaults.ListWidth
             boxHeight = CoverDefaults.ListHeight
             iconSize = CoverDefaults.ListPlaceholderIcon
+        }
+        CoverSize.FAVORITE -> {
+            boxWidth = CoverDefaults.FavoriteWidth
+            boxHeight = CoverDefaults.FavoriteHeight
+            iconSize = CoverDefaults.FavoritePlaceholderIcon
         }
         CoverSize.DETAIL -> {
             boxWidth = CoverDefaults.DetailWidth

@@ -195,7 +195,7 @@ internal fun FavoriteCard(
             CoverImage(
                 coverIsbn = favorite.coverIsbn,
                 localCoverId = favorite.localCoverId,
-                size = CoverSize.LIST,
+                size = CoverSize.FAVORITE,
             )
             // No pointer input here, so taps reach the body layer; the body also reads it.
             Column(modifier = Modifier.weight(1f).clearAndSetSemantics { }) {

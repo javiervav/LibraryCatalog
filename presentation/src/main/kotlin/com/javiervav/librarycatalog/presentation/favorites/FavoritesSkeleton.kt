@@ -74,7 +74,7 @@ internal fun FavoritesSkeleton(modifier: Modifier = Modifier) {
                     // Same box as the cover of the row, so the height does not change on arrival.
                     SkeletonBlock(
                         progress = progress,
-                        modifier = Modifier.size(CoverDefaults.ListWidth, CoverDefaults.ListHeight),
+                        modifier = Modifier.size(CoverDefaults.FavoriteWidth, CoverDefaults.FavoriteHeight),
                         cornerRadius = CoverDefaults.CornerRadius,
                     )
                     Column(
