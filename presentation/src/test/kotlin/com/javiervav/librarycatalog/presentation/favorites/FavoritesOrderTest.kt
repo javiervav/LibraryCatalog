@@ -64,6 +64,7 @@ class FavoritesOrderTest {
         val multiple = FavoriteUIModel(
             id = "m",
             title = "Mortadelo",
+            shortTitle = "Mortadelo",
             copies = FavoriteCopiesUIModel.MultipleBlocks(
                 first = ShelfMarkGroupUIModel(callNumber = "COM IBA mor 29", location = "Infantil", copies = 2),
                 moreCopies = 37,

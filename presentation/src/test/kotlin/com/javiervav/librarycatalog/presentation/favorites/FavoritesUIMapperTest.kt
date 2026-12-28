@@ -28,6 +28,97 @@ class FavoritesUIMapperTest {
     }
 
     @Test
+    fun `cuts a real title with author and translator`() {
+        assertEquals("Quijote", shortTitleOf("Quijote / Salman Rushdie ; traducción del inglés por Javier Calvo"))
+    }
+
+    @Test
+    fun `keeps the subtitle of a real title`() {
+        assertEquals(
+            "Batman : caballero maldito",
+            shortTitleOf(
+                "Batman : caballero maldito / Jeph Loeb, Tim Sale ; Gregory Wright color",
+            ),
+        )
+    }
+
+    @Test
+    fun `cuts a real title with a bracketed author`() {
+        assertEquals("Mataría por ella", shortTitleOf("Mataría por ella / [Frank Miller]."))
+    }
+
+    @Test
+    fun `keeps the material type of a real title`() {
+        assertEquals(
+            "Batman, año uno [ Cómic]",
+            shortTitleOf(
+                "Batman, año uno [ Cómic] / Frank Miller, guión ; David Mazzucchelli, dibujo ; " +
+                    "Richmond Lewis, color ; [traducción, Ernest Riera].",
+            ),
+        )
+    }
+
+    @Test
+    fun `keeps a bracketed subtitle of a real title`() {
+        assertEquals(
+            "Quijote : [liberado]",
+            shortTitleOf(
+                "Quijote : [liberado] / Miguel de Cervantes ; [edición de Gonzalo Pontón Gijón].",
+            ),
+        )
+    }
+
+    @Test
+    fun `ignores a slash without spaces inside the title`() {
+        assertEquals("24/7", shortTitleOf("24/7 / Jonathan Crary"))
+    }
+
+    @Test
+    fun `cuts at the first of several slashes`() {
+        assertEquals("Obra uno", shortTitleOf("Obra uno / Autor A. Obra dos / Autor B"))
+    }
+
+    @Test
+    fun `keeps a parallel title`() {
+        assertEquals("Título = Title", shortTitleOf("Título = Title / Autor"))
+    }
+
+    @Test
+    fun `leaves a title without slash unchanged`() {
+        assertEquals("Título sin barra", shortTitleOf("Título sin barra"))
+    }
+
+    @Test
+    fun `leaves a slash without spaces unchanged`() {
+        assertEquals("Título/Autor", shortTitleOf("Título/Autor"))
+    }
+
+    @Test
+    fun `leaves a slash without a space before unchanged`() {
+        assertEquals("Título/ Autor", shortTitleOf("Título/ Autor"))
+    }
+
+    @Test
+    fun `cuts a slash at the end`() {
+        assertEquals("Título", shortTitleOf("Título /"))
+    }
+
+    @Test
+    fun `leaves a title with nothing before the slash unchanged`() {
+        assertEquals("/ Autor", shortTitleOf("/ Autor"))
+    }
+
+    @Test
+    fun `maps the full title and the short title`() {
+        val title = "Quijote / Salman Rushdie ; traducción del inglés por Javier Calvo"
+
+        val ui = aFavoriteModel(title = title).toUIModel(AvailabilityCheckUIModel.NotChecked)
+
+        assertEquals(title, ui.title)
+        assertEquals("Quijote", ui.shortTitle)
+    }
+
+    @Test
     fun `empty shelf marks give an empty list`() {
         assertEquals(emptyList(), emptyList<ShelfMarkModel>().toGroupUIModels())
     }

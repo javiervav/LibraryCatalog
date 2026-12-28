@@ -5,7 +5,8 @@ import com.javiervav.librarycatalog.presentation.common.ErrorUIModel
 /** Card B3 (no authors, no year). Its class depends on the saved copies (design, sections 3 and 14; ADR-040). */
 data class FavoriteUIModel(
     val id: String,
-    val title: String,
+    val title: String, // full catalogue text; used by screen readers
+    val shortTitle: String, // shortTitleOf(title); the visible title
     val copies: FavoriteCopiesUIModel,
     val coverIsbn: String?, // copied from FavoriteModel; null = no key
     val localCoverId: String?, // copied from FavoriteModel; non-null only if coverIsbn is null

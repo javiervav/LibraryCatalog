@@ -235,7 +235,7 @@ internal fun FavoriteCard(
                 Column(modifier = Modifier.weight(1f)) {
                     Row(verticalAlignment = Alignment.Top) {
                         Text(
-                            text = favorite.title,
+                            text = favorite.shortTitle,
                             modifier = Modifier
                                 .weight(1f)
                                 .padding(vertical = 12.dp)
