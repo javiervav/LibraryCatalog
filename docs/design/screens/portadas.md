@@ -46,6 +46,12 @@ tarjeta de Favoritos, la tarjeta de socio y el icono de la app. Los cuatro docum
 afectados se reescribieron el 2026-12-17 para describir el diseño final y ya no llevan la
 nota "Propuesta pendiente".
 
+**Favoritos, lista compacta (Approved, 2026-12-28).** La fila de Favoritos usa una caja de
+**48 × 64 dp** (3:4), no la de 72 × 96 dp de la fila anterior de esta tabla. Mismas reglas de
+caja, relleno, carga, error y accesibilidad (secciones 5 a 9): imagen entera, sin recortar y sin
+nada encima. La marca de agua no se lee a este tamaño (Minor, a confirmar en la prueba). La
+lista de resultados y la ficha no cambian. Ver [favoritos-cuadricula.md](favoritos-cuadricula.md).
+
 ## 2. Hechos que fijan el diseño (Accepted, no se discuten)
 
 - Imagen GIF de unos 270 px de ancho y 200-405 px de alto; normalmente entre 2:3 y 3:4

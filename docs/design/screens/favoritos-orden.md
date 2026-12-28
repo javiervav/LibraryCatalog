@@ -21,6 +21,12 @@ Qué es vigente y qué no:
   hoja inferior, B (modo "Ordenar" con asas), C (selector automático) y D (A + C). No hay selector
   de orden por Título ni por Signatura.
 
+**Lista compacta (Approved, 2026-12-28; [favoritos-cuadricula.md](favoritos-cuadricula.md)).**
+El usuario pidió no cambiar "Mover": el comportamiento es el mismo. Solo cambia el aspecto: la
+"tarjeta" de este documento es ahora una fila de unos 80 dp, sin corazón; el botón de
+disponibilidad se oculta en el modo y conserva su hueco; se ven unas 7 filas. Las menciones al
+corazón, a la altura de 176 dp y a "unas 2 o 3 tarjetas" quedan sin efecto.
+
 ## 1. Diseño vigente: modo "Mover" (M1)
 
 ### 1.1 Entrada y estructura

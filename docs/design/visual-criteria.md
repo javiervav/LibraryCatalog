@@ -180,19 +180,21 @@ claro (4,66); surfaceDim no se usa en las pantallas aprobadas.
 
 - **Disponible:** verde (provisional #1B6D2F claro / #7FDA8E oscuro) + icono de check
   + texto "Disponible".
-- **No disponible:** tono neutro (onSurfaceVariant) + icono de círculo con raya
-  + texto "No disponible". No se usa rojo: no es un error, es un estado normal.
+- **No disponible (búsqueda y ficha):** tono neutro (onSurfaceVariant) + icono de círculo con
+  raya + texto "No disponible". No se usa rojo: no es un error, es un estado normal.
 - **Prestado hasta una fecha / otro motivo (ficha):** mismo estilo que "No disponible",
   con el motivo en texto.
-- El rojo (`error`) se reserva para fallos de la app.
-- **Sin comprobar (Favoritos, 2026-12-09):** onSurfaceVariant + icono de interrogación en
-  círculo + texto "Disponibilidad sin comprobar". Estado neutro, no un error.
-- **Comprobando (Favoritos):** indicador circular de 24 dp (primary) + texto
-  "Comprobando…".
-- **Error al comprobar (Favoritos):** color error + icono de error + texto; el icono de
-  actualizar pasa a color error para indicar el reintento.
-- **Ya no está en el catálogo (Favoritos y ficha):** onSurfaceVariant + icono de
-  información + texto; no es un fallo de la app, así que no usa error.
+- El rojo (`error`) se reserva para fallos de la app, con **una excepción en Favoritos**
+  (2026-12-28; el usuario: "Acepto rojo para no disponible.").
+- **Favoritos, lista compacta (Approved 2026-12-28):** iconos sin texto, distinguibles por la
+  forma. Sin comprobar: flecha circular en círculo secondaryContainer. Comprobando: indicador
+  de 24 dp (primary). Disponible: disco macizo con marca, verde. No disponible: aro con barra
+  diagonal, color **error**. Error al comprobar: triángulo de aviso, **onSurfaceVariant**. "Ya
+  no está" y "Ver ficha": solo texto en onSurfaceVariant, sin círculo. Contraste sobre la fila
+  (a mano, claro / oscuro): error 5,60 / 9,64; verde unos 5,6 / 9,6; onSurfaceVariant unos
+  8 / 9,6.
+- **Ya no está en el catálogo (ficha):** onSurfaceVariant + icono de información + texto; no es
+  un fallo de la app, así que no usa error.
 - Sin colores nuevos: todos son roles ya definidos.
 
 ## 2. Tipografía
@@ -211,6 +213,9 @@ claro (4,66); surfaceDim no se usa en las pantallas aprobadas.
   comportamiento.
 - La signatura (ej. "N RUSH qui") se muestra en un estilo destacado y sin partir si es
   posible, porque la persona la copia o la memoriza para buscar en la estantería.
+- **Fila de Favoritos (2026-12-28):** título 14 sp medio (lo anterior a la primera " / ",
+  ADR-057; 2 líneas), signatura 14 sp en negrita, sala 12 sp onSurfaceVariant. Signatura y
+  sala nunca con elipsis: pasan a 2 líneas si no caben.
 
 ## 3. Forma
 
@@ -229,7 +234,9 @@ claro (4,66); surfaceDim no se usa en las pantallas aprobadas.
 - Separación entre resultados: 8 dp; relleno interior de tarjeta: 16 dp.
 - Portada (2026-12-17): caja de 72 × 96 dp en la lista (12 dp hasta el texto) y de 90 × 120 dp
   en la ficha (16 dp hasta el texto). Misma caja de 72 × 96 dp y 12 dp en la tarjeta de
-  favorito (2026-12-22, ver sección 9).
+  favorito (2026-12-22, ver sección 9), **sustituida el 2026-12-28** por la fila compacta: caja
+  de 48 × 64 dp, relleno de 8 dp (4 dp a la derecha; excepción al relleno de 16 dp), 8 dp entre
+  elementos, 4 dp entre filas, fila de 80 dp como mínimo.
 - Áreas táctiles de al menos 48 × 48 dp.
 
 ## 5. Componentes Material 3 previstos
@@ -262,14 +269,14 @@ claro (4,66); surfaceDim no se usa en las pantallas aprobadas.
   secondaryContainer da 13,21 / 7,21. Etiqueta de 12 sp, peso medio.
 - Corazón de favorito (2026-12-09): botón de icono de 48 dp. Sin marcar, contorno en
   onSurfaceVariant; marcado, relleno en primary. Nunca rojo. En la ficha va a la derecha de
-  la barra superior; en la tarjeta de favorito, arriba a la derecha.
-- Icono de actualizar (2026-12-09): botón de icono de 48 dp en onSurfaceVariant (error en el
-  reintento); durante la comprobación se sustituye en su hueco por un indicador circular de
-  24 dp. Solo en la tarjeta de favorito de un solo bloque de ejemplar.
-- Tarjeta de favorito de varios bloques (2026-12-10): línea de resto "y N ejemplares más"
-  (14 sp, onSurfaceVariant, 20 dp) y pie "Ver disponibilidad en la ficha" con flecha de 20 dp
-  (14 sp, peso medio, onSurfaceVariant). El pie no es un botón: sin área táctil ni foco
-  propios. Sin colores nuevos.
+  la barra superior. **Favoritos ya no lleva corazón** (2026-12-28). En la ficha aparece también
+  en sus estados de error si el libro es favorito.
+- **Fila compacta de Favoritos (2026-12-28; sustituye al icono de actualizar suelto y a la
+  tarjeta de varios bloques):** fila tonal de 16 dp de esquina con portada, texto y, a la
+  derecha, el botón de disponibilidad: área de 48 dp y círculo visible de 40 dp (relleno tonal
+  sin comprobar; contorno outline con resultado o error; icono de resultado de 28 dp). Varios
+  bloques: "y N más" tras la sala y "Ver ficha" sin círculo (no es un botón). Detalle en
+  [screens/favoritos-cuadricula.md](screens/favoritos-cuadricula.md).
 
 - Modo "Mover" de Favoritos (2026-12-24, sustituye a la tarjeta levantada y al hueco
   discontinuo del arrastre, retirado; palabras del usuario: "Apruebo M1 con las otras dos
@@ -278,8 +285,8 @@ claro (4,66); surfaceDim no se usa en las pantallas aprobadas.
   fondo secondaryContainer y contorno de 3 dp primary (el contorno evita depender solo del
   color); barra inferior fija de 64 dp, mismo contenedor surfaceContainer que la de
   navegación, con cuatro botones iguales de 64 dp de alto (icono de 24 dp y etiqueta de 11 sp,
-  onSurface); los imposibles al 38 % de opacidad. Las demás tarjetas, sin corazón ni icono de
-  actualizar durante el modo. Sin colores nuevos. Detalle: screens/favoritos-orden.md.
+  onSurface); los imposibles al 38 % de opacidad. Las filas, sin botón de disponibilidad
+  durante el modo, conservando su hueco (2026-12-28). Sin colores nuevos. Detalle: screens/favoritos-orden.md.
 
 ### Barra inferior de tres elementos y botón de la tarjeta de socio (Approved 2026-12-11; altura CONFIRMADA)
 
@@ -396,11 +403,11 @@ sobre #0061A4 daría 2,66). Pendiente para el developer en docs/open-questions.m
 - Nunca información solo por color.
 - Todos los elementos interactivos con descripción para TalkBack; los resultados se leen
   como una unidad (título, autor, año, disponibilidad).
-- Orden de foco lógico: búsqueda, resultados, cargar más. En una tarjeta de favorito:
-  cuerpo, actualizar, quitar. La barra inferior son pestañas con su estado seleccionado.
-- Los cambios de estado de una comprobación y el quitar un favorito se anuncian al lector
-  de pantalla; el foco no se pierde al cambiar el icono por el indicador ni al quitar una
-  tarjeta (screens/favoritos.md, sección 6).
+- Orden de foco lógico: búsqueda, resultados, cargar más. En una fila de favorito: cuerpo y
+  botón de disponibilidad. La barra inferior son pestañas con su estado seleccionado.
+- Los cambios de estado de una comprobación y el quitar un favorito (en la ficha) se anuncian
+  al lector de pantalla; el foco no se pierde al cambiar el icono por el indicador
+  (screens/favoritos-cuadricula.md, sección 9).
 - Mensajes de carga y error anunciados al lector de pantalla.
 - Portadas (2026-12-17): decorativas, sin foco ni texto hablado; no se anuncia su carga ni su
   fallo. Excepción (2026-12-23): en la ficha, con imagen pintada, la caja es un botón
@@ -453,7 +460,8 @@ sesión principal: "Apruebo el diseño A." Detalle en
 72 × 96 dp con 12 dp hasta el texto en la tarjeta de favorito. Sección 5: tarjeta de favorito con
 la caja a la izquierda de la cabecera y los ejemplares, y la línea de comprobación o el pie a
 todo el ancho debajo; el esqueleto de la pantalla de Favoritos reserva la caja. Sin colores
-nuevos.
+nuevos. **Sustituido el 2026-12-28** (lista compacta): caja de 48 × 64 dp y botón a la derecha;
+el esqueleto reserva la caja nueva.
 
 **Portada ampliada en la ficha (Approved 2026-12-23).** Palabras del usuario, transmitidas por
 la sesión principal: "Apruebo el diseño con las tres recomendaciones". Detalle en

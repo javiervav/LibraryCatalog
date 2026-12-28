@@ -13,6 +13,12 @@ Portadas (Approved, 2026-12-17): cambian el punto 1 de "Contenido" (cabecera con
 Palabras del usuario: "Recomendadas las tres, apruebo el diseño". Detalle en
 [portadas.md](portadas.md) y mockup [portadas-ficha.html](../mockups/portadas-ficha.html).
 
+Corazón en los errores (Approved, 2026-12-28): si el libro es favorito, los estados 5 y 6
+muestran el corazón, para poder quitarlo aunque la ficha no cargue. Origen: la lista de
+Favoritos ya no tiene corazón ([favoritos-cuadricula.md](favoritos-cuadricula.md), sección 4).
+El usuario eligió la opción A ("1. A") a la pregunta de si mostrar el corazón en la pantalla de
+error cuando el libro es favorito.
+
 ## Propósito
 Mostrar los datos de un libro y, sobre todo, si hay ejemplares disponibles en la Biblioteca
 González Garcés y dónde encontrarlos (estado, signatura y sala de cada uno).
@@ -23,8 +29,10 @@ clásico y pestañas).
 
 ## Contenido
 
-Barra superior pequeña con flecha de atrás y, a la derecha, el **corazón de favorito** (solo
-con la ficha cargada; ver screens/favoritos.md, sección 2). Al desplazar, muestra el título
+Barra superior pequeña con flecha de atrás y, a la derecha, el **corazón de favorito** (con la
+ficha cargada y, solo si el libro es favorito, en los estados de error 5 y 6; ver
+screens/favoritos.md, sección 2). Es el único sitio desde el que se quita un favorito (salvo el
+botón del estado 9, que también está en la ficha). Al desplazar, muestra el título
 del libro. La barra de navegación inferior **no se ve** en la ficha. El resto, de arriba abajo, en una sola columna con scroll:
 
 1. **Cabecera:** a la izquierda, la **portada** en una caja fija de 90 × 120 dp (3:4), alineada
@@ -84,15 +92,18 @@ Los campos se apilan en vertical (no en columnas) para que aguanten fuentes gran
 | 2 | Cargando | Esqueleto completo de la ficha: un bloque de 90 × 120 dp para la portada junto a las barras de título, autor y año, un título de sección y dos tarjetas de ejemplar fantasma, con brillo suave animado. Se mantiene hasta que llega la respuesta o el error. Sin texto visible; los lectores de pantalla oyen "Cargando ficha…". La barra superior con atrás sigue activa y cancela la petición. |
 | 3 | (Retirado) | Antes: espera larga con aviso y "Cancelar". Eliminado el 2026-12-07 (open-questions.md, entradas 22-23). |
 | 4 | (Descartado) | Antes: cargando con los datos del resultado (título, autores y año). Descartado el 2026-12-07 (open-questions.md, pregunta 18): a la ficha solo se le pasa el identificador del libro. Se podría retomar con un ADR nuevo si la carga resulta lenta en uso real. |
-| 5 | Error sin conexión | Icono, "Sin conexión", texto y "Reintentar". |
-| 6 | Error del servicio | Icono, "El catálogo no responde", texto y "Reintentar". Incluye una ficha que no existe (el OPAC no la devuelve; comportamiento no verificado). |
+| 5 | Error sin conexión | Icono, "Sin conexión", texto y "Reintentar". Si el libro es favorito, corazón relleno en la barra superior. |
+| 6 | Error del servicio | Icono, "El catálogo no responde", texto y "Reintentar". Si el libro es favorito, corazón relleno en la barra superior. Cubre también las respuestas del catálogo que no se reconocen como "no existe" (estado 9). |
 | 7 | Sin ejemplares | Cabecera y datos con la tarjeta "Sin ejemplares en la Biblioteca González Garcés". |
 | 8 | Datos incompletos | Se omite lo que falta, salvo la signatura y la sala del ejemplar (mockup 9). |
 | 9 | Ya no está en el catálogo | Icono de información, "Ya no está en el catálogo" y "Este libro ya no se encuentra en el catálogo." Sin "Reintentar" y sin corazón. Si el libro es favorito, botón "Quitar de favoritos". Mockup: favoritos.html, B5. |
 
-Los estados 2 (cargando), 5 y 6 (errores) no muestran el corazón. En el estado 1 el corazón
-es de contorno (sin marcar) o relleno en primary (marcado), mockups B2 y B3 de
-favoritos.html.
+El estado 2 (cargando) no muestra el corazón. En el estado 1 el corazón es de contorno (sin
+marcar) o relleno en primary (marcado), mockups B2 y B3 de favoritos.html. En los estados 5 y 6
+solo aparece, relleno, si el libro es favorito (mockup: "Quitar desde la ficha" en
+[favoritos-cuadricula.html](../mockups/favoritos-cuadricula.html)). Al tocarlo se quita y el
+corazón desaparece, porque sin ficha cargada no se puede volver a añadir; la pantalla sigue en
+su error, sin snackbar ni confirmación. Al pulsar "Reintentar" rige de nuevo el estado 2.
 
 ## Interacciones
 - **Entrar:** al tocar un resultado de la lista. La petición se lanza al entrar.
@@ -113,7 +124,8 @@ favoritos.html.
   capa abierta la mantiene. Ver [portada-ampliada.md](portada-ampliada.md).
 - **Marcar o quitar favorito:** el corazón de la barra superior. Sin confirmación, sin
   snackbar; el icono refleja lo guardado y el lector de pantalla anuncia el cambio. Añadir
-  guarda la copia de la ficha cargada sin hacer ninguna petición.
+  guarda la copia de la ficha cargada sin hacer ninguna petición. Quitar también es posible en
+  los estados de error 5 y 6 (sin petición); añadir, solo con la ficha cargada.
 - No hay acciones de reserva ni de compartir (fuera de la v1).
 
 ## Textos (castellano, impersonal)
@@ -157,7 +169,8 @@ favoritos.html.
 - El corazón es un botón de 48 dp con descripción de acción ("Añadir a favoritos" / "Quitar
   de favoritos"); al cambiar, el lector de pantalla anuncia el nuevo estado. El estado 9 se
   anuncia con prioridad alta. La forma (contorno / relleno) distingue los estados además del
-  color.
+  color. Al quitar en un estado de error se anuncia "Quitado de favoritos" y el foco pasa a
+  "Reintentar".
 - La disponibilidad no depende solo del color: icono + texto.
 - **Portada (2026-12-23):** con imagen pintada es un botón con descripción "Ampliar portada",
   en el orden normal de lectura (antes del título). El esqueleto y el relleno son decorativos,

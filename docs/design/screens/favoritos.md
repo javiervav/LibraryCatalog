@@ -30,16 +30,25 @@ La sección 10 lista los cambios en los diseños que ya estaban aprobados (exper
 criterios visuales, búsqueda, ficha). Con la aprobación del usuario, esos cambios se
 aplicaron el 2026-12-09 en cada documento.
 
+> **Lista compacta (Approved, 2026-12-28).** Respuesta literal del usuario: "1. A 2. Apruebo."
+> La pantalla vigente está en [favoritos-cuadricula.md](favoritos-cuadricula.md) (mockup
+> favoritos-cuadricula.html): **sustituye las secciones 3 a 7** de este documento, que quedan
+> como registro, y la tarjeta B3 e híbrida. Siguen vigentes las secciones 1 (navegación), 2
+> (corazón de la ficha, ampliado a sus errores) y 12 (modo "Mover", con las precisiones de esa
+> sección). El mockup favoritos.html queda como registro de la tarjeta; sus pantallas de ficha
+> siguen valiendo.
+
 ## Propósito
-Tener a mano los libros que la persona ha guardado: ver de un vistazo dónde están en la
-Biblioteca González Garcés (signatura y sala), también sin conexión, y comprobar a petición
-si hay un ejemplar disponible, libro a libro.
+Saber deprisa cuáles de los libros guardados están disponibles en la Biblioteca González Garcés
+y dónde están (signatura y sala), también sin conexión; la comprobación es a petición, libro a
+libro.
 
 ## Qué dice la spec (resumen verificado)
 - Se puede reordenar la lista; el orden se guarda y los nuevos entran arriba. La spec dice hoy
   "con una pulsación larga y arrastrando" (2026-12-10); el diseño vigente es el modo "Mover"
   (sección 12) y la viñeta de la spec la reescribe el usuario.
-- Se marca y desmarca solo desde la ficha; se quita también desde Favoritos. **En la lista
+- Se marca y desmarca solo desde la ficha. Desde el 2026-12-28 **ya no se quita desde
+  Favoritos** (la spec aún dice que sí; la reescribe el usuario). **En la lista
   de resultados no hay icono** (la parte de la entrada 45 que pedía icono en la lista está
   obsoleta).
 - Cada favorito: título y signatura y sala de sus ejemplares de la González Garcés; con
@@ -113,7 +122,8 @@ válida: estrella.
 | Sin marcar | Corazón de contorno, onSurfaceVariant | "Añadir a favoritos" |
 | Marcado | Corazón relleno, primary | "Quitar de favoritos" |
 | Pulsado / foco | Capa de estado estándar de M3 (círculo de 48 dp) | igual que arriba |
-| Cargando la ficha, y errores de la ficha | **El icono no aparece** (no hay datos que guardar; ADR-033: solo se añade desde una ficha cargada) | - |
+| Cargando la ficha | **El icono no aparece** (no hay datos que guardar; ADR-033: solo se añade desde una ficha cargada) | - |
+| Error de la ficha (2026-12-28) | Si el libro es favorito, corazón relleno para quitarlo; si no, no aparece | "Quitar de favoritos" |
 
 Notas:
 - La forma (contorno / relleno) distingue los dos estados además del color (nunca solo
@@ -132,7 +142,10 @@ serviría). Si el libro es favorito, botón "Quitar de favoritos". Sin corazón 
 
 ---
 
-## 3. Pantalla Favoritos
+## 3. Pantalla Favoritos (registro: sustituida el 2026-12-28 por la lista compacta)
+
+Las secciones 3 a 7 describen la tarjeta anterior y **no están vigentes**; ver
+[favoritos-cuadricula.md](favoritos-cuadricula.md).
 
 ### Contenido (de arriba abajo)
 1. **Barra superior pequeña** con el título "Favoritos" (la pestaña de búsqueda no tiene
@@ -300,7 +313,10 @@ aparece en su sitio al pulsarlo.
 
 ---
 
-## 4. Quitar un favorito
+## 4. Quitar un favorito (registro)
+
+**Vigente desde el 2026-12-28:** solo desde la ficha, sin confirmación ni deshacer
+(favoritos-cuadricula.md, sección 4). Lo que sigue es registro.
 
 **Elegida por el usuario: C** ("2. C"): se quita al instante, sin confirmación y sin
 "Deshacer". Alternativas que se presentaron: A, diálogo de confirmación; B, snackbar con
@@ -320,7 +336,7 @@ actualizar (esquina inferior derecha), y ambos tienen 48 dp.
 
 ---
 
-## 5. Textos (castellano, impersonal)
+## 5. Textos (registro; vigentes en favoritos-cuadricula.md, sección 8)
 
 | Elemento | Texto |
 |----------|-------|
@@ -358,7 +374,7 @@ actualizar (esquina inferior derecha), y ambos tienen 48 dp.
 | Ficha, no está, título | Ya no está en el catálogo |
 | Ficha, no está, texto | Este libro ya no se encuentra en el catálogo. |
 
-## 6. Accesibilidad (decisiones propias, Minor)
+## 6. Accesibilidad (registro; vigente en favoritos-cuadricula.md, sección 9)
 - **Tarjeta:** el cuerpo se lee como una unidad: "Quichotte. Signatura N RUSH qui. Sala
   Sala préstamo. Disponibilidad sin comprobar." (sin los dos puntos; autor y año no están en
   la tarjeta y no se leen). Acción: "Abrir ficha". Tarjeta de varios bloques: "Mortadelo. Signatura COM IBA mor 29, sala Infantil e Xuvenil. Y 37 ejemplares más. Ver disponibilidad en la ficha."; agrupados: "3 ejemplares,
@@ -396,7 +412,7 @@ actualizar (esquina inferior derecha), y ambos tienen 48 dp.
 - Movimiento: el cambio de corazón y de estado es un fundido breve de M3 (sin movimiento
   propio); "reducir animaciones" lo deja instantáneo y sin brillo en los esqueletos.
 
-## 7. Interacciones (resumen)
+## 7. Interacciones (registro; vigentes en favoritos-cuadricula.md, sección 7)
 - **Cambiar de pestaña:** barra inferior; conserva el estado de cada pestaña.
 - **Tocar la tarjeta:** abre la ficha; atrás vuelve a Favoritos con la lista y los
   resultados de comprobación conservados.
@@ -630,6 +646,11 @@ descartado están en [favoritos-orden.md](favoritos-orden.md); esta sección es 
 contexto de la pantalla. Mockup: [favoritos-orden-alternativas.html](../mockups/favoritos-orden-alternativas.html)
 (M1a y M1b). Origen: "Quiero modificar la funcionalidad de ordenar la lista de favoritos, no
 funciona bien. Dame otras opciones" y "Arrastrar es incómodo".
+
+**Con la lista compacta (2026-12-28)** el comportamiento del modo no cambia. Léase "fila" donde
+dice "tarjeta": no hay corazón; el único botón es el de disponibilidad, que se oculta en el modo
+conservando su hueco; la portada es de 48 × 64 dp y las filas miden unos 80 dp. Las menciones de
+abajo al corazón, a la tarjeta B3 y a sus alturas quedan sin efecto.
 
 ### 12.1 Gesto: cómo se entra
 **Pulsación larga sobre el cuerpo de la tarjeta** (también sobre la portada; fuera del corazón y
