@@ -109,6 +109,11 @@ class FavoritesUIMapperTest {
     }
 
     @Test
+    fun `leaves a title unchanged when only spaces precede the slash`() {
+        assertEquals(" / Autor", shortTitleOf(" / Autor"))
+    }
+
+    @Test
     fun `maps the full title and the short title`() {
         val title = "Quijote / Salman Rushdie ; traducción del inglés por Javier Calvo"
 
