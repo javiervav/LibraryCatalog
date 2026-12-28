@@ -1,8 +1,8 @@
 package com.javiervav.librarycatalog.presentation.detail
 
 /**
- * Pure UI decisions about the favorite heart and the design state 9 button (ui-models.md 5b.1
- * and 5b.6), kept out of the composables so they can be unit tested.
+ * Pure UI decisions about the favorite heart and the design state 9 button (ui-models.md 5b.1,
+ * 5b.6 and 5c.13), kept out of the composables so they can be unit tested.
  */
 
 /**
