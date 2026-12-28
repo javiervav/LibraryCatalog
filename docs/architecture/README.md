@@ -45,7 +45,7 @@ en debate y no deben implementarse.
 | [ADR-028](adr/ADR-028-paquete-raiz-de-app.md) | Paquete raíz de `:app` | Accepted | 2026-12-08 | ADR-003 |
 | [ADR-029](adr/ADR-029-memoria-del-daemon-de-gradle.md) | Memoria del daemon de Gradle (`org.gradle.jvmargs`) | Accepted | 2026-12-08 | ADR-017, ADR-019 |
 | [ADR-030](adr/ADR-030-busqueda-con-un-unico-resultado.md) | Búsqueda con un único resultado | Accepted | 2026-12-09 | ADR-001, ADR-005, ADR-007, ADR-011, ADR-022 |
-| [ADR-031](adr/ADR-031-ksp-sin-procesamiento-incremental.md) | KSP sin procesamiento incremental (`ksp.incremental=false`, prueba) | Accepted | 2026-12-09 | ADR-006, ADR-008, ADR-017 |
+| [ADR-031](adr/ADR-031-ksp-sin-procesamiento-incremental.md) | KSP sin procesamiento incremental (`ksp.incremental=false`, prueba) | Accepted (prueba superada, el ajuste queda como convención, 2026-12-28) | 2026-12-09 | ADR-006, ADR-008, ADR-017 |
 | [ADR-032](adr/ADR-032-busqueda-por-palabra-clave.md) | Búsqueda por palabra clave en lugar de solo por título | Accepted | 2026-12-09 | ADR-001, ADR-005, ADR-030 |
 | [ADR-033](adr/ADR-033-datos-de-favoritos-y-peticiones.md) | Favoritos: qué se guarda y cuándo se consulta el OPAC | Accepted (comprobación por elemento y subpunto 3a sustituidos en parte por ADR-040; "qué se guarda" ampliado por ADR-054 con la clave de portada; "quitar desde la pestaña Favoritos" sustituido por ADR-058) | 2026-12-09 | ADR-001, ADR-003, ADR-005, ADR-007, ADR-011, ADR-030 |
 | [ADR-034](adr/ADR-034-persistencia-local-room-3.md) | Persistencia local de favoritos con Room 3 | Accepted | 2026-12-09 | ADR-003, ADR-006, ADR-008, ADR-010, ADR-012, ADR-013, ADR-016, ADR-031, ADR-033 |

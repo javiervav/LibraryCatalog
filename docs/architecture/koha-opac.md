@@ -865,6 +865,8 @@ e ISBN, sin diseño nuevo); si la tasa medida supera el umbral, la candidata a e
 con la muestra etiquetada antes de decidir. No se crea ADR: solo haría falta si el usuario
 elige 7b, 7c o 3.
 
+**Decisión del usuario (2026-12-28): 7a, no hacer nada** ("Lo dejamos así.").
+
 ### 6.10 ISBN de la obra frente al hueco, y portada local por `biblionumber` (2026-12-17)
 Origen: fallo visto por el usuario en su dispositivo (palabras transmitidas literalmente por
 la sesión principal: "En el detalle de una obra se muestra el isbn 978-84-15628-07-1. No se
