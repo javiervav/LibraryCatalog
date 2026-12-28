@@ -2887,6 +2887,11 @@ dispositivo:
 | 7 | Tema claro y oscuro | Caja con fondo y borde visibles en los dos; relleno con contraste suficiente |
 | 8 | Contar a ojo, en esas búsquedas, cuántos resultados tienen portada real | El usuario decide si la cobertura le compensa (umbral suyo: al menos la mitad) |
 
+**Resultado de la prueba de cobertura (anotado el 2026-12-28):** satisfactorio para el usuario.
+Sus palabras, transmitidas literalmente por la sesión principal: "llevo unos días usando la app y
+la cobertura de portadas es muy buena". Es una valoración de uso, sin cifra medida. Condición c de
+ADR-046 cumplida; no cubre por sí sola los demás valores "a confirmar" de esta prueba.
+
 ### 7.8.1 Ampliación del bloque `feature/covers`: ISBN de la obra (C9, hecho) y portada local de la Rede (C10 a C13 **LISTOS**)
 
 **Estado (2026-12-17): C9 hecho; C10, C11, C12 y C13 LISTOS para el developer, en ese orden; C13
