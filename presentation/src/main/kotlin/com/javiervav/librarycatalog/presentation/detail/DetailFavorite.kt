@@ -5,9 +5,28 @@ package com.javiervav.librarycatalog.presentation.detail
  * and 5b.6), kept out of the composables so they can be unit tested.
  */
 
-/** The heart is shown only with a loaded detail and a known favorite flag (no flicker). */
-internal fun DetailUIState.showHeart(): Boolean =
-    load is DetailLoadUIState.Content && isFavorite != null
+/**
+ * Content: any known flag (no flicker). Error: only if it is a favorite (it can be removed, not
+ * added). Loading and NotFound: never (NotFound has its own button).
+ */
+internal fun DetailUIState.showHeart(): Boolean = when (load) {
+    is DetailLoadUIState.Content -> isFavorite != null
+    is DetailLoadUIState.Error -> isFavorite == true
+    DetailLoadUIState.Loading, DetailLoadUIState.NotFound -> false
+}
+
+/** Guard of RemoveFavorite in the ViewModel: a favorite, in any load state except Loading. */
+internal fun DetailUIState.canRemoveFavorite(): Boolean =
+    isFavorite == true && load != DetailLoadUIState.Loading
+
+/**
+ * Flag followed by the announcement of the heart. It stays known after removing on an error,
+ * when the heart is no longer shown. null (silent) while loading and on NotFound.
+ */
+internal fun DetailUIState.announcedFavorite(): Boolean? = when (load) {
+    is DetailLoadUIState.Content, is DetailLoadUIState.Error -> isFavorite
+    DetailLoadUIState.Loading, DetailLoadUIState.NotFound -> null
+}
 
 /** "Quitar de favoritos" button of design state 9: only when the missing book is a favorite. */
 internal fun DetailUIState.showRemoveButton(): Boolean =

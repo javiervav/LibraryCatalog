@@ -244,14 +244,37 @@ class DetailViewModelTest {
     }
 
     @Test
-    fun `RemoveFavorite is ignored while loading and on error even if it is a favorite`() {
+    fun `RemoveFavorite is ignored while loading even if it is a favorite`() {
         setFavorite(true)
-        viewModel.onEvent(DetailUIEvent.RemoveFavorite)
 
-        repository.calls.single().result.complete(Outcome.Failure(CatalogError.Source))
         viewModel.onEvent(DetailUIEvent.RemoveFavorite)
 
         assertTrue(favorites.removeCalls.isEmpty())
+    }
+
+    @Test
+    fun `RemoveFavorite on a network error removes it and the screen stays in the error`() {
+        assertRemovesOnError(CatalogError.Network, ErrorUIModel.NoConnection)
+    }
+
+    @Test
+    fun `RemoveFavorite on a source error removes it and the screen stays in the error`() {
+        assertRemovesOnError(CatalogError.Source, ErrorUIModel.ServiceUnavailable)
+    }
+
+    private fun assertRemovesOnError(error: CatalogError, shown: ErrorUIModel) {
+        repository.calls.single().result.complete(Outcome.Failure(error))
+        setFavorite(true)
+
+        viewModel.onEvent(DetailUIEvent.RemoveFavorite)
+        assertEquals(listOf(BookId("42")), favorites.removeCalls)
+
+        setFavorite(false)
+        viewModel.onEvent(DetailUIEvent.AddFavorite)
+
+        assertEquals(DetailUIState(DetailLoadUIState.Error(shown), isFavorite = false), viewModel.state.value)
+        assertTrue(favorites.addCalls.isEmpty())
+        assertEquals(1, repository.calls.size)
     }
 
     @Test
