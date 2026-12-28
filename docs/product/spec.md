@@ -16,44 +16,46 @@ Incluido:
 - Detalle: portada, título, autor, año, editorial, ISBN, resumen y disponibilidad en la
   Biblioteca González Garcés. Para cada ejemplar de esa biblioteca: estado (disponible,
   prestado hasta una fecha u otro motivo), signatura y sala.
-- Portadas (ADR-046 a ADR-048):
-  - Se muestra la portada de cada obra en la lista de resultados y en el detalle. Se
-    obtiene por el ISBN del libro desde un servicio externo (static.cegal.es), no desde el
-    catálogo. La imagen incluye la marca de agua del servicio y se muestra entera, sin
+- Portadas (ADR-046 a ADR-055 y ADR-059):
+  - Se muestra la portada de cada obra en la lista de resultados, en el detalle y en
+    Favoritos. En el detalle se puede tocar para verla ampliada. Con ISBN válido se pide a
+    static.cegal.es y, si no la tiene, a AbeBooks. Sin ISBN válido se pide al propio
+    catálogo de la Rede, cuando este ofrece portada. La imagen se muestra entera, sin
     recortarla ni taparla.
-  - Si el libro no tiene ISBN válido, el servicio no tiene su portada o la petición falla,
-    se muestra una imagen de relleno propia de la app, sin mensaje de error. Algunos ISBN mal
-    catalogados pueden mostrar la portada de otro libro: se acepta como limitación conocida.
+  - Si ninguna fuente tiene la portada o la petición falla, se muestra una imagen de relleno
+    propia de la app, sin mensaje de error. Algunos ISBN mal catalogados pueden mostrar la
+    portada de otro libro: se acepta como limitación conocida.
   - Las portadas solo se piden para lo que está en pantalla y a petición del usuario
     (nunca en segundo plano). Se guardan en una caché de imágenes en el dispositivo, de 20 MB
     como máximo, que la app y el sistema pueden vaciar sin perder favoritos ni tarjetas.
-  - Privacidad: cada portada que se pide envía al servicio externo la IP del dispositivo y
-    el ISBN del libro, es decir, qué libros mira el usuario. El catálogo de la Rede no
-    participa en esas peticiones.
-  - No hay permiso de la entidad que opera el servicio (CEGAL). Por eso la función es solo
-    para uso personal o, como mucho, con una persona más, sin publicar la app en ninguna
-    tienda, y se retira o se sustituye si el servicio cierra, bloquea o cambia la ruta. Si el
-    alcance pasa a público general, hace falta su permiso o quitar las portadas.
+  - Privacidad: cada portada pedida por ISBN envía a CEGAL, y si hace falta a AbeBooks
+    (Amazon), la IP del dispositivo y el ISBN, es decir, qué libros mira el usuario.
+  - No hay permiso de CEGAL ni de AbeBooks. Por eso la función es solo para uso personal o,
+    como mucho, con una persona más, sin publicar la app en ninguna tienda, y se retira o se
+    sustituye si un servicio cierra, bloquea o cambia la ruta. Si el alcance pasa a público
+    general, hace falta permiso o quitar las portadas.
 - Favoritos:
-  - Se añade o quita un libro desde su ficha. También se quita desde la pestaña Favoritos.
-    En la lista de resultados no hay icono de favorito.
+  - Se añade o quita un libro desde su ficha, también cuando la ficha no se puede cargar y
+    el libro ya es favorito. Ni la lista de resultados ni la de Favoritos tienen icono de
+    favorito.
   - La pantalla principal alterna entre Búsqueda y Favoritos; el botón central de la barra
     abre la tarjeta de socio.
-  - Cada favorito muestra el título y la signatura y la sala de sus ejemplares en la
+  - Los favoritos se muestran en una lista compacta. Cada uno tiene la portada, el título
+    sin la mención de autoría (lo que va antes de " /"), y la signatura y la sala en la
     Biblioteca González Garcés. Si tiene varios ejemplares distintos, solo se muestra la
     primera signatura con su sala y cuántos ejemplares más hay. El autor y el año se ven
     en la ficha.
   - La disponibilidad no se comprueba al abrir la pestaña. En los favoritos con un solo
-    ejemplar (o varios iguales) empieza en "no comprobado" y tiene una acción "Comprobar
-    disponibilidad" que consulta solo ese libro y muestra si está disponible o no. El
+    ejemplar (o varios iguales) hay un botón que consulta solo ese libro, y un icono indica
+    si está disponible (verde) o no (rojo). El
     resultado se mantiene hasta cerrar la app. En los favoritos con varios ejemplares
     distintos no hay esa acción: la tarjeta lleva a la ficha, donde se ve la disponibilidad
     de cada ejemplar.
   - Si un libro ya no está en el catálogo, se indica al comprobarlo (favoritos con un solo
     ejemplar) o al abrir su ficha; el favorito no se borra solo.
-  - Se pueden reordenar los favoritos: con una pulsación larga sobre uno y arrastrándolo
-    arriba o abajo. El orden se guarda y se mantiene al cerrar la app. Los favoritos
-    nuevos se añaden arriba. No hay acción de deshacer el reordenado.
+  - Se pueden reordenar los favoritos: una pulsación larga sobre uno abre el modo "Mover",
+    con botones para subirlo, bajarlo o llevarlo al principio o al final. El orden se guarda
+    y se mantiene al cerrar la app. Los favoritos nuevos se añaden arriba.
 - Tarjeta de socio: se pueden añadir hasta 5 tarjetas de socio de la biblioteca, cada una
   con un nombre, eligiendo una imagen del dispositivo (normalmente una captura de pantalla de
   la tarjeta). Se abren desde un botón circular situado en el centro de la barra inferior y
@@ -73,7 +75,7 @@ ISBN).
 - La búsqueda se limita a los fondos de la Biblioteca González Garcés y la
   disponibilidad se muestra para esa biblioteca.
 - Interfaz solo en castellano. El contenido del catálogo se muestra tal como lo
-  devuelve la fuente.
+  devuelve la fuente, salvo el título en Favoritos, que se acorta.
 - App nativa Android (Kotlin, Jetpack Compose). Las decisiones técnicas corresponden
   al architect.
 
