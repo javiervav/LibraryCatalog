@@ -1,5 +1,5 @@
 # ADR-059: Tamaño propio de la portada en Favoritos (48 × 64 dp)
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-28
 - Depends on: ADR-047, ADR-048, ADR-054
 
@@ -29,9 +29,15 @@ Las medidas van en `CoverDefaults`, como las demás.
 - Impact: el designer tendría que ajustar la fila.
 
 ## Decision
+**Opción A:** `CoverSize.FAVORITE`, de 48 × 64 dp, con sus medidas en `CoverDefaults`. Motivo: es el
+diseño aprobado, caben más obras y no añade peticiones.
+
+Aceptado el 2026-12-28. La sesión principal preguntó "¿Portada pequeña, de 48 × 64 dp? (ADR-059)...
+Recomiendo sí... A ese tamaño no se lee la marca de agua" y después "¿Hago los dos, quitar el corazón
+(T5) y reducir la portada a 48 × 64 dp (T6)?". Respuesta, transmitida literalmente por la sesión
+principal: "sí, quita el corazón y reduce la portada".
 
 ## Consequences
-Si se acepta la opción A:
 - ADR-054 pasa a decir en su línea de estado que la caja del punto 7 queda sustituida por este ADR.
 - El paso T6 (`ui-models.md`, 7.13) queda listo tras T5.
 - Por comprobar en el dispositivo: si las portadas se ven bien tan reducidas.

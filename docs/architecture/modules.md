@@ -530,8 +530,8 @@ graph TD
    dependencias nuevos, y ninguna dependencia que quitar: el arrastre que se retira usaba solo
    Compose Foundation.
    Lista compacta de Favoritos (rama `feature/favorites-compact-list` desde `main`; pasos T1 a T6 de
-   `ui-models.md`, 7.12 y 7.13): **T1 a T4 listos**, en orden (ADR-057 Accepted y diseño Approved,
-   2026-12-28); T5 y T6 no listos (ADR-058 y ADR-059 Proposed). Solo `:presentation` (paquetes
+   `ui-models.md`, 7.12 y 7.13): **listos**, en orden (ADR-057, ADR-058 y ADR-059 Accepted y diseño
+   Approved, 2026-12-28). Solo `:presentation` (paquetes
    `favorites`, `detail` y `common`), sin módulos ni dependencias nuevos.
 2. **Revisión automática de cada paso:** el reviewer revisa los commits del paso. Solo
    los bloqueos vuelven al developer, como máximo dos vueltas. Desviaciones menores y

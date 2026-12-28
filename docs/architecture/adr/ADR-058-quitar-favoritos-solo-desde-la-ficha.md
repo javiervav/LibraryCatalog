@@ -1,5 +1,5 @@
 # ADR-058: Quitar un favorito solo desde la ficha
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-28
 - Depends on: ADR-033, ADR-035, ADR-056
 
@@ -36,9 +36,15 @@ La fila compacta conserva el corazón.
 - Impact: el designer tendría que rehacer la fila.
 
 ## Decision
+**Opción A:** un favorito se quita solo desde la ficha. Motivo: es el diseño aprobado, deja sitio a la
+signatura y la sala, y quitar es poco frecuente.
+
+Aceptado el 2026-12-28. La sesión principal preguntó "¿Quitar el corazón de la lista? (ADR-058)...
+Recomiendo sí" y después "¿Hago los dos, quitar el corazón (T5) y reducir la portada a 48 × 64 dp
+(T6)?". Respuesta, transmitida literalmente por la sesión principal: "sí, quita el corazón y reduce
+la portada".
 
 ## Consequences
-Si se acepta la opción A:
 - ADR-033 pasa a decir en su línea de estado que "quitar desde la pestaña Favoritos" queda
   sustituido por este ADR.
 - El paso T5 (`ui-models.md`, 7.13) queda listo tras T4.
