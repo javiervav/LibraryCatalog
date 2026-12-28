@@ -14,8 +14,6 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -30,10 +28,8 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -63,7 +59,7 @@ private val RowMinHeight = 80.dp
 /** Outline of the marked card in the move mode (favoritos.md, 12.2). */
 private val MarkedOutline = 3.dp
 
-/** In the move mode the card's buttons are neither drawn nor read, but keep their space. */
+/** In the move mode the card's availability slot is neither drawn nor read, but keeps its space. */
 internal fun Modifier.hiddenInMoveMode(hidden: Boolean): Modifier =
     if (hidden) alpha(0f).clearAndSetSemantics { } else this
 
@@ -89,15 +85,16 @@ private fun AvailabilityCheckUIModel.isResult(): Boolean = when (this) {
 
 /**
  * Favorite row of the compact list (favoritos-cuadricula.md, section 2; ui-models.md, 5c.13):
- * cover, short title, call number and room of the first block, heart and availability slot. No
- * fixed height: call number and room are never cut. Tapping the row (outside the two buttons, also
- * on the slot texts "Ver ficha" and "Ya no está") opens the detail. Accessibility order: body,
- * availability slot, heart. The heart and the 72 x 96 dp cover are the accepted intermediate state.
+ * cover, short title, call number and room of the first block and availability slot. No fixed
+ * height: call number and room are never cut. Tapping the row (outside the button, also on the
+ * slot texts "Ver ficha" and "Ya no está") opens the detail. It has no remove action (ADR-058).
+ * Accessibility order: body, availability slot. The 72 x 96 dp cover is the accepted intermediate
+ * state until T6.
  *
  * Move mode (ui-models.md, 5c.11): [onLongClick] (null when the mode cannot start) goes on the
- * body layer next to the click and enters the mode. With [moveMode] on, the heart and the
- * availability slot are not drawn nor answer (their space stays, so the list does not jump) and the
- * body has neither click nor long click. The [marked] card is the one that moves:
+ * body layer next to the click and enters the mode. With [moveMode] on, the availability slot is
+ * not drawn nor answers (its space stays, so the list does not jump) and the body has neither
+ * click nor long click. The [marked] card is the one that moves:
  * secondaryContainer background and a 3 dp primary outline.
  *
  * TalkBack (M12): [moveSteps] are the steps that make sense for this card outside the mode (empty
@@ -109,7 +106,6 @@ internal fun FavoriteCard(
     favorite: FavoriteUIModel,
     onClick: () -> Unit,
     onRefreshClick: () -> Unit,
-    onRemoveClick: () -> Unit,
     modifier: Modifier = Modifier,
     bodyFocusRequester: FocusRequester? = null,
     onLongClick: (() -> Unit)? = null,
@@ -162,7 +158,7 @@ internal fun FavoriteCard(
             .then(if (marked) Modifier.border(MarkedOutline, MaterialTheme.colorScheme.primary, shape) else Modifier)
             .semantics { isTraversalGroup = true },
     ) {
-        // Body: a layer behind the content, so that the two buttons are separate elements.
+        // Body: a layer behind the content, so that the availability button is a separate element.
         Box(
             modifier = Modifier
                 .matchParentSize()
@@ -186,7 +182,7 @@ internal fun FavoriteCard(
                     if (moveActions.isNotEmpty()) customActions = moveActions
                 },
         )
-        // Right padding is 4 dp: the 48 dp buttons keep their area.
+        // Right padding is 4 dp: the 48 dp button keeps its area.
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -213,20 +209,6 @@ internal fun FavoriteCard(
                 ShelfMark(
                     group = groups.firstOrNull(),
                     moreCopies = (copies as? FavoriteCopiesUIModel.MultipleBlocks)?.moreCopies,
-                )
-            }
-            IconButton(
-                onClick = onRemoveClick,
-                enabled = !moveMode,
-                modifier = Modifier
-                    .size(48.dp)
-                    .hiddenInMoveMode(moveMode)
-                    .semantics { traversalIndex = 2f },
-            ) {
-                Icon(
-                    imageVector = ImageVector.vectorResource(R.drawable.ic_favorite),
-                    contentDescription = stringResource(R.string.favorites_action_remove, favorite.title),
-                    tint = MaterialTheme.colorScheme.primary,
                 )
             }
             AvailabilitySlotBox(

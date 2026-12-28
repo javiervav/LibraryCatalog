@@ -126,8 +126,6 @@
     <string name="favorites_action_retry_no_connection">No se pudo comprobar: sin conexión. Reintentar, %1$s</string>
     <string name="favorites_action_retry_service">No se pudo comprobar: el catálogo no responde. Reintentar, %1$s</string>
     <string name="favorites_checking_description">Comprobando disponibilidad</string>
-    <string name="favorites_action_remove">Quitar de favoritos, %1$s</string>
-    <string name="favorites_removed_announcement">Quitado de favoritos</string>
     <string name="favorites_call_number_spoken">Signatura %1$s</string>
     <string name="favorites_location_spoken">Sala %1$s</string>
     <string name="favorites_no_copies">Sin ejemplares en la Biblioteca González Garcés</string>

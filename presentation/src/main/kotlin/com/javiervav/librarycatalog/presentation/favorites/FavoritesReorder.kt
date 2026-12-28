@@ -6,7 +6,7 @@ package com.javiervav.librarycatalog.presentation.favorites
  */
 
 /**
- * Rule 11: taps on every card (open the detail, refresh, heart / remove) are ignored while the move
+ * Rule 11: taps on every card (open the detail, refresh) are ignored while the move
  * mode is active and while an order is still pending.
  */
 internal fun tapsEnabled(isMoveModeActive: Boolean, hasPendingOrder: Boolean): Boolean =
