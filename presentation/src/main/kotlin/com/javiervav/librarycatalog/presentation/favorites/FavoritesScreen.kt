@@ -404,7 +404,7 @@ private fun FavoritesList(
             state = listState,
             modifier = Modifier.fillMaxWidth(),
             contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 0.dp, bottom = 16.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp),
         ) {
             items(favorites, key = { it.id }) { favorite ->
                 val id = favorite.id

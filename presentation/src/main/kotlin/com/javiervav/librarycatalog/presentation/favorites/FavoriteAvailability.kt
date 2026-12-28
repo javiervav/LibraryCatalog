@@ -7,8 +7,10 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.CircularProgressIndicator
@@ -179,12 +181,16 @@ private fun SlotIcon(@DrawableRes icon: Int, tint: Color, iconSize: Int) {
     )
 }
 
-/** At least 48 dp wide, so that with a large font no word is split. */
+/**
+ * As wide as its longest word and at least 48 dp: "Ver ficha" and "Ya no está" break between words,
+ * never inside one, also with a large font.
+ */
 @Composable
 private fun SlotText(@StringRes text: Int, modifier: Modifier = Modifier) {
     Box(
         modifier = modifier
             .widthIn(min = SlotSize)
+            .width(IntrinsicSize.Min)
             .heightIn(min = SlotSize)
             .clearAndSetSemantics { },
         contentAlignment = Alignment.Center,

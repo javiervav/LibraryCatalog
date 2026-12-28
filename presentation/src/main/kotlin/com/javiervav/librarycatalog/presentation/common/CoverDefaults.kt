@@ -15,6 +15,9 @@ internal object CoverDefaults {
     /** Box to text column in the result card. */
     val ListGap: Dp = 12.dp
 
+    /** Between the elements of a favorite row, cover included (ui-models.md, 5c.13). */
+    val FavoriteGap: Dp = 8.dp
+
     /** Detail box, 3:4 (design 4.1). */
     val DetailWidth: Dp = 90.dp
     val DetailHeight: Dp = 120.dp

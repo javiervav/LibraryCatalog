@@ -2,7 +2,7 @@ package com.javiervav.librarycatalog.presentation.favorites
 
 import com.javiervav.librarycatalog.presentation.common.ErrorUIModel
 
-/** Card B3 (no authors, no year). Its class depends on the saved copies (design, sections 3 and 14; ADR-040). */
+/** A favorite of the list (no authors, no year). Its class depends on the saved copies (design, sections 3 and 14; ADR-040). */
 data class FavoriteUIModel(
     val id: String,
     val title: String, // full catalogue text; used by screen readers
@@ -14,14 +14,14 @@ data class FavoriteUIModel(
 
 /** A block = saved copies with the same call number and the same room. */
 sealed interface FavoriteCopiesUIModel {
-    /** One block or no copies: full B3 card with its availability check. */
+    /** One block or no copies: it has its availability check. */
     data class SingleBlock(
-        /** Null means "Sin ejemplares en la Biblioteca…". */
+        /** Null means "Sin ejemplares". */
         val group: ShelfMarkGroupUIModel?,
         val check: AvailabilityCheckUIModel,
     ) : FavoriteCopiesUIModel
 
-    /** Two or more distinct blocks: first block, "y {moreCopies} ejemplares más" and the footer. No check. */
+    /** Two or more distinct blocks: first block, "y {moreCopies} más" and "Ver ficha". No check. */
     data class MultipleBlocks(
         val first: ShelfMarkGroupUIModel,
         /** At least 1: saved copies that are not in [first]. */
@@ -29,13 +29,13 @@ sealed interface FavoriteCopiesUIModel {
     ) : FavoriteCopiesUIModel
 }
 
-/** Identical copies (same call number and same room) shown as one two-line block. */
+/** Identical copies (same call number and same room) shown as one block. */
 data class ShelfMarkGroupUIModel(
     /** Null means "Signatura no indicada". */
     val callNumber: String?,
     /** Null means "Sala no indicada". */
     val location: String?,
-    /** At least 1; "· {n} ejemplares" is shown only if >= 2. */
+    /** At least 1; the count is only spoken, if >= 2. */
     val copies: Int,
 )
 
@@ -56,7 +56,7 @@ sealed interface AvailabilityCheckUIModel {
     /** Rows 5 and 6. */
     data class Failed(val error: ErrorUIModel) : AvailabilityCheckUIModel
 
-    /** Row 7. No refresh icon; "Quitar de favoritos" button. */
+    /** Row 7. No refresh icon; "Ya no está" opens the detail. */
     data object NotInCatalog : AvailabilityCheckUIModel
 }
 
