@@ -37,8 +37,9 @@ private val skeletonWidths = listOf(
 )
 
 /**
- * Design state 2: phantom rows with a soft shimmer. Hidden from screen readers, which hear
- * "Cargando favoritos…" instead (polite live region). No shimmer if system animations are off.
+ * Loading state (favoritos-cuadricula.md, section 6): phantom rows with a soft shimmer. Hidden
+ * from screen readers, which hear "Cargando favoritos…" instead (polite live region). No shimmer
+ * if system animations are off.
  */
 @Composable
 internal fun FavoritesSkeleton(modifier: Modifier = Modifier) {

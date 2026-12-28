@@ -84,9 +84,10 @@ fun FavoritesScreen(
 }
 
 /**
- * Favorites screen without state: renders every state of the design (favoritos.md, section 3).
- * A favorite is only removed from its detail (ADR-058). The move mode (ui-models.md, 5c.11) is
- * UI-element state kept here (ADR-056); the list reads it and the two bars act on it.
+ * Favorites screen without state: renders every state of the design
+ * (favoritos-cuadricula.md, section 6). A favorite is only removed from its detail (ADR-058). The
+ * move mode (ui-models.md, 5c.11) is UI-element state kept here (ADR-056); the list reads it and
+ * the two bars act on it.
  */
 @Composable
 internal fun FavoritesScreen(
@@ -310,7 +311,10 @@ private fun FavoritesTopBar(modifier: Modifier = Modifier) {
     }
 }
 
-/** Design state 3: no button (the Search tab is in the bottom bar). */
+/**
+ * Empty state (favoritos-cuadricula.md, section 6): no button (the Search tab is in the bottom
+ * bar).
+ */
 @Composable
 private fun FavoritesEmpty(modifier: Modifier = Modifier) {
     CenteredMessage(
@@ -323,8 +327,9 @@ private fun FavoritesEmpty(modifier: Modifier = Modifier) {
 }
 
 /**
- * Design state 1: count and list of cards. [favorites] is already in the order to paint (the draft
- * in the move mode, the pending one after it, else the state's: ui-models.md, 5c.11, M1).
+ * Ideal state (favoritos-cuadricula.md, section 6): count and list of rows. [favorites] is already
+ * in the order to paint (the draft in the move mode, the pending one after it, else the state's:
+ * ui-models.md, 5c.11, M1).
  */
 @Composable
 private fun FavoritesList(
@@ -369,8 +374,8 @@ private fun FavoritesList(
         ) {
             items(favorites, key = { it.id }) { favorite ->
                 val id = favorite.id
-                // M2: the long press goes on the body layer; the refresh icon sits above it and keeps
-                // its touch. Null when the mode cannot start.
+                // M2: the long press goes on the body layer; the availability button sits above it and
+                // keeps its touch. Null when the mode cannot start.
                 val canEnter = canEnterMoveMode(favorites.size, move.pendingOrder != null, move.isActive)
                 // M12: the TalkBack steps that make sense here; none in the mode or with a pending order.
                 val steps = if (canEnter) availableSteps(favorites.map { it.id }, id) else emptySet()

@@ -56,7 +56,7 @@ import com.javiervav.librarycatalog.presentation.common.ErrorUIModel
 /** Minimum height of a row; it grows with its texts. */
 private val RowMinHeight = 80.dp
 
-/** Outline of the marked card in the move mode (favoritos.md, 12.2). */
+/** Outline of the marked card in the move mode (favoritos-orden.md, 1.1). */
 private val MarkedOutline = 3.dp
 
 /** In the move mode the card's availability slot is neither drawn nor read, but keeps its space. */
