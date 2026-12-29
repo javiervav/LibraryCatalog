@@ -13,6 +13,7 @@ import com.javiervav.librarycatalog.data.model.SearchPageDto
 import com.javiervav.librarycatalog.data.model.SearchResultDto
 import com.javiervav.librarycatalog.domain.common.Outcome
 import com.javiervav.librarycatalog.domain.error.CatalogError
+import com.javiervav.librarycatalog.domain.model.AuthorId
 import com.javiervav.librarycatalog.domain.model.BookId
 import com.javiervav.librarycatalog.domain.model.CopyStatusModel
 import java.io.IOException
@@ -33,6 +34,17 @@ class DefaultCatalogRepositoryTest {
 
         override suspend fun search(query: String, offset: Int): SearchPageDto {
             calls += query to offset
+            return behavior()
+        }
+
+        val authorCalls = mutableListOf<Triple<String, Int, String>>()
+
+        override suspend fun searchByAuthor(
+            authorityId: String,
+            offset: Int,
+            excludedBiblionumber: String,
+        ): SearchPageDto {
+            authorCalls += Triple(authorityId, offset, excludedBiblionumber)
             return behavior()
         }
 
@@ -91,6 +103,65 @@ class DefaultCatalogRepositoryTest {
         val repository = DefaultCatalogRepository(FakeRemote { throw CancellationException("cancelled") }, FakeFavoritesLocalDataSource())
 
         assertFailsWith<CancellationException> { repository.searchBooks("a", 0) }
+    }
+
+    private fun authorPage(vararg ids: String, totalCount: Int?) = SearchPageDto(
+        results = ids.map { SearchResultDto(it, "Title", emptyList(), null, true, emptyList(), false) },
+        hasNextPage = false,
+        totalCount = totalCount,
+    )
+
+    private suspend fun booksByAuthor(dto: SearchPageDto, page: Int = 0) =
+        DefaultCatalogRepository(FakeRemote { dto }, FakeFavoritesLocalDataSource())
+            .getBooksByAuthor(AuthorId("109788"), BookId("7"), page)
+
+    @Test
+    fun `books by author drop the excluded book and subtract it from the total`() = runTest {
+        val outcome = booksByAuthor(authorPage("6", "7", "8", totalCount = 16))
+
+        val value = (outcome as Outcome.Success).value
+        assertEquals(listOf("6", "8"), value.books.map { it.id.value })
+        assertEquals(15, value.totalCount)
+    }
+
+    @Test
+    fun `books by author total of one gives zero, zero stays zero and null stays null`() = runTest {
+        for ((announced, expected) in listOf(1 to 0, 0 to 0, null to null)) {
+            val outcome = booksByAuthor(authorPage(totalCount = announced))
+
+            assertEquals(expected, (outcome as Outcome.Success).value.totalCount)
+        }
+    }
+
+    @Test
+    fun `books by author keep every book when the excluded one is absent`() = runTest {
+        val outcome = booksByAuthor(authorPage("6", "8", totalCount = 16))
+
+        val value = (outcome as Outcome.Success).value
+        assertEquals(listOf("6", "8"), value.books.map { it.id.value })
+        assertEquals(15, value.totalCount)
+    }
+
+    @Test
+    fun `books by author forwards the author, offset and excluded book`() = runTest {
+        val remote = FakeRemote { authorPage(totalCount = 1) }
+        val repository = DefaultCatalogRepository(remote, FakeFavoritesLocalDataSource())
+
+        repository.getBooksByAuthor(AuthorId("109788"), BookId("7"), 1)
+
+        assertEquals(listOf(Triple("109788", 20, "7")), remote.authorCalls)
+    }
+
+    @Test
+    fun `books by author failures are converted`() = runTest {
+        for ((failure, expected) in listOf(
+            IOException("down") to CatalogError.Network,
+            SourceException("bad") to CatalogError.Source,
+        )) {
+            val repository = DefaultCatalogRepository(FakeRemote { throw failure }, FakeFavoritesLocalDataSource())
+
+            assertEquals(Outcome.Failure(expected), repository.getBooksByAuthor(AuthorId("1"), BookId("7"), 0))
+        }
     }
 
     private fun storedFavorite(id: String, coverIsbn: String? = null) = FavoriteWithShelfMarks(

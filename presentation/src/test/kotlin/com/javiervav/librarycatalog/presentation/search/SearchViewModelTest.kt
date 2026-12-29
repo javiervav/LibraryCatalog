@@ -2,6 +2,7 @@ package com.javiervav.librarycatalog.presentation.search
 
 import com.javiervav.librarycatalog.domain.common.Outcome
 import com.javiervav.librarycatalog.domain.error.CatalogError
+import com.javiervav.librarycatalog.domain.model.AuthorId
 import com.javiervav.librarycatalog.domain.model.BookDetailModel
 import com.javiervav.librarycatalog.domain.model.BookId
 import com.javiervav.librarycatalog.domain.model.SearchPageModel
@@ -34,6 +35,12 @@ class SearchViewModelTest {
             calls += call
             return call.result.await()
         }
+
+        override suspend fun getBooksByAuthor(
+            authorId: AuthorId,
+            excluded: BookId,
+            page: Int,
+        ): Outcome<SearchPageModel, CatalogError> = error("Not used by the search tests")
 
         override suspend fun getBookDetail(id: BookId): Outcome<BookDetailModel, CatalogError> =
             error("Not used by the search tests")

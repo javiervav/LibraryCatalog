@@ -2,6 +2,7 @@ package com.javiervav.librarycatalog.domain.repository
 
 import com.javiervav.librarycatalog.domain.common.Outcome
 import com.javiervav.librarycatalog.domain.error.CatalogError
+import com.javiervav.librarycatalog.domain.model.AuthorId
 import com.javiervav.librarycatalog.domain.model.BookDetailModel
 import com.javiervav.librarycatalog.domain.model.BookId
 import com.javiervav.librarycatalog.domain.model.SearchPageModel
@@ -11,11 +12,19 @@ import com.javiervav.librarycatalog.domain.model.aBookDetailModel
 class FakeCatalogRepository : CatalogRepository {
     data class SearchCall(val query: String, val page: Int)
 
+    data class BooksByAuthorCall(val authorId: AuthorId, val excluded: BookId, val page: Int)
+
     var searchResult: Outcome<SearchPageModel, CatalogError> =
         Outcome.Success(SearchPageModel(books = emptyList(), hasMore = false, totalCount = 0))
 
     var bookDetailResult: Outcome<BookDetailModel, CatalogError> =
         Outcome.Success(aBookDetailModel())
+
+    var booksByAuthorResult: Outcome<SearchPageModel, CatalogError> =
+        Outcome.Success(SearchPageModel(books = emptyList(), hasMore = false, totalCount = 0))
+
+    private val _booksByAuthorCalls = mutableListOf<BooksByAuthorCall>()
+    val booksByAuthorCalls: List<BooksByAuthorCall> get() = _booksByAuthorCalls
 
     private val _searchCalls = mutableListOf<SearchCall>()
     val searchCalls: List<SearchCall> get() = _searchCalls
@@ -31,5 +40,14 @@ class FakeCatalogRepository : CatalogRepository {
     override suspend fun getBookDetail(id: BookId): Outcome<BookDetailModel, CatalogError> {
         _bookDetailCalls += id
         return bookDetailResult
+    }
+
+    override suspend fun getBooksByAuthor(
+        authorId: AuthorId,
+        excluded: BookId,
+        page: Int,
+    ): Outcome<SearchPageModel, CatalogError> {
+        _booksByAuthorCalls += BooksByAuthorCall(authorId, excluded, page)
+        return booksByAuthorResult
     }
 }

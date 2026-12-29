@@ -2,6 +2,7 @@ package com.javiervav.librarycatalog.presentation.detail
 
 import com.javiervav.librarycatalog.domain.common.Outcome
 import com.javiervav.librarycatalog.domain.error.CatalogError
+import com.javiervav.librarycatalog.domain.model.AuthorId
 import com.javiervav.librarycatalog.domain.model.BookDetailModel
 import com.javiervav.librarycatalog.domain.model.BookId
 import com.javiervav.librarycatalog.domain.model.SearchPageModel
@@ -39,6 +40,12 @@ class DetailViewModelTest {
 
         override suspend fun searchBooks(query: String, page: Int): Outcome<SearchPageModel, CatalogError> =
             error("Not used by the detail tests")
+
+        override suspend fun getBooksByAuthor(
+            authorId: AuthorId,
+            excluded: BookId,
+            page: Int,
+        ): Outcome<SearchPageModel, CatalogError> = error("Not used by the detail tests")
 
         override suspend fun getBookDetail(id: BookId): Outcome<BookDetailModel, CatalogError> {
             val call = Call(id)

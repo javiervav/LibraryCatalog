@@ -34,6 +34,12 @@ class DefaultFavoritesRepositoryTest {
             throw UnsupportedOperationException()
         }
 
+        override suspend fun searchByAuthor(
+            authorityId: String,
+            offset: Int,
+            excludedBiblionumber: String,
+        ): SearchPageDto = throw UnsupportedOperationException()
+
         override suspend fun getBookDetail(biblionumber: String): BookDetailDto {
             detailCalls += biblionumber
             return detail()

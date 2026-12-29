@@ -234,6 +234,60 @@ class OpacCatalogRemoteDataSourceTest {
     }
 
     @Test
+    fun `searchByAuthor requests the authority number with the library limit`() = runTest {
+        val harness = Harness(listOf(Canned(200, body = fixture("obras-an-109788.html"))))
+
+        val page = harness.source.searchByAuthor("109788", 20, "7")
+
+        val url = harness.requests.single().url
+        assertEquals("/cgi-bin/koha/opac-search.pl", url.encodedPath)
+        assertEquals("an:109788", url.queryParameter("q"))
+        assertEquals(listOf(""), url.queryParameterValues("idx"))
+        assertEquals("branch:BC", url.queryParameter("branch_group_limit"))
+        assertEquals("20", url.queryParameter("offset"))
+        assertEquals("es-ES", url.queryParameter("language"))
+        assertEquals(13, page.results.size)
+    }
+
+    @Test
+    fun `searchByAuthor redirected to the excluded book gives an empty page with one request`() = runTest {
+        val harness = Harness(listOf(Canned(302, location = "/cgi-bin/koha/opac-detail.pl?biblionumber=7")))
+
+        val page = harness.source.searchByAuthor("109788", 0, "7")
+
+        assertEquals(1, harness.requests.size)
+        assertTrue(page.results.isEmpty())
+        assertFalse(page.hasNextPage)
+        assertEquals(1, page.totalCount)
+    }
+
+    @Test
+    fun `searchByAuthor redirected to another book requests its detail`() = runTest {
+        val harness = Harness(
+            listOf(
+                Canned(302, location = "/cgi-bin/koha/opac-detail.pl?biblionumber=9"),
+                Canned(200, body = detailPage),
+            ),
+        )
+
+        val page = harness.source.searchByAuthor("109788", 0, "7")
+
+        assertEquals(2, harness.requests.size)
+        assertEquals("9", page.results.single().biblionumber)
+        assertEquals(1, page.totalCount)
+    }
+
+    @Test
+    fun `searchByAuthor failures are SourceException`() = runTest {
+        for (canned in listOf(Canned(500), Canned(302, location = "/cgi-bin/koha/errors/404.pl"))) {
+            val harness = Harness(listOf(canned))
+
+            assertFailsWith<SourceException> { harness.source.searchByAuthor("109788", 0, "7") }
+            assertEquals(1, harness.requests.size)
+        }
+    }
+
+    @Test
     fun `getBookDetail propagates IOException`() = runTest {
         val failing = OkHttpClient.Builder()
             .addInterceptor(Interceptor { throw IOException("offline") })

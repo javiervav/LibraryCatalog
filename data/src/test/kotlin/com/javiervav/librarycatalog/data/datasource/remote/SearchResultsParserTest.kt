@@ -151,6 +151,15 @@ class SearchResultsParserTest {
     }
 
     @Test
+    fun `author page gives thirteen rows of sixteen announced and no next page`() {
+        val page = parseSearchResults(fixture("obras-an-109788.html"))
+
+        assertEquals(13, page.results.size)
+        assertEquals(16, page.totalCount)
+        assertEquals(false, page.hasNextPage)
+    }
+
+    @Test
     fun `real page without results is an empty page`() {
         val page = parseSearchResults(fixture("no-results.html"))
 
