@@ -1,6 +1,6 @@
 # Modelos de UI: UIState, UIEvent, Mutation y UIModel por pantalla
 
-Derived from: [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-007](adr/ADR-007-politica-de-red.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-011](adr/ADR-011-modelo-de-errores.md), [ADR-012](adr/ADR-012-librerias-de-tests-unitarios.md), [ADR-014](adr/ADR-014-paginacion-de-resultados.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md), [ADR-021](adr/ADR-021-implementacion-por-pasos.md), [ADR-022](adr/ADR-022-modelos-de-ui-propios.md), [ADR-023](adr/ADR-023-timeouts-por-defecto.md), [ADR-024](adr/ADR-024-texto-de-busqueda-en-la-ui.md), [ADR-025](adr/ADR-025-estado-tras-cierre-del-proceso.md), [ADR-026](adr/ADR-026-revision-por-bloques.md), [ADR-030](adr/ADR-030-busqueda-con-un-unico-resultado.md) (solo sección 7), [ADR-032](adr/ADR-032-busqueda-por-palabra-clave.md) (solo sección 7.1, pasos 10 y 11); [ADR-033](adr/ADR-033-datos-de-favoritos-y-peticiones.md), [ADR-034](adr/ADR-034-persistencia-local-room-3.md) y [ADR-035](adr/ADR-035-fuente-unica-de-verdad-de-favoritos.md) (secciones 3, 5b, 5c y 7.3); [ADR-036](adr/ADR-036-navegacion-con-pestanas.md) (solo 7.3, paso F11); [ADR-037](adr/ADR-037-orden-manual-de-favoritos.md), [ADR-038](adr/ADR-038-arrastre-para-reordenar.md) y [ADR-039](adr/ADR-039-orden-provisional-en-la-pantalla.md) (solo las partes de reordenar de 5c.2 y 5c.6, la sección 5c.8 y la 7.4); [ADR-040](adr/ADR-040-comprobacion-solo-en-favoritos-de-un-bloque.md) (tarjeta de un bloque y de varios bloques en 5c.1 y 5c.4 a 5c.8, y la sección 7.5); [ADR-041](adr/ADR-041-almacenamiento-de-tarjetas-de-socio.md) a [ADR-045](adr/ADR-045-barra-inferior-propia.md) (secciones 5d, 5e y 7.7); [ADR-046](adr/ADR-046-portadas-en-lista-y-ficha.md), [ADR-047](adr/ADR-047-libreria-de-imagenes-para-portadas.md) y [ADR-048](adr/ADR-048-politica-de-red-de-las-portadas.md) y [ADR-049](adr/ADR-049-artefacto-coil-en-app.md), Accepted (secciones 5f y 7.8, vigentes desde el diseño Approved del 2026-12-17, [portadas.md](../design/screens/portadas.md)); [ADR-050](adr/ADR-050-isbn-de-la-obra-para-la-portada.md), Accepted (solo 7.8.1, paso C9); [ADR-051](adr/ADR-051-portada-local-de-la-rede-por-biblionumber.md), Accepted el 2026-12-17 (5f.5 y pasos C10 a C13 de 7.8.1; diseño Approved mantenido para las imágenes de la Rede, decisión del usuario del 2026-12-17), [ADR-052](adr/ADR-052-abebooks-como-respaldo-de-cegal.md), Accepted el 2026-12-21 (paso C14 de 7.8.2, solo `:data`); [ADR-053](adr/ADR-053-limpiar-gif-de-cegal-antes-de-decodificar.md), Accepted el 2026-12-22 (paso C15 de 7.8.3, solo `:data`); [ADR-054](adr/ADR-054-portadas-en-favoritos-clave-guardada.md), **Accepted** el 2026-12-22 con la opción A, puntos 3 y 5 incluidos (5c.10 y 7.9, pasos P1 a P3 **LISTOS**); [ADR-055](adr/ADR-055-portada-ampliada-en-la-ficha.md), **Accepted** el 2026-12-23 con las dos recomendaciones (5g y 7.10; Z1 **LISTO**, Z2 tras Z1 aprobado); [ADR-056](adr/ADR-056-modo-mover-para-reordenar-favoritos.md), **Accepted** el 2026-12-24 (5c.11 y 7.11 vigentes, O1 listo; 5c.8 sustituida, rige hasta O2); [ADR-057](adr/ADR-057-titulo-corto-en-favoritos.md), **Accepted** el 2026-12-28 (5c.12 y 7.12, paso T1 **LISTO**); [ADR-058](adr/ADR-058-quitar-favoritos-solo-desde-la-ficha.md) y [ADR-059](adr/ADR-059-tamano-de-portada-en-favoritos.md), **Accepted** el 2026-12-28 (5c.13 y 7.13, pasos T5 y T6 **LISTOS**); [ADR-060](adr/ADR-060-fuente-de-novedades-de-comic.md) a [ADR-064](adr/ADR-064-portada-y-etiqueta-en-novedades.md), **Accepted** el 2026-12-29 (5h y 7.14)
+Derived from: [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-007](adr/ADR-007-politica-de-red.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-011](adr/ADR-011-modelo-de-errores.md), [ADR-012](adr/ADR-012-librerias-de-tests-unitarios.md), [ADR-014](adr/ADR-014-paginacion-de-resultados.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md), [ADR-021](adr/ADR-021-implementacion-por-pasos.md), [ADR-022](adr/ADR-022-modelos-de-ui-propios.md), [ADR-023](adr/ADR-023-timeouts-por-defecto.md), [ADR-024](adr/ADR-024-texto-de-busqueda-en-la-ui.md), [ADR-025](adr/ADR-025-estado-tras-cierre-del-proceso.md), [ADR-026](adr/ADR-026-revision-por-bloques.md), [ADR-030](adr/ADR-030-busqueda-con-un-unico-resultado.md) (solo sección 7), [ADR-032](adr/ADR-032-busqueda-por-palabra-clave.md) (solo sección 7.1, pasos 10 y 11); [ADR-033](adr/ADR-033-datos-de-favoritos-y-peticiones.md), [ADR-034](adr/ADR-034-persistencia-local-room-3.md) y [ADR-035](adr/ADR-035-fuente-unica-de-verdad-de-favoritos.md) (secciones 3, 5b, 5c y 7.3); [ADR-036](adr/ADR-036-navegacion-con-pestanas.md) (solo 7.3, paso F11); [ADR-037](adr/ADR-037-orden-manual-de-favoritos.md), [ADR-038](adr/ADR-038-arrastre-para-reordenar.md) y [ADR-039](adr/ADR-039-orden-provisional-en-la-pantalla.md) (solo las partes de reordenar de 5c.2 y 5c.6, la sección 5c.8 y la 7.4); [ADR-040](adr/ADR-040-comprobacion-solo-en-favoritos-de-un-bloque.md) (tarjeta de un bloque y de varios bloques en 5c.1 y 5c.4 a 5c.8, y la sección 7.5); [ADR-041](adr/ADR-041-almacenamiento-de-tarjetas-de-socio.md) a [ADR-045](adr/ADR-045-barra-inferior-propia.md) (secciones 5d, 5e y 7.7); [ADR-046](adr/ADR-046-portadas-en-lista-y-ficha.md), [ADR-047](adr/ADR-047-libreria-de-imagenes-para-portadas.md) y [ADR-048](adr/ADR-048-politica-de-red-de-las-portadas.md) y [ADR-049](adr/ADR-049-artefacto-coil-en-app.md), Accepted (secciones 5f y 7.8, vigentes desde el diseño Approved del 2026-12-17, [portadas.md](../design/screens/portadas.md)); [ADR-050](adr/ADR-050-isbn-de-la-obra-para-la-portada.md), Accepted (solo 7.8.1, paso C9); [ADR-051](adr/ADR-051-portada-local-de-la-rede-por-biblionumber.md), Accepted el 2026-12-17 (5f.5 y pasos C10 a C13 de 7.8.1; diseño Approved mantenido para las imágenes de la Rede, decisión del usuario del 2026-12-17), [ADR-052](adr/ADR-052-abebooks-como-respaldo-de-cegal.md), Accepted el 2026-12-21 (paso C14 de 7.8.2, solo `:data`); [ADR-053](adr/ADR-053-limpiar-gif-de-cegal-antes-de-decodificar.md), Accepted el 2026-12-22 (paso C15 de 7.8.3, solo `:data`); [ADR-054](adr/ADR-054-portadas-en-favoritos-clave-guardada.md), **Accepted** el 2026-12-22 con la opción A, puntos 3 y 5 incluidos (5c.10 y 7.9, pasos P1 a P3 **LISTOS**); [ADR-055](adr/ADR-055-portada-ampliada-en-la-ficha.md), **Accepted** el 2026-12-23 con las dos recomendaciones (5g y 7.10; Z1 **LISTO**, Z2 tras Z1 aprobado); [ADR-056](adr/ADR-056-modo-mover-para-reordenar-favoritos.md), **Accepted** el 2026-12-24 (5c.11 y 7.11 vigentes, O1 listo; 5c.8 sustituida, rige hasta O2); [ADR-057](adr/ADR-057-titulo-corto-en-favoritos.md), **Accepted** el 2026-12-28 (5c.12 y 7.12, paso T1 **LISTO**); [ADR-058](adr/ADR-058-quitar-favoritos-solo-desde-la-ficha.md) y [ADR-059](adr/ADR-059-tamano-de-portada-en-favoritos.md), **Accepted** el 2026-12-28 (5c.13 y 7.13, pasos T5 y T6 **LISTOS**); [ADR-060](adr/ADR-060-fuente-de-novedades-de-comic.md) a [ADR-064](adr/ADR-064-portada-y-etiqueta-en-novedades.md), **Accepted** el 2026-12-29 (5h y 7.14); [ADR-065](adr/ADR-065-portadas-2-3-ajustadas-a-la-imagen.md), **Accepted** el 2026-12-29 (5f.6)
 
 > **Estado: Vigente.** Aprobado por el usuario el 2026-12-07. Las decisiones están en la
 > sección 8 (Registro del debate).
@@ -1436,7 +1436,7 @@ usa el modo "Mover".
 **Portada de 48 × 64 dp (T6; [ADR-059](adr/ADR-059-tamano-de-portada-en-favoritos.md), Accepted).**
 `CoverSize.FAVORITE` y, en `CoverDefaults`, `FavoriteWidth = 48.dp`, `FavoriteHeight = 64.dp` y
 `FavoritePlaceholderIcon = 24.dp` (Minor, del mockup). La usan la fila y el esqueleto. El resto de
-`CoverImage` no cambia.
+`CoverImage` no cambia. **Desde ADR-065 (Accepted, 2026-12-29), la caja es de 43 × 64 dp; ver 5f.6.**
 
 ## 5d. Pantalla Tarjeta de socio (paquete `membercards`)
 
@@ -1862,6 +1862,9 @@ implementada y probada por el usuario:
 
 ### 5f.1 Modelos y composables
 
+> **2026-12-29:** las medidas de caja y el pintado de la imagen de 5f.1, 5f.2 y 5f.5 están sustituidos por
+> 5f.6 ([ADR-065](adr/ADR-065-portadas-2-3-ajustadas-a-la-imagen.md), Accepted).
+
 ```kotlin
 // search/SearchUIState.kt
 data class BookSummaryUIModel(
@@ -2108,6 +2111,45 @@ internal fun coverImageKeyFor(coverIsbn: String?, localCoverId: String?): CoverI
 - **Sin cambios** de textos (visibles ni hablados), accesibilidad, Favoritos, esqueletos de
   pantalla (5f.3 y 5f.4), `UIState`, `UIEvent`, `Mutation` ni reducers.
 
+### 5f.6 Cajas 2:3 y marco ajustado a la imagen (ADR-065, Accepted) — **vigente** (2026-12-29)
+
+> **Vigente.** [ADR-065](adr/ADR-065-portadas-2-3-ajustadas-a-la-imagen.md) Accepted el 2026-12-29
+> ("acepto ADR-065"). Describe el código de la rama `feature/cover-border-fit`, probado por el usuario.
+> Sustituye las medidas de caja y el aspecto "Imagen" de 5f.1, 5f.2 y 5f.5, la medida de 5c.13 (T6), la caja de 5g.1 y
+> la portada y la etiqueta de 5h.5.
+
+```kotlin
+// common/CoverDefaults.kt (only the values that change or are new)
+val ListWidth: Dp = 64.dp                 // ListHeight stays 96.dp
+val FavoriteWidth: Dp = 43.dp             // FavoriteHeight stays 64.dp
+val DetailWidth: Dp = 80.dp               // DetailHeight stays 120.dp
+const val NEWS_ASPECT_RATIO: Float = 2f / 3f   // NewsMaxWidth stays 160.dp
+val NewsBadgeInset: Dp = 4.dp
+
+// common/CoverImage.kt
+@Composable
+internal fun CoverImage(
+    coverIsbn: String?,
+    localCoverId: String?,
+    size: CoverSize,
+    modifier: Modifier = Modifier,
+    onEnlarge: (() -> Unit)? = null,
+    topStartLabel: (@Composable () -> Unit)? = null,   // only comic news passes it
+)
+
+/** Pure rule, unit-tested: largest frame in the box with the image proportion inside the border. */
+internal fun fittedCoverFrame(box: IntSize, image: Size, border: Int): IntSize
+```
+
+- **Marco:** con `Success`, el fondo, el borde y la esquina miden lo que da `fittedCoverFrame` con el
+  tamaño intrínseco de la imagen. Sin tamaño utilizable, el marco es la caja entera.
+- **Alineación en la caja:** al inicio y centrada en vertical en `DETAIL`; centrada en el resto.
+- **Relleno y esqueleto:** ocupan la caja entera, así que el texto no se mueve al llegar la imagen.
+- **Etiqueta "Nuevo":** la celda pasa `NewBadge` en `topStartLabel` y `CoverImage` la dibuja la última, en
+  la esquina superior de inicio de la imagen (de la caja, si no hay imagen).
+- **Ficha:** el botón "Ampliar portada" sigue siendo la caja entera, 80 × 120 dp.
+- **Sin cambios:** separaciones, iconos del relleno, fundidos, claves, peticiones, `UIState` y `UIEvent`.
+
 ## 5g. Portada ampliada en la ficha ([ADR-055](adr/ADR-055-portada-ampliada-en-la-ficha.md)) — **vigente** (2026-12-23)
 
 > **Vigente.** ADR-055 **Accepted** el 2026-12-23 ("Acepto ADR-055 con las dos recomendaciones"):
@@ -2180,7 +2222,7 @@ internal fun isCoverOverlayShown(requested: Boolean, load: DetailLoadUIState): B
 
 ### 5g.1 Caja de la ficha (`common/CoverImage.kt`, `detail/DetailContent.kt`)
 
-- Con `onEnlarge != null` y el estado de Coil en `Success`, la caja (toda, 90 × 120 dp, borde y
+- Con `onEnlarge != null` y el estado de Coil en `Success`, la caja (toda, 80 × 120 dp, borde y
   franjas incluidos) es un único nodo con rol botón, descripción "Ampliar portada" y acción de
   clic que llama a `onEnlarge`; el `clearAndSetSemantics { }` actual se sustituye en ese caso por
   uno que fija esos tres datos. Respuesta al toque: el `clickable` estándar con la indicación del
@@ -2355,11 +2397,11 @@ la consulta.
 - Clave `id`. Cabecera, "cargando más" y su error ocupan todas las columnas. Estado con
   `rememberLazyGridState()`.
 - `LoadNextPage` cuando quedan 5 obras o menos por ver.
-- Portada: `CoverSize.NEWS`, que llena la columna en 3:4 con un máximo de 160 dp de ancho; medidas en
+- Portada: `CoverSize.NEWS`, que llena la columna en 2:3 (ADR-065) con un máximo de 160 dp de ancho; medidas en
   `CoverDefaults`. Pulsar la celda es pulsar la portada: la caja no tiene toque propio.
-- Etiqueta "Nuevo": composable `NewBadge` del paquete `comicnews`, colocado por la celda sobre la caja a
-  4 dp de arriba y del inicio. `CoverImage` no sabe de ella. Sin altura fija, para que crezca con la
-  fuente. Colores del diseño, sección 4.
+- Etiqueta "Nuevo": composable `NewBadge` del paquete `comicnews`, que la celda pasa a `CoverImage` en
+  `topStartLabel`; `CoverImage` la coloca a 4 dp de arriba y del inicio de la imagen, o de la caja si no
+  hay imagen (ADR-065; 5f.6). Sin altura fija, para que crezca con la fuente. Colores del diseño, sección 4.
 - El título ocupa 1 o 2 líneas (`maxLines = 2`, elipsis), sin reservar la segunda (sin `minLines`): el
   autor va justo debajo. Decisión del usuario, 2026-12-29: "hay un espacio entre el título y el autor.
   No quiero ese espacio". El autor, 1 línea, y no se pinta si falta. Las celdas se alinean por arriba,

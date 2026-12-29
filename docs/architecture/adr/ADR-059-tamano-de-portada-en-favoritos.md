@@ -1,5 +1,5 @@
 # ADR-059: Tamaño propio de la portada en Favoritos (48 × 64 dp)
-- Status: Accepted
+- Status: Accepted (medida de 48 × 64 dp sustituida por ADR-065: 43 × 64 dp)
 - Date: 2026-12-28
 - Depends on: ADR-047, ADR-048, ADR-054
 

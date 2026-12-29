@@ -27,6 +27,19 @@ documento pasa a Approved solo cuando el usuario lo confirma de forma explícita
 | Favoritos: lista compacta | **Approved** (2026-12-28); respuesta literal del usuario: "1. A 2. Apruebo." (A: corazón también en la ficha con error si el libro es favorito). Vista única, sin corazón en la lista, rojo para "No disponible", "Mover" sin cambios, unas 7 obras. Sustituye las secciones 3 a 7 de favoritos.md; integrado en favoritos.md, favoritos-orden.md, favoritos-portadas.md, portadas.md, ficha.md, visual-criteria.md y experience.md, que siguen Approved. Pendiente: spec.md (usuario) y arquitectura. **Actualizado el 2026-12-29** tras probarlo en el móvil (botón en gris sin círculo, resultados y error sin contorno, línea de ayuda "Toca ⟳ para ver si está disponible" junto al recuento; interrogante descartado); palabras del usuario: "Perfecto, pues actualiza el diseño y crea la PR" | 2026-12-29 | [screens/favoritos-cuadricula.md](screens/favoritos-cuadricula.md) | [mockups/favoritos-cuadricula.html](mockups/favoritos-cuadricula.html) |
 | Novedades de cómic (adultos) | **Approved** (2026-12-29); palabras del usuario, transmitidas literalmente por la sesión principal: "M2, apruebo el diseño". Barra de cuatro (Búsqueda, Novedades, tarjeta, Favoritos), icono `auto_awesome`, puntito rojo (`error`) de 10 dp separado del icono (cambio tras probarlo: "prueba en rojo, más grande y separado de la estrella"; "Me convence, actualiza el diseño y haz commit"), cuadrícula de 3 columnas con autor, etiqueta "Nuevo" sobre la portada (arriba a la izquierda) hasta la siguiente apertura tras verla, sin disponibilidad, sala ni signatura. Cambio del 2026-12-29 tras probarlo: título de 1 o 2 líneas sin reservar la segunda, autor justo debajo ("No quiero ese espacio"); 2 columnas solo con fuente al 130 % o más, sin condición de ancho ("sí, 3 columnas salvo con letra muy grande"). Integrado en experience.md, visual-criteria.md, portadas.md, tarjeta-de-socio.md, favoritos.md y busqueda-y-resultados.md, que siguen Approved. Pendiente: spec.md (usuario) y arquitectura | 2026-12-29 | [screens/novedades-comic.md](screens/novedades-comic.md) | [mockups/novedades-comic.html](mockups/novedades-comic.html) |
 
+**Portadas: caja 2:3 y borde ajustado a la imagen (Approved, 2026-12-29).** Palabras del usuario,
+transmitidas literalmente por la sesión principal: "prueba a ajustar el borde a la portada", "No
+me gusta que haya tanto padding, queda raro", "Las portadas quedaron perfectas" y "sí, actualiza
+el diseño, haz commit y abre el PR". Cajas: lista 64 × 96, Favoritos 43 × 64, ficha 80 × 120,
+Novedades ancho de columna (máximo 160 dp). Fondo, borde y esquina de 4 dp abrazan la imagen
+(nunca se recorta), centrada salvo en la ficha (al inicio). **Sustituye las medidas y la
+proporción 3:4 que citan las filas de la tabla y los párrafos anteriores a esta fecha.** Detalle:
+screens/portadas.md, sección 5.
+
+**Esqueleto de una línea para las cabeceras: DESCARTADO (2026-12-29),** probado en Búsqueda,
+Favoritos y Novedades; "No me convence nada, queda raro un skeleton de una línea. Deshaz todo".
+El pequeño salto al aparecer la cabecera se acepta.
+
 **Portadas (Approved, 2026-12-17).** Palabras del usuario: "Recomendadas las tres, apruebo el
 diseño". Los cuatro documentos afectados (experience.md, visual-criteria.md,
 screens/busqueda-y-resultados.md y screens/ficha.md) se reescribieron para describir el diseño

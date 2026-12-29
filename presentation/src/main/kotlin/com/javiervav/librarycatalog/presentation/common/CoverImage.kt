@@ -27,27 +27,34 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.geometry.isSpecified
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.IntSize
 import coil3.compose.AsyncImagePainter
 import coil3.compose.rememberAsyncImagePainter
 import coil3.decode.DataSource
 import com.javiervav.librarycatalog.domain.model.CoverImageKey
 import com.javiervav.librarycatalog.presentation.R
 import com.javiervav.librarycatalog.presentation.search.rememberShimmerProgress
+import kotlin.math.min
+import kotlin.math.roundToInt
 
 /** Where the cover box is used; the measures come from [CoverDefaults]. */
 internal enum class CoverSize { LIST, FAVORITE, DETAIL, NEWS }
 
-/** The comic news box, shared with its skeleton: the column width, capped, in 3:4. */
+/** The comic news box, shared with its skeleton: the column width, capped, in 2:3. */
 internal fun Modifier.newsCoverBox(): Modifier =
     widthIn(max = CoverDefaults.NewsMaxWidth)
         .fillMaxWidth()
@@ -55,11 +62,15 @@ internal fun Modifier.newsCoverBox(): Modifier =
 
 /**
  * Cover box (design portadas.md, sections 5 to 9): fixed size in dp (NEWS follows its column), the image shown whole
- * (never cropped, nothing drawn over it), the app's own filler without a cover key or on any failure,
- * a skeleton while it loads. Decorative by default: no spoken text, out of the focus order, no click
+ * (never cropped), with its background, border and corners fitted to the painted image
+ * (start-aligned in DETAIL, centered elsewhere), the app's own filler without a cover key or on
+ * any failure, a skeleton while it loads. Decorative by default: no spoken text, out of the focus
+ * order, no click
  * of its own (the card that contains it receives the touch). Only with [onEnlarge] (the detail header)
  * and a painted image (Coil `Success`) is the whole box a single button "Ampliar portada"
  * (ui-models.md, 5g.1); skeleton, filler and error never respond nor take focus.
+ * [topStartLabel] is drawn last, at the top start corner of the painted image (of the box without
+ * one).
  */
 @Composable
 internal fun CoverImage(
@@ -68,6 +79,7 @@ internal fun CoverImage(
     size: CoverSize,
     modifier: Modifier = Modifier,
     onEnlarge: (() -> Unit)? = null,
+    topStartLabel: (@Composable () -> Unit)? = null,
 ) {
     val boxModifier: Modifier
     val iconSize: Dp
@@ -90,6 +102,7 @@ internal fun CoverImage(
         }
     }
     val shape = RoundedCornerShape(CoverDefaults.CornerRadius)
+    val imageAlignment = if (size == CoverSize.DETAIL) Alignment.CenterStart else Alignment.Center
     val key = coverImageKeyFor(coverIsbn, localCoverId)
     Box(
         modifier
@@ -102,8 +115,17 @@ internal fun CoverImage(
         val startedWithoutKey = remember { key == null }
         if (key == null) {
             CoverPlaceholder(iconSize)
+            CoverLabel(Size.Unspecified, imageAlignment, topStartLabel)
         } else {
-            RemoteCover(key, iconSize, shape, startedWithoutKey, onEnlarge)
+            RemoteCover(
+                key = key,
+                iconSize = iconSize,
+                shape = shape,
+                startedWithoutKey = startedWithoutKey,
+                imageAlignment = imageAlignment,
+                onEnlarge = onEnlarge,
+                topStartLabel = topStartLabel,
+            )
         }
     }
 }
@@ -114,7 +136,9 @@ private fun RemoteCover(
     iconSize: Dp,
     shape: RoundedCornerShape,
     startedWithoutKey: Boolean,
+    imageAlignment: Alignment,
     onEnlarge: (() -> Unit)?,
+    topStartLabel: (@Composable () -> Unit)?,
 ) {
     val painter = rememberAsyncImagePainter(
         model = key,
@@ -166,27 +190,38 @@ private fun RemoteCover(
         Modifier.clearAndSetSemantics { }
     }
 
+    // Unspecified until Success: the frame then fills the box.
+    val success = state as? AsyncImagePainter.State.Success
+    val imageSize = success?.painter?.intrinsicSize ?: Size.Unspecified
+
     Box(Modifier.fillMaxSize().then(semanticsModifier)) {
         // The painter is always drawn (even while loading, when it paints nothing): Coil waits for
         // the draw size before it starts the request.
         if (state is AsyncImagePainter.State.Error) {
             CoverPlaceholder(iconSize)
         } else {
-            Box(
-                Modifier
-                    .fillMaxSize()
-                    .background(MaterialTheme.colorScheme.surfaceContainerLowest)
-                    .border(CoverDefaults.BorderWidth, MaterialTheme.colorScheme.outlineVariant, shape),
-            ) {
-                Image(
-                    painter = painter,
-                    contentDescription = null,
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .padding(CoverDefaults.BorderWidth),
-                    alignment = Alignment.Center,
-                    contentScale = ContentScale.Fit,
-                )
+            Box(Modifier.fillMaxSize(), contentAlignment = imageAlignment) {
+                Box(
+                    Modifier
+                        .fittedCover(imageSize)
+                        .clip(shape)
+                        .background(MaterialTheme.colorScheme.surfaceContainerLowest)
+                        .border(
+                            width = CoverDefaults.BorderWidth,
+                            color = MaterialTheme.colorScheme.outlineVariant,
+                            shape = shape,
+                        ),
+                ) {
+                    Image(
+                        painter = painter,
+                        contentDescription = null,
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .padding(CoverDefaults.BorderWidth),
+                        alignment = Alignment.Center,
+                        contentScale = ContentScale.Fit,
+                    )
+                }
             }
         }
         if (overlayAlpha > 0f) {
@@ -196,7 +231,47 @@ private fun RemoteCover(
                 CoverLoadingAppearance.PLACEHOLDER -> Box(overlayModifier) { CoverPlaceholder(iconSize) }
             }
         }
+        CoverLabel(imageSize, imageAlignment, topStartLabel)
     }
+}
+
+@Composable
+private fun CoverLabel(
+    imageSize: Size,
+    imageAlignment: Alignment,
+    label: (@Composable () -> Unit)?,
+) {
+    if (label == null) return
+    Box(Modifier.fillMaxSize(), contentAlignment = imageAlignment) {
+        Box(Modifier.fittedCover(imageSize)) { label() }
+    }
+}
+
+/** Takes the size of [fittedCoverFrame] within the cover box. */
+private fun Modifier.fittedCover(imageSize: Size): Modifier = layout { measurable, constraints ->
+    val frame = fittedCoverFrame(
+        box = IntSize(constraints.maxWidth, constraints.maxHeight),
+        image = imageSize,
+        border = CoverDefaults.BorderWidth.roundToPx(),
+    )
+    val placeable = measurable.measure(Constraints.fixed(frame.width, frame.height))
+    layout(placeable.width, placeable.height) { placeable.place(0, 0) }
+}
+
+/**
+ * Pure rule, unit-tested: the largest frame inside [box] whose area within the [border] keeps the
+ * image proportion; the whole box without a usable image size.
+ */
+internal fun fittedCoverFrame(box: IntSize, image: Size, border: Int): IntSize {
+    val width = box.width - 2 * border
+    val height = box.height - 2 * border
+    val usableImage = image.isSpecified && image.width > 0f && image.height > 0f
+    if (!usableImage || width <= 0 || height <= 0) return box
+    val scale = min(width / image.width, height / image.height)
+    return IntSize(
+        (image.width * scale).roundToInt() + 2 * border,
+        (image.height * scale).roundToInt() + 2 * border,
+    )
 }
 
 @Composable

@@ -13,7 +13,7 @@
     --primary: #0061A4; --ok: #1B6D2F;
     --skel: #D6DCE6; --skel-hi: #E3E8EF;
     --lowest: #FFFFFF; --highest: #DDE2E9; --ovar: #C3C7CF;
-    --cw: 90px; --ch: 120px;
+    --cw: 80px; --ch: 120px;
   }
   .dark {
     --surface: #111418; --on-surface: #E1E2E8; --on-variant: #C2C7CF;
@@ -61,12 +61,11 @@
   .fld .k { font-size: 12px; line-height: 16px; color: var(--on-variant); letter-spacing: .4px; }
   .fld .v { font-size: 22px; line-height: 28px; font-weight: 500; }
   .fld .v.small { font-size: 16px; line-height: 24px; font-weight: 400; }
-  /* Cover box: same rules as the list (neutral background, thin decorative border, fitted image). */
-  .cv { width: var(--cw); height: var(--ch); flex: none; border: 1px solid var(--ovar); border-radius: 4px; background: var(--lowest); display: flex; align-items: center; justify-content: center; overflow: hidden; }
-  .cv.ph { background: var(--highest); border-color: transparent; color: var(--on-variant); }
+  /* Cover box: 2:3, no paint of its own; the frame hugs the image, start-aligned in the detail. */
+  .cv { width: var(--cw); height: var(--ch); flex: none; display: flex; align-items: center; justify-content: flex-start; }
+  .cv.ph { background: var(--highest); border-radius: 4px; justify-content: center; color: var(--on-variant); }
   .cv.ph .icon { width: 40px; height: 40px; }
-  .cv.load { border-color: transparent; background: transparent; }
-  .img { position: relative; height: 100%; aspect-ratio: var(--ar, .75); max-width: 100%; display: flex; align-items: center; justify-content: center; text-align: center; color: #fff; font-weight: 700; line-height: 1.1; padding: 6px; font-size: 9px; }
+  .img { border: 1px solid var(--ovar); border-radius: 4px; overflow: hidden; width: min(var(--cw), calc(var(--ch) * var(--ar, .667))); position: relative; aspect-ratio: var(--ar, .667); flex: none; display: flex; align-items: center; justify-content: center; text-align: center; color: #fff; font-weight: 700; line-height: 1.1; padding: 6px; font-size: 9px; }
   .g1 { background: linear-gradient(160deg, #1F4E79, #0B2239); }
   .g2 { background: linear-gradient(160deg, #3F7D4E, #16301E); }
   .wm { position: absolute; right: 0; bottom: 0; background: rgba(255,255,255,.88); color: #333; font-size: 4.5px; line-height: 1.2; padding: 1px 2px; white-space: nowrap; font-weight: 400; }
@@ -87,7 +86,7 @@
 </svg>
 
 <h1>Portada en la ficha — Approved (2026-12-17)</h1>
-<p class="note">Aprobado el 2026-12-17; palabras del usuario: "Recomendadas las tres, apruebo el diseño". Aproximación web, no una especificación nativa de Material 3. Colores provisionales. Portadas simuladas con degradados y una marca de agua inventada; todos los datos son ficticios. La portada de 90 × 120 dp va a la izquierda de la cabecera, con imagen pintada se puede ampliar al tocarla (cambio aprobado el 2026-12-23, ver portada-ampliada.html; no se dibuja aquí) y el corazón queda lejos de ella, en la barra superior.</p>
+<p class="note">Aprobado el 2026-12-17; palabras del usuario: "Recomendadas las tres, apruebo el diseño". Aproximación web, no una especificación nativa de Material 3. Colores provisionales. Portadas simuladas con degradados y una marca de agua inventada; todos los datos son ficticios. <strong>Actualizado el 2026-12-29:</strong> caja 2:3 y borde ajustado a la imagen, al inicio de la caja ("Las portadas quedaron perfectas"). La portada (caja de 80 × 120 dp) va a la izquierda de la cabecera, con imagen pintada se puede ampliar al tocarla (cambio aprobado el 2026-12-23, ver portada-ampliada.html; no se dibuja aquí) y el corazón queda lejos de ella, en la barra superior.</p>
 
 <div class="grid">
 
@@ -129,7 +128,7 @@
         <article class="card"><span class="st ok"><svg class="icon"><use href="#i-check"/></svg>Disponible</span><div class="fld"><div class="k">Signatura</div><div class="v">N BEN map</div></div><div class="fld"><div class="k">Sala</div><div class="v small">Sala préstamo</div></div></article>
       </div>
     </div>
-    <div class="annot">Mismo hueco de 90 × 120 dp: la cabecera no cambia de forma según haya o no portada.</div>
+    <div class="annot">Misma caja de 80 × 120 dp: la cabecera no cambia de forma según haya o no portada.</div>
   </div>
 
   <div class="frame"><div class="label">4. Cargando la ficha (esqueleto, estado 2 actualizado)</div>
@@ -155,7 +154,7 @@
         <h2 class="sec">Dónde encontrarlo</h2>
       </div>
     </div>
-    <div class="annot">Si el ancho es menor de 340 dp o la fuente del sistema es de 130 % o más, la cabecera se apila: portada de 90 × 120 dp alineada a la izquierda y el texto a todo el ancho. A cambio, "Dónde encontrarlo" baja a la segunda pantalla de desplazamiento (se ve con un gesto). Umbrales provisionales, a comprobar en un dispositivo.</div>
+    <div class="annot">Si el ancho es menor de 340 dp o la fuente del sistema es de 130 % o más, la cabecera se apila: portada (caja de 80 × 120 dp) alineada a la izquierda y el texto a todo el ancho. A cambio, "Dónde encontrarlo" baja a la segunda pantalla de desplazamiento (se ve con un gesto). Umbrales provisionales, a comprobar en un dispositivo.</div>
   </div>
 
   <div class="frame land"><div class="label">6. Horizontal (640 dp de contenido máximo; sin diseño específico)</div>

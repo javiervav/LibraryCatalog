@@ -52,9 +52,11 @@
   h3 { margin:0; font-size:14px; line-height:18px; font-weight:500; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
   .sig { font-size:14px; line-height:20px; font-weight:700; }
   .room { font-size:12px; line-height:16px; color:var(--on-variant); }
-  .cv { width:48px; height:64px; flex:none; border:1px solid var(--ovar); border-radius:4px; background:var(--lowest); display:flex; align-items:center; justify-content:center; overflow:hidden; }
-  .cv.ph { background:var(--highest); border-color:transparent; color:var(--on-variant); }
-  .img { width:100%; height:100%; }
+  /* Box 43x64 (about 2:3) with no paint of its own; the frame hugs the fitted image. */
+  .cv { width:43px; height:64px; flex:none; border-radius:4px; display:flex; align-items:center; justify-content:center; }
+  .cv.ph { background:var(--highest); color:var(--on-variant); }
+  .img { width:100%; height:100%; border:1px solid var(--ovar); border-radius:4px; }
+  .img.g2 { height:57px; } /* a 3:4 image: no crop, no stripes */
   .g1 { background:linear-gradient(160deg,#1F4E79,#0B2239); } .g2 { background:linear-gradient(160deg,#3F7D4E,#16301E); }
   .g3 { background:linear-gradient(160deg,#C46A2B,#5A2A0C); } .g4 { background:linear-gradient(160deg,#7A3B5C,#2B1020); }
   .slot { width:48px; height:48px; flex:none; display:grid; place-items:center; }
@@ -98,7 +100,7 @@
 </svg>
 
 <h1>Favoritos, lista compacta — Approved (2026-12-28, actualizado 2026-12-29)</h1>
-<p class="note">Vista única, sin icono en la barra superior, sin corazón en las filas, iconos de disponibilidad sin círculo y línea de ayuda bajo la barra. Aproximación web de un móvil de 360 × 800 dp. Datos ilustrativos.</p>
+<p class="note">Vista única, sin icono en la barra superior, sin corazón en las filas, iconos de disponibilidad sin círculo y línea de ayuda bajo la barra. Portada en caja de 43 × 64 dp con el borde ajustado a la imagen (2026-12-29). Aproximación web de un móvil de 360 × 800 dp. Datos ilustrativos.</p>
 
 <h2>Lista y modo "Mover"</h2>
 <div class="row-f">

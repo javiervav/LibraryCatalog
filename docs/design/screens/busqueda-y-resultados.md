@@ -52,9 +52,10 @@ De arriba abajo:
 2. **Total de resultados** (solo si se conoce): "124 resultados" o "1 resultado". Texto
    pequeño en color secundario, sobre la lista. Si el total falta, la línea no aparece.
 3. **Lista de resultados** (tarjetas tonales, 16 dp de esquina), cada una con:
-   - **Portada** a la izquierda: caja fija de 72 × 96 dp (3:4), alineada arriba con el título,
-     con 12 dp hasta el texto. La imagen se encaja entera; sin portada se muestra siempre el
-     relleno propio (libro abierto), también sin ISBN. Altura mínima de la tarjeta:
+   - **Portada** a la izquierda: caja fija de 64 × 96 dp (2:3), alineada arriba con el título,
+     con 12 dp hasta el texto. La imagen se encaja entera y centrada, con el fondo, el borde y la
+     esquina de 4 dp ajustados a ella; sin portada se muestra siempre el relleno propio (libro
+     abierto) del tamaño de la caja, también sin ISBN. Altura mínima de la tarjeta:
      128 dp. Detalle en [portadas.md](portadas.md).
    - Título (máximo 2 líneas, con elipsis).
    - Autor y año en una línea: "Autor · 2019".
@@ -82,7 +83,7 @@ De arriba abajo:
 | # | Estado | Qué ve la persona usuaria |
 |---|--------|---------------------------|
 | 1 | Inicial | Barra vacía y botón de buscar desactivado. Centrado: icono, "Buscar un libro" y "Búsqueda por título, autor o ISBN en los fondos de la Biblioteca González Garcés." |
-| 2 | Cargando (primera búsqueda) | Esqueleto: 5 tarjetas fantasma con la forma de un resultado (bloque de 72 × 96 dp para la portada y barras para título, autor y disponibilidad) y un brillo suave animado. Se mantiene, sin cambios, hasta que llega la respuesta o el error. Sin texto visible; los lectores de pantalla oyen "Buscando…". Los controles de la barra siguen activos: lanzar otra búsqueda cancela la que está en curso. |
+| 2 | Cargando (primera búsqueda) | Esqueleto: 5 tarjetas fantasma con la forma de un resultado (bloque de 64 × 96 dp para la portada y barras para título, autor y disponibilidad) y un brillo suave animado. Se mantiene, sin cambios, hasta que llega la respuesta o el error. Sin texto visible; los lectores de pantalla oyen "Buscando…". Los controles de la barra siguen activos: lanzar otra búsqueda cancela la que está en curso. |
 | 3 | (Retirado) | Antes: espera larga con aviso y "Cancelar". Eliminado el 2026-12-07 (open-questions.md, entradas 22-23). Se conserva el número para no alterar las referencias. |
 | 4 | Resultados | Total (si existe) y lista de tarjetas. |
 | 5 | Resultados sin total | Igual que 4, sin la línea del total ni hueco. |
@@ -93,6 +94,10 @@ De arriba abajo:
 | 10 | Error del servicio | Icono de error, "El catálogo no responde", "El servicio del catálogo ha fallado. Intentar de nuevo en unos minutos." y botón "Reintentar". |
 
 Notas:
+- El esqueleto **no reserva la línea del total**: al llegar los resultados con total, la lista baja
+  la altura de esa línea. **El salto se acepta.** Un esqueleto de una línea para la cabecera (aquí,
+  en Favoritos y en Novedades) se probó y se **descartó** el 2026-12-29; palabras del usuario: "No
+  me convence nada, queda raro un skeleton de una línea. Deshaz todo".
 - Los errores 9 y 10 corresponden a `CatalogError.Network` y `CatalogError.Source`
   (docs/architecture/contracts.md). No se muestra ningún detalle técnico.
 - Si la primera búsqueda falla, la barra conserva el texto escrito.

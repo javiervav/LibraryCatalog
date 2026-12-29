@@ -38,11 +38,12 @@ Saber deprisa qué obras están disponibles y dónde.
   está disponible", donde ⟳ es el icono de flecha circular del botón (16 sp, crece con la
   fuente). 14 sp, onSurfaceVariant; 20 dp a los lados, 4 dp arriba y 8 dp abajo. Si no cabe,
   pasa a 2 líneas. Queda fija encima de la lista. En el modo "Mover" solo se ve el recuento.
-- **Fila** (tonal, esquina de 16 dp, separación de 4 dp): portada de 48 × 64 dp a la izquierda;
+- **Fila** (tonal, esquina de 16 dp, separación de 4 dp): portada a la izquierda en una caja de
+  43 × 64 dp, unos 2:3 (marco ajustado a la imagen, centrada; portadas.md, sección 5);
   título corto (14 sp, 2 líneas), signatura (14 sp, destacada) y sala (12 sp); botón de
   disponibilidad de 48 dp a la derecha. Sin corazón ni etiquetas "Signatura:" y "Sala:".
 - Fila de unos 80 dp, **unas 7 obras** en 360 × 800 dp (6 si varias filas ocupan más líneas);
-  hoy unas 3. Ancho de texto de unos 208 dp. Cálculo a mano.
+  hoy unas 3. Ancho de texto de unos 213 dp. Cálculo a mano.
 - Nada se dibuja sobre la portada; sin portada, el relleno propio. La marca de agua no se lee a
   este tamaño.
 - **Título:** lo anterior a la primera " / "; conserva ":" y marcas como "[ DVD]".
@@ -98,7 +99,7 @@ está y el recuento se actualiza.
 3. Dato ausente en cursiva; con varios bloques, "y {M} más" tras la sala.
 4. Al quitar en la ficha con error, el corazón desaparece y la pantalla sigue en el error.
 5. Fila con relleno de 8 dp y mínimo de 80 dp.
-6. Portada a 48 × 64 dp aunque la marca de agua no se lea.
+6. Portada pequeña (hoy 43 × 64 dp) aunque la marca de agua no se lea.
 7. Los mockups favoritos.html, favoritos-portadas.html y ficha.html no se rehacen: quedan como
    registro en lo que toca a la lista; la ficha con error y corazón está en el mockup de este
    documento.
@@ -124,6 +125,10 @@ línea de ayuda y deja el recuento.
 | Vacío | El actual, sin cambios |
 | Sin conexión | No es estado de la pantalla: lo guardado se ve; falla cada comprobación |
 | Error | Solo por fila |
+
+La cabecera no tiene esqueleto y el pequeño salto al aparecer **se acepta**: un esqueleto de una
+línea se probó y se **descartó** el 2026-12-29 ("No me convence nada, queda raro un skeleton de
+una línea. Deshaz todo").
 
 ## 7. Interacciones
 Tocar la fila (fuera del botón) abre la ficha. Rotar, cambiar de pestaña y volver de la ficha

@@ -8,6 +8,10 @@ sección 8 quedan cerradas con la opción A (recomendada): (1) sin indicador de 
 experience.md y visual-criteria.md (siguen Approved). Mockup:
 [portada-ampliada.html](../mockups/portada-ampliada.html).
 
+Nota del 2026-12-29: la caja de la ficha pasa de 90 × 120 a **80 × 120 dp** (2:3), con el marco
+ajustado a la imagen y sin franjas ([portadas.md](portadas.md), sección 5). Las menciones
+anteriores a 90 × 120 y a franjas de la caja son registro; el comportamiento de la capa no cambia.
+
 Palabras del usuario que originaron la función, transmitidas por la sesión principal: "Quiero
 otra funcionalidad: En la pantalla de detalle, cuando se haga click sobre la imagen, se muestre
 en grande".
@@ -38,9 +42,9 @@ la portada sigue siendo tocar la tarjeta; el usuario pidió solo la ficha) ni na
 
 ## 2. Qué se pulsa y cómo se abre
 
-- **Qué:** toda la caja de la portada de la ficha (90 × 120 dp, borde incluido; también las
-  franjas laterales de una imagen estrecha), un **toque simple**. Sin pulsación larga.
-  Área táctil de 90 × 120 dp, superior a 48 dp.
+- **Qué:** toda la caja de la portada de la ficha (80 × 120 dp; también el hueco que la imagen
+  no ocupa), un **toque simple**. Sin pulsación larga. Área táctil de 80 × 120 dp, superior a
+  48 dp.
 - **Solo si hay una imagen pintada.** El **esqueleto** (aún cargando), el **relleno propio**
   (sin ISBN, sin portada o fallo) no responden: sin velo, sin foco, sin texto hablado. No hay
   nada que ampliar y un toque que "no hace nada" en un relleno se queda como hoy.
@@ -64,11 +68,11 @@ tarjeta de socio:
 |---------|----------|
 | Fondo | **Negro opaco** (#000000) en tema claro y oscuro. No se atenúa la ficha por detrás: fondo opaco, como la tarjeta de socio. Una portada clara sobre negro destaca y el negro no compite con ninguna portada |
 | Imagen | **Entera, centrada y encajada**, nunca recortada ni deformada. Proporción real de la imagen: sin caja, sin franjas, sin borde, sin esquina redondeada (con 4 dp se podría tocar la marca de agua) |
-| Tamaño | Encaja en el área libre con **16 dp de margen** y un **tope de 360 × 480 dp** (4 veces la caja de la ficha). En un móvil de 360 dp de ancho: unos 328 × 437 dp (3:4) o 320 × 480 dp (2:3), de 3,6 a 3,7 veces la caja. El tope solo actúa en pantallas muy anchas |
+| Tamaño | Encaja en el área libre con **16 dp de margen** y un **tope de 360 × 480 dp**. En un móvil de 360 dp de ancho: unos 328 × 437 dp (3:4) o 320 × 480 dp (2:3), unas 4 veces la imagen de la ficha (caja de 80 × 120 dp). El tope solo actúa en pantallas muy anchas |
 | Suavizado | Ampliación **suavizada**, nunca con píxeles duplicados a la vista (aspecto de escalera). Intención de diseño; la técnica es del architect |
 | Zoom con gestos | **No**: sin pellizco, sin doble toque y sin arrastre (decisión 2 de la sección 8) |
 | Marca de agua de CEGAL | Se ve entera, porque la imagen no se recorta. Mide unas 3,6 veces más que en la ficha (apenas legible allí, legible aquí). Sin retoque ni tapado |
-| Portada de la Rede | Se ve entera con su proporción (sin franjas laterales, que son de la caja de la ficha), más blanda y sin marca de agua. Aceptado (portadas.md, decisión del 2026-12-17: se mantiene el diseño) |
+| Portada de la Rede | Se ve entera con su proporción, más blanda y sin marca de agua. Aceptado (portadas.md, decisión del 2026-12-17: se mantiene el diseño) |
 | Portada de AbeBooks | Entera, sin marca de agua |
 | Barras del sistema | **Visibles** (estado y navegación), sin modo inmersivo, con los **iconos claros** sobre el negro; al cerrar se restaura el aspecto anterior (igual que la tarjeta de socio) |
 | X de cerrar | Blanca, de 48 dp, arriba a la izquierda, respetando los márgenes del sistema; contraste blanco sobre negro 21:1 |

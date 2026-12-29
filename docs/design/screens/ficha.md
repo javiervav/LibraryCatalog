@@ -35,9 +35,10 @@ screens/favoritos.md, sección 2). Es el único sitio desde el que se quita un f
 botón del estado 9, que también está en la ficha). Al desplazar, muestra el título
 del libro. La barra de navegación inferior **no se ve** en la ficha. El resto, de arriba abajo, en una sola columna con scroll:
 
-1. **Cabecera:** a la izquierda, la **portada** en una caja fija de 90 × 120 dp (3:4), alineada
+1. **Cabecera:** a la izquierda, la **portada** en una caja fija de 80 × 120 dp (2:3), alineada
    arriba; a su derecha, a 16 dp, título (headlineSmall, sin límite de líneas), autores y año.
-   Sin portada (o sin ISBN) se muestra el relleno propio del mismo tamaño. Con ancho de menos
+   La imagen se encaja entera, al inicio de la caja, con el fondo, el borde y la esquina de 4 dp
+   ajustados a ella. Sin portada (o sin ISBN) se muestra el relleno propio del tamaño de la caja. Con ancho de menos
    de 340 dp o fuente del sistema de 130 % o más, la cabecera se apila: la portada, alineada
    a la izquierda, encima del texto, que ocupa todo el ancho (umbrales provisionales, a
    confirmar en la prueba del usuario). Con una imagen pintada, tocar la portada la amplía en
@@ -89,7 +90,7 @@ Los campos se apilan en vertical (no en columnas) para que aguanten fuentes gran
 | # | Estado | Qué ve la persona usuaria |
 |---|--------|---------------------------|
 | 1 | Ideal | Cabecera, ejemplares, datos y resumen (mockup 1 y 2). |
-| 2 | Cargando | Esqueleto completo de la ficha: un bloque de 90 × 120 dp para la portada junto a las barras de título, autor y año, un título de sección y dos tarjetas de ejemplar fantasma, con brillo suave animado. Se mantiene hasta que llega la respuesta o el error. Sin texto visible; los lectores de pantalla oyen "Cargando ficha…". La barra superior con atrás sigue activa y cancela la petición. |
+| 2 | Cargando | Esqueleto completo de la ficha: un bloque de 80 × 120 dp para la portada junto a las barras de título, autor y año, un título de sección y dos tarjetas de ejemplar fantasma, con brillo suave animado. Se mantiene hasta que llega la respuesta o el error. Sin texto visible; los lectores de pantalla oyen "Cargando ficha…". La barra superior con atrás sigue activa y cancela la petición. |
 | 3 | (Retirado) | Antes: espera larga con aviso y "Cancelar". Eliminado el 2026-12-07 (open-questions.md, entradas 22-23). |
 | 4 | (Descartado) | Antes: cargando con los datos del resultado (título, autores y año). Descartado el 2026-12-07 (open-questions.md, pregunta 18): a la ficha solo se le pasa el identificador del libro. Se podría retomar con un ADR nuevo si la carga resulta lenta en uso real. |
 | 5 | Error sin conexión | Icono, "Sin conexión", texto y "Reintentar". Si el libro es favorito, corazón relleno en la barra superior. |

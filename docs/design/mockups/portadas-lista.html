@@ -15,7 +15,7 @@
     --skel: #D6DCE6; --skel-hi: #E3E8EF;
     --lowest: #FFFFFF; --highest: #DDE2E9; --ovar: #C3C7CF;
     --pill: #D7E3F8; --on-pill: #101C2B; --navbg: #EBEFF5;
-    --cw: 72px; --ch: 96px;
+    --cw: 64px; --ch: 96px;
   }
   .dark {
     --surface: #111418; --on-surface: #E1E2E8; --on-variant: #C2C7CF;
@@ -54,12 +54,12 @@
   .avail .icon { width: 20px; height: 20px; }
   .avail.ok { color: var(--ok); }
   .avail.no { color: var(--on-variant); }
-  /* Cover box: fixed size, neutral background, thin decorative border, image fitted (never cropped). */
-  .cv { width: var(--cw); height: var(--ch); flex: none; border: 1px solid var(--ovar); border-radius: 4px; background: var(--lowest); display: flex; align-items: center; justify-content: center; overflow: hidden; }
-  .cv.ph { background: var(--highest); border-color: transparent; color: var(--on-variant); }
-  .cv.ph .icon { width: calc(var(--cw) * .45); height: calc(var(--cw) * .45); }
-  .cv.load { border-color: transparent; background: transparent; }
-  .img { position: relative; height: 100%; aspect-ratio: var(--ar, .75); max-width: 100%; display: flex; align-items: center; justify-content: center; text-align: center; color: #fff; font-weight: 700; line-height: 1.1; padding: 6px; font-size: calc(var(--cw) * .1); }
+  /* Cover box: fixed 2:3 size, no paint of its own. The frame (border, corner, background) hugs
+     the image, which is fitted and never cropped. --ar is width / height of the image. */
+  .cv { width: var(--cw); height: var(--ch); flex: none; display: flex; align-items: center; justify-content: center; }
+  .cv.ph { background: var(--highest); border-radius: 4px; color: var(--on-variant); }
+  .cv.ph .icon { width: calc(var(--cw) * .5); height: calc(var(--cw) * .5); }
+  .img { border: 1px solid var(--ovar); border-radius: 4px; overflow: hidden; width: min(var(--cw), calc(var(--ch) * var(--ar, .667))); position: relative; aspect-ratio: var(--ar, .667); flex: none; display: flex; align-items: center; justify-content: center; text-align: center; color: #fff; font-weight: 700; line-height: 1.1; padding: 6px; font-size: calc(var(--cw) * .1); }
   .g1 { background: linear-gradient(160deg, #1F4E79, #0B2239); }
   .g2 { background: linear-gradient(160deg, #3F7D4E, #16301E); }
   .g3 { background: linear-gradient(160deg, #C46A2B, #5A2A0C); }
@@ -103,10 +103,10 @@
 </svg>
 
 <h1>Portadas en la lista de resultados — Approved (2026-12-17)</h1>
-<p class="note">Aprobado el 2026-12-17: rige la alternativa A (72 × 96 dp); la B (90 × 120 dp) queda descartada y se conserva solo como registro. Palabras del usuario: "Recomendadas las tres, apruebo el diseño". Aproximación web, no una especificación nativa de Material 3. Colores provisionales. Las portadas son degradados inventados con una marca de agua simulada en la esquina inferior derecha; los títulos, autores y cifras son datos ficticios. La disponibilidad se muestra a la izquierda, bajo el texto: la esquina inferior derecha de la portada no la tapa nada. Los resultados de la lista no llevan corazón de favorito (diseño aprobado); aun así, ningún elemento futuro debe colocarse sobre esa esquina. Altura de la barra inferior: 64 dp (aprobada).</p>
+<p class="note">Aprobado el 2026-12-17: rige la alternativa A (72 × 96 dp); la B (90 × 120 dp) queda descartada y se conserva solo como registro. Palabras del usuario: "Recomendadas las tres, apruebo el diseño". <strong>Actualizado el 2026-12-29:</strong> caja 2:3 de 64 × 96 dp y borde ajustado a la imagen ("Las portadas quedaron perfectas"). Aproximación web, no una especificación nativa de Material 3. Colores provisionales. Las portadas son degradados inventados con una marca de agua simulada en la esquina inferior derecha; los títulos, autores y cifras son datos ficticios. La disponibilidad se muestra a la izquierda, bajo el texto: la esquina inferior derecha de la portada no la tapa nada. Los resultados de la lista no llevan corazón de favorito (diseño aprobado); aun así, ningún elemento futuro debe colocarse sobre esa esquina. Altura de la barra inferior: 64 dp (aprobada).</p>
 
-<h2>Alternativa A (APROBADA): miniatura de 72 × 96 dp, caja fija</h2>
-<p class="note">Fila de unos 128-130 dp (hoy 108-130). Texto de unos 212 dp de ancho a 360 dp de pantalla. Entran unas 4 filas completas.</p>
+<h2>Alternativa A (APROBADA): caja fija de 64 × 96 dp</h2>
+<p class="note">Fila de unos 128-130 dp. Texto de unos 220 dp de ancho a 360 dp de pantalla. Entran unas 4 filas completas.</p>
 <div class="grid">
 
   <!-- A, claro -->
@@ -124,7 +124,7 @@
       </div>
       <div class="navbar"><div class="dest sel"><span class="pill"><svg class="icon"><use href="#i-search"/></svg></span>Búsqueda</div><div class="dest"><span class="circle"><svg class="icon"><use href="#i-barcode"/></svg></span></div><div class="dest"><span class="pill"><svg class="icon"><use href="#i-fav-o"/></svg></span>Favoritos</div></div>
     </div>
-    <div class="annot">Cada portada se encaja entera en la caja de 72 × 96 dp, centrada; las proporciones distintas dejan franjas laterales neutras. La caja es siempre del mismo tamaño: la fila no cambia de altura al llegar la imagen. La marca de agua queda dentro de la imagen y se ve (apenas legible a este tamaño).</div>
+    <div class="annot">Cada portada se encaja entera en la caja de 64 × 96 dp, centrada, con el borde pegado a la imagen; con otra proporción queda hueco transparente, sin franjas. La caja es siempre del mismo tamaño: la fila no cambia de altura al llegar la imagen. La marca de agua queda dentro de la imagen y se ve (apenas legible a este tamaño).</div>
   </div>
 
   <!-- A, oscuro -->
@@ -177,7 +177,7 @@
       </div>
       <div class="navbar"><div class="dest sel"><span class="pill"><svg class="icon"><use href="#i-search"/></svg></span>Búsqueda</div><div class="dest"><span class="circle"><svg class="icon"><use href="#i-barcode"/></svg></span></div><div class="dest"><span class="pill"><svg class="icon"><use href="#i-fav-o"/></svg></span>Favoritos</div></div>
     </div>
-    <div class="annot">Las cinco tarjetas fantasma reservan la caja de la portada (72 × 96 dp), así que al llegar los resultados no hay salto de altura. Sin texto visible; los lectores de pantalla siguen oyendo "Buscando…".</div>
+    <div class="annot">Las cinco tarjetas fantasma reservan la caja de la portada (64 × 96 dp), así que las tarjetas no cambian de altura. La línea del total no tiene esqueleto y su pequeño salto se acepta. Sin texto visible; los lectores de pantalla siguen oyendo "Buscando…".</div>
   </div>
 
   <!-- A, fuente 200 % -->
@@ -230,8 +230,8 @@
   </div>
 </div>
 
-<h2>Detalle de la caja (72 × 96 dp y 90 × 120 dp): estados y proporciones</h2>
-<p class="note">Sobre el fondo de la tarjeta (claro y oscuro). De izquierda a derecha: esperando la imagen, 3:4, 2:3, 120 × 190 y relleno propio. Franjas laterales: surfaceContainerLowest. Esquina de la caja: 4 dp, para no comerse la marca de agua.</p>
+<h2>Detalle de la caja (64 × 96 dp): estados y proporciones</h2>
+<p class="note">Sobre el fondo de la tarjeta (claro y oscuro). De izquierda a derecha: esperando la imagen, 3:4, 2:3, 120 × 190 y relleno propio. El borde y la esquina de 4 dp siguen a la imagen; esqueleto y relleno ocupan la caja entera.</p>
 <div class="grid">
   <div class="cardbg" style="background:#EBEFF5">
     <div class="item" style="font-size:12px"><div class="cv load"><div class="sk fill"></div></div>Cargando</div>

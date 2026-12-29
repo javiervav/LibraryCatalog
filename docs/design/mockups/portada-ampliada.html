@@ -50,10 +50,10 @@
   .fld .k { font-size: 12px; line-height: 16px; color: var(--on-variant); }
   .fld .v { font-size: 22px; line-height: 28px; font-weight: 500; }
   /* Cover box of the detail (same as portadas-ficha.html). */
-  .cv { position: relative; width: 90px; height: 120px; flex: none; border: 1px solid var(--ovar); border-radius: 4px; background: var(--lowest); display: flex; align-items: center; justify-content: center; overflow: hidden; }
-  .cv.ph { background: var(--highest); border-color: transparent; color: var(--on-variant); }
+  .cv { position: relative; width: 80px; height: 120px; flex: none; border-radius: 4px; display: flex; align-items: center; justify-content: flex-start; overflow: hidden; }
+  .cv .img { border: 1px solid var(--ovar); border-radius: 4px; overflow: hidden; }
+  .cv.ph { background: var(--highest); justify-content: center; color: var(--on-variant); }
   .cv.ph .icon { width: 40px; height: 40px; }
-  .cv.load { border-color: transparent; background: transparent; }
   .cv.press::after { content: ""; position: absolute; inset: 0; background: rgba(0,0,0,.14); }
   .dark .cv.press::after { background: rgba(255,255,255,.16); }
   .img { position: relative; display: flex; align-items: center; justify-content: center; text-align: center; color: #fff; font-weight: 700; line-height: 1.1; padding: 6px; }
@@ -100,12 +100,12 @@
       <div class="status"><span>9:41</span><span>●●●</span></div>
       <div class="topbar"><span class="ibtn"><svg class="icon"><use href="#i-back"/></svg></span><span class="sp"></span><span class="ibtn fav"><svg class="icon"><use href="#i-fav-o"/></svg></span></div>
       <div class="body">
-        <div class="head"><div class="cv press"><div class="img g1" style="height:100%;aspect-ratio:.75;font-size:9px"><span>El faro de la ría</span><span class="wm" style="font-size:4.5px">TODOS TUS LIBROS .COM</span></div></div><div class="htxt"><h1>El faro de la ría</h1><p class="authors">Marta Vilar Ferreiro</p><p class="year">2018</p></div></div>
+        <div class="head"><div class="cv press"><div class="img g1" style="width:80px;aspect-ratio:.75;font-size:9px"><span>El faro de la ría</span><span class="wm" style="font-size:4.5px">TODOS TUS LIBROS .COM</span></div></div><div class="htxt"><h1>El faro de la ría</h1><p class="authors">Marta Vilar Ferreiro</p><p class="year">2018</p></div></div>
         <h2 class="sec">Dónde encontrarlo</h2>
         <article class="card"><span class="st"><svg class="icon"><use href="#i-check"/></svg>Disponible</span><div class="fld"><div class="k">Signatura</div><div class="v">N VIL far</div></div></article>
       </div>
     </div>
-    <div class="annot">La ficha no cambia de aspecto: ningún icono ni insignia sobre la portada (la esquina inferior derecha sigue libre para la marca de agua). Se ve solo la respuesta al toque: velo de pulsado sobre toda la caja, incluido el borde (aquí dibujado, es transitorio). Para TalkBack pasa a ser un botón "Ampliar portada".</div>
+    <div class="annot">La ficha no cambia de aspecto: ningún icono ni insignia sobre la portada (la esquina inferior derecha sigue libre para la marca de agua). Se ve solo la respuesta al toque: velo de pulsado sobre toda la caja de 80 × 120 dp, incluido el hueco que la imagen no ocupa (aquí dibujado, es transitorio; caja actualizada el 2026-12-29). Para TalkBack pasa a ser un botón "Ampliar portada".</div>
   </div>
 
   <div class="frame"><div class="label">2. Ampliada con una portada de CEGAL (3:4, marca de agua)</div>
@@ -125,7 +125,7 @@
       <div class="stage"><div class="img g2 soft" style="width:320px;height:480px"><span>Crónica de un otoño</span></div></div>
       <div class="navbar"></div>
     </div>
-    <div class="annot">Misma capa. El tope de tamaño (360 × 480 dp, 4 veces la caja de la ficha) limita una imagen alta a 480 dp de alto: 320 × 480 dp para 2:3. En el mockup el tema del dispositivo no cambia nada de la capa.</div>
+    <div class="annot">Misma capa. El tope de tamaño (360 × 480 dp) limita una imagen alta a 480 dp de alto: 320 × 480 dp para 2:3. En el mockup el tema del dispositivo no cambia nada de la capa.</div>
   </div>
 
   <div class="frame"><div class="label">4. Ampliada con la portada local de la Rede (140 × 215 px)</div>
@@ -135,7 +135,7 @@
       <div class="stage"><div class="img g3 softer" style="width:312px;height:480px"><span>Mapas del agua</span></div></div>
       <div class="navbar"></div>
     </div>
-    <div class="annot">Proporción de 0,65: se ve entera sin las franjas laterales de la caja de la ficha (la caja solo existe en la ficha, no en la capa). Es la fuente más baja en resolución: ampliada se ve notablemente más blanda y sin marca de agua. Se acepta; es lo que el usuario ya aceptó para la Rede.</div>
+    <div class="annot">Proporción de 0,65: se ve entera (la caja solo existe en la ficha, no en la capa). Es la fuente más baja en resolución: ampliada se ve notablemente más blanda y sin marca de agua. Se acepta; es lo que el usuario ya aceptó para la Rede.</div>
   </div>
 
   <div class="frame"><div class="label">5. Ampliada mientras llega la versión grande (si hiciera falta)</div>

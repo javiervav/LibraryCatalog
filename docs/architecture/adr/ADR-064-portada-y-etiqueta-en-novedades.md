@@ -1,5 +1,5 @@
 # ADR-064: Portada de Novedades: ancho de columna y etiqueta "Nuevo" encima
-- Status: Accepted
+- Status: Accepted (proporción 3:4 y "la etiqueta la dibuja la celda" sustituidas por ADR-065: 2:3, y la coloca `CoverImage`)
 - Date: 2026-12-29
 - Depends on: ADR-047, ADR-048, ADR-059, ADR-060
 
