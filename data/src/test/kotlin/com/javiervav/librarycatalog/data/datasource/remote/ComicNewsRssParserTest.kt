@@ -4,7 +4,10 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 
-/** Every feed here is invented, with the structure of the real one (koha-opac.md, 5b). */
+/**
+ * `comic-news-rss.xml` is the real feed, saved as served (no personal data). Every other feed is
+ * invented, with the same structure (koha-opac.md, 5b).
+ */
 class ComicNewsRssParserTest {
 
     private fun item(id: String): String =
@@ -16,6 +19,20 @@ class ComicNewsRssParserTest {
         "\n\n<rss version=\"2.0\"><channel><title>List</title>" +
             "<link>https://example.org/cgi-bin/koha/opac-shelves.pl?shelfnumber=1</link>" +
             items.joinToString("") + "</channel></rss>"
+
+    private fun fixture(name: String): String =
+        checkNotNull(javaClass.classLoader?.getResourceAsStream(name)) { "Missing $name" }
+            .bufferedReader()
+            .use { it.readText() }
+
+    @Test
+    fun `reads every work of the real feed`() {
+        val ids = parseComicNewsRss(fixture("comic-news-rss.xml"))
+
+        assertEquals(83, ids.size)
+        assertEquals("2194269", ids.first())
+        assertEquals("2212794", ids.last())
+    }
 
     @Test
     fun `gives the biblionumbers in feed order`() {
