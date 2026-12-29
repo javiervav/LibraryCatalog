@@ -3,6 +3,7 @@ package com.javiervav.librarycatalog.presentation.navigation
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
+import kotlin.test.assertNotEquals
 import kotlin.test.assertTrue
 
 class TabNavigationTest {
@@ -95,4 +96,38 @@ class TabNavigationTest {
         assertEquals(listOf(TopLevelTab.SEARCH, TopLevelTab.MEMBER_CARDS), visibleStackTabs(TopLevelTab.MEMBER_CARDS))
         assertEquals(listOf(TopLevelTab.SEARCH, TopLevelTab.COMIC_NEWS), visibleStackTabs(TopLevelTab.COMIC_NEWS))
     }
+
+    @Test
+    fun `a detail opens unless a detail is already on top`() {
+        openingTops.forEach { top -> assertEquals(top !is Detail, canOpenDetail(top), "top: $top") }
+    }
+
+    @Test
+    fun `a list of an author opens unless one is already on top`() {
+        openingTops.forEach { top ->
+            assertEquals(top !is AuthorBooks, canOpenAuthorBooks(top), "top: $top")
+        }
+    }
+
+    @Test
+    fun `keys with the same data and another visit are different entries`() {
+        assertNotEquals(Detail("1", "a").toString(), Detail("1", "b").toString())
+        assertNotEquals(
+            AuthorBooks("1", "Jeph Loeb", "2", "a").toString(),
+            AuthorBooks("1", "Jeph Loeb", "2", "b").toString(),
+        )
+    }
+
+    /** One key of each kind, and an empty stack. */
+    private val openingTops = listOf(
+        null,
+        Search,
+        ComicNews,
+        Favorites,
+        MemberCards,
+        NewMemberCard("content://image"),
+        MemberCardImage("path"),
+        Detail("1", "a"),
+        AuthorBooks("1", "Jeph Loeb", "2", "a"),
+    )
 }

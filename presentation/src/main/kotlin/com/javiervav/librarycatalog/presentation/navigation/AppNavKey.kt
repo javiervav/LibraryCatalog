@@ -11,9 +11,24 @@ sealed interface AppNavKey : NavKey
 @Serializable
 data object Search : AppNavKey
 
-/** Book detail. [bookId] is `BookId.value` as a String (ADR-015, ADR-022). */
+/**
+ * Book detail. [bookId] is `BookId.value` as a String (ADR-015, ADR-022). [visitId] makes each
+ * opening a separate entry (ADR-067); its default only serves a stack saved by an earlier version.
+ */
 @Serializable
-data class Detail(val bookId: String) : AppNavKey
+data class Detail(val bookId: String, val visitId: String = "") : AppNavKey
+
+/**
+ * Books of an author. [authorName] is ready to show; [sourceBookId] is the book left out of the
+ * list. [visitId] makes each opening a separate entry (ADR-067).
+ */
+@Serializable
+data class AuthorBooks(
+    val authorId: String,
+    val authorName: String,
+    val sourceBookId: String,
+    val visitId: String,
+) : AppNavKey
 
 /** Root of the Favorites tab (ADR-036). */
 @Serializable

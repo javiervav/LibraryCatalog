@@ -1,5 +1,7 @@
 package com.javiervav.librarycatalog.presentation.detail
 
+import com.javiervav.librarycatalog.domain.model.AuthorId
+import com.javiervav.librarycatalog.domain.model.AuthorModel
 import com.javiervav.librarycatalog.domain.model.BookCopyModel
 import com.javiervav.librarycatalog.domain.model.CopyStatusModel
 import com.javiervav.librarycatalog.domain.model.aBookDetailModel
@@ -161,5 +163,25 @@ class DetailUIMapperTest {
 
         assertTrue(ui.copies.isEmpty())
         assertEquals(0, ui.availableCopies)
+    }
+
+    @Test
+    fun `authorLinks keeps the catalog order with names ready to show`() {
+        val ui = aBookDetailModel(
+            linkedAuthors = listOf(
+                AuthorModel(AuthorId("2"), "Sale, Tim (1956-)"),
+                AuthorModel(AuthorId("1"), "Loeb, Jeph (1958- )"),
+            ),
+        ).toUIModel()
+
+        assertEquals(
+            listOf(AuthorLinkUIModel("2", "Tim Sale"), AuthorLinkUIModel("1", "Jeph Loeb")),
+            ui.authorLinks,
+        )
+    }
+
+    @Test
+    fun `authorLinks is empty without linked authors`() {
+        assertTrue(aBookDetailModel(linkedAuthors = emptyList()).toUIModel().authorLinks.isEmpty())
     }
 }

@@ -58,6 +58,9 @@
     <string name="detail_label_publisher">Editorial</string>
     <string name="detail_label_isbn">ISBN</string>
     <string name="detail_section_summary">Resumen</string>
+    <!-- Authors section, the last one (docs/design/screens/mas-de-este-autor.md, section 7). -->
+    <string name="detail_section_authors">Más de sus autores</string>
+    <string name="detail_more_by_author">Más de %1$s</string>
     <string name="detail_summary_read_more">Leer más</string>
     <string name="detail_summary_read_less">Leer menos</string>
     <string name="detail_loading_announcement">Cargando ficha…</string>

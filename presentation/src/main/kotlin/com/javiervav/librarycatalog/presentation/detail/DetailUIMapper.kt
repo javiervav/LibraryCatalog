@@ -17,6 +17,7 @@ internal fun BookDetailModel.toUIModel(): BookDetailUIModel = BookDetailUIModel(
     showDataSection = publisher != null || isbns.isNotEmpty(),
     coverIsbn = coverIsbn,
     localCoverId = localCoverId,
+    authorLinks = linkedAuthors.map { AuthorLinkUIModel(it.id.value, authorDisplayName(it.name)) },
 )
 
 internal fun BookCopyModel.toUIModel(): BookCopyUIModel = BookCopyUIModel(

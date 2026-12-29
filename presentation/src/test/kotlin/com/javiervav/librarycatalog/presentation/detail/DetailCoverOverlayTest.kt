@@ -20,6 +20,7 @@ class DetailCoverOverlayTest {
             showDataSection = false,
             coverIsbn = coverIsbn,
             localCoverId = localCoverId,
+            authorLinks = emptyList(),
         ),
     )
 

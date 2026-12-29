@@ -69,6 +69,7 @@ import com.javiervav.librarycatalog.presentation.search.MaxContentWidth
 fun DetailScreen(
     viewModel: DetailViewModel,
     onBack: () -> Unit,
+    onAuthorClick: (authorId: String, authorName: String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -76,6 +77,7 @@ fun DetailScreen(
         state = state,
         onEvent = viewModel::onEvent,
         onBack = onBack,
+        onAuthorClick = onAuthorClick,
         modifier = modifier,
     )
 }
@@ -86,6 +88,7 @@ internal fun DetailScreen(
     state: DetailUIState,
     onEvent: (DetailUIEvent) -> Unit,
     onBack: () -> Unit,
+    onAuthorClick: (authorId: String, authorName: String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     // Kept here so that the top bar can show the title once the header scrolls away.
@@ -140,6 +143,7 @@ internal fun DetailScreen(
                             listState = listState,
                             onCoverEnlarge = { coverEnlarged = true },
                             coverFocusRequester = coverFocusRequester,
+                            onAuthorClick = onAuthorClick,
                         )
                         DetailLoadUIState.NotFound -> DetailNotFound(
                             showRemoveButton = state.showRemoveButton(),

@@ -1,5 +1,6 @@
 package com.javiervav.librarycatalog.presentation.detail
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -14,8 +15,10 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -29,6 +32,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
@@ -56,6 +60,7 @@ internal fun DetailContent(
     listState: LazyListState,
     onCoverEnlarge: () -> Unit,
     coverFocusRequester: FocusRequester,
+    onAuthorClick: (authorId: String, authorName: String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     LazyColumn(
@@ -93,6 +98,11 @@ internal fun DetailContent(
         book.summary?.let { summary ->
             item(key = "summary-title") { SectionTitle(R.string.detail_section_summary) }
             item(key = "summary") { Summary(summary) }
+        }
+        // Always the last section (mas-de-este-autor.md, section 2).
+        if (book.authorLinks.isNotEmpty()) {
+            item(key = "authors-title") { SectionTitle(R.string.detail_section_authors) }
+            item(key = "authors") { AuthorRows(book.authorLinks, onAuthorClick) }
         }
     }
 }
@@ -364,6 +374,48 @@ private fun Summary(summary: String) {
                         },
                     ),
                 )
+            }
+        }
+    }
+}
+
+/** One row per linked author, in a tonal group; the whole row is the button. */
+@Composable
+private fun AuthorRows(
+    authors: List<AuthorLinkUIModel>,
+    onAuthorClick: (authorId: String, authorName: String) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Surface(
+        modifier = modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(16.dp),
+        color = MaterialTheme.colorScheme.surfaceContainer,
+    ) {
+        Column {
+            authors.forEachIndexed { index, author ->
+                if (index > 0) HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clickable(role = Role.Button) { onAuthorClick(author.id, author.name) }
+                        .heightIn(min = 56.dp)
+                        .padding(start = 16.dp, end = 12.dp, top = 8.dp, bottom = 8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    Text(
+                        text = stringResource(R.string.detail_more_by_author, author.name),
+                        modifier = Modifier.weight(1f),
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = MaterialTheme.colorScheme.onSurface,
+                    )
+                    Icon(
+                        imageVector = ImageVector.vectorResource(R.drawable.ic_chevron_right),
+                        contentDescription = null,
+                        modifier = Modifier.size(24.dp),
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
             }
         }
     }
