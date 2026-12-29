@@ -12,4 +12,7 @@ sealed interface SearchUIEvent {
 
     /** "Reintentar" on a full-screen error (design states 9 and 10). */
     data object Retry : SearchUIEvent
+
+    /** Clear button (X) of the field: back to the initial state. The UI clears the text (ADR-024). */
+    data object ClearSearch : SearchUIEvent
 }

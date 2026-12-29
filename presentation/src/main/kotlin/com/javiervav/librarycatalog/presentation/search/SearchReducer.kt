@@ -42,4 +42,6 @@ internal fun reduce(state: SearchUIState, mutation: SearchMutation): SearchUISta
             is SearchUIState.Results -> state.copy(nextPage = NextPageUIState.Failed)
             else -> state
         }
+
+        SearchMutation.SearchCleared -> SearchUIState.Initial
     }

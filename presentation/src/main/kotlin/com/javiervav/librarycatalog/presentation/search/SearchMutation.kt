@@ -15,4 +15,6 @@ sealed interface SearchMutation {
     data class NextPageLoaded(val page: SearchPageModel) : SearchMutation
 
     data object NextPageFailed : SearchMutation
+
+    data object SearchCleared : SearchMutation
 }
