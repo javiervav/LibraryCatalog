@@ -21,7 +21,6 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -90,9 +89,7 @@ private fun ComicNewsBody(
     onBookClick: (String) -> Unit,
     scrollToTopRequest: Int,
 ) {
-    val density = LocalDensity.current
-    val windowWidth = with(density) { LocalWindowInfo.current.containerSize.width.toDp() }
-    val columns = comicNewsColumns(windowWidth, density.fontScale)
+    val columns = comicNewsColumns(LocalDensity.current.fontScale)
 
     when (val content = state.content) {
         ComicNewsContentUIState.Loading -> ComicNewsSkeleton(columns)

@@ -1,6 +1,5 @@
 package com.javiervav.librarycatalog.presentation.comicnews
 
-import androidx.compose.ui.unit.dp
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -8,20 +7,17 @@ import kotlin.test.assertTrue
 
 class ComicNewsLayoutTest {
     @Test
-    fun `shows three columns on a regular window`() {
-        assertEquals(3, comicNewsColumns(360.dp, 1f))
-        assertEquals(3, comicNewsColumns(340.dp, 1.15f))
-    }
-
-    @Test
-    fun `shows two columns on a narrow window`() {
-        assertEquals(2, comicNewsColumns(339.dp, 1f))
+    fun `shows three columns below a font of 130 percent`() {
+        assertEquals(3, comicNewsColumns(1f))
+        assertEquals(3, comicNewsColumns(1.15f))
+        assertEquals(3, comicNewsColumns(1.28f))
     }
 
     @Test
     fun `shows two columns with a font of 130 percent or more`() {
-        assertEquals(2, comicNewsColumns(360.dp, 1.3f))
-        assertEquals(2, comicNewsColumns(600.dp, 2f))
+        assertEquals(2, comicNewsColumns(1.29f))
+        assertEquals(2, comicNewsColumns(1.3f))
+        assertEquals(2, comicNewsColumns(2f))
     }
 
     @Test

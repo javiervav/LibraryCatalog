@@ -168,7 +168,6 @@ private fun BookCell(book: ComicNewsBookUIModel, onClick: () -> Unit) {
                     modifier = Modifier.padding(top = 4.dp),
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurface,
-                    minLines = 2,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
