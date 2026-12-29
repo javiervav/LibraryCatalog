@@ -237,6 +237,21 @@ class DefaultComicNewsRepositoryTest {
     }
 
     @Test
+    fun `with a baseline getPage finds an unknown id`() = runTest {
+        remote.ids = listOf("1")
+        repository.checkForNews()
+        remote.page = ComicNewsPageDto(listOf(row("2"), row("1")), hasNextPage = false)
+
+        assertEquals(listOf("2"), repository.newIds())
+        assertTrue(repository.status().hasUnseen)
+
+        repository.markAllSeen()
+
+        assertFalse(repository.status().hasUnseen)
+        assertEquals(listOf("2"), repository.newIds())
+    }
+
+    @Test
     fun `getPage maps each failure`() = runTest {
         val cases = listOf(
             IOException() to ComicNewsError.Network,
