@@ -4,6 +4,8 @@ import android.content.ContentResolver
 import android.content.Context
 import androidx.room3.Room
 import androidx.sqlite.driver.AndroidSQLiteDriver
+import com.javiervav.librarycatalog.data.datasource.local.ComicNewsDao
+import com.javiervav.librarycatalog.data.datasource.local.ComicNewsDatabase
 import com.javiervav.librarycatalog.data.datasource.local.FavoritesDao
 import com.javiervav.librarycatalog.data.datasource.local.FavoritesDatabase
 import com.javiervav.librarycatalog.data.datasource.local.MemberCardDirectories
@@ -73,6 +75,17 @@ internal object DataModule {
 
     @Provides
     fun provideMemberCardsDao(database: MemberCardsDatabase): MemberCardsDao = database.memberCardsDao()
+
+    /** The comic news database (ADR-062): its own file, same driver and rules as the favorites one. */
+    @Provides
+    @Singleton
+    fun provideComicNewsDatabase(@ApplicationContext context: Context): ComicNewsDatabase =
+        Room.databaseBuilder<ComicNewsDatabase>(context, "comic_news.db")
+            .setDriver(AndroidSQLiteDriver())
+            .build()
+
+    @Provides
+    fun provideComicNewsDao(database: ComicNewsDatabase): ComicNewsDao = database.comicNewsDao()
 
     /** Both directories live in `noBackupFilesDir`, so they are never backed up (ADR-041). */
     @Provides
