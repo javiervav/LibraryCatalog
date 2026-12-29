@@ -29,7 +29,8 @@ de uso"); palabras del usuario: "Recomendadas las tres, apruebo el diseño".
    está el ejemplar (estado, signatura y sala). El resto es secundario.
 3. **Nunca solo color.** La disponibilidad se comunica siempre con icono y texto además de
    color. **Excepción (lista de Favoritos, 2026-12-28):** solo icono, con formas distintas para
-   cada estado, y texto para el lector de pantalla.
+   cada estado, y texto para el lector de pantalla. Desde el 2026-12-29 los iconos van sin
+   círculo ni contorno, y una línea bajo la barra explica cómo comprobar.
 4. **Honestidad con la espera.** El catálogo puede tardar. La app siempre muestra que
    trabaja y permite salir (lanzar otra búsqueda o volver atrás cancela la petición). No se
    queda en blanco ni bloquea. Las cargas iniciales (primera búsqueda y ficha) usan

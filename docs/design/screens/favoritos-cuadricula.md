@@ -6,6 +6,10 @@ favorito; B: dejarlo como está. 2. ¿Apruebas el diseño de la lista compacta? 
 designer actualiza los diseños ya aprobados." Respuesta literal del usuario: "1. A
 2. Apruebo." Es el diseño vigente de la lista de Favoritos; sustituye las secciones 3 a 7 de
 [favoritos.md](favoritos.md).
+**Actualizado y aprobado el 2026-12-29** tras probarlo en el móvil (botón sin círculo ni
+contorno y línea de ayuda en la cabecera); palabras del usuario: "Perfecto, pues actualiza el
+diseño y crea la PR".
+
 Mockup: [favoritos-cuadricula.html](../mockups/favoritos-cuadricula.html) (aproximación web; el
 nombre del fichero es histórico).
 
@@ -20,9 +24,20 @@ nombre del fichero es histórico).
 
 Descartado: la cuadrícula (A y B) y las tres posiciones del corazón (V1, V2, V3).
 
+Cambios del 2026-12-29, probados en el móvil, literales:
+- "prueba a quitar el círculo y dejar el icono en gris"
+- "quita también el contorno de los resultados"
+- "prueba a añadir la línea de ayuda arriba"
+- Sobre el interrogante como icono de "sin comprobar", probado y descartado: "Uf, no me gusta,
+  deja flechas".
+
 ## 2. Propósito y contenido
 Saber deprisa qué obras están disponibles y dónde.
-- Barra superior "Favoritos", sin iconos. Recuento. Barra de navegación.
+- Barra superior "Favoritos", sin iconos. Cabecera. Barra de navegación.
+- **Cabecera:** recuento y línea de ayuda en un mismo texto, "35 favoritos · Toca ⟳ para ver si
+  está disponible", donde ⟳ es el icono de flecha circular del botón (16 sp, crece con la
+  fuente). 14 sp, onSurfaceVariant; 20 dp a los lados, 4 dp arriba y 8 dp abajo. Si no cabe,
+  pasa a 2 líneas. Queda fija encima de la lista. En el modo "Mover" solo se ve el recuento.
 - **Fila** (tonal, esquina de 16 dp, separación de 4 dp): portada de 48 × 64 dp a la izquierda;
   título corto (14 sp, 2 líneas), signatura (14 sp, destacada) y sala (12 sp); botón de
   disponibilidad de 48 dp a la derecha. Sin corazón ni etiquetas "Signatura:" y "Sala:".
@@ -36,20 +51,22 @@ Saber deprisa qué obras están disponibles y dónde.
 - **Varios ejemplares distintos:** primera signatura con su sala, "y {M} más" y "Ver ficha".
 
 ## 3. Disponibilidad
-Área táctil de 48 dp; círculo visible de 40 dp en lo pulsable.
+Área táctil de 48 dp (la onda al pulsar es circular). En reposo, solo el icono: **sin círculo de
+fondo ni contorno** en ningún estado.
 
 | Estado | Qué se ve | Toque |
 |--------|-----------|-------|
-| Sin comprobar | Flecha circular en círculo tonal | Comprueba |
+| Sin comprobar | Flecha circular de 24 dp, onSurfaceVariant | Comprueba |
 | Comprobando | Indicador de carga de 24 dp | Nada |
-| Disponible | Disco macizo verde con marca | Vuelve a comprobar |
-| No disponible | Aro rojo con barra diagonal | Vuelve a comprobar |
-| Error | Triángulo gris | Reintenta |
-| Ya no está en el catálogo | "Ya no está", sin círculo | Abre la ficha, donde se quita |
-| Varios ejemplares distintos | "Ver ficha", sin círculo | Abre la ficha |
+| Disponible | Disco macizo verde con marca, 28 dp | Vuelve a comprobar |
+| No disponible | Aro rojo con barra diagonal, 28 dp | Vuelve a comprobar |
+| Error | Triángulo gris, 24 dp | Reintenta |
+| Ya no está en el catálogo | Texto "Ya no está" | Abre la ficha, donde se quita |
+| Varios ejemplares distintos | Texto "Ver ficha" | Abre la ficha |
 
 Las formas se distinguen sin color. Contraste (a mano, claro / oscuro): rojo sobre la fila 5,60 /
-9,64; verde unos 5,6 / 9,6; gris unos 8 / 9,6.
+9,64; verde unos 5,6 / 9,6; gris unos 8 / 9,6. Sin círculo, que es pulsable lo explica la línea de
+ayuda de la cabecera.
 
 ## 4. Quitar un favorito
 Solo desde la ficha, con su corazón. La lista no tiene acción de quitar. Al volver, la obra ya no
@@ -86,17 +103,23 @@ está y el recuento se actualiza.
    registro en lo que toca a la lista; la ficha con error y corazón está en el mockup de este
    documento.
 
+### Comportamiento de la línea de ayuda (según el código probado)
+Se muestra siempre que hay lista (salvo en "Mover"), aunque ninguna fila tenga botón de
+disponibilidad. No se ha preguntado al usuario por ese caso. El lector de pantalla oye "Toca
+actualizar para ver si está disponible".
+
 ## 5. Modo "Mover"
 Sin cambios de comportamiento ([favoritos-orden.md](favoritos-orden.md)): pulsación larga sobre
 la fila, barra contextual (X, "Mover favorito", "Listo"), fila marcada (secondaryContainer y
 contorno primary de 3 dp) y barra inferior con Al principio, Subir, Bajar y Al final; mantener
 Subir o Bajar repite; "Listo" y atrás guardan una vez, la X cancela. Solo cambia el aspecto de la
-fila: el botón de disponibilidad se oculta y conserva su hueco (Minor).
+fila: el botón de disponibilidad se oculta y conserva su hueco (Minor). La cabecera oculta la
+línea de ayuda y deja el recuento.
 
 ## 6. Estados de la pantalla
 | Estado | Qué se ve |
 |--------|-----------|
-| Ideal | Recuento y filas, cada una en su estado |
+| Ideal | Cabecera (recuento y ayuda) y filas, cada una en su estado |
 | Cargando | Filas fantasma con portada, tres líneas y botón; "Cargando favoritos…" |
 | Vacío | El actual, sin cambios |
 | Sin conexión | No es estado de la pantalla: lo guardado se ve; falla cada comprobación |
@@ -108,7 +131,8 @@ conservan posición y resultados. Con fuente grande la portada y el botón no cr
 pasa a más líneas y se ven menos obras (a probar al 200 %).
 
 ## 8. Textos
-- Visibles: Favoritos; {n} favoritos / 1 favorito; Ver ficha; Ya no está; y {M} más / y 1 más;
+- Visibles: Favoritos; {n} favoritos / 1 favorito; "Toca {icono} para ver si está disponible"
+  (tras el recuento y " · "; el icono se lee "actualizar"); Ver ficha; Ya no está; y {M} más / y 1 más;
   Sin ejemplares; Signatura no indicada; Sala no indicada; los del modo y del vacío, sin cambios.
 - No visibles: Comprobar disponibilidad, {título}; Comprobando disponibilidad; Disponible. Volver
   a comprobar, {título}; No disponible. Volver a comprobar, {título}; No se pudo comprobar: {sin
@@ -142,5 +166,6 @@ contenido del catálogo se muestra tal como lo devuelve la fuente"). La viñeta 
 pendiente (aún dice arrastrar).
 
 ## 11. No verificado
-Alturas, obras visibles, fuente grande y el mockup renderizado. Ejemplos ilustrativos. Preguntas
+Alturas, obras visibles (la cabecera en 2 líneas resta unos 20 dp), fuente grande y el mockup
+renderizado. Ejemplos ilustrativos. Preguntas
 técnicas en [../../open-questions.md](../../open-questions.md).

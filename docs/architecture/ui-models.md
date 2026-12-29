@@ -884,7 +884,8 @@ class FavoritesViewModel @Inject constructor(
   con `key = { it.id }` (`conventions.md`, Navegación).
 - `scrollToTopRequest`: reacciona solo a cambios posteriores a la entrada en la
   composición y lleva la lista al elemento 0 ([navigation.md](navigation.md), 6.3).
-- Recuento "N favoritos" / "1 favorito" con `pluralStringResource`.
+- Recuento "N favoritos" / "1 favorito" con `pluralStringResource`. Desde el 2026-12-29 le sigue la
+  línea de ayuda de 5c.13.
 - **Título de la tarjeta:** `titleMedium`, **máximo 2 líneas con elipsis a cualquier
   tamaño de fuente**, también al 200 %. Lo decidió el usuario el 2026-12-10 (opción A),
   y lo recogen `favoritos.md` y `visual-criteria.md`. El título completo se ve en la
@@ -1367,19 +1368,31 @@ internal fun FavoriteCopiesUIModel.availabilitySlot(): AvailabilitySlot
 
 | Valor | Aspecto | Toque en el hueco |
 |-------|---------|-------------------|
-| `CHECK` | `ic_refresh` (24 dp) en `onSecondaryContainer`, círculo de 40 dp `secondaryContainer` | `onRefreshClick` |
+| `CHECK` | `ic_refresh` (24 dp) en `onSurfaceVariant` | `onRefreshClick` |
 | `CHECKING` | Indicador de 24 dp en `primary` | Ninguno |
-| `AVAILABLE` | `ic_check_circle` (28 dp) en `availableColor()`, círculo de 40 dp con borde de 1 dp `outline` | `onRefreshClick` |
-| `UNAVAILABLE` | `ic_block` (28 dp) en `error`, mismo borde | `onRefreshClick` |
-| `ERROR` | `ic_warning` (24 dp, nuevo) en `onSurfaceVariant`, mismo borde | `onRefreshClick` |
-| `NOT_IN_CATALOG` | Texto "Ya no está", 12 sp medio, `onSurfaceVariant`, centrado, sin círculo | Sin `clickable` propio: lo recibe el cuerpo, que abre la ficha |
+| `AVAILABLE` | `ic_check_circle` (28 dp) en `availableColor()` | `onRefreshClick` |
+| `UNAVAILABLE` | `ic_block` (28 dp) en `error` | `onRefreshClick` |
+| `ERROR` | `ic_warning` (24 dp, nuevo) en `onSurfaceVariant` | `onRefreshClick` |
+| `NOT_IN_CATALOG` | Texto "Ya no está", 12 sp medio, `onSurfaceVariant`, centrado | Sin `clickable` propio: lo recibe el cuerpo, que abre la ficha |
 | `SEE_DETAIL` | Texto "Ver ficha", igual | Igual |
 
+- **Cambio del 2026-12-29** (probado por el usuario; "Perfecto, pues actualiza el diseño y crea la
+  PR"): ningún estado lleva círculo, ni relleno (antes `CHECK`, en `secondaryContainer`) ni con borde
+  (antes los resultados y el error). Solo cambia el aspecto: área, toque y semántica siguen igual.
 - El área es de 48 dp. En los dos casos de texto es `widthIn(min = 48.dp)`, para que con fuente
-  grande no se parta una palabra (Minor). Los tamaños de icono y el borde salen del mockup (Minor).
+  grande no se parta una palabra (Minor). Los tamaños de icono salen del mockup (Minor).
 - El icono y el indicador siguen siendo un solo elemento con foco.
 - El rojo de `UNAVAILABLE` es solo de Favoritos. Búsqueda y ficha siguen en tono neutro.
 - La descripción de cada botón es la de la sección 8 del diseño: incluye el resultado y la acción.
+
+**Línea de ayuda en la cabecera (2026-12-29, misma aprobación).** Tras el recuento, en el mismo
+texto: "N favoritos · Toca ⟳ para ver si está disponible".
+- `favorites_count` (plural) y `favorites_check_hint`, cuyo `%1$s` es la posición del icono.
+- El icono es `ic_refresh`, de 16 sp (crece con la fuente), como `InlineTextContent`, con el color del
+  texto (`onSurfaceVariant`). Su texto alternativo es `favorites_check_hint_icon`.
+- Solo en `Content`. En el modo "Mover" se oculta, porque no hay botones de disponibilidad, y queda
+  el recuento. Es un parámetro del composable derivado de `move.isActive`: `FavoritesUIState` y
+  `FavoritesUIEvent` no cambian.
 
 **Fila compacta (T4).** `FavoriteCard` pasa a ser una sola fila, centrada en vertical:
 - Relleno de 8 dp (4 dp a la derecha), 8 dp entre elementos y 4 dp entre filas. Sin altura fija.
@@ -3425,7 +3438,7 @@ que queden sin uso se borran en el paso que los deja así, con su entrada en
 |---|------|-------------|---------------|
 | 1 | T2 | En modo avión, abrir la ficha de un favorito y tocar el corazón | El corazón desaparece y sigue "Sin conexión"; al volver, la obra ya no está |
 | 2 | T2 | En modo avión, abrir la ficha de un libro que no es favorito | Sin corazón |
-| 3 | T3 | Comprobar una obra disponible, otra que no y otra sin conexión | Disco verde, aro rojo y triángulo gris; se distinguen también en tema oscuro |
+| 3 | T3 | Comprobar una obra disponible, otra que no y otra sin conexión | Disco verde, señal roja de prohibido y triángulo gris, sin contorno alrededor (2026-12-29); se distinguen también en tema oscuro |
 | 4 | T4 | Lista con signaturas y salas largas, sin dato y con varios ejemplares | Nada con elipsis salvo el título; "y {M} más" y "Ver ficha" |
 | 5 | T4 | Fuente al 200 % | Nada cortado; "Ver ficha" sin palabras partidas |
 | 6 | T4 | Modo "Mover": subir, bajar, mantener, "Listo" y X | Igual que antes; las filas no saltan al entrar ni al salir |
