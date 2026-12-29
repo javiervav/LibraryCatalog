@@ -1,5 +1,5 @@
 # ADR-045: Barra inferior de tres elementos con componente propio
-- Status: Accepted
+- Status: Accepted (tres elementos sustituidos por cuatro en ADR-063)
 - Date: 2026-12-11
 - Depends on: ADR-002, ADR-004, ADR-013, ADR-036, ADR-044
 

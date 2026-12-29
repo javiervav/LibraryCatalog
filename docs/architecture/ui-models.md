@@ -2222,12 +2222,12 @@ Solo hablados, del diseño aprobado (sección 10); nombres Minor:
 | Título del panel y descripción de la imagen | Portada de «%1$s» |
 | X de la capa | Cerrar (cadena propia de la ficha; no se reutiliza la de "Nueva tarjeta") |
 
-## 5h. Pantalla de Novedades de cómic (paquete `comicnews`) — **plan, no vigente** (2026-12-29)
+## 5h. Pantalla de Novedades de cómic (paquete `comicnews`) — vigente (2026-12-29)
 
 > Diseño [novedades-comic.md](../design/screens/novedades-comic.md) **Approved** ("M2, apruebo el
 > diseño"). Deriva de [ADR-060](adr/ADR-060-fuente-de-novedades-de-comic.md) a
-> [ADR-064](adr/ADR-064-portada-y-etiqueta-en-novedades.md), todos **Proposed**: nada listo para el
-> developer. Contratos: `contracts.md`, 3e.
+> [ADR-064](adr/ADR-064-portada-y-etiqueta-en-novedades.md), todos Accepted. Contratos:
+> `contracts.md`, 3e.
 
 ### 5h.1 UIModel y UIState
 
@@ -3406,17 +3406,18 @@ que queden sin uso se borran en el paso que los deja así, con su entrada en
 | 6 | T4 | Modo "Mover": subir, bajar, mantener, "Listo" y X | Igual que antes; las filas no saltan al entrar ni al salir |
 | 7 | T6 | Lista completa | Unas 7 obras a la vista; portadas reconocibles |
 
-### 7.14 Novedades de cómic (bloque `feature/comic-news`, pasos N0 a N9) — **plan, NO LISTO** (2026-12-29)
+### 7.14 Novedades de cómic (bloque `feature/comic-news`, pasos N0 a N9) — **N0 LISTO** (2026-12-29)
 
-Diseño Approved. Falta que el usuario acepte ADR-060 a ADR-064. Modelos: 5h; contratos: `contracts.md`,
+Diseño Approved y ADR-060 a ADR-064 Accepted. N1 a N9 quedan **LISTOS**, en orden, cuando N0 dé las dos
+fuentes por válidas; con cualquier otro resultado se para y decide el usuario. Modelos: 5h; contratos: `contracts.md`,
 3e y 4d; navegación: `navigation.md`, 6c. Rama desde `main`. Sin dependencias ni versiones nuevas.
 
-**Orden:** N0 va primero porque puede cambiar el plan (plan B) o parar el bloque. Hasta N9 la app no
+**Orden:** N0 va primero porque puede cambiar el plan o parar el bloque. Hasta N9 la app no
 cambia a la vista ni hace peticiones nuevas.
 
 | Paso | Ámbito | Contenido | Tests y criterios |
 |------|--------|-----------|-------------------|
-| N0. Comprobar el acceso | Sin commit | Versión de prueba para el móvil del usuario con las dos peticiones de ADR-060. Se registra código, tipo, tamaño, estructura y número de obras, nunca el contenido. Después se descarta el cambio | El usuario la abre una vez. El resultado decide: opción A, plan B o parar. Queda anotado en `docs/open-questions.md` |
+| N0. Comprobar el acceso | Sin commit | Versión de prueba para el móvil del usuario con las dos peticiones de ADR-060 (detalle abajo) | El usuario la abre y pulsa un botón. El resultado decide: seguir, preguntarle por el plan B o parar. Queda anotado en `docs/open-questions.md` |
 | N1. Dominio | `:domain` | Todo lo de 3e, con el *fake* y los datos de prueba | Casos de uso sobre el *fake* |
 | N2. Parsers | `:data` | `parseComicNewsPage`, `parseComicNewsRss`, sus DTO y las muestras anonimizadas | Tabla de tests de 4d; revisión de datos personales (abajo) |
 | N3. Fuente remota | `:data` | `ComicNewsRemoteDataSource` y su implementación; URL de la lista y del RSS; `OPAC_BASE_URL` pasa a `internal` para compartirla | URL construidas; 500, 3xx y aviso de lista retirada sobre una cadena de OkHttp simulada |
@@ -3425,9 +3426,26 @@ cambia a la vista ni hace peticiones nuevas.
 | N6. Estado | `:presentation` | `UIState`, `UIEvent`, `Mutation`, mapper y reducer; `NextPageUIState` y `shortTitleOf` pasan a `common/` | Reducer (también repetidos entre páginas) y mapper (cabecera sin total). Los tests de búsqueda y Favoritos solo cambian de import |
 | N7. ViewModels | `:presentation` | `ComicNewsViewModel` y `ComicNewsBadgeViewModel` | Carga, páginas, reintentos y marcar vistas solo con la lista cargada; el fallo de la consulta diaria no se ve |
 | N8. Pantalla | `:presentation` | `ComicNewsScreen`, celda, `NewBadge`, esqueleto, estados, textos y `CoverSize.NEWS` | Regla de columnas. Lista, ficha y Favoritos, iguales que antes |
-| N9. Navegación | `:presentation` | Cuarto destino, barra de cuatro huecos, puntito, icono con su entrada en `THIRD_PARTY_NOTICES.md` y creación del `ComicNewsBadgeViewModel` | `TabNavigationTest` con el destino nuevo |
+| N9. Navegación | `:presentation` | Cuarto destino, barra de cuatro huecos, puntito, icono `auto_awesome` (confirmado por el usuario) con su entrada en `THIRD_PARTY_NOTICES.md` y creación del `ComicNewsBadgeViewModel` | `TabNavigationTest` con el destino nuevo |
 
-Con el plan B, `parseComicNewsRss` y `getAllIds` no se escriben, y N5 usa `newIdsInFirstPage`.
+Con el plan B, que exige otra autorización del usuario (ADR-060, Decision), `parseComicNewsRss` y
+`getAllIds` no se escriben, y N5 usa `newIdsInFirstPage`.
+
+**Detalle de N0.** Cambio temporal, sin commit, que se descarta entero al terminar:
+1. `debug` con un `applicationIdSuffix` propio (`.probe`) y otro nombre visible: se instala **al lado** de
+   la app y no toca sus favoritos ni sus tarjetas. Hoy `debug` y `release` comparten identificador, y una
+   firma distinta obligaría a desinstalar y perderlos;
+2. una sola pantalla con el botón "Probar". Nada se pide al abrir ni al rotar. Al pulsarlo, una petición
+   al RSS y, al terminar, otra a la primera página de la lista, con el `OkHttpClient` del OPAC de la app
+   sin cambios;
+3. en pantalla, por cada petición: código HTTP, tipo de contenido, tamaño, si está la estructura
+   (`rss > channel` o `table#listcontents`) y número de obras; si falla la conexión, el nombre de la
+   excepción. Nunca el contenido;
+4. el developer entrega la ruta del APK y no hace él las peticiones.
+
+**Qué hace el usuario:** instala el APK, lo abre, pulsa "Probar" una vez y envía una captura o copia los
+datos. Lo esperado es 200 en las dos, unas 83 obras en el RSS y 20 en la lista. Después desinstala la app
+de prueba. Conviene probar con la red habitual del móvil; si falla, se puede repetir una vez otro día.
 
 **Muestras para N2.** Los HTML guardados llevan el nombre y el número de usuario de la persona (líneas
 782 y 955 de los dos HTML). Reglas:

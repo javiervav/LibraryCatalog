@@ -1,5 +1,5 @@
 # ADR-044: Tarjeta de socio como tercer destino de primer nivel (amplía ADR-036)
-- Status: Accepted
+- Status: Accepted (tres destinos y posición central del botón sustituidos por ADR-063)
 - Date: 2026-12-11
 - Depends on: ADR-004, ADR-015, ADR-025, ADR-036, ADR-041, ADR-042
 

@@ -1925,11 +1925,12 @@ URL `cegalCoverUrl("9788410287433")`:
 No se prueba la caché de extremo a extremo (haría falta `MockWebServer`, fuera de ADR-012): se ve en
 la prueba del usuario (`ui-models.md`, 7.8.3, comprobación 21).
 
-## 3e. Dominio de Novedades de cómic (`:domain`) — **plan, no vigente** (2026-12-29)
+## 3e. Dominio de Novedades de cómic (`:domain`) — vigente (2026-12-29)
 
 > Deriva de [ADR-060](adr/ADR-060-fuente-de-novedades-de-comic.md),
 > [ADR-061](adr/ADR-061-consulta-diaria-de-novedades-al-abrir.md) y
-> [ADR-062](adr/ADR-062-comics-vistos-en-el-dispositivo.md), los tres **Proposed**. No implementar.
+> [ADR-062](adr/ADR-062-comics-vistos-en-el-dispositivo.md), los tres Accepted. Se implementa
+> desde N1, tras el resultado de N0 (`ui-models.md`, 7.14).
 
 ```kotlin
 // domain.model
@@ -1990,9 +1991,10 @@ Casos de uso, uno por operación, solo reenvían: `ObserveComicNewsStatusUseCase
 - Una lista vacía es `Success` con `books` vacía, no un error.
 - `CatalogError` no cambia: ninguna otra pantalla se ve afectada por el error nuevo.
 
-## 4d. Datos de Novedades de cómic (`:data`, internos) — **plan, no vigente** (2026-12-29)
+## 4d. Datos de Novedades de cómic (`:data`, internos) — vigente (2026-12-29)
 
-> Misma condición que 3e. Con el plan B de ADR-060 cambia solo lo marcado "Plan B".
+> Misma condición que 3e. Lo marcado "Plan B" **no se implementa** salvo que en N0 falle solo el RSS y el
+> usuario lo autorice (ADR-060, Decision).
 
 ### Fuente remota y parsers
 

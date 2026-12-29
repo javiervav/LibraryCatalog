@@ -534,7 +534,8 @@ graph TD
    Approved, 2026-12-28). Solo `:presentation` (paquetes
    `favorites`, `detail` y `common`), sin módulos ni dependencias nuevos.
    Novedades de cómic (rama `feature/comic-news` desde `main`; pasos N0 a N9 de `ui-models.md`, 7.14):
-   **plan, no listo** (ADR-060 a ADR-064 Proposed, 2026-12-29; diseño Approved). Paquete nuevo
+   **N0 listo**; N1 a N9, en orden, tras el resultado de N0 (ADR-060 a ADR-064 Accepted, 2026-12-29;
+   diseño Approved). Paquete nuevo
    `comicnews` en `:presentation`, tercera base de datos en `:data` (`comic_news.db`) y piezas nuevas en
    los paquetes existentes de `:domain` y `:data`. Sin módulos, dependencias ni permisos nuevos; `:app`
    no cambia.

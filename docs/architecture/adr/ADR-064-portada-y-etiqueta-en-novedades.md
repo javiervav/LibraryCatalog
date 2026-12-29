@@ -1,5 +1,5 @@
 # ADR-064: Portada de Novedades: ancho de columna y etiqueta "Nuevo" encima
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-29
 - Depends on: ADR-047, ADR-048, ADR-059, ADR-060
 
@@ -38,7 +38,8 @@ Novedades por encima, no el componente de portada.
 el tope de 160 dp son la propuesta, a confirmar por el designer (Minor).
 
 ## Decision
-
+**Opción A.** Palabras del usuario, transmitidas literalmente por la sesión principal: "Apruebo todo."
+(respuesta a "¿El resto del diseño técnico? (ADR-062 a 064)", 2026-12-29).
 
 ## Consequences
 - Excepción única: solo la etiqueta "Nuevo", solo en Novedades y solo arriba a la izquierda. La marca de

@@ -632,11 +632,11 @@ Pasos M9 (barra) y M13 (navegación), y M14 (imagen ampliada) de
 usuario en dispositivo (2026-12-11). La UI no tiene tests unitarios; las funciones puras de
 `TabNavigation.kt` sí (`TabNavigationTest`).
 
-## 6c. Cuarto destino: Novedades — **plan, no vigente** (2026-12-29)
+## 6c. Cuarto destino: Novedades — vigente desde el paso N9 (2026-12-29)
 
 > [ADR-063](adr/ADR-063-novedades-cuarto-destino.md) y
-> [ADR-061](adr/ADR-061-consulta-diaria-de-novedades-al-abrir.md), **Proposed**. Hasta que se acepten
-> rige la sección 6b. Diseño: [novedades-comic.md](../design/screens/novedades-comic.md), sección 6
+> [ADR-061](adr/ADR-061-consulta-diaria-de-novedades-al-abrir.md), Accepted. Hasta N9, el código
+> sigue la sección 6b; después, donde 6b dice "tres" o "central", rige esta. Diseño: [novedades-comic.md](../design/screens/novedades-comic.md), sección 6
 > (Approved). Paso N9 de `ui-models.md`, 7.14.
 
 ```mermaid
@@ -666,7 +666,10 @@ enum class TopLevelTab(val root: AppNavKey) {
 - `AppNavigation` crea `ComicNewsBadgeViewModel` con `hiltViewModel()` **fuera** de `NavDisplay`. Es lo
   que lanza la consulta diaria, una vez por actividad. `:app` no cambia.
 - `hasUnseen` pasa a `TopLevelScaffold` y de ahí a `AppBottomBar`, que dibuja el punto (`BadgedBox` y
-  `Badge` de Material 3, color `primary`) sobre el icono de Novedades. Las pantallas no lo conocen.
+  `Badge` de Material 3, color `primary`) en la esquina superior derecha del icono de Novedades, nunca
+  entre el icono y la etiqueta. Las pantallas no lo conocen.
+- Icono: `auto_awesome` de Material Icons, como Vector Drawable, con su entrada en
+  `THIRD_PARTY_NOTICES.md`.
 - El destino se lee "Novedades, hay obras nuevas" cuando hay punto.
 
 | Situación | Novedades |

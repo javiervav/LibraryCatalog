@@ -1,5 +1,5 @@
 # ADR-001: Fuente de datos del catálogo
-- Status: Accepted (búsqueda solo por título sustituida por ADR-032)
+- Status: Accepted (búsqueda solo por título sustituida por ADR-032; rutas ampliadas por ADR-060 con `opac-shelves.pl`, lista 681; "solo a petición del usuario" sustituido en parte por ADR-061: consulta diaria del RSS al abrir la app)
 - Date: 2026-12-04
 - Depends on: —
 

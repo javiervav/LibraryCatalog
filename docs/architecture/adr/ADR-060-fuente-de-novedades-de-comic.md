@@ -1,5 +1,5 @@
 # ADR-060: Fuente de las novedades de cómic: lista pública 681 y su RSS
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-29
 - Depends on: ADR-001, ADR-005, ADR-007, ADR-011, ADR-014, ADR-050
 
@@ -76,7 +76,14 @@ Detalles incluidos en la recomendación:
 4. Error propio, `ComicNewsError` (ADR-011): red, fuente y lista no disponible. `CatalogError` no cambia.
 
 ## Decision
+**Opción A**, con los cuatro detalles de la recomendación y la comprobación previa N0.
 
+El usuario preguntó "Para qué hay que consultar la web al abrir la app? No era sólo el RSS?" y, tras
+aclararle que al abrir solo se pide el RSS, respondió: "acepto consultar el RSS al abrir la app y aplica
+la spec" (2026-12-29, transmitido literalmente por la sesión principal).
+
+**Límite del plan B:** esas palabras cubren el RSS, no pedir la página de la lista al abrir la app. Si en
+N0 falla solo el RSS, el plan B no se aplica por su cuenta: se para y se le pregunta al usuario.
 
 ## Consequences
 - Beneficios: datos completos con pocas peticiones; el parseo sigue aislado en `:data`.

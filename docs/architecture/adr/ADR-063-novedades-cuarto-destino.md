@@ -1,5 +1,5 @@
 # ADR-063: Novedades como cuarto destino de la barra inferior
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-29
 - Depends on: ADR-015, ADR-036, ADR-044, ADR-045
 
@@ -33,7 +33,9 @@ las otras. La ficha se apila en ella. La barra dibuja el puntito.
 El puntito llega a la barra como un dato de `AppNavigation`: las pantallas siguen sin conocer la barra.
 
 ## Decision
-
+**Opción A.** Palabras del usuario, transmitidas literalmente por la sesión principal: "Apruebo todo."
+(respuesta a "¿El resto del diseño técnico? (ADR-062 a 064)", 2026-12-29). El icono del destino es
+`auto_awesome` de Material Icons: "Sí." (respuesta a "¿El destello como icono de Novedades?").
 
 ## Consequences
 - ADR-036 no cambia: una pila por pestaña y la barra dentro de cada raíz. La altura y las medidas de

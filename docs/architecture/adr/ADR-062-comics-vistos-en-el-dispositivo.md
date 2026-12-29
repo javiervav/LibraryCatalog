@@ -1,5 +1,5 @@
 # ADR-062: Qué cómics ha visto el usuario: base de datos propia y marca "Nuevo" por sesión
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-29
 - Depends on: ADR-003, ADR-010, ADR-025, ADR-034, ADR-041, ADR-060, ADR-061
 
@@ -50,7 +50,9 @@ Límites aceptados: si Android cierra la app en segundo plano, volver a ella es 
 etiqueta desaparece (coherente con ADR-025). Si la app sigue viva varios días, la etiqueta dura lo mismo.
 
 ## Decision
-
+**Opción A**, con las seis reglas de la recomendación. Palabras del usuario, transmitidas literalmente por
+la sesión principal: "Apruebo todo." (respuesta a "¿El resto del diseño técnico? (ADR-062 a 064)",
+2026-12-29).
 
 ## Consequences
 - Beneficios: las reglas viven en funciones y en un repositorio probados en la JVM; perder el fichero

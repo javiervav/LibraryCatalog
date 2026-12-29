@@ -1,5 +1,5 @@
 # ADR-061: Consulta automática de novedades al abrir la app, una vez al día
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-29
 - Depends on: ADR-001, ADR-007, ADR-025, ADR-060
 
@@ -52,7 +52,12 @@ Reglas que acompañan a la opción A:
 5. Un interruptor en `:data` apaga la consulta con una línea si la Rede lo pide o hay señales de bloqueo.
 
 ## Decision
+**Opción A en los dos puntos**, con las cinco reglas de la recomendación. Al abrir la app se pide **solo
+el RSS**, nunca la lista ni otra página.
 
+Palabras del usuario, transmitidas literalmente por la sesión principal: "acepto consultar el RSS al abrir
+la app y aplica la spec" (2026-12-29). El punto 2 (esperar al día siguiente si el servidor responde con
+error) no lo comentó por separado; se acepta como parte del ADR recomendado.
 
 ## Consequences
 - **Sustituye en parte a ADR-001** ("solo a petición del usuario") y **a ADR-007, punto 5**, con esta

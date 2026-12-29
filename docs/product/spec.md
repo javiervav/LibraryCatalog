@@ -16,12 +16,17 @@ Incluido:
 - Detalle: portada, título, autor, año, editorial, ISBN, resumen y disponibilidad en la
   Biblioteca González Garcés. Para cada ejemplar de esa biblioteca: estado (disponible,
   prestado hasta una fecha u otro motivo), signatura y sala.
-- Portadas (ADR-046 a ADR-055 y ADR-059):
-  - Se muestra la portada de cada obra en la lista de resultados, en el detalle y en
-    Favoritos. En el detalle se puede tocar para verla ampliada. Con ISBN válido se pide a
+- Novedades de cómic (ADR-060 a ADR-064): cómics de adultos incorporados por la Biblioteca
+  González Garcés, del más reciente al más antiguo, en cuadrícula con portada, título y autor,
+  y acceso a la ficha. Las obras no vistas se marcan como nuevas y un punto en la barra avisa.
+  La app guarda en el dispositivo qué cómics se han visto.
+- Portadas (ADR-046 a ADR-055, ADR-059 y ADR-064):
+  - Se muestra la portada de cada obra en la lista de resultados, en el detalle, en
+    Favoritos y en Novedades. En el detalle se puede tocar para verla ampliada. Con ISBN válido se pide a
     static.cegal.es y, si no la tiene, a AbeBooks. Sin ISBN válido se pide al propio
     catálogo de la Rede, cuando este ofrece portada. La imagen se muestra entera, sin
-    recortarla ni taparla.
+    recortarla ni taparla, salvo la etiqueta «Nuevo» en la esquina superior izquierda en
+    Novedades.
   - Si ninguna fuente tiene la portada o la petición falla, se muestra una imagen de relleno
     propia de la app, sin mensaje de error. Algunos ISBN mal catalogados pueden mostrar la
     portada de otro libro: se acepta como limitación conocida.
@@ -38,8 +43,8 @@ Incluido:
   - Se añade o quita un libro desde su ficha, también cuando la ficha no se puede cargar y
     el libro ya es favorito. Ni la lista de resultados ni la de Favoritos tienen icono de
     favorito.
-  - La pantalla principal alterna entre Búsqueda y Favoritos; el botón central de la barra
-    abre la tarjeta de socio.
+  - La barra de la pantalla principal tiene Búsqueda, Novedades, un botón redondo que abre la
+    tarjeta de socio y Favoritos.
   - Los favoritos se muestran en una lista compacta. Cada uno tiene la portada, el título
     sin la mención de autoría (lo que va antes de " /"), y la signatura y la sala en la
     Biblioteca González Garcés. Si tiene varios ejemplares distintos, solo se muestra la
@@ -58,7 +63,7 @@ Incluido:
     y se mantiene al cerrar la app. Los favoritos nuevos se añaden arriba.
 - Tarjeta de socio: se pueden añadir hasta 5 tarjetas de socio de la biblioteca, cada una
   con un nombre, eligiendo una imagen del dispositivo (normalmente una captura de pantalla de
-  la tarjeta). Se abren desde un botón circular situado en el centro de la barra inferior y
+  la tarjeta). Se abren desde un botón circular situado en la barra inferior y
   se cambia de una a otra deslizando. Se puede cambiar el nombre de una tarjeta y borrarla
   (con confirmación). La imagen y el nombre se guardan solo en el dispositivo y no se envían
   a ningún servidor.
@@ -75,13 +80,17 @@ ISBN).
 - La búsqueda se limita a los fondos de la Biblioteca González Garcés y la
   disponibilidad se muestra para esa biblioteca.
 - Interfaz solo en castellano. El contenido del catálogo se muestra tal como lo
-  devuelve la fuente, salvo el título en Favoritos, que se acorta.
+  devuelve la fuente, salvo el título en Favoritos y en Novedades, que se acorta.
+- Al abrir la app, como mucho una vez al día y nunca en segundo plano, se consulta el RSS de
+  la lista de novedades. Es la única petición que no pide el usuario.
 - App nativa Android (Kotlin, Jetpack Compose). Las decisiones técnicas corresponden
   al architect.
 
 ## Fuentes de datos (a validar por el architect)
 - Búsqueda por palabras clave: opac-search.pl (idx= vacío, q={query}, branch_group_limit=branch:BC).
 - Detalle: opac-detail.pl (biblionumber={id}).
+- Novedades de cómic: opac-shelves.pl (op=view, shelfnumber=681, sortfield=dateadded,
+  direction=desc) y su RSS (rss=1, op=view, shelfnumber=681).
 - Hoy devuelven HTML. Si existen formatos alternativos es una investigación pendiente.
 
 ## Criterios de éxito
@@ -93,6 +102,8 @@ ISBN).
 - Las portadas dependen de un servicio externo sin permiso ni garantías (ruta no documentada,
   condiciones de uso que piden consentimiento para reproducir las imágenes). Puede dejar de
   funcionar sin aviso; la app seguiría funcionando con la imagen de relleno.
+- Novedades depende de que la biblioteca mantenga la lista 681: si la cambia o la retira, la
+  función deja de servir hasta actualizar la app.
 
 ## Preguntas abiertas (resueltas por el architect)
 - Identificador de la Biblioteca González Garcés: `branch:BC`, verificado en la faceta de biblioteca del OPAC (ver docs/architecture/koha-opac.md). Resuelta 2026-12-04.

@@ -1,5 +1,5 @@
 # ADR-048: Política de red de las portadas (`static.cegal.es`)
-- Status: Accepted (punto 4, "nunca para Favoritos", sustituido en parte por ADR-054, punto 5: Favoritos pide las portadas de sus tarjetas compuestas con la misma regla que la lista)
+- Status: Accepted (punto 4, "nunca para Favoritos", sustituido en parte por ADR-054, punto 5: Favoritos pide las portadas de sus tarjetas compuestas con la misma regla que la lista; puntos 4 y 9 ampliados por ADR-064: Novedades pide portadas con esa regla y dibuja encima la etiqueta "Nuevo")
 - Date: 2026-12-17 (Accepted el 2026-12-17)
 - Depends on: ADR-001, ADR-005, ADR-007, ADR-008, ADR-011, ADR-023, ADR-030, ADR-046, ADR-047
 
