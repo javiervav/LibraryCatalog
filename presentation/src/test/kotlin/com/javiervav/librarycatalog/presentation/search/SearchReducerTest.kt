@@ -101,6 +101,13 @@ class SearchReducerTest {
     }
 
     @Test
+    fun `SearchCleared gives Initial from any state`() {
+        allStates.forEach {
+            assertEquals(SearchUIState.Initial, reduce(it, SearchMutation.SearchCleared))
+        }
+    }
+
+    @Test
     fun `NextPageStarted in Results sets nextPage to Loading`() {
         assertEquals(
             results(nextPage = NextPageUIState.Loading),

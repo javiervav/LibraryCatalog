@@ -96,8 +96,8 @@ internal fun SearchScreen(
                         }
                     },
                     onClear = {
-                        // Clears only the field; the shown results stay until the next search.
                         textState.clearText()
+                        onEvent(SearchUIEvent.ClearSearch)
                         focusRequester.requestFocus()
                         keyboardController?.show()
                     },

@@ -27,6 +27,7 @@ class SearchViewModel @Inject constructor(
                 }
             }
             SearchUIEvent.Retry -> (state.value as? SearchUIState.Error)?.let { search(it.query) }
+            SearchUIEvent.ClearSearch -> clearSearch()
         }
     }
 
@@ -40,6 +41,11 @@ class SearchViewModel @Inject constructor(
                 is Outcome.Failure -> mutate(SearchMutation.FirstPageFailed(query, outcome.error))
             }
         }
+    }
+
+    private fun clearSearch() {
+        searchJob?.cancel()
+        mutate(SearchMutation.SearchCleared)
     }
 
     private fun loadNextPage(allowFailed: Boolean = false) {
