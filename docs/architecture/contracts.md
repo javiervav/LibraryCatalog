@@ -1,6 +1,6 @@
 # Contratos de dominio y de datos
 
-Derived from: [ADR-001](adr/ADR-001-fuente-de-datos-catalogo.md), [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-005](adr/ADR-005-cliente-http-y-parseo-html.md), [ADR-007](adr/ADR-007-politica-de-red.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-009](adr/ADR-009-anotaciones-inyeccion-en-domain.md), [ADR-010](adr/ADR-010-data-como-libreria-android.md), [ADR-011](adr/ADR-011-modelo-de-errores.md), [ADR-014](adr/ADR-014-paginacion-de-resultados.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md), [ADR-022](adr/ADR-022-modelos-de-ui-propios.md), [ADR-023](adr/ADR-023-timeouts-por-defecto.md), [ADR-028](adr/ADR-028-paquete-raiz-de-app.md), [ADR-030](adr/ADR-030-busqueda-con-un-unico-resultado.md); [ADR-032](adr/ADR-032-busqueda-por-palabra-clave.md); [ADR-033](adr/ADR-033-datos-de-favoritos-y-peticiones.md), [ADR-034](adr/ADR-034-persistencia-local-room-3.md), [ADR-035](adr/ADR-035-fuente-unica-de-verdad-de-favoritos.md), [ADR-037](adr/ADR-037-orden-manual-de-favoritos.md); secciones 3c y 4c: [ADR-041](adr/ADR-041-almacenamiento-de-tarjetas-de-socio.md) y [ADR-043](adr/ADR-043-preparar-y-mostrar-la-imagen.md); sección 3d (vigente desde el diseño Approved del 2026-12-17): [ADR-046](adr/ADR-046-portadas-en-lista-y-ficha.md), [ADR-047](adr/ADR-047-libreria-de-imagenes-para-portadas.md), [ADR-048](adr/ADR-048-politica-de-red-de-las-portadas.md), [ADR-049](adr/ADR-049-artefacto-coil-en-app.md) y [ADR-050](adr/ADR-050-isbn-de-la-obra-para-la-portada.md) (los cinco Accepted; ADR-050 sustituye el origen del ISBN de ADR-048, punto 7); secciones 3d (clave, `Mapper` e interceptores) y 3d.1: [ADR-051](adr/ADR-051-portada-local-de-la-rede-por-biblionumber.md) (Accepted, 2026-12-17; sustituye en parte a ADR-046 y ADR-048), [ADR-052](adr/ADR-052-abebooks-como-respaldo-de-cegal.md) (Accepted, 2026-12-21; sección 3d.2); sección 3d.3: [ADR-053](adr/ADR-053-limpiar-gif-de-cegal-antes-de-decodificar.md) (Accepted, 2026-12-22); secciones 3b.1 y 4b.1: [ADR-054](adr/ADR-054-portadas-en-favoritos-clave-guardada.md) (Accepted, 2026-12-22); secciones 3f y 4e: [ADR-066](adr/ADR-066-obras-de-un-autor.md) (Accepted, 2026-12-29)
+Derived from: [ADR-001](adr/ADR-001-fuente-de-datos-catalogo.md), [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-005](adr/ADR-005-cliente-http-y-parseo-html.md), [ADR-007](adr/ADR-007-politica-de-red.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-009](adr/ADR-009-anotaciones-inyeccion-en-domain.md), [ADR-010](adr/ADR-010-data-como-libreria-android.md), [ADR-011](adr/ADR-011-modelo-de-errores.md), [ADR-014](adr/ADR-014-paginacion-de-resultados.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md), [ADR-022](adr/ADR-022-modelos-de-ui-propios.md), [ADR-023](adr/ADR-023-timeouts-por-defecto.md), [ADR-028](adr/ADR-028-paquete-raiz-de-app.md), [ADR-030](adr/ADR-030-busqueda-con-un-unico-resultado.md); [ADR-032](adr/ADR-032-busqueda-por-palabra-clave.md); [ADR-033](adr/ADR-033-datos-de-favoritos-y-peticiones.md), [ADR-034](adr/ADR-034-persistencia-local-room-3.md), [ADR-035](adr/ADR-035-fuente-unica-de-verdad-de-favoritos.md), [ADR-037](adr/ADR-037-orden-manual-de-favoritos.md); secciones 3c y 4c: [ADR-041](adr/ADR-041-almacenamiento-de-tarjetas-de-socio.md) y [ADR-043](adr/ADR-043-preparar-y-mostrar-la-imagen.md); sección 3d (vigente desde el diseño Approved del 2026-12-17): [ADR-046](adr/ADR-046-portadas-en-lista-y-ficha.md), [ADR-047](adr/ADR-047-libreria-de-imagenes-para-portadas.md), [ADR-048](adr/ADR-048-politica-de-red-de-las-portadas.md), [ADR-049](adr/ADR-049-artefacto-coil-en-app.md) y [ADR-050](adr/ADR-050-isbn-de-la-obra-para-la-portada.md) (los cinco Accepted; ADR-050 sustituye el origen del ISBN de ADR-048, punto 7); secciones 3d (clave, `Mapper` e interceptores) y 3d.1: [ADR-051](adr/ADR-051-portada-local-de-la-rede-por-biblionumber.md) (Accepted, 2026-12-17; sustituye en parte a ADR-046 y ADR-048), [ADR-052](adr/ADR-052-abebooks-como-respaldo-de-cegal.md) (Accepted, 2026-12-21; sección 3d.2); sección 3d.3: [ADR-053](adr/ADR-053-limpiar-gif-de-cegal-antes-de-decodificar.md) (Accepted, 2026-12-22); secciones 3b.1 y 4b.1: [ADR-054](adr/ADR-054-portadas-en-favoritos-clave-guardada.md) (Accepted, 2026-12-22); secciones 3f y 4e: [ADR-066](adr/ADR-066-obras-de-un-autor.md) y [ADR-068](adr/ADR-068-lista-de-autor-con-la-obra-de-origen.md) (Accepted, 2026-12-29)
 
 > **Estado: Vigente.** Aprobado por el usuario el 2026-12-06; `BookId` cambiado a
 > `data class` con aprobación del usuario el 2026-12-07; nombres de modelos y
@@ -2125,9 +2125,10 @@ internal fun consumesDailyCheck(error: Exception): Boolean
 
 ## 3f. Dominio de las obras de un autor (`:domain`) — vigente (2026-12-29)
 
-> Deriva de [ADR-066](adr/ADR-066-obras-de-un-autor.md) (Accepted). Diseño
-> [mas-de-este-autor.md](../design/screens/mas-de-este-autor.md) Approved. Pasos W1 y W2 de `ui-models.md`,
-> 7.16. ADR-067 (navegación) no cambia estos contratos.
+> Deriva de [ADR-066](adr/ADR-066-obras-de-un-autor.md) y
+> [ADR-068](adr/ADR-068-lista-de-autor-con-la-obra-de-origen.md) (Accepted). Diseño
+> [mas-de-este-autor.md](../design/screens/mas-de-este-autor.md) Approved. Pasos W1, W2 y W7 de `ui-models.md`,
+> 7.16. El código tiene el parámetro `excluded` hasta W7, que lo quita (4e.1).
 
 ```kotlin
 /** Authority number of an author in the catalog. Opaque outside :data. */
@@ -2142,28 +2143,22 @@ val linkedAuthors: List<AuthorModel>
 
 // CatalogRepository gains one operation.
 /**
- * Books of [authorId] at González Garcés, without [excluded]. page is 0-based. Main-safe.
- * In the returned page, totalCount is the announced total minus one (never below 0), or null. It is
- * only an estimate: the announced total can be higher than the rows the OPAC returns.
+ * All the books of [authorId] at González Garcés. page is 0-based. Main-safe. totalCount is the announced
+ * total, or null: only an estimate, it can be higher than the rows the OPAC returns.
  * Never fails with CatalogError.NotFound.
  */
-suspend fun getBooksByAuthor(
-    authorId: AuthorId,
-    excluded: BookId,
-    page: Int,
-): Outcome<SearchPageModel, CatalogError>
+suspend fun getBooksByAuthor(authorId: AuthorId, page: Int): Outcome<SearchPageModel, CatalogError>
 
 class GetBooksByAuthorUseCase @Inject constructor(private val repository: CatalogRepository) {
-    suspend operator fun invoke(authorId: AuthorId, excluded: BookId, page: Int): Outcome<SearchPageModel, CatalogError>
+    suspend operator fun invoke(authorId: AuthorId, page: Int): Outcome<SearchPageModel, CatalogError>
 }
 ```
 
-- Una página puede venir vacía con `hasMore = true` si solo contenía la obra de origen. No es el final.
 - `FakeCatalogRepository` y `aBookDetailModel` (`linkedAuthors = emptyList()` por defecto) se amplían.
 
 ## 4e. Datos de las obras de un autor (`:data`, internos) — vigente (2026-12-29)
 
-> Deriva de ADR-066 (Accepted), como 3f.
+> Deriva de ADR-066 y ADR-068 (Accepted), como 3f.
 
 ```kotlin
 internal data class AuthorDto(val authorityId: String, val name: String)
@@ -2172,11 +2167,8 @@ internal data class AuthorDto(val authorityId: String, val name: String)
 val linkedAuthors: List<AuthorDto>
 
 // CatalogRemoteDataSource gains:
-/**
- * Same request, parser and errors as [search], with q=an:{authorityId}. If the OPAC redirects to the detail
- * of [excludedBiblionumber] (single result), returns an empty page with totalCount = 1 and does not request it.
- */
-suspend fun searchByAuthor(authorityId: String, offset: Int, excludedBiblionumber: String): SearchPageDto
+/** Same request, parser, single-result handling (ADR-030) and errors as [search], with q=an:{authorityId}. */
+suspend fun searchByAuthor(authorityId: String, offset: Int): SearchPageDto
 ```
 
 - **Autores (`parseBookDetail`):** de cada `h5.author > a:not(.authlink)` cuyo `href` tenga `q=an:` seguido
@@ -2184,16 +2176,26 @@ suspend fun searchByAuthor(authorityId: String, offset: Int, excludedBiblionumbe
   el código de la comunidad. El nombre es el texto del enlace sin `span.relatorcode`, tomado de una copia
   para no alterar `authors`. Se omiten los nombres vacíos y los números repetidos (queda el primero). Los
   enlaces de materias están fuera de `h5.author` y no cuentan.
-- **Petición:** `searchUrl("an:{id}", offset)`, sin cambios en esa función. `search` y `searchByAuthor`
-  comparten el código de la petición y de la redirección; `search` se comporta igual que hoy.
-- **Repositorio:** `offset = page * 20`; quita de `books` la obra excluida y resta uno al total.
+- **Petición:** `searchUrl("an:{id}", offset)`, sin cambios en esa función. `searchByAuthor` equivale a
+  `search("an:{id}", offset)`, también con la redirección; `search` se comporta igual que hoy.
+- **Repositorio:** `offset = page * 20`; devuelve la página sin filtrar y sin tocar el total.
 
 | Pieza | Tests |
 |-------|-------|
 | `parseBookDetail` | `detail-1803751.html`: (167108, "Rushdie, Salman (1947- )") y (34580, "Calvo, Javier (1973- )"), sin "[tradutor]" ni materias. `detail-9788415628071.html`: (109788, "Loeb, Jeph") y (168761, "Sale, Tim (1956-)"). Con HTML inventado: enlace `au:`, autor sin enlace, número repetido, `an%3A` y comillas |
 | `parseSearchResults` | Página de `an:109788`: 13 filas, total 16, sin siguiente |
-| Fuente remota | URL con `q=an:109788` y el límite; redirección a la obra excluida (una sola llamada, página vacía); redirección a otra obra (dos llamadas, un resultado); 500 y otra redirección dan `SourceException` |
-| Repositorio | Quita la obra excluida; total 16 da 15, 1 da 0 y nulo da nulo; excluida ausente; `offset` de la página 1 |
+| Fuente remota | URL con `q=an:109788` y el límite; redirección a una ficha (dos llamadas, un resultado); 500 y otra redirección dan `SourceException` |
+| Repositorio | Devuelve todas las obras y el total tal cual (16, nulo); `offset` de la página 1 |
+
+### 4e.1 Qué cambia en W7 respecto al código de W2 — vigente (2026-12-29)
+
+> [ADR-068](adr/ADR-068-lista-de-autor-con-la-obra-de-origen.md) (Accepted). 3f y 4e ya describen el resultado.
+
+- Se quitan `excluded` y `excludedBiblionumber` de las tres firmas, el caso especial de la redirección, el
+  filtro y la resta del repositorio.
+- Tests que cambian. Fuente remota: con redirección, siempre dos llamadas y un resultado; se quita el caso de
+  la página vacía con una llamada. Repositorio: devuelve todas las obras y el total tal cual (16, nulo), y
+  `offset` de la página 1; se quitan los casos de exclusión.
 
 ## 5. Casos límite
 

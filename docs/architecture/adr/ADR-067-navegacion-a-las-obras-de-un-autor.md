@@ -1,5 +1,5 @@
 # ADR-067: Navegación encadenada entre fichas y listas de autor
-- Status: Accepted
+- Status: Accepted (campo `sourceBookId` de `AuthorBooks` retirado por ADR-068)
 - Date: 2026-12-29
 - Depends on: ADR-015, ADR-025, ADR-036, ADR-066
 

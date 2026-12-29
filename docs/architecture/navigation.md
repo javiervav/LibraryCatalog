@@ -1,6 +1,6 @@
 # Navegación
 
-Derived from: [ADR-002](adr/ADR-002-versiones-base-toolchain.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md), [ADR-022](adr/ADR-022-modelos-de-ui-propios.md), [ADR-025](adr/ADR-025-estado-tras-cierre-del-proceso.md); sección 6 además de [ADR-033](adr/ADR-033-datos-de-favoritos-y-peticiones.md), [ADR-035](adr/ADR-035-fuente-unica-de-verdad-de-favoritos.md) y [ADR-036](adr/ADR-036-navegacion-con-pestanas.md); sección 6b de [ADR-042](adr/ADR-042-selector-de-imagen.md), [ADR-044](adr/ADR-044-tercer-destino-tarjeta-de-socio.md) y [ADR-045](adr/ADR-045-barra-inferior-propia.md); nota de la sección 7 del 2026-12-23 de [ADR-055](adr/ADR-055-portada-ampliada-en-la-ficha.md) (Accepted el 2026-12-23, sin cambios de navegación); nota de la sección 7 del 2026-12-24 de [ADR-056](adr/ADR-056-modo-mover-para-reordenar-favoritos.md) (Accepted el 2026-12-24, vigente desde O2: barra oculta y atrás durante el modo Mover); sección 6d de [ADR-066](adr/ADR-066-obras-de-un-autor.md) y [ADR-067](adr/ADR-067-navegacion-a-las-obras-de-un-autor.md) (Accepted el 2026-12-29)
+Derived from: [ADR-002](adr/ADR-002-versiones-base-toolchain.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md), [ADR-022](adr/ADR-022-modelos-de-ui-propios.md), [ADR-025](adr/ADR-025-estado-tras-cierre-del-proceso.md); sección 6 además de [ADR-033](adr/ADR-033-datos-de-favoritos-y-peticiones.md), [ADR-035](adr/ADR-035-fuente-unica-de-verdad-de-favoritos.md) y [ADR-036](adr/ADR-036-navegacion-con-pestanas.md); sección 6b de [ADR-042](adr/ADR-042-selector-de-imagen.md), [ADR-044](adr/ADR-044-tercer-destino-tarjeta-de-socio.md) y [ADR-045](adr/ADR-045-barra-inferior-propia.md); nota de la sección 7 del 2026-12-23 de [ADR-055](adr/ADR-055-portada-ampliada-en-la-ficha.md) (Accepted el 2026-12-23, sin cambios de navegación); nota de la sección 7 del 2026-12-24 de [ADR-056](adr/ADR-056-modo-mover-para-reordenar-favoritos.md) (Accepted el 2026-12-24, vigente desde O2: barra oculta y atrás durante el modo Mover); sección 6d de [ADR-066](adr/ADR-066-obras-de-un-autor.md), [ADR-067](adr/ADR-067-navegacion-a-las-obras-de-un-autor.md) y [ADR-068](adr/ADR-068-lista-de-autor-con-la-obra-de-origen.md) (Accepted el 2026-12-29)
 
 > **Estado: Vigente.** Aprobado por el usuario el 2026-12-07. La **sección 6b** (tercer
 > destino "Tarjeta de socio" y barra propia, ADR-044 y ADR-045, Accepted el 2026-12-11)
@@ -682,13 +682,15 @@ enum class TopLevelTab(val root: AppNavKey) {
 
 ## 6d. Obras de un autor — vigente (2026-12-29)
 
-> [ADR-067](adr/ADR-067-navegacion-a-las-obras-de-un-autor.md), Accepted (opción B). Diseño
-> [mas-de-este-autor.md](../design/screens/mas-de-este-autor.md), Approved. Paso W6 de `ui-models.md`, 7.16.
+> [ADR-067](adr/ADR-067-navegacion-a-las-obras-de-un-autor.md), Accepted (opción B), y
+> [ADR-068](adr/ADR-068-lista-de-autor-con-la-obra-de-origen.md), Accepted (opción A). Diseño
+> [mas-de-este-autor.md](../design/screens/mas-de-este-autor.md), Approved. Pasos W6 y W7 de `ui-models.md`,
+> 7.16. El código tiene el campo `sourceBookId` hasta W7, que lo quita.
 
 ```mermaid
 graph LR
     Root["Búsqueda, Novedades o Favoritos"] --> Detail["Detail(bookId)"]
-    Detail -- "onAuthorClick(id, nombre)" --> Books["AuthorBooks(authorId, authorName, sourceBookId)<br/>sin barra"]
+    Detail -- "onAuthorClick(id, nombre)" --> Books["AuthorBooks(authorId, authorName)<br/>sin barra"]
     Books -- "onBookClick(bookId)" --> Detail2["Detail(otro bookId)"]
     Detail2 -- "onAuthorClick" --> Books2["AuthorBooks(...)"]
 ```
@@ -698,17 +700,9 @@ graph LR
 @Serializable
 data class Detail(val bookId: String, val visitId: String = "") : AppNavKey
 
-/**
- * Books of an author. [authorName] is ready to show; [sourceBookId] is the book left out of the list.
- * [visitId] makes each opening a separate entry (ADR-067).
- */
+/** Author's books. [authorName] is ready to show. [visitId] makes each opening a separate entry (ADR-067). */
 @Serializable
-data class AuthorBooks(
-    val authorId: String,
-    val authorName: String,
-    val sourceBookId: String,
-    val visitId: String,
-) : AppNavKey
+data class AuthorBooks(val authorId: String, val authorName: String, val visitId: String) : AppNavKey
 
 // TabNavigation.kt, pure. False when the top entry is already of the same kind (double tap).
 internal fun canOpenDetail(top: NavKey?): Boolean = top !is Detail
@@ -719,10 +713,11 @@ internal fun canOpenAuthorBooks(top: NavKey?): Boolean = top !is AuthorBooks
   que crean estas claves. Siempre se pasa. El valor por defecto de `Detail` solo sirve para leer una pila
   guardada por una versión anterior de la app (precaución, no comprobado). No se crea dentro de la entrada
   ni con `remember`: cambiaría al recomponer.
-- Se apila en la pila activa, como la ficha: `openAuthorBooks(authorId, authorName, sourceBookId)` junto a
-  `openDetail`. La entrada de `Detail` aporta `sourceBookId = key.bookId`; la pantalla de la ficha no lo conoce.
-- La entrada crea `AuthorBooksViewModel` con inyección asistida, convierte los identificadores a `AuthorId` y
-  `BookId`, y pasa `authorName` a la pantalla.
+- Se apila en la pila activa, como la ficha: `openAuthorBooks(authorId, authorName)` junto a
+  `openDetail`. La entrada de `Detail` no aporta su `bookId`.
+- La entrada crea `AuthorBooksViewModel` con inyección asistida, convierte el identificador a `AuthorId` y
+  pasa `authorName` a la pantalla.
+- La lista contiene la obra de origen: tocarla abre una ficha nueva, cargada de cero, como cualquier otra.
 - Atrás quita una entrada (`backAction` no cambia). Transiciones por defecto, como el resto.
 - **La misma ficha o lista, dos veces en la pila:** son entradas independientes, con su ViewModel y su
   posición. El `contentKey` por defecto es el texto de la clave, que incluye `visitId`; no se define uno
@@ -836,6 +831,8 @@ arriba. Cuatro veces atrás llevan a la primera ficha 1, que sigue a mitad y no 
 - 2026-12-29: ADR-067 Accepted con la opción B; la sección 6d pasa a vigente. Palabras del usuario,
   transmitidas literalmente por la sesión principal: "Quiero que se cargue de cero". `Detail` gana
   `visitId` y cada apertura es una entrada nueva; atrás conserva el estado de las anteriores.
+- 2026-12-29: ADR-068 Accepted con la opción A ("acepto ADR-068 y las recomendadas"): `AuthorBooks` pierde
+  `sourceBookId` desde W7. El resto de 6d no cambia.
 
 ## Fuentes
 
