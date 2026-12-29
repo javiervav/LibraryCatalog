@@ -80,13 +80,13 @@ en debate y no deben implementarse.
 | [ADR-063](adr/ADR-063-novedades-cuarto-destino.md) | Novedades como cuarto destino de la barra inferior (sustituye en parte a ADR-044 y ADR-045) | Accepted (opción A; "Apruebo todo."; icono `auto_awesome`) | 2026-12-29 | ADR-015, ADR-036, ADR-044, ADR-045 |
 | [ADR-064](adr/ADR-064-portada-y-etiqueta-en-novedades.md) | Portada de Novedades: ancho de columna y etiqueta "Nuevo" encima (amplía ADR-048, puntos 4 y 9) | Accepted (opción A; "Apruebo todo."; proporción 3:4 y quién coloca la etiqueta, sustituidos por ADR-065) | 2026-12-29 | ADR-047, ADR-048, ADR-059, ADR-060 |
 | [ADR-065](adr/ADR-065-portadas-2-3-ajustadas-a-la-imagen.md) | Portadas en cajas 2:3 con el marco ajustado a la imagen (sustituye en parte a ADR-059 y ADR-064) | Accepted (opción A; "acepto ADR-065"; código en `feature/cover-border-fit`, probado por el usuario) | 2026-12-29 | ADR-048, ADR-055, ADR-059, ADR-064 |
-| [ADR-066](adr/ADR-066-obras-de-un-autor.md) | De dónde salen las obras de un autor (`q=an:{id}`; ampliaría ADR-030) | Proposed | 2026-12-29 | ADR-001, ADR-007, ADR-011, ADR-014, ADR-030, ADR-032 |
-| [ADR-067](adr/ADR-067-navegacion-a-las-obras-de-un-autor.md) | Navegación encadenada entre fichas y listas de autor | Proposed | 2026-12-29 | ADR-015, ADR-025, ADR-036, ADR-066 |
+| [ADR-066](adr/ADR-066-obras-de-un-autor.md) | De dónde salen las obras de un autor (`q=an:{id}`; amplía ADR-030, punto 3) | Accepted (opción A; "acepto ADR-066") | 2026-12-29 | ADR-001, ADR-007, ADR-011, ADR-014, ADR-030, ADR-032 |
+| [ADR-067](adr/ADR-067-navegacion-a-las-obras-de-un-autor.md) | Navegación encadenada entre fichas y listas de autor | Accepted (opción B, cada apertura se carga de cero; "Quiero que se cargue de cero") | 2026-12-29 | ADR-015, ADR-025, ADR-036, ADR-066 |
 
 ## Documentos
 
-**Más de este autor (2026-12-29): plan, no listo para el developer** (ADR-066 y ADR-067 Proposed; diseño
-Approved). Secciones nuevas: `contracts.md` 3f y 4e, `ui-models.md` 5i y 7.16, `navigation.md` 6d, y las partes
+**Más de este autor (2026-12-29): vigente, W1 a W6 listos para el developer, en orden** (ADR-066 y ADR-067
+Accepted; diseño Approved). Secciones nuevas: `contracts.md` 3f y 4e, `ui-models.md` 5i y 7.16, `navigation.md` 6d, y las partes
 de autores de `conventions.md`, `modules.md` y `koha-opac.md` (sección 5, hechos).
 
 **Portadas 2:3 (2026-12-29): vigente** (ADR-065 Accepted). `ui-models.md`, 5f.6, y las filas de portadas de

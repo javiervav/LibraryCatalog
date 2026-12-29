@@ -1,6 +1,6 @@
 # Contratos de dominio y de datos
 
-Derived from: [ADR-001](adr/ADR-001-fuente-de-datos-catalogo.md), [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-005](adr/ADR-005-cliente-http-y-parseo-html.md), [ADR-007](adr/ADR-007-politica-de-red.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-009](adr/ADR-009-anotaciones-inyeccion-en-domain.md), [ADR-010](adr/ADR-010-data-como-libreria-android.md), [ADR-011](adr/ADR-011-modelo-de-errores.md), [ADR-014](adr/ADR-014-paginacion-de-resultados.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md), [ADR-022](adr/ADR-022-modelos-de-ui-propios.md), [ADR-023](adr/ADR-023-timeouts-por-defecto.md), [ADR-028](adr/ADR-028-paquete-raiz-de-app.md), [ADR-030](adr/ADR-030-busqueda-con-un-unico-resultado.md); [ADR-032](adr/ADR-032-busqueda-por-palabra-clave.md); [ADR-033](adr/ADR-033-datos-de-favoritos-y-peticiones.md), [ADR-034](adr/ADR-034-persistencia-local-room-3.md), [ADR-035](adr/ADR-035-fuente-unica-de-verdad-de-favoritos.md), [ADR-037](adr/ADR-037-orden-manual-de-favoritos.md); secciones 3c y 4c: [ADR-041](adr/ADR-041-almacenamiento-de-tarjetas-de-socio.md) y [ADR-043](adr/ADR-043-preparar-y-mostrar-la-imagen.md); sección 3d (vigente desde el diseño Approved del 2026-12-17): [ADR-046](adr/ADR-046-portadas-en-lista-y-ficha.md), [ADR-047](adr/ADR-047-libreria-de-imagenes-para-portadas.md), [ADR-048](adr/ADR-048-politica-de-red-de-las-portadas.md), [ADR-049](adr/ADR-049-artefacto-coil-en-app.md) y [ADR-050](adr/ADR-050-isbn-de-la-obra-para-la-portada.md) (los cinco Accepted; ADR-050 sustituye el origen del ISBN de ADR-048, punto 7); secciones 3d (clave, `Mapper` e interceptores) y 3d.1: [ADR-051](adr/ADR-051-portada-local-de-la-rede-por-biblionumber.md) (Accepted, 2026-12-17; sustituye en parte a ADR-046 y ADR-048), [ADR-052](adr/ADR-052-abebooks-como-respaldo-de-cegal.md) (Accepted, 2026-12-21; sección 3d.2); sección 3d.3: [ADR-053](adr/ADR-053-limpiar-gif-de-cegal-antes-de-decodificar.md) (Accepted, 2026-12-22); secciones 3b.1 y 4b.1: [ADR-054](adr/ADR-054-portadas-en-favoritos-clave-guardada.md) (Accepted, 2026-12-22); secciones 3f y 4e (plan): [ADR-066](adr/ADR-066-obras-de-un-autor.md) (Proposed)
+Derived from: [ADR-001](adr/ADR-001-fuente-de-datos-catalogo.md), [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-005](adr/ADR-005-cliente-http-y-parseo-html.md), [ADR-007](adr/ADR-007-politica-de-red.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-009](adr/ADR-009-anotaciones-inyeccion-en-domain.md), [ADR-010](adr/ADR-010-data-como-libreria-android.md), [ADR-011](adr/ADR-011-modelo-de-errores.md), [ADR-014](adr/ADR-014-paginacion-de-resultados.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md), [ADR-022](adr/ADR-022-modelos-de-ui-propios.md), [ADR-023](adr/ADR-023-timeouts-por-defecto.md), [ADR-028](adr/ADR-028-paquete-raiz-de-app.md), [ADR-030](adr/ADR-030-busqueda-con-un-unico-resultado.md); [ADR-032](adr/ADR-032-busqueda-por-palabra-clave.md); [ADR-033](adr/ADR-033-datos-de-favoritos-y-peticiones.md), [ADR-034](adr/ADR-034-persistencia-local-room-3.md), [ADR-035](adr/ADR-035-fuente-unica-de-verdad-de-favoritos.md), [ADR-037](adr/ADR-037-orden-manual-de-favoritos.md); secciones 3c y 4c: [ADR-041](adr/ADR-041-almacenamiento-de-tarjetas-de-socio.md) y [ADR-043](adr/ADR-043-preparar-y-mostrar-la-imagen.md); sección 3d (vigente desde el diseño Approved del 2026-12-17): [ADR-046](adr/ADR-046-portadas-en-lista-y-ficha.md), [ADR-047](adr/ADR-047-libreria-de-imagenes-para-portadas.md), [ADR-048](adr/ADR-048-politica-de-red-de-las-portadas.md), [ADR-049](adr/ADR-049-artefacto-coil-en-app.md) y [ADR-050](adr/ADR-050-isbn-de-la-obra-para-la-portada.md) (los cinco Accepted; ADR-050 sustituye el origen del ISBN de ADR-048, punto 7); secciones 3d (clave, `Mapper` e interceptores) y 3d.1: [ADR-051](adr/ADR-051-portada-local-de-la-rede-por-biblionumber.md) (Accepted, 2026-12-17; sustituye en parte a ADR-046 y ADR-048), [ADR-052](adr/ADR-052-abebooks-como-respaldo-de-cegal.md) (Accepted, 2026-12-21; sección 3d.2); sección 3d.3: [ADR-053](adr/ADR-053-limpiar-gif-de-cegal-antes-de-decodificar.md) (Accepted, 2026-12-22); secciones 3b.1 y 4b.1: [ADR-054](adr/ADR-054-portadas-en-favoritos-clave-guardada.md) (Accepted, 2026-12-22); secciones 3f y 4e: [ADR-066](adr/ADR-066-obras-de-un-autor.md) (Accepted, 2026-12-29)
 
 > **Estado: Vigente.** Aprobado por el usuario el 2026-12-06; `BookId` cambiado a
 > `data class` con aprobación del usuario el 2026-12-07; nombres de modelos y
@@ -2123,11 +2123,11 @@ internal fun consumesDailyCheck(error: Exception): Boolean
 | Repositorio, con fuentes *fake* y reloj fijo | Primera consulta sin nuevas; segunda con dos nuevas; segunda del mismo día sin petición; día siguiente; RSS vacío que no crea línea base; cada tipo de error y el día guardado; página sin línea base; `markAllSeen` conserva `isNew`; un repositorio nuevo sobre la misma fuente local (arranque nuevo) ya no lo da |
 | `consumesDailyCheck` | Cada excepción de la lista, un tiempo agotado y `SourceException` |
 
-## 3f. Dominio de las obras de un autor (`:domain`) — plan, no vigente (2026-12-29)
+## 3f. Dominio de las obras de un autor (`:domain`) — vigente (2026-12-29)
 
-> Deriva de [ADR-066](adr/ADR-066-obras-de-un-autor.md) (Proposed). Diseño
-> [mas-de-este-autor.md](../design/screens/mas-de-este-autor.md) Approved. No implementar hasta que el ADR
-> esté Accepted. Pasos W1 y W2 de `ui-models.md`, 7.16.
+> Deriva de [ADR-066](adr/ADR-066-obras-de-un-autor.md) (Accepted). Diseño
+> [mas-de-este-autor.md](../design/screens/mas-de-este-autor.md) Approved. Pasos W1 y W2 de `ui-models.md`,
+> 7.16. ADR-067 (navegación) no cambia estos contratos.
 
 ```kotlin
 /** Authority number of an author in the catalog. Opaque outside :data. */
@@ -2161,9 +2161,9 @@ class GetBooksByAuthorUseCase @Inject constructor(private val repository: Catalo
 - Una página puede venir vacía con `hasMore = true` si solo contenía la obra de origen. No es el final.
 - `FakeCatalogRepository` y `aBookDetailModel` (`linkedAuthors = emptyList()` por defecto) se amplían.
 
-## 4e. Datos de las obras de un autor (`:data`, internos) — plan, no vigente (2026-12-29)
+## 4e. Datos de las obras de un autor (`:data`, internos) — vigente (2026-12-29)
 
-> Misma condición que 3f.
+> Deriva de ADR-066 (Accepted), como 3f.
 
 ```kotlin
 internal data class AuthorDto(val authorityId: String, val name: String)

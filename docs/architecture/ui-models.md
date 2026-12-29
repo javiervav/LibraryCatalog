@@ -1,6 +1,6 @@
 # Modelos de UI: UIState, UIEvent, Mutation y UIModel por pantalla
 
-Derived from: [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-007](adr/ADR-007-politica-de-red.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-011](adr/ADR-011-modelo-de-errores.md), [ADR-012](adr/ADR-012-librerias-de-tests-unitarios.md), [ADR-014](adr/ADR-014-paginacion-de-resultados.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md), [ADR-021](adr/ADR-021-implementacion-por-pasos.md), [ADR-022](adr/ADR-022-modelos-de-ui-propios.md), [ADR-023](adr/ADR-023-timeouts-por-defecto.md), [ADR-024](adr/ADR-024-texto-de-busqueda-en-la-ui.md), [ADR-025](adr/ADR-025-estado-tras-cierre-del-proceso.md), [ADR-026](adr/ADR-026-revision-por-bloques.md), [ADR-030](adr/ADR-030-busqueda-con-un-unico-resultado.md) (solo sección 7), [ADR-032](adr/ADR-032-busqueda-por-palabra-clave.md) (solo sección 7.1, pasos 10 y 11); [ADR-033](adr/ADR-033-datos-de-favoritos-y-peticiones.md), [ADR-034](adr/ADR-034-persistencia-local-room-3.md) y [ADR-035](adr/ADR-035-fuente-unica-de-verdad-de-favoritos.md) (secciones 3, 5b, 5c y 7.3); [ADR-036](adr/ADR-036-navegacion-con-pestanas.md) (solo 7.3, paso F11); [ADR-037](adr/ADR-037-orden-manual-de-favoritos.md), [ADR-038](adr/ADR-038-arrastre-para-reordenar.md) y [ADR-039](adr/ADR-039-orden-provisional-en-la-pantalla.md) (solo las partes de reordenar de 5c.2 y 5c.6, la sección 5c.8 y la 7.4); [ADR-040](adr/ADR-040-comprobacion-solo-en-favoritos-de-un-bloque.md) (tarjeta de un bloque y de varios bloques en 5c.1 y 5c.4 a 5c.8, y la sección 7.5); [ADR-041](adr/ADR-041-almacenamiento-de-tarjetas-de-socio.md) a [ADR-045](adr/ADR-045-barra-inferior-propia.md) (secciones 5d, 5e y 7.7); [ADR-046](adr/ADR-046-portadas-en-lista-y-ficha.md), [ADR-047](adr/ADR-047-libreria-de-imagenes-para-portadas.md) y [ADR-048](adr/ADR-048-politica-de-red-de-las-portadas.md) y [ADR-049](adr/ADR-049-artefacto-coil-en-app.md), Accepted (secciones 5f y 7.8, vigentes desde el diseño Approved del 2026-12-17, [portadas.md](../design/screens/portadas.md)); [ADR-050](adr/ADR-050-isbn-de-la-obra-para-la-portada.md), Accepted (solo 7.8.1, paso C9); [ADR-051](adr/ADR-051-portada-local-de-la-rede-por-biblionumber.md), Accepted el 2026-12-17 (5f.5 y pasos C10 a C13 de 7.8.1; diseño Approved mantenido para las imágenes de la Rede, decisión del usuario del 2026-12-17), [ADR-052](adr/ADR-052-abebooks-como-respaldo-de-cegal.md), Accepted el 2026-12-21 (paso C14 de 7.8.2, solo `:data`); [ADR-053](adr/ADR-053-limpiar-gif-de-cegal-antes-de-decodificar.md), Accepted el 2026-12-22 (paso C15 de 7.8.3, solo `:data`); [ADR-054](adr/ADR-054-portadas-en-favoritos-clave-guardada.md), **Accepted** el 2026-12-22 con la opción A, puntos 3 y 5 incluidos (5c.10 y 7.9, pasos P1 a P3 **LISTOS**); [ADR-055](adr/ADR-055-portada-ampliada-en-la-ficha.md), **Accepted** el 2026-12-23 con las dos recomendaciones (5g y 7.10; Z1 **LISTO**, Z2 tras Z1 aprobado); [ADR-056](adr/ADR-056-modo-mover-para-reordenar-favoritos.md), **Accepted** el 2026-12-24 (5c.11 y 7.11 vigentes, O1 listo; 5c.8 sustituida, rige hasta O2); [ADR-057](adr/ADR-057-titulo-corto-en-favoritos.md), **Accepted** el 2026-12-28 (5c.12 y 7.12, paso T1 **LISTO**); [ADR-058](adr/ADR-058-quitar-favoritos-solo-desde-la-ficha.md) y [ADR-059](adr/ADR-059-tamano-de-portada-en-favoritos.md), **Accepted** el 2026-12-28 (5c.13 y 7.13, pasos T5 y T6 **LISTOS**); [ADR-060](adr/ADR-060-fuente-de-novedades-de-comic.md) a [ADR-064](adr/ADR-064-portada-y-etiqueta-en-novedades.md), **Accepted** el 2026-12-29 (5h y 7.14); [ADR-065](adr/ADR-065-portadas-2-3-ajustadas-a-la-imagen.md), **Accepted** el 2026-12-29 (5f.6)
+Derived from: [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-007](adr/ADR-007-politica-de-red.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-011](adr/ADR-011-modelo-de-errores.md), [ADR-012](adr/ADR-012-librerias-de-tests-unitarios.md), [ADR-014](adr/ADR-014-paginacion-de-resultados.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md), [ADR-021](adr/ADR-021-implementacion-por-pasos.md), [ADR-022](adr/ADR-022-modelos-de-ui-propios.md), [ADR-023](adr/ADR-023-timeouts-por-defecto.md), [ADR-024](adr/ADR-024-texto-de-busqueda-en-la-ui.md), [ADR-025](adr/ADR-025-estado-tras-cierre-del-proceso.md), [ADR-026](adr/ADR-026-revision-por-bloques.md), [ADR-030](adr/ADR-030-busqueda-con-un-unico-resultado.md) (solo sección 7), [ADR-032](adr/ADR-032-busqueda-por-palabra-clave.md) (solo sección 7.1, pasos 10 y 11); [ADR-033](adr/ADR-033-datos-de-favoritos-y-peticiones.md), [ADR-034](adr/ADR-034-persistencia-local-room-3.md) y [ADR-035](adr/ADR-035-fuente-unica-de-verdad-de-favoritos.md) (secciones 3, 5b, 5c y 7.3); [ADR-036](adr/ADR-036-navegacion-con-pestanas.md) (solo 7.3, paso F11); [ADR-037](adr/ADR-037-orden-manual-de-favoritos.md), [ADR-038](adr/ADR-038-arrastre-para-reordenar.md) y [ADR-039](adr/ADR-039-orden-provisional-en-la-pantalla.md) (solo las partes de reordenar de 5c.2 y 5c.6, la sección 5c.8 y la 7.4); [ADR-040](adr/ADR-040-comprobacion-solo-en-favoritos-de-un-bloque.md) (tarjeta de un bloque y de varios bloques en 5c.1 y 5c.4 a 5c.8, y la sección 7.5); [ADR-041](adr/ADR-041-almacenamiento-de-tarjetas-de-socio.md) a [ADR-045](adr/ADR-045-barra-inferior-propia.md) (secciones 5d, 5e y 7.7); [ADR-046](adr/ADR-046-portadas-en-lista-y-ficha.md), [ADR-047](adr/ADR-047-libreria-de-imagenes-para-portadas.md) y [ADR-048](adr/ADR-048-politica-de-red-de-las-portadas.md) y [ADR-049](adr/ADR-049-artefacto-coil-en-app.md), Accepted (secciones 5f y 7.8, vigentes desde el diseño Approved del 2026-12-17, [portadas.md](../design/screens/portadas.md)); [ADR-050](adr/ADR-050-isbn-de-la-obra-para-la-portada.md), Accepted (solo 7.8.1, paso C9); [ADR-051](adr/ADR-051-portada-local-de-la-rede-por-biblionumber.md), Accepted el 2026-12-17 (5f.5 y pasos C10 a C13 de 7.8.1; diseño Approved mantenido para las imágenes de la Rede, decisión del usuario del 2026-12-17), [ADR-052](adr/ADR-052-abebooks-como-respaldo-de-cegal.md), Accepted el 2026-12-21 (paso C14 de 7.8.2, solo `:data`); [ADR-053](adr/ADR-053-limpiar-gif-de-cegal-antes-de-decodificar.md), Accepted el 2026-12-22 (paso C15 de 7.8.3, solo `:data`); [ADR-054](adr/ADR-054-portadas-en-favoritos-clave-guardada.md), **Accepted** el 2026-12-22 con la opción A, puntos 3 y 5 incluidos (5c.10 y 7.9, pasos P1 a P3 **LISTOS**); [ADR-055](adr/ADR-055-portada-ampliada-en-la-ficha.md), **Accepted** el 2026-12-23 con las dos recomendaciones (5g y 7.10; Z1 **LISTO**, Z2 tras Z1 aprobado); [ADR-056](adr/ADR-056-modo-mover-para-reordenar-favoritos.md), **Accepted** el 2026-12-24 (5c.11 y 7.11 vigentes, O1 listo; 5c.8 sustituida, rige hasta O2); [ADR-057](adr/ADR-057-titulo-corto-en-favoritos.md), **Accepted** el 2026-12-28 (5c.12 y 7.12, paso T1 **LISTO**); [ADR-058](adr/ADR-058-quitar-favoritos-solo-desde-la-ficha.md) y [ADR-059](adr/ADR-059-tamano-de-portada-en-favoritos.md), **Accepted** el 2026-12-28 (5c.13 y 7.13, pasos T5 y T6 **LISTOS**); [ADR-060](adr/ADR-060-fuente-de-novedades-de-comic.md) a [ADR-064](adr/ADR-064-portada-y-etiqueta-en-novedades.md), **Accepted** el 2026-12-29 (5h y 7.14); [ADR-065](adr/ADR-065-portadas-2-3-ajustadas-a-la-imagen.md), **Accepted** el 2026-12-29 (5f.6); [ADR-066](adr/ADR-066-obras-de-un-autor.md) y [ADR-067](adr/ADR-067-navegacion-a-las-obras-de-un-autor.md), **Accepted** el 2026-12-29 (5i y 7.16, pasos W1 a W6 **LISTOS**)
 
 > **Estado: Vigente.** Aprobado por el usuario el 2026-12-07. Las decisiones están en la
 > sección 8 (Registro del debate).
@@ -62,9 +62,9 @@ Derived from: [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-004](adr/ADR-004-g
 > **Borrar (X) vuelve al estado inicial (4.1 a 4.6 y 7.15, paso S1): Vigente (2026-12-29).**
 > Petición del usuario, sin ADR nuevo. S1 **LISTO para el developer** (rama `feature/search-clear`).
 >
-> **Más de este autor (sección 5i y bloque 7.16): plan, no vigente (2026-12-29).** Diseño Approved;
+> **Más de este autor (sección 5i y bloque 7.16): Vigente (2026-12-29).** Diseño Approved;
 > [ADR-066](adr/ADR-066-obras-de-un-autor.md) y [ADR-067](adr/ADR-067-navegacion-a-las-obras-de-un-autor.md)
-> **Proposed**. W1 a W6 no están listos.
+> Accepted. W1 a W6 **LISTOS**, en orden (rama `feature/more-by-author`).
 
 El Kotlin de este documento es especificación, no código de producción. Los nombres de
 paquete son relativos a `com.javiervav.librarycatalog.presentation`. Los modelos de
@@ -2413,12 +2413,12 @@ la consulta.
 - El esqueleto tiene las mismas columnas y medidas que la cuadrícula.
 - Textos: diseño, secciones 7 y 8. "{n} nuevos" y "{n} cómics" son `plurals`.
 
-## 5i. Obras de un autor (paquete `authorbooks`) y filas de la ficha — plan, no vigente (2026-12-29)
+## 5i. Obras de un autor (paquete `authorbooks`) y filas de la ficha — vigente (2026-12-29)
 
 > Diseño [mas-de-este-autor.md](../design/screens/mas-de-este-autor.md) **Approved**. Deriva de
 > [ADR-066](adr/ADR-066-obras-de-un-autor.md) y
-> [ADR-067](adr/ADR-067-navegacion-a-las-obras-de-un-autor.md), los dos **Proposed**: no implementar hasta que
-> se acepten. Contratos: `contracts.md`, 3f.
+> [ADR-067](adr/ADR-067-navegacion-a-las-obras-de-un-autor.md), los dos **Accepted** el 2026-12-29.
+> Contratos: `contracts.md`, 3f.
 
 ### 5i.1 Filas de la ficha (paquete `detail`)
 
@@ -2495,7 +2495,10 @@ sealed interface AuthorBooksMutation {
 - Las mutaciones de página siguiente fuera de `Books` no cambian el estado.
 - `AuthorBooksViewModel` recibe `AuthorId` y `BookId` (obra de origen) con inyección asistida y
   `GetBooksByAuthorUseCase`. Pide la página 0 en `init`: se crea al tocar la fila. Un solo `Job` y las mismas
-  guardas que la búsqueda (ADR-014). Salir de la pantalla cancela la petición.
+  guardas que la búsqueda (ADR-014). Volver atrás desde la lista cancela la petición.
+- Cada apertura de una lista o de una ficha crea un ViewModel nuevo, que pide sus datos de cero (ADR-067).
+  Lo consigue `visitId` en la clave (`navigation.md`, 6d): ni `AuthorBooksViewModel` ni `DetailViewModel` lo
+  reciben, y `DetailViewModel` no cambia.
 
 ### 5i.5 Notas para la pantalla
 - Pasan de `search` a `common`, sin cambiar lo que se ve en la búsqueda (ADR-022): `BookSummaryUIModel` y su
@@ -3682,9 +3685,9 @@ posición de la lista se descarta al salir la rama `Results` de la composición 
 libro" y teclado abierto; rotar y cambiar de pestaña: sigue igual; buscar otra vez: la lista empieza
 arriba. Tocar la X mientras carga: no aparecen resultados después.
 
-### 7.16 Más de este autor (bloque `feature/more-by-author`, pasos W1 a W6) — **plan, NO LISTO** (2026-12-29)
+### 7.16 Más de este autor (bloque `feature/more-by-author`, pasos W1 a W6) — **LISTO** (2026-12-29)
 
-Diseño Approved; faltan ADR-066 y ADR-067 (Proposed). Modelos: 5i; contratos: `contracts.md`, 3f y 4e;
+Diseño Approved; ADR-066 y ADR-067 Accepted. W1 a W6 se hacen en orden. Modelos: 5i; contratos: `contracts.md`, 3f y 4e;
 navegación: `navigation.md`, 6d. Sin dependencias, versiones ni permisos nuevos; `:app` no cambia. Cada
 paso compila por sí solo y hasta W6 nada cambia a la vista.
 
@@ -3695,9 +3698,10 @@ paso compila por sí solo y hasta W6 nada cambia a la vista.
 | W3. Piezas comunes | `:presentation` | Traslado a `common` de 5i.5 y `showAuthor` | La búsqueda se ve y se lee igual; sus tests solo cambian de import |
 | W4. Estado y ViewModel | `:presentation` | Los ficheros de 5i.2 a 5i.4 | Reducer: vacía, vacía con más páginas, repetidas, número anunciado, corregido al final, conservado tras un fallo y nulo. ViewModel: una sola petición al crearse, páginas, guardas y reintentos |
 | W5. Pantalla de la lista | `:presentation` | `AuthorBooksScreen` con todos los estados y textos | Estados 1 a 7 del diseño |
-| W6. Ficha y navegación | `:presentation` | `authorLinks`, `authorDisplayName`, sección y callback; clave `AuthorBooks` y su entrada; icono `chevron_right` con su entrada en `THIRD_PARTY_NOTICES.md` | `authorDisplayName`: "Loeb, Jeph (1958- )", "Sale, Tim (1956-)", sin fechas, sin coma, dos comas, solo un paréntesis. Mapper: orden y lista vacía |
+| W6. Ficha y navegación | `:presentation` | `authorLinks`, `authorDisplayName`, sección y callback; clave `AuthorBooks` y su entrada; `visitId` en `Detail` y `AuthorBooks`, `canOpenDetail` y `canOpenAuthorBooks` (`navigation.md`, 6d); icono `chevron_right` con su entrada en `THIRD_PARTY_NOTICES.md` | `authorDisplayName`: "Loeb, Jeph (1958- )", "Sale, Tim (1956-)", sin fechas, sin coma, dos comas, solo un paréntesis. Mapper: orden y lista vacía. Navegación: `canOpenDetail` y `canOpenAuthorBooks` con cada tipo de clave arriba y sin ninguna; dos claves con los mismos datos y distinto `visitId` tienen distinto `toString()` |
 
-**Muestra para W2:** `obras-an-109788.html`, que el usuario guardó sin sesión. Antes del commit, el developer
+**Muestra para W2:** `obras-an-109788.html`, que el usuario guardó sin sesión en su carpeta Descargas; se
+copia a `data/src/test/resources/`. Antes del commit, el developer
 busca datos personales con las reglas de 7.14 y anota el resultado en su informe.
 
 **Comprobaciones manuales** (el usuario, en su móvil, tras W6):
@@ -3706,12 +3710,14 @@ busca datos personales con las reglas de 7.14 y anota el resultado en su informe
 |---|-------------|---------------|
 | 1 | Ficha de una obra de Jeph Loeb, hasta el final | "Más de sus autores" es lo último, con una fila por autor |
 | 2 | Tocar "Más de Jeph Loeb" | Sus obras sin la de origen, y un número igual a las tarjetas que hay |
-| 3 | Ficha → lista → otra ficha → lista → la primera ficha; después, atrás hasta el principio | Cada atrás deshace un paso, sin cierres ni pantallas en blanco (ADR-067) |
+| 3 | Ficha (bajar hasta el final) → lista → otra ficha → lista → la primera ficha; después, atrás hasta el principio | La primera ficha se carga otra vez y aparece arriba. Cada atrás deshace un paso, sin volver a cargar; al final, la primera ficha sigue abajo, como se dejó (ADR-067) |
 | 4 | Bajar por la lista, abrir una ficha y volver; rotar | Misma posición, sin volver a cargar |
 | 5 | Un autor con más de 20 obras | El número puede cambiar una vez, al llegar al final |
 | 6 | Un autor sin más obras | "No hay otras obras de…" |
 | 7 | Modo avión y tocar una fila | "Sin conexión" y "Reintentar" |
 | 8 | Entrar desde Novedades y desde Favoritos | Atrás termina en la pestaña de partida |
+| 9 | Tocar dos veces muy rápido una tarjeta o una fila de autor | Se abre una sola pantalla: un atrás basta para volver |
+| 10 | Con el camino de la comprobación 3 abierto, hacer que Android cierre la app en segundo plano y volver | Se ve la misma pantalla, que se carga otra vez; atrás recorre el mismo camino |
 
 ## 8. Registro del debate
 

@@ -540,7 +540,7 @@ graph TD
    los paquetes existentes de `:domain` y `:data`. Sin módulos, dependencias ni permisos nuevos; `:app`
    no cambia.
    Más de este autor (rama `feature/more-by-author` desde `main`; pasos W1 a W6 de `ui-models.md`, 7.16):
-   **plan, no listo** (ADR-066 y ADR-067 Proposed, 2026-12-29; diseño Approved). Paquete nuevo
+   **listos**, en orden (ADR-066 y ADR-067 Accepted, 2026-12-29; diseño Approved). Paquete nuevo
    `authorbooks` en `:presentation`; varias piezas de `search` pasan a `common`. Sin módulos, dependencias ni
    permisos nuevos; `:app` no cambia.
 2. **Revisión automática de cada paso:** el reviewer revisa los commits del paso. Solo

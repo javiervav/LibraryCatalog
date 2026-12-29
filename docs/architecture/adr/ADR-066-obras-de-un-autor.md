@@ -1,5 +1,5 @@
 # ADR-066: De dónde salen las obras de un autor
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-29
 - Depends on: ADR-001, ADR-007, ADR-011, ADR-014, ADR-030, ADR-032
 
@@ -45,8 +45,9 @@ URL de búsqueda (`idx=` vacío, `q=an:{id}`) y el mismo parser.
 - Cons: mezcla autores con el mismo nombre y depende de cómo esté escrito.
 - Impact: resultados distintos de los de la web.
 
-## Recomendación del architect
-**Opción A**, con estos puntos:
+## Decision
+**Opción A**, la recomendada por el architect. Pregunta: "¿Aceptas ADR-066?". Respuesta del usuario,
+transmitida literalmente por la sesión principal (2026-12-29): **"acepto ADR-066"**. Puntos:
 1. **Autor sin número:** no tiene fila. No se recurre a la opción C.
 2. **Obra de origen:** se quita en `:data`, en todas las páginas.
 3. **Autor sin más obras:** cuando hay un único resultado, Koha redirige a su ficha (ADR-030). Si es la
@@ -60,9 +61,6 @@ URL de búsqueda (`idx=` vacío, `q=an:{id}`) y el mismo parser.
 Incertidumbre: con una obra de origen sin ejemplares en la biblioteca, el número provisional se queda una
 unidad corto; se corrige al llegar al final.
 
-## Decision
-Pendiente del usuario.
-
 ## Consequences
 - Ninguna petición nueva al abrir la ficha: los números de autor ya vienen en esa página. Una petición al
   tocar una fila y una por cada página siguiente.
@@ -70,7 +68,7 @@ Pendiente del usuario.
   petición responde a una acción del usuario.
 - La lista puede contener alguna obra sobre el autor, como en la web.
 - Sin dependencias ni versiones nuevas.
-- Al aceptar: `contracts.md` 3f y 4e, y las filas de `conventions.md`, pasan a vigentes.
+- `contracts.md` 3f y 4e, y las filas de `conventions.md`, son vigentes desde el 2026-12-29.
 
 ## Sources
 | Fuente | Dato | Fecha |

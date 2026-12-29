@@ -1,6 +1,6 @@
 # Navegación
 
-Derived from: [ADR-002](adr/ADR-002-versiones-base-toolchain.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md), [ADR-022](adr/ADR-022-modelos-de-ui-propios.md), [ADR-025](adr/ADR-025-estado-tras-cierre-del-proceso.md); sección 6 además de [ADR-033](adr/ADR-033-datos-de-favoritos-y-peticiones.md), [ADR-035](adr/ADR-035-fuente-unica-de-verdad-de-favoritos.md) y [ADR-036](adr/ADR-036-navegacion-con-pestanas.md); sección 6b de [ADR-042](adr/ADR-042-selector-de-imagen.md), [ADR-044](adr/ADR-044-tercer-destino-tarjeta-de-socio.md) y [ADR-045](adr/ADR-045-barra-inferior-propia.md); nota de la sección 7 del 2026-12-23 de [ADR-055](adr/ADR-055-portada-ampliada-en-la-ficha.md) (Accepted el 2026-12-23, sin cambios de navegación); nota de la sección 7 del 2026-12-24 de [ADR-056](adr/ADR-056-modo-mover-para-reordenar-favoritos.md) (Accepted el 2026-12-24, vigente desde O2: barra oculta y atrás durante el modo Mover)
+Derived from: [ADR-002](adr/ADR-002-versiones-base-toolchain.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md), [ADR-022](adr/ADR-022-modelos-de-ui-propios.md), [ADR-025](adr/ADR-025-estado-tras-cierre-del-proceso.md); sección 6 además de [ADR-033](adr/ADR-033-datos-de-favoritos-y-peticiones.md), [ADR-035](adr/ADR-035-fuente-unica-de-verdad-de-favoritos.md) y [ADR-036](adr/ADR-036-navegacion-con-pestanas.md); sección 6b de [ADR-042](adr/ADR-042-selector-de-imagen.md), [ADR-044](adr/ADR-044-tercer-destino-tarjeta-de-socio.md) y [ADR-045](adr/ADR-045-barra-inferior-propia.md); nota de la sección 7 del 2026-12-23 de [ADR-055](adr/ADR-055-portada-ampliada-en-la-ficha.md) (Accepted el 2026-12-23, sin cambios de navegación); nota de la sección 7 del 2026-12-24 de [ADR-056](adr/ADR-056-modo-mover-para-reordenar-favoritos.md) (Accepted el 2026-12-24, vigente desde O2: barra oculta y atrás durante el modo Mover); sección 6d de [ADR-066](adr/ADR-066-obras-de-un-autor.md) y [ADR-067](adr/ADR-067-navegacion-a-las-obras-de-un-autor.md) (Accepted el 2026-12-29)
 
 > **Estado: Vigente.** Aprobado por el usuario el 2026-12-07. La **sección 6b** (tercer
 > destino "Tarjeta de socio" y barra propia, ADR-044 y ADR-045, Accepted el 2026-12-11)
@@ -387,7 +387,8 @@ internal fun TopLevelScaffold(
   tiene lista (por ejemplo, Búsqueda en estado inicial o Favoritos vacío), no hace nada.
 - Supuesto: con dos pilas no puede haber dos `Detail` con la misma clave visibles a la
   vez, porque la barra no está en la ficha y no se puede cambiar de pestaña con una
-  ficha abierta. Por eso no hay colisión de `contentKey` en la lista combinada.
+  ficha abierta. Por eso no hay colisión de `contentKey` en la lista combinada. Desde W6, además,
+  cada clave `Detail` es única por su `visitId` (6d, ADR-067).
 
 ### 6.4 Comportamiento
 
@@ -679,9 +680,9 @@ enum class TopLevelTab(val root: AppNavKey) {
 | Cambiar de pestaña, abrir una ficha y volver, rotar | Se conserva todo; no se vuelve a pedir la lista |
 | Android cierra la app en segundo plano y se vuelve | Se restaura la pestaña y se pide la lista otra vez. "Nuevo" desaparece en lo ya visto (ADR-062) |
 
-## 6d. Obras de un autor — plan, no vigente (2026-12-29)
+## 6d. Obras de un autor — vigente (2026-12-29)
 
-> [ADR-067](adr/ADR-067-navegacion-a-las-obras-de-un-autor.md), Proposed. Diseño
+> [ADR-067](adr/ADR-067-navegacion-a-las-obras-de-un-autor.md), Accepted (opción B). Diseño
 > [mas-de-este-autor.md](../design/screens/mas-de-este-autor.md), Approved. Paso W6 de `ui-models.md`, 7.16.
 
 ```mermaid
@@ -693,29 +694,50 @@ graph LR
 ```
 
 ```kotlin
-/** Books of an author. [authorName] is ready to show; [sourceBookId] is the book left out of the list. */
+/** Book detail. [visitId] makes each opening a separate entry (ADR-067). */
+@Serializable
+data class Detail(val bookId: String, val visitId: String = "") : AppNavKey
+
+/**
+ * Books of an author. [authorName] is ready to show; [sourceBookId] is the book left out of the list.
+ * [visitId] makes each opening a separate entry (ADR-067).
+ */
 @Serializable
 data class AuthorBooks(
     val authorId: String,
     val authorName: String,
     val sourceBookId: String,
+    val visitId: String,
 ) : AppNavKey
+
+// TabNavigation.kt, pure. False when the top entry is already of the same kind (double tap).
+internal fun canOpenDetail(top: NavKey?): Boolean = top !is Detail
+internal fun canOpenAuthorBooks(top: NavKey?): Boolean = top !is AuthorBooks
 ```
 
+- **`visitId`:** `UUID.randomUUID().toString()`, creado en `openDetail` y `openAuthorBooks`, los únicos sitios
+  que crean estas claves. Siempre se pasa. El valor por defecto de `Detail` solo sirve para leer una pila
+  guardada por una versión anterior de la app (precaución, no comprobado). No se crea dentro de la entrada
+  ni con `remember`: cambiaría al recomponer.
 - Se apila en la pila activa, como la ficha: `openAuthorBooks(authorId, authorName, sourceBookId)` junto a
   `openDetail`. La entrada de `Detail` aporta `sourceBookId = key.bookId`; la pantalla de la ficha no lo conoce.
 - La entrada crea `AuthorBooksViewModel` con inyección asistida, convierte los identificadores a `AuthorId` y
   `BookId`, y pasa `authorName` a la pantalla.
 - Atrás quita una entrada (`backAction` no cambia). Transiciones por defecto, como el resto.
-- **Claves repetidas:** la misma ficha o lista puede estar dos veces en una pila. Comparten ViewModel y
-  posición, sin repetir la petición. Dos entradas seguidas nunca son iguales, porque fichas y listas se
-  alternan. Sustituye al supuesto de 6.3 de que no hay dos `Detail` con la misma clave.
+- **La misma ficha o lista, dos veces en la pila:** son entradas independientes, con su ViewModel y su
+  posición. El `contentKey` por defecto es el texto de la clave, que incluye `visitId`; no se define uno
+  propio. El supuesto de 6.3 (no hay dos claves `Detail` iguales) se cumple ahora por `visitId`.
 
-| Situación | Lista de obras |
-|-----------|----------------|
-| Abrir una ficha y volver, rotar | Se conserva todo; no se vuelve a pedir |
+| Situación | Fichas y listas de obras |
+|-----------|--------------------------|
+| Abrir una ficha o una lista, esté o no ya en el camino | Se carga de cero y aparece arriba |
+| Atrás | Se quita la de arriba con su estado. La anterior sigue como se dejó; no se vuelve a pedir |
+| Rotar | Se conserva todo; no se vuelve a pedir |
 | Atrás con la petición en curso | Se cancela |
-| Android cierra la app en segundo plano y se vuelve | Se restaura el camino y la pantalla visible se vuelve a pedir (ADR-025) |
+| Android cierra la app en segundo plano y se vuelve | Se restaura el camino con los mismos `visitId`; cada pantalla se vuelve a pedir al mostrarse (ADR-025) |
+
+Ejemplo: ficha 1 (a mitad), lista, ficha 2, lista, ficha 1. La última ficha 1 se pide otra vez y aparece
+arriba. Cuatro veces atrás llevan a la primera ficha 1, que sigue a mitad y no se pide.
 
 ## 7. Registro
 
@@ -811,6 +833,9 @@ data class AuthorBooks(
   de la estrella" y, tras verlo, "Me convence, actualiza el diseño y haz commit". Pasa de `primary`
   (`BadgedBox` y `Badge`) a un círculo propio de 10 dp en `colorScheme.error`, desplazado del icono. Es
   un cambio de diseño: ADR-063 no fija color ni medidas y no cambia.
+- 2026-12-29: ADR-067 Accepted con la opción B; la sección 6d pasa a vigente. Palabras del usuario,
+  transmitidas literalmente por la sesión principal: "Quiero que se cargue de cero". `Detail` gana
+  `visitId` y cada apertura es una entrada nueva; atrás conserva el estado de las anteriores.
 
 ## Fuentes
 
