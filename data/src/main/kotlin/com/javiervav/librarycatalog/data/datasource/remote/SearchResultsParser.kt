@@ -8,7 +8,7 @@ import org.jsoup.Jsoup
 import org.jsoup.nodes.Document
 import org.jsoup.nodes.Element
 
-private val BIBLIONUMBER_REGEX = Regex("""[?&]biblionumber=([^&#\s]+)""")
+internal val BIBLIONUMBER_REGEX = Regex("""[?&]biblionumber=([^&#\s]+)""")
 private val TOTAL_REGEX = Regex("""\d+(?:[.,]\d{3})*""")
 private val KEV_SEPARATOR_REGEX = Regex("&(?:amp;)?")
 

@@ -1,5 +1,6 @@
 package com.javiervav.librarycatalog.presentation.favorites
 
+import com.javiervav.librarycatalog.presentation.common.shortTitleOf
 import kotlin.test.assertIs
 
 /** Single-block card with no copies by default (ui-models.md, 5c.1). */

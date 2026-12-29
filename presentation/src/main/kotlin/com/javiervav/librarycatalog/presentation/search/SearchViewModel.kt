@@ -3,11 +3,12 @@ package com.javiervav.librarycatalog.presentation.search
 import androidx.lifecycle.viewModelScope
 import com.javiervav.librarycatalog.domain.common.Outcome
 import com.javiervav.librarycatalog.domain.usecase.SearchBooksUseCase
+import com.javiervav.librarycatalog.presentation.common.NextPageUIState
 import com.javiervav.librarycatalog.presentation.mvi.MviViewModel
 import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 @HiltViewModel
 class SearchViewModel @Inject constructor(

@@ -44,6 +44,16 @@ internal object CoverDefaults {
     /** 50 % of 48 dp (mockup). */
     val FavoritePlaceholderIcon: Dp = 24.dp
 
+    /** Comic news box: fills its grid column in 3:4 up to this width (ADR-064). */
+    val NewsMaxWidth: Dp = 160.dp
+    const val NEWS_ASPECT_RATIO: Float = 3f / 4f
+
+    /** "Nuevo" label to the top and start edges of the comic news box. */
+    val NewsBadgeInset: Dp = 4.dp
+
+    /** About 45 % of the 104 dp box of a 360 dp wide screen. */
+    val NewsPlaceholderIcon: Dp = 48.dp
+
     const val FADE_MILLIS: Int = 150
 
     /** TO CONFIRM: stack the detail header if the window width is below this. */

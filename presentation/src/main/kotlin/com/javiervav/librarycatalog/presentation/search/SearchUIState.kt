@@ -1,6 +1,7 @@
 package com.javiervav.librarycatalog.presentation.search
 
 import com.javiervav.librarycatalog.presentation.common.ErrorUIModel
+import com.javiervav.librarycatalog.presentation.common.NextPageUIState
 
 data class BookSummaryUIModel(
     val id: String,
@@ -45,14 +46,4 @@ sealed interface SearchUIState {
         val query: String,
         val error: ErrorUIModel,
     ) : SearchUIState
-}
-
-sealed interface NextPageUIState {
-    data object Idle : NextPageUIState
-
-    /** Design state 6. */
-    data object Loading : NextPageUIState
-
-    /** Design state 7. Same message for any error, so the error type is not kept. */
-    data object Failed : NextPageUIState
 }

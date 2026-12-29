@@ -1,6 +1,6 @@
 # Modelos de UI: UIState, UIEvent, Mutation y UIModel por pantalla
 
-Derived from: [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-007](adr/ADR-007-politica-de-red.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-011](adr/ADR-011-modelo-de-errores.md), [ADR-012](adr/ADR-012-librerias-de-tests-unitarios.md), [ADR-014](adr/ADR-014-paginacion-de-resultados.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md), [ADR-021](adr/ADR-021-implementacion-por-pasos.md), [ADR-022](adr/ADR-022-modelos-de-ui-propios.md), [ADR-023](adr/ADR-023-timeouts-por-defecto.md), [ADR-024](adr/ADR-024-texto-de-busqueda-en-la-ui.md), [ADR-025](adr/ADR-025-estado-tras-cierre-del-proceso.md), [ADR-026](adr/ADR-026-revision-por-bloques.md), [ADR-030](adr/ADR-030-busqueda-con-un-unico-resultado.md) (solo sección 7), [ADR-032](adr/ADR-032-busqueda-por-palabra-clave.md) (solo sección 7.1, pasos 10 y 11); [ADR-033](adr/ADR-033-datos-de-favoritos-y-peticiones.md), [ADR-034](adr/ADR-034-persistencia-local-room-3.md) y [ADR-035](adr/ADR-035-fuente-unica-de-verdad-de-favoritos.md) (secciones 3, 5b, 5c y 7.3); [ADR-036](adr/ADR-036-navegacion-con-pestanas.md) (solo 7.3, paso F11); [ADR-037](adr/ADR-037-orden-manual-de-favoritos.md), [ADR-038](adr/ADR-038-arrastre-para-reordenar.md) y [ADR-039](adr/ADR-039-orden-provisional-en-la-pantalla.md) (solo las partes de reordenar de 5c.2 y 5c.6, la sección 5c.8 y la 7.4); [ADR-040](adr/ADR-040-comprobacion-solo-en-favoritos-de-un-bloque.md) (tarjeta de un bloque y de varios bloques en 5c.1 y 5c.4 a 5c.8, y la sección 7.5); [ADR-041](adr/ADR-041-almacenamiento-de-tarjetas-de-socio.md) a [ADR-045](adr/ADR-045-barra-inferior-propia.md) (secciones 5d, 5e y 7.7); [ADR-046](adr/ADR-046-portadas-en-lista-y-ficha.md), [ADR-047](adr/ADR-047-libreria-de-imagenes-para-portadas.md) y [ADR-048](adr/ADR-048-politica-de-red-de-las-portadas.md) y [ADR-049](adr/ADR-049-artefacto-coil-en-app.md), Accepted (secciones 5f y 7.8, vigentes desde el diseño Approved del 2026-12-17, [portadas.md](../design/screens/portadas.md)); [ADR-050](adr/ADR-050-isbn-de-la-obra-para-la-portada.md), Accepted (solo 7.8.1, paso C9); [ADR-051](adr/ADR-051-portada-local-de-la-rede-por-biblionumber.md), Accepted el 2026-12-17 (5f.5 y pasos C10 a C13 de 7.8.1; diseño Approved mantenido para las imágenes de la Rede, decisión del usuario del 2026-12-17), [ADR-052](adr/ADR-052-abebooks-como-respaldo-de-cegal.md), Accepted el 2026-12-21 (paso C14 de 7.8.2, solo `:data`); [ADR-053](adr/ADR-053-limpiar-gif-de-cegal-antes-de-decodificar.md), Accepted el 2026-12-22 (paso C15 de 7.8.3, solo `:data`); [ADR-054](adr/ADR-054-portadas-en-favoritos-clave-guardada.md), **Accepted** el 2026-12-22 con la opción A, puntos 3 y 5 incluidos (5c.10 y 7.9, pasos P1 a P3 **LISTOS**); [ADR-055](adr/ADR-055-portada-ampliada-en-la-ficha.md), **Accepted** el 2026-12-23 con las dos recomendaciones (5g y 7.10; Z1 **LISTO**, Z2 tras Z1 aprobado); [ADR-056](adr/ADR-056-modo-mover-para-reordenar-favoritos.md), **Accepted** el 2026-12-24 (5c.11 y 7.11 vigentes, O1 listo; 5c.8 sustituida, rige hasta O2); [ADR-057](adr/ADR-057-titulo-corto-en-favoritos.md), **Accepted** el 2026-12-28 (5c.12 y 7.12, paso T1 **LISTO**); [ADR-058](adr/ADR-058-quitar-favoritos-solo-desde-la-ficha.md) y [ADR-059](adr/ADR-059-tamano-de-portada-en-favoritos.md), **Accepted** el 2026-12-28 (5c.13 y 7.13, pasos T5 y T6 **LISTOS**)
+Derived from: [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-007](adr/ADR-007-politica-de-red.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-011](adr/ADR-011-modelo-de-errores.md), [ADR-012](adr/ADR-012-librerias-de-tests-unitarios.md), [ADR-014](adr/ADR-014-paginacion-de-resultados.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md), [ADR-021](adr/ADR-021-implementacion-por-pasos.md), [ADR-022](adr/ADR-022-modelos-de-ui-propios.md), [ADR-023](adr/ADR-023-timeouts-por-defecto.md), [ADR-024](adr/ADR-024-texto-de-busqueda-en-la-ui.md), [ADR-025](adr/ADR-025-estado-tras-cierre-del-proceso.md), [ADR-026](adr/ADR-026-revision-por-bloques.md), [ADR-030](adr/ADR-030-busqueda-con-un-unico-resultado.md) (solo sección 7), [ADR-032](adr/ADR-032-busqueda-por-palabra-clave.md) (solo sección 7.1, pasos 10 y 11); [ADR-033](adr/ADR-033-datos-de-favoritos-y-peticiones.md), [ADR-034](adr/ADR-034-persistencia-local-room-3.md) y [ADR-035](adr/ADR-035-fuente-unica-de-verdad-de-favoritos.md) (secciones 3, 5b, 5c y 7.3); [ADR-036](adr/ADR-036-navegacion-con-pestanas.md) (solo 7.3, paso F11); [ADR-037](adr/ADR-037-orden-manual-de-favoritos.md), [ADR-038](adr/ADR-038-arrastre-para-reordenar.md) y [ADR-039](adr/ADR-039-orden-provisional-en-la-pantalla.md) (solo las partes de reordenar de 5c.2 y 5c.6, la sección 5c.8 y la 7.4); [ADR-040](adr/ADR-040-comprobacion-solo-en-favoritos-de-un-bloque.md) (tarjeta de un bloque y de varios bloques en 5c.1 y 5c.4 a 5c.8, y la sección 7.5); [ADR-041](adr/ADR-041-almacenamiento-de-tarjetas-de-socio.md) a [ADR-045](adr/ADR-045-barra-inferior-propia.md) (secciones 5d, 5e y 7.7); [ADR-046](adr/ADR-046-portadas-en-lista-y-ficha.md), [ADR-047](adr/ADR-047-libreria-de-imagenes-para-portadas.md) y [ADR-048](adr/ADR-048-politica-de-red-de-las-portadas.md) y [ADR-049](adr/ADR-049-artefacto-coil-en-app.md), Accepted (secciones 5f y 7.8, vigentes desde el diseño Approved del 2026-12-17, [portadas.md](../design/screens/portadas.md)); [ADR-050](adr/ADR-050-isbn-de-la-obra-para-la-portada.md), Accepted (solo 7.8.1, paso C9); [ADR-051](adr/ADR-051-portada-local-de-la-rede-por-biblionumber.md), Accepted el 2026-12-17 (5f.5 y pasos C10 a C13 de 7.8.1; diseño Approved mantenido para las imágenes de la Rede, decisión del usuario del 2026-12-17), [ADR-052](adr/ADR-052-abebooks-como-respaldo-de-cegal.md), Accepted el 2026-12-21 (paso C14 de 7.8.2, solo `:data`); [ADR-053](adr/ADR-053-limpiar-gif-de-cegal-antes-de-decodificar.md), Accepted el 2026-12-22 (paso C15 de 7.8.3, solo `:data`); [ADR-054](adr/ADR-054-portadas-en-favoritos-clave-guardada.md), **Accepted** el 2026-12-22 con la opción A, puntos 3 y 5 incluidos (5c.10 y 7.9, pasos P1 a P3 **LISTOS**); [ADR-055](adr/ADR-055-portada-ampliada-en-la-ficha.md), **Accepted** el 2026-12-23 con las dos recomendaciones (5g y 7.10; Z1 **LISTO**, Z2 tras Z1 aprobado); [ADR-056](adr/ADR-056-modo-mover-para-reordenar-favoritos.md), **Accepted** el 2026-12-24 (5c.11 y 7.11 vigentes, O1 listo; 5c.8 sustituida, rige hasta O2); [ADR-057](adr/ADR-057-titulo-corto-en-favoritos.md), **Accepted** el 2026-12-28 (5c.12 y 7.12, paso T1 **LISTO**); [ADR-058](adr/ADR-058-quitar-favoritos-solo-desde-la-ficha.md) y [ADR-059](adr/ADR-059-tamano-de-portada-en-favoritos.md), **Accepted** el 2026-12-28 (5c.13 y 7.13, pasos T5 y T6 **LISTOS**); [ADR-060](adr/ADR-060-fuente-de-novedades-de-comic.md) a [ADR-064](adr/ADR-064-portada-y-etiqueta-en-novedades.md), **Accepted** el 2026-12-29 (5h y 7.14)
 
 > **Estado: Vigente.** Aprobado por el usuario el 2026-12-07. Las decisiones están en la
 > sección 8 (Registro del debate).
@@ -56,7 +56,10 @@ Derived from: [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-004](adr/ADR-004-g
 > Cambio de diseño aprobado por el usuario; K1 se hace directamente en `main` por petición
 > expresa suya (sección 8, entrada del 2026-12-11).
 >
-> **Borrar (X) vuelve al estado inicial (4.1 a 4.6 y 7.14, paso S1): Vigente (2026-12-29).**
+> **Novedades de cómic (sección 5h y bloque 7.14): Vigente (2026-12-29).** ADR-060 a ADR-064
+> Accepted; N1 a N10 listos en orden (rama `feature/comic-news`).
+>
+> **Borrar (X) vuelve al estado inicial (4.1 a 4.6 y 7.15, paso S1): Vigente (2026-12-29).**
 > Petición del usuario, sin ADR nuevo. S1 **LISTO para el developer** (rama `feature/search-clear`).
 
 El Kotlin de este documento es especificación, no código de producción. Los nombres de
@@ -188,7 +191,7 @@ sealed interface NextPageUIState {
   - El botón de buscar se activa en la UI con `text.isNotBlank()`; el ViewModel vuelve a
     comprobarlo (`contracts.md`, texto de búsqueda).
   - "Borrar (X)" llama a `clearText()` en la UI y envía `ClearSearch`, que devuelve la
-    pantalla a `Initial` (petición del usuario, 2026-12-29; paso S1, 7.14). El texto sigue
+    pantalla a `Initial` (petición del usuario, 2026-12-29; paso S1, 7.15). El texto sigue
     solo en la UI: el evento no lo lleva (ADR-024). Vaciar el campo con el teclado no envía
     nada y conserva los resultados.
   - `rememberTextFieldState()` guarda el texto en el estado guardable, por lo que también
@@ -881,7 +884,8 @@ class FavoritesViewModel @Inject constructor(
   con `key = { it.id }` (`conventions.md`, Navegación).
 - `scrollToTopRequest`: reacciona solo a cambios posteriores a la entrada en la
   composición y lleva la lista al elemento 0 ([navigation.md](navigation.md), 6.3).
-- Recuento "N favoritos" / "1 favorito" con `pluralStringResource`.
+- Recuento "N favoritos" / "1 favorito" con `pluralStringResource`. Desde el 2026-12-29 le sigue la
+  línea de ayuda de 5c.13.
 - **Título de la tarjeta:** `titleMedium`, **máximo 2 líneas con elipsis a cualquier
   tamaño de fuente**, también al 200 %. Lo decidió el usuario el 2026-12-10 (opción A),
   y lo recogen `favoritos.md` y `visual-criteria.md`. El título completo se ve en la
@@ -1364,19 +1368,31 @@ internal fun FavoriteCopiesUIModel.availabilitySlot(): AvailabilitySlot
 
 | Valor | Aspecto | Toque en el hueco |
 |-------|---------|-------------------|
-| `CHECK` | `ic_refresh` (24 dp) en `onSecondaryContainer`, círculo de 40 dp `secondaryContainer` | `onRefreshClick` |
+| `CHECK` | `ic_refresh` (24 dp) en `onSurfaceVariant` | `onRefreshClick` |
 | `CHECKING` | Indicador de 24 dp en `primary` | Ninguno |
-| `AVAILABLE` | `ic_check_circle` (28 dp) en `availableColor()`, círculo de 40 dp con borde de 1 dp `outline` | `onRefreshClick` |
-| `UNAVAILABLE` | `ic_block` (28 dp) en `error`, mismo borde | `onRefreshClick` |
-| `ERROR` | `ic_warning` (24 dp, nuevo) en `onSurfaceVariant`, mismo borde | `onRefreshClick` |
-| `NOT_IN_CATALOG` | Texto "Ya no está", 12 sp medio, `onSurfaceVariant`, centrado, sin círculo | Sin `clickable` propio: lo recibe el cuerpo, que abre la ficha |
+| `AVAILABLE` | `ic_check_circle` (28 dp) en `availableColor()` | `onRefreshClick` |
+| `UNAVAILABLE` | `ic_block` (28 dp) en `error` | `onRefreshClick` |
+| `ERROR` | `ic_warning` (24 dp, nuevo) en `onSurfaceVariant` | `onRefreshClick` |
+| `NOT_IN_CATALOG` | Texto "Ya no está", 12 sp medio, `onSurfaceVariant`, centrado | Sin `clickable` propio: lo recibe el cuerpo, que abre la ficha |
 | `SEE_DETAIL` | Texto "Ver ficha", igual | Igual |
 
+- **Cambio del 2026-12-29** (probado por el usuario; "Perfecto, pues actualiza el diseño y crea la
+  PR"): ningún estado lleva círculo, ni relleno (antes `CHECK`, en `secondaryContainer`) ni con borde
+  (antes los resultados y el error). Solo cambia el aspecto: área, toque y semántica siguen igual.
 - El área es de 48 dp. En los dos casos de texto es `widthIn(min = 48.dp)`, para que con fuente
-  grande no se parta una palabra (Minor). Los tamaños de icono y el borde salen del mockup (Minor).
+  grande no se parta una palabra (Minor). Los tamaños de icono salen del mockup (Minor).
 - El icono y el indicador siguen siendo un solo elemento con foco.
 - El rojo de `UNAVAILABLE` es solo de Favoritos. Búsqueda y ficha siguen en tono neutro.
 - La descripción de cada botón es la de la sección 8 del diseño: incluye el resultado y la acción.
+
+**Línea de ayuda en la cabecera (2026-12-29, misma aprobación).** Tras el recuento, en el mismo
+texto: "N favoritos · Toca ⟳ para ver si está disponible".
+- `favorites_count` (plural) y `favorites_check_hint`, cuyo `%1$s` es la posición del icono.
+- El icono es `ic_refresh`, de 16 sp (crece con la fuente), como `InlineTextContent`, con el color del
+  texto (`onSurfaceVariant`). Su texto alternativo es `favorites_check_hint_icon`.
+- Solo en `Content`. En el modo "Mover" se oculta, porque no hay botones de disponibilidad, y queda
+  el recuento. Es un parámetro del composable derivado de `move.isActive`: `FavoritesUIState` y
+  `FavoritesUIEvent` no cambian.
 
 **Fila compacta (T4).** `FavoriteCard` pasa a ser una sola fila, centrada en vertical:
 - Relleno de 8 dp (4 dp a la derecha), 8 dp entre elementos y 4 dp entre filas. Sin altura fija.
@@ -2236,6 +2252,120 @@ Solo hablados, del diseño aprobado (sección 10); nombres Minor:
 | Caja de la ficha con imagen | Ampliar portada |
 | Título del panel y descripción de la imagen | Portada de «%1$s» |
 | X de la capa | Cerrar (cadena propia de la ficha; no se reutiliza la de "Nueva tarjeta") |
+
+## 5h. Pantalla de Novedades de cómic (paquete `comicnews`) — vigente (2026-12-29)
+
+> Diseño [novedades-comic.md](../design/screens/novedades-comic.md) **Approved** ("M2, apruebo el
+> diseño"). Deriva de [ADR-060](adr/ADR-060-fuente-de-novedades-de-comic.md) a
+> [ADR-064](adr/ADR-064-portada-y-etiqueta-en-novedades.md), todos Accepted. Contratos:
+> `contracts.md`, 3e.
+
+### 5h.1 UIModel y UIState
+
+```kotlin
+data class ComicNewsBookUIModel(
+    val id: String,
+    val title: String,          // shortTitleOf(model.title)
+    val author: String?,
+    val coverIsbn: String?,
+    val localCoverId: String?,
+    val isNew: Boolean,
+)
+
+data class ComicNewsHeaderUIModel(
+    val totalCount: Int?,       // null: only "Cómic de adultos"
+    val newCount: Int,          // 0 when totalCount is null
+)
+
+data class ComicNewsUIState(
+    val header: ComicNewsHeaderUIModel = ComicNewsHeaderUIModel(totalCount = null, newCount = 0),
+    val content: ComicNewsContentUIState = ComicNewsContentUIState.Loading,
+)
+
+sealed interface ComicNewsContentUIState {
+    data object Loading : ComicNewsContentUIState                     // design state 1
+    data class Books(                                                 // design states 2 to 6
+        val books: List<ComicNewsBookUIModel>,   // never empty, unique ids
+        val lastLoadedPage: Int,
+        val hasMore: Boolean,
+        val nextPage: NextPageUIState = NextPageUIState.Idle,
+    ) : ComicNewsContentUIState
+    data object Empty : ComicNewsContentUIState                       // design state 9
+    data object ListUnavailable : ComicNewsContentUIState             // design state 10
+    data class Error(val error: ErrorUIModel) : ComicNewsContentUIState  // design states 7 and 8
+}
+```
+
+La cabecera va aparte porque llega por otro camino (el estado guardado) y puede cambiar mientras la
+lista carga.
+
+Dos piezas pasan a `common/`, sin cambiar su comportamiento, porque las usan dos pantallas (ADR-022):
+`NextPageUIState` (hoy en `search`) y `shortTitleOf` (hoy en `favorites`). ADR-057 no cambia: su decisión
+es sobre Favoritos, y aquí el corte lo pide el diseño aprobado de esta pantalla.
+
+### 5h.2 UIEvent y Mutation
+
+```kotlin
+sealed interface ComicNewsUIEvent {
+    data object Shown : ComicNewsUIEvent          // each time the screen enters the composition
+    data object LoadNextPage : ComicNewsUIEvent
+    data object RetryNextPage : ComicNewsUIEvent
+    data object Retry : ComicNewsUIEvent
+}
+
+sealed interface ComicNewsMutation {
+    data class StatusChanged(val status: ComicNewsStatusModel) : ComicNewsMutation
+    data object LoadStarted : ComicNewsMutation
+    data class FirstPageLoaded(val page: ComicNewsPageModel) : ComicNewsMutation
+    data class FirstPageFailed(val error: ComicNewsError) : ComicNewsMutation
+    data object NextPageStarted : ComicNewsMutation
+    data class NextPageLoaded(val page: ComicNewsPageModel) : ComicNewsMutation
+    data object NextPageFailed : ComicNewsMutation
+}
+```
+
+Navegación por callback: `onBookClick(id: String)`.
+
+### 5h.3 Reducer y mapper
+- `NextPageLoaded` añade al final **sin los `id` ya presentes** (ADR-060). El resto, como la búsqueda.
+- `FirstPageFailed`: `Network` y `Source` dan `Error`; `ListUnavailable`, su propio estado.
+- `StatusChanged` solo toca la cabecera.
+
+### 5h.4 ViewModels
+**`ComicNewsViewModel`** (`MviViewModel`), con los casos de uso de observar, pedir página y marcar vistas:
+- en `init`, recoge el estado y pide la página 0. El ViewModel se crea al entrar por primera vez en la
+  pestaña, así que la petición nace de una acción del usuario;
+- tras cada página cargada, también si la lista está vacía, llama a `markAllSeen` dentro de
+  `withContext(NonCancellable)`;
+- `Shown` llama a `markAllSeen` solo si la lista ya estaba cargada. Cubre el caso de que la consulta
+  diaria termine después que la lista;
+- `LoadNextPage`, `RetryNextPage` y `Retry`, con las mismas guardas que la búsqueda (ADR-014).
+
+**`ComicNewsBadgeViewModel`** no es de pantalla: es un `ViewModel` normal, sin `MviViewModel`, con
+`val hasUnseen: StateFlow<Boolean>`. En `init` lanza la consulta diaria e ignora su resultado, y recoge
+el estado. Lo crea `AppNavigation` fuera de `NavDisplay`, así que vive con la actividad: rotar no repite
+la consulta.
+
+### 5h.5 Notas para la pantalla
+- `LazyVerticalGrid` con 3 columnas, o 2 solo con fuente de 130 % o más, sea cual sea el ancho (decisión
+  del usuario, 2026-12-29: "sí, 3 columnas salvo con letra muy grande"). Función pura con test,
+  `comicNewsColumns(fontScale: Float): Int`, con umbral propio de `comicnews` (1,3) y la tolerancia
+  `CoverDefaults.FONT_SCALE_EPSILON`. No llama a `shouldStackDetailHeader`: la cabecera de la ficha
+  conserva sus dos condiciones (5f.4) y cada regla cambia por separado.
+- Clave `id`. Cabecera, "cargando más" y su error ocupan todas las columnas. Estado con
+  `rememberLazyGridState()`.
+- `LoadNextPage` cuando quedan 5 obras o menos por ver.
+- Portada: `CoverSize.NEWS`, que llena la columna en 3:4 con un máximo de 160 dp de ancho; medidas en
+  `CoverDefaults`. Pulsar la celda es pulsar la portada: la caja no tiene toque propio.
+- Etiqueta "Nuevo": composable `NewBadge` del paquete `comicnews`, colocado por la celda sobre la caja a
+  4 dp de arriba y del inicio. `CoverImage` no sabe de ella. Sin altura fija, para que crezca con la
+  fuente. Colores del diseño, sección 4.
+- El título ocupa 1 o 2 líneas (`maxLines = 2`, elipsis), sin reservar la segunda (sin `minLines`): el
+  autor va justo debajo. Decisión del usuario, 2026-12-29: "hay un espacio entre el título y el autor.
+  No quiero ese espacio". El autor, 1 línea, y no se pinta si falta. Las celdas se alinean por arriba,
+  así que los autores de una fila pueden quedar a distinta altura.
+- El esqueleto tiene las mismas columnas y medidas que la cuadrícula.
+- Textos: diseño, secciones 7 y 8. "{n} nuevos" y "{n} cómics" son `plurals`.
 
 ## 6. D2: `BookId` y la inyección asistida (decidido)
 
@@ -3308,13 +3438,86 @@ que queden sin uso se borran en el paso que los deja así, con su entrada en
 |---|------|-------------|---------------|
 | 1 | T2 | En modo avión, abrir la ficha de un favorito y tocar el corazón | El corazón desaparece y sigue "Sin conexión"; al volver, la obra ya no está |
 | 2 | T2 | En modo avión, abrir la ficha de un libro que no es favorito | Sin corazón |
-| 3 | T3 | Comprobar una obra disponible, otra que no y otra sin conexión | Disco verde, aro rojo y triángulo gris; se distinguen también en tema oscuro |
+| 3 | T3 | Comprobar una obra disponible, otra que no y otra sin conexión | Disco verde, señal roja de prohibido y triángulo gris, sin contorno alrededor (2026-12-29); se distinguen también en tema oscuro |
 | 4 | T4 | Lista con signaturas y salas largas, sin dato y con varios ejemplares | Nada con elipsis salvo el título; "y {M} más" y "Ver ficha" |
 | 5 | T4 | Fuente al 200 % | Nada cortado; "Ver ficha" sin palabras partidas |
 | 6 | T4 | Modo "Mover": subir, bajar, mantener, "Listo" y X | Igual que antes; las filas no saltan al entrar ni al salir |
 | 7 | T6 | Lista completa | Unas 7 obras a la vista; portadas reconocibles |
 
-### 7.14 Borrar (X) vuelve al estado inicial (paso S1, rama `feature/search-clear`) — **LISTO**
+### 7.14 Novedades de cómic (bloque `feature/comic-news`, pasos N0 a N10) — **N1 a N10 LISTOS, en orden** (2026-12-29)
+
+Diseño Approved y ADR-060 a ADR-064 Accepted. **N0 superado** (2026-12-29): RSS y lista válidos con el
+cliente de la app (`koha-opac.md`, 5b); sin plan B. Modelos: 5h; contratos: `contracts.md`,
+3e y 4d; navegación: `navigation.md`, 6c. Rama desde `main`. Sin dependencias ni versiones nuevas.
+
+**Orden:** N0 va primero porque puede cambiar el plan o parar el bloque. Hasta N9 la app no
+cambia a la vista ni hace peticiones nuevas.
+
+| Paso | Ámbito | Contenido | Tests y criterios |
+|------|--------|-----------|-------------------|
+| N0. Comprobar el acceso | Sin commit | Versión de prueba para el móvil del usuario con las dos peticiones de ADR-060 (detalle abajo) | El usuario la abre y pulsa un botón. El resultado decide: seguir, preguntarle por el plan B o parar. Queda anotado en `docs/open-questions.md` |
+| N1. Dominio | `:domain` | Todo lo de 3e, con el *fake* y los datos de prueba | Casos de uso sobre el *fake* |
+| N2. Parsers | `:data` | `parseComicNewsPage`, `parseComicNewsRss`, sus DTO y las muestras anonimizadas | Tabla de tests de 4d; revisión de datos personales (abajo) |
+| N2b. Ajuste de lista vacía — **LISTO** | `:data` | Paso 4 de `parseComicNewsPage`: vacía solo con el aviso reconocido (`contracts.md`, 4d; decisión del usuario, 2026-12-29). Actualizar su KDoc | Casos del paso 4 en la tabla de 4d. El test actual "an informative notice without a table is an empty list" cambia: un aviso sin enlace es `SourceException` |
+| N3. Fuente remota | `:data` | `ComicNewsRemoteDataSource` y su implementación; URL de la lista y del RSS; `OPAC_BASE_URL` pasa a `internal` para compartirla | URL construidas; RSS servido como `text/html` (válido); 500, 3xx y aviso de lista retirada sobre una cadena de OkHttp simulada |
+| N4. Fuente local | `:data` | `comic_news.db` con su esquema `1.json`, DAO, `ComicNewsLocalDataSource` y su *fake* | El *fake* cumple las reglas de 4d; el DAO, sin tests (ADR-034). `favorites.db` y `member_cards.db` no cambian |
+| N5. Repositorio | `:data` | `DefaultComicNewsRepository`, `consumesDailyCheck`, interruptor, `Clock` y `@Binds` | Tabla de tests de 4d |
+| N6. Estado | `:presentation` | `UIState`, `UIEvent`, `Mutation`, mapper y reducer; `NextPageUIState` y `shortTitleOf` pasan a `common/` | Reducer (también repetidos entre páginas) y mapper (cabecera sin total). Los tests de búsqueda y Favoritos solo cambian de import |
+| N7. ViewModels | `:presentation` | `ComicNewsViewModel` y `ComicNewsBadgeViewModel` | Carga, páginas, reintentos y marcar vistas solo con la lista cargada; el fallo de la consulta diaria no se ve |
+| N8. Pantalla | `:presentation` | `ComicNewsScreen`, celda, `NewBadge`, esqueleto, estados, textos y `CoverSize.NEWS` | Regla de columnas. Lista, ficha y Favoritos, iguales que antes |
+| N9. Navegación | `:presentation` | Cuarto destino, barra de cuatro huecos, puntito, icono `auto_awesome` (confirmado por el usuario) con su entrada en `THIRD_PARTY_NOTICES.md` y creación del `ComicNewsBadgeViewModel` | `TabNavigationTest` con el destino nuevo |
+| N10. Ajustes tras probar — **LISTO** (2026-12-29) | `:presentation` | Reglas de columnas y de título de 5h.5. `comicNewsColumns` pierde el parámetro de ancho y deja de usar `shouldStackDetailHeader`; `ComicNewsScreen` ya no calcula el ancho de la ventana; el título de la celda pierde `minLines`. KDoc e imports al día. Sin cambios en `DetailHeaderLayout.kt` ni `CoverDefaults.kt` | `ComicNewsLayoutTest`: 1,0, 1,15 y 1,28 → 3; 1,29 (tolerancia), 1,3 y 2,0 → 2; se borra el caso de ventana estrecha. `DetailHeaderLayoutTest` pasa sin tocarlo. El título, sin test unitario |
+
+Con el plan B, que exige otra autorización del usuario (ADR-060, Decision), `parseComicNewsRss` y
+`getAllIds` no se escriben, y N5 usa `newIdsInFirstPage`.
+
+**Detalle de N0.** Cambio temporal, sin commit, que se descarta entero al terminar:
+1. `debug` con un `applicationIdSuffix` propio (`.probe`) y otro nombre visible: se instala **al lado** de
+   la app y no toca sus favoritos ni sus tarjetas. Hoy `debug` y `release` comparten identificador, y una
+   firma distinta obligaría a desinstalar y perderlos;
+2. una sola pantalla con el botón "Probar". Nada se pide al abrir ni al rotar. Al pulsarlo, una petición
+   al RSS y, al terminar, otra a la primera página de la lista, con el `OkHttpClient` del OPAC de la app
+   sin cambios;
+3. en pantalla, por cada petición: código HTTP, tipo de contenido, tamaño, si está la estructura
+   (`rss > channel` o `table#listcontents`) y número de obras; si falla la conexión, el nombre de la
+   excepción. Nunca el contenido;
+4. el developer entrega la ruta del APK y no hace él las peticiones.
+
+**Qué hace el usuario:** instala el APK, lo abre, pulsa "Probar" una vez y envía una captura o copia los
+datos. Lo esperado es 200 en las dos, unas 83 obras en el RSS y 20 en la lista. Después desinstala la app
+de prueba. Conviene probar con la red habitual del móvil; si falla, se puede repetir una vez otro día.
+
+**Muestras para N2.** Los HTML guardados llevan el nombre y el número de usuario de la persona (líneas
+782 y 955 de los dos HTML). Reglas:
+1. en el repositorio entra **solo** el fragmento `div#usershelves`, dentro de un documento mínimo, y el
+   RSS tal cual;
+2. del fragmento se quitan los `script`, los formularios de etiquetas y los enlaces de borrar de la lista;
+3. antes del commit se busca el nombre, el número y `borrowernumber`. Un apellido puede coincidir con el
+   de un autor del catálogo: se mira cada caso;
+4. el informe del developer dice qué se quitó.
+
+Faltan dos páginas, que solo puede guardar el usuario, **en una ventana de incógnito y sin iniciar
+sesión**: la primera (`page=1`), para confirmar que es igual sin sesión, y la última (`page=5`). Sin
+ellas se puede empezar, pero el final de la lista queda probado solo con HTML inventado.
+
+**Comprobaciones manuales** (el usuario, en su móvil, tras N9):
+
+| # | Qué se hace | Qué se espera |
+|---|-------------|---------------|
+| 1 | Instalar encima de la versión anterior y abrir | Sin puntito ni etiquetas; favoritos y tarjetas intactos |
+| 2 | Entrar en Novedades y bajar hasta el final | Unas 83 obras de 20 en 20, sin repetidas; portadas y total en la cabecera |
+| 3 | Abrir una ficha y volver; cambiar de pestaña y volver | Mismo sitio de la cuadrícula |
+| 4 | El día que la biblioteca añada obras, abrir la app | Puntito; al entrar, "Nuevo" en esas obras y el puntito desaparece |
+| 5 | Cerrar la app del todo y abrirla otra vez | Sin etiquetas "Nuevo" |
+| 6 | Abrir en modo avión | Ningún aviso; en Novedades, "Sin conexión" y "Reintentar" |
+| 7 | Etiqueta sobre portadas claras y oscuras; tema oscuro; fuente al 130 % y al 200 % | Legible y sin tapar la marca de agua; 2 columnas con fuente grande |
+| 8 | Barra con cuatro elementos y fuente grande | Las etiquetas caben |
+| 9 | Tras N10: Novedades con la letra del móvil tal como está | 3 columnas; el autor, pegado al título también cuando este ocupa 1 línea |
+
+Para probar la 4 sin esperar, el developer puede preparar una versión de prueba, sin commit, que marque
+dos obras conocidas como no vistas.
+
+### 7.15 Borrar (X) vuelve al estado inicial (paso S1, rama `feature/search-clear`) — **LISTO**
 
 Petición del usuario (2026-12-29), literal: "Cuando se hace click sobre la X en el input field de la
 búsqueda, además de borrar lo escrito, quiero que se borren las obras mostradas, es decir, que se

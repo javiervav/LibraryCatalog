@@ -228,6 +228,54 @@ normalización.
   `schema.org` ni qué clase llevan.
 - Textos de estado en JS: `"Prestado"` y `"Prestado ata (%s)"`.
 
+## 5b. Listas públicas (`opac-shelves.pl`, 2026-12-29)
+Fuentes: tres páginas guardadas por el usuario con su sesión iniciada (lista 681 en orden por defecto,
+en orden descendente y RSS) y el código de Koha 18.11.03, leído con un resumidor. Lista 681: "BPC Miguel
+González Garcés. Novidades Cómic Adultos". `opac-shelves.pl` no está en `robots.txt` (revisado el
+2026-12-29, sin cambios desde el 2026-12-04).
+
+### Lista en HTML (verificado, salvo lo indicado)
+- Petición: `op=view&shelfnumber=681&sortfield=dateadded&direction=desc&page=N`, con `N` desde 1.
+  20 obras por página, 5 páginas.
+- Contenedor `div#usershelves`; tabla `table#listcontents`; una fila `td.bibliocol` por obra.
+- Título e identificador: `a.title` (texto con la mención de autoría tras " / ") y su `href`.
+- Autor: `a.author`, uno por fila en las 20 filas vistas.
+- ISBN: `rft.isbn` del COinS `span.Z3988`, como en la búsqueda. Lo traen las 20 filas, y ninguna tiene
+  hueco de portada local.
+- Página siguiente: `div.pages a[rel=next]`. No hay total de obras ni fecha de incorporación.
+- Los ejemplares están dentro de un comentario HTML; la app no los usa.
+- Sin sesión (primera y última página, guardadas por el usuario): misma estructura, y siempre un
+  `div.alert.alert-info` dentro de `div#usershelves`, "Ingrese para crear novas listas", con enlace a
+  `/cgi-bin/koha/opac-user.pl`. **No** indica lista vacía.
+- La última página no trae `a[rel=next]`.
+
+### RSS (`rss=1&op=view&shelfnumber=681`)
+- 83 obras en una respuesta, sin paginar (verificado en la muestra y en el código).
+- `rss > channel > item`, con `title` ("{título}  por {autor}") y `link` a `opac-detail.pl?biblionumber=`.
+  Sin fechas, ISBN ni `guid`. Empieza con líneas en blanco y sin declaración XML.
+- Orden: de la más antigua a la más reciente. Sus 20 últimas, al revés, coinciden una a una con la
+  primera página descendente.
+
+### Sin verificar en este servidor
+- Lista vacía: según la plantilla de la comunidad (18.11.03, leída con un resumidor, 2026-12-29), sin
+  `table#listcontents` y con un `div.alert.alert-info` propio, "This list is empty.", que enlaza a
+  `opac-main.pl` si `opacuserlogin` está activado. En la Rede parece estarlo: el aviso de "Ingrese"
+  depende de la misma preferencia.
+- Lista inexistente o privada: según esa plantilla, `div.alert.alert-danger`
+  (`does_not_exist`, `unauthorized_on_view`).
+- Por qué un `curl` de la sesión principal al RSS recibió HTTP 500 con la página de redirección de un
+  filtro. A la app no le afecta (abajo).
+
+### Acceso con el cliente de la app (verificado, prueba N0 en el móvil del usuario, 2026-12-29)
+([ADR-060](adr/ADR-060-fuente-de-novedades-de-comic.md))
+
+| Petición | HTTP | `Content-Type` | Tamaño | Estructura | Obras |
+|----------|------|----------------|--------|------------|-------|
+| RSS | 200 | `text/html; charset=UTF-8` | 14 911 bytes | `rss > channel` | 83 |
+| Lista, página 1 | 200 | `text/html; charset=UTF-8` | 129 977 bytes | `table#listcontents` | 20 |
+
+El RSS se anuncia como HTML: no hay que fiarse de su `Content-Type`.
+
 ## 6. Portadas (imágenes de cubierta)
 
 Fuente: página de resultados `opac-search.pl?q=batman&branch_group_limit=branch:BC`

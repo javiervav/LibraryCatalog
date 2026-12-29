@@ -1,0 +1,71 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 1,
+    "identityHash": "f95a99892fbf9a15d12758b0ce25f13b",
+    "entities": [
+      {
+        "tableName": "known_comics",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`biblionumber` TEXT NOT NULL, `seen` INTEGER NOT NULL, PRIMARY KEY(`biblionumber`))",
+        "fields": [
+          {
+            "fieldPath": "biblionumber",
+            "columnName": "biblionumber",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "seen",
+            "columnName": "seen",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "biblionumber"
+          ]
+        }
+      },
+      {
+        "tableName": "comic_news_state",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER NOT NULL, `baselineDone` INTEGER NOT NULL, `lastCheckDay` INTEGER, `lastTotal` INTEGER, PRIMARY KEY(`id`))",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "baselineDone",
+            "columnName": "baselineDone",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "lastCheckDay",
+            "columnName": "lastCheckDay",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "lastTotal",
+            "columnName": "lastTotal",
+            "affinity": "INTEGER"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        }
+      }
+    ],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'f95a99892fbf9a15d12758b0ce25f13b')"
+    ]
+  }
+}

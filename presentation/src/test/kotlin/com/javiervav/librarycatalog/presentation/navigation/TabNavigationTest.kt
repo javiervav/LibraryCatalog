@@ -7,9 +7,14 @@ import kotlin.test.assertTrue
 
 class TabNavigationTest {
     @Test
-    fun `tabs are in bar order with the member card in the center`() {
+    fun `tabs are in bar order`() {
         assertEquals(
-            listOf(TopLevelTab.SEARCH, TopLevelTab.MEMBER_CARDS, TopLevelTab.FAVORITES),
+            listOf(
+                TopLevelTab.SEARCH,
+                TopLevelTab.COMIC_NEWS,
+                TopLevelTab.MEMBER_CARDS,
+                TopLevelTab.FAVORITES,
+            ),
             TopLevelTab.entries,
         )
     }
@@ -17,6 +22,7 @@ class TabNavigationTest {
     @Test
     fun `each tab has its own root key`() {
         assertEquals(Search, TopLevelTab.SEARCH.root)
+        assertEquals(ComicNews, TopLevelTab.COMIC_NEWS.root)
         assertEquals(MemberCards, TopLevelTab.MEMBER_CARDS.root)
         assertEquals(Favorites, TopLevelTab.FAVORITES.root)
     }
@@ -31,13 +37,14 @@ class TabNavigationTest {
     }
 
     @Test
-    fun `tapping the active Search or Favorites sends the list to the top`() {
+    fun `tapping the active Search, Novedades or Favorites sends the list to the top`() {
         assertEquals(TabClickAction.ScrollToTop, tabClickAction(TopLevelTab.SEARCH, TopLevelTab.SEARCH))
         assertEquals(TabClickAction.ScrollToTop, tabClickAction(TopLevelTab.FAVORITES, TopLevelTab.FAVORITES))
+        assertEquals(TabClickAction.ScrollToTop, tabClickAction(TopLevelTab.COMIC_NEWS, TopLevelTab.COMIC_NEWS))
     }
 
     @Test
-    fun `tapping the central button with the member card open does nothing`() {
+    fun `tapping the member card button with the member card open does nothing`() {
         assertEquals(TabClickAction.None, tabClickAction(TopLevelTab.MEMBER_CARDS, TopLevelTab.MEMBER_CARDS))
     }
 
@@ -60,9 +67,10 @@ class TabNavigationTest {
     }
 
     @Test
-    fun `back at the root of the member card or Favorites goes to Search`() {
+    fun `back at the root of the member card, Favorites or Novedades goes to Search`() {
         assertEquals(BackAction.GoToSearch, backAction(TopLevelTab.MEMBER_CARDS, stackSize = 1))
         assertEquals(BackAction.GoToSearch, backAction(TopLevelTab.FAVORITES, stackSize = 1))
+        assertEquals(BackAction.GoToSearch, backAction(TopLevelTab.COMIC_NEWS, stackSize = 1))
     }
 
     @Test
@@ -85,5 +93,6 @@ class TabNavigationTest {
         assertEquals(listOf(TopLevelTab.SEARCH), visibleStackTabs(TopLevelTab.SEARCH))
         assertEquals(listOf(TopLevelTab.SEARCH, TopLevelTab.FAVORITES), visibleStackTabs(TopLevelTab.FAVORITES))
         assertEquals(listOf(TopLevelTab.SEARCH, TopLevelTab.MEMBER_CARDS), visibleStackTabs(TopLevelTab.MEMBER_CARDS))
+        assertEquals(listOf(TopLevelTab.SEARCH, TopLevelTab.COMIC_NEWS), visibleStackTabs(TopLevelTab.COMIC_NEWS))
     }
 }

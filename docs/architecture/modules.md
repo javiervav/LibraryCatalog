@@ -533,6 +533,12 @@ graph TD
    `ui-models.md`, 7.12 y 7.13): **listos**, en orden (ADR-057, ADR-058 y ADR-059 Accepted y diseño
    Approved, 2026-12-28). Solo `:presentation` (paquetes
    `favorites`, `detail` y `common`), sin módulos ni dependencias nuevos.
+   Novedades de cómic (rama `feature/comic-news` desde `main`; pasos N0 a N9 de `ui-models.md`, 7.14):
+   N0 superado; **N1 a N9 listos**, en orden (ADR-060 a ADR-064 Accepted, 2026-12-29;
+   diseño Approved). Paquete nuevo
+   `comicnews` en `:presentation`, tercera base de datos en `:data` (`comic_news.db`) y piezas nuevas en
+   los paquetes existentes de `:domain` y `:data`. Sin módulos, dependencias ni permisos nuevos; `:app`
+   no cambia.
 2. **Revisión automática de cada paso:** el reviewer revisa los commits del paso. Solo
    los bloqueos vuelven al developer, como máximo dos vueltas. Desviaciones menores y
    sugerencias se acumulan para el usuario.

@@ -184,13 +184,17 @@ claro (4,66); surfaceDim no se usa en las pantallas aprobadas.
   raya + texto "No disponible". No se usa rojo: no es un error, es un estado normal.
 - **Prestado hasta una fecha / otro motivo (ficha):** mismo estilo que "No disponible",
   con el motivo en texto.
-- El rojo (`error`) se reserva para fallos de la app, con **una excepción en Favoritos**
-  (2026-12-28; el usuario: "Acepto rojo para no disponible.").
+- El rojo (`error`) se reserva para fallos de la app, con **dos excepciones**: "No disponible"
+  en Favoritos (2026-12-28; el usuario: "Acepto rojo para no disponible.") y el puntito de
+  novedades de la barra inferior (2026-12-29; "prueba en rojo, más grande y separado de la
+  estrella" y "Me convence, actualiza el diseño y haz commit").
 - **Favoritos, lista compacta (Approved 2026-12-28):** iconos sin texto, distinguibles por la
-  forma. Sin comprobar: flecha circular en círculo secondaryContainer. Comprobando: indicador
+  forma y sin círculo de fondo ni contorno (2026-12-29; "prueba a quitar el círculo y dejar el
+  icono en gris", "quita también el contorno de los resultados"). Sin comprobar: flecha
+  circular, **onSurfaceVariant**. Comprobando: indicador
   de 24 dp (primary). Disponible: disco macizo con marca, verde. No disponible: aro con barra
   diagonal, color **error**. Error al comprobar: triángulo de aviso, **onSurfaceVariant**. "Ya
-  no está" y "Ver ficha": solo texto en onSurfaceVariant, sin círculo. Contraste sobre la fila
+  no está" y "Ver ficha": solo texto en onSurfaceVariant. Contraste sobre la fila
   (a mano, claro / oscuro): error 5,60 / 9,64; verde unos 5,6 / 9,6; onSurfaceVariant unos
   8 / 9,6.
 - **Ya no está en el catálogo (ficha):** onSurfaceVariant + icono de información + texto; no es
@@ -273,9 +277,10 @@ claro (4,66); surfaceDim no se usa en las pantallas aprobadas.
   en sus estados de error si el libro es favorito.
 - **Fila compacta de Favoritos (2026-12-28; sustituye al icono de actualizar suelto y a la
   tarjeta de varios bloques):** fila tonal de 16 dp de esquina con portada, texto y, a la
-  derecha, el botón de disponibilidad: área de 48 dp y círculo visible de 40 dp (relleno tonal
-  sin comprobar; contorno outline con resultado o error; icono de resultado de 28 dp). Varios
-  bloques: "y N más" tras la sala y "Ver ficha" sin círculo (no es un botón). Detalle en
+  derecha, el botón de disponibilidad: área de 48 dp, solo el icono (sin círculo ni contorno,
+  2026-12-29; 24 dp sin comprobar y error, 28 dp resultado). Encima de la lista, recuento y
+  línea de ayuda con el icono en el texto (bodyMedium, onSurfaceVariant). Varios bloques: "y N
+  más" tras la sala y "Ver ficha" como texto (no es un botón). Detalle en
   [screens/favoritos-cuadricula.md](screens/favoritos-cuadricula.md).
 
 - Modo "Mover" de Favoritos (2026-12-24, sustituye a la tarjeta levantada y al hueco
@@ -287,6 +292,29 @@ claro (4,66); surfaceDim no se usa en las pantallas aprobadas.
   navegación, con cuatro botones iguales de 64 dp de alto (icono de 24 dp y etiqueta de 11 sp,
   onSurface); los imposibles al 38 % de opacidad. Las filas, sin botón de disponibilidad
   durante el modo, conservando su hueco (2026-12-28). Sin colores nuevos. Detalle: screens/favoritos-orden.md.
+
+### Barra inferior de cuatro elementos (Approved 2026-12-29)
+
+Palabras del usuario: "Vamos con B1, en un futuro ya pensaremos otra cosa." y "M2, apruebo el
+diseño". **Sustituye a la subsección siguiente solo en el número de elementos y su posición:**
+Búsqueda, Novedades, botón redondo de la tarjeta y Favoritos, en cuatro huecos iguales (el botón
+queda a la derecha del centro). Altura, etiquetas, pastilla, círculo y colores no cambian.
+Icono del destino "Novedades": `auto_awesome`. Puntito de novedades (2026-12-29, tras probarlo):
+círculo de 10 dp, color `error`, sin número ni halo, con el centro 18 dp hacia el final y 11 dp
+hacia arriba del centro del icono; separado de él y sin recortar (sobresale 2 dp de la
+pastilla). No es el badge estándar de Material 3. Contraste de `error` sobre `surfaceContainer`
+(cálculo a mano): 5,60 claro / 9,64 oscuro, umbral 3; sin verificar con herramienta. Detalle en
+screens/novedades-comic.md, sección 6.
+
+### Novedades de cómic: cuadrícula y etiqueta "Nuevo" (Approved 2026-12-29)
+
+Palabras del usuario: "M2, apruebo el diseño". Cuadrícula de 3 columnas (2 solo con fuente de
+130 % o más; "sí, 3 columnas salvo con letra muy grande", 2026-12-29), caja de portada de
+104 × 139 dp en 360 dp de ancho, 8 dp entre columnas y 12 dp entre
+filas; título 12 sp en máximo 2 líneas sin reservar la segunda, autor 12 sp en 1 línea (`onSurfaceVariant`). Etiqueta "Nuevo"
+sobre la portada, arriba a la izquierda, a 4 dp: `primaryContainer` / `onPrimaryContainer`, borde
+de 1 dp `primary`, esquina de 8 dp, 11 sp en negrita. Sin colores nuevos; contraste sin
+verificar con herramienta.
 
 ### Barra inferior de tres elementos y botón de la tarjeta de socio (Approved 2026-12-11; altura CONFIRMADA)
 

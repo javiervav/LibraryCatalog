@@ -58,6 +58,11 @@ tarjetas, cada una con su nombre. Todo es local y privado: sin red.
 
 ## 1. Botón de la barra inferior
 
+> **Cambio (Approved 2026-12-29, "M2, apruebo el diseño"; barra: "Vamos con B1, en un futuro ya
+> pensaremos otra cosa.").** La barra pasa a cuatro elementos (Búsqueda, Novedades, este botón y
+> Favoritos) en huecos iguales, así que el botón **ya no está en el centro**. Lo demás (forma,
+> estados, atrás a Búsqueda) no cambia. Ver [novedades-comic.md](novedades-comic.md).
+
 - **Forma:** círculo de 48 dp, relleno `primary` con icono `onPrimary` (los mismos roles
   que el botón de buscar; el icono se fija de forma explícita a `onPrimary`, regla de
   visual-criteria.md, sección 5). Sin etiqueta: solo icono. En el centro de la barra, con

@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="utf-8"><title>Lista</title></head>
+<body>
+ <div id="usershelves" class="maincontent">
+ <h3>
+ BPC Miguel González Garcés. Novidades Cómic Adultos
+ <a href="https://catalogo-rbgalicia.xunta.gal/cgi-bin/koha/opac-shelves.pl?rss=1&amp;op=view&amp;shelfnumber=681" class="rss-list-link noprint">
+ <img alt="Suscribirse a esta lista" border="0" class="rsssearchicon" src="/opac-tmpl/bootstrap/images/feed-icon-16x16.png" title="Suscribirse a esta lista" />
+ </a>
+ </h3>
+ <div id="toolbar" class="toolbar clearfix">
+ <div class="list-actions">
+ <a class="newshelf" href="/cgi-bin/koha/opac-shelves.pl?op=add_form">Nova lista</a> <span class="sep">|</span>
+ <a href="/cgi-bin/koha/opac-downloadshelf.pl?shelfnumber=681" class="download" data-toggle="modal" data-target="#modalWin">Descargar lista</a>
+ <span class="sendlist"><a href="/cgi-bin/koha/opac-sendshelf.pl?shelfid=681" class="send" onclick="open('/cgi-bin/koha/opac-sendshelf.pl?shelfid=681','win_form','scrollbars=no,resizable=no,height=300,width=450,top=50,left=100'); return false; ">Enviar lista</a></span>
+ <a class="print-small" target="_blank" href="/cgi-bin/koha/opac-shelves.pl?op=view&amp;shelfnumber=681&sortfield=dateadded&direction=desc&print=1">Imprimir lista</a>
+ </div>
+ <form action="/cgi-bin/koha/opac-shelves.pl" id="sorting-form" class="form-inline sort_by pull-right">
+ <input type="hidden" name="op" value="view" />
+ <input type="hidden" name="shelfnumber" value="681" />
+ <label for="sortfield">Ordear por: </label>
+ <select name="sortfield" id="sortfield" class="resort" onchange="$('#sorting-form').submit()">
+ <option value="">Orde predeterminado</option>
+ <option value="author">Autor</option>
+ <option value="title">Título</option>
+ <option value="itemcallnumber">Sinatura topográfica</option>
+ <option value="publicationyear">Ano de publicación</option>
+ <option value="dateadded" selected="selected">Data de engadido</option>
+ </select>
+ <select name="direction" class="resort" onchange="$('#sorting-form').submit()">
+ <option value="asc">Ascendente</option>
+ <option value="desc" selected="selected">Descendente</option>
+ </select>
+ <input class="btn btn-small" id="sort-submit" type="submit" value="Reordear lista" />
+ </form>
+ </div> <!-- / #toolbar -->
+ <div id="selections-toolbar" class="toolbar noprint">
+ <span class="checkall"></span> <span class="clearall"></span> <span class="sep">|</span>
+ <span class="links">
+ <span id="selections">Seleccionar títulos para: </span>
+ <span id="placehold"></span>
+ </span> <!-- / .links -->
+ </div> <!-- / #selections-toolbar -->
+ <form action="/cgi-bin/koha/opac-shelves.pl" method="post" id="myform" name="myform" class="checkboxed">
+ <div class="searchresults">
+ <table id="listcontents" class="table">
+ <tbody>
+ <tr>
+ <td class="select selectcol"><input type="checkbox" class="cb" name="biblionumber" value="2212794" /></td>
+ <td class="bibliocol">
+ <div class="coverimages">
+ <a class="p1" href="/cgi-bin/koha/opac-detail.pl?biblionumber=2212794">
+ <span style="block" title="" bib="2212794" class="9788419981400" id="qlees-thumbnail1"></span>
+ </a> <!-- / .p1 -->
+ </div>
+ <a class="title" href="/cgi-bin/koha/opac-detail.pl?biblionumber=2212794" title="Ver detalles para este título">
+     Vidas con nombre   : historias Reales de Gaza y Cisjordania  / Almudena Ariza, Fermín Solís
+ </a>
+   por <a class="author" href="/cgi-bin/koha/opac-search.pl?q=au:Ariza,%20Almudena" title="Busca traballos deste autor">Ariza, Almudena</a>
+ <span class="results_summary">
+ <span class="label">Publicación:</span>
+ Barcelona
+ : Salamandra Graphic
+ 2026
+ . 246 páxinas
+  ; 26 cm.
+ </span>
+ <!--
+ <span class="results_summary">
+ <span class="label">Holdings:</span>
+ Cenlle – Biblioteca Pública Municipal de Cenlle
+ <span class="shelvingloc">Comicteca</span>
+ (BD ARI   vid)
+ ,
+ Vigo – Biblioteca Pública Municipal Xosé Neira Vilas
+ <span class="shelvingloc">Comicteca</span>
+ (BDH ARI   vid)
+ ,
+ Oleiros – Biblioteca Pública Municipal Ánxel Fole de Nós
+ <span class="shelvingloc">Comicteca</span>
+ (C ARI   vid)
+ ,
+ Oroso – Biblioteca Pública Municipal de Oroso
+ <span class="shelvingloc">Comicteca</span>
+ (C ARI   vid Morado)
+ ,
+ A Coruña – Biblioteca Pública Miguel González Garcés
+ <span class="shelvingloc">Comicteca</span>
+ (CE ARI vid [Novidades])
+ ,
+ Lugo – Biblioteca Pública de Lugo
+ <span class="shelvingloc">Comicteca</span>
+ (CE SOL vid [novidades])
+ ,
+ Vilagarcía de Arousa – Biblioteca Pública Municipal Rosalía de Castro
+ <span class="shelvingloc">Comicteca</span>
+ (CEH ARI   vid)
+ ,
+ Pontevedra – Biblioteca Pública Antonio Odriozola
+ <span class="shelvingloc">Comicteca</span>
+ (CEH ARI vid Novidades novembro)
+ ,
+ Vigo – Biblioteca Pública Juan Compañel
+ <span class="shelvingloc">Comicteca</span>
+ (COMEH ARI vid)
+ ,
+ Ourense – Biblioteca Pública de Ourense Nós
+ <span class="shelvingloc">Comicteca</span>
+ (COM(ES) ARI vid)
+ ,
+ Bueu – Biblioteca Pública Municipal de Bueu Gonzalo Torrente Ballester
+ <span class="shelvingloc">Sala xeral</span>
+ (K/A ARI   vid)
+ ,
+ Santiago de Compostela – Biblioteca Pública Ánxel Casal
+ <span class="shelvingloc">Comicteca</span>
+ ([NOVIDADES DECEMBRO] BDE ARI vid [social e política])
+ .
+ </span>
+ -->
+ <div class="actions-menu noprint">
+ <span class="tagstatus" id="login4tags">Para engadir etiquetas ingrese na súa conta do catálogo.</span>
+ <span class="actions"><a class="addtocart cart2212794 hidden" href="#" onclick="addRecord('2212794'); return false;">Engadir ao carriño</a> <a style="display:none;" class="cartRemove cartR2212794 hidden" href="#" onclick="delSingleRecord('2212794'); return false;">(quitar)</a></span>
+ </div> <!-- / .results_summary .actions -->
+ <!-- COinS / Openurl -->
+ <span class="Z3988" title="ctx_ver=Z39.88-2004&amp;amp;rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Abook&amp;amp;rft.genre=book&amp;amp;rft.btitle=Vidas+con+nombre:+historias+Reales+de+Gaza+y+Cisjordania&amp;amp;rft.isbn=9788419981400&amp;amp;rft.issn=&amp;amp;rft.aulast=&amp;amp;rft.aufirst=&amp;amp;rft.au=Ariza,+Almudena&amp;amp;rft.au=Solís,+Fermín&amp;amp;rft.pub=:+Salamandra+Graphic&amp;amp;rft.date=,+2026&amp;amp;rft.pages="></span>
+ </td>
+ </tr>
+ <tr>
+ <td class="select selectcol"><input type="checkbox" class="cb" name="biblionumber" value="2211509" /></td>
+ <td class="bibliocol">
+ <div class="coverimages">
+ <a class="p1" href="/cgi-bin/koha/opac-detail.pl?biblionumber=2211509">
+ <span style="block" title="" bib="2211509" class="9788426432759" id="qlees-thumbnail2"></span>
+ </a> <!-- / .p1 -->
+ </div>
+ <a class="title" href="/cgi-bin/koha/opac-detail.pl?biblionumber=2211509" title="Ver detalles para este título">
+     La ruina    / Lizzy Stewart ; traducción del inglés de Regina López Muñoz
+ </a>
+   por <a class="author" href="/cgi-bin/koha/opac-search.pl?q=au:Stewart,%20Lizzy" title="Busca traballos deste autor">Stewart, Lizzy</a>
+ <span class="results_summary">
+ <span class="label">Publicación:</span>
+ Barcelona
+ : Lumen
+ 2026
+ . 320 páxinas
+  ; 23 cm
+ </span>
+ <!--
+ <span class="results_summary">
+ <span class="label">Holdings:</span>
+ Ponte Caldelas – Biblioteca Pública Municipal de Ponte Caldelas
+ <span class="shelvingloc">Sala préstamo</span>
+ (BD STE rui)
+ ,
+ Tomiño - Biblioteca Pública Municipal Isaura Gómez
+ <span class="shelvingloc">Sala xeral</span>
+ (BD STE rui)
+ ,
+ Vigo – Biblioteca Pública Municipal Xosé Neira Vilas
+ <span class="shelvingloc">Comicteca</span>
+ (BDE STE   rui)
+ ,
+ Lugo – Biblioteca Pública de Lugo
+ <span class="shelvingloc">Comicteca</span>
+ (CE STE rui [social e politico][novidades])
+ ,
+ Lugo – Biblioteca Móbil de Lugo
+ <span class="shelvingloc">Biblioteca móbil</span>
+ (COM STE rui)
+ ,
+ A Coruña – Biblioteca Pública Miguel González Garcés
+ <span class="shelvingloc">Comicteca</span>
+ (CU STE rui [Novidades])
+ .
+ </span>
+ -->
+ <div class="actions-menu noprint">
+ <span class="actions"><a class="addtocart cart2211509 hidden" href="#" onclick="addRecord('2211509'); return false;">Engadir ao carriño</a> <a style="display:none;" class="cartRemove cartR2211509 hidden" href="#" onclick="delSingleRecord('2211509'); return false;">(quitar)</a></span>
+ </div> <!-- / .results_summary .actions -->
+ <!-- COinS / Openurl -->
+ <span class="Z3988" title="ctx_ver=Z39.88-2004&amp;amp;rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Abook&amp;amp;rft.genre=book&amp;amp;rft.btitle=La+ruina+&amp;amp;rft.isbn=978-84-264-3275-9&amp;amp;rft.issn=&amp;amp;rft.aulast=&amp;amp;rft.aufirst=&amp;amp;rft.au=Stewart,+Lizzy&amp;amp;rft.au=López+Muñoz,+Regina&amp;amp;rft.pub=:+Lumen&amp;amp;rft.date=,+2026&amp;amp;rft.pages="></span>
+ </td>
+ </tr>
+ <tr>
+ <td class="select selectcol"><input type="checkbox" class="cb" name="biblionumber" value="2214610" /></td>
+ <td class="bibliocol">
+ <div class="coverimages">
+ <a class="p1" href="/cgi-bin/koha/opac-detail.pl?biblionumber=2214610">
+ <span style="block" title="" bib="2214610" class="9788467985269" id="qlees-thumbnail3"></span>
+ </a> <!-- / .p1 -->
+ </div>
+ <a class="title" href="/cgi-bin/koha/opac-detail.pl?biblionumber=2214610" title="Ver detalles para este título">
+     El sinsentido   / Manu Larcenet ; traducción, Eva Reyes de Uña ; rotulación, Limbostudio
+ </a>
+   por <a class="author" href="/cgi-bin/koha/opac-search.pl?q=au:Larcenet,%20Manu%20" title="Busca traballos deste autor">Larcenet, Manu </a>
+ <span class="results_summary">
+ <span class="label">Publicación:</span>
+ Barcelona
+ : Norma
+ 2026
+ . 176 p.
+  ; 29 cm
+ </span>
+ <!--
+ <span class="results_summary">
+ <span class="label">Holdings:</span>
+ A Coruña – Biblioteca Pública Miguel González Garcés
+ <span class="shelvingloc">Comicteca</span>
+ (CU LAR sin [Novidades])
+ .
+ </span>
+ -->
+ <div class="actions-menu noprint">
+ <span class="actions"><a class="addtocart cart2214610 hidden" href="#" onclick="addRecord('2214610'); return false;">Engadir ao carriño</a> <a style="display:none;" class="cartRemove cartR2214610 hidden" href="#" onclick="delSingleRecord('2214610'); return false;">(quitar)</a></span>
+ </div> <!-- / .results_summary .actions -->
+ <!-- COinS / Openurl -->
+ <span class="Z3988" title="ctx_ver=Z39.88-2004&amp;amp;rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Abook&amp;amp;rft.genre=book&amp;amp;rft.btitle=El+sinsentido&amp;amp;rft.isbn=978-84-679-8526-9&amp;amp;rft.issn=&amp;amp;rft.aulast=&amp;amp;rft.aufirst=&amp;amp;rft.au=Larcenet,+Manu+&amp;amp;rft.au=Reyes+de+Uña,+Eva&amp;amp;rft.pub=:+Norma&amp;amp;rft.date=,+2026&amp;amp;rft.pages="></span>
+ </td>
+ </tr>
+ <tr>
+ <td class="select selectcol"><input type="checkbox" class="cb" name="biblionumber" value="2212456" /></td>
+ <td class="bibliocol">
+ <div class="coverimages">
+ <a class="p1" href="/cgi-bin/koha/opac-detail.pl?biblionumber=2212456">
+ <span style="block" title="" bib="2212456" class="9788410287839" id="qlees-thumbnail4"></span>
+ </a> <!-- / .p1 -->
+ </div>
+ <a class="title" href="/cgi-bin/koha/opac-detail.pl?biblionumber=2212456" title="Ver detalles para este título">
+     Los niños perdidos   / guion, dibujo &amp; color, Neyef ; revisión editorial &amp; reescritura, Run ; [traductor, Lorenzo F. Díaz]
+ </a>
+   por <a class="author" href="/cgi-bin/koha/opac-search.pl?q=au:Neyef" title="Busca traballos deste autor">Neyef</a>
+ <span class="results_summary">
+ <span class="label">Publicación:</span>
+ Madrid
+ : Nuevo Nueve
+ 2026
+ . 200 p.
+  ; 30 cm
+ </span>
+ <!--
+ <span class="results_summary">
+ <span class="label">Holdings:</span>
+ Lugo – Biblioteca Pública de Lugo
+ <span class="shelvingloc">Comicteca</span>
+ ([aventuras][novidades] CE NEY niñ)
+ ,
+ Vigo – Biblioteca Pública Juan Compañel
+ <span class="shelvingloc">Comicteca</span>
+ (COME NEY niñ)
+ ,
+ A Coruña – Biblioteca Pública Miguel González Garcés
+ <span class="shelvingloc">Comicteca</span>
+ (CU NEY niñ [Novidades])
+ .
+ </span>
+ -->
+ <div class="actions-menu noprint">
+ <span class="actions"><a class="addtocart cart2212456 hidden" href="#" onclick="addRecord('2212456'); return false;">Engadir ao carriño</a> <a style="display:none;" class="cartRemove cartR2212456 hidden" href="#" onclick="delSingleRecord('2212456'); return false;">(quitar)</a></span>
+ </div> <!-- / .results_summary .actions -->
+ <!-- COinS / Openurl -->
+ <span class="Z3988" title="ctx_ver=Z39.88-2004&amp;amp;rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Abook&amp;amp;rft.genre=book&amp;amp;rft.btitle=Los+niños+perdidos&amp;amp;rft.isbn=978-84-10287-83-9&amp;amp;rft.issn=&amp;amp;rft.aulast=&amp;amp;rft.aufirst=&amp;amp;rft.au=Neyef&amp;amp;rft.au=Díaz,+Lorenzo+F.&amp;amp;rft.pub=:+Nuevo+Nueve+&amp;amp;rft.date=,+2026&amp;amp;rft.pages="></span>
+ </td>
+ </tr>
+ <tr>
+ <td class="select selectcol"><input type="checkbox" class="cb" name="biblionumber" value="2213662" /></td>
+ <td class="bibliocol">
+ <div class="coverimages">
+ <a class="p1" href="/cgi-bin/koha/opac-detail.pl?biblionumber=2213662">
+ <span style="block" title="" bib="2213662" class="9791388441035" id="qlees-thumbnail5"></span>
+ </a> <!-- / .p1 -->
+ </div>
+ <a class="title" href="/cgi-bin/koha/opac-detail.pl?biblionumber=2213662" title="Ver detalles para este título">
+     Sláine   : el asesino del tiempo  / guion, Pat Mills ; dibujo, Massimo Belardinelli ... [et al.] ; traducción, Alberto Díaz
+ </a>
+   por <a class="author" href="/cgi-bin/koha/opac-search.pl?q=au:Mills,%20Pat." title="Busca traballos deste autor">Mills, Pat.</a>
+ <span class="results_summary">
+ <span class="label">Publicación:</span>
+ Palma de Mallorca
+ : Dolmen
+ 2026
+ . 272 p.
+  ; 28
+ </span>
+ <!--
+ <span class="results_summary">
+ <span class="label">Holdings:</span>
+ A Coruña – Biblioteca Pública Miguel González Garcés
+ <span class="shelvingloc">Comicteca</span>
+ (CA MIL sla [Novidades])
+ .
+ </span>
+ -->
+ <div class="actions-menu noprint">
+ <span class="actions"><a class="addtocart cart2213662 hidden" href="#" onclick="addRecord('2213662'); return false;">Engadir ao carriño</a> <a style="display:none;" class="cartRemove cartR2213662 hidden" href="#" onclick="delSingleRecord('2213662'); return false;">(quitar)</a></span>
+ </div> <!-- / .results_summary .actions -->
+ <!-- COinS / Openurl -->
+ <span class="Z3988" title="ctx_ver=Z39.88-2004&amp;amp;rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Abook&amp;amp;rft.genre=book&amp;amp;rft.btitle=Sláine:+el+asesino+del+tiempo&amp;amp;rft.isbn=979-13-88441-03-5&amp;amp;rft.issn=&amp;amp;rft.aulast=&amp;amp;rft.aufirst=&amp;amp;rft.au=Mills,+Pat.&amp;amp;rft.au=Belardinelli,+Massimo&amp;amp;rft.pub=:+Dolmen&amp;amp;rft.date=,+2026&amp;amp;rft.pages="></span>
+ </td>
+ </tr>
+ <tr>
+ <td class="select selectcol"><input type="checkbox" class="cb" name="biblionumber" value="2214392" /></td>
+ <td class="bibliocol">
+ <div class="coverimages">
+ <a class="p1" href="/cgi-bin/koha/opac-detail.pl?biblionumber=2214392">
+ <span style="block" title="" bib="2214392" class="9788412944099" id="qlees-thumbnail6"></span>
+ </a> <!-- / .p1 -->
+ </div>
+ <a class="title" href="/cgi-bin/koha/opac-detail.pl?biblionumber=2214392" title="Ver detalles para este título">
+     Maré   / Manuel Barreiro [texto] ; Elías Taño [ilustracións]
+ </a>
+   por <a class="author" href="/cgi-bin/koha/opac-search.pl?q=au:Barreiro%20Rozados,%20Manuel" title="Busca traballos deste autor">Barreiro Rozados, Manuel</a>
+ <span class="results_summary">
+ <span class="label">Publicación:</span>
+ [Valencia]
+ : Desfiladero ediciones
+ 2026
+ . 152 p.
+  ; 24 cm
+ </span>
+ <!--
+ <span class="results_summary">
+ <span class="label">Holdings:</span>
+ A Coruña – Biblioteca Pública Miguel González Garcés
+ <span class="shelvingloc">Comicteca</span>
+ (CG BAR mar [Novidades])
+ .
+ </span>
+ -->
+ <div class="actions-menu noprint">
+ <span class="actions"><a class="addtocart cart2214392 hidden" href="#" onclick="addRecord('2214392'); return false;">Engadir ao carriño</a> <a style="display:none;" class="cartRemove cartR2214392 hidden" href="#" onclick="delSingleRecord('2214392'); return false;">(quitar)</a></span>
+ </div> <!-- / .results_summary .actions -->
+ <!-- COinS / Openurl -->
+ <span class="Z3988" title="ctx_ver=Z39.88-2004&amp;amp;rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Abook&amp;amp;rft.genre=book&amp;amp;rft.btitle=Maré&amp;amp;rft.isbn=978-84-129440-9-9&amp;amp;rft.issn=&amp;amp;rft.aulast=&amp;amp;rft.aufirst=&amp;amp;rft.au=Barreiro+Rozados,+Manuel&amp;amp;rft.au=Taño,+Elías+&amp;amp;rft.pub=:+Desfiladero+ediciones&amp;amp;rft.date=,+2026&amp;amp;rft.pages="></span>
+ </td>
+ </tr>
+ <tr>
+ <td class="select selectcol"><input type="checkbox" class="cb" name="biblionumber" value="2213661" /></td>
+ <td class="bibliocol">
+ <div class="coverimages">
+ <a class="p1" href="/cgi-bin/koha/opac-detail.pl?biblionumber=2213661">
+ <span style="block" title="" bib="2213661" class="9791387927431" id="qlees-thumbnail7"></span>
+ </a> <!-- / .p1 -->
+ </div>
+ <a class="title" href="/cgi-bin/koha/opac-detail.pl?biblionumber=2213661" title="Ver detalles para este título">
+     Ojalá no estuviéramos aquí   : postales desde el apocalipsis  / Peter Kuper
+ </a>
+   por <a class="author" href="/cgi-bin/koha/opac-search.pl?q=au:Kuper,%20Peter." title="Busca traballos deste autor">Kuper, Peter.</a>
+ <span class="results_summary">
+ <span class="label">Publicación:</span>
+ Bilbao
+ : Astiberri
+ 2026
+ . 156 páxinas
+  ; 20x21 cm
+ </span>
+ <!--
+ <span class="results_summary">
+ <span class="label">Holdings:</span>
+ Vigo – Biblioteca Pública Municipal Xosé Neira Vilas
+ <span class="shelvingloc">Comicteca</span>
+ (BDA KUP   oja)
+ ,
+ Lugo – Biblioteca Pública de Lugo
+ <span class="shelvingloc">Comicteca</span>
+ (CA KUP oja [humor][novidades])
+ ,
+ A Coruña – Biblioteca Pública Miguel González Garcés
+ <span class="shelvingloc">Comicteca</span>
+ (CA KUP oja [Novidades])
+ .
+ </span>
+ -->
+ <div class="actions-menu noprint">
+ <span class="actions"><a class="addtocart cart2213661 hidden" href="#" onclick="addRecord('2213661'); return false;">Engadir ao carriño</a> <a style="display:none;" class="cartRemove cartR2213661 hidden" href="#" onclick="delSingleRecord('2213661'); return false;">(quitar)</a></span>
+ </div> <!-- / .results_summary .actions -->
+ <!-- COinS / Openurl -->
+ <span class="Z3988" title="ctx_ver=Z39.88-2004&amp;amp;rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Abook&amp;amp;rft.genre=book&amp;amp;rft.btitle=Ojalá+no+estuviéramos+aquí:+postales+desde+el+apocalipsis&amp;amp;rft.isbn=979-13-87927-43-1&amp;amp;rft.issn=&amp;amp;rft.aulast=&amp;amp;rft.aufirst=&amp;amp;rft.au=Kuper,+Peter.&amp;amp;rft.pub=:+Astiberri&amp;amp;rft.date=,+2026&amp;amp;rft.pages="></span>
+ </td>
+ </tr>
+ <tr>
+ <td class="select selectcol"><input type="checkbox" class="cb" name="biblionumber" value="2214391" /></td>
+ <td class="bibliocol">
+ <div class="coverimages">
+ <a class="p1" href="/cgi-bin/koha/opac-detail.pl?biblionumber=2214391">
+ <span style="block" title="" bib="2214391" class="9788410264762" id="qlees-thumbnail8"></span>
+ </a> <!-- / .p1 -->
+ </div>
+ <a class="title" href="/cgi-bin/koha/opac-detail.pl?biblionumber=2214391" title="Ver detalles para este título">
+     Detonación   / Miguel Vila ; [traducción, Gema Moraleda]
+ </a>
+   por <a class="author" href="/cgi-bin/koha/opac-search.pl?q=au:Vila,%20Miguel" title="Busca traballos deste autor">Vila, Miguel</a>
+ <span class="results_summary">
+ <span class="label">Publicación:</span>
+ Barcelona
+ : La Cúpula
+ 2026
+ . 178 p.
+  ; 24 cm
+ </span>
+ <!--
+ <span class="results_summary">
+ <span class="label">Holdings:</span>
+ A Coruña – Biblioteca Pública Miguel González Garcés
+ <span class="shelvingloc">Comicteca</span>
+ (CU VIL det [Novidades])
+ .
+ </span>
+ -->
+ <div class="actions-menu noprint">
+ <span class="actions"><a class="addtocart cart2214391 hidden" href="#" onclick="addRecord('2214391'); return false;">Engadir ao carriño</a> <a style="display:none;" class="cartRemove cartR2214391 hidden" href="#" onclick="delSingleRecord('2214391'); return false;">(quitar)</a></span>
+ </div> <!-- / .results_summary .actions -->
+ <!-- COinS / Openurl -->
+ <span class="Z3988" title="ctx_ver=Z39.88-2004&amp;amp;rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Abook&amp;amp;rft.genre=book&amp;amp;rft.btitle=Detonación&amp;amp;rft.isbn=9788410264762&amp;amp;rft.issn=&amp;amp;rft.aulast=&amp;amp;rft.aufirst=&amp;amp;rft.au=Vila,+Miguel&amp;amp;rft.au=Moraleda,+Gema&amp;amp;rft.pub=:+La+Cúpula&amp;amp;rft.date=,+2026&amp;amp;rft.pages="></span>
+ </td>
+ </tr>
+ <tr>
+ <td class="select selectcol"><input type="checkbox" class="cb" name="biblionumber" value="2213660" /></td>
+ <td class="bibliocol">
+ <div class="coverimages">
+ <a class="p1" href="/cgi-bin/koha/opac-detail.pl?biblionumber=2213660">
+ <span style="block" title="" bib="2213660" class="9791387927424" id="qlees-thumbnail9"></span>
+ </a> <!-- / .p1 -->
+ </div>
+ <a class="title" href="/cgi-bin/koha/opac-detail.pl?biblionumber=2213660" title="Ver detalles para este título">
+     Lengua materna   / Lauri Fernández
+ </a>
+   por <a class="author" href="/cgi-bin/koha/opac-search.pl?q=au:Fern%C3%A1ndez,%20Lauri" title="Busca traballos deste autor">Fernández, Lauri</a>
+ <span class="results_summary">
+ <span class="label">Publicación:</span>
+ Bilbao
+ : Astiberri
+ 2026
+ . 368 p.
+  ; 24 cm
+ </span>
+ <!--
+ <span class="results_summary">
+ <span class="label">Holdings:</span>
+ Vigo – Biblioteca Pública Juan Compañel
+ A Coruña – Biblioteca Pública Miguel González Garcés
+ <span class="shelvingloc">Comicteca</span>
+ (CE FER len [Novidades])
+ .
+ </span>
+ -->
+ <div class="actions-menu noprint">
+ <span class="actions"><a class="addtocart cart2213660 hidden" href="#" onclick="addRecord('2213660'); return false;">Engadir ao carriño</a> <a style="display:none;" class="cartRemove cartR2213660 hidden" href="#" onclick="delSingleRecord('2213660'); return false;">(quitar)</a></span>
+ </div> <!-- / .results_summary .actions -->
+ <!-- COinS / Openurl -->
+ <span class="Z3988" title="ctx_ver=Z39.88-2004&amp;amp;rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Abook&amp;amp;rft.genre=book&amp;amp;rft.btitle=Lengua+materna&amp;amp;rft.isbn=979-13-87927-42-4&amp;amp;rft.issn=&amp;amp;rft.aulast=&amp;amp;rft.aufirst=&amp;amp;rft.au=Fernández,+Lauri&amp;amp;rft.pub=:+Astiberri&amp;amp;rft.date=,+2026&amp;amp;rft.pages="></span>
+ </td>
+ </tr>
+ <tr>
+ <td class="select selectcol"><input type="checkbox" class="cb" name="biblionumber" value="2214181" /></td>
+ <td class="bibliocol">
+ <div class="coverimages">
+ <a class="p1" href="/cgi-bin/koha/opac-detail.pl?biblionumber=2214181">
+ <span style="block" title="" bib="2214181" class="9791399121667" id="qlees-thumbnail10"></span>
+ </a> <!-- / .p1 -->
+ </div>
+ <a class="title" href="/cgi-bin/koha/opac-detail.pl?biblionumber=2214181" title="Ver detalles para este título">
+     Un viaje por las junglas de sentimientos y canibalismo de almas en el corazón del Brasil   / Marcello Quintanilha
+ </a>
+   por <a class="author" href="/cgi-bin/koha/opac-search.pl?q=au:Quintanilha,%20Marcello" title="Busca traballos deste autor">Quintanilha, Marcello</a>
+ <span class="results_summary">
+ <span class="label">Publicación:</span>
+ [Sineu, Balears]
+ : Autsaider
+ 2026
+ . 128 p.
+  ; 28 cm
+ </span>
+ <!--
+ <span class="results_summary">
+ <span class="label">Holdings:</span>
+ A Coruña – Biblioteca Pública Miguel González Garcés
+ <span class="shelvingloc">Comicteca</span>
+ (CE QUI via [Novidades])
+ .
+ </span>
+ -->
+ <div class="actions-menu noprint">
+ <span class="actions"><a class="addtocart cart2214181 hidden" href="#" onclick="addRecord('2214181'); return false;">Engadir ao carriño</a> <a style="display:none;" class="cartRemove cartR2214181 hidden" href="#" onclick="delSingleRecord('2214181'); return false;">(quitar)</a></span>
+ </div> <!-- / .results_summary .actions -->
+ <!-- COinS / Openurl -->
+ <span class="Z3988" title="ctx_ver=Z39.88-2004&amp;amp;rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Abook&amp;amp;rft.genre=book&amp;amp;rft.btitle=Un+viaje+por+las+junglas+de+sentimientos+y+canibalismo+de+almas+en+el+corazón+del+Brasil&amp;amp;rft.isbn=979-13-991216-6-7&amp;amp;rft.issn=&amp;amp;rft.aulast=&amp;amp;rft.aufirst=&amp;amp;rft.au=Quintanilha,+Marcello&amp;amp;rft.pub=:+Autsaider&amp;amp;rft.date=,+2026&amp;amp;rft.pages="></span>
+ </td>
+ </tr>
+ <tr>
+ <td class="select selectcol"><input type="checkbox" class="cb" name="biblionumber" value="2211866" /></td>
+ <td class="bibliocol">
+ <div class="coverimages">
+ <a class="p1" href="/cgi-bin/koha/opac-detail.pl?biblionumber=2211866">
+ <span style="block" title="" bib="2211866" class="9791388459269" id="qlees-thumbnail11"></span>
+ </a> <!-- / .p1 -->
+ </div>
+ <a class="title" href="/cgi-bin/koha/opac-detail.pl?biblionumber=2211866" title="Ver detalles para este título">
+     La que hizo felices a los insectos   / guion, Zidrou ;  dibujo y color, Paul Salomone
+ </a>
+   por <a class="author" href="/cgi-bin/koha/opac-search.pl?q=au:Zidrou" title="Busca traballos deste autor">Zidrou</a>
+ <span class="results_summary">
+ <span class="label">Publicación:</span>
+ Barcelona
+ : Yermo
+ 2026
+ . 96 p.
+  ; 30 cm
+ </span>
+ <!--
+ <span class="results_summary">
+ <span class="label">Holdings:</span>
+ A Coruña – Biblioteca Pública Miguel González Garcés
+ <span class="shelvingloc">Comicteca</span>
+ (CU ZID laq [Novidades])
+ .
+ </span>
+ -->
+ <div class="actions-menu noprint">
+ <span class="actions"><a class="addtocart cart2211866 hidden" href="#" onclick="addRecord('2211866'); return false;">Engadir ao carriño</a> <a style="display:none;" class="cartRemove cartR2211866 hidden" href="#" onclick="delSingleRecord('2211866'); return false;">(quitar)</a></span>
+ </div> <!-- / .results_summary .actions -->
+ <!-- COinS / Openurl -->
+ <span class="Z3988" title="ctx_ver=Z39.88-2004&amp;amp;rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Abook&amp;amp;rft.genre=book&amp;amp;rft.btitle=La+que+hizo+felices+a+los+insectos&amp;amp;rft.isbn=979-13-88459-26-9&amp;amp;rft.issn=&amp;amp;rft.aulast=&amp;amp;rft.aufirst=&amp;amp;rft.au=Zidrou&amp;amp;rft.au=Salomone,+Paul&amp;amp;rft.pub=:+Yermo&amp;amp;rft.date=,+2026&amp;amp;rft.pages="></span>
+ </td>
+ </tr>
+ <tr>
+ <td class="select selectcol"><input type="checkbox" class="cb" name="biblionumber" value="2211865" /></td>
+ <td class="bibliocol">
+ <div class="coverimages">
+ <a class="p1" href="/cgi-bin/koha/opac-detail.pl?biblionumber=2211865">
+ <span style="block" title="" bib="2211865" class="9788467985290" id="qlees-thumbnail12"></span>
+ </a> <!-- / .p1 -->
+ </div>
+ <a class="title" href="/cgi-bin/koha/opac-detail.pl?biblionumber=2211865" title="Ver detalles para este título">
+     Azúcar negro   / guion, Virginie Ollgnier ; dibujo Efa ; traducción, Daniel Cortés Coronas ; a partir de la novela de Miguel Bonnefoy
+ </a>
+   por <a class="author" href="/cgi-bin/koha/opac-search.pl?q=au:Ollagnier,%20Virginie" title="Busca traballos deste autor">Ollagnier, Virginie</a>
+ <span class="results_summary">
+ <span class="label">Publicación:</span>
+ Barcelona
+ : Norma
+ 2026
+ . 160 páxinas
+  ; 26
+ </span>
+ <!--
+ <span class="results_summary">
+ <span class="label">Holdings:</span>
+ Vigo – Biblioteca Pública Juan Compañel
+ Vigo – Biblioteca Pública Municipal Xosé Neira Vilas
+ <span class="shelvingloc">Comicteca</span>
+ (BDE OLL   azu)
+ ,
+ A Pobra do Caramiñal – Biblioteca Pública Municipal da Pobra do Caramiñal
+ <span class="shelvingloc">Comicteca</span>
+ (C OLL   azu)
+ ,
+ A Coruña – Biblioteca Pública Miguel González Garcés
+ <span class="shelvingloc">Comicteca</span>
+ (CU OLL azu [Novidades])
+ .
+ </span>
+ -->
+ <div class="actions-menu noprint">
+ <span class="actions"><a class="addtocart cart2211865 hidden" href="#" onclick="addRecord('2211865'); return false;">Engadir ao carriño</a> <a style="display:none;" class="cartRemove cartR2211865 hidden" href="#" onclick="delSingleRecord('2211865'); return false;">(quitar)</a></span>
+ </div> <!-- / .results_summary .actions -->
+ <!-- COinS / Openurl -->
+ <span class="Z3988" title="ctx_ver=Z39.88-2004&amp;amp;rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Abook&amp;amp;rft.genre=book&amp;amp;rft.btitle=Azúcar+negro&amp;amp;rft.isbn=978-84-679-8529-0&amp;amp;rft.issn=&amp;amp;rft.aulast=&amp;amp;rft.aufirst=&amp;amp;rft.au=Ollagnier,+Virginie&amp;amp;rft.au=Efa&amp;amp;rft.pub=:+Norma&amp;amp;rft.date=,+2026&amp;amp;rft.pages="></span>
+ </td>
+ </tr>
+ <tr>
+ <td class="select selectcol"><input type="checkbox" class="cb" name="biblionumber" value="2211864" /></td>
+ <td class="bibliocol">
+ <div class="coverimages">
+ <a class="p1" href="/cgi-bin/koha/opac-detail.pl?biblionumber=2211864">
+ <span style="block" title="" bib="2211864" class="9791387927578" id="qlees-thumbnail13"></span>
+ </a> <!-- / .p1 -->
+ </div>
+ <a class="title" href="/cgi-bin/koha/opac-detail.pl?biblionumber=2211864" title="Ver detalles para este título">
+     Frankenstein   / David Sala ; basado en la obra original de Mary Shelley ; traducción de Rubén Lardín
+ </a>
+   por <a class="author" href="/cgi-bin/koha/opac-search.pl?q=au:Sala,%20David" title="Busca traballos deste autor">Sala, David</a>
+ <span class="results_summary">
+ <span class="label">Publicación:</span>
+ Bilbao
+ : Astiberri
+ 2026
+ . 217, [14] p.
+  ; 32 cm
+ </span>
+ <!--
+ <span class="results_summary">
+ <span class="label">Holdings:</span>
+ Lugo – Biblioteca Pública de Lugo
+ <span class="shelvingloc">Comicteca</span>
+ (CE SAL fra [terror][novidades])
+ ,
+ Vigo – Biblioteca Pública Juan Compañel
+ <span class="shelvingloc">Comicteca</span>
+ (COME SAL fra)
+ ,
+ A Coruña – Biblioteca Pública Miguel González Garcés
+ <span class="shelvingloc">Comicteca</span>
+ (CU SAL fra [Novidades])
+ .
+ </span>
+ -->
+ <div class="actions-menu noprint">
+ <span class="actions"><a class="addtocart cart2211864 hidden" href="#" onclick="addRecord('2211864'); return false;">Engadir ao carriño</a> <a style="display:none;" class="cartRemove cartR2211864 hidden" href="#" onclick="delSingleRecord('2211864'); return false;">(quitar)</a></span>
+ </div> <!-- / .results_summary .actions -->
+ <!-- COinS / Openurl -->
+ <span class="Z3988" title="ctx_ver=Z39.88-2004&amp;amp;rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Abook&amp;amp;rft.genre=book&amp;amp;rft.btitle=Frankenstein&amp;amp;rft.isbn=979-13-87927-57-8&amp;amp;rft.issn=&amp;amp;rft.aulast=&amp;amp;rft.aufirst=&amp;amp;rft.au=Sala,+David&amp;amp;rft.au=Lardín,+Rubén&amp;amp;rft.pub=:+Astiberri&amp;amp;rft.date=,+2026&amp;amp;rft.pages="></span>
+ </td>
+ </tr>
+ <tr>
+ <td class="select selectcol"><input type="checkbox" class="cb" name="biblionumber" value="2211968" /></td>
+ <td class="bibliocol">
+ <div class="coverimages">
+ <a class="p1" href="/cgi-bin/koha/opac-detail.pl?biblionumber=2211968">
+ <span style="block" title="" bib="2211968" class="9788467984576" id="qlees-thumbnail14"></span>
+ </a> <!-- / .p1 -->
+ </div>
+ <a class="title" href="/cgi-bin/koha/opac-detail.pl?biblionumber=2211968" title="Ver detalles para este título">
+     Nanbanjin   / guion y dibujo, Cyril Pedrosa, Taiyō Matsumoto ; traducción, Eva Reyes de Uña [Pedrosa], Rubén Suárez Abadín [Matsumoto]
+ </a>
+   por <a class="author" href="/cgi-bin/koha/opac-search.pl?q=au:Pedrosa,%20Cyril" title="Busca traballos deste autor">Pedrosa, Cyril</a>
+ <span class="results_summary">
+ <span class="label">Publicación:</span>
+ Barcelona
+ : Norma
+ 2026
+ . [480] p.
+ , A parte de Taiyō Matsumoto editada no sentido de lectura xaponesa
+  ; 30 cm
+ </span>
+ <!--
+ <span class="results_summary">
+ <span class="label">Holdings:</span>
+ Lugo – Biblioteca Pública de Lugo
+ <span class="shelvingloc">Comicteca</span>
+ (CE PED nam [histórico][novidades])
+ ,
+ Vigo – Biblioteca Pública Juan Compañel
+ <span class="shelvingloc">Comicteca</span>
+ (COME PED nan)
+ ,
+ A Coruña – Biblioteca Pública Miguel González Garcés
+ <span class="shelvingloc">Comicteca</span>
+ (CU PED nan [Novidades])
+ .
+ </span>
+ -->
+ <div class="actions-menu noprint">
+ <span class="actions"><a class="addtocart cart2211968 hidden" href="#" onclick="addRecord('2211968'); return false;">Engadir ao carriño</a> <a style="display:none;" class="cartRemove cartR2211968 hidden" href="#" onclick="delSingleRecord('2211968'); return false;">(quitar)</a></span>
+ </div> <!-- / .results_summary .actions -->
+ <!-- COinS / Openurl -->
+ <span class="Z3988" title="ctx_ver=Z39.88-2004&amp;amp;rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Abook&amp;amp;rft.genre=book&amp;amp;rft.btitle=Nanbanjin&amp;amp;rft.isbn=978-84-6798457-6&amp;amp;rft.issn=&amp;amp;rft.aulast=&amp;amp;rft.aufirst=&amp;amp;rft.au=Pedrosa,+Cyril&amp;amp;rft.au=Matsumoto,+Taiyô&amp;amp;rft.pub=:+Norma&amp;amp;rft.date=,+2026&amp;amp;rft.pages="></span>
+ </td>
+ </tr>
+ <tr>
+ <td class="select selectcol"><input type="checkbox" class="cb" name="biblionumber" value="2212627" /></td>
+ <td class="bibliocol">
+ <div class="coverimages">
+ <a class="p1" href="/cgi-bin/koha/opac-detail.pl?biblionumber=2212627">
+ <span style="block" title="" bib="2212627" class="9788419437662" id="qlees-thumbnail15"></span>
+ </a> <!-- / .p1 -->
+ </div>
+ <a class="title" href="/cgi-bin/koha/opac-detail.pl?biblionumber=2212627" title="Ver detalles para este título">
+     La reina de otoño   / Borja González
+ </a>
+   por <a class="author" href="/cgi-bin/koha/opac-search.pl?q=au:Gonz%C3%A1lez,%20Borja" title="Busca traballos deste autor">González, Borja</a>
+ <span class="results_summary">
+ <span class="label">Publicación:</span>
+ Barcelona
+ : Reservoir Books
+ 2026
+ . 198 páxinas
+  ; 25 cm
+ </span>
+ <!--
+ <span class="results_summary">
+ <span class="label">Holdings:</span>
+ Vigo – Biblioteca Pública Municipal Xosé Neira Vilas
+ <span class="shelvingloc">Comicteca</span>
+ (BDH GON   rei)
+ ,
+ Lugo – Biblioteca Pública de Lugo
+ <span class="shelvingloc">Comicteca</span>
+ (CE GON rei [fantasía][novidades])
+ ,
+ A Coruña – Biblioteca Pública Miguel González Garcés
+ <span class="shelvingloc">Comicteca</span>
+ (CE GON rei [Novidades])
+ ,
+ Pontevedra – Biblioteca Pública Antonio Odriozola
+ <span class="shelvingloc">Comicteca</span>
+ (CEH GON rei Novidades decembro)
+ ,
+ Lugo – Biblioteca Móbil de Lugo
+ <span class="shelvingloc">Biblioteca móbil</span>
+ (COM GON rei)
+ ,
+ Vigo – Biblioteca Pública Juan Compañel
+ <span class="shelvingloc">Comicteca</span>
+ (COMEH GON rei)
+ ,
+ Santiago de Compostela – Biblioteca Pública Ánxel Casal
+ <span class="shelvingloc">Comicteca</span>
+ ([NOVIDADES NOVEMBRO] BDE GON rei [fantástica])
+ .
+ </span>
+ -->
+ <div class="actions-menu noprint">
+ <span class="actions"><a class="addtocart cart2212627 hidden" href="#" onclick="addRecord('2212627'); return false;">Engadir ao carriño</a> <a style="display:none;" class="cartRemove cartR2212627 hidden" href="#" onclick="delSingleRecord('2212627'); return false;">(quitar)</a></span>
+ </div> <!-- / .results_summary .actions -->
+ <!-- COinS / Openurl -->
+ <span class="Z3988" title="ctx_ver=Z39.88-2004&amp;amp;rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Abook&amp;amp;rft.genre=book&amp;amp;rft.btitle=La+reina+de+otoño&amp;amp;rft.isbn=978-84-19437-66-2&amp;amp;rft.issn=&amp;amp;rft.aulast=&amp;amp;rft.aufirst=&amp;amp;rft.au=González,+Borja&amp;amp;rft.pub=:+Reservoir+Books&amp;amp;rft.date=,+2026&amp;amp;rft.pages="></span>
+ </td>
+ </tr>
+ <tr>
+ <td class="select selectcol"><input type="checkbox" class="cb" name="biblionumber" value="2206744" /></td>
+ <td class="bibliocol">
+ <div class="coverimages">
+ <a class="p1" href="/cgi-bin/koha/opac-detail.pl?biblionumber=2206744">
+ <span style="block" title="" bib="2206744" class="9788419981257" id="qlees-thumbnail16"></span>
+ </a> <!-- / .p1 -->
+ </div>
+ <a class="title" href="/cgi-bin/koha/opac-detail.pl?biblionumber=2206744" title="Ver detalles para este título">
+     Yo, Fadi   : el hermano robado. Tomo I (1986-1994)  / guión e debuxo, Riad Sattouf ; tradución, Julia C. Gómez Sáez
+ </a>
+   por <a class="author" href="/cgi-bin/koha/opac-search.pl?q=au:Sattouf,%20Riad" title="Busca traballos deste autor">Sattouf, Riad</a>
+ <span class="results_summary">
+ <span class="label">Publicación:</span>
+ Barcelona
+ : Salamandra
+ 2026
+ . 136 p.
+ , Serie derivada (spin-off) da obra do mesmo autor &quot;El árabe del futuro&quot;, centrada nas vivencias do seu irmán Fadi.
+  ; 24 cm
+ </span>
+ <!--
+ <span class="results_summary">
+ <span class="label">Holdings:</span>
+ Lugo – Biblioteca Pública de Lugo
+ <span class="shelvingloc">Comicteca</span>
+ (CE SAT yof (1) [biográfico][novidades])
+ ,
+ Pontevedra – Biblioteca Pública Antonio Odriozola
+ <span class="shelvingloc">Comicteca</span>
+ (CEU SAT yof Novidades outubro)
+ ,
+ A Coruña – Biblioteca Pública Miguel González Garcés
+ <span class="shelvingloc">Comicteca</span>
+ (CU SAT yof-1 [Novidades])
+ ,
+ Santiago de Compostela – Biblioteca Pública Ánxel Casal
+ <span class="shelvingloc">Comicteca</span>
+ ([NOVIDADES OUTUBRO] BDE SAT yof(1) [biográfica])
+ .
+ </span>
+ -->
+ <div class="actions-menu noprint">
+ <span class="actions"><a class="addtocart cart2206744 hidden" href="#" onclick="addRecord('2206744'); return false;">Engadir ao carriño</a> <a style="display:none;" class="cartRemove cartR2206744 hidden" href="#" onclick="delSingleRecord('2206744'); return false;">(quitar)</a></span>
+ </div> <!-- / .results_summary .actions -->
+ <!-- COinS / Openurl -->
+ <span class="Z3988" title="ctx_ver=Z39.88-2004&amp;amp;rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Abook&amp;amp;rft.genre=book&amp;amp;rft.btitle=Yo,+Fadi:+el+hermano+robado.+Tomo+I+(1986-1994)&amp;amp;rft.isbn=978-84-19981-25-7&amp;amp;rft.issn=&amp;amp;rft.aulast=&amp;amp;rft.aufirst=&amp;amp;rft.au=Sattouf,+Riad&amp;amp;rft.au=Gómez+Sáez,+Julia+C.&amp;amp;rft.pub=:+Salamandra+&amp;amp;rft.date=,+2026&amp;amp;rft.pages="></span>
+ </td>
+ </tr>
+ <tr>
+ <td class="select selectcol"><input type="checkbox" class="cb" name="biblionumber" value="2208957" /></td>
+ <td class="bibliocol">
+ <div class="coverimages">
+ <a class="p1" href="/cgi-bin/koha/opac-detail.pl?biblionumber=2208957">
+ <span style="block" title="" bib="2208957" class="9788410264779" id="qlees-thumbnail17"></span>
+ </a> <!-- / .p1 -->
+ </div>
+ <a class="title" href="/cgi-bin/koha/opac-detail.pl?biblionumber=2208957" title="Ver detalles para este título">
+     American Paranoia   : trauma en Manhattan, ¡arde, Hollywood, arde!  / Bourhis ; Varela
+ </a>
+   por <a class="author" href="/cgi-bin/koha/opac-search.pl?q=au:Bourhis,%20Herv%C3%A9" title="Busca traballos deste autor">Bourhis, Hervé</a>
+ <span class="results_summary">
+ <span class="label">Publicación:</span>
+ Barcelona
+ : La Cúpula
+ 2026
+ . 140 p.
+  ; 28 cm
+ </span>
+ <!--
+ <span class="results_summary">
+ <span class="label">Holdings:</span>
+ A Coruña – Biblioteca Pública Miguel González Garcés
+ <span class="shelvingloc">Comicteca</span>
+ (CU BOU ame [Novidades])
+ .
+ </span>
+ -->
+ <div class="actions-menu noprint">
+ <span class="actions"><a class="addtocart cart2208957 hidden" href="#" onclick="addRecord('2208957'); return false;">Engadir ao carriño</a> <a style="display:none;" class="cartRemove cartR2208957 hidden" href="#" onclick="delSingleRecord('2208957'); return false;">(quitar)</a></span>
+ </div> <!-- / .results_summary .actions -->
+ <!-- COinS / Openurl -->
+ <span class="Z3988" title="ctx_ver=Z39.88-2004&amp;amp;rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Abook&amp;amp;rft.genre=book&amp;amp;rft.btitle=American+Paranoia:+trauma+en+Manhattan,+¡arde,+Hollywood,+arde!&amp;amp;rft.isbn=978-84-10264-77-9&amp;amp;rft.issn=&amp;amp;rft.aulast=&amp;amp;rft.aufirst=&amp;amp;rft.au=Bourhis,+Hervé&amp;amp;rft.au=Varela,+Lucas&amp;amp;rft.pub=:+La+Cúpula&amp;amp;rft.date=,+2026&amp;amp;rft.pages="></span>
+ </td>
+ </tr>
+ <tr>
+ <td class="select selectcol"><input type="checkbox" class="cb" name="biblionumber" value="2208456" /></td>
+ <td class="bibliocol">
+ <div class="coverimages">
+ <a class="p1" href="/cgi-bin/koha/opac-detail.pl?biblionumber=2208456">
+ <span style="block" title="" bib="2208456" class="9788410287792" id="qlees-thumbnail18"></span>
+ </a> <!-- / .p1 -->
+ </div>
+ <a class="title" href="/cgi-bin/koha/opac-detail.pl?biblionumber=2208456" title="Ver detalles para este título">
+     El fantasma de Gaudí,   /  El Torres ; Jesús Alonso Iglesias ; con la participación de Chema de la Fuente
+ </a>
+   por <a class="author" href="/cgi-bin/koha/opac-search.pl?q=au:El%20Torres" title="Busca traballos deste autor">El Torres</a>
+ <span class="results_summary">
+ <span class="label">Publicación:</span>
+ Madrid
+ : Nuevo Nueve
+ 2026
+ . 136 p.
+ , &quot;Edición décimo aniversario revisada y ampliada&quot;
+  ; 27
+ </span>
+ <!--
+ <span class="results_summary">
+ <span class="label">Holdings:</span>
+ A Coruña – Biblioteca Pública Miguel González Garcés
+ <span class="shelvingloc">Comicteca</span>
+ (CE ELT fan [Novidades])
+ .
+ </span>
+ -->
+ <div class="actions-menu noprint">
+ <span class="actions"><a class="addtocart cart2208456 hidden" href="#" onclick="addRecord('2208456'); return false;">Engadir ao carriño</a> <a style="display:none;" class="cartRemove cartR2208456 hidden" href="#" onclick="delSingleRecord('2208456'); return false;">(quitar)</a></span>
+ </div> <!-- / .results_summary .actions -->
+ <!-- COinS / Openurl -->
+ <span class="Z3988" title="ctx_ver=Z39.88-2004&amp;amp;rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Abook&amp;amp;rft.genre=book&amp;amp;rft.btitle=El+fantasma+de+Gaudí,&amp;amp;rft.isbn=978-84-10287-79-2+&amp;amp;rft.issn=&amp;amp;rft.aulast=&amp;amp;rft.aufirst=&amp;amp;rft.au=El+Torres&amp;amp;rft.au=Alonso+Iglesias,+Jesús&amp;amp;rft.pub=:+Nuevo+Nueve+&amp;amp;rft.date=,+2026&amp;amp;rft.pages="></span>
+ </td>
+ </tr>
+ <tr>
+ <td class="select selectcol"><input type="checkbox" class="cb" name="biblionumber" value="2207706" /></td>
+ <td class="bibliocol">
+ <div class="coverimages">
+ <a class="p1" href="/cgi-bin/koha/opac-detail.pl?biblionumber=2207706">
+ <span style="block" title="" bib="2207706" class="9788419393753" id="qlees-thumbnail19"></span>
+ </a> <!-- / .p1 -->
+ </div>
+ <a class="title" href="/cgi-bin/koha/opac-detail.pl?biblionumber=2207706" title="Ver detalles para este título">
+     Las grandes olvidadas   : por qué la historia ha borrado a las mujeres  / Titiou Lecoq ; Marie Dubois ; color, Émilie Rouge ; traducción, Marta Armengol
+ </a>
+   por <a class="author" href="/cgi-bin/koha/opac-search.pl?q=au:Lecoq,%20Titiou" title="Busca traballos deste autor">Lecoq, Titiou</a>
+ <span class="results_summary">
+ <span class="label">Publicación:</span>
+ [S.l.]
+ : Garbuix Books
+ 2026
+ . 236 p.
+  ; 24 cm
+ </span>
+ <!--
+ <span class="results_summary">
+ <span class="label">Holdings:</span>
+ Ourense – Biblioteca Pública de Ourense Nós
+ <span class="shelvingloc">Xuvenil</span>
+ (305 LEC gra)
+ ,
+ Cangas – Biblioteca Pública Municipal do Hío
+ <span class="shelvingloc">Comicteca</span>
+ (AC LEC   gra)
+ ,
+ Lugo – Biblioteca Pública de Lugo
+ <span class="shelvingloc">Comicteca</span>
+ (CE LEC gra [social e político][igualdade])
+ ,
+ A Coruña – Biblioteca Pública Miguel González Garcés
+ <span class="shelvingloc">Comicteca</span>
+ (CU LEC gra [Novidades])
+ ,
+ Pontevedra – Biblioteca Pública Antonio Odriozola
+ <span class="shelvingloc">2º andar</span>
+ (FEM LEC gra Novidades novembro)
+ ,
+ Santiago de Compostela – Biblioteca Pública Ánxel Casal
+ <span class="shelvingloc">3º andar</span>
+ ([NOVIDADES OUTUBRO] Biblioteca Feminista 1027)
+ .
+ </span>
+ -->
+ <div class="actions-menu noprint">
+ <span class="actions"><a class="addtocart cart2207706 hidden" href="#" onclick="addRecord('2207706'); return false;">Engadir ao carriño</a> <a style="display:none;" class="cartRemove cartR2207706 hidden" href="#" onclick="delSingleRecord('2207706'); return false;">(quitar)</a></span>
+ </div> <!-- / .results_summary .actions -->
+ <!-- COinS / Openurl -->
+ <span class="Z3988" title="ctx_ver=Z39.88-2004&amp;amp;rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Abook&amp;amp;rft.genre=book&amp;amp;rft.btitle=Las+grandes+olvidadas:+por+qué+la+historia+ha+borrado+a+las+mujeres&amp;amp;rft.isbn=978-84-19393-75-3&amp;amp;rft.issn=&amp;amp;rft.aulast=&amp;amp;rft.aufirst=&amp;amp;rft.au=Lecoq,+Titiou&amp;amp;rft.au=Dubois,+Marie&amp;amp;rft.pub=:+Garbuix+Books&amp;amp;rft.date=,+2026&amp;amp;rft.pages="></span>
+ </td>
+ </tr>
+ <tr>
+ <td class="select selectcol"><input type="checkbox" class="cb" name="biblionumber" value="2209262" /></td>
+ <td class="bibliocol">
+ <div class="coverimages">
+ <a class="p1" href="/cgi-bin/koha/opac-detail.pl?biblionumber=2209262">
+ <span style="block" title="" bib="2209262" class="9788419393838" id="qlees-thumbnail20"></span>
+ </a> <!-- / .p1 -->
+ </div>
+ <a class="title" href="/cgi-bin/koha/opac-detail.pl?biblionumber=2209262" title="Ver detalles para este título">
+     Homo economicus   : una breve historia de la economía  / a partir del texto de Daniel Cohen ; adaptación, guion y dibujo, Aude Massot ; color, Aude Massot, Laurence Trouvé ; traducción, Marta Armengol
+ </a>
+   por <a class="author" href="/cgi-bin/koha/opac-search.pl?q=au:Cohen,%20Daniel." title="Busca traballos deste autor">Cohen, Daniel.</a>
+ <span class="results_summary">
+ <span class="label">Publicación:</span>
+ [Barcelona]
+ : Garbuix
+ 2026
+ . 192 p.
+  ; 26 cm
+ </span>
+ <!--
+ <span class="results_summary">
+ <span class="label">Holdings:</span>
+ A Coruña – Biblioteca Pública Miguel González Garcés
+ <span class="shelvingloc">Comicteca</span>
+ (CU COH hom [Novidades])
+ .
+ </span>
+ -->
+ <div class="actions-menu noprint">
+ <span class="actions"><a class="addtocart cart2209262 hidden" href="#" onclick="addRecord('2209262'); return false;">Engadir ao carriño</a> <a style="display:none;" class="cartRemove cartR2209262 hidden" href="#" onclick="delSingleRecord('2209262'); return false;">(quitar)</a></span>
+ </div> <!-- / .results_summary .actions -->
+ <!-- COinS / Openurl -->
+ <span class="Z3988" title="ctx_ver=Z39.88-2004&amp;amp;rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Abook&amp;amp;rft.genre=book&amp;amp;rft.btitle=Homo+economicus:+una+breve+historia+de+la+economía&amp;amp;rft.isbn=978-84-19393-83-8&amp;amp;rft.issn=&amp;amp;rft.aulast=&amp;amp;rft.aufirst=&amp;amp;rft.au=Cohen,+Daniel.&amp;amp;rft.au=Massot,+Aude&amp;amp;rft.pub=:+Garbuix&amp;amp;rft.date=,+2026&amp;amp;rft.pages="></span>
+ </td>
+ </tr>
+ </tbody>
+ </table> <!-- / #listcontents -->
+ </div><!-- / .searchresults -->
+ <div class="pages">
+&nbsp;<span class="inactive">&lt;&lt;</span>
+&nbsp;<span class="inactive">&lt;</span>
+&nbsp;<span class="currentPage">1</span>
+&nbsp;<a href="?page=2&amp;direction=desc&amp;shelfnumber=681&amp;sortfield=dateadded&amp;op=view">2</a>
+&nbsp;<a href="?page=3&amp;direction=desc&amp;shelfnumber=681&amp;sortfield=dateadded&amp;op=view">3</a>
+&nbsp;<span class="inactive">...</span>
+&nbsp;<a href="?page=5&amp;direction=desc&amp;shelfnumber=681&amp;sortfield=dateadded&amp;op=view">5</a>
+&nbsp;<a href="?page=2&amp;direction=desc&amp;shelfnumber=681&amp;sortfield=dateadded&amp;op=view" rel="next">&gt;</a>
+&nbsp;<a href="?page=5&amp;direction=desc&amp;shelfnumber=681&amp;sortfield=dateadded&amp;op=view" rel="last">&gt;&gt;</a></div>
+ <div class="alert alert-info"><a href="/cgi-bin/koha/opac-user.pl">Ingrese</a> para crear novas listas.</div>
+ </div> <!-- / #usershelves -->
+</body>
+</html>

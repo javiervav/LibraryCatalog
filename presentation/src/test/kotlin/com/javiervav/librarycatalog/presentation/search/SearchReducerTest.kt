@@ -5,6 +5,7 @@ import com.javiervav.librarycatalog.domain.model.BookId
 import com.javiervav.librarycatalog.domain.model.SearchPageModel
 import com.javiervav.librarycatalog.domain.model.aBookSummaryModel
 import com.javiervav.librarycatalog.presentation.common.ErrorUIModel
+import com.javiervav.librarycatalog.presentation.common.NextPageUIState
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertSame

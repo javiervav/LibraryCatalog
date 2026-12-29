@@ -4,6 +4,8 @@ import android.content.ContentResolver
 import android.content.Context
 import androidx.room3.Room
 import androidx.sqlite.driver.AndroidSQLiteDriver
+import com.javiervav.librarycatalog.data.datasource.local.ComicNewsDao
+import com.javiervav.librarycatalog.data.datasource.local.ComicNewsDatabase
 import com.javiervav.librarycatalog.data.datasource.local.FavoritesDao
 import com.javiervav.librarycatalog.data.datasource.local.FavoritesDatabase
 import com.javiervav.librarycatalog.data.datasource.local.MemberCardDirectories
@@ -17,6 +19,7 @@ import dagger.hilt.InstallIn
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
 import java.io.File
+import java.time.Clock
 import javax.inject.Singleton
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
@@ -73,6 +76,21 @@ internal object DataModule {
 
     @Provides
     fun provideMemberCardsDao(database: MemberCardsDatabase): MemberCardsDao = database.memberCardsDao()
+
+    /** The comic news database (ADR-062): its own file, same driver and rules as the favorites one. */
+    @Provides
+    @Singleton
+    fun provideComicNewsDatabase(@ApplicationContext context: Context): ComicNewsDatabase =
+        Room.databaseBuilder<ComicNewsDatabase>(context, "comic_news.db")
+            .setDriver(AndroidSQLiteDriver())
+            .build()
+
+    @Provides
+    fun provideComicNewsDao(database: ComicNewsDatabase): ComicNewsDao = database.comicNewsDao()
+
+    /** Gives the calendar day of the daily comic news check (ADR-061). */
+    @Provides
+    fun provideClock(): Clock = Clock.systemDefaultZone()
 
     /** Both directories live in `noBackupFilesDir`, so they are never backed up (ADR-041). */
     @Provides

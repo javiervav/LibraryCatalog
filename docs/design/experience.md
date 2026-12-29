@@ -29,7 +29,8 @@ de uso"); palabras del usuario: "Recomendadas las tres, apruebo el diseño".
    está el ejemplar (estado, signatura y sala). El resto es secundario.
 3. **Nunca solo color.** La disponibilidad se comunica siempre con icono y texto además de
    color. **Excepción (lista de Favoritos, 2026-12-28):** solo icono, con formas distintas para
-   cada estado, y texto para el lector de pantalla.
+   cada estado, y texto para el lector de pantalla. Desde el 2026-12-29 los iconos van sin
+   círculo ni contorno, y una línea bajo la barra explica cómo comprobar.
 4. **Honestidad con la espera.** El catálogo puede tardar. La app siempre muestra que
    trabaja y permite salir (lanzar otra búsqueda o volver atrás cancela la petición). No se
    queda en blanco ni bloquea. Las cargas iniciales (primera búsqueda y ficha) usan
@@ -73,7 +74,24 @@ de uso"); palabras del usuario: "Recomendadas las tres, apruebo el diseño".
   la pantalla. Volver cancela cualquier petición en curso.
 - Una nueva búsqueda sustituye a la anterior y cancela la que estuviera en curso.
 - Las peticiones solo se lanzan por una acción de la persona usuaria (buscar, abrir una
-  ficha, cargar más, reintentar).
+  ficha, cargar más, reintentar). **Única excepción (Approved 2026-12-29):** al abrir la app,
+  como mucho una vez al día, se consulta si hay novedades de cómic (sección siguiente).
+
+## Novedades de cómic (Approved 2026-12-29)
+
+Palabras del usuario, transmitidas por la sesión principal: "M2, apruebo el diseño". Pantalla en
+[screens/novedades-comic.md](screens/novedades-comic.md). Amplía y, donde choca, sustituye a
+"Navegación" y a "Tarjeta de socio y barra más baja":
+
+- Destinos de primer nivel: **Búsqueda, Novedades, Tarjeta de socio (botón redondo) y
+  Favoritos**. El botón redondo ya no está en el centro. Atrás desde Novedades vuelve a Búsqueda;
+  desde la ficha se vuelve a Novedades en el mismo punto.
+- Pantalla para ojear: cuadrícula de 3 columnas con portada, título y autor; sin disponibilidad,
+  signatura ni sala.
+- El usuario se entera por un puntito en la barra y una etiqueta "Nuevo". Sin notificaciones ni
+  consultas en segundo plano; si la consulta falla no se muestra nada.
+- El título se muestra sin la mención de responsabilidad, como en Favoritos (amplía la excepción
+  de "Tono").
 
 ## Tarjeta de socio y barra más baja (Approved 2026-12-11; barra confirmada tras la prueba)
 

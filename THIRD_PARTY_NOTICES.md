@@ -29,6 +29,7 @@ resource, its origin, its licence, links and whether it was modified.
 | `presentation/src/main/res/drawable/ic_arrow_upward.xml` | icon `arrow_upward`: https://github.com/google/material-design-icons/blob/master/src/navigation/arrow_upward/materialicons/24px.svg | Apache 2.0 | Yes: converted from SVG to Android Vector Drawable; geometry unchanged |
 | `presentation/src/main/res/drawable/ic_arrow_downward.xml` | icon `arrow_downward`: https://github.com/google/material-design-icons/blob/master/src/navigation/arrow_downward/materialicons/24px.svg | Apache 2.0 | Yes: converted from SVG to Android Vector Drawable; geometry unchanged |
 | `presentation/src/main/res/drawable/ic_warning.xml` | icon `warning`: https://github.com/google/material-design-icons/blob/master/src/alert/warning/materialicons/24px.svg | Apache 2.0 | Yes: converted from SVG to Android Vector Drawable; geometry unchanged |
+| `presentation/src/main/res/drawable/ic_auto_awesome.xml` | icon `auto_awesome`: https://github.com/google/material-design-icons/blob/master/src/image/auto_awesome/materialicons/24px.svg | Apache 2.0 | Yes: converted from SVG to Android Vector Drawable; geometry unchanged |
 
 ## Material Symbols (Google)
 

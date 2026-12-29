@@ -2,8 +2,6 @@ package com.javiervav.librarycatalog.presentation.favorites
 
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Box
@@ -56,8 +54,6 @@ internal fun FavoriteCopiesUIModel.availabilitySlot(): AvailabilitySlot = when (
 }
 
 private val SlotSize = 48.dp
-private val SlotCircle = 40.dp
-private val SlotOutline = 1.dp
 
 /**
  * The availability slot. The five check states are one element (icon or progress indicator), so
@@ -128,19 +124,13 @@ private fun SlotButton(
         when (slot) {
             AvailabilitySlot.CHECKING ->
                 CircularProgressIndicator(modifier = Modifier.size(24.dp), strokeWidth = 3.dp)
-            AvailabilitySlot.CHECK -> Box(
-                modifier = Modifier
-                    .size(SlotCircle)
-                    .background(MaterialTheme.colorScheme.secondaryContainer, CircleShape),
-                contentAlignment = Alignment.Center,
-            ) {
-                SlotIcon(R.drawable.ic_refresh, MaterialTheme.colorScheme.onSecondaryContainer, 24)
-            }
-            AvailabilitySlot.AVAILABLE -> OutlinedIcon(R.drawable.ic_check_circle, availableColor(), 28)
+            AvailabilitySlot.CHECK ->
+                SlotIcon(R.drawable.ic_refresh, MaterialTheme.colorScheme.onSurfaceVariant, 24)
+            AvailabilitySlot.AVAILABLE -> SlotIcon(R.drawable.ic_check_circle, availableColor(), 28)
             AvailabilitySlot.UNAVAILABLE ->
-                OutlinedIcon(R.drawable.ic_block, MaterialTheme.colorScheme.error, 28)
+                SlotIcon(R.drawable.ic_block, MaterialTheme.colorScheme.error, 28)
             AvailabilitySlot.ERROR ->
-                OutlinedIcon(R.drawable.ic_warning, MaterialTheme.colorScheme.onSurfaceVariant, 24)
+                SlotIcon(R.drawable.ic_warning, MaterialTheme.colorScheme.onSurfaceVariant, 24)
             AvailabilitySlot.NOT_IN_CATALOG, AvailabilitySlot.SEE_DETAIL -> Unit
         }
     }
@@ -156,19 +146,6 @@ private fun slotDescription(slot: AvailabilitySlot, error: ErrorUIModel?): Int =
         else -> R.string.favorites_action_retry_service
     }
     else -> R.string.favorites_action_check
-}
-
-/** A result or error icon inside the 40 dp outlined circle. */
-@Composable
-private fun OutlinedIcon(@DrawableRes icon: Int, tint: Color, iconSize: Int) {
-    Box(
-        modifier = Modifier
-            .size(SlotCircle)
-            .border(SlotOutline, MaterialTheme.colorScheme.outline, CircleShape),
-        contentAlignment = Alignment.Center,
-    ) {
-        SlotIcon(icon, tint, iconSize)
-    }
 }
 
 @Composable

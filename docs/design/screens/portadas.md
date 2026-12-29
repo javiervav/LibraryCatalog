@@ -210,6 +210,11 @@ Misma regla en la lista y en la ficha, con distinto tamaño.
 - **Nada sobre la imagen:** ni favorito, ni etiqueta, ni insignia, ni icono de estado, ni
   degradado ni velo. En particular, la esquina inferior derecha queda libre. Cualquier
   elemento futuro (por ejemplo "nuevo") va fuera de la caja.
+  **Excepción (Approved 2026-12-29, solo en Novedades de cómic;** palabras del usuario: "M2,
+  apruebo el diseño"**):** la etiqueta "Nuevo" va sobre la portada, arriba a la izquierda. La
+  esquina inferior derecha y la marca de agua siguen libres, y la imagen sigue entera, sin
+  recortar. Sustituye, solo ahí, la frase anterior sobre "nuevo". Caja de 104 × 139 dp. Ver
+  [novedades-comic.md](novedades-comic.md). La spec la cambia el usuario.
 
 ## 6. Relleno propio
 

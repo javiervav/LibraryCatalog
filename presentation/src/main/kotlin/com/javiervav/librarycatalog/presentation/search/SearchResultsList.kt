@@ -49,6 +49,7 @@ import com.javiervav.librarycatalog.presentation.R
 import com.javiervav.librarycatalog.presentation.common.CoverDefaults
 import com.javiervav.librarycatalog.presentation.common.CoverImage
 import com.javiervav.librarycatalog.presentation.common.CoverSize
+import com.javiervav.librarycatalog.presentation.common.NextPageUIState
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.map

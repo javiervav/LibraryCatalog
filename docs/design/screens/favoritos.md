@@ -66,6 +66,9 @@ libro.
 
 ## 1. Navegación Búsqueda / Favoritos
 
+> **Cambio (Approved 2026-12-29).** La barra tiene ahora Búsqueda, Novedades, el botón de la
+> tarjeta de socio y Favoritos. Ver [novedades-comic.md](novedades-comic.md), sección 6.
+
 ### Alternativas
 | | Qué es | Pros | Contras |
 |---|--------|------|---------|
