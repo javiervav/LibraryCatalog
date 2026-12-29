@@ -59,7 +59,8 @@ internal class OpacCatalogRemoteDataSource @Inject constructor(
             return SearchPageDto(results = emptyList(), hasNextPage = false, totalCount = 1)
         }
         // The biblionumber of the result is the one from Location, not the one read from the HTML.
-        // searchBooks never returns NotFound (ADR-033): a missing record here is an unexpected response.
+        // searchBooks and getBooksByAuthor never return NotFound (ADR-033): a missing record here is
+        // an unexpected response.
         val detail = try {
             getBookDetail(singleResult)
         } catch (_: NotFoundException) {
