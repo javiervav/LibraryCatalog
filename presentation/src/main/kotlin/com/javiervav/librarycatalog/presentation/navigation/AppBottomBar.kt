@@ -13,14 +13,13 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.Badge
-import androidx.compose.material3.BadgedBox
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBarDefaults
@@ -116,20 +115,30 @@ private fun BottomBarTab(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
     ) {
+        // Not clipped as a whole: the dot sticks out of the pill.
         Box(
-            modifier = Modifier
-                .size(BottomBarIndicatorSize)
-                .clip(CircleShape)
-                .background(if (selected) colors.secondaryContainer else Color.Transparent),
+            modifier = Modifier.size(BottomBarIndicatorSize),
             contentAlignment = Alignment.Center,
         ) {
-            // The badge sits on the top end corner of the icon, away from the label.
-            BadgedBox(badge = { if (hasDot) Badge(containerColor = colors.primary) }) {
-                // With visible labels the icon has no description of its own.
-                Icon(
-                    imageVector = ImageVector.vectorResource(tab.iconRes(selected)),
-                    contentDescription = if (BottomBarShowLabels) null else spokenName,
-                    tint = if (selected) colors.onSecondaryContainer else colors.onSurfaceVariant,
+            Box(
+                modifier = Modifier
+                    .matchParentSize()
+                    .clip(CircleShape)
+                    .background(if (selected) colors.secondaryContainer else Color.Transparent),
+            )
+            // With visible labels the icon has no description of its own.
+            Icon(
+                imageVector = ImageVector.vectorResource(tab.iconRes(selected)),
+                contentDescription = if (BottomBarShowLabels) null else spokenName,
+                tint = if (selected) colors.onSecondaryContainer else colors.onSurfaceVariant,
+            )
+            if (hasDot) {
+                // Up and to the end of the icon, clear of the small star of ic_auto_awesome.
+                Box(
+                    modifier = Modifier
+                        .offset(x = DotOffsetX, y = DotOffsetY)
+                        .size(DotSize)
+                        .background(colors.error, CircleShape),
                 )
             }
         }
@@ -207,6 +216,12 @@ private fun BottomBarCenterButton(
         }
     }
 }
+
+private val DotSize = 10.dp
+
+/** Offsets of the dot center from the icon center. */
+private val DotOffsetX = 18.dp
+private val DotOffsetY = (-11).dp
 
 private val CenterButtonRingWidth = 2.dp
 private val CenterButtonRingInset = 2.dp
