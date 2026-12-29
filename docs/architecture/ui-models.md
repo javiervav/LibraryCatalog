@@ -1,6 +1,6 @@
 # Modelos de UI: UIState, UIEvent, Mutation y UIModel por pantalla
 
-Derived from: [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-007](adr/ADR-007-politica-de-red.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-011](adr/ADR-011-modelo-de-errores.md), [ADR-012](adr/ADR-012-librerias-de-tests-unitarios.md), [ADR-014](adr/ADR-014-paginacion-de-resultados.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md), [ADR-021](adr/ADR-021-implementacion-por-pasos.md), [ADR-022](adr/ADR-022-modelos-de-ui-propios.md), [ADR-023](adr/ADR-023-timeouts-por-defecto.md), [ADR-024](adr/ADR-024-texto-de-busqueda-en-la-ui.md), [ADR-025](adr/ADR-025-estado-tras-cierre-del-proceso.md), [ADR-026](adr/ADR-026-revision-por-bloques.md), [ADR-030](adr/ADR-030-busqueda-con-un-unico-resultado.md) (solo sección 7), [ADR-032](adr/ADR-032-busqueda-por-palabra-clave.md) (solo sección 7.1, pasos 10 y 11); [ADR-033](adr/ADR-033-datos-de-favoritos-y-peticiones.md), [ADR-034](adr/ADR-034-persistencia-local-room-3.md) y [ADR-035](adr/ADR-035-fuente-unica-de-verdad-de-favoritos.md) (secciones 3, 5b, 5c y 7.3); [ADR-036](adr/ADR-036-navegacion-con-pestanas.md) (solo 7.3, paso F11); [ADR-037](adr/ADR-037-orden-manual-de-favoritos.md), [ADR-038](adr/ADR-038-arrastre-para-reordenar.md) y [ADR-039](adr/ADR-039-orden-provisional-en-la-pantalla.md) (solo las partes de reordenar de 5c.2 y 5c.6, la sección 5c.8 y la 7.4); [ADR-040](adr/ADR-040-comprobacion-solo-en-favoritos-de-un-bloque.md) (tarjeta de un bloque y de varios bloques en 5c.1 y 5c.4 a 5c.8, y la sección 7.5); [ADR-041](adr/ADR-041-almacenamiento-de-tarjetas-de-socio.md) a [ADR-045](adr/ADR-045-barra-inferior-propia.md) (secciones 5d, 5e y 7.7); [ADR-046](adr/ADR-046-portadas-en-lista-y-ficha.md), [ADR-047](adr/ADR-047-libreria-de-imagenes-para-portadas.md) y [ADR-048](adr/ADR-048-politica-de-red-de-las-portadas.md) y [ADR-049](adr/ADR-049-artefacto-coil-en-app.md), Accepted (secciones 5f y 7.8, vigentes desde el diseño Approved del 2026-12-17, [portadas.md](../design/screens/portadas.md)); [ADR-050](adr/ADR-050-isbn-de-la-obra-para-la-portada.md), Accepted (solo 7.8.1, paso C9); [ADR-051](adr/ADR-051-portada-local-de-la-rede-por-biblionumber.md), Accepted el 2026-12-17 (5f.5 y pasos C10 a C13 de 7.8.1; diseño Approved mantenido para las imágenes de la Rede, decisión del usuario del 2026-12-17), [ADR-052](adr/ADR-052-abebooks-como-respaldo-de-cegal.md), Accepted el 2026-12-21 (paso C14 de 7.8.2, solo `:data`); [ADR-053](adr/ADR-053-limpiar-gif-de-cegal-antes-de-decodificar.md), Accepted el 2026-12-22 (paso C15 de 7.8.3, solo `:data`); [ADR-054](adr/ADR-054-portadas-en-favoritos-clave-guardada.md), **Accepted** el 2026-12-22 con la opción A, puntos 3 y 5 incluidos (5c.10 y 7.9, pasos P1 a P3 **LISTOS**); [ADR-055](adr/ADR-055-portada-ampliada-en-la-ficha.md), **Accepted** el 2026-12-23 con las dos recomendaciones (5g y 7.10; Z1 **LISTO**, Z2 tras Z1 aprobado); [ADR-056](adr/ADR-056-modo-mover-para-reordenar-favoritos.md), **Accepted** el 2026-12-24 (5c.11 y 7.11 vigentes, O1 listo; 5c.8 sustituida, rige hasta O2); [ADR-057](adr/ADR-057-titulo-corto-en-favoritos.md), **Accepted** el 2026-12-28 (5c.12 y 7.12, paso T1 **LISTO**); [ADR-058](adr/ADR-058-quitar-favoritos-solo-desde-la-ficha.md) y [ADR-059](adr/ADR-059-tamano-de-portada-en-favoritos.md), **Accepted** el 2026-12-28 (5c.13 y 7.13, pasos T5 y T6 **LISTOS**)
+Derived from: [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-007](adr/ADR-007-politica-de-red.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-011](adr/ADR-011-modelo-de-errores.md), [ADR-012](adr/ADR-012-librerias-de-tests-unitarios.md), [ADR-014](adr/ADR-014-paginacion-de-resultados.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md), [ADR-021](adr/ADR-021-implementacion-por-pasos.md), [ADR-022](adr/ADR-022-modelos-de-ui-propios.md), [ADR-023](adr/ADR-023-timeouts-por-defecto.md), [ADR-024](adr/ADR-024-texto-de-busqueda-en-la-ui.md), [ADR-025](adr/ADR-025-estado-tras-cierre-del-proceso.md), [ADR-026](adr/ADR-026-revision-por-bloques.md), [ADR-030](adr/ADR-030-busqueda-con-un-unico-resultado.md) (solo sección 7), [ADR-032](adr/ADR-032-busqueda-por-palabra-clave.md) (solo sección 7.1, pasos 10 y 11); [ADR-033](adr/ADR-033-datos-de-favoritos-y-peticiones.md), [ADR-034](adr/ADR-034-persistencia-local-room-3.md) y [ADR-035](adr/ADR-035-fuente-unica-de-verdad-de-favoritos.md) (secciones 3, 5b, 5c y 7.3); [ADR-036](adr/ADR-036-navegacion-con-pestanas.md) (solo 7.3, paso F11); [ADR-037](adr/ADR-037-orden-manual-de-favoritos.md), [ADR-038](adr/ADR-038-arrastre-para-reordenar.md) y [ADR-039](adr/ADR-039-orden-provisional-en-la-pantalla.md) (solo las partes de reordenar de 5c.2 y 5c.6, la sección 5c.8 y la 7.4); [ADR-040](adr/ADR-040-comprobacion-solo-en-favoritos-de-un-bloque.md) (tarjeta de un bloque y de varios bloques en 5c.1 y 5c.4 a 5c.8, y la sección 7.5); [ADR-041](adr/ADR-041-almacenamiento-de-tarjetas-de-socio.md) a [ADR-045](adr/ADR-045-barra-inferior-propia.md) (secciones 5d, 5e y 7.7); [ADR-046](adr/ADR-046-portadas-en-lista-y-ficha.md), [ADR-047](adr/ADR-047-libreria-de-imagenes-para-portadas.md) y [ADR-048](adr/ADR-048-politica-de-red-de-las-portadas.md) y [ADR-049](adr/ADR-049-artefacto-coil-en-app.md), Accepted (secciones 5f y 7.8, vigentes desde el diseño Approved del 2026-12-17, [portadas.md](../design/screens/portadas.md)); [ADR-050](adr/ADR-050-isbn-de-la-obra-para-la-portada.md), Accepted (solo 7.8.1, paso C9); [ADR-051](adr/ADR-051-portada-local-de-la-rede-por-biblionumber.md), Accepted el 2026-12-17 (5f.5 y pasos C10 a C13 de 7.8.1; diseño Approved mantenido para las imágenes de la Rede, decisión del usuario del 2026-12-17), [ADR-052](adr/ADR-052-abebooks-como-respaldo-de-cegal.md), Accepted el 2026-12-21 (paso C14 de 7.8.2, solo `:data`); [ADR-053](adr/ADR-053-limpiar-gif-de-cegal-antes-de-decodificar.md), Accepted el 2026-12-22 (paso C15 de 7.8.3, solo `:data`); [ADR-054](adr/ADR-054-portadas-en-favoritos-clave-guardada.md), **Accepted** el 2026-12-22 con la opción A, puntos 3 y 5 incluidos (5c.10 y 7.9, pasos P1 a P3 **LISTOS**); [ADR-055](adr/ADR-055-portada-ampliada-en-la-ficha.md), **Accepted** el 2026-12-23 con las dos recomendaciones (5g y 7.10; Z1 **LISTO**, Z2 tras Z1 aprobado); [ADR-056](adr/ADR-056-modo-mover-para-reordenar-favoritos.md), **Accepted** el 2026-12-24 (5c.11 y 7.11 vigentes, O1 listo; 5c.8 sustituida, rige hasta O2); [ADR-057](adr/ADR-057-titulo-corto-en-favoritos.md), **Accepted** el 2026-12-28 (5c.12 y 7.12, paso T1 **LISTO**); [ADR-058](adr/ADR-058-quitar-favoritos-solo-desde-la-ficha.md) y [ADR-059](adr/ADR-059-tamano-de-portada-en-favoritos.md), **Accepted** el 2026-12-28 (5c.13 y 7.13, pasos T5 y T6 **LISTOS**); [ADR-060](adr/ADR-060-fuente-de-novedades-de-comic.md) a [ADR-064](adr/ADR-064-portada-y-etiqueta-en-novedades.md), **Accepted** el 2026-12-29 (5h y 7.14)
 
 > **Estado: Vigente.** Aprobado por el usuario el 2026-12-07. Las decisiones están en la
 > sección 8 (Registro del debate).
@@ -55,6 +55,12 @@ Derived from: [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-004](adr/ADR-004-g
 > **Teclado de Búsqueda sin foco inicial (sección 7.6, paso K1): Vigente (2026-12-11).**
 > Cambio de diseño aprobado por el usuario; K1 se hace directamente en `main` por petición
 > expresa suya (sección 8, entrada del 2026-12-11).
+>
+> **Novedades de cómic (sección 5h y bloque 7.14): Vigente (2026-12-29).** ADR-060 a ADR-064
+> Accepted; N1 a N10 listos en orden (rama `feature/comic-news`).
+>
+> **Borrar (X) vuelve al estado inicial (4.1 a 4.6 y 7.15, paso S1): Vigente (2026-12-29).**
+> Petición del usuario, sin ADR nuevo. S1 **LISTO para el developer** (rama `feature/search-clear`).
 
 El Kotlin de este documento es especificación, no código de producción. Los nombres de
 paquete son relativos a `com.javiervav.librarycatalog.presentation`. Los modelos de
@@ -184,7 +190,10 @@ sealed interface NextPageUIState {
   una propiedad pública más, contra ADR-004. Consecuencias:
   - El botón de buscar se activa en la UI con `text.isNotBlank()`; el ViewModel vuelve a
     comprobarlo (`contracts.md`, texto de búsqueda).
-  - "Borrar (X)" llama a `clearText()` en la UI y no toca los resultados (diseño).
+  - "Borrar (X)" llama a `clearText()` en la UI y envía `ClearSearch`, que devuelve la
+    pantalla a `Initial` (petición del usuario, 2026-12-29; paso S1, 7.15). El texto sigue
+    solo en la UI: el evento no lo lleva (ADR-024). Vaciar el campo con el teclado no envía
+    nada y conserva los resultados.
   - `rememberTextFieldState()` guarda el texto en el estado guardable, por lo que también
     sobrevive al cierre del proceso: tras un cierre en segundo plano, la búsqueda vuelve a
     `Initial` con el texto escrito (actualización de la pregunta 17(c), 2026-12-07). El
@@ -217,6 +226,8 @@ sealed interface SearchUIEvent {
     data object RetryNextPage : SearchUIEvent
     /** "Reintentar" on a full-screen error (design states 9 and 10). */
     data object Retry : SearchUIEvent
+    /** Clear button (X) of the field: back to the initial state. The UI clears the text (ADR-024). */
+    data object ClearSearch : SearchUIEvent
 }
 ```
 
@@ -233,6 +244,7 @@ sealed interface SearchMutation {
     data object NextPageStarted : SearchMutation
     data class NextPageLoaded(val page: SearchPageModel) : SearchMutation
     data object NextPageFailed : SearchMutation
+    data object SearchCleared : SearchMutation
 }
 ```
 
@@ -261,6 +273,7 @@ internal fun BookSummaryModel.toUIModel(): BookSummaryUIModel
 | `NextPageStarted` | `Results` | `nextPage = Loading` |
 | `NextPageLoaded(page)` | `Results` | `books + page.books.map { it.toUIModel() }` (sin reordenar ni quitar duplicados, ADR-014), `lastLoadedPage + 1`, `hasMore = page.hasMore`, `nextPage = Idle`; `totalCount` se mantiene |
 | `NextPageFailed` | `Results` | `nextPage = Failed` |
+| `SearchCleared` | Cualquiera | `Initial` |
 
 ```mermaid
 stateDiagram-v2
@@ -274,6 +287,10 @@ stateDiagram-v2
     Empty --> Loading: Search
     Error --> Loading: Search o Retry
     Results --> Results: página siguiente (cargando, cargada o fallida)
+    Loading --> Initial: ClearSearch
+    Results --> Initial: ClearSearch
+    Empty --> Initial: ClearSearch
+    Error --> Initial: ClearSearch
 ```
 
 ### 4.6 ViewModel (`SearchViewModel.kt`)
@@ -293,6 +310,7 @@ Decisiones de `onEvent` (ADR-004: el ViewModel decide leyendo `state.value`):
 | `LoadNextPage` | `Results` con `hasMore` y `nextPage == Idle` | Lanza la página `lastLoadedPage + 1` |
 | `RetryNextPage` | `Results` con `nextPage == Failed` | Igual que `LoadNextPage` |
 | `Retry` | `Error` | Igual que `Search(state.query)` |
+| `ClearSearch` | Siempre | Cancela el `Job` en curso (búsqueda o página) y aplica `SearchCleared`; sin peticiones |
 
 - Un único `Job` para todo el trabajo de la búsqueda (primera página o siguientes): una
   búsqueda nueva cancela también una carga de página en curso (ADR-014).
@@ -3485,6 +3503,26 @@ ellas se puede empezar, pero el final de la lista queda probado solo con HTML in
 
 Para probar la 4 sin esperar, el developer puede preparar una versión de prueba, sin commit, que marque
 dos obras conocidas como no vistas.
+
+### 7.15 Borrar (X) vuelve al estado inicial (paso S1, rama `feature/search-clear`) — **LISTO**
+
+Petición del usuario (2026-12-29), literal: "Cuando se hace click sobre la X en el input field de la
+búsqueda, además de borrar lo escrito, quiero que se borren las obras mostradas, es decir, que se
+vuelva a mostrar la pantalla de "Busca un libro"." Sin ADR nuevo: ADR-004 (evento y mutación),
+ADR-014 (un único `Job`), ADR-024 (el texto sigue en la UI) y ADR-025 (sin `SavedStateHandle`) no
+cambian. Bloque de un solo paso y un commit.
+
+| Paso | Ámbito | Contenido | Criterios de aceptación | Tests |
+|------|--------|-----------|-------------------------|-------|
+| S1. Borrar la búsqueda | `:presentation` (`search/`) | `SearchUIEvent.ClearSearch`, `SearchMutation.SearchCleared`, su fila en `reduce` (4.5) y en `onEvent` (4.6: cancela `searchJob` y muta). En `SearchScreen`, `onClear` llama a `clearText()`, envía `ClearSearch` y mantiene el foco y el teclado; se quita el comentario que dice que los resultados se quedan | La X lleva a "Busca un libro" desde cualquier estado, sin que una respuesta en curso la sustituya después. Sin peticiones nuevas. Vaciar el campo con el teclado no cambia los resultados. La búsqueda siguiente empieza arriba. Sin cambios en `:domain`, `:data`, cadenas ni dependencias. Done según `CLAUDE.md` | **Reducer:** `SearchCleared` desde `Loading`, `Results`, `Empty`, `Error` e `Initial` da `Initial`. **ViewModel:** con resultados, `ClearSearch` da `Initial` sin llamadas nuevas; durante la primera página y durante la página siguiente, completar después la llamada pendiente deja `Initial`; tras borrar, `LoadNextPage` y `Retry` no hacen nada y una búsqueda nueva funciona |
+
+**Estado guardado:** nada nuevo. Al rotar, cambiar de pestaña o volver de una ficha después de borrar,
+sigue `Initial` (vive en el ViewModel) con el campo vacío; tras el cierre del proceso, también. La
+posición de la lista se descarta al salir la rama `Results` de la composición (4.7).
+
+**Comprobación manual** (el usuario): buscar, bajar por la lista y tocar la X: campo vacío, "Busca un
+libro" y teclado abierto; rotar y cambiar de pestaña: sigue igual; buscar otra vez: la lista empieza
+arriba. Tocar la X mientras carga: no aparecen resultados después.
 
 ## 8. Registro del debate
 

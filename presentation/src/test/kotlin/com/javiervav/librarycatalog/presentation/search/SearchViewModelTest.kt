@@ -248,4 +248,55 @@ class SearchViewModelTest {
         assertEquals(listOf("9"), results().books.map { it.id })
         assertEquals(0, results().lastLoadedPage)
     }
+
+    @Test
+    fun `ClearSearch with results goes back to Initial without new requests`() {
+        searchWithResults()
+
+        viewModel.onEvent(SearchUIEvent.ClearSearch)
+
+        assertEquals(SearchUIState.Initial, viewModel.state.value)
+        assertEquals(1, repository.calls.size)
+    }
+
+    @Test
+    fun `ClearSearch cancels a first page load in progress`() {
+        viewModel.onEvent(SearchUIEvent.Search("dune"))
+        val first = repository.calls.last()
+
+        viewModel.onEvent(SearchUIEvent.ClearSearch)
+        first.result.complete(page("1"))
+
+        assertEquals(SearchUIState.Initial, viewModel.state.value)
+    }
+
+    @Test
+    fun `ClearSearch cancels a next page load in progress`() {
+        searchWithResults()
+        viewModel.onEvent(SearchUIEvent.LoadNextPage)
+        val nextPage = repository.calls.last()
+
+        viewModel.onEvent(SearchUIEvent.ClearSearch)
+        nextPage.result.complete(page("3"))
+
+        assertEquals(SearchUIState.Initial, viewModel.state.value)
+    }
+
+    @Test
+    fun `after ClearSearch paging and Retry do nothing and a new search works`() {
+        searchWithResults()
+        viewModel.onEvent(SearchUIEvent.ClearSearch)
+
+        viewModel.onEvent(SearchUIEvent.LoadNextPage)
+        viewModel.onEvent(SearchUIEvent.Retry)
+
+        assertEquals(SearchUIState.Initial, viewModel.state.value)
+        assertEquals(1, repository.calls.size)
+
+        viewModel.onEvent(SearchUIEvent.Search("emma"))
+        repository.calls.last().result.complete(page("9"))
+
+        assertEquals("emma", results().query)
+        assertEquals(listOf("9"), results().books.map { it.id })
+    }
 }

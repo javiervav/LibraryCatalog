@@ -1,6 +1,10 @@
 # Pantalla: Búsqueda y resultados
 
-Estado: Approved (2026-12-09). Cambio del 2026-12-11: al abrir la app el campo no tiene el
+Estado: Approved (2026-12-09). Cambio del 2026-12-29: la X de borrar vuelve además al estado
+inicial (ver "Interacciones"); palabras del usuario: "Cuando se hace click sobre la X en el
+input field de la búsqueda, además de borrar lo escrito, quiero que se borren las obras
+mostradas, es decir, que se vuelva a mostrar la pantalla de \"Busca un libro\"." Cambio del
+2026-12-11: al abrir la app el campo no tiene el
 foco y el teclado no se abre; palabras del usuario: "Cuando abro la app, el input field del
 buscador tiene el foco, así que se abre directamente el teclado. No quiero que haga eso,
 porque si quiero abrir la app e ir a favoritos, tengo que cerrar primero el teclado y es un
@@ -104,10 +108,17 @@ Notas:
 - **Campo vacío:** el botón de buscar está desactivado (visualmente apagado y no
   pulsable) mientras el campo esté vacío o solo tenga espacios. Sin mensaje de error. La
   tecla "Buscar" del teclado no hace nada en ese caso.
-- **Borrar (X):** vacía el campo y devuelve el foco con el teclado visible (sin cambios el
-  2026-12-11: la X solo aparece con texto y se pulsa por decisión de la persona; Minor,
-  revertible en una línea). No borra los
-  resultados mostrados hasta lanzar otra búsqueda.
+- **Borrar (X):** vacía el campo, quita lo que haya de la búsqueda (total, lista, pie de
+  lista, "Sin resultados" o error) y vuelve al estado inicial (1), con el foco en el campo y el
+  teclado visible. (Cambio del 2026-12-29; antes los resultados se mantenían.)
+  - Con una búsqueda o una carga de más resultados en curso, la cancela: una respuesta tardía
+    no se muestra.
+  - La búsqueda borrada no se recupera: tampoco al cambiar de pestaña, rotar o volver a la
+    app. La siguiente lista empieza arriba.
+  - Sin confirmación, "Deshacer" ni anuncio propio para TalkBack; la descripción sigue siendo
+    "Borrar texto".
+  - Solo la X hace esto: borrar el texto con el teclado no quita los resultados. (Los cuatro
+    puntos son decisiones Minor del designer.)
 - **Nueva búsqueda:** sustituye a la anterior y cancela la que estuviera en curso.
 - **Tocar un resultado:** abre la ficha con la transición por defecto del sistema de
   navegación (sin transición de contenedor propia). Al volver, la lista y la posición se
