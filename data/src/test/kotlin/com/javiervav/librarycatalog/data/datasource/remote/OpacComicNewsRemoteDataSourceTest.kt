@@ -43,7 +43,7 @@ class OpacComicNewsRemoteDataSourceTest {
                 .body(body.toResponseBody(contentType.toMediaType()))
                 .build()
         }
-        private val client = DataModule.provideOkHttpClient(AppInfo("1.0", "16"))
+        val client = DataModule.provideOkHttpClient(AppInfo("1.0", "16"))
             .newBuilder()
             .addInterceptor(terminal)
             .build()
@@ -109,8 +109,9 @@ class OpacComicNewsRemoteDataSourceTest {
 
         assertFailsWith<SourceException> { pageHarness.source.getPage(1) }
         assertFailsWith<SourceException> { rssHarness.source.getAllIds() }
-        assertEquals(1, pageHarness.requests.size)
-        assertEquals(1, rssHarness.requests.size)
+        // The canned interceptor ends the chain before OkHttp could follow, so check the client.
+        assertEquals(false, pageHarness.client.followRedirects)
+        assertEquals(false, rssHarness.client.followRedirects)
     }
 
     @Test
