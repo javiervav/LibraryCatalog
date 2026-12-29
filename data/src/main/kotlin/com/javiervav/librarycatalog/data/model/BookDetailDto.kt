@@ -14,4 +14,6 @@ internal data class BookDetailDto(
     val items: List<ItemDto>,
     /** True if div#bookcover contains an element [id=local-thumbnail-preview] (span or div). */
     val hasLocalCoverSlot: Boolean,
+    /** Authors of the author line linked by authority number; unique, in page order. */
+    val linkedAuthors: List<AuthorDto>,
 )

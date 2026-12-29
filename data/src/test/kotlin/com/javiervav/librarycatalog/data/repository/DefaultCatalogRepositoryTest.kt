@@ -112,6 +112,7 @@ class DefaultCatalogRepositoryTest {
             ItemDto("Other library", "Sala", "N B", "InStock", "available", "Dispoñible", null),
         ),
         hasLocalCoverSlot = slot,
+        linkedAuthors = emptyList(),
     )
 
     @Test

@@ -2,6 +2,8 @@ package com.javiervav.librarycatalog.data.model
 
 import com.javiervav.librarycatalog.data.datasource.remote.parseBookDetail
 import com.javiervav.librarycatalog.domain.model.BookCopyModel
+import com.javiervav.librarycatalog.domain.model.AuthorId
+import com.javiervav.librarycatalog.domain.model.AuthorModel
 import com.javiervav.librarycatalog.domain.model.BookId
 import com.javiervav.librarycatalog.domain.model.CopyStatusModel
 import kotlin.test.Test
@@ -123,6 +125,7 @@ class BookDetailConversionsTest {
                 item(callNumber = "second"),
             ),
             hasLocalCoverSlot = false,
+            linkedAuthors = listOf(AuthorDto("7", "Loeb, Jeph"), AuthorDto("8", "Sale, Tim")),
         )
 
         val model = dto.toModel()
@@ -135,11 +138,18 @@ class BookDetailConversionsTest {
         assertEquals(listOf("1", "2"), model.isbns)
         assertEquals("S", model.summary)
         assertEquals(listOf("first", "second"), model.copies.map { it.callNumber })
+        assertEquals(
+            listOf(
+                AuthorModel(AuthorId("7"), "Loeb, Jeph"),
+                AuthorModel(AuthorId("8"), "Sale, Tim"),
+            ),
+            model.linkedAuthors,
+        )
     }
 
     @Test
     fun `no copies at the target library gives empty list`() {
-        val dto = BookDetailDto("1", "T", emptyList(), null, null, emptyList(), null, listOf(item(homeLibrary = "Other")), false)
+        val dto = BookDetailDto("1", "T", emptyList(), null, null, emptyList(), null, listOf(item(homeLibrary = "Other")), false, emptyList())
 
         val model = dto.toModel()
 
@@ -177,7 +187,8 @@ class BookDetailConversionsTest {
     @Test
     fun `detail ISBNs give the first valid ISBN-13 and invalid or absent give null`() {
         fun cover(vararg isbns: String) =
-            BookDetailDto("1", "T", emptyList(), null, null, isbns.toList(), null, emptyList(), false).toModel().coverIsbn
+            BookDetailDto("1", "T", emptyList(), null, null, isbns.toList(), null, emptyList(), false, emptyList())
+                .toModel().coverIsbn
 
         assertEquals("9788432236372", cover("9788432236372"))
         assertEquals("9788484311515", cover("84-8431-151-1"))
@@ -240,7 +251,7 @@ class BookDetailConversionsTest {
     @Test
     fun `detail without ISBN and with a local slot gives its biblionumber as local id`() {
         fun dto(isbns: List<String>, slot: Boolean) =
-            BookDetailDto("1567555", "T", emptyList(), null, null, isbns, null, emptyList(), slot)
+            BookDetailDto("1567555", "T", emptyList(), null, null, isbns, null, emptyList(), slot, emptyList())
 
         assertEquals("1567555", dto(emptyList(), true).toModel().localCoverId)
         assertEquals("1567555", dto(listOf("1130-9091"), true).toSearchResultDto().toModel().localCoverId)

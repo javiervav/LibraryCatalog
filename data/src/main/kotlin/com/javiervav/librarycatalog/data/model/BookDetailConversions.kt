@@ -1,5 +1,7 @@
 package com.javiervav.librarycatalog.data.model
 
+import com.javiervav.librarycatalog.domain.model.AuthorId
+import com.javiervav.librarycatalog.domain.model.AuthorModel
 import com.javiervav.librarycatalog.domain.model.BookCopyModel
 import com.javiervav.librarycatalog.domain.model.BookDetailModel
 import com.javiervav.librarycatalog.domain.model.BookId
@@ -24,8 +26,11 @@ internal fun BookDetailDto.toModel(): BookDetailModel {
         copies = items.filter { it.isFromTargetLibrary() }.map { it.toModel() },
         coverIsbn = coverIsbn,
         localCoverId = localCoverIdFor(coverIsbn, hasLocalCoverSlot, biblionumber),
+        linkedAuthors = linkedAuthors.map { it.toModel() },
     )
 }
+
+internal fun AuthorDto.toModel(): AuthorModel = AuthorModel(id = AuthorId(authorityId), name = name)
 
 internal fun ItemDto.toModel(): BookCopyModel = BookCopyModel(
     status = toStatus(),
