@@ -22,7 +22,10 @@ import androidx.compose.ui.unit.dp
 import com.javiervav.librarycatalog.presentation.R
 import com.javiervav.librarycatalog.presentation.common.ErrorUIModel
 
-/** Design states 7 and 8. Announced with high priority (design, "Accesibilidad"). */
+/**
+ * Design states 7 and 8. Announced with high priority (visual-criteria.md, sections 6 and 7;
+ * busqueda-y-resultados.md, "Accesibilidad").
+ */
 @Composable
 internal fun ComicNewsError(error: ErrorUIModel, onRetryClick: () -> Unit, modifier: Modifier = Modifier) {
     val (title, text) = when (error) {

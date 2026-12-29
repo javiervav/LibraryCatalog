@@ -207,7 +207,8 @@
     <string name="comicnews_unavailable_title">Lista no disponible</string>
     <string name="comicnews_unavailable_text">La biblioteca ha retirado o cambiado esta lista de novedades.</string>
 
-    <!-- Spoken forms (design, "Accesibilidad"): not visible texts. -->
+    <!-- Spoken forms (visual-criteria.md, sections 6 and 7; busqueda-y-resultados.md,
+         "Accesibilidad"): not visible texts. -->
     <string name="comicnews_loading_announcement">Cargando novedades…</string>
     <string name="comicnews_action_open_detail">Abrir ficha</string>
     <string name="comicnews_book_description">%1$s. %2$s.</string>
