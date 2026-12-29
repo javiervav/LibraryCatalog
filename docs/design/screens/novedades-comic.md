@@ -42,7 +42,8 @@ De arriba abajo:
 3. Cuadrícula de **3 columnas**.
 4. Barra inferior.
 
-Cada celda: portada entera en una caja 3:4 de 104 × 139 dp, título en 2 líneas (siempre reserva
+Cada celda: portada entera en una caja 3:4 que llena la columna, con un máximo de 160 dp de
+ancho (ADR-064; 104 × 139 dp en 360 dp de ancho), título en 2 líneas (siempre reserva
 las 2, para igualar alturas) y autor en 1 línea, ambos con elipsis. Sin tarjeta de fondo, corazón
 ni botones. Toda la celda abre la ficha. Márgenes de 16 dp; 8 dp entre columnas y 12 dp entre
 filas.
@@ -64,8 +65,9 @@ de unos 597). Sin verificar en un dispositivo.
 
 ## 5. Puntito y cuándo es "Nuevo"
 - **Comprobación:** al abrir la app, como mucho una vez al día (día natural), se pide el RSS.
-  Nunca en segundo plano ni con notificaciones. Si falla, no se ve nada y se reintenta en la
-  siguiente apertura.
+  Nunca en segundo plano ni con notificaciones. Si falla, no se ve nada. Solo si no había
+  conexión se reintenta en la siguiente apertura; si el servidor responde con error, se espera al
+  día siguiente (ADR-061, punto 2).
 - **Es nueva** una obra cuyo identificador la app no había visto nunca. No depende de su
   posición ni de cuántas páginas se hayan cargado.
 - **La primera vez** se toman todas como vistas: ni puntito ni etiquetas.
@@ -84,8 +86,8 @@ etiquetas y colores. Puntito sin número en la **esquina superior derecha del ic
 etiqueta. Atrás vuelve a Búsqueda; volver a tocar "Novedades" lleva al principio; cambiar de
 pestaña conserva el estado; la app abre en Búsqueda; la ficha no muestra la barra.
 
-Icono del destino: **pendiente de confirmar**. El mockup dibuja un destello; el designer propone
-`auto_awesome` de Material Icons (sin comprobar arcos ni licencia del fichero).
+Icono del destino: `auto_awesome` de Material Icons, **confirmado por el usuario** ("3. Sí.";
+ADR-063). El mockup dibuja un destello como aproximación.
 
 ## 7. Estados
 
