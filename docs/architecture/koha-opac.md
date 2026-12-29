@@ -244,6 +244,10 @@ González Garcés. Novidades Cómic Adultos". `opac-shelves.pl` no está en `rob
   hueco de portada local.
 - Página siguiente: `div.pages a[rel=next]`. No hay total de obras ni fecha de incorporación.
 - Los ejemplares están dentro de un comentario HTML; la app no los usa.
+- Sin sesión (primera y última página, guardadas por el usuario): misma estructura, y siempre un
+  `div.alert.alert-info` dentro de `div#usershelves`, "Ingrese para crear novas listas", con enlace a
+  `/cgi-bin/koha/opac-user.pl`. **No** indica lista vacía.
+- La última página no trae `a[rel=next]`.
 
 ### RSS (`rss=1&op=view&shelfnumber=681`)
 - 83 obras en una respuesta, sin paginar (verificado en la muestra y en el código).
@@ -253,10 +257,12 @@ González Garcés. Novidades Cómic Adultos". `opac-shelves.pl` no está en `rob
   primera página descendente.
 
 ### Sin verificar en este servidor
-- Lista vacía: según la plantilla de la comunidad, `div.alert.alert-info` sin `table#listcontents`.
+- Lista vacía: según la plantilla de la comunidad (18.11.03, leída con un resumidor, 2026-12-29), sin
+  `table#listcontents` y con un `div.alert.alert-info` propio, "This list is empty.", que enlaza a
+  `opac-main.pl` si `opacuserlogin` está activado. En la Rede parece estarlo: el aviso de "Ingrese"
+  depende de la misma preferencia.
 - Lista inexistente o privada: según esa plantilla, `div.alert.alert-danger`
   (`does_not_exist`, `unauthorized_on_view`).
-- La última página, que no debería traer `a[rel=next]`, y el HTML sin sesión iniciada.
 - Por qué un `curl` de la sesión principal al RSS recibió HTTP 500 con la página de redirección de un
   filtro. A la app no le afecta (abajo).
 

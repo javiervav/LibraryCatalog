@@ -2033,11 +2033,21 @@ internal fun parseComicNewsRss(xml: String): List<String>
      fila sin título o identificador; si se omiten todas, `SourceException`). ISBN con `parseCoins`;
      autor, el primer `a.author` no vacío;
   3. sin tabla y con `div.alert-danger` dentro de `div#usershelves`: `ListUnavailableException`;
-  4. sin tabla y con `div.alert-info` dentro: página vacía;
+  4. sin tabla y con el **aviso de lista vacía** dentro de `div#usershelves`, es decir,
+     `div.alert-info a[href*=opac-main.pl]`: página vacía, sin siguiente;
   5. cualquier otra cosa: `SourceException`.
 
+  Regla del paso 4 (decisión del usuario, 2026-12-29: "muestra un error salvo que la lista esté vacía, con
+  botón de reintentar"): solo cuenta el aviso reconocido, nunca un `div.alert-info` cualquiera. Sin sesión
+  la página lleva siempre otro, "Ingrese para crear novas listas", que enlaza a `opac-user.pl`. Se mira el
+  enlace y no el texto, así que no depende del idioma. Koha 18.11 pone ese enlace en el aviso de vacía
+  cuando el acceso de usuarios está activado, la misma condición que muestra el de "Ingrese".
+
+  Vale igual para todas las páginas: en una posterior a la primera, el aviso significa que la lista se ha
+  acortado y termina la paginación; sin él, es un error y se muestra "Error al cargar más".
+
   Los pasos 3 y 4 salen de la plantilla de la comunidad, sin verificar en la Rede. Si la plantilla real
-  difiere, el usuario ve el error del servicio, que el diseño admite.
+  difiere, una lista vacía se verá como error del servicio con "Reintentar" (diseño, estados 6 y 8).
 - `hasNextPage`: existe `div.pages a[rel=next]`.
 - **El `Content-Type` no se comprueba ni decide el analizador:** el servidor envía el RSS como
   `text/html; charset=UTF-8` (prueba N0, 2026-12-29). La validez la da solo la estructura. N3 lo prueba
@@ -2108,7 +2118,7 @@ internal fun consumesDailyCheck(error: Exception): Boolean
 
 | Pieza | Casos |
 |-------|-------|
-| `parseComicNewsPage` | Página real (20 filas; primera 2212794, última 2209262; hay siguiente); última página; autor ausente; sin `#usershelves`; aviso de error; lista vacía; página del filtro (HTML inventado) |
+| `parseComicNewsPage` | Página real (20 filas; primera 2212794, última 2209262; hay siguiente); última página; autor ausente; sin `#usershelves`; aviso de error, también junto al de "Ingrese"; página del filtro (HTML inventado). Paso 4, sin tabla: aviso de vacía solo y junto al de "Ingrese" (vacía, sin siguiente); solo el de "Ingrese", un `alert-info` sin enlace, y un enlace a `opac-main.pl` fuera de un `alert-info` (los tres, `SourceException`); la página real y la última con la tabla quitada (`SourceException`) |
 | `parseComicNewsRss` | RSS real (83, primero 2194269, último 2212794); repetidos; sin `item`; HTML en lugar de RSS |
 | Repositorio, con fuentes *fake* y reloj fijo | Primera consulta sin nuevas; segunda con dos nuevas; segunda del mismo día sin petición; día siguiente; RSS vacío que no crea línea base; cada tipo de error y el día guardado; página sin línea base; `markAllSeen` conserva `isNew`; un repositorio nuevo sobre la misma fuente local (arranque nuevo) ya no lo da |
 | `consumesDailyCheck` | Cada excepción de la lista, un tiempo agotado y `SourceException` |
