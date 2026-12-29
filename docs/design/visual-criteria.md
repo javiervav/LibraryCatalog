@@ -227,8 +227,8 @@ claro (4,66); surfaceDim no se usa en las pantallas aprobadas.
   (totalmente redondeado); tarjetas y contenedores de 16 dp; botones y chips de 12 dp
   o totalmente redondeados según componente M3.
 - Sin bordes salvo `outline` donde sea necesario para distinguir un campo. Excepción
-  (portadas, 2026-12-17): la caja de la portada lleva esquina de 4 dp y borde decorativo de
-  1 dp `outlineVariant`.
+  (portadas, 2026-12-17): la portada lleva esquina de 4 dp y borde decorativo de 1 dp
+  `outlineVariant`, ajustados a la imagen pintada y no a la caja (2026-12-29).
 - Superficies tonales en lugar de sombras.
 
 ## 4. Espaciado
@@ -236,11 +236,11 @@ claro (4,66); surfaceDim no se usa en las pantallas aprobadas.
 - Cuadrícula de 8 dp (4 dp para ajustes finos).
 - Margen lateral de pantalla: 16 dp en móvil.
 - Separación entre resultados: 8 dp; relleno interior de tarjeta: 16 dp.
-- Portada (2026-12-17): caja de 72 × 96 dp en la lista (12 dp hasta el texto) y de 90 × 120 dp
-  en la ficha (16 dp hasta el texto). Misma caja de 72 × 96 dp y 12 dp en la tarjeta de
-  favorito (2026-12-22, ver sección 9), **sustituida el 2026-12-28** por la fila compacta: caja
-  de 48 × 64 dp, relleno de 8 dp (4 dp a la derecha; excepción al relleno de 16 dp), 8 dp entre
-  elementos, 4 dp entre filas, fila de 80 dp como mínimo.
+- Portada (cajas 2:3, Approved 2026-12-29): 64 × 96 dp en la lista (12 dp hasta el texto),
+  80 × 120 dp en la ficha (16 dp hasta el texto), 43 × 64 dp en Favoritos y, en Novedades, el
+  ancho de la columna (máximo 160 dp).
+- Fila compacta de Favoritos (2026-12-28): relleno de 8 dp (4 dp a la derecha; excepción al
+  relleno de 16 dp), 8 dp entre elementos, 4 dp entre filas, fila de 80 dp como mínimo.
 - Áreas táctiles de al menos 48 × 48 dp.
 
 ## 5. Componentes Material 3 previstos
@@ -309,10 +309,11 @@ screens/novedades-comic.md, sección 6.
 ### Novedades de cómic: cuadrícula y etiqueta "Nuevo" (Approved 2026-12-29)
 
 Palabras del usuario: "M2, apruebo el diseño". Cuadrícula de 3 columnas (2 solo con fuente de
-130 % o más; "sí, 3 columnas salvo con letra muy grande", 2026-12-29), caja de portada de
-104 × 139 dp en 360 dp de ancho, 8 dp entre columnas y 12 dp entre
+130 % o más; "sí, 3 columnas salvo con letra muy grande", 2026-12-29), caja de portada 2:3 de
+104 × 156 dp en 360 dp de ancho (máximo 160 dp de ancho), 8 dp entre columnas y 12 dp entre
 filas; título 12 sp en máximo 2 líneas sin reservar la segunda, autor 12 sp en 1 línea (`onSurfaceVariant`). Etiqueta "Nuevo"
-sobre la portada, arriba a la izquierda, a 4 dp: `primaryContainer` / `onPrimaryContainer`, borde
+sobre la portada, arriba a la izquierda de la imagen (de la caja si no hay imagen), a 4 dp:
+`primaryContainer` / `onPrimaryContainer`, borde
 de 1 dp `primary`, esquina de 8 dp, 11 sp en negrita. Sin colores nuevos; contraste sin
 verificar con herramienta.
 
@@ -468,12 +469,12 @@ Detalle en [screens/portadas.md](screens/portadas.md). Efecto en este documento:
   "sin uso previsto" pasan a usarse: `surfaceContainerLowest` (fondo de la caja de portada) y
   `surfaceContainerHighest` (fondo del relleno propio, con icono `onSurfaceVariant`;
   contraste 7,19 claro y 7,24 oscuro, cálculo a mano ya recogido arriba).
-- **Sección 3 (forma):** caja de portada con esquina de 4 dp y borde de 1 dp `outlineVariant`
-  (decorativo); excepción a las esquinas de 16 dp y a "sin bordes". La esquina de 4 dp frente
+- **Sección 3 (forma):** portada con esquina de 4 dp y borde de 1 dp `outlineVariant`
+  (decorativo), ajustados a la imagen pintada; excepción a las esquinas de 16 dp y a "sin bordes". La esquina de 4 dp frente
   a la marca de agua no está verificada: a confirmar en la prueba del usuario (si se ve
   tocada, 0 dp).
-- **Sección 4 (espaciado):** caja de 3:4 fija en dp (72 × 96 en la lista; 90 × 120 en la
-  ficha) y 12 dp (lista) o 16 dp (ficha) entre la portada y el texto.
+- **Sección 4 (espaciado):** caja de 2:3 fija en dp (64 × 96 en la lista; 80 × 120 en la
+  ficha; 2026-12-29) y 12 dp (lista) o 16 dp (ficha) entre la portada y el texto.
 - **Sección 5 (componentes):** tarjeta de resultado con portada a la izquierda (altura mínima
   128 dp); esqueletos de la lista y de la ficha con hueco de portada.
 - **Sección 6 (movimiento):** fundido de 150 ms del esqueleto a la imagen; sin fundido desde la
@@ -488,8 +489,8 @@ sesión principal: "Apruebo el diseño A." Detalle en
 72 × 96 dp con 12 dp hasta el texto en la tarjeta de favorito. Sección 5: tarjeta de favorito con
 la caja a la izquierda de la cabecera y los ejemplares, y la línea de comprobación o el pie a
 todo el ancho debajo; el esqueleto de la pantalla de Favoritos reserva la caja. Sin colores
-nuevos. **Sustituido el 2026-12-28** (lista compacta): caja de 48 × 64 dp y botón a la derecha;
-el esqueleto reserva la caja nueva.
+nuevos. **Sustituido el 2026-12-28** (lista compacta) y el 2026-12-29: caja de 43 × 64 dp y botón
+a la derecha; el esqueleto reserva la caja nueva.
 
 **Portada ampliada en la ficha (Approved 2026-12-23).** Palabras del usuario, transmitidas por
 la sesión principal: "Apruebo el diseño con las tres recomendaciones". Detalle en

@@ -172,7 +172,8 @@ libro recién añadido "desaparece" entre los demás).
 
 ### Portada en la tarjeta (Approved, 2026-12-22)
 Origen: [favoritos-portadas.md](favoritos-portadas.md), alternativa A; palabras del usuario,
-transmitidas por la sesión principal: "Apruebo el diseño A." Las dos clases de tarjeta llevan la
+transmitidas por la sesión principal: "Apruebo el diseño A." *(Registro: la fila vigente es la
+compacta, con caja de 43 × 64 dp; favoritos-cuadricula.md.)* Las dos clases de tarjeta llevan la
 **caja de portada de la lista** (72 × 96 dp, 12 dp de separación, relleno propio, esqueleto y
 fundido de [portadas.md](portadas.md)) a la **izquierda** de la cabecera (título y corazón) y de
 los ejemplares. La **línea de disponibilidad** con el icono de actualizar (un bloque) o el
@@ -652,7 +653,7 @@ funciona bien. Dame otras opciones" y "Arrastrar es incómodo".
 
 **Con la lista compacta (2026-12-28)** el comportamiento del modo no cambia. Léase "fila" donde
 dice "tarjeta": no hay corazón; el único botón es el de disponibilidad, que se oculta en el modo
-conservando su hueco; la portada es de 48 × 64 dp y las filas miden unos 80 dp. Las menciones de
+conservando su hueco; la portada es de 43 × 64 dp (2026-12-29) y las filas miden unos 80 dp. Las menciones de
 abajo al corazón, a la tarjeta B3 y a sus alturas quedan sin efecto.
 
 ### 12.1 Gesto: cómo se entra

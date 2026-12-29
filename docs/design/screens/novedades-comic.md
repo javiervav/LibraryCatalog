@@ -43,12 +43,13 @@ De arriba abajo:
    del sistema al 130 % o más). Decisión del usuario del 2026-12-29, respuesta literal a "¿Lo dejo
    así, con 3 columnas salvo con letra muy grande?": "sí, 3 columnas salvo con letra muy grande".
    Se elimina la condición de ancho menor de 340 dp: su móvil, de fábrica, mide 339 dp y veía 2
-   columnas. En 339 dp cada columna mide unos 97 dp y la portada unos 97 × 129 dp (cálculo a
+   columnas. En 339 dp cada columna mide unos 97 dp y la caja de portada unos 97 × 146 dp (cálculo a
    mano, sin verificar). La cabecera de la ficha no cambia (portadas.md).
 4. Barra inferior.
 
-Cada celda: portada entera en una caja 3:4 que llena la columna, con un máximo de 160 dp de
-ancho (ADR-064; 104 × 139 dp en 360 dp de ancho), título en 1 o 2 líneas (máximo 2, **sin
+Cada celda: portada entera en una caja 2:3 que llena la columna, con un máximo de 160 dp de
+ancho (104 × 156 dp en 360 dp de ancho; el fondo, el borde y la esquina se ajustan a la imagen,
+centrada; portadas.md, sección 5), título en 1 o 2 líneas (máximo 2, **sin
 reservar la segunda**) y, justo debajo, autor en 1 línea, ambos con elipsis. Sin tarjeta de fondo,
 corazón ni botones. Toda la celda abre la ficha. Márgenes de 16 dp; 8 dp entre columnas y 12 dp
 entre filas.
@@ -57,9 +58,10 @@ Las celdas de una fila se alinean por arriba: las portadas quedan a la misma alt
 siguiente empieza bajo la celda más alta. Dentro de una fila, los autores pueden quedar a distinta
 altura; es el efecto buscado.
 
-Caben 9 obras muy justas en 360 × 800 dp en el peor caso, con un título de 2 líneas en cada fila
-(cálculo a mano: unos 596 dp disponibles y tres filas de unos 597). Cada fila con los tres títulos
-en 1 línea ocupa 16 dp menos. Sin verificar en un dispositivo.
+Con la caja 2:3, en 360 × 800 dp **ya no caben 9 obras enteras** (con la de 3:4 cabían muy
+justas): se ven dos filas completas y la mayor parte de la tercera (cálculo a mano: unos 596 dp
+disponibles y tres filas de unos 648 dp con títulos de 2 líneas, unos 600 con títulos de 1 línea).
+Sin verificar en un dispositivo.
 
 Cambio del 2026-12-29 tras probarlo en el móvil, palabras del usuario: "en el segundo item (y
 varios más) hay un espacio entre el título y el autor. No quiero ese espacio". Antes el título
@@ -67,7 +69,8 @@ reservaba siempre las 2 líneas.
 
 ## 4. Marca "Nuevo" (M2)
 - Etiqueta con la palabra **"Nuevo"** **sobre la portada, arriba a la izquierda**, a 4 dp de los
-  dos bordes.
+  dos bordes **de la imagen pintada**. Sin imagen (cargando o relleno propio), en la esquina de
+  la caja.
 - Fondo `primaryContainer`, texto `onPrimaryContainer`, borde de 1 dp `primary` (para separarla
   de cualquier portada), esquina de 8 dp, texto de 11 sp en negrita, unos 18 dp de alto.
 - Opaca, sin velo ni degradado sobre la imagen. No toca la esquina inferior derecha, donde está
@@ -126,6 +129,10 @@ ADR-063). El mockup dibuja un destello como aproximación.
 | 9 | Lista vacía | "Sin novedades" / "La biblioteca no tiene ahora cómics en su lista de novedades." |
 | 10 | Lista retirada o ya no pública | "Lista no disponible" / "La biblioteca ha retirado o cambiado esta lista de novedades." Si no se puede distinguir del 8, se muestra como 8 |
 | 11 | Fuente grande (130 % o más) | Las 3 columnas pasan a 2; el título sigue con un máximo de 2 líneas y el texto y la etiqueta crecen |
+
+Las celdas fantasma y el relleno propio ocupan la caja entera. La cabecera no tiene esqueleto y el
+pequeño salto al aparecer **se acepta**: un esqueleto de una línea se probó y se **descartó** el
+2026-12-29 ("No me convence nada, queda raro un skeleton de una línea. Deshaz todo").
 
 La lista se pide al entrar por primera vez, se conserva hasta cerrar la app y se carga de 20 en
 20. Sin caché sin conexión ni gesto de actualizar.

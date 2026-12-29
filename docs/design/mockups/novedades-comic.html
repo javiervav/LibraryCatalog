@@ -24,9 +24,12 @@
   .grid { display:grid; gap:12px 8px; grid-template-columns:repeat(3,104px); align-items:start; }
   .grid.two { grid-template-columns:repeat(2,158px); column-gap:12px; }
   .cell { min-width:0; }
-  .cv { position:relative; width:104px; height:139px; border-radius:4px; border:1px solid var(--ov); margin-bottom:4px; background:linear-gradient(160deg,#1F4E79,#0B2239); }
+  .cv { position:relative; width:104px; height:156px; border-radius:4px; border:1px solid var(--ov); margin-bottom:4px; background:linear-gradient(160deg,#1F4E79,#0B2239); }
   .cv.wm::after { content:"TODOSTUSLIBROS"; position:absolute; right:2px; bottom:2px; font-size:6px; color:#fff; background:rgba(0,0,0,.45); padding:1px 2px; }
-  .two .cv { width:158px; height:211px; }
+  .two .cv { width:158px; height:237px; }
+  /* A 3:4 image in the 2:3 box: the frame and the "Nuevo" label follow the painted image. */
+  .cv.g2:not(.none):not(.load) { height:139px; margin-top:8px; margin-bottom:12px; }
+  .two .cv.g2:not(.none):not(.load) { height:211px; margin-top:13px; margin-bottom:17px; }
   .g2 { background:linear-gradient(160deg,#3F7D4E,#16301E); } .g3 { background:linear-gradient(160deg,#C46A2B,#5A2A0C); }
   .g4 { background:linear-gradient(160deg,#7A3B5C,#2B1020); }
   .cv.none { background:var(--hl); border-color:transparent; display:grid; place-items:center; color:var(--var); }
@@ -65,7 +68,7 @@
 <body>
 
 <h1>Novedades de cómic — Approved (2026-12-29)</h1>
-<p class="note">Aproximación web, no una especificación nativa de Material 3. Diseño aprobado: 3 columnas con autor (2 solo con letra muy grande) y marca M2. Las dos primeras obras son las nuevas. Portadas ficticias; la etiqueta gris abajo a la derecha representa la marca de agua de CEGAL. El icono de "Novedades" es auto_awesome (aquí, un destello aproximado) y el puntito, rojo de 10 dp separado del icono. Documento: screens/novedades-comic.md.</p>
+<p class="note">Aproximación web, no una especificación nativa de Material 3. Diseño aprobado: 3 columnas con autor (2 solo con letra muy grande) y marca M2. Las dos primeras obras son las nuevas. Portadas ficticias; la etiqueta gris abajo a la derecha representa la marca de agua de CEGAL. El icono de "Novedades" es auto_awesome (aquí, un destello aproximado) y el puntito, rojo de 10 dp separado del icono. Actualizado el 2026-12-29: caja 2:3 (104 × 156 dp) con el borde ajustado a la imagen. Documento: screens/novedades-comic.md.</p>
 
 <h2>A. Pantalla aprobada (M2)</h2>
 <div class="row">

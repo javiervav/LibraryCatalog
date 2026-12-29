@@ -10,6 +10,12 @@ reservar espacio para portada (sustituida por ADR-046) y ya está integrado en
 [busqueda-y-resultados.md](busqueda-y-resultados.md), [ficha.md](ficha.md),
 [experience.md](../experience.md) y [visual-criteria.md](../visual-criteria.md).
 
+**Caja 2:3 y borde ajustado a la imagen (Approved, 2026-12-29),** tras probarlo en el móvil.
+Palabras del usuario, transmitidas literalmente por la sesión principal: "prueba a ajustar el
+borde a la portada"; "No me gusta que haya tanto padding, queda raro"; "Las portadas quedaron
+perfectas"; y "sí, actualiza el diseño, haz commit y abre el PR". Sustituye a las cajas de 3:4 y
+a las franjas laterales; las medidas vigentes son las de la sección 5.
+
 Mockups (Approved): [portadas-lista.html](../mockups/portadas-lista.html) (la alternativa B
 queda descartada, solo como registro) y [portadas-ficha.html](../mockups/portadas-ficha.html).
 
@@ -47,7 +53,7 @@ afectados se reescribieron el 2026-12-17 para describir el diseño final y ya no
 nota "Propuesta pendiente".
 
 **Favoritos, lista compacta (Approved, 2026-12-28).** La fila de Favoritos usa una caja de
-**48 × 64 dp** (3:4), no la de 72 × 96 dp de la fila anterior de esta tabla. Mismas reglas de
+**43 × 64 dp** (unos 2:3; era de 48 × 64 dp hasta el 2026-12-29), no la de la lista. Mismas reglas de
 caja, relleno, carga, error y accesibilidad (secciones 5 a 9): imagen entera, sin recortar y sin
 nada encima. La marca de agua no se lee a este tamaño (Minor, a confirmar en la prueba). La
 lista de resultados y la ficha no cambian. Ver [favoritos-cuadricula.md](favoritos-cuadricula.md).
@@ -71,7 +77,8 @@ lista de resultados y la ficha no cambian. Ver [favoritos-cuadricula.md](favorit
 
 ### 3.1 Posición y disposición
 
-A la **izquierda**, alineada arriba con el título (el relleno interior de 16 dp se mantiene).
+La caja va a la **izquierda**, alineada arriba con el título (el relleno interior de 16 dp se
+mantiene; la imagen va centrada dentro de la caja, sección 5).
 A su derecha, con 12 dp de separación, la columna de texto de hoy: título (máximo 2 líneas),
 autor y año, disponibilidad. La disponibilidad queda a la izquierda de la esquina inferior
 derecha de la portada: nada se superpone a la imagen. Toda la tarjeta es un único destino
@@ -83,6 +90,9 @@ la portada y después al título, y el texto de la derecha empieza siempre en el
 con futuros elementos de la esquina.
 
 ### 3.2 Alternativas (elegida la A el 2026-12-17; la B queda descartada, solo registro)
+
+Las medidas de esta comparación son las de entonces (3:4). Desde el 2026-12-29 la caja de la
+lista mide **64 × 96 dp** y el texto, unos 220 dp a 360 dp; la altura de la tarjeta no cambia.
 
 | | **A (ELEGIDA): 72 × 96 dp** | B (descartada): 90 × 120 dp |
 |---|---|---|
@@ -117,10 +127,10 @@ descartada porque con fuente grande cortaría texto.
   Las filas sin ISBN (~25 %) usan el mismo hueco, así que la columna de portadas no tiene
   "agujeros" y el texto no baila.
 - **Títulos largos:** el límite de 2 líneas con elipsis se mantiene. A 360 dp el texto
-  mide unos 212 dp: un título largo ocupa 2 líneas igual que hoy.
+  mide unos 220 dp: un título largo ocupa 2 líneas igual que hoy.
 - **Fuentes grandes (hasta 200 %):** la caja no escala con la fuente (es una imagen) y queda
   arriba, alineada con el título. La columna de texto crece hacia abajo. A 200 % el texto
-  de 212 dp es muy estrecho (unos 11 caracteres de título por línea; quinto mockup de la alternativa A); es el
+  de unos 220 dp es muy estrecho (unos 11 caracteres de título por línea; quinto mockup de la alternativa A); es el
   coste de la propuesta y se acepta, porque el título completo está en la ficha y se lee
   entero con TalkBack. Alternativa **no adoptada** por ahora: bajar la caja a 56 × 75 dp con
   fuente de 150 % o más; se decidirá al probar en el móvil (a confirmar en la prueba del
@@ -137,11 +147,12 @@ descartada porque con fuente grande cortaría texto.
 
 ### 4.1 Posición y tamaño
 
-Un hueco de **90 × 120 dp (3:4)**, a la **izquierda de la cabecera**, alineado arriba, con el
-título (headlineSmall), los autores y el año a su derecha, separados 16 dp. 90 dp es el
-límite de nitidez de la imagen a 3x; en pantallas de 4x se amplía algo menos de 1,3x, sin
-pérdida apreciable. Todo va dentro del contenido que se desplaza (la barra superior no
-cambia).
+Una caja de **80 × 120 dp (2:3)**, a la **izquierda de la cabecera**, alineada arriba, con el
+título (headlineSmall), los autores y el año a su derecha, separados 16 dp. La imagen se pinta
+**al inicio** de la caja (no centrada en horizontal), para que su borde izquierdo coincida con el
+margen de la pantalla (sección 5). A 3x son 240 px de ancho, por debajo de los 270 px de la
+imagen; a 4x se amplía unas 1,2 veces. Todo va dentro del contenido que se desplaza (la barra
+superior no cambia).
 
 Razón: la ficha existe para decir dónde está el ejemplar (principio 2 y "Dirección A:
 ejemplares primero", aprobada). Con la portada al lado del título, la cabecera mide unos
@@ -152,7 +163,7 @@ hacia abajo y obliga a ampliar la imagen por encima de su resolución (borrosa).
 ### 4.2 Pantallas estrechas, fuente grande y horizontal
 
 - **Ancho de menos de 340 dp o fuente del sistema de 130 % o más:** la cabecera se apila, con
-  la portada de 90 × 120 dp alineada a la izquierda encima del texto, que ocupa todo el ancho
+  la portada (caja de 80 × 120 dp) alineada a la izquierda encima del texto, que ocupa todo el ancho
   (si no, el título quedaría en columnas de menos de 200 dp y, con fuente grande, de unos
   5 caracteres). Coste: "Dónde encontrarlo" baja de la primera pantalla. Umbrales
   provisionales (Minor, a confirmar en la prueba del usuario en un dispositivo; mockup 5).
@@ -179,7 +190,7 @@ imagen ampliada de la tarjeta de socio". El usuario pidió la función el 2026-1
 | # | Estado | Con portada |
 |---|--------|-------------|
 | 1 | Ideal | Portada (o relleno propio) en la cabecera |
-| 2 | Cargando | Esqueleto con un bloque de 90 × 120 dp junto a las barras de título, autor y año; el resto igual que hoy |
+| 2 | Cargando | Esqueleto con un bloque de 80 × 120 dp junto a las barras de título, autor y año; el resto igual que hoy |
 | 5, 6 | Errores de la ficha | Sin portada (pantalla de error centrada, como hoy) |
 | 7 | Sin ejemplares | Cabecera con portada como el estado 1 |
 | 8 | Datos incompletos | Sin ISBN: relleno propio |
@@ -191,18 +202,32 @@ vio en la lista (aparece sin esqueleto ni fundido); si no, sigue la carga de la 
 
 ## 5. La caja (hueco) de la portada
 
-Misma regla en la lista y en la ficha, con distinto tamaño.
+Misma regla en todas las pantallas con portada, con distinto tamaño. La **caja** es el sitio que
+se reserva; el **marco** (fondo, borde y esquina) es lo que se ve alrededor de la imagen.
 
-- **Tamaño fijo en dp** (72 × 96 en la lista, 90 × 120 en la ficha), proporción 3:4.
-- **La imagen se encaja entera y centrada** (nunca se recorta): una imagen 2:3 o de 120 × 190
-  deja franjas laterales; una más ancha, franjas arriba y abajo. La marca de agua es parte de
-  la imagen y se ve siempre.
-- **Fondo:** `surfaceContainerLowest` (claro #FFFFFF, oscuro #0C0F13). Neutro, no compite con
-  ninguna portada y hace que las franjas parezcan margen de página.
-- **Borde:** 1 dp `outlineVariant` (claro #C3C7CF, oscuro #42474E). Solo delimita la caja:
-  evita que una portada clara se funda con la tarjeta, es decorativo y no transmite
-  información (el contraste de 3:1 no se exige). Excepción acotada a "sin bordes" de la
-  sección 3 de visual-criteria.md.
+| Dónde | Caja (2:3) | Posición de la imagen en la caja |
+|-------|------------|----------------------------------|
+| Lista de resultados | 64 × 96 dp | Centrada |
+| Favoritos | 43 × 64 dp (unos 2:3) | Centrada |
+| Ficha | 80 × 120 dp | Al inicio en horizontal, centrada en vertical |
+| Novedades de cómic | Ancho de la columna, máximo 160 dp; alto en 2:3 (104 × 156 dp a 360 dp) | Centrada |
+
+- **La caja tiene tamaño fijo** (en Novedades, el que da la columna): no cambia cuando llega la
+  imagen, así que ni el texto ni la lista se mueven.
+- **La imagen se encaja entera** y con su proporción real: **nunca se recorta ni se deforma**. La
+  marca de agua es parte de la imagen y se ve siempre.
+- **El marco se ajusta a la imagen pintada,** no a la caja: no hay franjas de fondo. Lo que la
+  imagen no ocupa de la caja queda transparente (se ve la tarjeta o el fondo de pantalla). Una
+  imagen más ancha que 2:3 (por ejemplo 3:4) ocupa todo el ancho y deja hueco arriba y abajo; una
+  más estrecha ocupa todo el alto y deja hueco a los lados. Consecuencia asumida: el borde
+  superior de una imagen más ancha no queda a ras del título.
+- **Fondo:** `surfaceContainerLowest` (claro #FFFFFF, oscuro #0C0F13). Ya no forma franjas.
+- **Borde:** 1 dp `outlineVariant` (claro #C3C7CF, oscuro #42474E), pegado a la imagen: evita que
+  una portada clara se funda con la tarjeta, es decorativo y no transmite información (el
+  contraste de 3:1 no se exige). Excepción acotada a "sin bordes" de la sección 3 de
+  visual-criteria.md.
+- **Esqueleto y relleno propio:** ocupan **la caja entera** (todavía no hay, o no hay, imagen).
+  Cuando llega una imagen de otra proporción, el fundido pasa de la caja a su marco.
 - **Esquina de 4 dp** (no los 16 dp de la tarjeta): una esquina más redonda puede recortar
   los últimos píxeles de la marca de agua. Dónde exactamente cae la marca dentro de la
   imagen no está verificado; si en una prueba con portadas reales se ve tocada, bajar a 0 dp
@@ -211,10 +236,11 @@ Misma regla en la lista y en la ficha, con distinto tamaño.
   degradado ni velo. En particular, la esquina inferior derecha queda libre. Cualquier
   elemento futuro (por ejemplo "nuevo") va fuera de la caja.
   **Excepción (Approved 2026-12-29, solo en Novedades de cómic;** palabras del usuario: "M2,
-  apruebo el diseño"**):** la etiqueta "Nuevo" va sobre la portada, arriba a la izquierda. La
-  esquina inferior derecha y la marca de agua siguen libres, y la imagen sigue entera, sin
-  recortar. Sustituye, solo ahí, la frase anterior sobre "nuevo". Caja de 104 × 139 dp. Ver
-  [novedades-comic.md](novedades-comic.md). La spec la cambia el usuario.
+  apruebo el diseño"**):** la etiqueta "Nuevo" va sobre la portada, arriba a la izquierda **de la
+  imagen pintada** (sin imagen, de la caja: esqueleto o relleno). La esquina inferior derecha y la
+  marca de agua siguen libres, y la imagen sigue entera, sin recortar. Sustituye, solo ahí, la
+  frase anterior sobre "nuevo". Ver [novedades-comic.md](novedades-comic.md). La spec la cambia el
+  usuario.
 
 ## 6. Relleno propio
 
@@ -224,7 +250,8 @@ caja del mismo tamaño muestra:
 - **Fondo:** `surfaceContainerHighest` (claro #DDE2E9, oscuro #32353B), sin borde.
 - **Icono:** un libro abierto, de dos páginas separadas por un hueco (mismo motivo que el
   icono de la app, ver [icono-de-la-app.md](icono-de-la-app.md)), en `onSurfaceVariant`, de
-  un 45 % del ancho de la caja (unos 32 dp en la lista y 40 dp en la ficha), centrado.
+  unos 32 dp en la lista, 24 dp en Favoritos, 40 dp en la ficha y 48 dp en Novedades, centrado
+  en la caja.
 - **Sin texto**, sin el título y sin color de acento: es un hueco tranquilo, no un elemento
   que pida atención. El libro abierto es una silueta de una sola tinta; no copia el degradado
   azul del icono para que no parezca una portada real.
@@ -240,8 +267,8 @@ caja del mismo tamaño muestra:
    #2C323A con brillo #E3E8EF / #383F48, 1,4 s en bucle), sin borde. El resto de la fila se ve
    completo desde el primer momento: el texto no espera a la imagen.
 2. **Sin ISBN:** relleno propio al instante, sin esqueleto (no hay nada que esperar).
-3. **Llega la imagen:** fundido de **150 ms** del esqueleto a la imagen (la caja con su fondo
-   y borde ya están ahí).
+3. **Llega la imagen:** fundido de **150 ms** del esqueleto (la caja entera) a la imagen con su
+   marco ajustado.
 4. **Falla o es relleno de CEGAL:** el mismo fundido de 150 ms del esqueleto al relleno propio.
    Un ISBN que ya falló en esta ejecución muestra el relleno al instante (ADR-048, punto 8).
 5. **Imagen ya en la caché de memoria al componer la fila** (volver a la lista, abrir la
@@ -251,7 +278,7 @@ caja del mismo tamaño muestra:
    relleno sustituyen al esqueleto sin fundido, igual que con el resto de esqueletos
    aprobados. No hay animación de escala, desplazamiento ni "aparición" aparte.
 7. **Primera búsqueda (esqueleto de lista):** cada tarjeta fantasma incluye un bloque de la
-   caja (72 × 96 dp) con el brillo; al llegar los resultados la altura no cambia.
+   caja (64 × 96 dp) con el brillo; al llegar los resultados la altura de la tarjeta no cambia.
 8. Si la red es lenta, el esqueleto de una portada dura hasta que responde o vence el tiempo
    de espera del cliente (valor por defecto de OkHttp, ADR-048; no se muestra ninguna cifra).
    Durante ese tiempo la fila es plenamente utilizable.
@@ -303,7 +330,8 @@ sección 10.
 ### Decisiones Minor tomadas (las toma el designer; la opción más conservadora; el usuario no las ha revisado una a una)
 
 1. Relleno propio: libro abierto de una tinta sobre `surfaceContainerHighest`, sin texto.
-2. Caja con fondo `surfaceContainerLowest` y borde de 1 dp `outlineVariant`; esquina de 4 dp.
+2. Fondo `surfaceContainerLowest` y borde de 1 dp `outlineVariant`; esquina de 4 dp. (Desde el
+   2026-12-29, ajustados a la imagen pintada; sección 5.)
 3. Esqueleto de la portada con el brillo existente; fundido de 150 ms; sin fundido desde la
    caché de memoria y con "reducir animaciones".
 4. Sin distinguir "sin ISBN", "sin portada" y "falló".
@@ -325,6 +353,9 @@ siempre presente con relleno propio, aunque no haya ISBN (excepción asumida al 
 de experience.md), con los cambios que afectan a diseños Approved (sección 1).
 
 ## 13. No verificado (a confirmar en la prueba del usuario)
+
+El usuario probó las portadas con la caja 2:3 y el marco ajustado ("Las portadas quedaron
+perfectas", 2026-12-29). No consta que se comprobara cada punto de esta lista.
 
 - Si la marca de agua toca realmente la esquina de la imagen y la esquina de 4 dp la recorta
   (las portadas del mockup son simuladas).

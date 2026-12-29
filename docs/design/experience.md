@@ -158,7 +158,13 @@ Detalle en [screens/portadas.md](screens/portadas.md). Efecto en los principios:
   indicador de pulsable ni zoom con gestos, que se cierra tocando en cualquier punto. Detalle
   en [screens/portada-ampliada.md](screens/portada-ampliada.md).
 - Sin cambios en la navegación ni en el tono; sin textos nuevos.
-- **Desde el 2026-12-28** la portada de Favoritos mide 48 × 64 dp (lista compacta).
+- **Desde el 2026-12-28** la portada de Favoritos es pequeña (lista compacta).
+- **Desde el 2026-12-29** las cajas son 2:3 y el borde abraza la imagen, sin franjas y sin
+  recortarla nunca ("Las portadas quedaron perfectas"). Las medidas están en portadas.md,
+  sección 5.
+- Las cabeceras de una línea (total de resultados, recuento) no tienen esqueleto: el pequeño
+  salto al aparecer se acepta ("No me convence nada, queda raro un skeleton de una línea.
+  Deshaz todo", 2026-12-29).
 - **Favoritos con portada (Approved 2026-12-22;** palabras del usuario, transmitidas por la
   sesión principal: "Apruebo el diseño A."**):** la tarjeta de favorito lleva la misma portada
   que la lista, a la izquierda; se muestra desde lo ya guardado o en caché, sin pedirla de nuevo

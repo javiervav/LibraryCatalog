@@ -29,6 +29,10 @@ Siguen vigentes los estados de la portada (sección 4), la decisión de relleno 
 conexión, el origen de la imagen y la accesibilidad (decorativa). Las secciones 2, 3 y las
 menciones al corazón y a la escala al arrastrar quedan como registro.
 
+**Caja 2:3 (Approved, 2026-12-29; "Las portadas quedaron perfectas").** La caja de Favoritos mide
+hoy **43 × 64 dp**, con el marco ajustado a la imagen ([portadas.md](portadas.md), sección 5). Las
+medidas de 72 × 96 y 48 × 64 dp de este documento son registro.
+
 ## 1. Qué se propone (resumen)
 
 Reutilizar **exactamente** la caja de portada de la lista de resultados (72 × 96 dp, esquina de
