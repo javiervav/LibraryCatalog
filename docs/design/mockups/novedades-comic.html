@@ -32,8 +32,8 @@
   .cv.none { background:var(--hl); border-color:transparent; display:grid; place-items:center; color:var(--var); }
   .cv.load, .sk { background:#D6DCE6; border-color:transparent; }
   .sk { border-radius:6px; height:10px; margin-bottom:6px; }
-  h3 { margin:0; font-size:12px; line-height:16px; height:32px; font-weight:500; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
-  .two h3 { font-size:14px; line-height:18px; height:36px; }
+  h3 { margin:0; font-size:12px; line-height:16px; font-weight:500; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+  .two h3 { font-size:14px; line-height:18px; }
   .au { font-size:12px; line-height:16px; color:var(--var); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .two .au { font-size:14px; line-height:18px; }
   /* Markers */
@@ -45,7 +45,7 @@
   .slot { height:20px; }
   .sec { grid-column:1 / -1; font-size:14px; font-weight:500; color:var(--primary); height:20px; }
   .br { grid-column-start:1; }
-  .xl h3 { font-size:24px; line-height:30px; height:60px; } .xl .chip { font-size:20px; line-height:26px; } .xl .au { font-size:24px; line-height:30px; }
+  .xl h3 { font-size:24px; line-height:30px; } .xl .chip { font-size:20px; line-height:26px; } .xl .au { font-size:24px; line-height:30px; }
   .nav { flex:none; height:64px; background:var(--card); display:flex; align-items:center; }
   .gest { flex:none; height:24px; background:var(--card); }
   .dest { flex:1; display:flex; flex-direction:column; align-items:center; gap:2px; font-size:11px; font-weight:500; color:var(--var); }
@@ -65,7 +65,7 @@
 <body>
 
 <h1>Novedades de cómic — Approved (2026-12-29)</h1>
-<p class="note">Aproximación web, no una especificación nativa de Material 3. Diseño aprobado: 3 columnas con autor y marca M2. Las dos primeras obras son las nuevas. Portadas ficticias; la etiqueta gris abajo a la derecha representa la marca de agua de CEGAL. El icono de "Novedades" está pendiente de confirmar. Documento: screens/novedades-comic.md.</p>
+<p class="note">Aproximación web, no una especificación nativa de Material 3. Diseño aprobado: 3 columnas con autor (2 solo con letra muy grande) y marca M2. Las dos primeras obras son las nuevas. Portadas ficticias; la etiqueta gris abajo a la derecha representa la marca de agua de CEGAL. El icono de "Novedades" está pendiente de confirmar. Documento: screens/novedades-comic.md.</p>
 
 <h2>A. Pantalla aprobada (M2)</h2>
 <div class="row">
@@ -93,7 +93,8 @@
     <div class="annot">Fila 1: esqueleto de portada. Fila 2: relleno propio.</div></div>
   <div class="frame"><div class="label">Cargando más / error al cargar más</div><div class="phone" data-screen="more"></div>
     <div class="annot">Juntos solo para verlos; nunca aparecen a la vez.</div></div>
-  <div class="frame"><div class="label">Fuente grande: 2 columnas</div><div class="phone xl" data-screen="xl"></div></div>
+  <div class="frame"><div class="label">Fuente grande: 2 columnas</div><div class="phone xl" data-screen="xl"></div>
+    <div class="annot">Solo con fuente del sistema al 130 % o más. El ancho de la pantalla no cambia el número de columnas.</div></div>
   <div class="frame"><div class="label">Sin conexión</div><div class="phone" data-msg="Sin conexión|No se pudo conectar con el catálogo. Comprobar la conexión e intentar de nuevo.|Reintentar"></div></div>
   <div class="frame"><div class="label">Error del servicio</div><div class="phone" data-msg="El catálogo no responde|El servicio del catálogo ha fallado. Intentar de nuevo en unos minutos.|Reintentar"></div></div>
   <div class="frame"><div class="label">Lista vacía</div><div class="phone" data-msg="Sin novedades|La biblioteca no tiene ahora cómics en su lista de novedades.|"></div></div>

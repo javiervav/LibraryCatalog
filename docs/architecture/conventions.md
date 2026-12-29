@@ -356,7 +356,7 @@ y `.md` hace que GitHub lo muestre con formato.
 
 ## Novedades de cómic — vigente (2026-12-29)
 
-> ADR-060 a ADR-064 Accepted. El reviewer exige estas filas en los pasos N1 a N9 (`ui-models.md`, 7.14).
+> ADR-060 a ADR-064 Accepted. El reviewer exige estas filas en los pasos N1 a N10 (`ui-models.md`, 7.14).
 > Son las únicas excepciones a "solo como respuesta a una acción del usuario" y a "nada se dibuja
 > encima" de la portada.
 

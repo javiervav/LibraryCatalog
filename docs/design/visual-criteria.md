@@ -299,9 +299,10 @@ superior derecha del icono de "Novedades". Icono del destino pendiente de confir
 
 ### Novedades de cómic: cuadrícula y etiqueta "Nuevo" (Approved 2026-12-29)
 
-Palabras del usuario: "M2, apruebo el diseño". Cuadrícula de 3 columnas (2 con fuente de 130 % o
-más o ancho menor de 340 dp), caja de portada de 104 × 139 dp, 8 dp entre columnas y 12 dp entre
-filas; título 12 sp en 2 líneas, autor 12 sp en 1 línea (`onSurfaceVariant`). Etiqueta "Nuevo"
+Palabras del usuario: "M2, apruebo el diseño". Cuadrícula de 3 columnas (2 solo con fuente de
+130 % o más; "sí, 3 columnas salvo con letra muy grande", 2026-12-29), caja de portada de
+104 × 139 dp en 360 dp de ancho, 8 dp entre columnas y 12 dp entre
+filas; título 12 sp en máximo 2 líneas sin reservar la segunda, autor 12 sp en 1 línea (`onSurfaceVariant`). Etiqueta "Nuevo"
 sobre la portada, arriba a la izquierda, a 4 dp: `primaryContainer` / `onPrimaryContainer`, borde
 de 1 dp `primary`, esquina de 8 dp, 11 sp en negrita. Sin colores nuevos; contraste sin
 verificar con herramienta.

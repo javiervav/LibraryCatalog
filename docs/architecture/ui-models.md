@@ -2316,16 +2316,23 @@ el estado. Lo crea `AppNavigation` fuera de `NavDisplay`, así que vive con la a
 la consulta.
 
 ### 5h.5 Notas para la pantalla
-- `LazyVerticalGrid` con 3 columnas, o 2 con fuente de 130 % o más o ancho menor de 340 dp (función pura
-  con test; reutiliza los umbrales de `shouldStackDetailHeader`). Clave `id`. Cabecera, "cargando más" y
-  su error ocupan todas las columnas. Estado con `rememberLazyGridState()`.
+- `LazyVerticalGrid` con 3 columnas, o 2 solo con fuente de 130 % o más, sea cual sea el ancho (decisión
+  del usuario, 2026-12-29: "sí, 3 columnas salvo con letra muy grande"). Función pura con test,
+  `comicNewsColumns(fontScale: Float): Int`, con umbral propio de `comicnews` (1,3) y la tolerancia
+  `CoverDefaults.FONT_SCALE_EPSILON`. No llama a `shouldStackDetailHeader`: la cabecera de la ficha
+  conserva sus dos condiciones (5f.4) y cada regla cambia por separado.
+- Clave `id`. Cabecera, "cargando más" y su error ocupan todas las columnas. Estado con
+  `rememberLazyGridState()`.
 - `LoadNextPage` cuando quedan 5 obras o menos por ver.
 - Portada: `CoverSize.NEWS`, que llena la columna en 3:4 con un máximo de 160 dp de ancho; medidas en
   `CoverDefaults`. Pulsar la celda es pulsar la portada: la caja no tiene toque propio.
 - Etiqueta "Nuevo": composable `NewBadge` del paquete `comicnews`, colocado por la celda sobre la caja a
   4 dp de arriba y del inicio. `CoverImage` no sabe de ella. Sin altura fija, para que crezca con la
   fuente. Colores del diseño, sección 4.
-- El título reserva siempre 2 líneas; el autor, 1 línea, y no se pinta si falta.
+- El título ocupa 1 o 2 líneas (`maxLines = 2`, elipsis), sin reservar la segunda (sin `minLines`): el
+  autor va justo debajo. Decisión del usuario, 2026-12-29: "hay un espacio entre el título y el autor.
+  No quiero ese espacio". El autor, 1 línea, y no se pinta si falta. Las celdas se alinean por arriba,
+  así que los autores de una fila pueden quedar a distinta altura.
 - El esqueleto tiene las mismas columnas y medidas que la cuadrícula.
 - Textos: diseño, secciones 7 y 8. "{n} nuevos" y "{n} cómics" son `plurals`.
 
@@ -3406,7 +3413,7 @@ que queden sin uso se borran en el paso que los deja así, con su entrada en
 | 6 | T4 | Modo "Mover": subir, bajar, mantener, "Listo" y X | Igual que antes; las filas no saltan al entrar ni al salir |
 | 7 | T6 | Lista completa | Unas 7 obras a la vista; portadas reconocibles |
 
-### 7.14 Novedades de cómic (bloque `feature/comic-news`, pasos N0 a N9) — **N1 a N9 LISTOS, en orden** (2026-12-29)
+### 7.14 Novedades de cómic (bloque `feature/comic-news`, pasos N0 a N10) — **N1 a N10 LISTOS, en orden** (2026-12-29)
 
 Diseño Approved y ADR-060 a ADR-064 Accepted. **N0 superado** (2026-12-29): RSS y lista válidos con el
 cliente de la app (`koha-opac.md`, 5b); sin plan B. Modelos: 5h; contratos: `contracts.md`,
@@ -3428,6 +3435,7 @@ cambia a la vista ni hace peticiones nuevas.
 | N7. ViewModels | `:presentation` | `ComicNewsViewModel` y `ComicNewsBadgeViewModel` | Carga, páginas, reintentos y marcar vistas solo con la lista cargada; el fallo de la consulta diaria no se ve |
 | N8. Pantalla | `:presentation` | `ComicNewsScreen`, celda, `NewBadge`, esqueleto, estados, textos y `CoverSize.NEWS` | Regla de columnas. Lista, ficha y Favoritos, iguales que antes |
 | N9. Navegación | `:presentation` | Cuarto destino, barra de cuatro huecos, puntito, icono `auto_awesome` (confirmado por el usuario) con su entrada en `THIRD_PARTY_NOTICES.md` y creación del `ComicNewsBadgeViewModel` | `TabNavigationTest` con el destino nuevo |
+| N10. Ajustes tras probar — **LISTO** (2026-12-29) | `:presentation` | Reglas de columnas y de título de 5h.5. `comicNewsColumns` pierde el parámetro de ancho y deja de usar `shouldStackDetailHeader`; `ComicNewsScreen` ya no calcula el ancho de la ventana; el título de la celda pierde `minLines`. KDoc e imports al día. Sin cambios en `DetailHeaderLayout.kt` ni `CoverDefaults.kt` | `ComicNewsLayoutTest`: 1,0, 1,15 y 1,28 → 3; 1,29 (tolerancia), 1,3 y 2,0 → 2; se borra el caso de ventana estrecha. `DetailHeaderLayoutTest` pasa sin tocarlo. El título, sin test unitario |
 
 Con el plan B, que exige otra autorización del usuario (ADR-060, Decision), `parseComicNewsRss` y
 `getAllIds` no se escriben, y N5 usa `newIdsInFirstPage`.
@@ -3473,6 +3481,7 @@ ellas se puede empezar, pero el final de la lista queda probado solo con HTML in
 | 6 | Abrir en modo avión | Ningún aviso; en Novedades, "Sin conexión" y "Reintentar" |
 | 7 | Etiqueta sobre portadas claras y oscuras; tema oscuro; fuente al 130 % y al 200 % | Legible y sin tapar la marca de agua; 2 columnas con fuente grande |
 | 8 | Barra con cuatro elementos y fuente grande | Las etiquetas caben |
+| 9 | Tras N10: Novedades con la letra del móvil tal como está | 3 columnas; el autor, pegado al título también cuando este ocupa 1 línea |
 
 Para probar la 4 sin esperar, el developer puede preparar una versión de prueba, sin commit, que marque
 dos obras conocidas como no vistas.

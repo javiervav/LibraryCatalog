@@ -39,17 +39,31 @@ De arriba abajo:
 1. Barra superior "Novedades".
 2. Cabecera "Cómic de adultos · 83 cómics · 2 nuevos" (se desplaza con la cuadrícula). Sin la
    parte de nuevos si no hay; solo "Cómic de adultos" si no se ha podido leer el RSS.
-3. Cuadrícula de **3 columnas**.
+3. Cuadrícula de **3 columnas** a cualquier ancho; solo pasan a 2 con letra muy grande (fuente
+   del sistema al 130 % o más). Decisión del usuario del 2026-12-29, respuesta literal a "¿Lo dejo
+   así, con 3 columnas salvo con letra muy grande?": "sí, 3 columnas salvo con letra muy grande".
+   Se elimina la condición de ancho menor de 340 dp: su móvil, de fábrica, mide 339 dp y veía 2
+   columnas. En 339 dp cada columna mide unos 97 dp y la portada unos 97 × 129 dp (cálculo a
+   mano, sin verificar). La cabecera de la ficha no cambia (portadas.md).
 4. Barra inferior.
 
 Cada celda: portada entera en una caja 3:4 que llena la columna, con un máximo de 160 dp de
-ancho (ADR-064; 104 × 139 dp en 360 dp de ancho), título en 2 líneas (siempre reserva
-las 2, para igualar alturas) y autor en 1 línea, ambos con elipsis. Sin tarjeta de fondo, corazón
-ni botones. Toda la celda abre la ficha. Márgenes de 16 dp; 8 dp entre columnas y 12 dp entre
-filas.
+ancho (ADR-064; 104 × 139 dp en 360 dp de ancho), título en 1 o 2 líneas (máximo 2, **sin
+reservar la segunda**) y, justo debajo, autor en 1 línea, ambos con elipsis. Sin tarjeta de fondo,
+corazón ni botones. Toda la celda abre la ficha. Márgenes de 16 dp; 8 dp entre columnas y 12 dp
+entre filas.
 
-Caben 9 obras muy justas en 360 × 800 dp (cálculo a mano: unos 596 dp disponibles y tres filas
-de unos 597). Sin verificar en un dispositivo.
+Las celdas de una fila se alinean por arriba: las portadas quedan a la misma altura y la fila
+siguiente empieza bajo la celda más alta. Dentro de una fila, los autores pueden quedar a distinta
+altura; es el efecto buscado.
+
+Caben 9 obras muy justas en 360 × 800 dp en el peor caso, con un título de 2 líneas en cada fila
+(cálculo a mano: unos 596 dp disponibles y tres filas de unos 597). Cada fila con los tres títulos
+en 1 línea ocupa 16 dp menos. Sin verificar en un dispositivo.
+
+Cambio del 2026-12-29 tras probarlo en el móvil, palabras del usuario: "en el segundo item (y
+varios más) hay un espacio entre el título y el autor. No quiero ese espacio". Antes el título
+reservaba siempre las 2 líneas.
 
 ## 4. Marca "Nuevo" (M2)
 - Etiqueta con la palabra **"Nuevo"** **sobre la portada, arriba a la izquierda**, a 4 dp de los
@@ -103,7 +117,7 @@ ADR-063). El mockup dibuja un destello como aproximación.
 | 8 | Error del servicio | "El catálogo no responde" / "El servicio del catálogo ha fallado. Intentar de nuevo en unos minutos." / "Reintentar" |
 | 9 | Lista vacía | "Sin novedades" / "La biblioteca no tiene ahora cómics en su lista de novedades." |
 | 10 | Lista retirada o ya no pública | "Lista no disponible" / "La biblioteca ha retirado o cambiado esta lista de novedades." Si no se puede distinguir del 8, se muestra como 8 |
-| 11 | Fuente grande (130 % o más) o ancho menor de 340 dp | Las 3 columnas pasan a 2; el título sigue en 2 líneas y el texto y la etiqueta crecen |
+| 11 | Fuente grande (130 % o más) | Las 3 columnas pasan a 2; el título sigue con un máximo de 2 líneas y el texto y la etiqueta crecen |
 
 La lista se pide al entrar por primera vez, se conserva hasta cerrar la app y se carga de 20 en
 20. Sin caché sin conexión ni gesto de actualizar.

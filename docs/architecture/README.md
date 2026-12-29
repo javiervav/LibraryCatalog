@@ -82,7 +82,8 @@ en debate y no deben implementarse.
 
 ## Documentos
 
-**Novedades de cómic (2026-12-29): vigente, N0 superado y N1 a N9 listos para el developer** (ADR-060 a ADR-064 Accepted).
+**Novedades de cómic (2026-12-29): vigente, N0 superado y N1 a N10 listos para el developer** (ADR-060 a ADR-064 Accepted).
+N10 (`ui-models.md`, 5h.5 y 7.14) recoge dos decisiones del usuario tras probar la pantalla, sin ADR.
 Secciones nuevas: `koha-opac.md` 5b (hechos), `contracts.md` 3e y 4d, `ui-models.md` 5h y 7.14,
 `navigation.md` 6c, y las partes de Novedades de `conventions.md` y `modules.md`.
 
