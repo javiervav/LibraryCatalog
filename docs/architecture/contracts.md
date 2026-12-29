@@ -1925,6 +1925,189 @@ URL `cegalCoverUrl("9788410287433")`:
 No se prueba la caché de extremo a extremo (haría falta `MockWebServer`, fuera de ADR-012): se ve en
 la prueba del usuario (`ui-models.md`, 7.8.3, comprobación 21).
 
+## 3e. Dominio de Novedades de cómic (`:domain`) — **plan, no vigente** (2026-12-29)
+
+> Deriva de [ADR-060](adr/ADR-060-fuente-de-novedades-de-comic.md),
+> [ADR-061](adr/ADR-061-consulta-diaria-de-novedades-al-abrir.md) y
+> [ADR-062](adr/ADR-062-comics-vistos-en-el-dispositivo.md), los tres **Proposed**. No implementar.
+
+```kotlin
+// domain.model
+data class ComicNewsBookModel(
+    val id: BookId,
+    /** Full text of the row, responsibility statement included. The UI shortens it. */
+    val title: String,
+    /** Main author as the OPAC gives it ("Surname, Name"), or null. */
+    val author: String?,
+    /** Same rules as BookSummaryModel (ADR-050, ADR-051). At most one of the two is not null. */
+    val coverIsbn: String?,
+    val localCoverId: String?,
+    /** Never seen before this app launch (ADR-062). Computed when the page is loaded. */
+    val isNew: Boolean,
+)
+
+data class ComicNewsPageModel(val books: List<ComicNewsBookModel>, val hasMore: Boolean)
+
+data class ComicNewsStatusModel(
+    /** Drives the dot of the bottom bar. */
+    val hasUnseen: Boolean,
+    /** Unseen books plus the ones seen during this app launch. */
+    val newCount: Int,
+    /** Books in the list as of the last check, or null if that check failed or never ran. */
+    val totalCount: Int?,
+)
+
+// domain.error
+sealed interface ComicNewsError {
+    data object Network : ComicNewsError
+    data object Source : ComicNewsError
+    /** The OPAC says the list does not exist or is no longer public. */
+    data object ListUnavailable : ComicNewsError
+}
+
+// domain.repository
+interface ComicNewsRepository {
+    fun observeStatus(): Flow<ComicNewsStatusModel>
+
+    /**
+     * At most one request per calendar day (ADR-061). Success without any request if today's
+     * check is already done or the switch is off. The caller ignores the failure.
+     */
+    suspend fun checkForNews(): Outcome<Unit, ComicNewsError>
+
+    /** page is 0-based. One request. */
+    suspend fun getPage(page: Int): Outcome<ComicNewsPageModel, ComicNewsError>
+
+    /** Everything unseen becomes seen; it stays "new" until the next app launch. Idempotent. */
+    suspend fun markAllSeen()
+}
+```
+
+Casos de uso, uno por operación, solo reenvían: `ObserveComicNewsStatusUseCase`,
+`CheckComicNewsUseCase`, `GetComicNewsPageUseCase` y `MarkComicNewsSeenUseCase`. En `testFixtures`:
+`FakeComicNewsRepository` y `aComicNewsBookModel(...)`.
+
+- Una lista vacía es `Success` con `books` vacía, no un error.
+- `CatalogError` no cambia: ninguna otra pantalla se ve afectada por el error nuevo.
+
+## 4d. Datos de Novedades de cómic (`:data`, internos) — **plan, no vigente** (2026-12-29)
+
+> Misma condición que 3e. Con el plan B de ADR-060 cambia solo lo marcado "Plan B".
+
+### Fuente remota y parsers
+
+```kotlin
+// data.model
+internal data class ComicNewsPageDto(val rows: List<ComicNewsRowDto>, val hasNextPage: Boolean)
+internal data class ComicNewsRowDto(
+    val biblionumber: String,
+    val title: String,
+    val author: String?,
+    val isbns: List<String>,
+    val hasLocalCoverSlot: Boolean,
+)
+
+// data.datasource.remote
+internal const val COMIC_NEWS_SHELF_NUMBER = "681"
+
+internal interface ComicNewsRemoteDataSource {
+    /** page is 1-based (OPAC). Throws IOException, SourceException or ListUnavailableException. */
+    suspend fun getPage(page: Int): ComicNewsPageDto
+    /** Biblionumbers of the RSS, in feed order. Throws IOException or SourceException. */
+    suspend fun getAllIds(): List<String>
+}
+internal class ListUnavailableException(message: String) : Exception(message)
+
+internal fun parseComicNewsPage(html: String): ComicNewsPageDto
+internal fun parseComicNewsRss(xml: String): List<String>
+```
+
+- Usa el `OkHttpClient` único del OPAC (User-Agent, idioma, sin redirecciones, cookies ni caché). Todo
+  lo que no sea 2xx, 3xx incluido, es `SourceException`. La página del filtro no tiene la estructura
+  esperada, así que también lo es aunque llegue con 200.
+- `parseComicNewsPage`, por orden:
+  1. sin `div#usershelves`: `SourceException`;
+  2. con `table#listcontents`: filas `td.bibliocol`, con las reglas de `parseSearchResults` (se omite la
+     fila sin título o identificador; si se omiten todas, `SourceException`). ISBN con `parseCoins`;
+     autor, el primer `a.author` no vacío;
+  3. sin tabla y con `div.alert-danger` dentro de `div#usershelves`: `ListUnavailableException`;
+  4. sin tabla y con `div.alert-info` dentro: página vacía;
+  5. cualquier otra cosa: `SourceException`.
+
+  Los pasos 3 y 4 salen de la plantilla de la comunidad, sin verificar en la Rede. Si la plantilla real
+  difiere, el usuario ve el error del servicio, que el diseño admite.
+- `hasNextPage`: existe `div.pages a[rel=next]`.
+- `parseComicNewsRss` usa el analizador **XML** de jsoup (con el de HTML, `link` queda vacío). Exige
+  `rss > channel`; si no, `SourceException`. Lee el identificador de `item > link`, omite los que no lo
+  tengan y quita repetidos. Si había `item` y ninguno sirve, `SourceException`. Sin `item`, lista vacía.
+
+### Fuente local (`comic_news.db`, ADR-062)
+
+| Tabla | Columnas |
+|-------|----------|
+| `known_comics` | `biblionumber` TEXT (clave), `seen` INTEGER |
+| `comic_news_state` (una fila, `id = 0`) | `baselineDone` INTEGER, `lastCheckDay` INTEGER nulo (día natural, `LocalDate.toEpochDay()`), `lastTotal` INTEGER nulo |
+
+```kotlin
+internal interface ComicNewsLocalDataSource {
+    fun observeUnseenIds(): Flow<Set<String>>
+    fun observeLastTotal(): Flow<Int?>
+    suspend fun lastCheckDay(): Long?
+    /** One transaction. Without baseline: all ids seen, baseline done. With it: unknown ids unseen. */
+    suspend fun recordCheck(ids: List<String>, day: Long)
+    /** Clears the total. day = null leaves lastCheckDay unchanged, so the next launch tries again. */
+    suspend fun recordFailedCheck(day: Long?)
+    /** One transaction. With baseline, unknown ids are stored as unseen. Returns the unseen among [ids]. */
+    suspend fun recordPage(ids: List<String>): Set<String>
+    suspend fun unseenIds(): Set<String>
+    suspend fun markSeen(ids: Set<String>)
+}
+```
+
+- `recordCheck` con `ids` vacía guarda el día y total 0, sin tocar la línea base ni las conocidas.
+- `recordPage` sin línea base no escribe nada y devuelve vacío.
+
+### Repositorio
+
+```kotlin
+@Singleton
+internal class DefaultComicNewsRepository @Inject constructor(
+    private val remote: ComicNewsRemoteDataSource,
+    private val local: ComicNewsLocalDataSource,
+    private val clock: Clock,          // java.time; @Provides Clock.systemDefaultZone()
+) : ComicNewsRepository
+
+internal const val COMIC_NEWS_DAILY_CHECK_ENABLED = true   // exit plan (ADR-061)
+
+/** False only for UnknownHostException, ConnectException and NoRouteToHostException. */
+internal fun consumesDailyCheck(error: Exception): Boolean
+```
+
+- `@Singleton` es obligatorio: guarda en memoria `seenThisLaunch`, los identificadores vistos desde que
+  arrancó el proceso. Al arrancar está vacío y por eso "Nuevo" desaparece.
+- `checkForNews`: si `lastCheckDay` es hoy, no pide nada. Se compara con "distinto de hoy", para que un
+  cambio de fecha hacia atrás no bloquee la consulta. Con éxito, `recordCheck`. Con error,
+  `recordFailedCheck(hoy)` si `consumesDailyCheck`, y `recordFailedCheck(null)` si no. Una cancelación se
+  relanza sin guardar nada.
+- `getPage`: pide `page + 1`, llama a `recordPage` y marca `isNew` si el identificador está sin ver o en
+  `seenThisLaunch`.
+- `markAllSeen`: primero añade los pendientes a `seenThisLaunch` y después los marca en la base de datos.
+  `newCount` cuenta la **unión** de los dos conjuntos, así que no parpadea entre los dos pasos.
+- **Plan B:** `checkForNews` pide la primera página y usa una función pura,
+  `newIdsInFirstPage(pageIds, knownIds)`: son nuevas las desconocidas situadas antes de la última
+  conocida de la página, o todas si no hay ninguna conocida. Las desconocidas del final son obras
+  antiguas que han subido al salir otras. `getPage` no crea nuevas en páginas posteriores a la primera, y
+  el total es siempre nulo.
+
+### Tests (JVM, sin red)
+
+| Pieza | Casos |
+|-------|-------|
+| `parseComicNewsPage` | Página real (20 filas; primera 2212794, última 2209262; hay siguiente); última página; autor ausente; sin `#usershelves`; aviso de error; lista vacía; página del filtro (HTML inventado) |
+| `parseComicNewsRss` | RSS real (83, primero 2194269, último 2212794); repetidos; sin `item`; HTML en lugar de RSS |
+| Repositorio, con fuentes *fake* y reloj fijo | Primera consulta sin nuevas; segunda con dos nuevas; segunda del mismo día sin petición; día siguiente; RSS vacío que no crea línea base; cada tipo de error y el día guardado; página sin línea base; `markAllSeen` conserva `isNew`; un repositorio nuevo sobre la misma fuente local (arranque nuevo) ya no lo da |
+| `consumesDailyCheck` | Cada excepción de la lista, un tiempo agotado y `SourceException` |
+
 ## 5. Casos límite
 
 | Caso | Resultado |

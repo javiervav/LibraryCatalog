@@ -288,6 +288,24 @@ claro (4,66); surfaceDim no se usa en las pantallas aprobadas.
   onSurface); los imposibles al 38 % de opacidad. Las filas, sin botón de disponibilidad
   durante el modo, conservando su hueco (2026-12-28). Sin colores nuevos. Detalle: screens/favoritos-orden.md.
 
+### Barra inferior de cuatro elementos (Approved 2026-12-29)
+
+Palabras del usuario: "Vamos con B1, en un futuro ya pensaremos otra cosa." y "M2, apruebo el
+diseño". **Sustituye a la subsección siguiente solo en el número de elementos y su posición:**
+Búsqueda, Novedades, botón redondo de la tarjeta y Favoritos, en cuatro huecos iguales (el botón
+queda a la derecha del centro). Altura, etiquetas, pastilla, círculo y colores no cambian.
+Puntito de novedades: badge pequeño de Material 3, sin número, `primary`, en la esquina
+superior derecha del icono de "Novedades". Icono del destino pendiente de confirmar (screens/novedades-comic.md, sección 6).
+
+### Novedades de cómic: cuadrícula y etiqueta "Nuevo" (Approved 2026-12-29)
+
+Palabras del usuario: "M2, apruebo el diseño". Cuadrícula de 3 columnas (2 con fuente de 130 % o
+más o ancho menor de 340 dp), caja de portada de 104 × 139 dp, 8 dp entre columnas y 12 dp entre
+filas; título 12 sp en 2 líneas, autor 12 sp en 1 línea (`onSurfaceVariant`). Etiqueta "Nuevo"
+sobre la portada, arriba a la izquierda, a 4 dp: `primaryContainer` / `onPrimaryContainer`, borde
+de 1 dp `primary`, esquina de 8 dp, 11 sp en negrita. Sin colores nuevos; contraste sin
+verificar con herramienta.
+
 ### Barra inferior de tres elementos y botón de la tarjeta de socio (Approved 2026-12-11; altura CONFIRMADA)
 
 **Aprobado el 2026-12-11** con las palabras del usuario: "Apruebo el diseño. Quiero que se

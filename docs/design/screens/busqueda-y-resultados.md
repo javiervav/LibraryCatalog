@@ -58,7 +58,8 @@ De arriba abajo:
      icono. Queda a la izquierda de la esquina inferior derecha de la portada: nada se
      superpone a la imagen.
 4. **Pie de lista** (solo con scroll infinito): indicador de carga o error con reintento.
-5. **Barra de navegación inferior** (Búsqueda activa, Favoritos): esta pantalla es la
+5. **Barra de navegación inferior** (Búsqueda activa, Novedades, botón de la tarjeta y
+   Favoritos; cambio Approved 2026-12-29, ver novedades-comic.md): esta pantalla es la
    pestaña Búsqueda. Ver screens/favoritos.md, sección 1. Las tarjetas **no llevan icono de
    favorito**: se marca solo desde la ficha.
 
@@ -121,6 +122,8 @@ Notas:
   (Cambio del 2026-12-11; antes el teclado se abría al abrir la app.)
 - **Cambiar de pestaña:** conserva el texto, la lista y la posición. Volver a tocar
   Búsqueda lleva la lista al principio.
+- (Aparte de la consulta diaria de novedades al abrir la app, ver novedades-comic.md,
+  Approved 2026-12-29.)
 - **Hay petición solo por acción de la persona usuaria** (buscar, cargar más al
   desplazarse, reintentar).
 

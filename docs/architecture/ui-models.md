@@ -2222,6 +2222,113 @@ Solo hablados, del diseño aprobado (sección 10); nombres Minor:
 | Título del panel y descripción de la imagen | Portada de «%1$s» |
 | X de la capa | Cerrar (cadena propia de la ficha; no se reutiliza la de "Nueva tarjeta") |
 
+## 5h. Pantalla de Novedades de cómic (paquete `comicnews`) — **plan, no vigente** (2026-12-29)
+
+> Diseño [novedades-comic.md](../design/screens/novedades-comic.md) **Approved** ("M2, apruebo el
+> diseño"). Deriva de [ADR-060](adr/ADR-060-fuente-de-novedades-de-comic.md) a
+> [ADR-064](adr/ADR-064-portada-y-etiqueta-en-novedades.md), todos **Proposed**: nada listo para el
+> developer. Contratos: `contracts.md`, 3e.
+
+### 5h.1 UIModel y UIState
+
+```kotlin
+data class ComicNewsBookUIModel(
+    val id: String,
+    val title: String,          // shortTitleOf(model.title)
+    val author: String?,
+    val coverIsbn: String?,
+    val localCoverId: String?,
+    val isNew: Boolean,
+)
+
+data class ComicNewsHeaderUIModel(
+    val totalCount: Int?,       // null: only "Cómic de adultos"
+    val newCount: Int,          // 0 when totalCount is null
+)
+
+data class ComicNewsUIState(
+    val header: ComicNewsHeaderUIModel = ComicNewsHeaderUIModel(totalCount = null, newCount = 0),
+    val content: ComicNewsContentUIState = ComicNewsContentUIState.Loading,
+)
+
+sealed interface ComicNewsContentUIState {
+    data object Loading : ComicNewsContentUIState                     // design state 1
+    data class Books(                                                 // design states 2 to 6
+        val books: List<ComicNewsBookUIModel>,   // never empty, unique ids
+        val lastLoadedPage: Int,
+        val hasMore: Boolean,
+        val nextPage: NextPageUIState = NextPageUIState.Idle,
+    ) : ComicNewsContentUIState
+    data object Empty : ComicNewsContentUIState                       // design state 9
+    data object ListUnavailable : ComicNewsContentUIState             // design state 10
+    data class Error(val error: ErrorUIModel) : ComicNewsContentUIState  // design states 7 and 8
+}
+```
+
+La cabecera va aparte porque llega por otro camino (el estado guardado) y puede cambiar mientras la
+lista carga.
+
+Dos piezas pasan a `common/`, sin cambiar su comportamiento, porque las usan dos pantallas (ADR-022):
+`NextPageUIState` (hoy en `search`) y `shortTitleOf` (hoy en `favorites`). ADR-057 no cambia: su decisión
+es sobre Favoritos, y aquí el corte lo pide el diseño aprobado de esta pantalla.
+
+### 5h.2 UIEvent y Mutation
+
+```kotlin
+sealed interface ComicNewsUIEvent {
+    data object Shown : ComicNewsUIEvent          // each time the screen enters the composition
+    data object LoadNextPage : ComicNewsUIEvent
+    data object RetryNextPage : ComicNewsUIEvent
+    data object Retry : ComicNewsUIEvent
+}
+
+sealed interface ComicNewsMutation {
+    data class StatusChanged(val status: ComicNewsStatusModel) : ComicNewsMutation
+    data object LoadStarted : ComicNewsMutation
+    data class FirstPageLoaded(val page: ComicNewsPageModel) : ComicNewsMutation
+    data class FirstPageFailed(val error: ComicNewsError) : ComicNewsMutation
+    data object NextPageStarted : ComicNewsMutation
+    data class NextPageLoaded(val page: ComicNewsPageModel) : ComicNewsMutation
+    data object NextPageFailed : ComicNewsMutation
+}
+```
+
+Navegación por callback: `onBookClick(id: String)`.
+
+### 5h.3 Reducer y mapper
+- `NextPageLoaded` añade al final **sin los `id` ya presentes** (ADR-060). El resto, como la búsqueda.
+- `FirstPageFailed`: `Network` y `Source` dan `Error`; `ListUnavailable`, su propio estado.
+- `StatusChanged` solo toca la cabecera.
+
+### 5h.4 ViewModels
+**`ComicNewsViewModel`** (`MviViewModel`), con los casos de uso de observar, pedir página y marcar vistas:
+- en `init`, recoge el estado y pide la página 0. El ViewModel se crea al entrar por primera vez en la
+  pestaña, así que la petición nace de una acción del usuario;
+- tras cada página cargada, también si la lista está vacía, llama a `markAllSeen` dentro de
+  `withContext(NonCancellable)`;
+- `Shown` llama a `markAllSeen` solo si la lista ya estaba cargada. Cubre el caso de que la consulta
+  diaria termine después que la lista;
+- `LoadNextPage`, `RetryNextPage` y `Retry`, con las mismas guardas que la búsqueda (ADR-014).
+
+**`ComicNewsBadgeViewModel`** no es de pantalla: es un `ViewModel` normal, sin `MviViewModel`, con
+`val hasUnseen: StateFlow<Boolean>`. En `init` lanza la consulta diaria e ignora su resultado, y recoge
+el estado. Lo crea `AppNavigation` fuera de `NavDisplay`, así que vive con la actividad: rotar no repite
+la consulta.
+
+### 5h.5 Notas para la pantalla
+- `LazyVerticalGrid` con 3 columnas, o 2 con fuente de 130 % o más o ancho menor de 340 dp (función pura
+  con test; reutiliza los umbrales de `shouldStackDetailHeader`). Clave `id`. Cabecera, "cargando más" y
+  su error ocupan todas las columnas. Estado con `rememberLazyGridState()`.
+- `LoadNextPage` cuando quedan 5 obras o menos por ver.
+- Portada: `CoverSize.NEWS`, que llena la columna en 3:4 con un máximo de 160 dp de ancho; medidas en
+  `CoverDefaults`. Pulsar la celda es pulsar la portada: la caja no tiene toque propio.
+- Etiqueta "Nuevo": composable `NewBadge` del paquete `comicnews`, colocado por la celda sobre la caja a
+  4 dp de arriba y del inicio. `CoverImage` no sabe de ella. Sin altura fija, para que crezca con la
+  fuente. Colores del diseño, sección 4.
+- El título reserva siempre 2 líneas; el autor, 1 línea, y no se pinta si falta.
+- El esqueleto tiene las mismas columnas y medidas que la cuadrícula.
+- Textos: diseño, secciones 7 y 8. "{n} nuevos" y "{n} cómics" son `plurals`.
+
 ## 6. D2: `BookId` y la inyección asistida (decidido)
 
 ADR-015 pasa el identificador al ViewModel de la ficha con la inyección asistida de
@@ -3298,6 +3405,58 @@ que queden sin uso se borran en el paso que los deja así, con su entrada en
 | 5 | T4 | Fuente al 200 % | Nada cortado; "Ver ficha" sin palabras partidas |
 | 6 | T4 | Modo "Mover": subir, bajar, mantener, "Listo" y X | Igual que antes; las filas no saltan al entrar ni al salir |
 | 7 | T6 | Lista completa | Unas 7 obras a la vista; portadas reconocibles |
+
+### 7.14 Novedades de cómic (bloque `feature/comic-news`, pasos N0 a N9) — **plan, NO LISTO** (2026-12-29)
+
+Diseño Approved. Falta que el usuario acepte ADR-060 a ADR-064. Modelos: 5h; contratos: `contracts.md`,
+3e y 4d; navegación: `navigation.md`, 6c. Rama desde `main`. Sin dependencias ni versiones nuevas.
+
+**Orden:** N0 va primero porque puede cambiar el plan (plan B) o parar el bloque. Hasta N9 la app no
+cambia a la vista ni hace peticiones nuevas.
+
+| Paso | Ámbito | Contenido | Tests y criterios |
+|------|--------|-----------|-------------------|
+| N0. Comprobar el acceso | Sin commit | Versión de prueba para el móvil del usuario con las dos peticiones de ADR-060. Se registra código, tipo, tamaño, estructura y número de obras, nunca el contenido. Después se descarta el cambio | El usuario la abre una vez. El resultado decide: opción A, plan B o parar. Queda anotado en `docs/open-questions.md` |
+| N1. Dominio | `:domain` | Todo lo de 3e, con el *fake* y los datos de prueba | Casos de uso sobre el *fake* |
+| N2. Parsers | `:data` | `parseComicNewsPage`, `parseComicNewsRss`, sus DTO y las muestras anonimizadas | Tabla de tests de 4d; revisión de datos personales (abajo) |
+| N3. Fuente remota | `:data` | `ComicNewsRemoteDataSource` y su implementación; URL de la lista y del RSS; `OPAC_BASE_URL` pasa a `internal` para compartirla | URL construidas; 500, 3xx y aviso de lista retirada sobre una cadena de OkHttp simulada |
+| N4. Fuente local | `:data` | `comic_news.db` con su esquema `1.json`, DAO, `ComicNewsLocalDataSource` y su *fake* | El *fake* cumple las reglas de 4d; el DAO, sin tests (ADR-034). `favorites.db` y `member_cards.db` no cambian |
+| N5. Repositorio | `:data` | `DefaultComicNewsRepository`, `consumesDailyCheck`, interruptor, `Clock` y `@Binds` | Tabla de tests de 4d |
+| N6. Estado | `:presentation` | `UIState`, `UIEvent`, `Mutation`, mapper y reducer; `NextPageUIState` y `shortTitleOf` pasan a `common/` | Reducer (también repetidos entre páginas) y mapper (cabecera sin total). Los tests de búsqueda y Favoritos solo cambian de import |
+| N7. ViewModels | `:presentation` | `ComicNewsViewModel` y `ComicNewsBadgeViewModel` | Carga, páginas, reintentos y marcar vistas solo con la lista cargada; el fallo de la consulta diaria no se ve |
+| N8. Pantalla | `:presentation` | `ComicNewsScreen`, celda, `NewBadge`, esqueleto, estados, textos y `CoverSize.NEWS` | Regla de columnas. Lista, ficha y Favoritos, iguales que antes |
+| N9. Navegación | `:presentation` | Cuarto destino, barra de cuatro huecos, puntito, icono con su entrada en `THIRD_PARTY_NOTICES.md` y creación del `ComicNewsBadgeViewModel` | `TabNavigationTest` con el destino nuevo |
+
+Con el plan B, `parseComicNewsRss` y `getAllIds` no se escriben, y N5 usa `newIdsInFirstPage`.
+
+**Muestras para N2.** Los HTML guardados llevan el nombre y el número de usuario de la persona (líneas
+782 y 955 de los dos HTML). Reglas:
+1. en el repositorio entra **solo** el fragmento `div#usershelves`, dentro de un documento mínimo, y el
+   RSS tal cual;
+2. del fragmento se quitan los `script`, los formularios de etiquetas y los enlaces de borrar de la lista;
+3. antes del commit se busca el nombre, el número y `borrowernumber`. Un apellido puede coincidir con el
+   de un autor del catálogo: se mira cada caso;
+4. el informe del developer dice qué se quitó.
+
+Faltan dos páginas, que solo puede guardar el usuario, **en una ventana de incógnito y sin iniciar
+sesión**: la primera (`page=1`), para confirmar que es igual sin sesión, y la última (`page=5`). Sin
+ellas se puede empezar, pero el final de la lista queda probado solo con HTML inventado.
+
+**Comprobaciones manuales** (el usuario, en su móvil, tras N9):
+
+| # | Qué se hace | Qué se espera |
+|---|-------------|---------------|
+| 1 | Instalar encima de la versión anterior y abrir | Sin puntito ni etiquetas; favoritos y tarjetas intactos |
+| 2 | Entrar en Novedades y bajar hasta el final | Unas 83 obras de 20 en 20, sin repetidas; portadas y total en la cabecera |
+| 3 | Abrir una ficha y volver; cambiar de pestaña y volver | Mismo sitio de la cuadrícula |
+| 4 | El día que la biblioteca añada obras, abrir la app | Puntito; al entrar, "Nuevo" en esas obras y el puntito desaparece |
+| 5 | Cerrar la app del todo y abrirla otra vez | Sin etiquetas "Nuevo" |
+| 6 | Abrir en modo avión | Ningún aviso; en Novedades, "Sin conexión" y "Reintentar" |
+| 7 | Etiqueta sobre portadas claras y oscuras; tema oscuro; fuente al 130 % y al 200 % | Legible y sin tapar la marca de agua; 2 columnas con fuente grande |
+| 8 | Barra con cuatro elementos y fuente grande | Las etiquetas caben |
+
+Para probar la 4 sin esperar, el developer puede preparar una versión de prueba, sin commit, que marque
+dos obras conocidas como no vistas.
 
 ## 8. Registro del debate
 

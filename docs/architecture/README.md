@@ -74,8 +74,17 @@ en debate y no deben implementarse.
 | [ADR-057](adr/ADR-057-titulo-corto-en-favoritos.md) | Título corto en Favoritos: cortar la mención de responsabilidad en la primera " / " | Accepted ("Quiero recortar el título en la "/"."; opción A: corte al mostrar en el `UIMapper` de Favoritos, lista y cuadrícula, conservando el tipo de material; paso T1 de `ui-models.md` 7.12 **LISTO**; la cuadrícula se descartó y el diseño vigente es la lista compacta, pasos T1 a T6 de 7.13) | 2026-12-28 | ADR-003, ADR-022, ADR-033 |
 | [ADR-058](adr/ADR-058-quitar-favoritos-solo-desde-la-ficha.md) | Quitar un favorito solo desde la ficha (sustituye en parte a ADR-033) | Accepted (opción A; "sí, quita el corazón y reduce la portada"; paso T5 de `ui-models.md` 7.13 **LISTO** tras T4) | 2026-12-28 | ADR-033, ADR-035, ADR-056 |
 | [ADR-059](adr/ADR-059-tamano-de-portada-en-favoritos.md) | Tamaño propio de la portada en Favoritos, 48 × 64 dp (sustituye en parte a ADR-054, punto 7) | Accepted (opción A; "sí, quita el corazón y reduce la portada"; paso T6 de `ui-models.md` 7.13 **LISTO** tras T5) | 2026-12-28 | ADR-047, ADR-048, ADR-054 |
+| [ADR-060](adr/ADR-060-fuente-de-novedades-de-comic.md) | Fuente de las novedades de cómic: lista pública 681 y su RSS (ampliaría ADR-001; con plan B sin RSS) | Proposed | 2026-12-29 | ADR-001, ADR-005, ADR-007, ADR-011, ADR-014, ADR-050 |
+| [ADR-061](adr/ADR-061-consulta-diaria-de-novedades-al-abrir.md) | Consulta automática de novedades al abrir la app, una vez al día (sustituiría en parte a ADR-001 y ADR-007) | Proposed | 2026-12-29 | ADR-001, ADR-007, ADR-025, ADR-060 |
+| [ADR-062](adr/ADR-062-comics-vistos-en-el-dispositivo.md) | Qué cómics ha visto el usuario: base de datos propia y marca "Nuevo" por sesión | Proposed | 2026-12-29 | ADR-003, ADR-010, ADR-025, ADR-034, ADR-041, ADR-060, ADR-061 |
+| [ADR-063](adr/ADR-063-novedades-cuarto-destino.md) | Novedades como cuarto destino de la barra inferior (sustituiría en parte a ADR-044 y ADR-045) | Proposed | 2026-12-29 | ADR-015, ADR-036, ADR-044, ADR-045 |
+| [ADR-064](adr/ADR-064-portada-y-etiqueta-en-novedades.md) | Portada de Novedades: ancho de columna y etiqueta "Nuevo" encima (ampliaría ADR-048) | Proposed | 2026-12-29 | ADR-047, ADR-048, ADR-059, ADR-060 |
 
 ## Documentos
+
+**Novedades de cómic (2026-12-29): plan, nada listo para el developer** (ADR-060 a ADR-064 Proposed).
+Secciones nuevas: `koha-opac.md` 5b (hechos), `contracts.md` 3e y 4d, `ui-models.md` 5h y 7.14,
+`navigation.md` 6c, y las partes de Novedades de `conventions.md` y `modules.md`.
 
 | Documento | Contenido | Estado |
 |-----------|-----------|--------|

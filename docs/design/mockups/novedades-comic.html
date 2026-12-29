@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Novedades de cómic — mockup (Approved, M2)</title>
+<style>
+  /* Web approximation, not a native Material 3 specification.
+     Approved by the user on 2026-12-29 (marker M2). Covers are fake gradients; the grey strip stands for the CEGAL watermark. */
+  :root { --surface:#FFFFFF; --on:#1A1C1E; --var:#42474E; --card:#EBEFF5; --primary:#0061A4; --onp:#FFFFFF;
+    --pc:#D1E4FF; --onpc:#001D36; --tonal:#D7E3F8; --ontonal:#101C2B; --ov:#C3C7CF; --hl:#DDE2E9; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:24px; background:#CFD6D5; font-family:Roboto,"Segoe UI",system-ui,sans-serif; color:#161D1D; }
+  h1 { font-size:22px; margin:0 0 4px; } h2 { font-size:18px; margin:36px 0 0; }
+  .note { font-size:13px; color:#3F4948; max-width:820px; margin:4px 0 0; }
+  .row { display:flex; flex-wrap:wrap; gap:24px; margin-top:16px; align-items:flex-start; }
+  .frame { width:360px; } .label { font-size:13px; font-weight:600; margin-bottom:6px; }
+  .annot { font-size:12px; color:#3F4948; margin-top:6px; }
+  .phone { width:360px; height:800px; background:var(--surface); color:var(--on); border-radius:28px; overflow:hidden; display:flex; flex-direction:column; box-shadow:0 2px 10px rgba(0,0,0,.25); }
+  .status { flex:none; height:24px; }
+  .top { flex:none; height:64px; display:flex; align-items:center; padding:0 16px; font-size:22px; }
+  .head { flex:none; height:28px; font-size:14px; color:var(--var); padding:0 16px; }
+  .body { flex:1; overflow:hidden; padding:0 16px; min-height:0; }
+  .grid { display:grid; gap:12px 8px; grid-template-columns:repeat(3,104px); align-items:start; }
+  .grid.two { grid-template-columns:repeat(2,158px); column-gap:12px; }
+  .cell { min-width:0; }
+  .cv { position:relative; width:104px; height:139px; border-radius:4px; border:1px solid var(--ov); margin-bottom:4px; background:linear-gradient(160deg,#1F4E79,#0B2239); }
+  .cv.wm::after { content:"TODOSTUSLIBROS"; position:absolute; right:2px; bottom:2px; font-size:6px; color:#fff; background:rgba(0,0,0,.45); padding:1px 2px; }
+  .two .cv { width:158px; height:211px; }
+  .g2 { background:linear-gradient(160deg,#3F7D4E,#16301E); } .g3 { background:linear-gradient(160deg,#C46A2B,#5A2A0C); }
+  .g4 { background:linear-gradient(160deg,#7A3B5C,#2B1020); }
+  .cv.none { background:var(--hl); border-color:transparent; display:grid; place-items:center; color:var(--var); }
+  .cv.load, .sk { background:#D6DCE6; border-color:transparent; }
+  .sk { border-radius:6px; height:10px; margin-bottom:6px; }
+  h3 { margin:0; font-size:12px; line-height:16px; height:32px; font-weight:500; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+  .two h3 { font-size:14px; line-height:18px; height:36px; }
+  .au { font-size:12px; line-height:16px; color:var(--var); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .two .au { font-size:14px; line-height:18px; }
+  /* Markers */
+  .chip { display:inline-block; font-size:11px; line-height:16px; font-weight:700; padding:0 6px; border-radius:8px; background:var(--pc); color:var(--onpc); }
+  .corner { position:absolute; left:4px; top:4px; border:1px solid var(--primary); }
+  .frame3 { box-shadow:0 0 0 2px var(--surface), 0 0 0 4px var(--primary); }
+  .dotm { display:inline-block; width:8px; height:8px; border-radius:4px; background:var(--primary); margin-right:4px; }
+  .inline { margin-right:4px; padding:0 4px; line-height:15px; border-radius:4px; }
+  .slot { height:20px; }
+  .sec { grid-column:1 / -1; font-size:14px; font-weight:500; color:var(--primary); height:20px; }
+  .br { grid-column-start:1; }
+  .xl h3 { font-size:24px; line-height:30px; height:60px; } .xl .chip { font-size:20px; line-height:26px; } .xl .au { font-size:24px; line-height:30px; }
+  .nav { flex:none; height:64px; background:var(--card); display:flex; align-items:center; }
+  .gest { flex:none; height:24px; background:var(--card); }
+  .dest { flex:1; display:flex; flex-direction:column; align-items:center; gap:2px; font-size:11px; font-weight:500; color:var(--var); }
+  .pill { width:56px; height:28px; border-radius:14px; display:grid; place-items:center; font-size:16px; position:relative; }
+  /* Material 3 small badge: top-right corner of the 24dp icon centred in the 56x28 pill. */
+  .badge { position:absolute; top:3px; left:34px; width:6px; height:6px; border-radius:3px; background:var(--primary); }
+  .dest.sel { color:var(--on); } .dest.sel .pill { background:var(--tonal); color:var(--ontonal); }
+  .fabs { flex:1; display:flex; justify-content:center; }
+  .fab { width:48px; height:48px; border-radius:24px; background:var(--primary); color:var(--onp); display:grid; place-items:center; font-weight:700; letter-spacing:1px; font-size:14px; }
+  .center { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:8px; padding:0 32px; }
+  .center .h { font-size:18px; } .center .p { font-size:14px; color:var(--var); }
+  .btn { display:inline-block; margin-top:8px; padding:10px 24px; border-radius:20px; background:var(--tonal); color:var(--ontonal); font-size:14px; font-weight:500; }
+  .spin { margin:12px auto; width:24px; height:24px; border-radius:50%; border:3px solid var(--primary); border-right-color:transparent; }
+  .err { text-align:center; font-size:14px; color:var(--var); padding:12px; }
+</style>
+</head>
+<body>
+
+<h1>Novedades de cómic — Approved (2026-12-29)</h1>
+<p class="note">Aproximación web, no una especificación nativa de Material 3. Diseño aprobado: 3 columnas con autor y marca M2. Las dos primeras obras son las nuevas. Portadas ficticias; la etiqueta gris abajo a la derecha representa la marca de agua de CEGAL. El icono de "Novedades" está pendiente de confirmar. Documento: screens/novedades-comic.md.</p>
+
+<h2>A. Pantalla aprobada (M2)</h2>
+<div class="row">
+  <div class="frame"><div class="label">"Nuevo" sobre la portada, arriba a la izquierda</div><div class="phone" data-screen="m2"></div></div>
+  <div class="frame"><div class="label">Puntito en la barra (desde Búsqueda)</div><div class="phone" data-screen="dot"></div></div>
+</div>
+
+<h2>C. Marcas descartadas (solo registro)</h2>
+<div class="row">
+  <div class="frame"><div class="label">M1: "Nuevo" al principio del título</div><div class="phone" data-screen="m1"></div></div>
+  <div class="frame"><div class="label">M3: marco alrededor de la portada</div><div class="phone" data-screen="m3"></div>
+    <div class="annot">Alturas iguales. No tapa la portada. No dice "Nuevo".</div></div>
+  <div class="frame"><div class="label">M4: punto junto al título</div><div class="phone" data-screen="m4"></div>
+    <div class="annot">Alturas iguales. No tapa. La más discreta.</div></div>
+  <div class="frame"><div class="label">M5: secciones "Nuevos" y "Anteriores"</div><div class="phone" data-screen="m5"></div>
+    <div class="annot">Celdas iguales. Quedan huecos y se ven menos obras.</div></div>
+  <div class="frame"><div class="label">M6: hueco reservado bajo la portada en todas</div><div class="phone" data-screen="m6"></div>
+    <div class="annot">Alturas iguales. 20 dp vacíos en las demás; solo 6 obras completas.</div></div>
+</div>
+
+<h2>B. Estados</h2>
+<div class="row">
+  <div class="frame"><div class="label">Cargando</div><div class="phone" data-screen="sk"></div></div>
+  <div class="frame"><div class="label">Portadas cargando y sin portada</div><div class="phone" data-screen="covers"></div>
+    <div class="annot">Fila 1: esqueleto de portada. Fila 2: relleno propio.</div></div>
+  <div class="frame"><div class="label">Cargando más / error al cargar más</div><div class="phone" data-screen="more"></div>
+    <div class="annot">Juntos solo para verlos; nunca aparecen a la vez.</div></div>
+  <div class="frame"><div class="label">Fuente grande: 2 columnas</div><div class="phone xl" data-screen="xl"></div></div>
+  <div class="frame"><div class="label">Sin conexión</div><div class="phone" data-msg="Sin conexión|No se pudo conectar con el catálogo. Comprobar la conexión e intentar de nuevo.|Reintentar"></div></div>
+  <div class="frame"><div class="label">Error del servicio</div><div class="phone" data-msg="El catálogo no responde|El servicio del catálogo ha fallado. Intentar de nuevo en unos minutos.|Reintentar"></div></div>
+  <div class="frame"><div class="label">Lista vacía</div><div class="phone" data-msg="Sin novedades|La biblioteca no tiene ahora cómics en su lista de novedades.|"></div></div>
+  <div class="frame"><div class="label">Lista retirada</div><div class="phone" data-msg="Lista no disponible|La biblioteca ha retirado o cambiado esta lista de novedades.|"></div></div>
+</div>
+
+<script>
+  // [title, author, cover class, is new]
+  const w = [
+    ["Vidas con nombre : historias reales de Gaza y Cisjordania","Ariza, Almudena","",1],
+    ["La ruina","Stewart, Lizzy","g2",1],
+    ["El sinsentido","Larcenet, Manu","g3",0],
+    ["Los niños perdidos","Neyef","g4",0],
+    ["Sláine : el asesino del tiempo","Mills, Pat","",0],
+    ["Maré","Barreiro, Manuel","g2",0],
+    ["Ojalá no estuviéramos aquí : postales desde el apocalipsis","Kuper, Peter","g3",0],
+    ["Detonación","Vila, Miguel","g4",0],
+    ["Lengua materna","Fernández, Lauri","",0],
+    ["La que hizo felices a los insectos","Zidrou","g2",0],
+    ["Azúcar negro","Ollgnier, Virginie","g3",0],
+    ["Frankenstein","Sala, David","g4",0]
+  ];
+  const cell = (x, m, o={}) => {
+    const n = x[3];
+    const chip = n && m==='m2' ? '<span class="chip corner">Nuevo</span>' : '';
+    const cover = o.cover ? o.cover.replace('</div>', chip + '</div>') : `<div class="cv wm ${x[2]}${n && m==='m3' ? ' frame3' : ''}">${chip}</div>`;
+    const slot = m==='m6' ? `<div class="slot">${n ? '<span class="chip">Nuevo</span>' : ''}</div>` : '';
+    const pre = !n ? '' : m==='m1' ? '<span class="chip inline">Nuevo</span>' : m==='m4' ? '<span class="dotm"></span>' : '';
+    return `<div class="cell ${o.cls||''}">${cover}${slot}<h3>${pre}${x[0]}</h3><div class="au">${x[1]}</div></div>`;
+  };
+  const cells = (items, m) => items.map(x => cell(x,m)).join('');
+  const grid = (items, cls='') => `<div class="grid ${cls}">${items}</div>`;
+  const d = (icon, text, sel) => `<div class="dest${sel?' sel':''}"><div class="pill">${icon}</div>${text}</div>`;
+  const nav = `<div class="nav">${d('⌕','Búsqueda')}${d('✦','Novedades',true)}<div class="fabs"><div class="fab">|||</div></div>${d('♡','Favoritos')}</div><div class="gest"></div>`;
+  const shell = body => `<div class="status"></div><div class="top">Novedades</div>${body}${nav}`;
+  const withHead = body => `<div class="head">Cómic de adultos · 83 cómics · 2 nuevos</div><div class="body">${body}</div>`;
+  const sk = '<div><div class="cv sk"></div><div class="sk"></div><div class="sk" style="width:60%"></div></div>';
+
+  const screens = {
+    m5: withHead(grid('<div class="sec">Nuevos</div>' + cells(w.slice(0,2),'m5') + '<div class="sec">Anteriores</div>' + cell(w[2],'m5',{cls:'br'}) + cells(w.slice(3,11),'m5'))),
+    sk: `<div class="body">${grid(sk.repeat(12))}</div>`,
+    covers: withHead(grid(w.map((x,i) => cell(x,'m2',{cover: i<3 ? '<div class="cv load"></div>' : i<6 ? '<div class="cv none">📖</div>' : ''})).join(''))),
+    more: `<div class="body">${grid(cells(w.slice(4,12),'m2'))}<div class="spin"></div><div class="err">⚠ No se pudieron cargar más novedades<br><span class="btn">Reintentar</span></div></div>`,
+    xl: withHead(grid(cells(w.slice(0,4),'m2'),'two')),
+    dot: ''
+  };
+  ['m1','m2','m3','m4','m6'].forEach(m => screens[m] = withHead(grid(cells(w,m))));
+  document.querySelectorAll('[data-screen]').forEach(el => el.innerHTML = shell(screens[el.dataset.screen]));
+  document.querySelector('[data-screen="dot"]').innerHTML = `<div class="status"></div><div class="center"><div class="h">Buscar un libro</div></div><div class="nav">${d('⌕','Búsqueda',true)}${d('✦<i class="badge"></i>','Novedades')}<div class="fabs"><div class="fab">|||</div></div>${d('♡','Favoritos')}</div><div class="gest"></div>`;
+  document.querySelectorAll('[data-msg]').forEach(el => {
+    const [h,p,b] = el.dataset.msg.split('|');
+    el.innerHTML = shell(`<div class="center"><div class="h">${h}</div><div class="p">${p}</div>${b?`<span class="btn">${b}</span>`:''}</div>`);
+  });
+</script>
+</body>
+</html>

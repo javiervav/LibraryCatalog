@@ -228,6 +228,39 @@ normalización.
   `schema.org` ni qué clase llevan.
 - Textos de estado en JS: `"Prestado"` y `"Prestado ata (%s)"`.
 
+## 5b. Listas públicas (`opac-shelves.pl`, 2026-12-29)
+Fuentes: tres páginas guardadas por el usuario con su sesión iniciada (lista 681 en orden por defecto,
+en orden descendente y RSS) y el código de Koha 18.11.03, leído con un resumidor. Lista 681: "BPC Miguel
+González Garcés. Novidades Cómic Adultos". `opac-shelves.pl` no está en `robots.txt` (revisado el
+2026-12-29, sin cambios desde el 2026-12-04).
+
+### Lista en HTML (verificado, salvo lo indicado)
+- Petición: `op=view&shelfnumber=681&sortfield=dateadded&direction=desc&page=N`, con `N` desde 1.
+  20 obras por página, 5 páginas.
+- Contenedor `div#usershelves`; tabla `table#listcontents`; una fila `td.bibliocol` por obra.
+- Título e identificador: `a.title` (texto con la mención de autoría tras " / ") y su `href`.
+- Autor: `a.author`, uno por fila en las 20 filas vistas.
+- ISBN: `rft.isbn` del COinS `span.Z3988`, como en la búsqueda. Lo traen las 20 filas, y ninguna tiene
+  hueco de portada local.
+- Página siguiente: `div.pages a[rel=next]`. No hay total de obras ni fecha de incorporación.
+- Los ejemplares están dentro de un comentario HTML; la app no los usa.
+
+### RSS (`rss=1&op=view&shelfnumber=681`)
+- 83 obras en una respuesta, sin paginar (verificado en la muestra y en el código).
+- `rss > channel > item`, con `title` ("{título}  por {autor}") y `link` a `opac-detail.pl?biblionumber=`.
+  Sin fechas, ISBN ni `guid`. Empieza con líneas en blanco y sin declaración XML.
+- Orden: de la más antigua a la más reciente. Sus 20 últimas, al revés, coinciden una a una con la
+  primera página descendente.
+
+### Sin verificar en este servidor
+- Lista vacía: según la plantilla de la comunidad, `div.alert.alert-info` sin `table#listcontents`.
+- Lista inexistente o privada: según esa plantilla, `div.alert.alert-danger`
+  (`does_not_exist`, `unauthorized_on_view`).
+- La última página, que no debería traer `a[rel=next]`, y el HTML sin sesión iniciada.
+- Acceso: un `curl` de la sesión principal al RSS recibió HTTP 500 con la página de redirección de un
+  filtro. No se sabe la causa ni si afecta al cliente de la app
+  ([ADR-060](adr/ADR-060-fuente-de-novedades-de-comic.md), paso N0).
+
 ## 6. Portadas (imágenes de cubierta)
 
 Fuente: página de resultados `opac-search.pl?q=batman&branch_group_limit=branch:BC`

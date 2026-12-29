@@ -632,6 +632,48 @@ Pasos M9 (barra) y M13 (navegación), y M14 (imagen ampliada) de
 usuario en dispositivo (2026-12-11). La UI no tiene tests unitarios; las funciones puras de
 `TabNavigation.kt` sí (`TabNavigationTest`).
 
+## 6c. Cuarto destino: Novedades — **plan, no vigente** (2026-12-29)
+
+> [ADR-063](adr/ADR-063-novedades-cuarto-destino.md) y
+> [ADR-061](adr/ADR-061-consulta-diaria-de-novedades-al-abrir.md), **Proposed**. Hasta que se acepten
+> rige la sección 6b. Diseño: [novedades-comic.md](../design/screens/novedades-comic.md), sección 6
+> (Approved). Paso N9 de `ui-models.md`, 7.14.
+
+```mermaid
+graph LR
+    Open((Abrir la app)) --> Search["Search"]
+    Search -- "barra" --> News["ComicNews<br/>Novedades"]
+    News -- "barra: Búsqueda, o atrás" --> Search
+    News -- "onBookClick(bookId)" --> Detail["Detail(bookId)<br/>en la pila de Novedades"]
+    Detail -- "atrás" --> News
+```
+
+```kotlin
+/** Root of the comic news tab (ADR-063). No arguments. */
+@Serializable
+data object ComicNews : AppNavKey
+
+enum class TopLevelTab(val root: AppNavKey) {
+    SEARCH(Search),
+    COMIC_NEWS(ComicNews),
+    MEMBER_CARDS(MemberCards),
+    FAVORITES(Favorites),
+}
+```
+
+- Cuarta pila, con sus propios decoradores, como las demás. `tabClickAction`, `backAction` y
+  `visibleStackTabs` no cambian: ya dan "volver al principio" y "atrás a Búsqueda" para este destino.
+- `AppNavigation` crea `ComicNewsBadgeViewModel` con `hiltViewModel()` **fuera** de `NavDisplay`. Es lo
+  que lanza la consulta diaria, una vez por actividad. `:app` no cambia.
+- `hasUnseen` pasa a `TopLevelScaffold` y de ahí a `AppBottomBar`, que dibuja el punto (`BadgedBox` y
+  `Badge` de Material 3, color `primary`) sobre el icono de Novedades. Las pantallas no lo conocen.
+- El destino se lee "Novedades, hay obras nuevas" cuando hay punto.
+
+| Situación | Novedades |
+|-----------|-----------|
+| Cambiar de pestaña, abrir una ficha y volver, rotar | Se conserva todo; no se vuelve a pedir la lista |
+| Android cierra la app en segundo plano y se vuelve | Se restaura la pestaña y se pide la lista otra vez. "Nuevo" desaparece en lo ya visto (ADR-062) |
+
 ## 7. Registro
 
 - 2026-12-07: el architect redacta el borrador a partir de ADR-015, ADR-022 y las

@@ -354,6 +354,22 @@ y `.md` hace que GitHub lo muestre con formato.
 | "Tarjeta de socio" es el tercer destino de nivel superior con su pila (`TopLevelTab.MEMBER_CARDS`); atrás en su raíz va a Búsqueda; el botón central no hace nada si ya está activo; "Nueva tarjeta" y la imagen ampliada se apilan en su pila, sin barra | Diseño aprobado; amplía ADR-036 | [ADR-044](adr/ADR-044-tercer-destino-tarjeta-de-socio.md) |
 | La barra inferior es el componente propio `AppBottomBar`; altura, etiquetas, tamaño de etiqueta y pastilla solo en `navigation/BottomBarDefaults.kt`; cada elemento con `Role.Tab`, `selected` y destino táctil mínimo de 48 dp | La altura se cambia en un solo sitio (la opción 3, 64 dp y 11 sp, la confirmó el usuario tras probarla en el móvil, 2026-12-11) | [ADR-045](adr/ADR-045-barra-inferior-propia.md) |
 
+## Novedades de cómic — **plan, sin efecto** (2026-12-29)
+
+> ADR-060 a ADR-064 **Proposed**. El reviewer no exige estas filas hasta que se acepten. Hasta entonces
+> siguen enteras "solo como respuesta a una acción del usuario" y "nada se dibuja encima" de la portada.
+
+| Regla | Motivo | ADR |
+|-------|--------|-----|
+| De `opac-shelves.pl` solo se usa la lista 681 (`COMIC_NEWS_SHELF_NUMBER`), en HTML para la pantalla y en RSS para detectar novedades, con el cliente único del OPAC. Si el filtro rechaza la petición, es un error de la fuente: nunca se imita a un navegador, se copian cookies ni se usa un `WebView` | Identificación honesta | [ADR-060](adr/ADR-060-fuente-de-novedades-de-comic.md) |
+| Única petición automática permitida: la consulta de novedades al crearse la actividad, una petición como mucho por día natural. El tope y el interruptor están en `:data`. Sin WorkManager, alarmas, notificaciones ni permisos, y sin aviso si falla | Excepción acotada a ADR-001 | [ADR-061](adr/ADR-061-consulta-diaria-de-novedades-al-abrir.md) |
+| Los identificadores vistos viven en `comic_news.db`; `favorites.db` y `member_cards.db` no se tocan. Lo visto en este arranque vive solo en memoria, en el repositorio, que lleva `@Singleton` | "Nuevo" termina en el siguiente arranque sin contar aperturas | [ADR-062](adr/ADR-062-comics-vistos-en-el-dispositivo.md) |
+| La línea base solo la crea una consulta válida con al menos una obra. Sin ella, nada es nuevo | Evitar avisos falsos | [ADR-062](adr/ADR-062-comics-vistos-en-el-dispositivo.md) |
+| Al añadir una página se descartan los `id` ya presentes | Una clave repetida hace fallar la cuadrícula | [ADR-060](adr/ADR-060-fuente-de-novedades-de-comic.md) |
+| `ComicNewsBadgeViewModel` es el único ViewModel que no extiende `MviViewModel`: no es de una pantalla. Lo crea `AppNavigation` | Un solo dato para la barra | [ADR-063](adr/ADR-063-novedades-cuarto-destino.md) |
+| Sobre una portada solo se dibuja la etiqueta "Nuevo", solo en Novedades, arriba al inicio, y la dibuja la celda, nunca `CoverImage`. La marca de agua no se tapa nunca | Diseño aprobado (M2) | [ADR-064](adr/ADR-064-portada-y-etiqueta-en-novedades.md) |
+| Ningún HTML guardado entra en el repositorio con datos de la sesión de una persona | Privacidad | [ADR-060](adr/ADR-060-fuente-de-novedades-de-comic.md) |
+
 ## Portadas — vigente (2026-12-17)
 
 > **2026-12-17. Vigente:** ADR-046, ADR-047 (Coil 3.6.3) y
