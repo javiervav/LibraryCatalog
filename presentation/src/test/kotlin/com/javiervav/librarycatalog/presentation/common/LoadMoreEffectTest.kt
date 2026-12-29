@@ -1,8 +1,8 @@
 package com.javiervav.librarycatalog.presentation.common
 
-import org.junit.Assert.assertFalse
-import org.junit.Assert.assertTrue
 import org.junit.Test
+import kotlin.test.assertFalse
+import kotlin.test.assertTrue
 
 class LoadMoreEffectTest {
 
