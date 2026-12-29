@@ -10,11 +10,12 @@ import com.javiervav.librarycatalog.domain.repository.CatalogRepository
 import com.javiervav.librarycatalog.domain.usecase.SearchBooksUseCase
 import com.javiervav.librarycatalog.presentation.MainDispatcherRule
 import com.javiervav.librarycatalog.presentation.common.ErrorUIModel
-import kotlinx.coroutines.CompletableDeferred
-import org.junit.Rule
+import com.javiervav.librarycatalog.presentation.common.NextPageUIState
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertIs
+import kotlinx.coroutines.CompletableDeferred
+import org.junit.Rule
 
 class SearchViewModelTest {
     @get:Rule

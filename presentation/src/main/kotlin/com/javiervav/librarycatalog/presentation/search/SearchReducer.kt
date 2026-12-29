@@ -1,5 +1,6 @@
 package com.javiervav.librarycatalog.presentation.search
 
+import com.javiervav.librarycatalog.presentation.common.NextPageUIState
 import com.javiervav.librarycatalog.presentation.common.toUIModel
 
 internal fun reduce(state: SearchUIState, mutation: SearchMutation): SearchUIState =

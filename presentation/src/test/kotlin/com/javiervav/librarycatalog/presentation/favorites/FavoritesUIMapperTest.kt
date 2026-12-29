@@ -6,6 +6,7 @@ import com.javiervav.librarycatalog.domain.model.BookId
 import com.javiervav.librarycatalog.domain.model.ShelfMarkModel
 import com.javiervav.librarycatalog.domain.model.aFavoriteModel
 import com.javiervav.librarycatalog.presentation.common.ErrorUIModel
+import com.javiervav.librarycatalog.presentation.common.shortTitleOf
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertIs

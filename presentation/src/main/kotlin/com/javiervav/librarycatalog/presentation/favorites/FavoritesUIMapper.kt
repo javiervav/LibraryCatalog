@@ -4,6 +4,7 @@ import com.javiervav.librarycatalog.domain.common.Outcome
 import com.javiervav.librarycatalog.domain.error.CatalogError
 import com.javiervav.librarycatalog.domain.model.FavoriteModel
 import com.javiervav.librarycatalog.domain.model.ShelfMarkModel
+import com.javiervav.librarycatalog.presentation.common.shortTitleOf
 import com.javiervav.librarycatalog.presentation.common.toUIModel
 
 // authors and year are stored but not shown: card B3 has neither (design, 2026-12-09).
@@ -17,18 +18,6 @@ internal fun FavoriteModel.toUIModel(check: AvailabilityCheckUIModel): FavoriteU
         coverIsbn = coverIsbn,
         localCoverId = localCoverId,
     )
-
-/** A "/" with whitespace before it and whitespace or the end after it (ISBD punctuation, ADR-057). */
-private val ResponsibilitySlash = Regex("""\s/(?:\s|$)""")
-
-/**
- * Text before the first "/" that has whitespace before it and whitespace or the end after it.
- * If there is no such slash, or nothing precedes it, returns [title] unchanged.
- */
-internal fun shortTitleOf(title: String): String {
-    val slash = ResponsibilitySlash.find(title) ?: return title
-    return title.substring(0, slash.range.first).trim().ifEmpty { title }
-}
 
 /**
  * Class of the card from the saved copies: no blocks or one block is [FavoriteCopiesUIModel.SingleBlock];
