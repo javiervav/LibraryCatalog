@@ -21,7 +21,12 @@ data class BookDetailUIModel(
     val coverIsbn: String?,
     /** Rede local record for the cover, non-null only if coverIsbn is null. */
     val localCoverId: String?,
+    /** All linked authors, catalog order. Empty: the section is not shown. */
+    val authorLinks: List<AuthorLinkUIModel>,
 )
+
+/** [name] is ready to show: "Salman Rushdie". */
+data class AuthorLinkUIModel(val id: String, val name: String)
 
 data class BookCopyUIModel(
     val status: CopyStatusUIModel,

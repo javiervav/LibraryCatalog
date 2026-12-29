@@ -17,7 +17,10 @@ import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
 import androidx.navigation3.ui.defaultPopTransitionSpec
+import com.javiervav.librarycatalog.domain.model.AuthorId
 import com.javiervav.librarycatalog.domain.model.BookId
+import com.javiervav.librarycatalog.presentation.authorbooks.AuthorBooksScreen
+import com.javiervav.librarycatalog.presentation.authorbooks.AuthorBooksViewModel
 import com.javiervav.librarycatalog.presentation.comicnews.ComicNewsBadgeViewModel
 import com.javiervav.librarycatalog.presentation.comicnews.ComicNewsScreen
 import com.javiervav.librarycatalog.presentation.detail.DetailScreen
@@ -27,6 +30,7 @@ import com.javiervav.librarycatalog.presentation.membercardimage.MemberCardImage
 import com.javiervav.librarycatalog.presentation.membercards.MemberCardsScreen
 import com.javiervav.librarycatalog.presentation.newmembercard.NewMemberCardScreen
 import com.javiervav.librarycatalog.presentation.search.SearchScreen
+import java.util.UUID
 
 /**
  * One back stack per tab and the entries of the app (ADR-036). Only this composable touches the
@@ -59,8 +63,18 @@ fun AppNavigation() {
 
     fun currentStack() = stackOf(currentTab)
 
+    // A new visitId on every opening: the screen is loaded again even if it is already in the
+    // stack (ADR-067). Created here, never inside an entry, where it would change on recomposition.
     fun openDetail(bookId: String) {
-        currentStack().add(Detail(bookId))
+        val stack = currentStack()
+        if (canOpenDetail(stack.lastOrNull())) stack.add(Detail(bookId, UUID.randomUUID().toString()))
+    }
+
+    fun openAuthorBooks(authorId: String, authorName: String) {
+        val stack = currentStack()
+        if (canOpenAuthorBooks(stack.lastOrNull())) {
+            stack.add(AuthorBooks(authorId, authorName, UUID.randomUUID().toString()))
+        }
     }
 
     fun selectTab(tab: TopLevelTab) {
@@ -145,7 +159,23 @@ fun AppNavigation() {
             val viewModel = hiltViewModel<DetailViewModel, DetailViewModel.Factory> { factory ->
                 factory.create(BookId(key.bookId))
             }
-            DetailScreen(viewModel = viewModel, onBack = ::goBack)
+            DetailScreen(
+                viewModel = viewModel,
+                onBack = ::goBack,
+                onAuthorClick = ::openAuthorBooks,
+            )
+        }
+        entry<AuthorBooks> { key ->
+            // No bar: second level of the active stack, like the detail.
+            val viewModel = hiltViewModel<AuthorBooksViewModel, AuthorBooksViewModel.Factory> { factory ->
+                factory.create(AuthorId(key.authorId))
+            }
+            AuthorBooksScreen(
+                authorName = key.authorName,
+                viewModel = viewModel,
+                onBookClick = ::openDetail,
+                onBack = ::goBack,
+            )
         }
     }
 

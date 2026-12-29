@@ -2,8 +2,10 @@ package com.javiervav.librarycatalog.domain.repository
 
 import com.javiervav.librarycatalog.domain.common.Outcome
 import com.javiervav.librarycatalog.domain.error.CatalogError
+import com.javiervav.librarycatalog.domain.model.AuthorId
 import com.javiervav.librarycatalog.domain.model.BookDetailModel
 import com.javiervav.librarycatalog.domain.model.BookId
+import com.javiervav.librarycatalog.domain.model.BookOrderModel
 import com.javiervav.librarycatalog.domain.model.SearchPageModel
 
 /** Single entry point to the catalogue data. Implemented in :data. */
@@ -13,4 +15,11 @@ interface CatalogRepository {
 
     /** Main-safe. */
     suspend fun getBookDetail(id: BookId): Outcome<BookDetailModel, CatalogError>
+
+    /**
+     * All the books of [authorId] at González Garcés. page is 0-based. Main-safe. totalCount is the announced
+     * total, or null: only an estimate, it can be higher than the rows the OPAC returns.
+     * Never fails with CatalogError.NotFound.
+     */
+    suspend fun getBooksByAuthor(authorId: AuthorId, order: BookOrderModel, page: Int): Outcome<SearchPageModel, CatalogError>
 }

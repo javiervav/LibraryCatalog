@@ -80,8 +80,20 @@ en debate y no deben implementarse.
 | [ADR-063](adr/ADR-063-novedades-cuarto-destino.md) | Novedades como cuarto destino de la barra inferior (sustituye en parte a ADR-044 y ADR-045) | Accepted (opción A; "Apruebo todo."; icono `auto_awesome`) | 2026-12-29 | ADR-015, ADR-036, ADR-044, ADR-045 |
 | [ADR-064](adr/ADR-064-portada-y-etiqueta-en-novedades.md) | Portada de Novedades: ancho de columna y etiqueta "Nuevo" encima (amplía ADR-048, puntos 4 y 9) | Accepted (opción A; "Apruebo todo."; proporción 3:4 y quién coloca la etiqueta, sustituidos por ADR-065) | 2026-12-29 | ADR-047, ADR-048, ADR-059, ADR-060 |
 | [ADR-065](adr/ADR-065-portadas-2-3-ajustadas-a-la-imagen.md) | Portadas en cajas 2:3 con el marco ajustado a la imagen (sustituye en parte a ADR-059 y ADR-064) | Accepted (opción A; "acepto ADR-065"; código en `feature/cover-border-fit`, probado por el usuario) | 2026-12-29 | ADR-048, ADR-055, ADR-059, ADR-064 |
+| [ADR-066](adr/ADR-066-obras-de-un-autor.md) | De dónde salen las obras de un autor (`q=an:{id}`; amplía ADR-030, punto 3) | Accepted (opción A; "acepto ADR-066"; puntos 2 y 3, y el "menos uno" del 4, sustituidos por ADR-068; punto 5, por ADR-069) | 2026-12-29 | ADR-001, ADR-007, ADR-011, ADR-014, ADR-030, ADR-032 |
+| [ADR-067](adr/ADR-067-navegacion-a-las-obras-de-un-autor.md) | Navegación encadenada entre fichas y listas de autor | Accepted (opción B, cada apertura se carga de cero; "Quiero que se cargue de cero"; campo `sourceBookId` retirado por ADR-068) | 2026-12-29 | ADR-015, ADR-025, ADR-036, ADR-066 |
+| [ADR-068](adr/ADR-068-lista-de-autor-con-la-obra-de-origen.md) | La lista de un autor incluye la obra de la que se viene (sustituye en parte a ADR-066, puntos 2 a 4, y a ADR-067, campo `sourceBookId`) | Accepted (opción A; "acepto ADR-068 y las recomendadas"; paso W7 de `ui-models.md` 7.16 **LISTO**) | 2026-12-29 | ADR-001, ADR-030, ADR-066, ADR-067 |
+| [ADR-069](adr/ADR-069-orden-por-ano-de-las-obras-de-un-autor.md) | Orden por año de las obras de un autor (`sort_by`; sustituye el punto 5 de ADR-066) | Accepted (opción A; "acepto ADR-069, el enlace funciona"; paso W8 de `ui-models.md` 7.16 **LISTO** tras W7) | 2026-12-29 | ADR-001, ADR-014, ADR-030, ADR-066, ADR-068 |
 
 ## Documentos
+
+**Más de este autor (2026-12-29): vigente, W1 a W7 listos para el developer, en orden** (ADR-066 a ADR-068
+Accepted; diseño Approved). Secciones nuevas: `contracts.md` 3f y 4e, `ui-models.md` 5i y 7.16, `navigation.md` 6d, y las partes
+de autores de `conventions.md`, `modules.md` y `koha-opac.md` (sección 5, hechos).
+W7 incluye la obra de origen (ADR-068) y cambia los textos de la sección de autores de la ficha: `contracts.md`
+4e.1 y `ui-models.md` 5i.6.
+Ordenar esa lista por año: vigente, paso W8 **LISTO** tras W7 (ADR-069 Accepted; diseño Approved). `contracts.md` 4e.2,
+`ui-models.md` 5i.7 y 7.16, y reglas "desde W8" en `conventions.md`.
 
 **Portadas 2:3 (2026-12-29): vigente** (ADR-065 Accepted). `ui-models.md`, 5f.6, y las filas de portadas de
 `conventions.md`.

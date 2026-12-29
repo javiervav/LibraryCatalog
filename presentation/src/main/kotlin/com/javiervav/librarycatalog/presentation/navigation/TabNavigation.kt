@@ -1,5 +1,7 @@
 package com.javiervav.librarycatalog.presentation.navigation
 
+import androidx.navigation3.runtime.NavKey
+
 /** What happens when a bar item is tapped (ADR-036, ADR-044). */
 internal enum class TabClickAction {
     /** Make the tapped tab the active one. */
@@ -48,3 +50,9 @@ internal fun isTabSelected(tab: TopLevelTab, activeTab: TopLevelTab): Boolean = 
  */
 internal fun visibleStackTabs(currentTab: TopLevelTab): List<TopLevelTab> =
     if (currentTab == TopLevelTab.SEARCH) listOf(TopLevelTab.SEARCH) else listOf(TopLevelTab.SEARCH, currentTab)
+
+/** False when the top entry is already a detail (double tap on a card). */
+internal fun canOpenDetail(top: NavKey?): Boolean = top !is Detail
+
+/** False when the top entry is already a list of an author (double tap on a row). */
+internal fun canOpenAuthorBooks(top: NavKey?): Boolean = top !is AuthorBooks

@@ -14,4 +14,6 @@ data class BookDetailModel(
     val coverIsbn: String?,
     /** Same rule as in [BookSummaryModel]. No default value. */
     val localCoverId: String?,
+    /** Authors with an authority number, in catalog order, unique ids. May be empty. */
+    val linkedAuthors: List<AuthorModel>,
 )

@@ -35,6 +35,7 @@ fun aBookDetailModel(
     ),
     coverIsbn: String? = null,
     localCoverId: String? = null,
+    linkedAuthors: List<AuthorModel> = emptyList(),
 ): BookDetailModel = BookDetailModel(
     id = id,
     title = title,
@@ -46,6 +47,7 @@ fun aBookDetailModel(
     copies = copies,
     coverIsbn = coverIsbn,
     localCoverId = localCoverId,
+    linkedAuthors = linkedAuthors,
 )
 
 fun aFavoriteModel(

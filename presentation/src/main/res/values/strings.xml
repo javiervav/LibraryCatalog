@@ -58,6 +58,9 @@
     <string name="detail_label_publisher">Editorial</string>
     <string name="detail_label_isbn">ISBN</string>
     <string name="detail_section_summary">Resumen</string>
+    <!-- Authors section, the last one (docs/design/screens/mas-de-este-autor.md, section 7). -->
+    <string name="detail_section_authors">Autores</string>
+    <string name="detail_more_by_author">Obras de %1$s</string>
     <string name="detail_summary_read_more">Leer más</string>
     <string name="detail_summary_read_less">Leer menos</string>
     <string name="detail_loading_announcement">Cargando ficha…</string>
@@ -80,6 +83,17 @@
     <string name="detail_favorite_remove_description">Quitar de favoritos</string>
     <string name="detail_favorite_added_announcement">Añadido a favoritos</string>
     <string name="detail_favorite_removed_announcement">Quitado de favoritos</string>
+
+    <!-- Books of an author. Texts fixed by docs/design/screens/mas-de-este-autor.md, section 7 (Spanish). -->
+    <plurals name="authorbooks_count">
+        <item quantity="one">%d obra</item>
+        <item quantity="other">%d obras</item>
+    </plurals>
+    <string name="authorbooks_empty">No hay obras de %1$s en la biblioteca</string>
+    <string name="authorbooks_order_newest">Más recientes</string>
+    <string name="authorbooks_order_oldest">Más antiguas</string>
+    <!-- Screen reader only; %1$s is the active order in lowercase. -->
+    <string name="authorbooks_order_description">Ordenar: %1$s</string>
 
     <!-- Favorites screen. Texts fixed by docs/design/screens/favoritos.md, section 5 (Spanish). -->
     <string name="favorites_title">Favoritos</string>

@@ -1,5 +1,6 @@
 package com.javiervav.librarycatalog.data.datasource.remote
 
+import com.javiervav.librarycatalog.data.model.AuthorDto
 import com.javiervav.librarycatalog.data.model.BookDetailDto
 import com.javiervav.librarycatalog.data.model.ItemDto
 import org.jsoup.Jsoup
@@ -7,6 +8,12 @@ import org.jsoup.nodes.Document
 import org.jsoup.nodes.Element
 
 private val DETAIL_BIBLIONUMBER_REGEX = Regex("""koha:biblionumber:(\S+)""")
+
+/** Authority number of an author search link; the quotes are optional. */
+private val AUTHORITY_NUMBER_REGEX = Regex("""[?&]q=an(?::|%3A)(?:"|%22)?(\d+)""")
+
+/** Links of the author line, without the icons that open each authority record. */
+private const val AUTHOR_LINK_SELECTOR = "h5.author > a:not(.authlink)"
 
 /**
  * Parses an OPAC detail page (opac-detail.pl). It is the only detail parser: the detail screen
@@ -26,7 +33,7 @@ internal fun parseBookDetail(html: String): BookDetailDto {
 
     val coins = parseCoins(document.selectFirst("span.Z3988")?.attr("title").orEmpty())
     val authors = coins["rft.au"].orEmpty().ifEmpty {
-        document.select("h5.author > a:not(.authlink)")
+        document.select(AUTHOR_LINK_SELECTOR)
             .map { it.text().trim() }
             .filter { it.isNotEmpty() }
     }
@@ -44,6 +51,7 @@ internal fun parseBookDetail(html: String): BookDetailDto {
         summary = summaryText(document, "summary"),
         items = document.select("table#holdingst tr[typeof=Offer]").mapNotNull { parseItem(it) },
         hasLocalCoverSlot = document.selectFirst("div#bookcover [id=local-thumbnail-preview]") != null,
+        linkedAuthors = parseLinkedAuthors(document),
     )
 }
 
@@ -53,6 +61,23 @@ private fun parseDetailBiblionumber(document: Document): String? {
     val unapi = document.selectFirst("abbr.unapi-id")?.attr("title").orEmpty()
     return DETAIL_BIBLIONUMBER_REGEX.find(unapi)?.groupValues?.get(1)
 }
+
+/**
+ * Authors linked by authority number, without their role. Links without number or name are
+ * skipped; a repeated number keeps its first link.
+ */
+private fun parseLinkedAuthors(document: Document): List<AuthorDto> =
+    document.select(AUTHOR_LINK_SELECTOR)
+        .mapNotNull { link ->
+            val number = AUTHORITY_NUMBER_REGEX.find(link.attr("href"))?.groupValues?.get(1)
+                ?: return@mapNotNull null
+            // A copy, so that the document is not modified.
+            val nameOnly = link.clone()
+            nameOnly.select("span.relatorcode").remove()
+            val name = nameOnly.text().trim()
+            if (name.isEmpty()) null else AuthorDto(authorityId = number, name = name)
+        }
+        .distinctBy { it.authorityId }
 
 /** Text of `span.results_summary.{kind}` without its label, or null if absent or blank. */
 private fun summaryText(document: Document, kind: String): String? {

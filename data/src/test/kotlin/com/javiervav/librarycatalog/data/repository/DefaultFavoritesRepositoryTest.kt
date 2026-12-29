@@ -34,6 +34,8 @@ class DefaultFavoritesRepositoryTest {
             throw UnsupportedOperationException()
         }
 
+        override suspend fun searchByAuthor(authorityId: String, sortBy: String, offset: Int): SearchPageDto = throw UnsupportedOperationException()
+
         override suspend fun getBookDetail(biblionumber: String): BookDetailDto {
             detailCalls += biblionumber
             return detail()
@@ -46,7 +48,7 @@ class DefaultFavoritesRepositoryTest {
         items: List<ItemDto>,
         isbns: List<String> = emptyList(),
         slot: Boolean = false,
-    ) = BookDetailDto("9", "Title", listOf("Author"), ", 2020", null, isbns, null, items, slot)
+    ) = BookDetailDto("9", "Title", listOf("Author"), ", 2020", null, isbns, null, items, slot, emptyList())
 
     private fun item(library: String, call: String, available: Boolean) = ItemDto(
         homeLibrary = library,
@@ -72,6 +74,7 @@ class DefaultFavoritesRepositoryTest {
         ),
         coverIsbn = null,
         localCoverId = null,
+        linkedAuthors = emptyList(),
     )
 
     private val local = FakeFavoritesLocalDataSource()

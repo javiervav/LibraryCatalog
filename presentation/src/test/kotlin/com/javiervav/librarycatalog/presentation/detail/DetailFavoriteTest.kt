@@ -21,6 +21,7 @@ class DetailFavoriteTest {
         showDataSection = false,
         coverIsbn = null,
         localCoverId = null,
+        authorLinks = emptyList(),
     )
     private val content = DetailLoadUIState.Content(book)
 

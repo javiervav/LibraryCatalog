@@ -16,6 +16,15 @@ Incluido:
 - Detalle: portada, título, autor, año, editorial, ISBN, resumen y disponibilidad en la
   Biblioteca González Garcés. Para cada ejemplar de esa biblioteca: estado (disponible,
   prestado hasta una fecha u otro motivo), signatura y sala.
+- Obras de un autor (ADR-066 a ADR-069):
+  - Al final de la ficha, la sección «Autores» tiene una fila «Obras de {nombre}» por cada
+    autor que el catálogo enlaza, incluidos traductores, coloristas y similares. Si el
+    catálogo no enlaza un autor, no tiene fila.
+  - La fila abre la lista de sus obras en la Biblioteca González Garcés, también la de la
+    ficha de la que se viene, con portada, título, año, disponibilidad y número de obras.
+  - Se ordenan por año, de más recientes a más antiguas, y se puede invertir el orden. La
+    elección no se recuerda.
+  - La app no comprueba de antemano si el autor tiene más obras.
 - Novedades de cómic (ADR-060 a ADR-064): cómics de adultos incorporados por la Biblioteca
   González Garcés, del más reciente al más antiguo, en cuadrícula con portada, título y autor,
   y acceso a la ficha. Las obras no vistas se marcan como nuevas y un punto en la barra avisa.
@@ -80,7 +89,8 @@ ISBN).
 - La búsqueda se limita a los fondos de la Biblioteca González Garcés y la
   disponibilidad se muestra para esa biblioteca.
 - Interfaz solo en castellano. El contenido del catálogo se muestra tal como lo
-  devuelve la fuente, salvo el título en Favoritos y en Novedades, que se acorta.
+  devuelve la fuente, salvo el título en Favoritos y en Novedades, que se acorta, y el nombre
+  del autor en «Obras de…», que se muestra como «Nombre Apellido» y sin fechas.
 - Al abrir la app, como mucho una vez al día y nunca en segundo plano, se consulta el RSS de
   la lista de novedades. Es la única petición que no pide el usuario.
 - App nativa Android (Kotlin, Jetpack Compose). Las decisiones técnicas corresponden
@@ -89,6 +99,8 @@ ISBN).
 ## Fuentes de datos (a validar por el architect)
 - Búsqueda por palabras clave: opac-search.pl (idx= vacío, q={query}, branch_group_limit=branch:BC).
 - Detalle: opac-detail.pl (biblionumber={id}).
+- Obras de un autor: opac-search.pl (q=an:{número de autor}, branch_group_limit=branch:BC,
+  sort_by=pubdate_dsc o pubdate_asc).
 - Novedades de cómic: opac-shelves.pl (op=view, shelfnumber=681, sortfield=dateadded,
   direction=desc) y su RSS (rss=1, op=view, shelfnumber=681).
 - Hoy devuelven HTML. Si existen formatos alternativos es una investigación pendiente.

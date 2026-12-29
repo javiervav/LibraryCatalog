@@ -23,6 +23,7 @@ class CopyRulesTest {
         summary = null,
         items = items.toList(),
         hasLocalCoverSlot = false,
+        linkedAuthors = emptyList(),
     )
 
     @Test

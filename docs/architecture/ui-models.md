@@ -1,6 +1,6 @@
 # Modelos de UI: UIState, UIEvent, Mutation y UIModel por pantalla
 
-Derived from: [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-007](adr/ADR-007-politica-de-red.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-011](adr/ADR-011-modelo-de-errores.md), [ADR-012](adr/ADR-012-librerias-de-tests-unitarios.md), [ADR-014](adr/ADR-014-paginacion-de-resultados.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md), [ADR-021](adr/ADR-021-implementacion-por-pasos.md), [ADR-022](adr/ADR-022-modelos-de-ui-propios.md), [ADR-023](adr/ADR-023-timeouts-por-defecto.md), [ADR-024](adr/ADR-024-texto-de-busqueda-en-la-ui.md), [ADR-025](adr/ADR-025-estado-tras-cierre-del-proceso.md), [ADR-026](adr/ADR-026-revision-por-bloques.md), [ADR-030](adr/ADR-030-busqueda-con-un-unico-resultado.md) (solo sección 7), [ADR-032](adr/ADR-032-busqueda-por-palabra-clave.md) (solo sección 7.1, pasos 10 y 11); [ADR-033](adr/ADR-033-datos-de-favoritos-y-peticiones.md), [ADR-034](adr/ADR-034-persistencia-local-room-3.md) y [ADR-035](adr/ADR-035-fuente-unica-de-verdad-de-favoritos.md) (secciones 3, 5b, 5c y 7.3); [ADR-036](adr/ADR-036-navegacion-con-pestanas.md) (solo 7.3, paso F11); [ADR-037](adr/ADR-037-orden-manual-de-favoritos.md), [ADR-038](adr/ADR-038-arrastre-para-reordenar.md) y [ADR-039](adr/ADR-039-orden-provisional-en-la-pantalla.md) (solo las partes de reordenar de 5c.2 y 5c.6, la sección 5c.8 y la 7.4); [ADR-040](adr/ADR-040-comprobacion-solo-en-favoritos-de-un-bloque.md) (tarjeta de un bloque y de varios bloques en 5c.1 y 5c.4 a 5c.8, y la sección 7.5); [ADR-041](adr/ADR-041-almacenamiento-de-tarjetas-de-socio.md) a [ADR-045](adr/ADR-045-barra-inferior-propia.md) (secciones 5d, 5e y 7.7); [ADR-046](adr/ADR-046-portadas-en-lista-y-ficha.md), [ADR-047](adr/ADR-047-libreria-de-imagenes-para-portadas.md) y [ADR-048](adr/ADR-048-politica-de-red-de-las-portadas.md) y [ADR-049](adr/ADR-049-artefacto-coil-en-app.md), Accepted (secciones 5f y 7.8, vigentes desde el diseño Approved del 2026-12-17, [portadas.md](../design/screens/portadas.md)); [ADR-050](adr/ADR-050-isbn-de-la-obra-para-la-portada.md), Accepted (solo 7.8.1, paso C9); [ADR-051](adr/ADR-051-portada-local-de-la-rede-por-biblionumber.md), Accepted el 2026-12-17 (5f.5 y pasos C10 a C13 de 7.8.1; diseño Approved mantenido para las imágenes de la Rede, decisión del usuario del 2026-12-17), [ADR-052](adr/ADR-052-abebooks-como-respaldo-de-cegal.md), Accepted el 2026-12-21 (paso C14 de 7.8.2, solo `:data`); [ADR-053](adr/ADR-053-limpiar-gif-de-cegal-antes-de-decodificar.md), Accepted el 2026-12-22 (paso C15 de 7.8.3, solo `:data`); [ADR-054](adr/ADR-054-portadas-en-favoritos-clave-guardada.md), **Accepted** el 2026-12-22 con la opción A, puntos 3 y 5 incluidos (5c.10 y 7.9, pasos P1 a P3 **LISTOS**); [ADR-055](adr/ADR-055-portada-ampliada-en-la-ficha.md), **Accepted** el 2026-12-23 con las dos recomendaciones (5g y 7.10; Z1 **LISTO**, Z2 tras Z1 aprobado); [ADR-056](adr/ADR-056-modo-mover-para-reordenar-favoritos.md), **Accepted** el 2026-12-24 (5c.11 y 7.11 vigentes, O1 listo; 5c.8 sustituida, rige hasta O2); [ADR-057](adr/ADR-057-titulo-corto-en-favoritos.md), **Accepted** el 2026-12-28 (5c.12 y 7.12, paso T1 **LISTO**); [ADR-058](adr/ADR-058-quitar-favoritos-solo-desde-la-ficha.md) y [ADR-059](adr/ADR-059-tamano-de-portada-en-favoritos.md), **Accepted** el 2026-12-28 (5c.13 y 7.13, pasos T5 y T6 **LISTOS**); [ADR-060](adr/ADR-060-fuente-de-novedades-de-comic.md) a [ADR-064](adr/ADR-064-portada-y-etiqueta-en-novedades.md), **Accepted** el 2026-12-29 (5h y 7.14); [ADR-065](adr/ADR-065-portadas-2-3-ajustadas-a-la-imagen.md), **Accepted** el 2026-12-29 (5f.6)
+Derived from: [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-007](adr/ADR-007-politica-de-red.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-011](adr/ADR-011-modelo-de-errores.md), [ADR-012](adr/ADR-012-librerias-de-tests-unitarios.md), [ADR-014](adr/ADR-014-paginacion-de-resultados.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md), [ADR-021](adr/ADR-021-implementacion-por-pasos.md), [ADR-022](adr/ADR-022-modelos-de-ui-propios.md), [ADR-023](adr/ADR-023-timeouts-por-defecto.md), [ADR-024](adr/ADR-024-texto-de-busqueda-en-la-ui.md), [ADR-025](adr/ADR-025-estado-tras-cierre-del-proceso.md), [ADR-026](adr/ADR-026-revision-por-bloques.md), [ADR-030](adr/ADR-030-busqueda-con-un-unico-resultado.md) (solo sección 7), [ADR-032](adr/ADR-032-busqueda-por-palabra-clave.md) (solo sección 7.1, pasos 10 y 11); [ADR-033](adr/ADR-033-datos-de-favoritos-y-peticiones.md), [ADR-034](adr/ADR-034-persistencia-local-room-3.md) y [ADR-035](adr/ADR-035-fuente-unica-de-verdad-de-favoritos.md) (secciones 3, 5b, 5c y 7.3); [ADR-036](adr/ADR-036-navegacion-con-pestanas.md) (solo 7.3, paso F11); [ADR-037](adr/ADR-037-orden-manual-de-favoritos.md), [ADR-038](adr/ADR-038-arrastre-para-reordenar.md) y [ADR-039](adr/ADR-039-orden-provisional-en-la-pantalla.md) (solo las partes de reordenar de 5c.2 y 5c.6, la sección 5c.8 y la 7.4); [ADR-040](adr/ADR-040-comprobacion-solo-en-favoritos-de-un-bloque.md) (tarjeta de un bloque y de varios bloques en 5c.1 y 5c.4 a 5c.8, y la sección 7.5); [ADR-041](adr/ADR-041-almacenamiento-de-tarjetas-de-socio.md) a [ADR-045](adr/ADR-045-barra-inferior-propia.md) (secciones 5d, 5e y 7.7); [ADR-046](adr/ADR-046-portadas-en-lista-y-ficha.md), [ADR-047](adr/ADR-047-libreria-de-imagenes-para-portadas.md) y [ADR-048](adr/ADR-048-politica-de-red-de-las-portadas.md) y [ADR-049](adr/ADR-049-artefacto-coil-en-app.md), Accepted (secciones 5f y 7.8, vigentes desde el diseño Approved del 2026-12-17, [portadas.md](../design/screens/portadas.md)); [ADR-050](adr/ADR-050-isbn-de-la-obra-para-la-portada.md), Accepted (solo 7.8.1, paso C9); [ADR-051](adr/ADR-051-portada-local-de-la-rede-por-biblionumber.md), Accepted el 2026-12-17 (5f.5 y pasos C10 a C13 de 7.8.1; diseño Approved mantenido para las imágenes de la Rede, decisión del usuario del 2026-12-17), [ADR-052](adr/ADR-052-abebooks-como-respaldo-de-cegal.md), Accepted el 2026-12-21 (paso C14 de 7.8.2, solo `:data`); [ADR-053](adr/ADR-053-limpiar-gif-de-cegal-antes-de-decodificar.md), Accepted el 2026-12-22 (paso C15 de 7.8.3, solo `:data`); [ADR-054](adr/ADR-054-portadas-en-favoritos-clave-guardada.md), **Accepted** el 2026-12-22 con la opción A, puntos 3 y 5 incluidos (5c.10 y 7.9, pasos P1 a P3 **LISTOS**); [ADR-055](adr/ADR-055-portada-ampliada-en-la-ficha.md), **Accepted** el 2026-12-23 con las dos recomendaciones (5g y 7.10; Z1 **LISTO**, Z2 tras Z1 aprobado); [ADR-056](adr/ADR-056-modo-mover-para-reordenar-favoritos.md), **Accepted** el 2026-12-24 (5c.11 y 7.11 vigentes, O1 listo; 5c.8 sustituida, rige hasta O2); [ADR-057](adr/ADR-057-titulo-corto-en-favoritos.md), **Accepted** el 2026-12-28 (5c.12 y 7.12, paso T1 **LISTO**); [ADR-058](adr/ADR-058-quitar-favoritos-solo-desde-la-ficha.md) y [ADR-059](adr/ADR-059-tamano-de-portada-en-favoritos.md), **Accepted** el 2026-12-28 (5c.13 y 7.13, pasos T5 y T6 **LISTOS**); [ADR-060](adr/ADR-060-fuente-de-novedades-de-comic.md) a [ADR-064](adr/ADR-064-portada-y-etiqueta-en-novedades.md), **Accepted** el 2026-12-29 (5h y 7.14); [ADR-065](adr/ADR-065-portadas-2-3-ajustadas-a-la-imagen.md), **Accepted** el 2026-12-29 (5f.6); [ADR-066](adr/ADR-066-obras-de-un-autor.md), [ADR-067](adr/ADR-067-navegacion-a-las-obras-de-un-autor.md) y [ADR-068](adr/ADR-068-lista-de-autor-con-la-obra-de-origen.md), **Accepted** el 2026-12-29 (5i y 7.16, pasos W1 a W7 **LISTOS**)
 
 > **Estado: Vigente.** Aprobado por el usuario el 2026-12-07. Las decisiones están en la
 > sección 8 (Registro del debate).
@@ -61,6 +61,12 @@ Derived from: [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-004](adr/ADR-004-g
 >
 > **Borrar (X) vuelve al estado inicial (4.1 a 4.6 y 7.15, paso S1): Vigente (2026-12-29).**
 > Petición del usuario, sin ADR nuevo. S1 **LISTO para el developer** (rama `feature/search-clear`).
+>
+> **Más de este autor (sección 5i y bloque 7.16): Vigente (2026-12-29).** Diseño Approved;
+> [ADR-066](adr/ADR-066-obras-de-un-autor.md), [ADR-067](adr/ADR-067-navegacion-a-las-obras-de-un-autor.md) y
+> [ADR-068](adr/ADR-068-lista-de-autor-con-la-obra-de-origen.md) Accepted. W1 a W7 **LISTOS**, en orden
+> (rama `feature/more-by-author`). Ordenar por año (5i.7, paso W8): vigente, W8 **LISTO**
+> ([ADR-069](adr/ADR-069-orden-por-ano-de-las-obras-de-un-autor.md) Accepted).
 
 El Kotlin de este documento es especificación, no código de producción. Los nombres de
 paquete son relativos a `com.javiervav.librarycatalog.presentation`. Los modelos de
@@ -2409,6 +2415,201 @@ la consulta.
 - El esqueleto tiene las mismas columnas y medidas que la cuadrícula.
 - Textos: diseño, secciones 7 y 8. "{n} nuevos" y "{n} cómics" son `plurals`.
 
+## 5i. Obras de un autor (paquete `authorbooks`) y filas de la ficha — vigente (2026-12-29)
+
+> Diseño [mas-de-este-autor.md](../design/screens/mas-de-este-autor.md) **Approved**. Deriva de
+> [ADR-066](adr/ADR-066-obras-de-un-autor.md),
+> [ADR-067](adr/ADR-067-navegacion-a-las-obras-de-un-autor.md) y
+> [ADR-068](adr/ADR-068-lista-de-autor-con-la-obra-de-origen.md), los tres **Accepted** el 2026-12-29.
+> Contratos: `contracts.md`, 3f. Esta sección describe el resultado de W7.
+
+### 5i.1 Filas de la ficha (paquete `detail`)
+
+```kotlin
+/** [name] is ready to show: "Salman Rushdie". */
+data class AuthorLinkUIModel(val id: String, val name: String)
+
+// BookDetailUIModel gains:
+/** All linked authors, catalog order. Empty: the section is not shown. */
+val authorLinks: List<AuthorLinkUIModel>
+
+// detail/AuthorDisplayName.kt, pure
+internal fun authorDisplayName(name: String): String
+```
+
+`authorDisplayName`: quita el paréntesis final y los espacios de los extremos; si queda exactamente una
+coma y texto a los dos lados, intercambia las partes; en otro caso, lo deja igual. Si no queda nada,
+devuelve el original.
+
+- Navegación por callback, no por `UIEvent`: `onAuthorClick(authorId: String, authorName: String)` en las dos
+  versiones de `DetailScreen`.
+- La sección va al final de `DetailContent`, después de "Resumen" y dentro de `Content`; así no aparece en
+  los errores ni en "Ya no está en el catálogo". `DetailSkeleton` no cambia.
+- La cabecera sigue mostrando `authors` sin cambios.
+
+### 5i.2 UIModel y UIState (`AuthorBooksUIState.kt`)
+
+```kotlin
+sealed interface AuthorBooksUIState {
+    data object Loading : AuthorBooksUIState                        // design state 2; initial state
+    data class Books(                                               // design states 1, 3 and 4
+        val books: List<BookSummaryUIModel>,   // unique ids; empty only while hasMore
+        /** Announced total, or null. */
+        val announcedCount: Int?,
+        val lastLoadedPage: Int,
+        val hasMore: Boolean,
+        val nextPage: NextPageUIState = NextPageUIState.Idle,
+    ) : AuthorBooksUIState {
+        /** Real number once the list is complete; the announced one until then. Null: not shown. */
+        val shownCount: Int?
+            get() = if (hasMore) announcedCount?.coerceAtLeast(books.size) else books.size
+    }
+    data object Empty : AuthorBooksUIState                          // design state 7
+    data class Error(val error: ErrorUIModel) : AuthorBooksUIState  // design states 5 and 6
+}
+```
+
+El nombre del autor no está en el estado: llega a la pantalla como parámetro desde la clave de
+navegación.
+
+### 5i.3 UIEvent y Mutation
+
+```kotlin
+sealed interface AuthorBooksUIEvent {
+    data object LoadNextPage : AuthorBooksUIEvent
+    data object RetryNextPage : AuthorBooksUIEvent
+    data object Retry : AuthorBooksUIEvent
+}
+
+sealed interface AuthorBooksMutation {
+    data object LoadStarted : AuthorBooksMutation
+    data class FirstPageLoaded(val page: SearchPageModel) : AuthorBooksMutation
+    data class FirstPageFailed(val error: CatalogError) : AuthorBooksMutation
+    data object NextPageStarted : AuthorBooksMutation
+    data class NextPageLoaded(val page: SearchPageModel) : AuthorBooksMutation
+    data object NextPageFailed : AuthorBooksMutation
+}
+```
+
+### 5i.4 Reducer y ViewModel
+- Tras cualquier página cargada: `Empty` si no hay obras y `hasMore` es falso; si no, `Books`.
+- `NextPageLoaded` añade al final sin los `id` ya presentes. `announcedCount` es siempre el de la primera
+  página. `NextPageFailed` conserva `hasMore`, y con él el número anunciado.
+- Las mutaciones de página siguiente fuera de `Books` no cambian el estado.
+- `AuthorBooksViewModel` recibe `AuthorId` con inyección asistida (`create(authorId: AuthorId)`) y
+  `GetBooksByAuthorUseCase`. Pide la página 0 en `init`: se crea al tocar la fila. Un solo `Job` y las mismas
+  guardas que la búsqueda (ADR-014). Volver atrás desde la lista cancela la petición.
+- Cada apertura de una lista o de una ficha crea un ViewModel nuevo, que pide sus datos de cero (ADR-067).
+  Lo consigue `visitId` en la clave (`navigation.md`, 6d): ni `AuthorBooksViewModel` ni `DetailViewModel` lo
+  reciben, y `DetailViewModel` no cambia.
+
+### 5i.5 Notas para la pantalla
+- Pasan de `search` a `common`, sin cambiar lo que se ve en la búsqueda (ADR-022): `BookSummaryUIModel` y su
+  mapper, `BookCard`, el indicador de "cargando más", su error y la detección del final de la lista.
+  `BookCard` gana `showAuthor: Boolean = true`; con `false`, la línea y la lectura en voz alta solo llevan el año.
+- El esqueleto y los errores a pantalla completa reutilizan `SearchSkeleton` y `ErrorMessage`: los textos son
+  los mismos.
+- El número de obras es el primer elemento de la lista y se desplaza con ella. La detección del final no
+  debe contarlo como obra. Debe funcionar también con `books` vacío y `hasMore` cierto: pide la página
+  siguiente.
+- `rememberLazyListState()` dentro de la entrada. Clave de cada tarjeta, `id`.
+- Lista vacía: icono de libro existente (`ic_open_book`) y un solo texto, así que `CenteredMessage` admite
+  no llevar segundo texto.
+- Textos nuevos: los tres de la tabla de 5i.6 y el `plurals` "{N} obras". El resto se reutiliza.
+
+### 5i.6 Qué cambia en W7: la obra de origen y los textos — vigente (2026-12-29)
+
+> [ADR-068](adr/ADR-068-lista-de-autor-con-la-obra-de-origen.md) **Accepted**, opción A. Contratos:
+> `contracts.md`, 3f, 4e y 4e.1. Paso W7 de 7.16. Los textos son decisión del usuario, sin ADR.
+
+| Recurso (`strings.xml`; los nombres no cambian) | Antes | Desde W7 |
+|---|---|---|
+| `detail_section_authors` | Más de sus autores | **Autores** (también con un solo autor) |
+| `detail_more_by_author` | Más de %1$s | **Obras de %1$s** |
+| `authorbooks_empty` | No hay otras obras de %1$s en la biblioteca | **No hay obras de %1$s en la biblioteca** |
+
+Palabras del usuario, transmitidas literalmente por la sesión principal: "sí, "Autores" y "Obras de Jeph
+Loeb"" (los dos primeros) y "acepto ADR-068 y las recomendadas" (el tercero). El título de la lista sigue
+siendo solo el nombre del autor.
+
+- `AuthorBooksViewModel` recibe solo `AuthorId` y el caso de uso; su fábrica pasa a `create(authorId: AuthorId)`.
+- `AuthorBooksUIState`, `AuthorBooksUIEvent`, `AuthorBooksMutation` y el reducer no cambian de firma ni de
+  comportamiento. Cambian dos comentarios: `announcedCount` es el total anunciado, sin descontar nada, y
+  `books` ya no se explica por la obra de origen.
+- `Empty` se mantiene: la obra de origen puede no tener ejemplares en la biblioteca. Texto, en la
+  tabla de arriba.
+- La obra de origen es una tarjeta más, sin marca.
+
+### 5i.7 Ordenar por año (W8) — vigente (2026-12-29)
+
+> [ADR-069](adr/ADR-069-orden-por-ano-de-las-obras-de-un-autor.md) **Accepted**. Diseño
+> [mas-de-este-autor.md](../design/screens/mas-de-este-autor.md), sección 10, Approved (opción A). Contratos:
+> `contracts.md`, 4e.2. Desde W8 cambia lo que 5i.2 a 5i.6 dicen de estos tipos; el resto sigue igual.
+
+```kotlin
+/** Order shown in the menu. Converted to and from BookOrderModel in AuthorBooksUIMapper.kt. */
+enum class BookOrderUIModel { NEWEST_FIRST, OLDEST_FIRST }
+
+/** The list is being requested again in another order. [count]: number seen before the change, or null. */
+data class ReorderUIModel(val count: Int?)
+
+sealed interface AuthorBooksUIState {
+    val order: BookOrderUIModel
+
+    /** [reorder] null: first load, without number or order control. */
+    data class Loading(
+        override val order: BookOrderUIModel = BookOrderUIModel.NEWEST_FIRST,
+        val reorder: ReorderUIModel? = null,
+    ) : AuthorBooksUIState
+
+    // Books: same fields and shownCount as in 5i.2, plus `order` and:
+    /** False with a single book. */
+    val showsOrder: Boolean get() = hasMore || books.size > 1
+
+    data class Empty(override val order: BookOrderUIModel) : AuthorBooksUIState
+
+    /** [reorder] not null: the order control stays above the message, without the number. */
+    data class Error(
+        val error: ErrorUIModel,
+        override val order: BookOrderUIModel,
+        val reorder: ReorderUIModel?,
+    ) : AuthorBooksUIState
+}
+
+// AuthorBooksUIEvent gains:
+data class ChangeOrder(val order: BookOrderUIModel) : AuthorBooksUIEvent
+
+// AuthorBooksMutation gains:
+data class OrderChanged(val order: BookOrderModel) : AuthorBooksMutation
+```
+
+**Reducer**
+- `OrderChanged`: pasa a `Loading` con el orden nuevo. `reorder.count` es `shownCount` si se viene de `Books`;
+  desde `Loading` o `Error`, conserva el que hubiera. Se guarda para que el número no parpadee mientras carga.
+- `LoadStarted` (reintentar): `Loading` con el orden y el `reorder` del `Error`.
+- `FirstPageLoaded`, `NextPageLoaded` y `FirstPageFailed` conservan el orden; el fallo, también `reorder`.
+- `announcedCount` es el de la primera página del orden pedido. Con una sola página, el número no cambia al
+  terminar; con varias, vuelve el anunciado hasta llegar al final.
+
+**ViewModel**
+- `ChangeOrder` se ignora si es el orden activo, y también en `Empty` y en `Loading` o `Error` sin `reorder`.
+  En otro caso: cancela `loadJob`, aplica `OrderChanged` y pide la página 0.
+- El orden de cada petición sale de `state.value.order`. No se guarda en ningún otro sitio: al rotar o volver
+  de una ficha se conserva; al abrir otra lista, o si Android cierra la app, vuelve a "Más recientes".
+- Cambiar de orden con una página siguiente en curso la cancela: su resultado no llega a la lista nueva.
+
+**Pantalla**
+- Una sola fila (número y botón) para `Books`, `Loading` con `reorder` y `Error` con `reorder` (aquí sin
+  número). En `Books` es el primer elemento de la lista, como hoy el número; en los otros dos va encima del
+  esqueleto o del aviso.
+- La lista nueva aparece arriba porque `AuthorBooksList` sale de la composición durante la carga. No hace falta
+  mover el desplazamiento.
+- `DropdownMenu` de Material 3, ya disponible. Que esté abierto es estado local, no del `UIState`. Fila que
+  parte en dos líneas con fuente grande (`FlowRow`).
+- Textos nuevos: "Más recientes", "Más antiguas" y, para el lector de pantalla, "Ordenar: %1$s" (en
+  minúsculas). Iconos nuevos: el de orden del botón y la marca del menú, según el mockup, con su entrada en
+  `THIRD_PARTY_NOTICES.md`.
+
 ## 6. D2: `BookId` y la inyección asistida (decidido)
 
 ADR-015 pasa el identificador al ViewModel de la ficha con la inyección asistida de
@@ -3578,6 +3779,73 @@ posición de la lista se descarta al salir la rama `Results` de la composición 
 **Comprobación manual** (el usuario): buscar, bajar por la lista y tocar la X: campo vacío, "Busca un
 libro" y teclado abierto; rotar y cambiar de pestaña: sigue igual; buscar otra vez: la lista empieza
 arriba. Tocar la X mientras carga: no aparecen resultados después.
+
+### 7.16 Más de este autor (bloque `feature/more-by-author`, pasos W1 a W7) — **LISTO** (2026-12-29)
+
+Diseño Approved; ADR-066 a ADR-068 Accepted. W1 a W7 se hacen en orden. Modelos: 5i; contratos: `contracts.md`, 3f y 4e;
+navegación: `navigation.md`, 6d. Sin dependencias, versiones ni permisos nuevos; `:app` no cambia. Cada
+paso compila por sí solo y hasta W6 nada cambia a la vista.
+
+| Paso | Ámbito | Contenido | Tests y criterios |
+|------|--------|-----------|-------------------|
+| W1. Autores de la ficha | `:domain`, `:data` | `AuthorId`, `AuthorModel`, `linkedAuthors` en modelo, DTO, conversión y datos de prueba; lectura en `parseBookDetail` | Filas de `parseBookDetail` de 4e; los tests actuales pasan sin cambiar lo esperado |
+| W2. Obras del autor | `:domain`, `:data` | `getBooksByAuthor`, su caso de uso, `searchByAuthor`, repositorio y *fakes*; muestra guardada (abajo) | El resto de la tabla de 4e; los tests de `search` pasan sin tocarlos |
+| W3. Piezas comunes | `:presentation` | Traslado a `common` de 5i.5 y `showAuthor` | La búsqueda se ve y se lee igual; sus tests solo cambian de import |
+| W4. Estado y ViewModel | `:presentation` | Los ficheros de 5i.2 a 5i.4 | Reducer: vacía, vacía con más páginas, repetidas, número anunciado, corregido al final, conservado tras un fallo y nulo. ViewModel: una sola petición al crearse, páginas, guardas y reintentos |
+| W5. Pantalla de la lista | `:presentation` | `AuthorBooksScreen` con todos los estados y textos | Estados 1 a 7 del diseño |
+| W6. Ficha y navegación | `:presentation` | `authorLinks`, `authorDisplayName`, sección y callback; clave `AuthorBooks` y su entrada; `visitId` en `Detail` y `AuthorBooks`, `canOpenDetail` y `canOpenAuthorBooks` (`navigation.md`, 6d); icono `chevron_right` con su entrada en `THIRD_PARTY_NOTICES.md` | `authorDisplayName`: "Loeb, Jeph (1958- )", "Sale, Tim (1956-)", sin fechas, sin coma, dos comas, solo un paréntesis. Mapper: orden y lista vacía. Navegación: `canOpenDetail` y `canOpenAuthorBooks` con cada tipo de clave arriba y sin ninguna; dos claves con los mismos datos y distinto `visitId` tienen distinto `toString()` |
+
+**Muestra para W2:** `obras-an-109788.html`, que el usuario guardó sin sesión en su carpeta Descargas; se
+copia a `data/src/test/resources/`. Antes del commit, el developer
+busca datos personales con las reglas de 7.14 y anota el resultado en su informe.
+
+**Comprobaciones manuales** (el usuario, en su móvil, tras W6):
+
+| # | Qué se hace | Qué se espera |
+|---|-------------|---------------|
+| 1 | Ficha de una obra de Jeph Loeb, hasta el final | "Autores" es lo último, con una fila "Obras de {nombre}" por autor (textos desde W7) |
+| 2 | Tocar "Obras de Jeph Loeb" | Todas sus obras, también la de origen (desde W7), y un número igual a las tarjetas |
+| 3 | Ficha (bajar hasta el final) → lista → otra ficha → lista → la primera ficha; después, atrás hasta el principio | La primera ficha se carga otra vez y aparece arriba. Cada atrás deshace un paso, sin volver a cargar; al final, la primera ficha sigue abajo, como se dejó (ADR-067) |
+| 4 | Bajar por la lista, abrir una ficha y volver; rotar | Misma posición, sin volver a cargar |
+| 5 | Un autor con más de 20 obras | El número puede cambiar una vez, al llegar al final |
+| 6 | Un autor con una sola obra | Una tarjeta, la de origen, y "1 obra" (desde W7) |
+| 7 | Modo avión y tocar una fila | "Sin conexión" y "Reintentar" |
+| 8 | Entrar desde Novedades y desde Favoritos | Atrás termina en la pestaña de partida |
+| 9 | Tocar dos veces muy rápido una tarjeta o una fila de autor | Se abre una sola pantalla: un atrás basta para volver |
+| 10 | Con el camino de la comprobación 3 abierto, hacer que Android cierre la app en segundo plano y volver | Se ve la misma pantalla, que se carga otra vez; atrás recorre el mismo camino |
+
+**Paso W7. La lista incluye la obra de origen, y textos nuevos — LISTO** (2026-12-29), tras W6. ADR-068
+Accepted y los tres textos decididos por el usuario (5i.6). Es un solo paso porque
+quitar el parámetro toca las tres capas a la vez y a medias no compila.
+
+| Ámbito | Contenido | Tests |
+|--------|-----------|-------|
+| `:domain` | `getBooksByAuthor` y su caso de uso sin `excluded`; `FakeCatalogRepository` (`BooksByAuthorCall` sin `excluded`) | Caso de uso: pasa autor y página |
+| `:data` | `searchByAuthor` sin `excludedBiblionumber`; sin caso especial en la redirección; repositorio sin filtro ni resta | Los de `contracts.md`, 4e.1; los de `search` pasan sin tocarlos |
+| `:presentation` | ViewModel y fábrica (5i.6); clave `AuthorBooks` y `openAuthorBooks` sin `sourceBookId` (`navigation.md`, 6d); comentarios; los tres textos de 5i.6 en `strings.xml` | Los actuales de ViewModel, reducer y navegación, adaptados a las firmas nuevas |
+
+Tras W7, el usuario repite las comprobaciones manuales 1, 2 y 6 de la tabla anterior.
+
+**Paso W8. Ordenar por año — LISTO** (2026-12-29), tras W7.
+[ADR-069](adr/ADR-069-orden-por-ano-de-las-obras-de-un-autor.md) Accepted y `pubdate_asc` comprobado por el
+usuario en su navegador; con más de 20 obras no consta prueba (comprobación 4). Es un solo paso porque el parámetro nuevo toca las tres capas.
+
+| Ámbito | Contenido | Tests |
+|--------|-----------|-------|
+| `:domain` | `BookOrderModel`; parámetro `order` en `getBooksByAuthor` y su caso de uso; `FakeCatalogRepository` | Los de `contracts.md`, 4e.2 |
+| `:data` | `sort_by` en `searchByAuthor` y `searchUrl`; `toSortBy()` | Los de 4e.2; los de `search` pasan sin tocarlos |
+| `:presentation` | 5i.7: estado, evento, mutación, reducer, conversión, ViewModel, fila con botón y menú, textos e iconos | Reducer: cambio de orden desde `Books`, `Loading` y `Error`; número conservado; reintento con el mismo orden; `showsOrder` con 1 obra, 2 obras, y 1 con más páginas. ViewModel: la primera petición es la de más recientes; mismo orden, sin petición; otro orden, página 0; las páginas siguientes llevan el orden activo; cambiar durante la carga de una página o de otro orden descarta el resultado anterior; volver al otro orden tras un fallo |
+
+**Comprobaciones manuales de W8** (el usuario, en su móvil):
+
+| # | Qué se hace | Qué se espera |
+|---|-------------|---------------|
+| 1 | Abrir "Obras de Jeph Loeb" | "Más recientes" y las obras de la más nueva a la más antigua |
+| 2 | Elegir "Más antiguas" | Tarjetas fantasma; después, el orden contrario, desde arriba y con el mismo número |
+| 3 | Abrir una ficha y volver; rotar | Se conservan el orden y la posición. Al salir y entrar de nuevo, "Más recientes" |
+| 4 | Un autor con más de 20 obras, en los dos órdenes, hasta el final | El orden sigue bien entre páginas y el número final es el mismo en los dos |
+| 5 | Un autor con una sola obra | "1 obra", sin botón |
+| 6 | Modo avión y cambiar el orden | Aviso con "Reintentar" bajo el botón; con conexión, reintentar pide el orden elegido |
 
 ## 8. Registro del debate
 

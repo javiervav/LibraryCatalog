@@ -1,4 +1,4 @@
-package com.javiervav.librarycatalog.presentation.search
+package com.javiervav.librarycatalog.presentation.common
 
 import com.javiervav.librarycatalog.domain.model.BookSummaryModel
 

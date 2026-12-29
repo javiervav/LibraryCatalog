@@ -13,7 +13,9 @@ import com.javiervav.librarycatalog.data.model.SearchPageDto
 import com.javiervav.librarycatalog.data.model.SearchResultDto
 import com.javiervav.librarycatalog.domain.common.Outcome
 import com.javiervav.librarycatalog.domain.error.CatalogError
+import com.javiervav.librarycatalog.domain.model.AuthorId
 import com.javiervav.librarycatalog.domain.model.BookId
+import com.javiervav.librarycatalog.domain.model.BookOrderModel
 import com.javiervav.librarycatalog.domain.model.CopyStatusModel
 import java.io.IOException
 import kotlin.coroutines.cancellation.CancellationException
@@ -33,6 +35,13 @@ class DefaultCatalogRepositoryTest {
 
         override suspend fun search(query: String, offset: Int): SearchPageDto {
             calls += query to offset
+            return behavior()
+        }
+
+        val authorCalls = mutableListOf<Triple<String, String, Int>>()
+
+        override suspend fun searchByAuthor(authorityId: String, sortBy: String, offset: Int): SearchPageDto {
+            authorCalls += Triple(authorityId, sortBy, offset)
             return behavior()
         }
 
@@ -93,6 +102,53 @@ class DefaultCatalogRepositoryTest {
         assertFailsWith<CancellationException> { repository.searchBooks("a", 0) }
     }
 
+    private fun authorPage(vararg ids: String, totalCount: Int?) = SearchPageDto(
+        results = ids.map { SearchResultDto(it, "Title", emptyList(), null, true, emptyList(), false) },
+        hasNextPage = false,
+        totalCount = totalCount,
+    )
+
+    private suspend fun booksByAuthor(dto: SearchPageDto, page: Int = 0) =
+        DefaultCatalogRepository(FakeRemote { dto }, FakeFavoritesLocalDataSource())
+            .getBooksByAuthor(AuthorId("109788"), BookOrderModel.NEWEST_FIRST, page)
+
+    @Test
+    fun `books by author return every book and the announced total as is`() = runTest {
+        for (announced in listOf(16, null)) {
+            val outcome = booksByAuthor(authorPage("6", "7", "8", totalCount = announced))
+
+            val value = (outcome as Outcome.Success).value
+            assertEquals(listOf("6", "7", "8"), value.books.map { it.id.value })
+            assertEquals(announced, value.totalCount)
+        }
+    }
+
+    @Test
+    fun `books by author forwards the author and offset`() = runTest {
+        val remote = FakeRemote { authorPage(totalCount = 1) }
+        val repository = DefaultCatalogRepository(remote, FakeFavoritesLocalDataSource())
+
+        repository.getBooksByAuthor(AuthorId("109788"), BookOrderModel.NEWEST_FIRST, 1)
+        repository.getBooksByAuthor(AuthorId("109788"), BookOrderModel.OLDEST_FIRST, 1)
+
+        assertEquals(
+            listOf(Triple("109788", "pubdate_dsc", 20), Triple("109788", "pubdate_asc", 20)),
+            remote.authorCalls,
+        )
+    }
+
+    @Test
+    fun `books by author failures are converted`() = runTest {
+        for ((failure, expected) in listOf(
+            IOException("down") to CatalogError.Network,
+            SourceException("bad") to CatalogError.Source,
+        )) {
+            val repository = DefaultCatalogRepository(FakeRemote { throw failure }, FakeFavoritesLocalDataSource())
+
+            assertEquals(Outcome.Failure(expected), repository.getBooksByAuthor(AuthorId("1"), BookOrderModel.NEWEST_FIRST, 0))
+        }
+    }
+
     private fun storedFavorite(id: String, coverIsbn: String? = null) = FavoriteWithShelfMarks(
         favorite = FavoriteEntity(id, "T", null, addedOrder = 0, coverIsbn = coverIsbn, localCoverId = null),
         authors = emptyList(),
@@ -112,6 +168,7 @@ class DefaultCatalogRepositoryTest {
             ItemDto("Other library", "Sala", "N B", "InStock", "available", "Dispoñible", null),
         ),
         hasLocalCoverSlot = slot,
+        linkedAuthors = emptyList(),
     )
 
     @Test

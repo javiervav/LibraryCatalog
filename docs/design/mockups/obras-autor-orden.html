@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Obras de un autor: ordenar por fecha (Approved, opción A)</title>
+<style>
+  /* Web approximation, not a native Material 3 specification. */
+  :root { --surface:#FFF; --on-surface:#1A1C1E; --on-variant:#42474E; --card:#EBEFF5; --line:#C3C7CF;
+    --primary:#0061A4; --ok:#1B6D2F; --filler:#DDE2E9; --selected:#D6E3F7; }
+  .dark { --surface:#111418; --on-surface:#E1E2E8; --on-variant:#C2C7CF; --card:#1C2025; --line:#42474E;
+    --primary:#9FCAFF; --ok:#7FDA8E; --filler:#32353B; --selected:#3B4858; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:24px; background:#CFD6D5; font-family:Roboto,"Segoe UI",system-ui,sans-serif; color:#161D1D; }
+  h1 { font-size:22px; margin:0 0 4px; } h2 { font-size:18px; margin:40px 0 4px; }
+  .note { font-size:13px; max-width:780px; margin:4px 0; }
+  .pc { font-size:13px; max-width:780px; margin:4px 0; padding-left:18px; }
+  .grid { display:flex; flex-wrap:wrap; gap:24px; margin-top:12px; align-items:flex-start; }
+  .label { font-size:13px; font-weight:600; margin-bottom:6px; }
+  .phone { position:relative; width:360px; height:560px; background:var(--surface); color:var(--on-surface); border-radius:28px; overflow:hidden; display:flex; flex-direction:column; box-shadow:0 2px 10px rgba(0,0,0,.25); }
+  .status { height:24px; flex:none; display:flex; justify-content:space-between; padding:6px 20px 0; font-size:12px; color:var(--on-variant); }
+  .topbar { flex:none; height:56px; display:flex; align-items:center; padding:0 4px; gap:4px; }
+  .t { font-size:20px; flex:1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .ibtn { width:48px; height:48px; display:grid; place-items:center; flex:none; border-radius:24px; }
+  .icon { width:24px; height:24px; fill:currentColor; flex:none; }
+  .body { flex:1; min-height:0; overflow:hidden; padding:0 16px 16px; display:flex; flex-direction:column; gap:8px; }
+  .body > * { flex:none; }
+  .countrow { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; min-height:48px; }
+  .count { margin:0; font-size:14px; color:var(--on-variant); }
+  .sortbtn { display:inline-flex; align-items:center; gap:6px; min-height:48px; padding:0 4px 0 12px; color:var(--primary); font-size:14px; font-weight:500; }
+  .sortbtn .icon { width:18px; height:18px; }
+  .seg { display:flex; height:40px; margin:4px 0; border:1px solid var(--on-variant); border-radius:20px; overflow:hidden; font-size:14px; font-weight:500; }
+  .seg span { flex:1; display:flex; align-items:center; justify-content:center; gap:6px; }
+  .seg span + span { border-left:1px solid var(--on-variant); }
+  .seg .on { background:var(--selected); }
+  .seg .icon { width:18px; height:18px; }
+  .res { display:flex; gap:12px; background:var(--card); border-radius:16px; padding:16px; min-height:128px; }
+  .cover { width:64px; height:96px; flex:none; border-radius:4px; border:1px solid var(--line); background:var(--filler); display:grid; place-items:center; color:var(--on-variant); }
+  .txt { flex:1; display:flex; flex-direction:column; gap:6px; min-width:0; }
+  .ti { font-size:16px; font-weight:500; line-height:22px; }
+  .yr { font-size:14px; color:var(--on-variant); }
+  .st { display:inline-flex; align-items:center; gap:6px; font-size:14px; font-weight:500; color:var(--ok); }
+  .st .icon { width:20px; height:20px; }
+  .menu { position:absolute; right:12px; width:220px; background:var(--card); border-radius:4px; padding:8px 0; box-shadow:0 3px 12px rgba(0,0,0,.35); }
+  .menu div { height:48px; display:flex; align-items:center; gap:12px; padding:0 12px; font-size:14px; }
+  .menu .icon { width:20px; height:20px; } .menu .none { width:20px; }
+  .menu .on { background:var(--selected); }
+  .big .count, .big .sortbtn { font-size:28px; }
+  table { border-collapse:collapse; font-size:13px; background:#FFF; margin-top:12px; max-width:860px; }
+  td, th { border:1px solid #9AA5A4; padding:6px 10px; text-align:left; vertical-align:top; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="back" viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></symbol>
+  <symbol id="swap" viewBox="0 0 24 24"><path d="M16 17.01V10h-2v7.01h-3L15 21l4-3.99h-3zM9 3L5 6.99h3V14h2V6.99h3L9 3z"/></symbol>
+  <symbol id="done" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="M20 12l-1.41-1.41L13 16.17V4h-2v12.17l-5.58-5.59L4 12l8 8 8-8z"/></symbol>
+  <symbol id="up" viewBox="0 0 24 24"><path d="M4 12l1.41 1.41L11 7.83V20h2V7.83l5.58 5.59L20 12l-8-8-8 8z"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></symbol>
+  <symbol id="book" viewBox="0 0 24 24"><path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z"/></symbol>
+</svg>
+
+<h1>Obras de un autor: ordenar por fecha (Approved: opción A; B, C y D descartadas)</h1>
+<p class="note">Aproximación web, no una especificación nativa de Material 3. Obras y años son datos de ejemplo. En las cuatro opciones: por defecto, más recientes primero; al cambiar el orden se vuelve a pedir la lista a la web y se muestra desde arriba; la elección no se recuerda.</p>
+<div id="root"></div>
+
+<h2>Comparación</h2>
+<table>
+  <tr><th></th><th>Toques para cambiar</th><th>Se ve el orden actual</th><th>Visible al desplazar</th><th>Altura extra</th></tr>
+  <tr><td><b>A</b> Botón junto al número</td><td>2</td><td>Sí, con palabras</td><td>No</td><td>Unos 28 dp</td></tr>
+  <tr><td><b>B</b> Icono arriba con menú</td><td>2</td><td>Solo al abrir el menú</td><td>Sí</td><td>Ninguna</td></tr>
+  <tr><td><b>C</b> Botones segmentados</td><td>1</td><td>Sí, las dos opciones</td><td>No</td><td>Unos 56 dp</td></tr>
+  <tr><td><b>D</b> Icono arriba que alterna</td><td>1</td><td>Sí, junto al número</td><td>El icono sí, el texto no</td><td>Ninguna</td></tr>
+</table>
+<p class="note"><b>Recomendación: A.</b> El orden se lee sin abrir nada, el control está junto a lo que ordena y la barra superior queda entera para el nombre del autor.</p>
+
+<script>
+var NEW = [["Batman : el largo Halloween","2019"],["Superman : las cuatro estaciones","2018"],["Spider-Man : azul","2016"]];
+var OLD = [["Hulk : gris","2008"],["Batman : victoria oscura","2010"],["Daredevil : amarillo","2012"]];
+function icon(id){ return '<svg class="icon" aria-hidden="true"><use href="#'+id+'"/></svg>'; }
+function cards(list){ return list.map(function(c){ return '<div class="res"><div class="cover">'+icon('book')+'</div><div class="txt"><div class="ti">'+c[0]+'</div><div class="yr">'+c[1]+'</div><span class="st">'+icon('check')+'Disponible</span></div></div>'; }).join(''); }
+function label(old){ return old ? 'Más antiguas' : 'Más recientes'; }
+function menu(old, top){
+  function item(sel, text){ return '<div role="menuitemradio" aria-checked="'+sel+'" class="'+(sel?'on':'')+'">'+(sel?icon('done'):'<span class="none"></span>')+text+'</div>'; }
+  return '<div class="menu" role="menu" style="top:'+top+'px">'+item(!old,'Más recientes')+item(old,'Más antiguas')+'</div>';
+}
+function phone(opt, old, open, cls){
+  var action = '';
+  if (opt==='B') action = '<span class="ibtn" role="button" aria-label="Ordenar. Ahora: '+label(old).toLowerCase()+'">'+icon('swap')+'</span>';
+  if (opt==='D') action = '<span class="ibtn" role="button" aria-label="'+(old?'Ver primero las más recientes':'Ver primero las más antiguas')+'">'+icon('swap')+'</span>';
+  var head = '<p class="count">12 obras</p>';
+  if (opt==='A') head = '<div class="countrow"><p class="count">12 obras</p><span class="sortbtn" role="button" aria-label="Ordenar: '+label(old).toLowerCase()+'">'+label(old)+icon('swap')+'</span></div>';
+  if (opt==='C') head += '<div class="seg" role="radiogroup" aria-label="Orden"><span role="radio" aria-checked="'+!old+'" class="'+(old?'':'on')+'">'+(old?'':icon('done'))+'Más recientes</span><span role="radio" aria-checked="'+old+'" class="'+(old?'on':'')+'">'+(old?icon('done'):'')+'Más antiguas</span></div>';
+  if (opt==='D') head = '<p class="count" style="min-height:24px">12 obras · '+label(old).toLowerCase()+' primero</p>';
+  return '<div class="phone '+(cls||'')+'"><div class="status"><span>9:41</span><span>●●●</span></div><div class="topbar"><span class="ibtn" aria-label="Volver">'+icon('back')+'</span><span class="t">Jeph Loeb</span>'+action+'</div><div class="body">'+head+cards(old?OLD:NEW)+'</div>'+(open?menu(old, opt==='A'?128:76):'')+'</div>';
+}
+function frame(title, html){ return '<div><div class="label">'+title+'</div>'+html+'</div>'; }
+function section(opt, title, pros, cons, hasMenu){
+  var h = '<h2>'+title+'</h2><ul class="pc"><li><b>A favor:</b> '+pros+'</li><li><b>En contra:</b> '+cons+'</li></ul><div class="grid">';
+  h += frame(opt+'1 Más recientes (por defecto)', phone(opt,false));
+  if (hasMenu) h += frame(opt+'2 Menú abierto', phone(opt,false,true));
+  h += frame(opt+(hasMenu?'3':'2')+' Más antiguas', phone(opt,true));
+  return h+'</div>';
+}
+var out = section('A','A. Botón con texto junto al número (recomendada)',
+  'dice qué orden hay sin tocar; fácil de descubrir; objetivo de 48 dp; el nombre del autor no pierde sitio.',
+  'se va con la lista al desplazar; añade unos 28 dp.', true);
+out += section('B','B. Icono en la barra superior con menú',
+  'no ocupa altura; siempre a mano; patrón muy conocido.',
+  'no se sabe qué orden hay sin abrir el menú; el icono es fácil de pasar por alto; quita sitio al nombre.', true);
+out += section('C','C. Botones segmentados bajo el número',
+  'un toque; las dos opciones a la vista.',
+  'ocupa unos 56 dp para algo que se usa poco; pesa mucho al abrir la pantalla; con letra grande los textos saltan de línea.', false);
+out += section('D','D. Icono en la barra superior que alterna, sin menú',
+  'un toque; no ocupa altura.',
+  'el icono no dice qué va a pasar; un toque sin querer pide la lista otra vez; el orden actual solo se lee arriba de la lista.', false);
+out += '<h2>Recomendada: otros casos</h2><p class="note">Mientras se pide el nuevo orden: se mantienen el número y el botón (ya con el orden nuevo) y las tarjetas pasan a esqueleto. Si falla: error con "Reintentar" bajo el botón, para poder volver al otro orden. Sin botón en la carga inicial, en el error inicial, con la lista vacía y con una sola obra.</p><div class="grid">';
+out += frame('A4 Tema oscuro, menú abierto', phone('A',true,true,'dark'));
+out += frame('A5 Fuente grande: el botón baja de línea', phone('A',false,false,'big'));
+out += '</div>';
+document.getElementById('root').innerHTML = out;
+</script>
+</body>
+</html>

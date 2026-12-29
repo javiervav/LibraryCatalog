@@ -1,5 +1,6 @@
 package com.javiervav.librarycatalog.data.datasource.remote
 
+import com.javiervav.librarycatalog.data.model.AuthorDto
 import com.javiervav.librarycatalog.data.model.ItemDto
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -228,5 +229,86 @@ class BookDetailParserTest {
         assertEquals(true, asDiv.hasLocalCoverSlot)
         assertEquals(false, outside.hasLocalCoverSlot)
         assertEquals(false, parseBookDetail(minimalPage()).hasLocalCoverSlot)
+    }
+
+    private fun authorLine(vararg links: String) =
+        minimalPage(body = "<h5 class=\"author\">${links.joinToString("; ")}</h5>")
+
+    private fun link(query: String, name: String) =
+        "<a href='/cgi-bin/koha/opac-search.pl?q=$query'>$name</a>"
+
+    @Test
+    fun `real pages give the linked authors without role or subjects`() {
+        assertEquals(
+            listOf(
+                AuthorDto("167108", "Rushdie, Salman (1947- )"),
+                AuthorDto("34580", "Calvo, Javier (1973- )"),
+            ),
+            parseBookDetail(realPage).linkedAuthors,
+        )
+        assertEquals(
+            listOf(
+                AuthorDto("109788", "Loeb, Jeph"),
+                AuthorDto("168761", "Sale, Tim (1956-)"),
+            ),
+            parseBookDetail(fixture("detail-9788415628071.html")).linkedAuthors,
+        )
+    }
+
+    @Test
+    fun `author without authority number is not linked but stays in authors`() {
+        val detail = parseBookDetail(
+            authorLine(
+                link("au:%22Doe,%20Jane%22", "Doe, Jane"),
+                "<a href='/x'>Roe, Richard</a>",
+                "Poe, Edgar",
+                link("an:5", "Loeb, Jeph"),
+            ),
+        )
+
+        assertEquals(listOf(AuthorDto("5", "Loeb, Jeph")), detail.linkedAuthors)
+        assertEquals(listOf("Doe, Jane", "Roe, Richard", "Loeb, Jeph"), detail.authors)
+    }
+
+    @Test
+    fun `repeated number keeps the first link and an empty name is skipped`() {
+        val detail = parseBookDetail(
+            authorLine(
+                link("an:5", "<span class='relatorcode'>[tradutor]</span>"),
+                link("an:5", "First"),
+                link("an:5", "Second"),
+            ),
+        )
+
+        assertEquals(listOf(AuthorDto("5", "First")), detail.linkedAuthors)
+    }
+
+    @Test
+    fun `encoded colon and quotes are accepted`() {
+        val detail = parseBookDetail(
+            authorLine(
+                link("an%3A1", "One"),
+                link("an%3A%222%22", "Two"),
+                link("an:\"3\"", "Three"),
+                "<a href='/s?idx=kw&amp;q=an:4'>Four</a>",
+            ),
+        )
+
+        assertEquals(listOf("1", "2", "3", "4"), detail.linkedAuthors.map { it.authorityId })
+    }
+
+    @Test
+    fun `role stays in authors when the line is the only source`() {
+        val detail = parseBookDetail(
+            authorLine(link("an:9", "Calvo, Javier<span class='relatorcode'> [tradutor]</span>")),
+        )
+
+        assertEquals(listOf("Calvo, Javier [tradutor]"), detail.authors)
+        assertEquals(listOf(AuthorDto("9", "Calvo, Javier")), detail.linkedAuthors)
+    }
+
+    @Test
+    fun `page without author line gives no linked authors`() {
+        assertTrue(parseBookDetail(minimalPage()).linkedAuthors.isEmpty())
     }
 }
