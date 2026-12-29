@@ -15,17 +15,29 @@ private const val LOAD_MORE_DISTANCE = 5
 
 /**
  * The UI only detects the end of the list; the ViewModel decides whether to load (ADR-014).
- * The books must be the first [bookCount] items of the list.
+ * The books must be [bookCount] consecutive items of the list, right after its first [leadingItems].
+ * A list whose pages can add no book passes [lastLoadedPage], so the end is checked again after each.
  */
 @Composable
-internal fun LoadMoreEffect(listState: LazyListState, bookCount: Int, onLoadNextPage: () -> Unit) {
+internal fun LoadMoreEffect(
+    listState: LazyListState,
+    bookCount: Int,
+    onLoadNextPage: () -> Unit,
+    leadingItems: Int = 0,
+    lastLoadedPage: Int = 0,
+) {
     val currentOnLoadNextPage by rememberUpdatedState(onLoadNextPage)
 
-    LaunchedEffect(listState, bookCount) {
+    LaunchedEffect(listState, bookCount, leadingItems, lastLoadedPage) {
         snapshotFlow { listState.layoutInfo.visibleItemsInfo.lastOrNull()?.index }
-            .map { lastVisible -> lastVisible != null && bookCount - 1 - lastVisible <= LOAD_MORE_DISTANCE }
+            .map { lastVisible -> isNearListEnd(lastVisible, bookCount, leadingItems) }
             .distinctUntilChanged()
             .filter { it }
             .collect { currentOnLoadNextPage() }
     }
 }
+
+/** With no books there may be nothing visible, and the end of the list is already reached. */
+internal fun isNearListEnd(lastVisibleIndex: Int?, bookCount: Int, leadingItems: Int): Boolean =
+    bookCount == 0 ||
+        (lastVisibleIndex != null && leadingItems + bookCount - 1 - lastVisibleIndex <= LOAD_MORE_DISTANCE)

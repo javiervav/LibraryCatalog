@@ -81,6 +81,13 @@
     <string name="detail_favorite_added_announcement">Añadido a favoritos</string>
     <string name="detail_favorite_removed_announcement">Quitado de favoritos</string>
 
+    <!-- Books of an author. Texts fixed by docs/design/screens/mas-de-este-autor.md, section 7 (Spanish). -->
+    <plurals name="authorbooks_count">
+        <item quantity="one">%d obra</item>
+        <item quantity="other">%d obras</item>
+    </plurals>
+    <string name="authorbooks_empty">No hay otras obras de %1$s en la biblioteca</string>
+
     <!-- Favorites screen. Texts fixed by docs/design/screens/favoritos.md, section 5 (Spanish). -->
     <string name="favorites_title">Favoritos</string>
     <plurals name="favorites_count">
