@@ -19,6 +19,7 @@ import dagger.hilt.InstallIn
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
 import java.io.File
+import java.time.Clock
 import javax.inject.Singleton
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
@@ -86,6 +87,10 @@ internal object DataModule {
 
     @Provides
     fun provideComicNewsDao(database: ComicNewsDatabase): ComicNewsDao = database.comicNewsDao()
+
+    /** Gives the calendar day of the daily comic news check (ADR-061). */
+    @Provides
+    fun provideClock(): Clock = Clock.systemDefaultZone()
 
     /** Both directories live in `noBackupFilesDir`, so they are never backed up (ADR-041). */
     @Provides

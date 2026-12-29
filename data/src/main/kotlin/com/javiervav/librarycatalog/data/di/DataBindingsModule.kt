@@ -1,19 +1,25 @@
 package com.javiervav.librarycatalog.data.di
 
 import com.javiervav.librarycatalog.data.datasource.local.AndroidMemberCardImagePreparer
+import com.javiervav.librarycatalog.data.datasource.local.ComicNewsLocalDataSource
 import com.javiervav.librarycatalog.data.datasource.local.FavoritesLocalDataSource
 import com.javiervav.librarycatalog.data.datasource.local.FileMemberCardImageStore
 import com.javiervav.librarycatalog.data.datasource.local.MemberCardImageStore
 import com.javiervav.librarycatalog.data.datasource.local.MemberCardImagePreparer
 import com.javiervav.librarycatalog.data.datasource.local.MemberCardsLocalDataSource
+import com.javiervav.librarycatalog.data.datasource.local.RoomComicNewsLocalDataSource
 import com.javiervav.librarycatalog.data.datasource.local.RoomFavoritesLocalDataSource
 import com.javiervav.librarycatalog.data.datasource.local.RoomMemberCardsLocalDataSource
 import com.javiervav.librarycatalog.data.datasource.remote.CatalogRemoteDataSource
+import com.javiervav.librarycatalog.data.datasource.remote.ComicNewsRemoteDataSource
 import com.javiervav.librarycatalog.data.datasource.remote.OpacCatalogRemoteDataSource
+import com.javiervav.librarycatalog.data.datasource.remote.OpacComicNewsRemoteDataSource
 import com.javiervav.librarycatalog.data.repository.DefaultCatalogRepository
+import com.javiervav.librarycatalog.data.repository.DefaultComicNewsRepository
 import com.javiervav.librarycatalog.data.repository.DefaultFavoritesRepository
 import com.javiervav.librarycatalog.data.repository.DefaultMemberCardRepository
 import com.javiervav.librarycatalog.domain.repository.CatalogRepository
+import com.javiervav.librarycatalog.domain.repository.ComicNewsRepository
 import com.javiervav.librarycatalog.domain.repository.FavoritesRepository
 import com.javiervav.librarycatalog.domain.repository.MemberCardRepository
 import dagger.Binds
@@ -48,4 +54,13 @@ internal abstract class DataBindingsModule {
 
     @Binds
     abstract fun bindMemberCardRepository(impl: DefaultMemberCardRepository): MemberCardRepository
+
+    @Binds
+    abstract fun bindComicNewsRemoteDataSource(impl: OpacComicNewsRemoteDataSource): ComicNewsRemoteDataSource
+
+    @Binds
+    abstract fun bindComicNewsLocalDataSource(impl: RoomComicNewsLocalDataSource): ComicNewsLocalDataSource
+
+    @Binds
+    abstract fun bindComicNewsRepository(impl: DefaultComicNewsRepository): ComicNewsRepository
 }
