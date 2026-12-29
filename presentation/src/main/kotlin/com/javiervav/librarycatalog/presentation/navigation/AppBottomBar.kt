@@ -19,6 +19,8 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.Badge
+import androidx.compose.material3.BadgedBox
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBarDefaults
@@ -38,19 +40,23 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.javiervav.librarycatalog.presentation.R
 
 /**
  * Own bottom bar (ADR-045): one equal-width slot per tab, measures in BottomBarDefaults.kt.
- * Colors follow visual-criteria.md section 5. The member card tab is drawn as a round central
- * button without label (ADR-044, design tarjeta-de-socio.md section 1), also in an equal slot.
+ * Colors follow visual-criteria.md section 5. The member card tab is drawn as a round button
+ * without label (ADR-044, design tarjeta-de-socio.md section 1), also in an equal slot. The
+ * Novedades icon carries a dot while there are unseen comics (ADR-063).
  */
 @Composable
 internal fun AppBottomBar(
     selectedTab: TopLevelTab,
     onTabClick: (TopLevelTab) -> Unit,
+    hasUnseenComicNews: Boolean,
     modifier: Modifier = Modifier,
 ) {
     Surface(modifier = modifier, color = MaterialTheme.colorScheme.surfaceContainer) {
@@ -75,6 +81,7 @@ internal fun AppBottomBar(
                     BottomBarTab(
                         tab = tab,
                         selected = selected,
+                        hasDot = tab == TopLevelTab.COMIC_NEWS && hasUnseenComicNews,
                         onClick = { onTabClick(tab) },
                         modifier = Modifier.weight(1f),
                     )
@@ -88,11 +95,14 @@ internal fun AppBottomBar(
 private fun BottomBarTab(
     tab: TopLevelTab,
     selected: Boolean,
+    hasDot: Boolean,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val colors = MaterialTheme.colorScheme
     val label = stringResource(tab.labelRes())
+    // Only the Novedades tab can have a dot: it is read together with the name of the tab.
+    val spokenName = if (hasDot) stringResource(R.string.nav_tab_comic_news_unseen) else label
     Column(
         modifier = modifier
             .fillMaxHeight()
@@ -113,17 +123,28 @@ private fun BottomBarTab(
                 .background(if (selected) colors.secondaryContainer else Color.Transparent),
             contentAlignment = Alignment.Center,
         ) {
-            // With visible labels the icon has no description of its own.
-            Icon(
-                imageVector = ImageVector.vectorResource(tab.iconRes(selected)),
-                contentDescription = if (BottomBarShowLabels) null else label,
-                tint = if (selected) colors.onSecondaryContainer else colors.onSurfaceVariant,
-            )
+            // The badge sits on the top end corner of the icon, away from the label.
+            BadgedBox(badge = { if (hasDot) Badge(containerColor = colors.primary) }) {
+                // With visible labels the icon has no description of its own.
+                Icon(
+                    imageVector = ImageVector.vectorResource(tab.iconRes(selected)),
+                    contentDescription = if (BottomBarShowLabels) null else spokenName,
+                    tint = if (selected) colors.onSecondaryContainer else colors.onSurfaceVariant,
+                )
+            }
         }
         if (BottomBarShowLabels) {
             Text(
                 text = label,
-                modifier = Modifier.padding(top = 4.dp),
+                modifier = Modifier
+                    .padding(top = 4.dp)
+                    .then(
+                        if (hasDot) {
+                            Modifier.clearAndSetSemantics { contentDescription = spokenName }
+                        } else {
+                            Modifier
+                        },
+                    ),
                 color = if (selected) colors.onSurface else colors.onSurfaceVariant,
                 style = MaterialTheme.typography.labelMedium,
                 fontSize = BottomBarLabelSize,
@@ -134,9 +155,9 @@ private fun BottomBarTab(
 }
 
 /**
- * Round central button (design tarjeta-de-socio.md, section 1): `primary` fill, `onPrimary` icon
- * set explicitly, no pill and no label. Selected: a 2 dp `onPrimary` ring inside the circle, 2 dp
- * in from the edge, so it needs no extra size. Pressed or focused: 10 % layer of `onPrimary`.
+ * Round member card button (design tarjeta-de-socio.md, section 1): `primary` fill, `onPrimary`
+ * icon set explicitly, no pill and no label. Selected: a 2 dp `onPrimary` ring inside the circle,
+ * 2 dp in from the edge, so it needs no extra size. Pressed or focused: 10 % layer of `onPrimary`.
  */
 @Composable
 private fun BottomBarCenterButton(
@@ -193,6 +214,7 @@ private const val CenterButtonLayerAlpha = 0.10f
 
 private fun TopLevelTab.iconRes(selected: Boolean): Int = when (this) {
     TopLevelTab.SEARCH -> R.drawable.ic_search
+    TopLevelTab.COMIC_NEWS -> R.drawable.ic_auto_awesome
     TopLevelTab.FAVORITES -> if (selected) R.drawable.ic_favorite else R.drawable.ic_favorite_border
     // Drawn by BottomBarCenterButton, never as a regular tab.
     TopLevelTab.MEMBER_CARDS -> R.drawable.ic_barcode
@@ -200,6 +222,7 @@ private fun TopLevelTab.iconRes(selected: Boolean): Int = when (this) {
 
 private fun TopLevelTab.labelRes(): Int = when (this) {
     TopLevelTab.SEARCH -> R.string.nav_tab_search
+    TopLevelTab.COMIC_NEWS -> R.string.nav_tab_comic_news
     TopLevelTab.FAVORITES -> R.string.nav_tab_favorites
     TopLevelTab.MEMBER_CARDS -> R.string.nav_tab_member_cards
 }

@@ -8,6 +8,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
 import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
@@ -17,6 +18,8 @@ import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
 import androidx.navigation3.ui.defaultPopTransitionSpec
 import com.javiervav.librarycatalog.domain.model.BookId
+import com.javiervav.librarycatalog.presentation.comicnews.ComicNewsBadgeViewModel
+import com.javiervav.librarycatalog.presentation.comicnews.ComicNewsScreen
 import com.javiervav.librarycatalog.presentation.detail.DetailScreen
 import com.javiervav.librarycatalog.presentation.detail.DetailViewModel
 import com.javiervav.librarycatalog.presentation.favorites.FavoritesScreen
@@ -31,7 +34,12 @@ import com.javiervav.librarycatalog.presentation.search.SearchScreen
  */
 @Composable
 fun AppNavigation() {
+    // Obtained outside NavDisplay so that its owner is the activity: the daily check of the comic
+    // news is not repeated on rotation or when changing tabs (ADR-061, ADR-063).
+    val badgeViewModel = hiltViewModel<ComicNewsBadgeViewModel>()
+    val hasUnseenComicNews by badgeViewModel.hasUnseen.collectAsStateWithLifecycle()
     val searchStack = rememberNavBackStack(Search)
+    val comicNewsStack = rememberNavBackStack(ComicNews)
     val favoritesStack = rememberNavBackStack(Favorites)
     val memberCardsStack = rememberNavBackStack(MemberCards)
     var currentTab by rememberSaveable { mutableStateOf(TopLevelTab.SEARCH) }
@@ -44,6 +52,7 @@ fun AppNavigation() {
 
     fun stackOf(tab: TopLevelTab) = when (tab) {
         TopLevelTab.SEARCH -> searchStack
+        TopLevelTab.COMIC_NEWS -> comicNewsStack
         TopLevelTab.FAVORITES -> favoritesStack
         TopLevelTab.MEMBER_CARDS -> memberCardsStack
     }
@@ -62,7 +71,7 @@ fun AppNavigation() {
         }
     }
 
-    // "Exit through home": the root of Favorites and of the member card goes back to Search; the
+    // "Exit through home": the root of any other tab goes back to Search; the
     // root of Search is never reached here (NavDisplay lets the system handle back with one entry).
     fun goBack() {
         when (backAction(currentTab, currentStack().size)) {
@@ -74,10 +83,27 @@ fun AppNavigation() {
 
     val entryProvider = entryProvider<NavKey> {
         entry<Search> {
-            TopLevelScaffold(selectedTab = TopLevelTab.SEARCH, onTabClick = ::selectTab) {
+            TopLevelScaffold(
+                selectedTab = TopLevelTab.SEARCH,
+                onTabClick = ::selectTab,
+                hasUnseenComicNews = hasUnseenComicNews,
+            ) {
                 SearchScreen(
                     onBookClick = ::openDetail,
                     scrollToTopRequest = scrollToTopRequests.getValue(TopLevelTab.SEARCH).intValue,
+                )
+            }
+        }
+        entry<ComicNews> {
+            TopLevelScaffold(
+                selectedTab = TopLevelTab.COMIC_NEWS,
+                onTabClick = ::selectTab,
+                hasUnseenComicNews = hasUnseenComicNews,
+            ) {
+                ComicNewsScreen(
+                    onBookClick = ::openDetail,
+                    scrollToTopRequest =
+                        scrollToTopRequests.getValue(TopLevelTab.COMIC_NEWS).intValue,
                 )
             }
         }
@@ -85,6 +111,7 @@ fun AppNavigation() {
             TopLevelScaffold(
                 selectedTab = TopLevelTab.FAVORITES,
                 onTabClick = ::selectTab,
+                hasUnseenComicNews = hasUnseenComicNews,
                 showBottomBar = !favoritesMoveMode,
             ) {
                 FavoritesScreen(
@@ -95,7 +122,11 @@ fun AppNavigation() {
             }
         }
         entry<MemberCards> {
-            TopLevelScaffold(selectedTab = TopLevelTab.MEMBER_CARDS, onTabClick = ::selectTab) {
+            TopLevelScaffold(
+                selectedTab = TopLevelTab.MEMBER_CARDS,
+                onTabClick = ::selectTab,
+                hasUnseenComicNews = hasUnseenComicNews,
+            ) {
                 MemberCardsScreen(
                     onImagePicked = { uri -> memberCardsStack.add(NewMemberCard(uri)) },
                     onImageClick = { path -> memberCardsStack.add(MemberCardImage(path)) },
@@ -128,6 +159,14 @@ fun AppNavigation() {
         ),
         entryProvider = entryProvider,
     )
+    val comicNewsEntries = rememberDecoratedNavEntries(
+        backStack = comicNewsStack,
+        entryDecorators = listOf(
+            rememberSaveableStateHolderNavEntryDecorator(),
+            rememberViewModelStoreNavEntryDecorator(),
+        ),
+        entryProvider = entryProvider,
+    )
     val favoritesEntries = rememberDecoratedNavEntries(
         backStack = favoritesStack,
         entryDecorators = listOf(
@@ -150,6 +189,7 @@ fun AppNavigation() {
         entries = visibleStackTabs(currentTab).flatMap { tab ->
             when (tab) {
                 TopLevelTab.SEARCH -> searchEntries
+                TopLevelTab.COMIC_NEWS -> comicNewsEntries
                 TopLevelTab.FAVORITES -> favoritesEntries
                 TopLevelTab.MEMBER_CARDS -> memberCardsEntries
             }

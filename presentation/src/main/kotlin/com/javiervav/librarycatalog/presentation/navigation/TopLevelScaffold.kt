@@ -10,15 +10,17 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 
 /**
- * Scaffold of a tab root: the content plus the AppBottomBar with its three items.
+ * Scaffold of a tab root: the content plus the AppBottomBar with its four items.
  * Screens do not know about the bar (ADR-036, point 2, P2). [showBottomBar] is false only while the
  * Favorites move mode is on (ADR-056, point 3a); the screen then draws its own bar and takes the
- * system insets itself, so this scaffold stops consuming them.
+ * system insets itself, so this scaffold stops consuming them. [hasUnseenComicNews] draws the dot
+ * of the Novedades tab (ADR-063).
  */
 @Composable
 internal fun TopLevelScaffold(
     selectedTab: TopLevelTab,
     onTabClick: (TopLevelTab) -> Unit,
+    hasUnseenComicNews: Boolean,
     modifier: Modifier = Modifier,
     showBottomBar: Boolean = true,
     content: @Composable () -> Unit,
@@ -26,7 +28,13 @@ internal fun TopLevelScaffold(
     Scaffold(
         modifier = modifier,
         bottomBar = {
-            if (showBottomBar) AppBottomBar(selectedTab = selectedTab, onTabClick = onTabClick)
+            if (showBottomBar) {
+                AppBottomBar(
+                    selectedTab = selectedTab,
+                    onTabClick = onTabClick,
+                    hasUnseenComicNews = hasUnseenComicNews,
+                )
+            }
         },
         contentWindowInsets = if (showBottomBar) ScaffoldDefaults.contentWindowInsets else WindowInsets(0, 0, 0, 0),
     ) { innerPadding ->

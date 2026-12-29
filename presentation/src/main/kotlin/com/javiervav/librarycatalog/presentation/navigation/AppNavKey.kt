@@ -19,6 +19,10 @@ data class Detail(val bookId: String) : AppNavKey
 @Serializable
 data object Favorites : AppNavKey
 
+/** Root of the comic news tab (ADR-063). */
+@Serializable
+data object ComicNews : AppNavKey
+
 /** Root of the member card tab (ADR-044). */
 @Serializable
 data object MemberCards : AppNavKey
