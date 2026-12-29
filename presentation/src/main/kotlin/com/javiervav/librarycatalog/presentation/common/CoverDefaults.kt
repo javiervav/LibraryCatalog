@@ -8,22 +8,22 @@ import androidx.compose.ui.unit.dp
  * confirmed in the user's device test is a one-line change.
  */
 internal object CoverDefaults {
-    /** List box, 3:4 (design 3.2, option A). */
-    val ListWidth: Dp = 72.dp
+    /** List box, 2:3. */
+    val ListWidth: Dp = 64.dp
     val ListHeight: Dp = 96.dp
 
     /** Box to text column in the result card. */
     val ListGap: Dp = 12.dp
 
-    /** Favorites row box, 3:4 (ADR-059). */
-    val FavoriteWidth: Dp = 48.dp
+    /** Favorites row box, about 2:3. */
+    val FavoriteWidth: Dp = 43.dp
     val FavoriteHeight: Dp = 64.dp
 
     /** Between the elements of a favorite row, cover included (ui-models.md, 5c.13). */
     val FavoriteGap: Dp = 8.dp
 
-    /** Detail box, 3:4 (design 4.1). */
-    val DetailWidth: Dp = 90.dp
+    /** Detail box, 2:3. */
+    val DetailWidth: Dp = 80.dp
     val DetailHeight: Dp = 120.dp
 
     /** Box to title/authors/year in the detail header (side by side and stacked). */
@@ -35,18 +35,18 @@ internal object CoverDefaults {
     /** `outlineVariant`, image state only. */
     val BorderWidth: Dp = 1.dp
 
-    /** 45 % of 72 dp. */
+    /** 50 % of 64 dp. */
     val ListPlaceholderIcon: Dp = 32.dp
 
-    /** 45 % of 90 dp. */
+    /** 50 % of 80 dp. */
     val DetailPlaceholderIcon: Dp = 40.dp
 
-    /** 50 % of 48 dp (mockup). */
+    /** About 55 % of 43 dp. */
     val FavoritePlaceholderIcon: Dp = 24.dp
 
-    /** Comic news box: fills its grid column in 3:4 up to this width (ADR-064). */
+    /** Comic news box: fills its grid column in 2:3 up to this width. */
     val NewsMaxWidth: Dp = 160.dp
-    const val NEWS_ASPECT_RATIO: Float = 3f / 4f
+    const val NEWS_ASPECT_RATIO: Float = 2f / 3f
 
     /** "Nuevo" label to the top and start edges of the comic news box. */
     val NewsBadgeInset: Dp = 4.dp
@@ -65,7 +65,10 @@ internal object CoverDefaults {
     /** Float tolerance for the font scale comparison above. */
     const val FONT_SCALE_EPSILON: Float = 0.01f
 
-    /** Cap of the enlarged image (4x the detail box; design portada-ampliada.md, section 3). */
+    /**
+     * Cap of the enlarged image: 4.5x the detail box width and 4x its height (design
+     * portada-ampliada.md, section 3).
+     */
     val EnlargedMaxWidth: Dp = 360.dp
     val EnlargedMaxHeight: Dp = 480.dp
 

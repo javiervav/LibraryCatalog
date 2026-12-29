@@ -1,5 +1,7 @@
 package com.javiervav.librarycatalog.presentation.common
 
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.unit.IntSize
 import com.javiervav.librarycatalog.domain.model.CoverImageKey
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -86,5 +88,22 @@ class CoverImageTest {
                 }
             }
         }
+    }
+
+    @Test
+    fun `a narrow image gets a frame as tall as the box`() {
+        assertEquals(IntSize(52, 102), fittedCoverFrame(IntSize(72, 102), Size(250f, 500f), 1))
+    }
+
+    @Test
+    fun `a wide image gets a frame as wide as the box`() {
+        assertEquals(IntSize(72, 37), fittedCoverFrame(IntSize(72, 102), Size(500f, 250f), 1))
+    }
+
+    @Test
+    fun `the frame fills the box without a usable image size`() {
+        val box = IntSize(72, 96)
+        assertEquals(box, fittedCoverFrame(box, Size.Unspecified, 1))
+        assertEquals(box, fittedCoverFrame(box, Size.Zero, 1))
     }
 }

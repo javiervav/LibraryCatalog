@@ -149,20 +149,23 @@ private fun BookCell(book: ComicNewsBookUIModel, onClick: () -> Unit) {
                 .semantics { contentDescription = description },
         ) {
             Column(modifier = Modifier.clearAndSetSemantics { }) {
-                Box {
-                    CoverImage(
-                        coverIsbn = book.coverIsbn,
-                        localCoverId = book.localCoverId,
-                        size = CoverSize.NEWS,
-                    )
-                    if (book.isNew) {
-                        NewBadge(
-                            Modifier
-                                .align(Alignment.TopStart)
-                                .padding(start = CoverDefaults.NewsBadgeInset, top = CoverDefaults.NewsBadgeInset),
-                        )
-                    }
-                }
+                CoverImage(
+                    coverIsbn = book.coverIsbn,
+                    localCoverId = book.localCoverId,
+                    size = CoverSize.NEWS,
+                    topStartLabel = if (book.isNew) {
+                        {
+                            NewBadge(
+                                Modifier.padding(
+                                    start = CoverDefaults.NewsBadgeInset,
+                                    top = CoverDefaults.NewsBadgeInset,
+                                ),
+                            )
+                        }
+                    } else {
+                        null
+                    },
+                )
                 Text(
                     text = book.title,
                     modifier = Modifier.padding(top = 4.dp),
