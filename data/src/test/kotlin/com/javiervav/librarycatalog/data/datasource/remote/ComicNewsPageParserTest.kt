@@ -47,6 +47,7 @@ class ComicNewsPageParserTest {
         assertTrue(first.title.startsWith("Vidas con nombre : historias Reales"))
         assertTrue(first.title.endsWith("/ Almudena Ariza, Fermín Solís"))
         assertEquals("Ariza, Almudena", first.author)
+        assertEquals(listOf("9788419981400"), first.isbns)
         assertTrue(rows.all { it.isbns.isNotEmpty() })
         assertFalse(rows.any { it.hasLocalCoverSlot })
     }
