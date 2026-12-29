@@ -679,6 +679,44 @@ enum class TopLevelTab(val root: AppNavKey) {
 | Cambiar de pestaña, abrir una ficha y volver, rotar | Se conserva todo; no se vuelve a pedir la lista |
 | Android cierra la app en segundo plano y se vuelve | Se restaura la pestaña y se pide la lista otra vez. "Nuevo" desaparece en lo ya visto (ADR-062) |
 
+## 6d. Obras de un autor — plan, no vigente (2026-12-29)
+
+> [ADR-067](adr/ADR-067-navegacion-a-las-obras-de-un-autor.md), Proposed. Diseño
+> [mas-de-este-autor.md](../design/screens/mas-de-este-autor.md), Approved. Paso W6 de `ui-models.md`, 7.16.
+
+```mermaid
+graph LR
+    Root["Búsqueda, Novedades o Favoritos"] --> Detail["Detail(bookId)"]
+    Detail -- "onAuthorClick(id, nombre)" --> Books["AuthorBooks(authorId, authorName, sourceBookId)<br/>sin barra"]
+    Books -- "onBookClick(bookId)" --> Detail2["Detail(otro bookId)"]
+    Detail2 -- "onAuthorClick" --> Books2["AuthorBooks(...)"]
+```
+
+```kotlin
+/** Books of an author. [authorName] is ready to show; [sourceBookId] is the book left out of the list. */
+@Serializable
+data class AuthorBooks(
+    val authorId: String,
+    val authorName: String,
+    val sourceBookId: String,
+) : AppNavKey
+```
+
+- Se apila en la pila activa, como la ficha: `openAuthorBooks(authorId, authorName, sourceBookId)` junto a
+  `openDetail`. La entrada de `Detail` aporta `sourceBookId = key.bookId`; la pantalla de la ficha no lo conoce.
+- La entrada crea `AuthorBooksViewModel` con inyección asistida, convierte los identificadores a `AuthorId` y
+  `BookId`, y pasa `authorName` a la pantalla.
+- Atrás quita una entrada (`backAction` no cambia). Transiciones por defecto, como el resto.
+- **Claves repetidas:** la misma ficha o lista puede estar dos veces en una pila. Comparten ViewModel y
+  posición, sin repetir la petición. Dos entradas seguidas nunca son iguales, porque fichas y listas se
+  alternan. Sustituye al supuesto de 6.3 de que no hay dos `Detail` con la misma clave.
+
+| Situación | Lista de obras |
+|-----------|----------------|
+| Abrir una ficha y volver, rotar | Se conserva todo; no se vuelve a pedir |
+| Atrás con la petición en curso | Se cancela |
+| Android cierra la app en segundo plano y se vuelve | Se restaura el camino y la pantalla visible se vuelve a pedir (ADR-025) |
+
 ## 7. Registro
 
 - 2026-12-07: el architect redacta el borrador a partir de ADR-015, ADR-022 y las

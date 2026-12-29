@@ -61,6 +61,10 @@ Derived from: [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-004](adr/ADR-004-g
 >
 > **Borrar (X) vuelve al estado inicial (4.1 a 4.6 y 7.15, paso S1): Vigente (2026-12-29).**
 > Petición del usuario, sin ADR nuevo. S1 **LISTO para el developer** (rama `feature/search-clear`).
+>
+> **Más de este autor (sección 5i y bloque 7.16): plan, no vigente (2026-12-29).** Diseño Approved;
+> [ADR-066](adr/ADR-066-obras-de-un-autor.md) y [ADR-067](adr/ADR-067-navegacion-a-las-obras-de-un-autor.md)
+> **Proposed**. W1 a W6 no están listos.
 
 El Kotlin de este documento es especificación, no código de producción. Los nombres de
 paquete son relativos a `com.javiervav.librarycatalog.presentation`. Los modelos de
@@ -2409,6 +2413,105 @@ la consulta.
 - El esqueleto tiene las mismas columnas y medidas que la cuadrícula.
 - Textos: diseño, secciones 7 y 8. "{n} nuevos" y "{n} cómics" son `plurals`.
 
+## 5i. Obras de un autor (paquete `authorbooks`) y filas de la ficha — plan, no vigente (2026-12-29)
+
+> Diseño [mas-de-este-autor.md](../design/screens/mas-de-este-autor.md) **Approved**. Deriva de
+> [ADR-066](adr/ADR-066-obras-de-un-autor.md) y
+> [ADR-067](adr/ADR-067-navegacion-a-las-obras-de-un-autor.md), los dos **Proposed**: no implementar hasta que
+> se acepten. Contratos: `contracts.md`, 3f.
+
+### 5i.1 Filas de la ficha (paquete `detail`)
+
+```kotlin
+/** [name] is ready to show: "Salman Rushdie". */
+data class AuthorLinkUIModel(val id: String, val name: String)
+
+// BookDetailUIModel gains:
+/** All linked authors, catalog order. Empty: the section is not shown. */
+val authorLinks: List<AuthorLinkUIModel>
+
+// detail/AuthorDisplayName.kt, pure
+internal fun authorDisplayName(name: String): String
+```
+
+`authorDisplayName`: quita el paréntesis final y los espacios de los extremos; si queda exactamente una
+coma y texto a los dos lados, intercambia las partes; en otro caso, lo deja igual. Si no queda nada,
+devuelve el original.
+
+- Navegación por callback, no por `UIEvent`: `onAuthorClick(authorId: String, authorName: String)` en las dos
+  versiones de `DetailScreen`.
+- La sección va al final de `DetailContent`, después de "Resumen" y dentro de `Content`; así no aparece en
+  los errores ni en "Ya no está en el catálogo". `DetailSkeleton` no cambia.
+- La cabecera sigue mostrando `authors` sin cambios.
+
+### 5i.2 UIModel y UIState (`AuthorBooksUIState.kt`)
+
+```kotlin
+sealed interface AuthorBooksUIState {
+    data object Loading : AuthorBooksUIState                        // design state 2; initial state
+    data class Books(                                               // design states 1, 3 and 4
+        val books: List<BookSummaryUIModel>,   // unique ids; empty only while hasMore
+        /** Announced total without the source book, or null. */
+        val announcedCount: Int?,
+        val lastLoadedPage: Int,
+        val hasMore: Boolean,
+        val nextPage: NextPageUIState = NextPageUIState.Idle,
+    ) : AuthorBooksUIState {
+        /** Real number once the list is complete; the announced one until then. Null: not shown. */
+        val shownCount: Int?
+            get() = if (hasMore) announcedCount?.coerceAtLeast(books.size) else books.size
+    }
+    data object Empty : AuthorBooksUIState                          // design state 7
+    data class Error(val error: ErrorUIModel) : AuthorBooksUIState  // design states 5 and 6
+}
+```
+
+El nombre del autor no está en el estado: llega a la pantalla como parámetro desde la clave de
+navegación.
+
+### 5i.3 UIEvent y Mutation
+
+```kotlin
+sealed interface AuthorBooksUIEvent {
+    data object LoadNextPage : AuthorBooksUIEvent
+    data object RetryNextPage : AuthorBooksUIEvent
+    data object Retry : AuthorBooksUIEvent
+}
+
+sealed interface AuthorBooksMutation {
+    data object LoadStarted : AuthorBooksMutation
+    data class FirstPageLoaded(val page: SearchPageModel) : AuthorBooksMutation
+    data class FirstPageFailed(val error: CatalogError) : AuthorBooksMutation
+    data object NextPageStarted : AuthorBooksMutation
+    data class NextPageLoaded(val page: SearchPageModel) : AuthorBooksMutation
+    data object NextPageFailed : AuthorBooksMutation
+}
+```
+
+### 5i.4 Reducer y ViewModel
+- Tras cualquier página cargada: `Empty` si no hay obras y `hasMore` es falso; si no, `Books`.
+- `NextPageLoaded` añade al final sin los `id` ya presentes. `announcedCount` es siempre el de la primera
+  página. `NextPageFailed` conserva `hasMore`, y con él el número anunciado.
+- Las mutaciones de página siguiente fuera de `Books` no cambian el estado.
+- `AuthorBooksViewModel` recibe `AuthorId` y `BookId` (obra de origen) con inyección asistida y
+  `GetBooksByAuthorUseCase`. Pide la página 0 en `init`: se crea al tocar la fila. Un solo `Job` y las mismas
+  guardas que la búsqueda (ADR-014). Salir de la pantalla cancela la petición.
+
+### 5i.5 Notas para la pantalla
+- Pasan de `search` a `common`, sin cambiar lo que se ve en la búsqueda (ADR-022): `BookSummaryUIModel` y su
+  mapper, `BookCard`, el indicador de "cargando más", su error y la detección del final de la lista.
+  `BookCard` gana `showAuthor: Boolean = true`; con `false`, la línea y la lectura en voz alta solo llevan el año.
+- El esqueleto y los errores a pantalla completa reutilizan `SearchSkeleton` y `ErrorMessage`: los textos son
+  los mismos.
+- El número de obras es el primer elemento de la lista y se desplaza con ella. La detección del final no
+  debe contarlo como obra. Debe funcionar también con `books` vacío y `hasMore` cierto: pide la página
+  siguiente.
+- `rememberLazyListState()` dentro de la entrada. Clave de cada tarjeta, `id`.
+- "Sin más obras": icono de libro existente (`ic_open_book`) y un solo texto, así que `CenteredMessage` admite
+  no llevar segundo texto.
+- Textos nuevos: título de sección, "Más de {nombre}", "Sin más obras" y el `plurals` "{N} obras". El resto se
+  reutiliza.
+
 ## 6. D2: `BookId` y la inyección asistida (decidido)
 
 ADR-015 pasa el identificador al ViewModel de la ficha con la inyección asistida de
@@ -3578,6 +3681,37 @@ posición de la lista se descarta al salir la rama `Results` de la composición 
 **Comprobación manual** (el usuario): buscar, bajar por la lista y tocar la X: campo vacío, "Busca un
 libro" y teclado abierto; rotar y cambiar de pestaña: sigue igual; buscar otra vez: la lista empieza
 arriba. Tocar la X mientras carga: no aparecen resultados después.
+
+### 7.16 Más de este autor (bloque `feature/more-by-author`, pasos W1 a W6) — **plan, NO LISTO** (2026-12-29)
+
+Diseño Approved; faltan ADR-066 y ADR-067 (Proposed). Modelos: 5i; contratos: `contracts.md`, 3f y 4e;
+navegación: `navigation.md`, 6d. Sin dependencias, versiones ni permisos nuevos; `:app` no cambia. Cada
+paso compila por sí solo y hasta W6 nada cambia a la vista.
+
+| Paso | Ámbito | Contenido | Tests y criterios |
+|------|--------|-----------|-------------------|
+| W1. Autores de la ficha | `:domain`, `:data` | `AuthorId`, `AuthorModel`, `linkedAuthors` en modelo, DTO, conversión y datos de prueba; lectura en `parseBookDetail` | Filas de `parseBookDetail` de 4e; los tests actuales pasan sin cambiar lo esperado |
+| W2. Obras del autor | `:domain`, `:data` | `getBooksByAuthor`, su caso de uso, `searchByAuthor`, repositorio y *fakes*; muestra guardada (abajo) | El resto de la tabla de 4e; los tests de `search` pasan sin tocarlos |
+| W3. Piezas comunes | `:presentation` | Traslado a `common` de 5i.5 y `showAuthor` | La búsqueda se ve y se lee igual; sus tests solo cambian de import |
+| W4. Estado y ViewModel | `:presentation` | Los ficheros de 5i.2 a 5i.4 | Reducer: vacía, vacía con más páginas, repetidas, número anunciado, corregido al final, conservado tras un fallo y nulo. ViewModel: una sola petición al crearse, páginas, guardas y reintentos |
+| W5. Pantalla de la lista | `:presentation` | `AuthorBooksScreen` con todos los estados y textos | Estados 1 a 7 del diseño |
+| W6. Ficha y navegación | `:presentation` | `authorLinks`, `authorDisplayName`, sección y callback; clave `AuthorBooks` y su entrada; icono `chevron_right` con su entrada en `THIRD_PARTY_NOTICES.md` | `authorDisplayName`: "Loeb, Jeph (1958- )", "Sale, Tim (1956-)", sin fechas, sin coma, dos comas, solo un paréntesis. Mapper: orden y lista vacía |
+
+**Muestra para W2:** `obras-an-109788.html`, que el usuario guardó sin sesión. Antes del commit, el developer
+busca datos personales con las reglas de 7.14 y anota el resultado en su informe.
+
+**Comprobaciones manuales** (el usuario, en su móvil, tras W6):
+
+| # | Qué se hace | Qué se espera |
+|---|-------------|---------------|
+| 1 | Ficha de una obra de Jeph Loeb, hasta el final | "Más de sus autores" es lo último, con una fila por autor |
+| 2 | Tocar "Más de Jeph Loeb" | Sus obras sin la de origen, y un número igual a las tarjetas que hay |
+| 3 | Ficha → lista → otra ficha → lista → la primera ficha; después, atrás hasta el principio | Cada atrás deshace un paso, sin cierres ni pantallas en blanco (ADR-067) |
+| 4 | Bajar por la lista, abrir una ficha y volver; rotar | Misma posición, sin volver a cargar |
+| 5 | Un autor con más de 20 obras | El número puede cambiar una vez, al llegar al final |
+| 6 | Un autor sin más obras | "No hay otras obras de…" |
+| 7 | Modo avión y tocar una fila | "Sin conexión" y "Reintentar" |
+| 8 | Entrar desde Novedades y desde Favoritos | Atrás termina en la pestaña de partida |
 
 ## 8. Registro del debate
 

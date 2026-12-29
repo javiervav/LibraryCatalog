@@ -371,6 +371,17 @@ y `.md` hace que GitHub lo muestre con formato.
 | Sobre una portada solo se dibuja la etiqueta "Nuevo", solo en Novedades, arriba al inicio: la aporta la celda con `topStartLabel` y `CoverImage` la coloca en la esquina de la imagen. Ninguna otra pantalla usa ese parámetro. La marca de agua no se tapa nunca | Diseño aprobado (M2) | [ADR-064](adr/ADR-064-portada-y-etiqueta-en-novedades.md); quién la coloca, [ADR-065](adr/ADR-065-portadas-2-3-ajustadas-a-la-imagen.md) |
 | Ningún HTML guardado entra en el repositorio con datos de la sesión de una persona | Privacidad | [ADR-060](adr/ADR-060-fuente-de-novedades-de-comic.md) |
 
+## Obras de un autor — plan, sin efecto (2026-12-29)
+
+> ADR-066 y ADR-067 **Proposed**. El reviewer no exige estas filas hasta que se acepten.
+
+| Regla | Motivo | ADR |
+|-------|--------|-----|
+| Un autor se identifica por su número de autoridad (`q=an:{id}`), nunca por su nombre. La sintaxis `an:` no sale de `:data`. Un autor sin número no tiene fila | Dos autores pueden llamarse igual | [ADR-066](adr/ADR-066-obras-de-un-autor.md) |
+| Las obras se piden solo al tocar la fila; no se comprueba antes si hay más. Si el único resultado es la obra de origen, no se pide su ficha | Pocas peticiones | [ADR-066](adr/ADR-066-obras-de-un-autor.md) |
+| La obra de origen se quita en `:data`. El final de la lista lo marca la paginación, nunca el total. Al añadir una página se descartan los `id` ya presentes | El total anunciado puede ser mayor que las filas | [ADR-066](adr/ADR-066-obras-de-un-autor.md) |
+| `AuthorBooks` y `Detail` pueden repetirse en una pila y comparten estado; las claves no llevan número de visita | No repetir peticiones | [ADR-067](adr/ADR-067-navegacion-a-las-obras-de-un-autor.md) |
+
 ## Portadas — vigente (2026-12-17)
 
 > **2026-12-17. Vigente:** ADR-046, ADR-047 (Coil 3.6.3) y

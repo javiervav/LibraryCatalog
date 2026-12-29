@@ -191,6 +191,17 @@ Están en una línea HTML generada por XSLT:
 Hay que revisar el año: en COinS viene con puntuación ISBD (`, 2020`) y requiere
 normalización.
 
+### Autores y sus obras (2026-12-29)
+- Verificado en las dos fichas guardadas: cada autor es `h5.author > a:not(.authlink)` y enlaza con
+  `opac-search.pl?q=an:{id}` (número de autoridad). Incluye traductores, con su papel dentro del enlace en
+  `span.relatorcode` ("[tradutor]"). Las materias usan el mismo prefijo, fuera de `h5.author`.
+- Verificado en el código de Koha 18.11: sin número de autoridad, el enlace lleva `au:` y el nombre. No se
+  ha visto ningún caso en la Rede.
+- Verificado en la página guardada de `an:109788` con el límite de la biblioteca: misma estructura que la
+  búsqueda, orden `relevance_dsc`, 16 resultados anunciados, 13 filas y sin paginación. No se sabe por
+  qué faltan 3.
+- Deducción, sin verificar: la consulta puede devolver también obras sobre el autor.
+
 ### Ejemplares (verificado)
 - Tabla `table#holdingst` dentro de `div#holdings`. Una fila `tr[typeof="Offer"]` por
   ejemplar.
