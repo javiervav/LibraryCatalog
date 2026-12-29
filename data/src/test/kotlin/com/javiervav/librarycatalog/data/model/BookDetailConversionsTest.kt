@@ -1,9 +1,9 @@
 package com.javiervav.librarycatalog.data.model
 
 import com.javiervav.librarycatalog.data.datasource.remote.parseBookDetail
-import com.javiervav.librarycatalog.domain.model.BookCopyModel
 import com.javiervav.librarycatalog.domain.model.AuthorId
 import com.javiervav.librarycatalog.domain.model.AuthorModel
+import com.javiervav.librarycatalog.domain.model.BookCopyModel
 import com.javiervav.librarycatalog.domain.model.BookId
 import com.javiervav.librarycatalog.domain.model.CopyStatusModel
 import kotlin.test.Test

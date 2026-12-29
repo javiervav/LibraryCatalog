@@ -71,7 +71,7 @@ private fun parseLinkedAuthors(document: Document): List<AuthorDto> =
         .mapNotNull { link ->
             val number = AUTHORITY_NUMBER_REGEX.find(link.attr("href"))?.groupValues?.get(1)
                 ?: return@mapNotNull null
-            // A copy, so that the fallback of `authors` still sees the original link.
+            // A copy, so that the document is not modified.
             val nameOnly = link.clone()
             nameOnly.select("span.relatorcode").remove()
             val name = nameOnly.text().trim()
