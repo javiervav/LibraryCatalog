@@ -8,9 +8,12 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -42,10 +45,16 @@ import com.javiervav.librarycatalog.presentation.R
 import com.javiervav.librarycatalog.presentation.search.rememberShimmerProgress
 
 /** Where the cover box is used; the measures come from [CoverDefaults]. */
-internal enum class CoverSize { LIST, FAVORITE, DETAIL }
+internal enum class CoverSize { LIST, FAVORITE, DETAIL, NEWS }
+
+/** The comic news box, shared with its skeleton: the column width, capped, in 3:4. */
+internal fun Modifier.newsCoverBox(): Modifier =
+    widthIn(max = CoverDefaults.NewsMaxWidth)
+        .fillMaxWidth()
+        .aspectRatio(CoverDefaults.NEWS_ASPECT_RATIO)
 
 /**
- * Cover box (design portadas.md, sections 5 to 9): fixed size in dp, the image shown whole
+ * Cover box (design portadas.md, sections 5 to 9): fixed size in dp (NEWS follows its column), the image shown whole
  * (never cropped, nothing drawn over it), the app's own filler without a cover key or on any failure,
  * a skeleton while it loads. Decorative by default: no spoken text, out of the focus order, no click
  * of its own (the card that contains it receives the touch). Only with [onEnlarge] (the detail header)
@@ -60,31 +69,31 @@ internal fun CoverImage(
     modifier: Modifier = Modifier,
     onEnlarge: (() -> Unit)? = null,
 ) {
-    val boxWidth: Dp
-    val boxHeight: Dp
+    val boxModifier: Modifier
     val iconSize: Dp
     when (size) {
         CoverSize.LIST -> {
-            boxWidth = CoverDefaults.ListWidth
-            boxHeight = CoverDefaults.ListHeight
+            boxModifier = Modifier.size(CoverDefaults.ListWidth, CoverDefaults.ListHeight)
             iconSize = CoverDefaults.ListPlaceholderIcon
         }
         CoverSize.FAVORITE -> {
-            boxWidth = CoverDefaults.FavoriteWidth
-            boxHeight = CoverDefaults.FavoriteHeight
+            boxModifier = Modifier.size(CoverDefaults.FavoriteWidth, CoverDefaults.FavoriteHeight)
             iconSize = CoverDefaults.FavoritePlaceholderIcon
         }
         CoverSize.DETAIL -> {
-            boxWidth = CoverDefaults.DetailWidth
-            boxHeight = CoverDefaults.DetailHeight
+            boxModifier = Modifier.size(CoverDefaults.DetailWidth, CoverDefaults.DetailHeight)
             iconSize = CoverDefaults.DetailPlaceholderIcon
+        }
+        CoverSize.NEWS -> {
+            boxModifier = Modifier.newsCoverBox()
+            iconSize = CoverDefaults.NewsPlaceholderIcon
         }
     }
     val shape = RoundedCornerShape(CoverDefaults.CornerRadius)
     val key = coverImageKeyFor(coverIsbn, localCoverId)
     Box(
         modifier
-            .size(boxWidth, boxHeight)
+            .then(boxModifier)
             .clip(shape)
             // With a key, RemoteCover sets the semantics (button or decorative) once it knows the state.
             .then(if (key == null) Modifier.clearAndSetSemantics { } else Modifier),
