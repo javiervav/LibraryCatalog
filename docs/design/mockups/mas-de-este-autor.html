@@ -45,6 +45,9 @@
   .row + .row { border-top:1px solid var(--line); }
   .row.more { color:var(--primary); font-size:14px; font-weight:500; }
   .count { margin:0; font-size:14px; line-height:20px; color:var(--on-variant); }
+  .countrow { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; min-height:48px; }
+  .sortbtn { display:inline-flex; align-items:center; gap:6px; min-height:48px; padding:0 4px 0 12px; color:var(--primary); font-size:14px; font-weight:500; }
+  .sortbtn .icon { width:18px; height:18px; }
   .res { display:flex; gap:12px; background:var(--card); border-radius:16px; padding:16px; min-height:128px; }
   .res .txt { flex:1; display:flex; flex-direction:column; gap:6px; min-width:0; }
   .res .ti { font-size:16px; font-weight:500; line-height:22px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
@@ -77,6 +80,7 @@
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="back" viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></symbol>
+  <symbol id="swap" viewBox="0 0 24 24"><path d="M16 17.01V10h-2v7.01h-3L15 21l4-3.99h-3zM9 3L5 6.99h3V14h2V6.99h3L9 3z"/></symbol>
   <symbol id="chev" viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></symbol>
   <symbol id="check" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></symbol>
   <symbol id="block" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zM4 12c0-4.42 3.58-8 8-8 1.85 0 3.55.63 4.9 1.69L5.69 16.9A7.902 7.902 0 014 12zm8 8c-1.85 0-3.55-.63-4.9-1.69L18.31 7.1A7.902 7.902 0 0120 12c0 4.42-3.58 8-8 8z"/></symbol>
@@ -89,7 +93,7 @@
 <p class="note">Aproximación web, no una especificación nativa de Material 3. Obras, autores, años, signaturas y disponibilidad son datos de ejemplo para ilustrar; no proceden del catálogo. El hueco de portada usa el relleno.</p>
 
 <h2 class="g">Qué pasa al tocar un autor</h2>
-<p class="note">A la izquierda, el final de la ficha de un libro. Al tocar "Obras de Jeph Loeb" se abre la pantalla de la derecha, con todas sus obras, incluida la de la ficha (aquí, la primera tarjeta, sin marca; su posición la da el catálogo). La flecha de arriba vuelve a la ficha. En el mockup se puede tocar la fila. Las portadas son dibujos de ejemplo.</p>
+<p class="note">A la izquierda, el final de la ficha de un libro. Al tocar "Obras de Jeph Loeb" se abre la pantalla de la derecha, con todas sus obras, incluida la de la ficha (aquí, la primera tarjeta, sin marca; su posición depende del orden por fecha, por defecto más recientes). La flecha de arriba vuelve a la ficha. En el mockup se puede tocar la fila. Las portadas son dibujos de ejemplo.</p>
 <input type="checkbox" id="tap">
 <div class="grid demo">
 
@@ -114,7 +118,7 @@
   <div class="status"><span>9:41</span><span>●●●</span></div>
   <div class="topbar"><label class="ibtn" for="tap" aria-label="Volver"><svg class="icon"><use href="#back"/></svg></label><span class="t">Jeph Loeb</span></div>
   <div class="body">
-    <p class="count">13 obras</p>
+    <div class="countrow"><p class="count">13 obras</p><span class="sortbtn" role="button" aria-label="Ordenar: más recientes">Más recientes<svg class="icon" aria-hidden="true"><use href="#swap"/></svg></span></div>
     <div class="res"><div class="art a1">BATMAN HALLOWEEN<small>Jeph Loeb</small></div><div class="txt"><div class="ti">Batman : el largo Halloween</div><div class="yr">2019</div><span class="st ok"><svg class="icon"><use href="#check"/></svg>Disponible</span></div></div>
     <div class="res"><div class="art a2">SUPERMAN<small>Jeph Loeb</small></div><div class="txt"><div class="ti">Superman : las cuatro estaciones</div><div class="yr">2018</div><span class="st no"><svg class="icon"><use href="#block"/></svg>No disponible</span></div></div>
     <div class="res"><div class="art a3">SPIDER-MAN AZUL<small>Jeph Loeb</small></div><div class="txt"><div class="ti">Spider-Man : azul</div><div class="yr">2016</div><span class="st ok"><svg class="icon"><use href="#check"/></svg>Disponible</span></div></div>
@@ -129,7 +133,7 @@
   <div class="status"><span>9:41</span><span>●●●</span></div>
   <div class="topbar"><span class="ibtn" aria-label="Volver"><svg class="icon"><use href="#back"/></svg></span><span class="t">Jeph Loeb</span></div>
   <div class="body">
-    <p class="count">13 obras</p>
+    <div class="countrow"><p class="count">13 obras</p><span class="sortbtn" role="button" aria-label="Ordenar: más recientes">Más recientes<svg class="icon" aria-hidden="true"><use href="#swap"/></svg></span></div>
     <div class="res"><div class="art a1">BATMAN HALLOWEEN<small>Jeph Loeb</small></div><div class="txt"><div class="ti">Batman : el largo Halloween</div><div class="yr">2019</div><span class="st ok"><svg class="icon"><use href="#check"/></svg>Disponible</span></div></div>
     <div class="res"><div class="art a2">SUPERMAN<small>Jeph Loeb</small></div><div class="txt"><div class="ti">Superman : las cuatro estaciones</div><div class="yr">2018</div><span class="st no"><svg class="icon"><use href="#block"/></svg>No disponible</span></div></div>
     <div class="res"><div class="art a3">SPIDER-MAN AZUL<small>Jeph Loeb</small></div><div class="txt"><div class="ti">Spider-Man : azul</div><div class="yr">2016</div><span class="st ok"><svg class="icon"><use href="#check"/></svg>Disponible</span></div></div>
@@ -236,7 +240,7 @@
   <div class="status"><span>9:41</span><span>●●●</span></div>
   <div class="topbar"><span class="ibtn"><svg class="icon"><use href="#back"/></svg></span><span class="t">Jeph Loeb</span></div>
   <div class="body">
-    <p class="count">24 obras</p>
+    <div class="countrow"><p class="count">24 obras</p><span class="sortbtn" role="button" aria-label="Ordenar: más recientes">Más recientes<svg class="icon" aria-hidden="true"><use href="#swap"/></svg></span></div>
     <div class="res"><div class="cover s"><svg class="icon"><use href="#book"/></svg></div><div class="txt"><div class="ti">Spider-Man : azul</div><div class="yr">2016</div><span class="st ok"><svg class="icon"><use href="#check"/></svg>Disponible</span></div></div>
     <div class="res"><div class="cover s"><svg class="icon"><use href="#book"/></svg></div><div class="txt"><div class="ti">Daredevil : amarillo</div><div class="yr">2015</div><span class="st ok"><svg class="icon"><use href="#check"/></svg>Disponible</span></div></div>
     <div class="foot" role="alert"><svg class="icon" style="color:var(--error)"><use href="#err"/></svg>No se pudieron cargar más resultados<span class="btn">Reintentar</span></div>
@@ -248,7 +252,7 @@
   <div class="status"><span>9:41</span><span>●●●</span></div>
   <div class="topbar"><span class="ibtn"><svg class="icon"><use href="#back"/></svg></span><span class="t">Jeph Loeb</span></div>
   <div class="body">
-    <p class="count">12 obras</p>
+    <div class="countrow"><p class="count">12 obras</p><span class="sortbtn" role="button" aria-label="Ordenar: más recientes">Más recientes<svg class="icon" aria-hidden="true"><use href="#swap"/></svg></span></div>
     <div class="res"><div class="cover s"><svg class="icon"><use href="#book"/></svg></div><div class="txt"><div class="ti">Superman : las cuatro estaciones</div><div class="yr">2018</div><span class="st no"><svg class="icon"><use href="#block"/></svg>No disponible</span></div></div>
     <div class="res"><div class="cover s"><svg class="icon"><use href="#book"/></svg></div><div class="txt"><div class="ti">Spider-Man : azul</div><div class="yr">2016</div><span class="st ok"><svg class="icon"><use href="#check"/></svg>Disponible</span></div></div>
   </div>

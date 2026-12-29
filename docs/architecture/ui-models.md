@@ -65,7 +65,8 @@ Derived from: [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-004](adr/ADR-004-g
 > **Más de este autor (sección 5i y bloque 7.16): Vigente (2026-12-29).** Diseño Approved;
 > [ADR-066](adr/ADR-066-obras-de-un-autor.md), [ADR-067](adr/ADR-067-navegacion-a-las-obras-de-un-autor.md) y
 > [ADR-068](adr/ADR-068-lista-de-autor-con-la-obra-de-origen.md) Accepted. W1 a W7 **LISTOS**, en orden
-> (rama `feature/more-by-author`).
+> (rama `feature/more-by-author`). Ordenar por año (5i.7, paso W8): vigente, W8 **LISTO**
+> ([ADR-069](adr/ADR-069-orden-por-ano-de-las-obras-de-un-autor.md) Accepted).
 
 El Kotlin de este documento es especificación, no código de producción. Los nombres de
 paquete son relativos a `com.javiervav.librarycatalog.presentation`. Los modelos de
@@ -2539,6 +2540,76 @@ siendo solo el nombre del autor.
   tabla de arriba.
 - La obra de origen es una tarjeta más, sin marca.
 
+### 5i.7 Ordenar por año (W8) — vigente (2026-12-29)
+
+> [ADR-069](adr/ADR-069-orden-por-ano-de-las-obras-de-un-autor.md) **Accepted**. Diseño
+> [mas-de-este-autor.md](../design/screens/mas-de-este-autor.md), sección 10, Approved (opción A). Contratos:
+> `contracts.md`, 4e.2. Desde W8 cambia lo que 5i.2 a 5i.6 dicen de estos tipos; el resto sigue igual.
+
+```kotlin
+/** Order shown in the menu. Converted to and from BookOrderModel in AuthorBooksUIMapper.kt. */
+enum class BookOrderUIModel { NEWEST_FIRST, OLDEST_FIRST }
+
+/** The list is being requested again in another order. [count]: number seen before the change, or null. */
+data class ReorderUIModel(val count: Int?)
+
+sealed interface AuthorBooksUIState {
+    val order: BookOrderUIModel
+
+    /** [reorder] null: first load, without number or order control. */
+    data class Loading(
+        override val order: BookOrderUIModel = BookOrderUIModel.NEWEST_FIRST,
+        val reorder: ReorderUIModel? = null,
+    ) : AuthorBooksUIState
+
+    // Books: same fields and shownCount as in 5i.2, plus `order` and:
+    /** False with a single book. */
+    val showsOrder: Boolean get() = hasMore || books.size > 1
+
+    data class Empty(override val order: BookOrderUIModel) : AuthorBooksUIState
+
+    /** [reorder] not null: the order control stays above the message, without the number. */
+    data class Error(
+        val error: ErrorUIModel,
+        override val order: BookOrderUIModel,
+        val reorder: ReorderUIModel?,
+    ) : AuthorBooksUIState
+}
+
+// AuthorBooksUIEvent gains:
+data class ChangeOrder(val order: BookOrderUIModel) : AuthorBooksUIEvent
+
+// AuthorBooksMutation gains:
+data class OrderChanged(val order: BookOrderModel) : AuthorBooksMutation
+```
+
+**Reducer**
+- `OrderChanged`: pasa a `Loading` con el orden nuevo. `reorder.count` es `shownCount` si se viene de `Books`;
+  desde `Loading` o `Error`, conserva el que hubiera. Se guarda para que el número no parpadee mientras carga.
+- `LoadStarted` (reintentar): `Loading` con el orden y el `reorder` del `Error`.
+- `FirstPageLoaded`, `NextPageLoaded` y `FirstPageFailed` conservan el orden; el fallo, también `reorder`.
+- `announcedCount` es el de la primera página del orden pedido. Con una sola página, el número no cambia al
+  terminar; con varias, vuelve el anunciado hasta llegar al final.
+
+**ViewModel**
+- `ChangeOrder` se ignora si es el orden activo, y también en `Empty` y en `Loading` o `Error` sin `reorder`.
+  En otro caso: cancela `loadJob`, aplica `OrderChanged` y pide la página 0.
+- El orden de cada petición sale de `state.value.order`. No se guarda en ningún otro sitio: al rotar o volver
+  de una ficha se conserva; al abrir otra lista, o si Android cierra la app, vuelve a "Más recientes".
+- Cambiar de orden con una página siguiente en curso la cancela: su resultado no llega a la lista nueva.
+
+**Pantalla**
+- Una sola fila (número y botón) para `Books`, `Loading` con `reorder` y `Error` con `reorder` (aquí sin
+  número). En `Books` es el primer elemento de la lista, como hoy el número; en los otros dos va encima del
+  esqueleto o del aviso.
+- La lista nueva aparece arriba porque `AuthorBooksList` sale de la composición durante la carga. No hace falta
+  mover el desplazamiento.
+- `DropdownMenu` de Material 3, ya disponible. Que esté abierto es estado local, no del `UIState`. Fila que
+  parte en dos líneas con fuente grande (`FlowRow`).
+- Textos nuevos: "Más recientes", "Más antiguas" y, para el lector de pantalla, "Ordenar: %1$s" (en
+  minúsculas). Iconos nuevos: el de orden del botón y la marca del menú, según el mockup, con su entrada en
+  `THIRD_PARTY_NOTICES.md`.
+
 ## 6. D2: `BookId` y la inyección asistida (decidido)
 
 ADR-015 pasa el identificador al ViewModel de la ficha con la inyección asistida de
@@ -3754,6 +3825,27 @@ quitar el parámetro toca las tres capas a la vez y a medias no compila.
 | `:presentation` | ViewModel y fábrica (5i.6); clave `AuthorBooks` y `openAuthorBooks` sin `sourceBookId` (`navigation.md`, 6d); comentarios; los tres textos de 5i.6 en `strings.xml` | Los actuales de ViewModel, reducer y navegación, adaptados a las firmas nuevas |
 
 Tras W7, el usuario repite las comprobaciones manuales 1, 2 y 6 de la tabla anterior.
+
+**Paso W8. Ordenar por año — LISTO** (2026-12-29), tras W7.
+[ADR-069](adr/ADR-069-orden-por-ano-de-las-obras-de-un-autor.md) Accepted y `pubdate_asc` comprobado por el
+usuario en su navegador; con más de 20 obras no consta prueba (comprobación 4). Es un solo paso porque el parámetro nuevo toca las tres capas.
+
+| Ámbito | Contenido | Tests |
+|--------|-----------|-------|
+| `:domain` | `BookOrderModel`; parámetro `order` en `getBooksByAuthor` y su caso de uso; `FakeCatalogRepository` | Los de `contracts.md`, 4e.2 |
+| `:data` | `sort_by` en `searchByAuthor` y `searchUrl`; `toSortBy()` | Los de 4e.2; los de `search` pasan sin tocarlos |
+| `:presentation` | 5i.7: estado, evento, mutación, reducer, conversión, ViewModel, fila con botón y menú, textos e iconos | Reducer: cambio de orden desde `Books`, `Loading` y `Error`; número conservado; reintento con el mismo orden; `showsOrder` con 1 obra, 2 obras, y 1 con más páginas. ViewModel: la primera petición es la de más recientes; mismo orden, sin petición; otro orden, página 0; las páginas siguientes llevan el orden activo; cambiar durante la carga de una página o de otro orden descarta el resultado anterior; volver al otro orden tras un fallo |
+
+**Comprobaciones manuales de W8** (el usuario, en su móvil):
+
+| # | Qué se hace | Qué se espera |
+|---|-------------|---------------|
+| 1 | Abrir "Obras de Jeph Loeb" | "Más recientes" y las obras de la más nueva a la más antigua |
+| 2 | Elegir "Más antiguas" | Tarjetas fantasma; después, el orden contrario, desde arriba y con el mismo número |
+| 3 | Abrir una ficha y volver; rotar | Se conservan el orden y la posición. Al salir y entrar de nuevo, "Más recientes" |
+| 4 | Un autor con más de 20 obras, en los dos órdenes, hasta el final | El orden sigue bien entre páginas y el número final es el mismo en los dos |
+| 5 | Un autor con una sola obra | "1 obra", sin botón |
+| 6 | Modo avión y cambiar el orden | Aviso con "Reintentar" bajo el botón; con conexión, reintentar pide el orden elegido |
 
 ## 8. Registro del debate
 

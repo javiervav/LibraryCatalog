@@ -13,7 +13,8 @@ sobre qué número mostrar, "sí, usa el número real". Queda pendiente integrar
 principal): "Quiero cambiar una cosa: Que cuando hago click sobre ver las obras de algún autor, que
 aparezcan todas, incluída la actual." La lista incluye la obra de origen y el número la cuenta.
 
-Mockup: [mas-de-este-autor.html](../mockups/mas-de-este-autor.html)
+Mockup: [mas-de-este-autor.html](../mockups/mas-de-este-autor.html); el control de orden, en
+[obras-autor-orden.html](../mockups/obras-autor-orden.html) (opción A).
 
 Palabras del usuario, transmitidas por la sesión principal: "Vamos con la funcionalidad que
 comentabas de \"Más de este autor\"" y, tras la propuesta, "sí, pásaselo al designer y que me
@@ -102,7 +103,7 @@ De arriba abajo:
   se mantiene el anunciado.
 - Sin número mientras carga, en los errores a pantalla completa y con la lista vacía (no hay
   "0 obras").
-- Orden: el que dé el catálogo; no se promete ordenar por año (pendiente del architect).
+- Orden: por fecha de publicación, por defecto "Más recientes", y se puede cambiar (sección 10).
 
 ## 5. Estados de la lista
 
@@ -168,3 +169,54 @@ de origen no tiene ejemplares en la biblioteca y el autor no tiene otras allí.
 - Preguntas técnicas en [../../open-questions.md](../../open-questions.md) (2026-12-29).
 - Pendiente tras la aprobación: cambian ficha.md, experience.md y visual-criteria.md; `docs/product/spec.md`
   lo actualiza el usuario; icono nuevo `chevron_right` (lo acredita el developer).
+
+## 10. Ordenar la lista por fecha
+
+**Estado: Approved (2026-12-29), opción A.** Palabras del usuario, transmitidas por la sesión
+principal: "Acepto la A". Antes: "En la lista de obras por autor, quiero añadir ordenación por
+fecha, tanto ascendente como descendente."; sobre el comportamiento propuesto, "Me parece bien.
+Quiero que el designer me muestre otras opciones, como por ejemplo icono en la cabecera u otras".
+Sustituye el "orden que dé el catálogo" de la versión anterior.
+
+Mockup: [obras-autor-orden.html](../mockups/obras-autor-orden.html)
+
+### Común a todas las opciones
+- Por defecto "Más recientes" (sustituye al orden por relevancia). "Más antiguas" es la otra.
+  Es un criterio de diseño para la obra de un autor, no un dato de uso.
+- Cambiar el orden vuelve a pedir la lista y la muestra desde arriba.
+- La elección no se recuerda al salir de la lista. Volver desde una ficha o rotar conserva el orden.
+- Elegir el orden ya activo no hace nada.
+
+### Opciones consideradas
+Elegida la A: botón con texto junto al número, con menú. B, C y D quedan descartadas, solo como
+registro.
+
+| Opción | Qué es | A favor | En contra |
+|---|---|---|---|
+| A (recomendada) | Botón con texto junto al número; abre un menú | Orden legible sin tocar, junto a lo que ordena | Se va con la lista al desplazar; unos 28 dp más |
+| B | Icono en la barra superior; abre un menú | Sin altura extra, siempre a mano | No se ve el orden actual |
+| C | Botones segmentados bajo el número | Un toque, las dos opciones a la vista | Unos 56 dp para algo poco usado |
+| D | Icono en la barra que alterna el orden | Un toque, sin altura extra | No anuncia qué hará; toques sin querer |
+
+### Estados
+| Estado | Qué se ve |
+|---|---|
+| Carga inicial, error inicial, lista vacía, una sola obra | Sin control de orden |
+| Ideal | "{N} obras" y el botón con el orden activo |
+| Pidiendo el otro orden | Número y botón (con el orden nuevo); tarjetas fantasma |
+| Falla al pedir el otro orden | Aviso de la sección 5 con "Reintentar" bajo el botón, que repite el orden elegido; se puede volver al otro |
+| Lista por partes | Como en la sección 4: al reordenar vuelve el número anunciado hasta llegar al final |
+
+### Textos
+"Más recientes", "Más antiguas". Lector de pantalla: "Ordenar: más recientes".
+
+### Accesibilidad
+- Botón de 48 dp como mínimo, con el orden en texto; no depende del icono ni del color.
+- Menú de selección única: la opción activa lleva marca de verificación y se anuncia como marcada.
+- Tras elegir, el foco vuelve al botón y se anuncian "Buscando…" y el número al llegar.
+- Con fuente grande el botón pasa a una segunda línea, sin elipsis.
+
+### A tener en cuenta
+El año es el que da el catálogo para cada ficha; una reedición puede contar como reciente aunque la
+obra sea antigua (supuesto, sin verificar). Dudas técnicas en
+[../../open-questions.md](../../open-questions.md).

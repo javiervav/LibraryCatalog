@@ -389,6 +389,15 @@ y `.md` hace que GitHub lo muestre con formato.
 | Atrás solo quita la entrada de arriba; las anteriores conservan su estado y no se vuelven a pedir | Cada visita es independiente | [ADR-067](adr/ADR-067-navegacion-a-las-obras-de-un-autor.md) |
 | No se apila una ficha sobre otra ficha ni una lista sobre otra lista (`canOpenDetail`, `canOpenAuthorBooks`, con test) | Un doble toque no repite la petición | [ADR-067](adr/ADR-067-navegacion-a-las-obras-de-un-autor.md) |
 
+**Desde W8**
+([ADR-069](adr/ADR-069-orden-por-ano-de-las-obras-de-un-autor.md), Accepted):
+
+| Regla | Motivo | ADR |
+|-------|--------|-----|
+| Las obras de un autor las ordena el catálogo (`sort_by`), nunca la app. Todas las páginas de una lista llevan el mismo orden. Los valores `pubdate_*` no salen de `:data` | Con más de una página, la app no puede ordenar bien | ADR-069 |
+| La búsqueda normal no envía `sort_by` | No cambia su orden | ADR-069 |
+| Cambiar el orden cancela la carga en curso y pide la página 0. Elegir el orden activo no hace nada. El orden vive en el `UIState`; no se guarda | Diseño aprobado; no mezclar órdenes | ADR-069 |
+
 ## Portadas — vigente (2026-12-17)
 
 > **2026-12-17. Vigente:** ADR-046, ADR-047 (Coil 3.6.3) y

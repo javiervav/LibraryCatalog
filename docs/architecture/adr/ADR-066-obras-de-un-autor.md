@@ -1,5 +1,5 @@
 # ADR-066: De dónde salen las obras de un autor
-- Status: Accepted (puntos 2 y 3, y el "menos uno" del punto 4, sustituidos por ADR-068: la obra de origen se incluye)
+- Status: Accepted (puntos 2 y 3, y el "menos uno" del punto 4, sustituidos por ADR-068: la obra de origen se incluye; punto 5, orden, sustituido por ADR-069)
 - Date: 2026-12-29
 - Depends on: ADR-001, ADR-007, ADR-011, ADR-014, ADR-030, ADR-032
 

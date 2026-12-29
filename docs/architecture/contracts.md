@@ -2197,6 +2197,43 @@ suspend fun searchByAuthor(authorityId: String, offset: Int): SearchPageDto
   la página vacía con una llamada. Repositorio: devuelve todas las obras y el total tal cual (16, nulo), y
   `offset` de la página 1; se quitan los casos de exclusión.
 
+### 4e.2 Orden por año (W8) — vigente (2026-12-29)
+
+> [ADR-069](adr/ADR-069-orden-por-ano-de-las-obras-de-un-autor.md) **Accepted**. Desde W8, estas firmas
+> sustituyen a las de 3f y 4e. Amplía contratos públicos de `:domain`.
+
+```kotlin
+// :domain, domain.model
+/** Order of an author's books by publication year, as sorted by the catalog. */
+enum class BookOrderModel { NEWEST_FIRST, OLDEST_FIRST }
+
+// CatalogRepository: `order` is required, with no default value
+suspend fun getBooksByAuthor(authorId: AuthorId, order: BookOrderModel, page: Int): Outcome<SearchPageModel, CatalogError>
+
+// GetBooksByAuthorUseCase
+suspend operator fun invoke(authorId: AuthorId, order: BookOrderModel, page: Int): Outcome<SearchPageModel, CatalogError>
+
+// :data, internal. CatalogRemoteDataSource; `search` does not change
+suspend fun searchByAuthor(authorityId: String, sortBy: String, offset: Int): SearchPageDto
+
+/** NEWEST_FIRST -> "pubdate_dsc", OLDEST_FIRST -> "pubdate_asc". */
+internal fun BookOrderModel.toSortBy(): String
+
+/** [sortBy] null: the parameter is not sent. */
+internal fun searchUrl(query: String, offset: Int, sortBy: String? = null): HttpUrl
+```
+
+- `search` y `searchByAuthor` comparten el mismo código privado, incluida la redirección con un único
+  resultado (ADR-030). La petición de la ficha no lleva `sort_by`.
+- Los valores `pubdate_*` no salen de `:data`. El orden recibido no se toca: ni se reordena ni se comprueba.
+
+| Pieza | Tests |
+|-------|-------|
+| `searchUrl` y `search` | Sin `sort_by`, como hoy |
+| `searchByAuthor` | `sort_by` enviado una sola vez, también con `offset` 20; redirección a una ficha: dos llamadas, la segunda sin `sort_by`, un resultado y total 1 |
+| `toSortBy` y repositorio | Los dos valores; `offset` de la página 1 con cada orden; las obras, en el orden recibido |
+| Caso de uso | Pasa autor, orden y página |
+
 ## 5. Casos límite
 
 | Caso | Resultado |
