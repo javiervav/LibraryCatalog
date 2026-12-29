@@ -20,6 +20,9 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.text.InlineTextContent
+import androidx.compose.foundation.text.appendInlineContent
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -49,7 +52,11 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.Placeholder
+import androidx.compose.ui.text.PlaceholderVerticalAlign
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.javiervav.librarycatalog.presentation.R
@@ -360,11 +367,10 @@ private fun FavoritesList(
     val glide = (move.isActive || move.pendingOrder != null) && animationsEnabled
 
     Column(modifier = modifier.fillMaxWidth()) {
-        Text(
-            text = pluralStringResource(R.plurals.favorites_count, favorites.size, favorites.size),
-            modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 8.dp),
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        FavoritesHeader(
+            count = favorites.size,
+            // No check button in the move mode, so no hint about it.
+            showCheckHint = !move.isActive,
         )
         LazyColumn(
             state = listState,
@@ -400,6 +406,44 @@ private fun FavoritesList(
         }
     }
 }
+
+/** Count of favorites and, with [showCheckHint], how to check availability with the row icon. */
+@Composable
+private fun FavoritesHeader(count: Int, showCheckHint: Boolean, modifier: Modifier = Modifier) {
+    val countText = pluralStringResource(R.plurals.favorites_count, count, count)
+    // The hint is formatted with a marker to know where the icon goes.
+    val hint = stringResource(R.string.favorites_check_hint, IconMarker)
+    val iconSpoken = stringResource(R.string.favorites_check_hint_icon)
+    val text = buildAnnotatedString {
+        append(countText)
+        if (showCheckHint) {
+            append(" · ")
+            append(hint.substringBefore(IconMarker))
+            appendInlineContent(IconMarker, iconSpoken)
+            append(hint.substringAfter(IconMarker))
+        }
+    }
+    val color = MaterialTheme.colorScheme.onSurfaceVariant
+    // In sp, so the icon grows with the font size.
+    val icon = InlineTextContent(Placeholder(16.sp, 16.sp, PlaceholderVerticalAlign.TextCenter)) {
+        Icon(
+            imageVector = ImageVector.vectorResource(R.drawable.ic_refresh),
+            contentDescription = null,
+            modifier = Modifier.fillMaxSize(),
+            tint = color,
+        )
+    }
+    Text(
+        text = text,
+        modifier = modifier.padding(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 8.dp),
+        inlineContent = mapOf(IconMarker to icon),
+        style = MaterialTheme.typography.bodyMedium,
+        color = color,
+    )
+}
+
+/** Placeholder of the icon inside the check hint. */
+private const val IconMarker = "[check]"
 
 /**
  * M6: brings the card [id] fully into view with [marginPx] (animated after a tap). If it is not

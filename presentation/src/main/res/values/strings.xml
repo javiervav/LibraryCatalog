@@ -87,6 +87,9 @@
         <item quantity="one">%d favorito</item>
         <item quantity="other">%d favoritos</item>
     </plurals>
+    <!-- Hint after the count; %1$s is the refresh icon, read as favorites_check_hint_icon. -->
+    <string name="favorites_check_hint">Toca %1$s para ver si está disponible</string>
+    <string name="favorites_check_hint_icon">actualizar</string>
     <!-- Identical for one or many (favoritos-cuadricula.md, section 8), so not a plural.
          PluralsCandidate ignored: "más" does not change with the count. -->
     <string name="favorites_more_copies" tools:ignore="PluralsCandidate">y %1$d más</string>
