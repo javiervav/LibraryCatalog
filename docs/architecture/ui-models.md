@@ -3406,10 +3406,10 @@ que queden sin uso se borran en el paso que los deja así, con su entrada en
 | 6 | T4 | Modo "Mover": subir, bajar, mantener, "Listo" y X | Igual que antes; las filas no saltan al entrar ni al salir |
 | 7 | T6 | Lista completa | Unas 7 obras a la vista; portadas reconocibles |
 
-### 7.14 Novedades de cómic (bloque `feature/comic-news`, pasos N0 a N9) — **N0 LISTO** (2026-12-29)
+### 7.14 Novedades de cómic (bloque `feature/comic-news`, pasos N0 a N9) — **N1 a N9 LISTOS, en orden** (2026-12-29)
 
-Diseño Approved y ADR-060 a ADR-064 Accepted. N1 a N9 quedan **LISTOS**, en orden, cuando N0 dé las dos
-fuentes por válidas; con cualquier otro resultado se para y decide el usuario. Modelos: 5h; contratos: `contracts.md`,
+Diseño Approved y ADR-060 a ADR-064 Accepted. **N0 superado** (2026-12-29): RSS y lista válidos con el
+cliente de la app (`koha-opac.md`, 5b); sin plan B. Modelos: 5h; contratos: `contracts.md`,
 3e y 4d; navegación: `navigation.md`, 6c. Rama desde `main`. Sin dependencias ni versiones nuevas.
 
 **Orden:** N0 va primero porque puede cambiar el plan o parar el bloque. Hasta N9 la app no
@@ -3420,7 +3420,7 @@ cambia a la vista ni hace peticiones nuevas.
 | N0. Comprobar el acceso | Sin commit | Versión de prueba para el móvil del usuario con las dos peticiones de ADR-060 (detalle abajo) | El usuario la abre y pulsa un botón. El resultado decide: seguir, preguntarle por el plan B o parar. Queda anotado en `docs/open-questions.md` |
 | N1. Dominio | `:domain` | Todo lo de 3e, con el *fake* y los datos de prueba | Casos de uso sobre el *fake* |
 | N2. Parsers | `:data` | `parseComicNewsPage`, `parseComicNewsRss`, sus DTO y las muestras anonimizadas | Tabla de tests de 4d; revisión de datos personales (abajo) |
-| N3. Fuente remota | `:data` | `ComicNewsRemoteDataSource` y su implementación; URL de la lista y del RSS; `OPAC_BASE_URL` pasa a `internal` para compartirla | URL construidas; 500, 3xx y aviso de lista retirada sobre una cadena de OkHttp simulada |
+| N3. Fuente remota | `:data` | `ComicNewsRemoteDataSource` y su implementación; URL de la lista y del RSS; `OPAC_BASE_URL` pasa a `internal` para compartirla | URL construidas; RSS servido como `text/html` (válido); 500, 3xx y aviso de lista retirada sobre una cadena de OkHttp simulada |
 | N4. Fuente local | `:data` | `comic_news.db` con su esquema `1.json`, DAO, `ComicNewsLocalDataSource` y su *fake* | El *fake* cumple las reglas de 4d; el DAO, sin tests (ADR-034). `favorites.db` y `member_cards.db` no cambian |
 | N5. Repositorio | `:data` | `DefaultComicNewsRepository`, `consumesDailyCheck`, interruptor, `Clock` y `@Binds` | Tabla de tests de 4d |
 | N6. Estado | `:presentation` | `UIState`, `UIEvent`, `Mutation`, mapper y reducer; `NextPageUIState` y `shortTitleOf` pasan a `common/` | Reducer (también repetidos entre páginas) y mapper (cabecera sin total). Los tests de búsqueda y Favoritos solo cambian de import |

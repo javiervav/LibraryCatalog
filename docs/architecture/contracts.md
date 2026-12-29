@@ -1993,8 +1993,8 @@ Casos de uso, uno por operación, solo reenvían: `ObserveComicNewsStatusUseCase
 
 ## 4d. Datos de Novedades de cómic (`:data`, internos) — vigente (2026-12-29)
 
-> Misma condición que 3e. Lo marcado "Plan B" **no se implementa** salvo que en N0 falle solo el RSS y el
-> usuario lo autorice (ADR-060, Decision).
+> Misma condición que 3e. Lo marcado "Plan B" **no se implementa**: N0 superado con las dos fuentes
+> (2026-12-29).
 
 ### Fuente remota y parsers
 
@@ -2039,7 +2039,10 @@ internal fun parseComicNewsRss(xml: String): List<String>
   Los pasos 3 y 4 salen de la plantilla de la comunidad, sin verificar en la Rede. Si la plantilla real
   difiere, el usuario ve el error del servicio, que el diseño admite.
 - `hasNextPage`: existe `div.pages a[rel=next]`.
-- `parseComicNewsRss` usa el analizador **XML** de jsoup (con el de HTML, `link` queda vacío). Exige
+- **El `Content-Type` no se comprueba ni decide el analizador:** el servidor envía el RSS como
+  `text/html; charset=UTF-8` (prueba N0, 2026-12-29). La validez la da solo la estructura. N3 lo prueba
+  con un RSS servido como `text/html`.
+- `parseComicNewsRss` usa siempre el analizador **XML** de jsoup (con el de HTML, `link` queda vacío). Exige
   `rss > channel`; si no, `SourceException`. Lee el identificador de `item > link`, omite los que no lo
   tengan y quita repetidos. Si había `item` y ninguno sirve, `SourceException`. Sin `item`, lista vacía.
 

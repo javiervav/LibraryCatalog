@@ -257,9 +257,18 @@ González Garcés. Novidades Cómic Adultos". `opac-shelves.pl` no está en `rob
 - Lista inexistente o privada: según esa plantilla, `div.alert.alert-danger`
   (`does_not_exist`, `unauthorized_on_view`).
 - La última página, que no debería traer `a[rel=next]`, y el HTML sin sesión iniciada.
-- Acceso: un `curl` de la sesión principal al RSS recibió HTTP 500 con la página de redirección de un
-  filtro. No se sabe la causa ni si afecta al cliente de la app
-  ([ADR-060](adr/ADR-060-fuente-de-novedades-de-comic.md), paso N0).
+- Por qué un `curl` de la sesión principal al RSS recibió HTTP 500 con la página de redirección de un
+  filtro. A la app no le afecta (abajo).
+
+### Acceso con el cliente de la app (verificado, prueba N0 en el móvil del usuario, 2026-12-29)
+([ADR-060](adr/ADR-060-fuente-de-novedades-de-comic.md))
+
+| Petición | HTTP | `Content-Type` | Tamaño | Estructura | Obras |
+|----------|------|----------------|--------|------------|-------|
+| RSS | 200 | `text/html; charset=UTF-8` | 14 911 bytes | `rss > channel` | 83 |
+| Lista, página 1 | 200 | `text/html; charset=UTF-8` | 129 977 bytes | `table#listcontents` | 20 |
+
+El RSS se anuncia como HTML: no hay que fiarse de su `Content-Type`.
 
 ## 6. Portadas (imágenes de cubierta)
 
