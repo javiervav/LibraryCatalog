@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="utf-8"><title>Lista</title></head>
+<body>
+ <div id="usershelves" class="maincontent">
+ <h3>
+ BPC Miguel González Garcés. Novidades Cómic Adultos
+ <a href="https://catalogo-rbgalicia.xunta.gal/cgi-bin/koha/opac-shelves.pl?rss=1&amp;op=view&amp;shelfnumber=681" class="rss-list-link noprint">
+ <img alt="Suscribirse a esta lista" border="0" class="rsssearchicon" src="/opac-tmpl/bootstrap/images/feed-icon-16x16.png" title="Suscribirse a esta lista" />
+ </a>
+ </h3>
+ <div id="toolbar" class="toolbar clearfix">
+ <div class="list-actions">
+ <a class="newshelf" href="/cgi-bin/koha/opac-shelves.pl?op=add_form">Nova lista</a> <span class="sep">|</span>
+ <a href="/cgi-bin/koha/opac-downloadshelf.pl?shelfnumber=681" class="download" data-toggle="modal" data-target="#modalWin">Descargar lista</a>
+ <span class="sendlist"><a href="/cgi-bin/koha/opac-sendshelf.pl?shelfid=681" class="send" onclick="open('/cgi-bin/koha/opac-sendshelf.pl?shelfid=681','win_form','scrollbars=no,resizable=no,height=300,width=450,top=50,left=100'); return false; ">Enviar lista</a></span>
+ <a class="print-small" target="_blank" href="/cgi-bin/koha/opac-shelves.pl?op=view&amp;shelfnumber=681&sortfield=dateadded&direction=desc&print=1">Imprimir lista</a>
+ </div>
+ <form action="/cgi-bin/koha/opac-shelves.pl" id="sorting-form" class="form-inline sort_by pull-right">
+ <input type="hidden" name="op" value="view" />
+ <input type="hidden" name="shelfnumber" value="681" />
+ <label for="sortfield">Ordear por: </label>
+ <select name="sortfield" id="sortfield" class="resort" onchange="$('#sorting-form').submit()">
+ <option value="">Orde predeterminado</option>
+ <option value="author">Autor</option>
+ <option value="title">Título</option>
+ <option value="itemcallnumber">Sinatura topográfica</option>
+ <option value="publicationyear">Ano de publicación</option>
+ <option value="dateadded" selected="selected">Data de engadido</option>
+ </select>
+ <select name="direction" class="resort" onchange="$('#sorting-form').submit()">
+ <option value="asc">Ascendente</option>
+ <option value="desc" selected="selected">Descendente</option>
+ </select>
+ <input class="btn btn-small" id="sort-submit" type="submit" value="Reordear lista" />
+ </form>
+ </div> <!-- / #toolbar -->
+ <div id="selections-toolbar" class="toolbar noprint">
+ <span class="checkall"></span> <span class="clearall"></span> <span class="sep">|</span>
+ <span class="links">
+ <span id="selections">Seleccionar títulos para: </span>
+ <span id="placehold"></span>
+ </span> <!-- / .links -->
+ </div> <!-- / #selections-toolbar -->
+ <form action="/cgi-bin/koha/opac-shelves.pl" method="post" id="myform" name="myform" class="checkboxed">
+ <div class="searchresults">
+ <table id="listcontents" class="table">
+ <tbody>
+ <tr>
+ <td class="select selectcol"><input type="checkbox" class="cb" name="biblionumber" value="2194452" /></td>
+ <td class="bibliocol">
+ <div class="coverimages">
+ <a class="p1" href="/cgi-bin/koha/opac-detail.pl?biblionumber=2194452">
+ <span style="block" title="" bib="2194452" class="9788467981971" id="qlees-thumbnail1"></span>
+ </a> <!-- / .p1 -->
+ </div>
+ <a class="title" href="/cgi-bin/koha/opac-detail.pl?biblionumber=2194452" title="Ver detalles para este título">
+     1629   : o la horrible historia de los náufragos del Yakarta  / guion original, Xavier Dorison ; dibujo Thimothée Montaigne ; color, Clara Tessier ; traducción Diego de los Santos ; rotulación, Martín Garcés
+ </a>
+   por <a class="author" href="/cgi-bin/koha/opac-search.pl?q=au:Dorison,%20Xavier" title="Busca traballos deste autor">Dorison, Xavier</a>
+ <span class="results_summary">
+ <span class="label">Publicación:</span>
+ Barcelona
+ : Norma
+ 2026
+ . v.
+  ; 34 cm
+ </span>
+ <!--
+ <span class="results_summary">
+ <span class="label">Holdings:</span>
+ Vigo – Biblioteca Pública Juan Compañel
+ <span class="shelvingloc">Comicteca</span>
+ (COME DOR mil(1))
+ ,
+ Vigo – Biblioteca Pública Juan Compañel
+ <span class="shelvingloc">Comicteca</span>
+ (COME DOR mil(2))
+ ,
+ A Coruña – Biblioteca Pública Miguel González Garcés
+ <span class="shelvingloc">Comicteca</span>
+ (CU DOR mil-1 [Novidades])
+ ,
+ A Coruña – Biblioteca Pública Miguel González Garcés
+ <span class="shelvingloc">Comicteca</span>
+ (CU DOR mil-2 [Novidades])
+ .
+ </span>
+ -->
+ <div class="actions-menu noprint">
+ <span class="tagstatus" id="login4tags">Para engadir etiquetas ingrese na súa conta do catálogo.</span>
+ <span class="actions"><a class="addtocart cart2194452 hidden" href="#" onclick="addRecord('2194452'); return false;">Engadir ao carriño</a> <a style="display:none;" class="cartRemove cartR2194452 hidden" href="#" onclick="delSingleRecord('2194452'); return false;">(quitar)</a></span>
+ </div> <!-- / .results_summary .actions -->
+ <!-- COinS / Openurl -->
+ <span class="Z3988" title="ctx_ver=Z39.88-2004&amp;amp;rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Abook&amp;amp;rft.genre=book&amp;amp;rft.btitle=1629:+o+la+horrible+historia+de+los+náufragos+del+Yakarta&amp;amp;rft.isbn=978-84-679-8197-1+(v.1)&amp;amp;rft.issn=&amp;amp;rft.aulast=&amp;amp;rft.aufirst=&amp;amp;rft.au=Dorison,+Xavier&amp;amp;rft.au=Montaigne,+Thimothee&amp;amp;rft.pub=:+Norma+&amp;amp;rft.date=,+2026&amp;amp;rft.pages="></span>
+ </td>
+ </tr>
+ <tr>
+ <td class="select selectcol"><input type="checkbox" class="cb" name="biblionumber" value="2194451" /></td>
+ <td class="bibliocol">
+ <div class="coverimages">
+ <a class="p1" href="/cgi-bin/koha/opac-detail.pl?biblionumber=2194451">
+ <span style="block" title="" bib="2194451" class="9788467983258" id="qlees-thumbnail2"></span>
+ </a> <!-- / .p1 -->
+ </div>
+ <a class="title" href="/cgi-bin/koha/opac-detail.pl?biblionumber=2194451" title="Ver detalles para este título">
+     Ulises y Cyrano   / guion, Xavier Dorison y Antoine Cristau ; dibujo y color, Stéphane Servain ; traducción, Eva Reyes de Uña ; rotulación, Limbostudio
+ </a>
+   por <a class="author" href="/cgi-bin/koha/opac-search.pl?q=au:Dorison,%20Xavier" title="Busca traballos deste autor">Dorison, Xavier</a>
+ <span class="results_summary">
+ <span class="label">Publicación:</span>
+ Barcelona
+ : Norma
+ 2026
+ . 172 p.
+  ; 34 cm
+ </span>
+ <!--
+ <span class="results_summary">
+ <span class="label">Holdings:</span>
+ Ribeira – Biblioteca Pública Municipal de Ribeira
+ <span class="shelvingloc">Comicteca</span>
+ (741 CRI   uli)
+ ,
+ Lugo – Biblioteca Pública de Lugo
+ <span class="shelvingloc">Comicteca</span>
+ (CE DOR uli [vida cotiá])
+ ,
+ Pontevedra – Biblioteca Pública Antonio Odriozola
+ <span class="shelvingloc">Comicteca</span>
+ (CEU DOR uli Novidades outubro)
+ ,
+ Lugo – Biblioteca Móbil de Lugo
+ <span class="shelvingloc">Biblioteca móbil</span>
+ (COM DOR uli)
+ ,
+ Vigo – Biblioteca Pública Juan Compañel
+ <span class="shelvingloc">Comicteca</span>
+ (COME DOR uli)
+ ,
+ Ourense – Biblioteca Pública de Ourense Nós
+ <span class="shelvingloc">Comicteca</span>
+ (COM(EUR) DOR uli)
+ ,
+ Ferrol – Biblioteca Municipal Central
+ <span class="shelvingloc">Comicteca</span>
+ (COMIC DOR uli [azul])
+ ,
+ A Coruña – Biblioteca Pública Miguel González Garcés
+ <span class="shelvingloc">Comicteca</span>
+ (CU DOR uli [Estantería])
+ ,
+ Santiago de Compostela – Biblioteca Pública Ánxel Casal
+ <span class="shelvingloc">Comicteca</span>
+ ([NOVIDADES XUÑO] BDE DOR uli [vida cotiá])
+ .
+ </span>
+ -->
+ <div class="actions-menu noprint">
+ <span class="actions"><a class="addtocart cart2194451 hidden" href="#" onclick="addRecord('2194451'); return false;">Engadir ao carriño</a> <a style="display:none;" class="cartRemove cartR2194451 hidden" href="#" onclick="delSingleRecord('2194451'); return false;">(quitar)</a></span>
+ </div> <!-- / .results_summary .actions -->
+ <!-- COinS / Openurl -->
+ <span class="Z3988" title="ctx_ver=Z39.88-2004&amp;amp;rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Abook&amp;amp;rft.genre=book&amp;amp;rft.btitle=Ulises+y+Cyrano&amp;amp;rft.isbn=978-84-679-8325-8&amp;amp;rft.issn=&amp;amp;rft.aulast=&amp;amp;rft.aufirst=&amp;amp;rft.au=Dorison,+Xavier&amp;amp;rft.au=Cristau,+Antoine&amp;amp;rft.pub=:+Norma+&amp;amp;rft.date=,+2026&amp;amp;rft.pages="></span>
+ </td>
+ </tr>
+ <tr>
+ <td class="select selectcol"><input type="checkbox" class="cb" name="biblionumber" value="2194269" /></td>
+ <td class="bibliocol">
+ <div class="coverimages">
+ <a class="p1" href="/cgi-bin/koha/opac-detail.pl?biblionumber=2194269">
+ <span style="block" title="" bib="2194269" class="9788410264618" id="qlees-thumbnail3"></span>
+ </a> <!-- / .p1 -->
+ </div>
+ <a class="title" href="/cgi-bin/koha/opac-detail.pl?biblionumber=2194269" title="Ver detalles para este título">
+     Allí donde vas   / Étienne Davodeau ; epílogo de Françoise Roy ; [traducción, Raul Martínez Torres]
+ </a>
+   por <a class="author" href="/cgi-bin/koha/opac-search.pl?q=au:Davodeau,%20%C3%89tienne%20" title="Busca traballos deste autor">Davodeau, Étienne </a>
+ <span class="results_summary">
+ <span class="label">Publicación:</span>
+ Barcelona
+ : La Cúpula
+ 2026
+ . 160 páxinas
+  ; 24 cm
+ </span>
+ <!--
+ <span class="results_summary">
+ <span class="label">Holdings:</span>
+ Vigo – Biblioteca Pública Municipal Xosé Neira Vilas
+ <span class="shelvingloc">Comicteca</span>
+ (BDE DAB   all)
+ ,
+ Santiago de Compostela – Biblioteca Pública Ánxel Casal
+ <span class="shelvingloc">Comicteca</span>
+ (BDE DAV all [vida cotiá])
+ ,
+ Redondela – Biblioteca Pública Municipal Valle-Inclán
+ <span class="shelvingloc">Comicteca</span>
+ (CE DAV   all)
+ ,
+ Lugo – Biblioteca Pública de Lugo
+ <span class="shelvingloc">Comicteca</span>
+ (CE DAV all [vida cotiá][novidades])
+ ,
+ A Coruña – Biblioteca Pública Miguel González Garcés
+ <span class="shelvingloc">Comicteca</span>
+ (CU DAV all)
+ .
+ </span>
+ -->
+ <div class="actions-menu noprint">
+ <span class="actions"><a class="addtocart cart2194269 hidden" href="#" onclick="addRecord('2194269'); return false;">Engadir ao carriño</a> <a style="display:none;" class="cartRemove cartR2194269 hidden" href="#" onclick="delSingleRecord('2194269'); return false;">(quitar)</a></span>
+ </div> <!-- / .results_summary .actions -->
+ <!-- COinS / Openurl -->
+ <span class="Z3988" title="ctx_ver=Z39.88-2004&amp;amp;rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Abook&amp;amp;rft.genre=book&amp;amp;rft.btitle=Allí+donde+vas&amp;amp;rft.isbn=978-84-10264-61-8&amp;amp;rft.issn=&amp;amp;rft.aulast=&amp;amp;rft.aufirst=&amp;amp;rft.au=Davodeau,+Étienne+&amp;amp;rft.au=Martínez+Torres,+Raul.&amp;amp;rft.pub=:+La+Cúpula+&amp;amp;rft.date=,+2026&amp;amp;rft.pages="></span>
+ </td>
+ </tr>
+ </tbody>
+ </table> <!-- / #listcontents -->
+ </div><!-- / .searchresults -->
+ <div class="pages">
+&nbsp;<a href="?page=1&amp;direction=desc&amp;sortfield=dateadded&amp;op=view&amp;shelfnumber=681"rel="start">&lt;&lt;</a>
+&nbsp;<a href="?page=4&amp;direction=desc&amp;sortfield=dateadded&amp;op=view&amp;shelfnumber=681" rel="prev">&lt;</a>
+&nbsp;<a href="?page=1&amp;direction=desc&amp;sortfield=dateadded&amp;op=view&amp;shelfnumber=681">1</a>
+&nbsp;<span class="inactive">...</span>
+&nbsp;<a href="?page=3&amp;direction=desc&amp;sortfield=dateadded&amp;op=view&amp;shelfnumber=681">3</a>
+&nbsp;<a href="?page=4&amp;direction=desc&amp;sortfield=dateadded&amp;op=view&amp;shelfnumber=681">4</a>
+&nbsp;<span class="currentPage">5</span>
+&nbsp;<span class="inactive">&gt;</span>
+&nbsp;<span class="inactive">&gt;&gt;</span></div>
+ <div class="alert alert-info"><a href="/cgi-bin/koha/opac-user.pl">Ingrese</a> para crear novas listas.</div>
+ </div> <!-- / #usershelves -->
+</body>
+</html>
