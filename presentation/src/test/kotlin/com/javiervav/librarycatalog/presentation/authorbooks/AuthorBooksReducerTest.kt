@@ -2,16 +2,25 @@ package com.javiervav.librarycatalog.presentation.authorbooks
 
 import com.javiervav.librarycatalog.domain.error.CatalogError
 import com.javiervav.librarycatalog.domain.model.BookId
+import com.javiervav.librarycatalog.domain.model.BookOrderModel
 import com.javiervav.librarycatalog.domain.model.SearchPageModel
 import com.javiervav.librarycatalog.domain.model.aBookSummaryModel
 import com.javiervav.librarycatalog.presentation.common.ErrorUIModel
 import com.javiervav.librarycatalog.presentation.common.NextPageUIState
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertIs
 import kotlin.test.assertNull
+import kotlin.test.assertTrue
 
 class AuthorBooksReducerTest {
+    private val newest = BookOrderUIModel.NEWEST_FIRST
+    private val oldest = BookOrderUIModel.OLDEST_FIRST
+
+    private fun AuthorBooksUIState.changeToOldest() =
+        reduce(this, AuthorBooksMutation.OrderChanged(BookOrderModel.OLDEST_FIRST))
+
     private fun page(vararg ids: String, hasMore: Boolean = false, total: Int? = null) =
         SearchPageModel(
             books = ids.map { aBookSummaryModel(id = BookId(it)) },
@@ -20,7 +29,7 @@ class AuthorBooksReducerTest {
         )
 
     private fun first(page: SearchPageModel) =
-        reduce(AuthorBooksUIState.Loading, AuthorBooksMutation.FirstPageLoaded(page))
+        reduce(AuthorBooksUIState.Loading(), AuthorBooksMutation.FirstPageLoaded(page))
 
     private fun AuthorBooksUIState.next(page: SearchPageModel) =
         reduce(this, AuthorBooksMutation.NextPageLoaded(page))
@@ -31,7 +40,7 @@ class AuthorBooksReducerTest {
 
     @Test
     fun `first page without books and without more pages is Empty`() {
-        assertEquals(AuthorBooksUIState.Empty, first(page()))
+        assertEquals(AuthorBooksUIState.Empty(newest), first(page()))
     }
 
     @Test
@@ -58,7 +67,7 @@ class AuthorBooksReducerTest {
     fun `list that ends without any book is Empty`() {
         val state = first(page(hasMore = true)).next(page())
 
-        assertEquals(AuthorBooksUIState.Empty, state)
+        assertEquals(AuthorBooksUIState.Empty(newest), state)
     }
 
     @Test
@@ -107,18 +116,61 @@ class AuthorBooksReducerTest {
 
     @Test
     fun `first page failure is Error and LoadStarted goes back to Loading`() {
-        val failed = reduce(AuthorBooksUIState.Loading, AuthorBooksMutation.FirstPageFailed(CatalogError.Source))
+        val failed = reduce(AuthorBooksUIState.Loading(), AuthorBooksMutation.FirstPageFailed(CatalogError.Source))
 
-        assertEquals(AuthorBooksUIState.Error(ErrorUIModel.ServiceUnavailable), failed)
-        assertEquals(AuthorBooksUIState.Loading, reduce(failed, AuthorBooksMutation.LoadStarted))
+        assertEquals(AuthorBooksUIState.Error(ErrorUIModel.ServiceUnavailable, newest, null), failed)
+        assertEquals(AuthorBooksUIState.Loading(), reduce(failed, AuthorBooksMutation.LoadStarted))
     }
 
     @Test
     fun `next page mutations outside Books change nothing`() {
-        val state = AuthorBooksUIState.Empty
+        val state = AuthorBooksUIState.Empty(newest)
 
         assertEquals(state, reduce(state, AuthorBooksMutation.NextPageStarted))
         assertEquals(state, state.next(page("1")))
         assertEquals(state, reduce(state, AuthorBooksMutation.NextPageFailed))
+    }
+
+    @Test
+    fun `change of order from Books keeps the shown number`() {
+        val state = first(page("1", hasMore = true, total = 15)).changeToOldest()
+
+        assertEquals(AuthorBooksUIState.Loading(oldest, ReorderUIModel(15)), state)
+    }
+
+    @Test
+    fun `change of order from Loading and Error keeps the number`() {
+        val loading = AuthorBooksUIState.Loading(newest, ReorderUIModel(12))
+        val error = AuthorBooksUIState.Error(ErrorUIModel.NoConnection, newest, ReorderUIModel(12))
+        val expected = AuthorBooksUIState.Loading(oldest, ReorderUIModel(12))
+
+        assertEquals(expected, loading.changeToOldest())
+        assertEquals(expected, error.changeToOldest())
+    }
+
+    @Test
+    fun `failure and retry keep the order and the number`() {
+        val loading = first(page("1", "2")).changeToOldest()
+        val failed = reduce(loading, AuthorBooksMutation.FirstPageFailed(CatalogError.Network))
+
+        assertEquals(AuthorBooksUIState.Error(ErrorUIModel.NoConnection, oldest, ReorderUIModel(2)), failed)
+        assertEquals(loading, reduce(failed, AuthorBooksMutation.LoadStarted))
+    }
+
+    @Test
+    fun `loaded pages keep the order`() {
+        val state = reduce(
+            first(page("1", "2")).changeToOldest(),
+            AuthorBooksMutation.FirstPageLoaded(page("2", hasMore = true)),
+        ).next(page("1"))
+
+        assertEquals(oldest, state.order)
+    }
+
+    @Test
+    fun `order control is hidden with a single book only when the list is complete`() {
+        assertFalse(first(page("1")).books().showsOrder)
+        assertTrue(first(page("1", "2")).books().showsOrder)
+        assertTrue(first(page("1", hasMore = true)).books().showsOrder)
     }
 }

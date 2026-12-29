@@ -90,6 +90,10 @@
         <item quantity="other">%d obras</item>
     </plurals>
     <string name="authorbooks_empty">No hay obras de %1$s en la biblioteca</string>
+    <string name="authorbooks_order_newest">Más recientes</string>
+    <string name="authorbooks_order_oldest">Más antiguas</string>
+    <!-- Screen reader only; %1$s is the active order in lowercase. -->
+    <string name="authorbooks_order_description">Ordenar: %1$s</string>
 
     <!-- Favorites screen. Texts fixed by docs/design/screens/favoritos.md, section 5 (Spanish). -->
     <string name="favorites_title">Favoritos</string>

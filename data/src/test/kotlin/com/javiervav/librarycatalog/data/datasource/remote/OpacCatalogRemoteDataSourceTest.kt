@@ -3,9 +3,11 @@ package com.javiervav.librarycatalog.data.datasource.remote
 import com.javiervav.librarycatalog.data.di.AppInfo
 import com.javiervav.librarycatalog.data.di.DataModule
 import com.javiervav.librarycatalog.data.network.LanguageInterceptor
+import com.javiervav.librarycatalog.domain.model.BookOrderModel
 import java.io.IOException
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertNull
 import kotlin.test.assertFailsWith
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
@@ -234,10 +236,21 @@ class OpacCatalogRemoteDataSourceTest {
     }
 
     @Test
+    fun `search requests send no sort_by`() {
+        assertNull(searchUrl("frank miller", 0).queryParameter("sort_by"))
+    }
+
+    @Test
+    fun `toSortBy maps both orders`() {
+        assertEquals("pubdate_dsc", BookOrderModel.NEWEST_FIRST.toSortBy())
+        assertEquals("pubdate_asc", BookOrderModel.OLDEST_FIRST.toSortBy())
+    }
+
+    @Test
     fun `searchByAuthor requests the authority number with the library limit`() = runTest {
         val harness = Harness(listOf(Canned(200, body = fixture("obras-an-109788.html"))))
 
-        val page = harness.source.searchByAuthor("109788", 20)
+        val page = harness.source.searchByAuthor("109788", "pubdate_dsc", 20)
 
         val url = harness.requests.single().url
         assertEquals("/cgi-bin/koha/opac-search.pl", url.encodedPath)
@@ -245,6 +258,7 @@ class OpacCatalogRemoteDataSourceTest {
         assertEquals(listOf(""), url.queryParameterValues("idx"))
         assertEquals("branch:BC", url.queryParameter("branch_group_limit"))
         assertEquals("20", url.queryParameter("offset"))
+        assertEquals(listOf("pubdate_dsc"), url.queryParameterValues("sort_by"))
         assertEquals("es-ES", url.queryParameter("language"))
         assertEquals(13, page.results.size)
     }
@@ -258,9 +272,11 @@ class OpacCatalogRemoteDataSourceTest {
             ),
         )
 
-        val page = harness.source.searchByAuthor("109788", 0)
+        val page = harness.source.searchByAuthor("109788", "pubdate_asc", 0)
 
         assertEquals(2, harness.requests.size)
+        assertEquals("pubdate_asc", harness.requests.first().url.queryParameter("sort_by"))
+        assertNull(harness.requests.last().url.queryParameter("sort_by"))
         assertEquals("9", page.results.single().biblionumber)
         assertEquals(1, page.totalCount)
     }
@@ -270,7 +286,7 @@ class OpacCatalogRemoteDataSourceTest {
         for (canned in listOf(Canned(500), Canned(302, location = "/cgi-bin/koha/errors/404.pl"))) {
             val harness = Harness(listOf(canned))
 
-            assertFailsWith<SourceException> { harness.source.searchByAuthor("109788", 0) }
+            assertFailsWith<SourceException> { harness.source.searchByAuthor("109788", "pubdate_dsc", 0) }
             assertEquals(1, harness.requests.size)
         }
     }

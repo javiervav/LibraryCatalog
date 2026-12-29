@@ -10,8 +10,11 @@ internal interface CatalogRemoteDataSource {
      */
     suspend fun search(query: String, offset: Int): SearchPageDto
 
-    /** Same request, parser, single-result handling (ADR-030) and errors as [search], with q=an:{authorityId}. */
-    suspend fun searchByAuthor(authorityId: String, offset: Int): SearchPageDto
+    /**
+     * Same request, parser, single-result handling (ADR-030) and errors as [search], with q=an:{authorityId}
+     * and sort_by={sortBy}.
+     */
+    suspend fun searchByAuthor(authorityId: String, sortBy: String, offset: Int): SearchPageDto
 
     /** Throws IOException (network) or SourceException (HTTP not 2xx, any 3xx included, unexpected HTML). */
     suspend fun getBookDetail(biblionumber: String): BookDetailDto

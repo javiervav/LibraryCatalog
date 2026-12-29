@@ -6,16 +6,36 @@ import com.javiervav.librarycatalog.presentation.common.toUIModel
 
 internal fun reduce(state: AuthorBooksUIState, mutation: AuthorBooksMutation): AuthorBooksUIState =
     when (mutation) {
-        AuthorBooksMutation.LoadStarted -> AuthorBooksUIState.Loading
+        AuthorBooksMutation.LoadStarted -> AuthorBooksUIState.Loading(
+            order = state.order,
+            reorder = (state as? AuthorBooksUIState.Error)?.reorder,
+        )
+
+        is AuthorBooksMutation.OrderChanged -> AuthorBooksUIState.Loading(
+            order = mutation.order.toUIModel(),
+            reorder = ReorderUIModel(
+                count = when (state) {
+                    is AuthorBooksUIState.Books -> state.shownCount
+                    is AuthorBooksUIState.Loading -> state.reorder?.count
+                    is AuthorBooksUIState.Error -> state.reorder?.count
+                    is AuthorBooksUIState.Empty -> null
+                },
+            ),
+        )
 
         is AuthorBooksMutation.FirstPageLoaded -> loaded(
             books = mutation.page.books.map { it.toUIModel() },
             announcedCount = mutation.page.totalCount,
             page = 0,
             hasMore = mutation.page.hasMore,
+            order = state.order,
         )
 
-        is AuthorBooksMutation.FirstPageFailed -> AuthorBooksUIState.Error(mutation.error.toUIModel())
+        is AuthorBooksMutation.FirstPageFailed -> AuthorBooksUIState.Error(
+            error = mutation.error.toUIModel(),
+            order = state.order,
+            reorder = (state as? AuthorBooksUIState.Loading)?.reorder,
+        )
 
         // The next-page mutations only apply to Books; elsewhere the state is unchanged.
         AuthorBooksMutation.NextPageStarted -> when (state) {
@@ -29,6 +49,7 @@ internal fun reduce(state: AuthorBooksUIState, mutation: AuthorBooksMutation): A
                 announcedCount = state.announcedCount,
                 page = state.lastLoadedPage + 1,
                 hasMore = mutation.page.hasMore,
+                order = state.order,
             )
             else -> state
         }
@@ -45,14 +66,16 @@ private fun loaded(
     announcedCount: Int?,
     page: Int,
     hasMore: Boolean,
+    order: BookOrderUIModel,
 ): AuthorBooksUIState =
     if (books.isEmpty() && !hasMore) {
-        AuthorBooksUIState.Empty
+        AuthorBooksUIState.Empty(order)
     } else {
         AuthorBooksUIState.Books(
             books = books.distinctBy { it.id },
             announcedCount = announcedCount,
             lastLoadedPage = page,
             hasMore = hasMore,
+            order = order,
         )
     }

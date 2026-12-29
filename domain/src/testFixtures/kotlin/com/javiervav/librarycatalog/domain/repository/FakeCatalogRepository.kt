@@ -5,6 +5,7 @@ import com.javiervav.librarycatalog.domain.error.CatalogError
 import com.javiervav.librarycatalog.domain.model.AuthorId
 import com.javiervav.librarycatalog.domain.model.BookDetailModel
 import com.javiervav.librarycatalog.domain.model.BookId
+import com.javiervav.librarycatalog.domain.model.BookOrderModel
 import com.javiervav.librarycatalog.domain.model.SearchPageModel
 import com.javiervav.librarycatalog.domain.model.aBookDetailModel
 
@@ -12,7 +13,7 @@ import com.javiervav.librarycatalog.domain.model.aBookDetailModel
 class FakeCatalogRepository : CatalogRepository {
     data class SearchCall(val query: String, val page: Int)
 
-    data class BooksByAuthorCall(val authorId: AuthorId, val page: Int)
+    data class BooksByAuthorCall(val authorId: AuthorId, val order: BookOrderModel, val page: Int)
 
     var searchResult: Outcome<SearchPageModel, CatalogError> =
         Outcome.Success(SearchPageModel(books = emptyList(), hasMore = false, totalCount = 0))
@@ -42,8 +43,8 @@ class FakeCatalogRepository : CatalogRepository {
         return bookDetailResult
     }
 
-    override suspend fun getBooksByAuthor(authorId: AuthorId, page: Int): Outcome<SearchPageModel, CatalogError> {
-        _booksByAuthorCalls += BooksByAuthorCall(authorId, page)
+    override suspend fun getBooksByAuthor(authorId: AuthorId, order: BookOrderModel, page: Int): Outcome<SearchPageModel, CatalogError> {
+        _booksByAuthorCalls += BooksByAuthorCall(authorId, order, page)
         return booksByAuthorResult
     }
 }

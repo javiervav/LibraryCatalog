@@ -1,6 +1,7 @@
 package com.javiervav.librarycatalog.presentation.authorbooks
 
 import com.javiervav.librarycatalog.domain.error.CatalogError
+import com.javiervav.librarycatalog.domain.model.BookOrderModel
 import com.javiervav.librarycatalog.domain.model.SearchPageModel
 
 sealed interface AuthorBooksMutation {
@@ -15,4 +16,6 @@ sealed interface AuthorBooksMutation {
     data class NextPageLoaded(val page: SearchPageModel) : AuthorBooksMutation
 
     data object NextPageFailed : AuthorBooksMutation
+
+    data class OrderChanged(val order: BookOrderModel) : AuthorBooksMutation
 }

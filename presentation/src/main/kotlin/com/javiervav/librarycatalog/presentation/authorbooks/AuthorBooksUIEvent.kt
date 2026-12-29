@@ -6,4 +6,6 @@ sealed interface AuthorBooksUIEvent {
     data object RetryNextPage : AuthorBooksUIEvent
 
     data object Retry : AuthorBooksUIEvent
+
+    data class ChangeOrder(val order: BookOrderUIModel) : AuthorBooksUIEvent
 }

@@ -5,6 +5,7 @@ import com.javiervav.librarycatalog.domain.error.CatalogError
 import com.javiervav.librarycatalog.domain.model.AuthorId
 import com.javiervav.librarycatalog.domain.model.BookDetailModel
 import com.javiervav.librarycatalog.domain.model.BookId
+import com.javiervav.librarycatalog.domain.model.BookOrderModel
 import com.javiervav.librarycatalog.domain.model.SearchPageModel
 
 /** Single entry point to the catalogue data. Implemented in :data. */
@@ -20,5 +21,5 @@ interface CatalogRepository {
      * total, or null: only an estimate, it can be higher than the rows the OPAC returns.
      * Never fails with CatalogError.NotFound.
      */
-    suspend fun getBooksByAuthor(authorId: AuthorId, page: Int): Outcome<SearchPageModel, CatalogError>
+    suspend fun getBooksByAuthor(authorId: AuthorId, order: BookOrderModel, page: Int): Outcome<SearchPageModel, CatalogError>
 }

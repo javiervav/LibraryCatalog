@@ -5,6 +5,7 @@ import com.javiervav.librarycatalog.data.model.BookDetailDto
 import com.javiervav.librarycatalog.data.model.SearchPageDto
 import com.javiervav.librarycatalog.data.model.toSearchResultDto
 import com.javiervav.librarycatalog.data.network.await
+import com.javiervav.librarycatalog.domain.model.BookOrderModel
 import javax.inject.Inject
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.withContext
@@ -29,11 +30,13 @@ internal class OpacCatalogRemoteDataSource @Inject constructor(
     @DefaultDispatcher private val dispatcher: CoroutineDispatcher,
 ) : CatalogRemoteDataSource {
 
-    override suspend fun searchByAuthor(authorityId: String, offset: Int): SearchPageDto =
-        search("an:$authorityId", offset)
+    override suspend fun searchByAuthor(authorityId: String, sortBy: String, offset: Int): SearchPageDto =
+        requestSearch(searchUrl("an:$authorityId", offset, sortBy))
 
-    override suspend fun search(query: String, offset: Int): SearchPageDto {
-        val request = Request.Builder().url(searchUrl(query, offset)).get().build()
+    override suspend fun search(query: String, offset: Int): SearchPageDto = requestSearch(searchUrl(query, offset))
+
+    private suspend fun requestSearch(url: HttpUrl): SearchPageDto {
+        val request = Request.Builder().url(url).get().build()
         val singleResult = client.newCall(request).await().use { response ->
             if (response.code in 300..399) {
                 return@use singleResultBiblionumber(response)
@@ -90,13 +93,21 @@ internal class OpacCatalogRemoteDataSource @Inject constructor(
     }
 }
 
-internal fun searchUrl(query: String, offset: Int): HttpUrl =
+/** NEWEST_FIRST -> "pubdate_dsc", OLDEST_FIRST -> "pubdate_asc". */
+internal fun BookOrderModel.toSortBy(): String = when (this) {
+    BookOrderModel.NEWEST_FIRST -> "pubdate_dsc"
+    BookOrderModel.OLDEST_FIRST -> "pubdate_asc"
+}
+
+/** [sortBy] null: the parameter is not sent. */
+internal fun searchUrl(query: String, offset: Int, sortBy: String? = null): HttpUrl =
     OPAC_BASE_URL.toHttpUrl().newBuilder()
         .addPathSegments(SEARCH_PATH)
         .addQueryParameter("idx", "")
         .addQueryParameter("q", query)
         .addQueryParameter("branch_group_limit", "branch:BC")
         .addQueryParameter("offset", offset.toString())
+        .apply { if (sortBy != null) addQueryParameter("sort_by", sortBy) }
         .build()
 
 internal fun detailUrl(biblionumber: String): HttpUrl =

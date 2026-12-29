@@ -15,6 +15,7 @@ import com.javiervav.librarycatalog.domain.common.Outcome
 import com.javiervav.librarycatalog.domain.error.CatalogError
 import com.javiervav.librarycatalog.domain.model.AuthorId
 import com.javiervav.librarycatalog.domain.model.BookId
+import com.javiervav.librarycatalog.domain.model.BookOrderModel
 import com.javiervav.librarycatalog.domain.model.CopyStatusModel
 import java.io.IOException
 import kotlin.coroutines.cancellation.CancellationException
@@ -37,10 +38,10 @@ class DefaultCatalogRepositoryTest {
             return behavior()
         }
 
-        val authorCalls = mutableListOf<Pair<String, Int>>()
+        val authorCalls = mutableListOf<Triple<String, String, Int>>()
 
-        override suspend fun searchByAuthor(authorityId: String, offset: Int): SearchPageDto {
-            authorCalls += authorityId to offset
+        override suspend fun searchByAuthor(authorityId: String, sortBy: String, offset: Int): SearchPageDto {
+            authorCalls += Triple(authorityId, sortBy, offset)
             return behavior()
         }
 
@@ -109,7 +110,7 @@ class DefaultCatalogRepositoryTest {
 
     private suspend fun booksByAuthor(dto: SearchPageDto, page: Int = 0) =
         DefaultCatalogRepository(FakeRemote { dto }, FakeFavoritesLocalDataSource())
-            .getBooksByAuthor(AuthorId("109788"), page)
+            .getBooksByAuthor(AuthorId("109788"), BookOrderModel.NEWEST_FIRST, page)
 
     @Test
     fun `books by author return every book and the announced total as is`() = runTest {
@@ -127,9 +128,13 @@ class DefaultCatalogRepositoryTest {
         val remote = FakeRemote { authorPage(totalCount = 1) }
         val repository = DefaultCatalogRepository(remote, FakeFavoritesLocalDataSource())
 
-        repository.getBooksByAuthor(AuthorId("109788"), 1)
+        repository.getBooksByAuthor(AuthorId("109788"), BookOrderModel.NEWEST_FIRST, 1)
+        repository.getBooksByAuthor(AuthorId("109788"), BookOrderModel.OLDEST_FIRST, 1)
 
-        assertEquals(listOf("109788" to 20), remote.authorCalls)
+        assertEquals(
+            listOf(Triple("109788", "pubdate_dsc", 20), Triple("109788", "pubdate_asc", 20)),
+            remote.authorCalls,
+        )
     }
 
     @Test
@@ -140,7 +145,7 @@ class DefaultCatalogRepositoryTest {
         )) {
             val repository = DefaultCatalogRepository(FakeRemote { throw failure }, FakeFavoritesLocalDataSource())
 
-            assertEquals(Outcome.Failure(expected), repository.getBooksByAuthor(AuthorId("1"), 0))
+            assertEquals(Outcome.Failure(expected), repository.getBooksByAuthor(AuthorId("1"), BookOrderModel.NEWEST_FIRST, 0))
         }
     }
 
