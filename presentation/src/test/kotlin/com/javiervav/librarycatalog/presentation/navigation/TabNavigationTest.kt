@@ -113,8 +113,8 @@ class TabNavigationTest {
     fun `keys with the same data and another visit are different entries`() {
         assertNotEquals(Detail("1", "a").toString(), Detail("1", "b").toString())
         assertNotEquals(
-            AuthorBooks("1", "Jeph Loeb", "2", "a").toString(),
-            AuthorBooks("1", "Jeph Loeb", "2", "b").toString(),
+            AuthorBooks("1", "Jeph Loeb", "a").toString(),
+            AuthorBooks("1", "Jeph Loeb", "b").toString(),
         )
     }
 
@@ -128,6 +128,6 @@ class TabNavigationTest {
         NewMemberCard("content://image"),
         MemberCardImage("path"),
         Detail("1", "a"),
-        AuthorBooks("1", "Jeph Loeb", "2", "a"),
+        AuthorBooks("1", "Jeph Loeb", "a"),
     )
 }

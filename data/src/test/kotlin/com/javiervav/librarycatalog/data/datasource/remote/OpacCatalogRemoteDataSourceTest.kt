@@ -237,7 +237,7 @@ class OpacCatalogRemoteDataSourceTest {
     fun `searchByAuthor requests the authority number with the library limit`() = runTest {
         val harness = Harness(listOf(Canned(200, body = fixture("obras-an-109788.html"))))
 
-        val page = harness.source.searchByAuthor("109788", 20, "7")
+        val page = harness.source.searchByAuthor("109788", 20)
 
         val url = harness.requests.single().url
         assertEquals("/cgi-bin/koha/opac-search.pl", url.encodedPath)
@@ -250,19 +250,7 @@ class OpacCatalogRemoteDataSourceTest {
     }
 
     @Test
-    fun `searchByAuthor redirected to the excluded book gives an empty page with one request`() = runTest {
-        val harness = Harness(listOf(Canned(302, location = "/cgi-bin/koha/opac-detail.pl?biblionumber=7")))
-
-        val page = harness.source.searchByAuthor("109788", 0, "7")
-
-        assertEquals(1, harness.requests.size)
-        assertTrue(page.results.isEmpty())
-        assertFalse(page.hasNextPage)
-        assertEquals(1, page.totalCount)
-    }
-
-    @Test
-    fun `searchByAuthor redirected to another book requests its detail`() = runTest {
+    fun `searchByAuthor redirected to a single book requests its detail`() = runTest {
         val harness = Harness(
             listOf(
                 Canned(302, location = "/cgi-bin/koha/opac-detail.pl?biblionumber=9"),
@@ -270,7 +258,7 @@ class OpacCatalogRemoteDataSourceTest {
             ),
         )
 
-        val page = harness.source.searchByAuthor("109788", 0, "7")
+        val page = harness.source.searchByAuthor("109788", 0)
 
         assertEquals(2, harness.requests.size)
         assertEquals("9", page.results.single().biblionumber)
@@ -282,7 +270,7 @@ class OpacCatalogRemoteDataSourceTest {
         for (canned in listOf(Canned(500), Canned(302, location = "/cgi-bin/koha/errors/404.pl"))) {
             val harness = Harness(listOf(canned))
 
-            assertFailsWith<SourceException> { harness.source.searchByAuthor("109788", 0, "7") }
+            assertFailsWith<SourceException> { harness.source.searchByAuthor("109788", 0) }
             assertEquals(1, harness.requests.size)
         }
     }

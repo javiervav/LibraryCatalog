@@ -3,7 +3,6 @@ package com.javiervav.librarycatalog.domain.usecase
 import com.javiervav.librarycatalog.domain.common.Outcome
 import com.javiervav.librarycatalog.domain.error.CatalogError
 import com.javiervav.librarycatalog.domain.model.AuthorId
-import com.javiervav.librarycatalog.domain.model.BookId
 import com.javiervav.librarycatalog.domain.model.SearchPageModel
 import com.javiervav.librarycatalog.domain.model.aBookSummaryModel
 import com.javiervav.librarycatalog.domain.repository.FakeCatalogRepository
@@ -20,11 +19,11 @@ class GetBooksByAuthorUseCaseTest {
         val page = SearchPageModel(listOf(aBookSummaryModel()), hasMore = true, totalCount = 25)
         repository.booksByAuthorResult = Outcome.Success(page)
 
-        val result = useCase(AuthorId("109788"), BookId("7"), 2)
+        val result = useCase(AuthorId("109788"), 2)
 
         assertEquals(Outcome.Success(page), result)
         assertEquals(
-            listOf(FakeCatalogRepository.BooksByAuthorCall(AuthorId("109788"), BookId("7"), 2)),
+            listOf(FakeCatalogRepository.BooksByAuthorCall(AuthorId("109788"), 2)),
             repository.booksByAuthorCalls,
         )
     }
@@ -33,7 +32,7 @@ class GetBooksByAuthorUseCaseTest {
     fun `propagates repository failures`() = runTest {
         repository.booksByAuthorResult = Outcome.Failure(CatalogError.Network)
 
-        val result = useCase(AuthorId("1"), BookId("7"), 0)
+        val result = useCase(AuthorId("1"), 0)
 
         assertEquals(Outcome.Failure(CatalogError.Network), result)
     }

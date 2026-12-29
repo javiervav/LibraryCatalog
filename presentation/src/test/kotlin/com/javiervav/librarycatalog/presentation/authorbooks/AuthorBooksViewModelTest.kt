@@ -23,7 +23,7 @@ class AuthorBooksViewModelTest {
     @get:Rule
     val mainDispatcherRule = MainDispatcherRule()
 
-    private data class Request(val authorId: AuthorId, val excluded: BookId, val page: Int)
+    private data class Request(val authorId: AuthorId, val page: Int)
 
     /** Repository whose calls stay suspended until the test completes them. */
     private class ControlledRepository : CatalogRepository {
@@ -34,12 +34,8 @@ class AuthorBooksViewModelTest {
             results.last().complete(outcome)
         }
 
-        override suspend fun getBooksByAuthor(
-            authorId: AuthorId,
-            excluded: BookId,
-            page: Int,
-        ): Outcome<SearchPageModel, CatalogError> {
-            requests += Request(authorId, excluded, page)
+        override suspend fun getBooksByAuthor(authorId: AuthorId, page: Int): Outcome<SearchPageModel, CatalogError> {
+            requests += Request(authorId, page)
             val result = CompletableDeferred<Outcome<SearchPageModel, CatalogError>>()
             results += result
             return result.await()
@@ -53,17 +49,16 @@ class AuthorBooksViewModelTest {
     }
 
     private val authorId = AuthorId("109788")
-    private val source = BookId("7")
     private val repository = ControlledRepository()
     private lateinit var viewModel: AuthorBooksViewModel
 
     // Not a property initializer: it loads on creation and needs the Main dispatcher set by the rule.
     @Before
     fun createViewModel() {
-        viewModel = AuthorBooksViewModel(authorId, source, GetBooksByAuthorUseCase(repository))
+        viewModel = AuthorBooksViewModel(authorId, GetBooksByAuthorUseCase(repository))
     }
 
-    private fun request(page: Int) = Request(authorId, source, page)
+    private fun request(page: Int) = Request(authorId, page)
 
     private fun page(vararg ids: String, hasMore: Boolean = false) =
         Outcome.Success(

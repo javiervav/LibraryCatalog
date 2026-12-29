@@ -38,7 +38,6 @@ class SearchViewModelTest {
 
         override suspend fun getBooksByAuthor(
             authorId: AuthorId,
-            excluded: BookId,
             page: Int,
         ): Outcome<SearchPageModel, CatalogError> = error("Not used by the search tests")
 

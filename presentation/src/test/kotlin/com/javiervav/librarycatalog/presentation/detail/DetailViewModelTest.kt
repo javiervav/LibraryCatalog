@@ -43,7 +43,6 @@ class DetailViewModelTest {
 
         override suspend fun getBooksByAuthor(
             authorId: AuthorId,
-            excluded: BookId,
             page: Int,
         ): Outcome<SearchPageModel, CatalogError> = error("Not used by the detail tests")
 

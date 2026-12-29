@@ -70,10 +70,10 @@ fun AppNavigation() {
         if (canOpenDetail(stack.lastOrNull())) stack.add(Detail(bookId, UUID.randomUUID().toString()))
     }
 
-    fun openAuthorBooks(authorId: String, authorName: String, sourceBookId: String) {
+    fun openAuthorBooks(authorId: String, authorName: String) {
         val stack = currentStack()
         if (canOpenAuthorBooks(stack.lastOrNull())) {
-            stack.add(AuthorBooks(authorId, authorName, sourceBookId, UUID.randomUUID().toString()))
+            stack.add(AuthorBooks(authorId, authorName, UUID.randomUUID().toString()))
         }
     }
 
@@ -162,13 +162,13 @@ fun AppNavigation() {
             DetailScreen(
                 viewModel = viewModel,
                 onBack = ::goBack,
-                onAuthorClick = { authorId, authorName -> openAuthorBooks(authorId, authorName, key.bookId) },
+                onAuthorClick = ::openAuthorBooks,
             )
         }
         entry<AuthorBooks> { key ->
             // No bar: second level of the active stack, like the detail.
             val viewModel = hiltViewModel<AuthorBooksViewModel, AuthorBooksViewModel.Factory> { factory ->
-                factory.create(AuthorId(key.authorId), BookId(key.sourceBookId))
+                factory.create(AuthorId(key.authorId))
             }
             AuthorBooksScreen(
                 authorName = key.authorName,

@@ -10,9 +10,9 @@ sealed interface AuthorBooksUIState {
 
     /** Design states 1, 3 and 4. */
     data class Books(
-        /** Unique ids. Empty only while [hasMore]: a page may contain just the source book. */
+        /** Unique ids. Empty only while [hasMore]. */
         val books: List<BookSummaryUIModel>,
-        /** Announced total without the source book, or null. */
+        /** Announced total, or null. */
         val announcedCount: Int?,
         /**
          * 0-based (ADR-014). Grows with every loaded page, also with one that adds no book, so the

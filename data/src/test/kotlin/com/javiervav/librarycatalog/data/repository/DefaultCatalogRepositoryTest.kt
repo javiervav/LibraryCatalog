@@ -37,14 +37,10 @@ class DefaultCatalogRepositoryTest {
             return behavior()
         }
 
-        val authorCalls = mutableListOf<Triple<String, Int, String>>()
+        val authorCalls = mutableListOf<Pair<String, Int>>()
 
-        override suspend fun searchByAuthor(
-            authorityId: String,
-            offset: Int,
-            excludedBiblionumber: String,
-        ): SearchPageDto {
-            authorCalls += Triple(authorityId, offset, excludedBiblionumber)
+        override suspend fun searchByAuthor(authorityId: String, offset: Int): SearchPageDto {
+            authorCalls += authorityId to offset
             return behavior()
         }
 
@@ -113,43 +109,27 @@ class DefaultCatalogRepositoryTest {
 
     private suspend fun booksByAuthor(dto: SearchPageDto, page: Int = 0) =
         DefaultCatalogRepository(FakeRemote { dto }, FakeFavoritesLocalDataSource())
-            .getBooksByAuthor(AuthorId("109788"), BookId("7"), page)
+            .getBooksByAuthor(AuthorId("109788"), page)
 
     @Test
-    fun `books by author drop the excluded book and subtract it from the total`() = runTest {
-        val outcome = booksByAuthor(authorPage("6", "7", "8", totalCount = 16))
+    fun `books by author return every book and the announced total as is`() = runTest {
+        for (announced in listOf(16, null)) {
+            val outcome = booksByAuthor(authorPage("6", "7", "8", totalCount = announced))
 
-        val value = (outcome as Outcome.Success).value
-        assertEquals(listOf("6", "8"), value.books.map { it.id.value })
-        assertEquals(15, value.totalCount)
-    }
-
-    @Test
-    fun `books by author total of one gives zero, zero stays zero and null stays null`() = runTest {
-        for ((announced, expected) in listOf(1 to 0, 0 to 0, null to null)) {
-            val outcome = booksByAuthor(authorPage(totalCount = announced))
-
-            assertEquals(expected, (outcome as Outcome.Success).value.totalCount)
+            val value = (outcome as Outcome.Success).value
+            assertEquals(listOf("6", "7", "8"), value.books.map { it.id.value })
+            assertEquals(announced, value.totalCount)
         }
     }
 
     @Test
-    fun `books by author keep every book when the excluded one is absent`() = runTest {
-        val outcome = booksByAuthor(authorPage("6", "8", totalCount = 16))
-
-        val value = (outcome as Outcome.Success).value
-        assertEquals(listOf("6", "8"), value.books.map { it.id.value })
-        assertEquals(15, value.totalCount)
-    }
-
-    @Test
-    fun `books by author forwards the author, offset and excluded book`() = runTest {
+    fun `books by author forwards the author and offset`() = runTest {
         val remote = FakeRemote { authorPage(totalCount = 1) }
         val repository = DefaultCatalogRepository(remote, FakeFavoritesLocalDataSource())
 
-        repository.getBooksByAuthor(AuthorId("109788"), BookId("7"), 1)
+        repository.getBooksByAuthor(AuthorId("109788"), 1)
 
-        assertEquals(listOf(Triple("109788", 20, "7")), remote.authorCalls)
+        assertEquals(listOf("109788" to 20), remote.authorCalls)
     }
 
     @Test
@@ -160,7 +140,7 @@ class DefaultCatalogRepositoryTest {
         )) {
             val repository = DefaultCatalogRepository(FakeRemote { throw failure }, FakeFavoritesLocalDataSource())
 
-            assertEquals(Outcome.Failure(expected), repository.getBooksByAuthor(AuthorId("1"), BookId("7"), 0))
+            assertEquals(Outcome.Failure(expected), repository.getBooksByAuthor(AuthorId("1"), 0))
         }
     }
 

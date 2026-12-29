@@ -10,11 +10,8 @@ internal interface CatalogRemoteDataSource {
      */
     suspend fun search(query: String, offset: Int): SearchPageDto
 
-    /**
-     * Same request, parser and errors as [search], with q=an:{authorityId}. If the OPAC redirects to the detail
-     * of [excludedBiblionumber] (single result), returns an empty page with totalCount = 1 and does not request it.
-     */
-    suspend fun searchByAuthor(authorityId: String, offset: Int, excludedBiblionumber: String): SearchPageDto
+    /** Same request, parser, single-result handling (ADR-030) and errors as [search], with q=an:{authorityId}. */
+    suspend fun searchByAuthor(authorityId: String, offset: Int): SearchPageDto
 
     /** Throws IOException (network) or SourceException (HTTP not 2xx, any 3xx included, unexpected HTML). */
     suspend fun getBookDetail(biblionumber: String): BookDetailDto

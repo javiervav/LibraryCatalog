@@ -41,18 +41,8 @@ internal class DefaultCatalogRepository @Inject constructor(
             detail
         }
 
-    override suspend fun getBooksByAuthor(
-        authorId: AuthorId,
-        excluded: BookId,
-        page: Int,
-    ): Outcome<SearchPageModel, CatalogError> =
-        outcomeOf {
-            val result = remote.searchByAuthor(authorId.value, page * PAGE_SIZE, excluded.value).toModel()
-            result.copy(
-                books = result.books.filterNot { it.id == excluded },
-                totalCount = result.totalCount?.let { (it - 1).coerceAtLeast(0) },
-            )
-        }
+    override suspend fun getBooksByAuthor(authorId: AuthorId, page: Int): Outcome<SearchPageModel, CatalogError> =
+        outcomeOf { remote.searchByAuthor(authorId.value, page * PAGE_SIZE).toModel() }
 }
 
 /**

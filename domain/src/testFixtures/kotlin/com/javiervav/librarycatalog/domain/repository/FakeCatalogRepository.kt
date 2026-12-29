@@ -12,7 +12,7 @@ import com.javiervav.librarycatalog.domain.model.aBookDetailModel
 class FakeCatalogRepository : CatalogRepository {
     data class SearchCall(val query: String, val page: Int)
 
-    data class BooksByAuthorCall(val authorId: AuthorId, val excluded: BookId, val page: Int)
+    data class BooksByAuthorCall(val authorId: AuthorId, val page: Int)
 
     var searchResult: Outcome<SearchPageModel, CatalogError> =
         Outcome.Success(SearchPageModel(books = emptyList(), hasMore = false, totalCount = 0))
@@ -42,12 +42,8 @@ class FakeCatalogRepository : CatalogRepository {
         return bookDetailResult
     }
 
-    override suspend fun getBooksByAuthor(
-        authorId: AuthorId,
-        excluded: BookId,
-        page: Int,
-    ): Outcome<SearchPageModel, CatalogError> {
-        _booksByAuthorCalls += BooksByAuthorCall(authorId, excluded, page)
+    override suspend fun getBooksByAuthor(authorId: AuthorId, page: Int): Outcome<SearchPageModel, CatalogError> {
+        _booksByAuthorCalls += BooksByAuthorCall(authorId, page)
         return booksByAuthorResult
     }
 }

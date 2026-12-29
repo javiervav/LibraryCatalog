@@ -29,20 +29,10 @@ internal class OpacCatalogRemoteDataSource @Inject constructor(
     @DefaultDispatcher private val dispatcher: CoroutineDispatcher,
 ) : CatalogRemoteDataSource {
 
-    override suspend fun search(query: String, offset: Int): SearchPageDto =
-        requestSearch(query, offset, excludedBiblionumber = null)
+    override suspend fun searchByAuthor(authorityId: String, offset: Int): SearchPageDto =
+        search("an:$authorityId", offset)
 
-    override suspend fun searchByAuthor(
-        authorityId: String,
-        offset: Int,
-        excludedBiblionumber: String,
-    ): SearchPageDto = requestSearch("an:$authorityId", offset, excludedBiblionumber)
-
-    private suspend fun requestSearch(
-        query: String,
-        offset: Int,
-        excludedBiblionumber: String?,
-    ): SearchPageDto {
+    override suspend fun search(query: String, offset: Int): SearchPageDto {
         val request = Request.Builder().url(searchUrl(query, offset)).get().build()
         val singleResult = client.newCall(request).await().use { response ->
             if (response.code in 300..399) {
@@ -54,9 +44,6 @@ internal class OpacCatalogRemoteDataSource @Inject constructor(
             }
             val body = response.body
             return withContext(dispatcher) { parseSearchResults(body.string()) }
-        }
-        if (singleResult == excludedBiblionumber) {
-            return SearchPageDto(results = emptyList(), hasNextPage = false, totalCount = 1)
         }
         // The biblionumber of the result is the one from Location, not the one read from the HTML.
         // searchBooks and getBooksByAuthor never return NotFound (ADR-033): a missing record here is

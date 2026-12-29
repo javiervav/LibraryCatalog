@@ -18,17 +18,9 @@ data object Search : AppNavKey
 @Serializable
 data class Detail(val bookId: String, val visitId: String = "") : AppNavKey
 
-/**
- * Books of an author. [authorName] is ready to show; [sourceBookId] is the book left out of the
- * list. [visitId] makes each opening a separate entry (ADR-067).
- */
+/** Books of an author. [authorName] is ready to show. [visitId] makes each opening a separate entry (ADR-067). */
 @Serializable
-data class AuthorBooks(
-    val authorId: String,
-    val authorName: String,
-    val sourceBookId: String,
-    val visitId: String,
-) : AppNavKey
+data class AuthorBooks(val authorId: String, val authorName: String, val visitId: String) : AppNavKey
 
 /** Root of the Favorites tab (ADR-036). */
 @Serializable
