@@ -2,15 +2,19 @@ package com.javiervav.librarycatalog.data.datasource.local
 
 import javax.inject.Inject
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 
 internal class RoomComicNewsLocalDataSource @Inject constructor(
     private val dao: ComicNewsDao,
 ) : ComicNewsLocalDataSource {
 
-    override fun observeUnseenIds(): Flow<Set<String>> = dao.observeUnseenIds().map { it.toSet() }
+    // Room emits again on every write to the table, so repeated values are dropped here.
+    override fun observeUnseenIds(): Flow<Set<String>> =
+        dao.observeUnseenIds().map { it.toSet() }.distinctUntilChanged()
 
-    override fun observeLastTotal(): Flow<Int?> = dao.observeState().map { it?.lastTotal }
+    override fun observeLastTotal(): Flow<Int?> =
+        dao.observeState().map { it?.lastTotal }.distinctUntilChanged()
 
     override suspend fun lastCheckDay(): Long? = dao.state()?.lastCheckDay
 
