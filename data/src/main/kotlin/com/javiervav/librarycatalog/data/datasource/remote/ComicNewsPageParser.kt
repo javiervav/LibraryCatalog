@@ -5,13 +5,18 @@ import com.javiervav.librarycatalog.data.model.ComicNewsRowDto
 import org.jsoup.Jsoup
 import org.jsoup.nodes.Element
 
+/** Matched by the link, not by the text, so it does not depend on the language. */
+private const val EMPTY_LIST_NOTICE = "div.alert-info a[href*=opac-main.pl]"
+
 /**
  * Parses a public list page of the OPAC (opac-shelves.pl, ADR-060).
  *
  * Pure function. Throws [ListUnavailableException] if the OPAC says the list is not available,
  * and [SourceException] if the expected structure is missing or every row lacks title or
- * biblionumber. The empty and unavailable notices come from the community template of Koha and
- * have not been seen on this server.
+ * biblionumber. Without a table, the list is empty only if the page carries the empty list notice,
+ * an informative one linking to opac-main.pl; any other informative notice (the page always asks
+ * anonymous visitors to log in) is ignored. The empty and unavailable notices come from the
+ * community template of Koha and have not been seen on this server.
  */
 internal fun parseComicNewsPage(html: String): ComicNewsPageDto {
     val document = Jsoup.parse(html)
@@ -20,11 +25,11 @@ internal fun parseComicNewsPage(html: String): ComicNewsPageDto {
     val table = shelves.selectFirst("table#listcontents")
 
     if (table == null) {
-        // Order matters: the error notice wins over any informative one.
+        // Order matters: the error notice wins over the empty list one.
         if (shelves.selectFirst("div.alert-danger") != null) {
             throw ListUnavailableException("The OPAC reports that the list is not available")
         }
-        if (shelves.selectFirst("div.alert-info") != null) {
+        if (shelves.selectFirst(EMPTY_LIST_NOTICE) != null) {
             return ComicNewsPageDto(rows = emptyList(), hasNextPage = false)
         }
         throw SourceException("List page without the expected structure")

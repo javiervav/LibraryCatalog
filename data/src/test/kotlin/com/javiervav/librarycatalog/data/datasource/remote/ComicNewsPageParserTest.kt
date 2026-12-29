@@ -6,6 +6,7 @@ import kotlin.test.assertFailsWith
 import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
+import org.jsoup.Jsoup
 
 class ComicNewsPageParserTest {
 
@@ -28,6 +29,23 @@ class ComicNewsPageParserTest {
         """<tr><td class="bibliocol">""" +
             """<a class="title" href="/cgi-bin/koha/opac-detail.pl?biblionumber=$id">$title</a>""" +
             """$extra</td></tr>"""
+
+    /** Notice that the real page always shows to anonymous visitors. */
+    private val logInNotice =
+        """<div class="alert alert-info"><a href="/cgi-bin/koha/opac-user.pl">Ingrese</a>""" +
+            """ para crear novas listas.</div>"""
+
+    /** Invented after the community template of Koha. */
+    private val emptyListNotice =
+        """<div class="alert alert-info">This list is empty. """ +
+            """<a href="/cgi-bin/koha/opac-main.pl">Home</a></div>"""
+
+    private fun assertEmptyPage(html: String) {
+        val page = parseComicNewsPage(html)
+
+        assertEquals(emptyList(), page.rows)
+        assertFalse(page.hasNextPage)
+    }
 
     @Test
     fun `real first page gives its twenty rows and a next page`() {
@@ -113,19 +131,49 @@ class ComicNewsPageParserTest {
     @Test
     fun `the error notice means the list is unavailable`() {
         val html = shelves(
-            """<div class="alert alert-danger">No such list</div>""" +
-                """<div class="alert alert-info">Log in</div>""",
+            """<div class="alert alert-danger">No such list</div>""" + logInNotice,
         )
 
         assertFailsWith<ListUnavailableException> { parseComicNewsPage(html) }
     }
 
     @Test
-    fun `an informative notice without a table is an empty list`() {
-        val page = parseComicNewsPage(shelves("""<div class="alert alert-info">Empty</div>"""))
+    fun `the empty list notice means an empty page`() {
+        assertEmptyPage(shelves(emptyListNotice))
+    }
 
-        assertEquals(emptyList(), page.rows)
-        assertFalse(page.hasNextPage)
+    @Test
+    fun `the empty list notice is found next to the log in one`() {
+        assertEmptyPage(shelves(emptyListNotice + logInNotice))
+    }
+
+    @Test
+    fun `the log in notice alone is a source error`() {
+        assertFailsWith<SourceException> { parseComicNewsPage(shelves(logInNotice)) }
+    }
+
+    @Test
+    fun `an informative notice without a link is a source error`() {
+        val html = shelves("""<div class="alert alert-info">Empty</div>""")
+
+        assertFailsWith<SourceException> { parseComicNewsPage(html) }
+    }
+
+    @Test
+    fun `a home link outside an informative notice is a source error`() {
+        val html = shelves("""<a href="/cgi-bin/koha/opac-main.pl">Home</a>""" + logInNotice)
+
+        assertFailsWith<SourceException> { parseComicNewsPage(html) }
+    }
+
+    @Test
+    fun `real pages without their table are a source error`() {
+        listOf("comic-news-page-1.html", "comic-news-last-page.html").forEach { name ->
+            val document = Jsoup.parse(fixture(name))
+            document.select("table#listcontents").remove()
+
+            assertFailsWith<SourceException>(name) { parseComicNewsPage(document.outerHtml()) }
+        }
     }
 
     @Test
