@@ -55,6 +55,9 @@ Derived from: [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-004](adr/ADR-004-g
 > **Teclado de Búsqueda sin foco inicial (sección 7.6, paso K1): Vigente (2026-12-11).**
 > Cambio de diseño aprobado por el usuario; K1 se hace directamente en `main` por petición
 > expresa suya (sección 8, entrada del 2026-12-11).
+>
+> **Borrar (X) vuelve al estado inicial (4.1 a 4.6 y 7.14, paso S1): Vigente (2026-12-29).**
+> Petición del usuario, sin ADR nuevo. S1 **LISTO para el developer** (rama `feature/search-clear`).
 
 El Kotlin de este documento es especificación, no código de producción. Los nombres de
 paquete son relativos a `com.javiervav.librarycatalog.presentation`. Los modelos de
@@ -184,7 +187,10 @@ sealed interface NextPageUIState {
   una propiedad pública más, contra ADR-004. Consecuencias:
   - El botón de buscar se activa en la UI con `text.isNotBlank()`; el ViewModel vuelve a
     comprobarlo (`contracts.md`, texto de búsqueda).
-  - "Borrar (X)" llama a `clearText()` en la UI y no toca los resultados (diseño).
+  - "Borrar (X)" llama a `clearText()` en la UI y envía `ClearSearch`, que devuelve la
+    pantalla a `Initial` (petición del usuario, 2026-12-29; paso S1, 7.14). El texto sigue
+    solo en la UI: el evento no lo lleva (ADR-024). Vaciar el campo con el teclado no envía
+    nada y conserva los resultados.
   - `rememberTextFieldState()` guarda el texto en el estado guardable, por lo que también
     sobrevive al cierre del proceso: tras un cierre en segundo plano, la búsqueda vuelve a
     `Initial` con el texto escrito (actualización de la pregunta 17(c), 2026-12-07). El
@@ -217,6 +223,8 @@ sealed interface SearchUIEvent {
     data object RetryNextPage : SearchUIEvent
     /** "Reintentar" on a full-screen error (design states 9 and 10). */
     data object Retry : SearchUIEvent
+    /** Clear button (X) of the field: back to the initial state. The UI clears the text (ADR-024). */
+    data object ClearSearch : SearchUIEvent
 }
 ```
 
@@ -233,6 +241,7 @@ sealed interface SearchMutation {
     data object NextPageStarted : SearchMutation
     data class NextPageLoaded(val page: SearchPageModel) : SearchMutation
     data object NextPageFailed : SearchMutation
+    data object SearchCleared : SearchMutation
 }
 ```
 
@@ -261,6 +270,7 @@ internal fun BookSummaryModel.toUIModel(): BookSummaryUIModel
 | `NextPageStarted` | `Results` | `nextPage = Loading` |
 | `NextPageLoaded(page)` | `Results` | `books + page.books.map { it.toUIModel() }` (sin reordenar ni quitar duplicados, ADR-014), `lastLoadedPage + 1`, `hasMore = page.hasMore`, `nextPage = Idle`; `totalCount` se mantiene |
 | `NextPageFailed` | `Results` | `nextPage = Failed` |
+| `SearchCleared` | Cualquiera | `Initial` |
 
 ```mermaid
 stateDiagram-v2
@@ -274,6 +284,10 @@ stateDiagram-v2
     Empty --> Loading: Search
     Error --> Loading: Search o Retry
     Results --> Results: página siguiente (cargando, cargada o fallida)
+    Loading --> Initial: ClearSearch
+    Results --> Initial: ClearSearch
+    Empty --> Initial: ClearSearch
+    Error --> Initial: ClearSearch
 ```
 
 ### 4.6 ViewModel (`SearchViewModel.kt`)
@@ -293,6 +307,7 @@ Decisiones de `onEvent` (ADR-004: el ViewModel decide leyendo `state.value`):
 | `LoadNextPage` | `Results` con `hasMore` y `nextPage == Idle` | Lanza la página `lastLoadedPage + 1` |
 | `RetryNextPage` | `Results` con `nextPage == Failed` | Igual que `LoadNextPage` |
 | `Retry` | `Error` | Igual que `Search(state.query)` |
+| `ClearSearch` | Siempre | Cancela el `Job` en curso (búsqueda o página) y aplica `SearchCleared`; sin peticiones |
 
 - Un único `Job` para todo el trabajo de la búsqueda (primera página o siguientes): una
   búsqueda nueva cancela también una carga de página en curso (ADR-014).
@@ -3298,6 +3313,26 @@ que queden sin uso se borran en el paso que los deja así, con su entrada en
 | 5 | T4 | Fuente al 200 % | Nada cortado; "Ver ficha" sin palabras partidas |
 | 6 | T4 | Modo "Mover": subir, bajar, mantener, "Listo" y X | Igual que antes; las filas no saltan al entrar ni al salir |
 | 7 | T6 | Lista completa | Unas 7 obras a la vista; portadas reconocibles |
+
+### 7.14 Borrar (X) vuelve al estado inicial (paso S1, rama `feature/search-clear`) — **LISTO**
+
+Petición del usuario (2026-12-29), literal: "Cuando se hace click sobre la X en el input field de la
+búsqueda, además de borrar lo escrito, quiero que se borren las obras mostradas, es decir, que se
+vuelva a mostrar la pantalla de "Busca un libro"." Sin ADR nuevo: ADR-004 (evento y mutación),
+ADR-014 (un único `Job`), ADR-024 (el texto sigue en la UI) y ADR-025 (sin `SavedStateHandle`) no
+cambian. Bloque de un solo paso y un commit.
+
+| Paso | Ámbito | Contenido | Criterios de aceptación | Tests |
+|------|--------|-----------|-------------------------|-------|
+| S1. Borrar la búsqueda | `:presentation` (`search/`) | `SearchUIEvent.ClearSearch`, `SearchMutation.SearchCleared`, su fila en `reduce` (4.5) y en `onEvent` (4.6: cancela `searchJob` y muta). En `SearchScreen`, `onClear` llama a `clearText()`, envía `ClearSearch` y mantiene el foco y el teclado; se quita el comentario que dice que los resultados se quedan | La X lleva a "Busca un libro" desde cualquier estado, sin que una respuesta en curso la sustituya después. Sin peticiones nuevas. Vaciar el campo con el teclado no cambia los resultados. La búsqueda siguiente empieza arriba. Sin cambios en `:domain`, `:data`, cadenas ni dependencias. Done según `CLAUDE.md` | **Reducer:** `SearchCleared` desde `Loading`, `Results`, `Empty`, `Error` e `Initial` da `Initial`. **ViewModel:** con resultados, `ClearSearch` da `Initial` sin llamadas nuevas; durante la primera página y durante la página siguiente, completar después la llamada pendiente deja `Initial`; tras borrar, `LoadNextPage` y `Retry` no hacen nada y una búsqueda nueva funciona |
+
+**Estado guardado:** nada nuevo. Al rotar, cambiar de pestaña o volver de una ficha después de borrar,
+sigue `Initial` (vive en el ViewModel) con el campo vacío; tras el cierre del proceso, también. La
+posición de la lista se descarta al salir la rama `Results` de la composición (4.7).
+
+**Comprobación manual** (el usuario): buscar, bajar por la lista y tocar la X: campo vacío, "Busca un
+libro" y teclado abierto; rotar y cambiar de pestaña: sigue igual; buscar otra vez: la lista empieza
+arriba. Tocar la X mientras carga: no aparecen resultados después.
 
 ## 8. Registro del debate
 
