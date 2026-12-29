@@ -1,22 +1,8 @@
 package com.javiervav.librarycatalog.presentation.search
 
+import com.javiervav.librarycatalog.presentation.common.BookSummaryUIModel
 import com.javiervav.librarycatalog.presentation.common.ErrorUIModel
 import com.javiervav.librarycatalog.presentation.common.NextPageUIState
-
-data class BookSummaryUIModel(
-    val id: String,
-    val title: String,
-    /** Null if the record has no author. */
-    val firstAuthor: String?,
-    /** Design: "{first author} y otros". */
-    val hasMoreAuthors: Boolean,
-    val year: String?,
-    val isAvailable: Boolean,
-    /** Valid ISBN-13 for the cover, or null (no cover). */
-    val coverIsbn: String?,
-    /** Rede local record for the cover, non-null only if coverIsbn is null. */
-    val localCoverId: String?,
-)
 
 sealed interface SearchUIState {
     /** Design state 1. */
