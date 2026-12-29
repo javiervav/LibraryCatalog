@@ -14,7 +14,7 @@ import okhttp3.OkHttpClient
 import okhttp3.Request
 import okhttp3.Response
 
-private const val OPAC_BASE_URL = "https://catalogo-rbgalicia.xunta.gal"
+internal const val OPAC_BASE_URL = "https://catalogo-rbgalicia.xunta.gal"
 private const val SEARCH_PATH = "cgi-bin/koha/opac-search.pl"
 private const val DETAIL_PATH = "cgi-bin/koha/opac-detail.pl"
 private const val NOT_FOUND_PATH = "/cgi-bin/koha/errors/404.pl"
