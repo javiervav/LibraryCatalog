@@ -184,8 +184,10 @@ claro (4,66); surfaceDim no se usa en las pantallas aprobadas.
   raya + texto "No disponible". No se usa rojo: no es un error, es un estado normal.
 - **Prestado hasta una fecha / otro motivo (ficha):** mismo estilo que "No disponible",
   con el motivo en texto.
-- El rojo (`error`) se reserva para fallos de la app, con **una excepción en Favoritos**
-  (2026-12-28; el usuario: "Acepto rojo para no disponible.").
+- El rojo (`error`) se reserva para fallos de la app, con **dos excepciones**: "No disponible"
+  en Favoritos (2026-12-28; el usuario: "Acepto rojo para no disponible.") y el puntito de
+  novedades de la barra inferior (2026-12-29; "prueba en rojo, más grande y separado de la
+  estrella" y "Me convence, actualiza el diseño y haz commit").
 - **Favoritos, lista compacta (Approved 2026-12-28):** iconos sin texto, distinguibles por la
   forma. Sin comprobar: flecha circular en círculo secondaryContainer. Comprobando: indicador
   de 24 dp (primary). Disponible: disco macizo con marca, verde. No disponible: aro con barra
@@ -294,8 +296,12 @@ Palabras del usuario: "Vamos con B1, en un futuro ya pensaremos otra cosa." y "M
 diseño". **Sustituye a la subsección siguiente solo en el número de elementos y su posición:**
 Búsqueda, Novedades, botón redondo de la tarjeta y Favoritos, en cuatro huecos iguales (el botón
 queda a la derecha del centro). Altura, etiquetas, pastilla, círculo y colores no cambian.
-Puntito de novedades: badge pequeño de Material 3, sin número, `primary`, en la esquina
-superior derecha del icono de "Novedades". Icono del destino pendiente de confirmar (screens/novedades-comic.md, sección 6).
+Icono del destino "Novedades": `auto_awesome`. Puntito de novedades (2026-12-29, tras probarlo):
+círculo de 10 dp, color `error`, sin número ni halo, con el centro 18 dp hacia el final y 11 dp
+hacia arriba del centro del icono; separado de él y sin recortar (sobresale 2 dp de la
+pastilla). No es el badge estándar de Material 3. Contraste de `error` sobre `surfaceContainer`
+(cálculo a mano): 5,60 claro / 9,64 oscuro, umbral 3; sin verificar con herramienta. Detalle en
+screens/novedades-comic.md, sección 6.
 
 ### Novedades de cómic: cuadrícula y etiqueta "Nuevo" (Approved 2026-12-29)
 

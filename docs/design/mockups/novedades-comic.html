@@ -50,8 +50,8 @@
   .gest { flex:none; height:24px; background:var(--card); }
   .dest { flex:1; display:flex; flex-direction:column; align-items:center; gap:2px; font-size:11px; font-weight:500; color:var(--var); }
   .pill { width:56px; height:28px; border-radius:14px; display:grid; place-items:center; font-size:16px; position:relative; }
-  /* Material 3 small badge: top-right corner of the 24dp icon centred in the 56x28 pill. */
-  .badge { position:absolute; top:3px; left:34px; width:6px; height:6px; border-radius:3px; background:var(--primary); }
+  /* Unseen dot: 10dp, error color, center at +18/-11 from the icon center (56x28 pill). Sticks out 2dp. */
+  .badge { position:absolute; top:-2px; left:41px; width:10px; height:10px; border-radius:5px; background:#BA1A1A; }
   .dest.sel { color:var(--on); } .dest.sel .pill { background:var(--tonal); color:var(--ontonal); }
   .fabs { flex:1; display:flex; justify-content:center; }
   .fab { width:48px; height:48px; border-radius:24px; background:var(--primary); color:var(--onp); display:grid; place-items:center; font-weight:700; letter-spacing:1px; font-size:14px; }
@@ -65,7 +65,7 @@
 <body>
 
 <h1>Novedades de cómic — Approved (2026-12-29)</h1>
-<p class="note">Aproximación web, no una especificación nativa de Material 3. Diseño aprobado: 3 columnas con autor (2 solo con letra muy grande) y marca M2. Las dos primeras obras son las nuevas. Portadas ficticias; la etiqueta gris abajo a la derecha representa la marca de agua de CEGAL. El icono de "Novedades" está pendiente de confirmar. Documento: screens/novedades-comic.md.</p>
+<p class="note">Aproximación web, no una especificación nativa de Material 3. Diseño aprobado: 3 columnas con autor (2 solo con letra muy grande) y marca M2. Las dos primeras obras son las nuevas. Portadas ficticias; la etiqueta gris abajo a la derecha representa la marca de agua de CEGAL. El icono de "Novedades" es auto_awesome (aquí, un destello aproximado) y el puntito, rojo de 10 dp separado del icono. Documento: screens/novedades-comic.md.</p>
 
 <h2>A. Pantalla aprobada (M2)</h2>
 <div class="row">

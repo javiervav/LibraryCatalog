@@ -665,9 +665,11 @@ enum class TopLevelTab(val root: AppNavKey) {
   `visibleStackTabs` no cambian: ya dan "volver al principio" y "atrás a Búsqueda" para este destino.
 - `AppNavigation` crea `ComicNewsBadgeViewModel` con `hiltViewModel()` **fuera** de `NavDisplay`. Es lo
   que lanza la consulta diaria, una vez por actividad. `:app` no cambia.
-- `hasUnseen` pasa a `TopLevelScaffold` y de ahí a `AppBottomBar`, que dibuja el punto (`BadgedBox` y
-  `Badge` de Material 3, color `primary`) en la esquina superior derecha del icono de Novedades, nunca
-  entre el icono y la etiqueta. Las pantallas no lo conocen.
+- `hasUnseen` pasa a `TopLevelScaffold` y de ahí a `AppBottomBar`, que dibuja el punto: un
+  círculo propio (`Box` con `CircleShape`, sin `BadgedBox` ni `Badge`) de 10 dp, color
+  `colorScheme.error`, con su centro a 18 dp hacia el final y 11 dp hacia arriba del centro del icono de
+  Novedades, separado de la estrella pequeña del icono. Nunca entre el icono y la etiqueta. Las medidas
+  son constantes de `AppBottomBar.kt`. Las pantallas no lo conocen.
 - Icono: `auto_awesome` de Material Icons, como Vector Drawable, con su entrada en
   `THIRD_PARTY_NOTICES.md`.
 - El destino se lee "Novedades, hay obras nuevas" cuando hay punto.
@@ -766,6 +768,11 @@ enum class TopLevelTab(val root: AppNavKey) {
   - la decisión P2 de ADR-036 (la barra dentro de cada raíz de pestaña) no cambia.
 
   Detalle en `ui-models.md`, 5c.11 (regla M7 y "Navegación").
+- 2026-12-29: aspecto del punto de Novedades (6c), tras la prueba del usuario en el dispositivo.
+  Palabras transmitidas literalmente por la sesión principal: "prueba en rojo, más grande y separado
+  de la estrella" y, tras verlo, "Me convence, actualiza el diseño y haz commit". Pasa de `primary`
+  (`BadgedBox` y `Badge`) a un círculo propio de 10 dp en `colorScheme.error`, desplazado del icono. Es
+  un cambio de diseño: ADR-063 no fija color ni medidas y no cambia.
 
 ## Fuentes
 

@@ -95,10 +95,18 @@ reservaba siempre las 2 líneas.
 ## 6. Barra inferior
 **Búsqueda, Novedades, Tarjeta de socio (botón redondo), Favoritos**, en cuatro huecos iguales;
 el botón redondo queda a la derecha del centro (asimetría aceptada). Misma altura (64 dp),
-etiquetas y colores. Puntito sin número en la **esquina superior derecha del icono** de
-"Novedades" (badge pequeño estándar de Material 3, `primary`), nunca entre el icono y la
-etiqueta. Atrás vuelve a Búsqueda; volver a tocar "Novedades" lleva al principio; cambiar de
-pestaña conserva el estado; la app abre en Búsqueda; la ficha no muestra la barra.
+etiquetas y colores. Atrás vuelve a Búsqueda; volver a tocar "Novedades" lleva al principio;
+cambiar de pestaña conserva el estado; la app abre en Búsqueda; la ficha no muestra la barra.
+
+**Puntito** (Approved 2026-12-29, tras probarlo en el móvil):
+- Círculo sin número ni halo, de **10 dp**, color **`error`** (`colorScheme.error`).
+- Su centro queda **18 dp hacia el final y 11 dp hacia arriba** del centro del icono de
+  "Novedades": separado del icono y de su estrella pequeña, y sobresale 2 dp por encima de la
+  pastilla. No se recorta. Nunca entre el icono y la etiqueta.
+- Palabras del usuario, transmitidas literalmente por la sesión principal: "prueba en rojo, más
+  grande y separado de la estrella" y, tras verlo, "Me convence, actualiza el diseño y haz
+  commit". Sustituye al badge pequeño estándar de Material 3 en `primary`.
+- El rojo aquí avisa de novedades, no de un fallo (excepción en visual-criteria.md, sección 5).
 
 Icono del destino: `auto_awesome` de Material Icons, **confirmado por el usuario** ("3. Sí.";
 ADR-063). El mockup dibuja un destello como aproximación.
