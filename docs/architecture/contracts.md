@@ -2390,7 +2390,7 @@ internal fun comicThemesOf(subjects: List<String>): Set<ComicThemeModel>
 
 | Pieza | Tests |
 |-------|-------|
-| Parser | `detail-9788415628071.html`: cuatro materias, con "Cómic americano" repetida y sin autores. `detail-1803751.html`: cuatro, todas "Novela…". Fragmento nuevo de 2118251 (`ui-models.md`, 7.20): seis. Sin el bloque, y con enlaces vacíos: lista vacía |
+| Parser | `detail-9788415628071.html`: cuatro materias, con "Cómic americano" repetida y sin autores. `detail-1803751.html`: cuatro, todas "Novela…". Fragmento nuevo de 2118251 (`ui-models.md`, 7.20): siete, la última ("Cómic e novela gráfica") sin número de autoridad; ADR-075 lista solo las otras seis. Sin el bloque, y con enlaces vacíos: lista vacía |
 | `comicThemesOf` | Cada uno de los 14 nombres da solo su temática; repetidas, una. Dan vacío: "Novela histórica", "Banda deseñada de terror", "Cómic de superheroes", "Cómic de fantasía", "Cómic", "Cómic manga -- Historia" y "cómic de terror" |
 | `toModel` | 1567555: `SUPERHERO`. 2118251: `HISTORICAL` y `SOCIAL_POLITICAL`. 1803751: vacío. Sin ejemplares propios, las mismas temáticas |
 | Repositorios | `getBookDetail` devuelve `themes` con una sola petición. `checkAvailability` guarda lo mismo que hoy |
