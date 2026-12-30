@@ -11,3 +11,10 @@ internal fun shortTitleOf(title: String): String {
     val slash = ResponsibilitySlash.find(title) ?: return title
     return title.substring(0, slash.range.first).trim().ifEmpty { title }
 }
+
+/** Text after the slash that [shortTitleOf] cuts at, or null if there is none. */
+internal fun responsibilityOf(title: String): String? {
+    if (shortTitleOf(title) == title) return null
+    val slash = ResponsibilitySlash.find(title) ?: return null
+    return title.substring(slash.range.last + 1).trim().ifEmpty { null }
+}

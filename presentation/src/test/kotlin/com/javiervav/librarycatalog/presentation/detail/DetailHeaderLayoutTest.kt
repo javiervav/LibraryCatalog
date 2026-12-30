@@ -12,13 +12,13 @@ class DetailHeaderLayoutTest {
     }
 
     @Test
-    fun `339 dp is stacked`() {
-        assertEquals(true, shouldStackDetailHeader(339.dp, 1.0f))
+    fun `319 dp is stacked`() {
+        assertEquals(true, shouldStackDetailHeader(319.dp, 1.0f))
     }
 
     @Test
-    fun `340 dp is side by side`() {
-        assertEquals(false, shouldStackDetailHeader(340.dp, 1.0f))
+    fun `320 dp is side by side`() {
+        assertEquals(false, shouldStackDetailHeader(320.dp, 1.0f))
     }
 
     @Test

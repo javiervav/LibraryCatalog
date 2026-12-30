@@ -4,6 +4,8 @@ import com.javiervav.librarycatalog.presentation.common.ErrorUIModel
 
 data class BookDetailUIModel(
     val title: String,
+    /** shortTitleOf(title); header and top bar. [title] stays complete (enlarged cover description). */
+    val shortTitle: String,
     /** All of them (design: no "y otros"). */
     val authors: List<String>,
     val year: String?,
@@ -15,7 +17,7 @@ data class BookDetailUIModel(
     val availableCopies: Int,
     /** Design: only with 2 or more copies. */
     val showCopiesSummary: Boolean,
-    /** Design: only if publisher or ISBN exist. */
+    /** Design: only if credits, publisher or ISBN exist. */
     val showDataSection: Boolean,
     /** Valid ISBN-13 for the cover, or null (no cover). */
     val coverIsbn: String?,
@@ -23,6 +25,8 @@ data class BookDetailUIModel(
     val localCoverId: String?,
     /** All linked authors, catalog order. Empty: the section is not shown. */
     val authorLinks: List<AuthorLinkUIModel>,
+    /** creditLinesOf(title), ready to show. Empty: no "Autoría" label. */
+    val credits: List<String>,
 )
 
 /** [name] is ready to show: "Salman Rushdie". */
