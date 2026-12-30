@@ -1,4 +1,4 @@
-package com.javiervav.librarycatalog.presentation.authorbooks
+package com.javiervav.librarycatalog.presentation.booklist
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -55,6 +55,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.javiervav.librarycatalog.presentation.R
 import com.javiervav.librarycatalog.presentation.common.BookCard
+import com.javiervav.librarycatalog.presentation.common.BookCardInfo
 import com.javiervav.librarycatalog.presentation.common.LoadMoreEffect
 import com.javiervav.librarycatalog.presentation.common.LoadingMoreIndicator
 import com.javiervav.librarycatalog.presentation.common.NextPageError
@@ -65,21 +66,28 @@ import com.javiervav.librarycatalog.presentation.search.MaxContentWidth
 import com.javiervav.librarycatalog.presentation.search.SearchSkeleton
 
 /**
- * Books of an author, with state: collects the state of its [viewModel] and forwards its events.
- * The ViewModel comes from the navigation entry (assisted injection, ADR-015). [authorName] is
- * ready to show.
+ * A list of books (ADR-072), with state: collects the state of its [viewModel] and forwards its
+ * events. The ViewModel comes from the navigation entry (assisted injection, ADR-015). [title] and
+ * [emptyText] are ready to show. [orders] are the ones of the source of the [viewModel], in menu
+ * order, and [cardInfo] says what each card shows.
  */
 @Composable
-fun AuthorBooksScreen(
-    authorName: String,
-    viewModel: AuthorBooksViewModel,
+fun BookListScreen(
+    title: String,
+    emptyText: String,
+    orders: List<BookOrderUIModel>,
+    cardInfo: BookCardInfo,
+    viewModel: BookListViewModel,
     onBookClick: (bookId: String) -> Unit,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
-    AuthorBooksScreen(
-        authorName = authorName,
+    BookListScreen(
+        title = title,
+        emptyText = emptyText,
+        orders = orders,
+        cardInfo = cardInfo,
         state = state,
         onEvent = viewModel::onEvent,
         onBookClick = onBookClick,
@@ -90,10 +98,13 @@ fun AuthorBooksScreen(
 
 /** Screen without state: renders every state of the design (mas-de-este-autor.md, section 5). */
 @Composable
-internal fun AuthorBooksScreen(
-    authorName: String,
-    state: AuthorBooksUIState,
-    onEvent: (AuthorBooksUIEvent) -> Unit,
+internal fun BookListScreen(
+    title: String,
+    emptyText: String,
+    orders: List<BookOrderUIModel>,
+    cardInfo: BookCardInfo,
+    state: BookListUIState,
+    onEvent: (BookListUIEvent) -> Unit,
     onBookClick: (bookId: String) -> Unit,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
@@ -109,39 +120,43 @@ internal fun AuthorBooksScreen(
             contentAlignment = Alignment.TopCenter,
         ) {
             Column(modifier = Modifier.widthIn(max = MaxContentWidth).fillMaxSize()) {
-                AuthorBooksTopBar(title = authorName, onBack = onBack)
+                BookListTopBar(title = title, onBack = onBack)
                 when (state) {
-                    is AuthorBooksUIState.Loading -> {
+                    is BookListUIState.Loading -> {
                         state.reorder?.let { reorder ->
                             CountAndOrderRow(
                                 count = reorder.count,
                                 order = state.order,
-                                onOrderChange = { onEvent(AuthorBooksUIEvent.ChangeOrder(it)) },
+                                orders = orders,
+                                onOrderChange = { onEvent(BookListUIEvent.ChangeOrder(it)) },
                                 modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 4.dp),
                             )
                         }
                         SearchSkeleton()
                     }
-                    is AuthorBooksUIState.Books -> AuthorBooksList(
+                    is BookListUIState.Books -> BookList(
                         state = state,
+                        orders = orders,
+                        cardInfo = cardInfo,
                         onBookClick = onBookClick,
-                        onLoadNextPage = { onEvent(AuthorBooksUIEvent.LoadNextPage) },
-                        onRetryNextPage = { onEvent(AuthorBooksUIEvent.RetryNextPage) },
-                        onOrderChange = { onEvent(AuthorBooksUIEvent.ChangeOrder(it)) },
+                        onLoadNextPage = { onEvent(BookListUIEvent.LoadNextPage) },
+                        onRetryNextPage = { onEvent(BookListUIEvent.RetryNextPage) },
+                        onOrderChange = { onEvent(BookListUIEvent.ChangeOrder(it)) },
                     )
-                    is AuthorBooksUIState.Empty -> NoMoreBooksMessage(authorName = authorName)
-                    is AuthorBooksUIState.Error -> {
+                    is BookListUIState.Empty -> NoBooksMessage(text = emptyText)
+                    is BookListUIState.Error -> {
                         if (state.reorder != null) {
                             CountAndOrderRow(
                                 count = null,
                                 order = state.order,
-                                onOrderChange = { onEvent(AuthorBooksUIEvent.ChangeOrder(it)) },
+                                orders = orders,
+                                onOrderChange = { onEvent(BookListUIEvent.ChangeOrder(it)) },
                                 modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 4.dp),
                             )
                         }
                         ErrorMessage(
                             error = state.error,
-                            onRetryClick = { onEvent(AuthorBooksUIEvent.Retry) },
+                            onRetryClick = { onEvent(BookListUIEvent.Retry) },
                         )
                     }
                 }
@@ -150,9 +165,9 @@ internal fun AuthorBooksScreen(
     }
 }
 
-/** Small top bar: back arrow (48 dp target) and the author name, on one line. */
+/** Small top bar: back arrow (48 dp target) and the title, on one line. */
 @Composable
-private fun AuthorBooksTopBar(title: String, onBack: () -> Unit, modifier: Modifier = Modifier) {
+private fun BookListTopBar(title: String, onBack: () -> Unit, modifier: Modifier = Modifier) {
     Row(
         modifier = modifier
             .fillMaxWidth()
@@ -182,8 +197,10 @@ private fun AuthorBooksTopBar(title: String, onBack: () -> Unit, modifier: Modif
 
 /** Design states 1, 3 and 4: number of books, cards and footer, all scrolling together. */
 @Composable
-private fun AuthorBooksList(
-    state: AuthorBooksUIState.Books,
+private fun BookList(
+    state: BookListUIState.Books,
+    orders: List<BookOrderUIModel>,
+    cardInfo: BookCardInfo,
     onBookClick: (String) -> Unit,
     onLoadNextPage: () -> Unit,
     onRetryNextPage: () -> Unit,
@@ -215,6 +232,7 @@ private fun AuthorBooksList(
                     CountAndOrderRow(
                         count = state.shownCount,
                         order = state.order,
+                        orders = orders,
                         onOrderChange = onOrderChange,
                     )
                 } else {
@@ -223,7 +241,7 @@ private fun AuthorBooksList(
             }
         }
         items(state.books, key = { it.id }) { book ->
-            BookCard(book = book, onClick = { onBookClick(book.id) }, showAuthor = false)
+            BookCard(book = book, onClick = { onBookClick(book.id) }, cardInfo = cardInfo)
         }
         when (state.nextPage) {
             NextPageUIState.Idle -> Unit
@@ -243,6 +261,7 @@ private fun AuthorBooksList(
 private fun CountAndOrderRow(
     count: Int?,
     order: BookOrderUIModel,
+    orders: List<BookOrderUIModel>,
     onOrderChange: (BookOrderUIModel) -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -252,7 +271,7 @@ private fun CountAndOrderRow(
         itemVerticalAlignment = Alignment.CenterVertically,
     ) {
         if (count != null) BookCount(count, Modifier.padding(horizontal = 4.dp))
-        OrderButton(order = order, onOrderChange = onOrderChange)
+        OrderButton(order = order, orders = orders, onOrderChange = onOrderChange)
     }
 }
 
@@ -271,6 +290,7 @@ private fun BookCount(count: Int, modifier: Modifier = Modifier) {
 @Composable
 private fun OrderButton(
     order: BookOrderUIModel,
+    orders: List<BookOrderUIModel>,
     onOrderChange: (BookOrderUIModel) -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -294,7 +314,7 @@ private fun OrderButton(
             )
         }
         DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
-            BookOrderUIModel.entries.forEach { option ->
+            orders.forEach { option ->
                 OrderMenuItem(
                     option = option,
                     isSelected = option == order,
@@ -342,11 +362,11 @@ private val BookOrderUIModel.labelRes: Int
 
 /** Design state 7. No button: the user goes back. */
 @Composable
-private fun NoMoreBooksMessage(authorName: String, modifier: Modifier = Modifier) {
+private fun NoBooksMessage(text: String, modifier: Modifier = Modifier) {
     CenteredMessage(
         icon = ImageVector.vectorResource(R.drawable.ic_open_book),
         iconTint = MaterialTheme.colorScheme.primary,
-        title = stringResource(R.string.authorbooks_empty, authorName),
+        title = text,
         text = null,
         modifier = modifier.semantics { liveRegion = LiveRegionMode.Polite },
     )

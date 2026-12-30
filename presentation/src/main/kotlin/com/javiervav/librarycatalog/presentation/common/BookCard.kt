@@ -31,14 +31,26 @@ import androidx.compose.ui.unit.dp
 import com.javiervav.librarycatalog.presentation.R
 import com.javiervav.librarycatalog.presentation.search.availableColor
 
-/** With [showAuthor] false, the visual and spoken lines carry only the year. */
+/** What the line under the title carries, both the visual and the spoken one. */
+enum class BookCardInfo {
+    /** Search: one line, "Author · year". */
+    AUTHOR_AND_YEAR,
+
+    /** Books of an author: the year alone. */
+    YEAR,
+}
+
 @Composable
 internal fun BookCard(
     book: BookSummaryUIModel,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
-    showAuthor: Boolean = true,
+    cardInfo: BookCardInfo = BookCardInfo.AUTHOR_AND_YEAR,
 ) {
+    val showAuthor = when (cardInfo) {
+        BookCardInfo.AUTHOR_AND_YEAR -> true
+        BookCardInfo.YEAR -> false
+    }
     val authorLine = authorYearLine(book, R.string.search_author_year, showAuthor)
     val spokenAuthorLine =
         authorYearLine(book, R.string.search_author_year_spoken, showAuthor)

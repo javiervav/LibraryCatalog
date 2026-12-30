@@ -7,6 +7,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.res.stringResource
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
@@ -19,10 +20,14 @@ import androidx.navigation3.ui.NavDisplay
 import androidx.navigation3.ui.defaultPopTransitionSpec
 import com.javiervav.librarycatalog.domain.model.AuthorId
 import com.javiervav.librarycatalog.domain.model.BookId
-import com.javiervav.librarycatalog.presentation.authorbooks.AuthorBooksScreen
-import com.javiervav.librarycatalog.presentation.authorbooks.AuthorBooksViewModel
+import com.javiervav.librarycatalog.presentation.R
+import com.javiervav.librarycatalog.presentation.booklist.BookListScreen
+import com.javiervav.librarycatalog.presentation.booklist.BookListSource
+import com.javiervav.librarycatalog.presentation.booklist.BookListViewModel
+import com.javiervav.librarycatalog.presentation.booklist.orders
 import com.javiervav.librarycatalog.presentation.comicnews.ComicNewsBadgeViewModel
 import com.javiervav.librarycatalog.presentation.comicnews.ComicNewsScreen
+import com.javiervav.librarycatalog.presentation.common.BookCardInfo
 import com.javiervav.librarycatalog.presentation.detail.DetailScreen
 import com.javiervav.librarycatalog.presentation.detail.DetailViewModel
 import com.javiervav.librarycatalog.presentation.favorites.FavoritesScreen
@@ -167,11 +172,15 @@ fun AppNavigation() {
         }
         entry<AuthorBooks> { key ->
             // No bar: second level of the active stack, like the detail.
-            val viewModel = hiltViewModel<AuthorBooksViewModel, AuthorBooksViewModel.Factory> { factory ->
-                factory.create(AuthorId(key.authorId))
+            val source = BookListSource.Author(AuthorId(key.authorId))
+            val viewModel = hiltViewModel<BookListViewModel, BookListViewModel.Factory> { factory ->
+                factory.create(source)
             }
-            AuthorBooksScreen(
-                authorName = key.authorName,
+            BookListScreen(
+                title = key.authorName,
+                emptyText = stringResource(R.string.authorbooks_empty, key.authorName),
+                orders = source.orders,
+                cardInfo = BookCardInfo.YEAR,
                 viewModel = viewModel,
                 onBookClick = ::openDetail,
                 onBack = ::goBack,
