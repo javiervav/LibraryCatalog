@@ -60,6 +60,19 @@ class CallAwaitTest {
         assertTrue(call.isCanceled())
         assertTrue(job.isCancelled)
     }
+
+    @Test
+    fun `a response that arrives after the cancellation is closed`() = runTest {
+        var callback: Callback? = null
+        val call = FakeCall(request) { enqueued, _ -> callback = enqueued }
+        val body = CloseTrackingBody()
+        val job = async(start = CoroutineStart.UNDISPATCHED) { call.await() }
+        job.cancel()
+
+        checkNotNull(callback).onResponse(call, response().newBuilder().body(body).build())
+
+        assertTrue(body.closed)
+    }
 }
 
 /** [Call] whose [enqueue] hands the callback to [onEnqueue], which decides the outcome. */
