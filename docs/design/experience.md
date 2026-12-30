@@ -24,6 +24,10 @@ de uso"); palabras del usuario: "Recomendadas las tres, apruebo el diseño".
 Obras de un autor (diseño Approved el 2026-12-29), integrado el 2026-12-30 en el principio 4,
 "Tono", "Navegación" y su propia sección.
 
+Temáticas en la ficha (diseño Approved el 2026-12-30), integrado en "Explorar" y en su propia
+sección; palabras del usuario, transmitidas por la sesión principal: "En cuanto a las temáticas,
+acepto las recomendadas: E2 y C".
+
 ## Principios
 
 1. **Llegar rápido al libro.** El campo de búsqueda es lo primero y lo más visible. Buscar
@@ -98,8 +102,21 @@ navegación:
   centro), Novedades y Favoritos**. Atrás desde Explorar vuelve a Búsqueda.
 - Para descubrir cómics sin saber qué buscar: 14 temáticas fijas; la lista de cada una es de
   segundo nivel, sin barra inferior, y solo se pide al tocar la casilla.
-- El color de los iconos es decorativo y exclusivo de esta pantalla. La variante B de color se
-  probó en el móvil y se descartó (2026-12-30): "Me gusta la opción de antes, la A".
+- El color de las temáticas es decorativo y exclusivo de ellas: las casillas de esta pantalla y
+  las pills de la ficha (sección siguiente). En las casillas, la variante B de color se probó en
+  el móvil y se descartó (2026-12-30): "Me gusta la opción de antes, la A".
+
+## Temáticas en la ficha (Approved 2026-12-30)
+
+Pantalla en [screens/ficha-tematicas.md](screens/ficha-tematicas.md).
+
+- Para saber de qué trata un cómic y seguir por ahí: la sección "Temáticas", después de los
+  ejemplares, para no mover la disponibilidad (principio 2). Con pills del color de cada temática.
+- Una obra muestra las mismas temáticas en cuyas listas aparece; sin ejemplares en la González
+  Garcés las muestra igual, aunque no esté en esas listas. Solo las 14 de Explorar; sin ninguna no
+  se muestra nada (principio 7).
+- Tocar una pill abre la lista de esa temática, de segundo nivel; atrás vuelve a la ficha. Se
+  puede encadenar ficha, lista y ficha, como con "Autores".
 
 ## Obras de un autor (Approved 2026-12-29)
 

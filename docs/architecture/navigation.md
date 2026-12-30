@@ -1,6 +1,6 @@
 # Navegación
 
-Derived from: [ADR-002](adr/ADR-002-versiones-base-toolchain.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md), [ADR-022](adr/ADR-022-modelos-de-ui-propios.md), [ADR-025](adr/ADR-025-estado-tras-cierre-del-proceso.md); sección 6 además de [ADR-033](adr/ADR-033-datos-de-favoritos-y-peticiones.md), [ADR-035](adr/ADR-035-fuente-unica-de-verdad-de-favoritos.md) y [ADR-036](adr/ADR-036-navegacion-con-pestanas.md); sección 6b de [ADR-042](adr/ADR-042-selector-de-imagen.md), [ADR-044](adr/ADR-044-tercer-destino-tarjeta-de-socio.md) y [ADR-045](adr/ADR-045-barra-inferior-propia.md); nota de la sección 7 del 2026-12-23 de [ADR-055](adr/ADR-055-portada-ampliada-en-la-ficha.md) (Accepted el 2026-12-23, sin cambios de navegación); nota de la sección 7 del 2026-12-24 de [ADR-056](adr/ADR-056-modo-mover-para-reordenar-favoritos.md) (Accepted el 2026-12-24, vigente desde O2: barra oculta y atrás durante el modo Mover); sección 6d de [ADR-066](adr/ADR-066-obras-de-un-autor.md), [ADR-067](adr/ADR-067-navegacion-a-las-obras-de-un-autor.md) y [ADR-068](adr/ADR-068-lista-de-autor-con-la-obra-de-origen.md) (Accepted el 2026-12-29); sección 6e de [ADR-072](adr/ADR-072-lista-de-obras-comun.md) y [ADR-073](adr/ADR-073-explorar-quinto-destino.md) (Accepted el 2026-12-30)
+Derived from: [ADR-002](adr/ADR-002-versiones-base-toolchain.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md), [ADR-022](adr/ADR-022-modelos-de-ui-propios.md), [ADR-025](adr/ADR-025-estado-tras-cierre-del-proceso.md); sección 6 además de [ADR-033](adr/ADR-033-datos-de-favoritos-y-peticiones.md), [ADR-035](adr/ADR-035-fuente-unica-de-verdad-de-favoritos.md) y [ADR-036](adr/ADR-036-navegacion-con-pestanas.md); sección 6b de [ADR-042](adr/ADR-042-selector-de-imagen.md), [ADR-044](adr/ADR-044-tercer-destino-tarjeta-de-socio.md) y [ADR-045](adr/ADR-045-barra-inferior-propia.md); nota de la sección 7 del 2026-12-23 de [ADR-055](adr/ADR-055-portada-ampliada-en-la-ficha.md) (Accepted el 2026-12-23, sin cambios de navegación); nota de la sección 7 del 2026-12-24 de [ADR-056](adr/ADR-056-modo-mover-para-reordenar-favoritos.md) (Accepted el 2026-12-24, vigente desde O2: barra oculta y atrás durante el modo Mover); sección 6d de [ADR-066](adr/ADR-066-obras-de-un-autor.md), [ADR-067](adr/ADR-067-navegacion-a-las-obras-de-un-autor.md) y [ADR-068](adr/ADR-068-lista-de-autor-con-la-obra-de-origen.md) (Accepted el 2026-12-29); sección 6e de [ADR-072](adr/ADR-072-lista-de-obras-comun.md) y [ADR-073](adr/ADR-073-explorar-quinto-destino.md) (Accepted el 2026-12-30); sección 6f de [ADR-075](adr/ADR-075-tematicas-en-la-ficha.md) (Accepted el 2026-12-30)
 
 > **Estado: Vigente.** Aprobado por el usuario el 2026-12-07. La **sección 6b** (tercer
 > destino "Tarjeta de socio" y barra propia, ADR-044 y ADR-045, Accepted el 2026-12-11)
@@ -790,6 +790,31 @@ internal fun cappedFontScale(systemFontScale: Float): Float   // min(system, Bot
 | Abrir otra vez una temática | Se carga de cero, por popularidad |
 | Atrás con la petición en curso | Se cancela |
 | Android cierra la app en segundo plano y se vuelve | Se restaura el camino. La lista visible se pide otra vez, con el orden inicial (ADR-025) |
+
+## 6f. De la ficha a una temática — vigente (2026-12-30)
+
+> [ADR-075](adr/ADR-075-tematicas-en-la-ficha.md) Accepted. Reutiliza 6e y las
+> reglas de ADR-067. Diseño [ficha-tematicas.md](../design/screens/ficha-tematicas.md), Approved. Paso G3 de
+> `ui-models.md`, 7.20.
+
+```mermaid
+graph LR
+    Root["Búsqueda, Novedades, Favoritos<br/>o una lista"] --> Detail["Detail(bookId)"]
+    Detail -- "onThemeClick(themeId)" --> Theme["ThemeBooks(themeId)<br/>en la misma pila, sin barra"]
+    Theme -- "onBookClick(bookId)" --> Detail2["Detail(otro bookId)"]
+    Detail2 -- "onThemeClick o onAuthorClick" --> Books["Otra lista"]
+```
+
+```kotlin
+// TabNavigation.kt, pure. Replaces canOpenAuthorBooks and canOpenThemeBooks.
+internal fun canOpenBookList(top: NavKey?): Boolean = top !is AuthorBooks && top !is ThemeBooks
+```
+
+- La entrada de `Detail` pasa `onThemeClick = ::openThemeBooks`. Ya apila en la pestaña activa, así que sirve desde
+  cualquiera. No hay claves ni entradas nuevas, y `ThemeBooks` no cambia.
+- **Doble toque:** la ficha tiene ahora dos puertas a una lista. Con las dos funciones actuales, tocar muy seguido una pill
+  y un autor apilaría dos listas. `openAuthorBooks` y `openThemeBooks` usan `canOpenBookList`.
+- Abrir, atrás, rotar y volver tras el cierre de la app: como en 6d y 6e.
 
 ## 7. Registro
 
