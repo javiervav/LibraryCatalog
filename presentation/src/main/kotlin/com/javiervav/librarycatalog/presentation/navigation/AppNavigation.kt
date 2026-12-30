@@ -194,6 +194,7 @@ fun AppNavigation() {
                 viewModel = viewModel,
                 onBack = ::goBack,
                 onAuthorClick = ::openAuthorBooks,
+                onThemeClick = ::openThemeBooks,
             )
         }
         entry<AuthorBooks> { key ->
@@ -213,7 +214,7 @@ fun AppNavigation() {
             )
         }
         entry<ThemeBooks> { key ->
-            // No bar: second level of the Explore stack.
+            // No bar: second level of the active stack, opened from Explore or from a detail.
             val theme = ComicThemeUIModel.valueOf(key.themeId)
             val source = BookListSource.Theme(theme.toModel())
             val viewModel = hiltViewModel<BookListViewModel, BookListViewModel.Factory> { factory ->

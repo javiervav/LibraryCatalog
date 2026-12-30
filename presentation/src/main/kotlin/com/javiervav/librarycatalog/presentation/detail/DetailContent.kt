@@ -58,7 +58,7 @@ import kotlin.math.roundToInt
 /** Lines of the summary before "Leer más" (design: "unas 6 líneas"). */
 private const val SUMMARY_COLLAPSED_LINES = 6
 
-/** Design states 1, 7 and 8: header, copies, data and summary in one scrolling column. */
+/** Design states 1, 7 and 8: header, copies, themes, data and summary in one scrolling column. */
 @Composable
 internal fun DetailContent(
     book: BookDetailUIModel,
@@ -66,6 +66,7 @@ internal fun DetailContent(
     onCoverEnlarge: () -> Unit,
     coverFocusRequester: FocusRequester,
     onAuthorClick: (authorId: String, authorName: String) -> Unit,
+    onThemeClick: (themeId: String) -> Unit,
     onTitleBottomChange: (Int) -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -98,6 +99,11 @@ internal fun DetailContent(
             itemsIndexed(book.copies) { index, copy ->
                 CopyCard(copy = copy, position = index + 1, total = book.copies.size)
             }
+        }
+        // Also without copies; without themes, neither title nor gap (ficha-tematicas.md).
+        if (book.themes.isNotEmpty()) {
+            item(key = "themes-title") { SectionTitle(R.string.detail_section_themes) }
+            item(key = "themes") { ThemePills(book.themes, onThemeClick) }
         }
         if (book.showDataSection) {
             item(key = "data-title") { SectionTitle(R.string.detail_section_data) }
