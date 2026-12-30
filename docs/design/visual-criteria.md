@@ -195,7 +195,7 @@ mano por encima de 4,5:1, sin verificar con herramienta.
 | Cian | #00627A | #7FD3EC | Ciencia ficción, Vida cotidiana |
 | Gris azulado | #4A5568 | #C2CADB | Terror |
 
-Prueba futura, sin aprobar: variante B (fondo suave por casilla), ver
+Variante B (fondo suave por casilla): probada en el móvil y descartada (2026-12-30), ver
 [screens/explorar.md](screens/explorar.md).
 
 ### Disponibilidad

@@ -91,8 +91,8 @@ navegación:
   centro), Novedades y Favoritos**. Atrás desde Explorar vuelve a Búsqueda.
 - Para descubrir cómics sin saber qué buscar: 14 temáticas fijas; la lista de cada una es de
   segundo nivel, sin barra inferior, y solo se pide al tocar la casilla.
-- El color de los iconos es decorativo y exclusivo de esta pantalla. La variante B de color queda
-  como prueba futura en el dispositivo, sin aprobar.
+- El color de los iconos es decorativo y exclusivo de esta pantalla. La variante B de color se
+  probó en el móvil y se descartó (2026-12-30): "Me gusta la opción de antes, la A".
 
 ## Novedades de cómic (Approved 2026-12-29)
 

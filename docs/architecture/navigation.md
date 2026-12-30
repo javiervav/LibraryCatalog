@@ -258,9 +258,9 @@ criterio del developer.
 
 ### 6.3 Pilas, entradas y barra (`navigation/AppNavigation.kt`)
 
-> **Código actual (desde M13, rama `feature/member-card`).** El bloque de abajo es la
-> versión de dos pestañas del paso F11 y queda como registro. Hoy hay **tres** destinos en
-> orden de barra (`SEARCH`, `MEMBER_CARDS`, `FAVORITES`), tres pilas, y las decisiones de
+> **Código actual.** El bloque de abajo es la
+> versión de dos pestañas del paso F11 y queda como registro. Hoy hay **cinco** destinos en
+> orden de barra (`SEARCH`, `EXPLORE`, `MEMBER_CARDS`, `COMIC_NEWS`, `FAVORITES`; 6e, ADR-073), cinco pilas, y las decisiones de
 > la barra y del atrás salen de funciones puras de `navigation/TabNavigation.kt`
 > (`tabClickAction`, `backAction`, `isTabSelected`, `visibleStackTabs`); la barra es
 > `AppBottomBar` (ADR-045), no `NavigationBar`. Especificación vigente en 6b.3. Las reglas
@@ -365,12 +365,14 @@ internal fun TopLevelScaffold(
   `NavigationBar` de Material 3 (hasta M9 usaba `NavigationBar` con dos
   `NavigationBarItem`). `AppBottomBar` (`internal`): `Surface` `surfaceContainer` con una
   `Row` (`windowInsetsPadding(NavigationBarDefaults.windowInsets)`,
-  `heightIn(min = BottomBarHeight)`, `selectableGroup()`) y **tres huecos iguales**
-  (`weight(1f)`) en el orden de `TopLevelTab.entries`: Búsqueda (`ic_search`), botón
+  `heightIn(min = BottomBarHeight)`, `selectableGroup()`) y **cinco huecos iguales**
+  (`weight(1f)`; ADR-073) en el orden de `TopLevelTab.entries`: Búsqueda (`ic_search`),
+  Explorar (`ic_explore`), botón
   central Tarjeta de socio (círculo `primary` de 48 dp con `ic_barcode` en `onPrimary`, sin
-  etiqueta; anillo interior `onPrimary` si está seleccionado) y Favoritos (`ic_favorite`
+  etiqueta; anillo interior `onPrimary` si está seleccionado), Novedades
+  (`ic_auto_awesome`) y Favoritos (`ic_favorite`
   si está seleccionada, `ic_favorite_border` si no). Cada hueco es `selectable` con
-  `Role.Tab`; Búsqueda y Favoritos llevan pastilla `secondaryContainer` /
+  `Role.Tab`; todos menos el botón central llevan pastilla `secondaryContainer` /
   `onSecondaryContainer` y etiqueta siempre visible. La marca de seleccionado sale de
   `isTabSelected(tab, selectedTab)`: solo la pestaña activa. Medidas en
   `navigation/BottomBarDefaults.kt` (64 dp, 11 sp, 56 × 28 dp, 48 dp; opción 3 de ADR-045,

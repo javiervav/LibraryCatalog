@@ -5,8 +5,9 @@ transmitidas por la sesión principal: "Estoy entre A y B. De momento, que se im
 ya probaré B, quiero ver cómo quedan en el dispositivo." La sesión principal lo tomó como
 aprobación del diseño.
 
-**Prueba futura:** la variante de color B (fondo suave por casilla) se probará en el dispositivo
-después. No está aprobada ni descartada, y no se implementa ahora.
+**Variante de color B (fondo suave por casilla): probada en el móvil y descartada** (2026-12-30).
+Palabras del usuario, transmitidas por la sesión principal: "Me gusta la opción de antes, la A".
+La A queda como está.
 
 Mockup: [explorar.html](../mockups/explorar.html) (aproximación web; portadas y obras de ejemplo).
 
@@ -99,12 +100,12 @@ comprobado.
 
 El usuario preguntó: "qué opinas de meter algo de color en la pantalla? No te parece un poco
 sosa?" y, tras compararlas en el mockup (sección "Color"), eligió implementar la A y probar la B
-más adelante. El color se limita a Explorar.
+más adelante; probada la B en el móvil, se quedó con la A. El color se limita a Explorar.
 
 | Opción | Qué es | A favor | En contra |
 |---|---|---|---|
 | A (aprobada) | Fondo `surfaceContainer`; solo el icono en color, como Google Play | Alegra sin competir con el resto de la app; el texto no cambia | La menos vistosa |
-| B (prueba futura) | Fondo suave de color por casilla e icono del mismo tono | Más viva; el texto sigue en `onSurface` | 14 fondos pesan más y se separa más del resto |
+| B (probada y descartada) | Fondo suave de color por casilla e icono del mismo tono | Más viva; el texto sigue en `onSurface` | 14 fondos pesan más y se separa más del resto |
 | C | Fondo de color intenso, texto e icono blancos | La más llamativa | Rompe el tono sobrio; en oscuro deslumbra más y el borde de la casilla contrasta poco con el fondo |
 
 - Sin verde ni rojo, que indican disponibilidad. Ocho tonos (azul, índigo, violeta, magenta,
