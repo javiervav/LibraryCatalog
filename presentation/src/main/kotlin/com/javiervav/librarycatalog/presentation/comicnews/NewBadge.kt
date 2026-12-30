@@ -15,8 +15,9 @@ import androidx.compose.ui.unit.sp
 import com.javiervav.librarycatalog.presentation.R
 
 /**
- * The "Nuevo" label (design novedades-comic.md, section 4). The cell draws it over the cover, the
- * only thing ever drawn over one (ADR-064). No fixed height, so it grows with the font.
+ * The "Nuevo" label (design novedades-comic.md, section 4). The cell hands it to the cover box,
+ * which draws it over the painted image (ADR-065): the only thing ever drawn over a cover
+ * (ADR-064). No fixed height, so it grows with the font.
  */
 @Composable
 internal fun NewBadge(modifier: Modifier = Modifier) {

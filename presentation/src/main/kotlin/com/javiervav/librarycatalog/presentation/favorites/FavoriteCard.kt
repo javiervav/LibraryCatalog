@@ -89,8 +89,7 @@ private fun AvailabilityCheckUIModel.isResult(): Boolean = when (this) {
  * cover, short title, call number and room of the first block and availability slot. No fixed
  * height: call number and room are never cut. Tapping the row (outside the button, also on the
  * slot texts "Ver ficha" and "Ya no está") opens the detail. It has no remove action (ADR-058).
- * Accessibility order: body, availability slot. The 72 x 96 dp cover is the accepted intermediate
- * state until T6.
+ * Accessibility order: body, availability slot.
  *
  * Move mode (ui-models.md, 5c.11): [onLongClick] (null when the mode cannot start) goes on the
  * body layer next to the click and enters the mode. With [moveMode] on, the availability slot is
