@@ -27,6 +27,7 @@ internal fun BookDetailDto.toModel(): BookDetailModel {
         coverIsbn = coverIsbn,
         localCoverId = localCoverIdFor(coverIsbn, hasLocalCoverSlot, biblionumber),
         linkedAuthors = linkedAuthors.map { it.toModel() },
+        themes = comicThemesOf(subjects),
     )
 }
 

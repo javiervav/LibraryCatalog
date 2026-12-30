@@ -3,6 +3,7 @@ package com.javiervav.librarycatalog.data.datasource.remote
 import com.javiervav.librarycatalog.data.di.AppInfo
 import com.javiervav.librarycatalog.data.di.DataModule
 import com.javiervav.librarycatalog.data.fixture
+import com.javiervav.librarycatalog.data.model.genreName
 import com.javiervav.librarycatalog.data.network.LanguageInterceptor
 import com.javiervav.librarycatalog.domain.model.BookOrderModel
 import com.javiervav.librarycatalog.domain.model.ComicThemeModel

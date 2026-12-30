@@ -246,7 +246,11 @@ class DefaultCatalogRepositoryTest {
     private fun availableItem(library: String, callNumber: String) =
         ItemDto(library, "Sala", callNumber, "InStock", "available", "Dispoñible", null)
 
-    private fun detailDto(isbns: List<String> = listOf("1"), slot: Boolean = false) = BookDetailDto(
+    private fun detailDto(
+        isbns: List<String> = listOf("1"),
+        slot: Boolean = false,
+        subjects: List<String> = emptyList(),
+    ) = BookDetailDto(
         biblionumber = "9",
         title = "Title",
         authors = listOf("Author"),
@@ -260,6 +264,7 @@ class DefaultCatalogRepositoryTest {
         ),
         hasLocalCoverSlot = slot,
         linkedAuthors = emptyList(),
+        subjects = subjects,
     )
 
     @Test
@@ -274,6 +279,21 @@ class DefaultCatalogRepositoryTest {
         assertEquals("2020", value.year)
         assertEquals(1, value.copies.size)
         assertEquals(CopyStatusModel.Available, value.copies.single().status)
+    }
+
+    @Test
+    fun `detail gives the themes of its subjects with a single request`() = runTest {
+        val remote = FakeRemote(
+            detailBehavior = {
+                detailDto(subjects = listOf("Cómic de terror", "Novela histórica"))
+            },
+        )
+
+        val outcome = repository(remote).getBookDetail(BookId("9"))
+
+        assertEquals(setOf(ComicThemeModel.HORROR), (outcome as Outcome.Success).value.themes)
+        assertEquals(listOf("9"), remote.detailCalls)
+        assertEquals(emptyList(), remote.genreCalls)
     }
 
     @Test

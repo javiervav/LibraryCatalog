@@ -16,4 +16,9 @@ data class BookDetailModel(
     val localCoverId: String?,
     /** Authors with an authority number, in catalog order, unique ids. May be empty. */
     val linkedAuthors: List<AuthorModel>,
+    /**
+     * Comic themes of the book. Empty for novels and for comics without any of them. The order has
+     * no meaning.
+     */
+    val themes: Set<ComicThemeModel>,
 )

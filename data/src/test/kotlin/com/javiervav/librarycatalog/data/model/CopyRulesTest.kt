@@ -24,6 +24,7 @@ class CopyRulesTest {
         items = items.toList(),
         hasLocalCoverSlot = false,
         linkedAuthors = emptyList(),
+        subjects = emptyList(),
     )
 
     @Test

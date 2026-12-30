@@ -5,8 +5,8 @@ import com.javiervav.librarycatalog.data.datasource.local.toShelfMarkEntities
 import com.javiervav.librarycatalog.data.datasource.remote.CatalogRemoteDataSource
 import com.javiervav.librarycatalog.data.datasource.remote.NotFoundException
 import com.javiervav.librarycatalog.data.datasource.remote.SourceException
-import com.javiervav.librarycatalog.data.datasource.remote.genreName
 import com.javiervav.librarycatalog.data.datasource.remote.toSortBy
+import com.javiervav.librarycatalog.data.model.genreName
 import com.javiervav.librarycatalog.data.model.toModel
 import com.javiervav.librarycatalog.domain.common.Outcome
 import com.javiervav.librarycatalog.domain.error.CatalogError
