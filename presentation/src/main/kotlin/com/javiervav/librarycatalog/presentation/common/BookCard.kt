@@ -31,13 +31,19 @@ import androidx.compose.ui.unit.dp
 import com.javiervav.librarycatalog.presentation.R
 import com.javiervav.librarycatalog.presentation.search.availableColor
 
-/** What the line under the title carries, both the visual and the spoken one. */
+/** What goes under the title, both on screen and spoken. */
 enum class BookCardInfo {
     /** Search: one line, "Author · year". */
     AUTHOR_AND_YEAR,
 
     /** Books of an author: the year alone. */
     YEAR,
+
+    /**
+     * Comic theme: the author on one line, with ellipsis, and the year below. A missing part
+     * leaves no line. Spoken as in the search.
+     */
+    AUTHOR_ABOVE_YEAR,
 }
 
 @Composable
@@ -48,12 +54,11 @@ internal fun BookCard(
     cardInfo: BookCardInfo = BookCardInfo.AUTHOR_AND_YEAR,
 ) {
     val showAuthor = when (cardInfo) {
-        BookCardInfo.AUTHOR_AND_YEAR -> true
+        BookCardInfo.AUTHOR_AND_YEAR, BookCardInfo.AUTHOR_ABOVE_YEAR -> true
         BookCardInfo.YEAR -> false
     }
-    val authorLine = authorYearLine(book, R.string.search_author_year, showAuthor)
-    val spokenAuthorLine =
-        authorYearLine(book, R.string.search_author_year_spoken, showAuthor)
+    val author = authorText(book).takeIf { showAuthor }
+    val spokenAuthorLine = authorYearLine(author, book.year, R.string.search_author_year_spoken)
     val availability = stringResource(
         if (book.isAvailable) R.string.search_available else R.string.search_unavailable,
     )
@@ -89,13 +94,14 @@ internal fun BookCard(
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
-                if (authorLine != null) {
-                    Text(
-                        text = authorLine,
-                        modifier = Modifier.padding(top = 4.dp),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
+                when (cardInfo) {
+                    BookCardInfo.AUTHOR_AND_YEAR, BookCardInfo.YEAR ->
+                        authorYearLine(author, book.year, R.string.search_author_year)
+                            ?.let { MetaLine(it) }
+                    BookCardInfo.AUTHOR_ABOVE_YEAR -> {
+                        author?.let { MetaLine(it, maxLines = 1) }
+                        book.year?.let { MetaLine(it) }
+                    }
                 }
                 Availability(isAvailable = book.isAvailable, text = availability, modifier = Modifier.padding(top = 8.dp))
             }
@@ -103,24 +109,35 @@ internal fun BookCard(
     }
 }
 
+/** "Author" or "Author y otros", or null without an author. */
+@Composable
+private fun authorText(book: BookSummaryUIModel): String? = book.firstAuthor?.let {
+    if (book.hasMoreAuthors) stringResource(R.string.search_author_and_others, it) else it
+}
+
 /**
- * "Author · year" or "Author y otros · year" when [joinRes] is the visual line; the spoken line uses
- * "Author, year". A missing part leaves no separator or gap.
+ * "Author · year" when [joinRes] is the visual line; the spoken line uses "Author, year". A
+ * missing part leaves no separator or gap.
  */
 @Composable
-private fun authorYearLine(
-    book: BookSummaryUIModel,
-    @StringRes joinRes: Int,
-    showAuthor: Boolean,
-): String? {
-    val author = book.firstAuthor?.takeIf { showAuthor }?.let {
-        if (book.hasMoreAuthors) stringResource(R.string.search_author_and_others, it) else it
-    }
-    return when {
-        author != null && book.year != null -> stringResource(joinRes, author, book.year)
+private fun authorYearLine(author: String?, year: String?, @StringRes joinRes: Int): String? =
+    when {
+        author != null && year != null -> stringResource(joinRes, author, year)
         author != null -> author
-        else -> book.year
+        else -> year
     }
+
+/** One line of data under the title; longer than [maxLines], it ends in an ellipsis. */
+@Composable
+private fun MetaLine(text: String, modifier: Modifier = Modifier, maxLines: Int = Int.MAX_VALUE) {
+    Text(
+        text = text,
+        modifier = modifier.padding(top = 4.dp),
+        style = MaterialTheme.typography.bodyMedium,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        maxLines = maxLines,
+        overflow = TextOverflow.Ellipsis,
+    )
 }
 
 /** Icon + text + colour; never colour alone (design, "Disponibilidad"). */

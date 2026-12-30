@@ -6,6 +6,7 @@ import com.javiervav.librarycatalog.domain.error.CatalogError
 import com.javiervav.librarycatalog.domain.model.BookOrderModel
 import com.javiervav.librarycatalog.domain.model.SearchPageModel
 import com.javiervav.librarycatalog.domain.usecase.GetBooksByAuthorUseCase
+import com.javiervav.librarycatalog.domain.usecase.GetComicsByThemeUseCase
 import com.javiervav.librarycatalog.presentation.common.NextPageUIState
 import com.javiervav.librarycatalog.presentation.mvi.MviViewModel
 import dagger.assisted.Assisted
@@ -19,6 +20,7 @@ import kotlinx.coroutines.launch
 class BookListViewModel @AssistedInject constructor(
     @Assisted private val source: BookListSource,
     private val getBooksByAuthor: GetBooksByAuthorUseCase,
+    private val getComicsByTheme: GetComicsByThemeUseCase,
 ) : MviViewModel<BookListUIState, BookListUIEvent, BookListMutation>(
     BookListUIState.Loading(order = source.orders.first()),
     ::reduce,
@@ -96,6 +98,7 @@ class BookListViewModel @AssistedInject constructor(
         page: Int,
     ): Outcome<SearchPageModel, CatalogError> = when (source) {
         is BookListSource.Author -> getBooksByAuthor(source.id, order, page)
+        is BookListSource.Theme -> getComicsByTheme(source.theme, order, page)
     }
 
     @AssistedFactory

@@ -98,6 +98,10 @@
     <!-- Screen reader only; %1$s is the active order in lowercase. -->
     <string name="authorbooks_order_description">Ordenar: %1$s</string>
 
+    <!-- List of a comic theme. Text fixed by docs/design/screens/explorar.md, section 8. -->
+    <!-- UnusedResources ignored: nothing opens a theme until step E5 of Explore, which removes this. -->
+    <string name="themebooks_empty" tools:ignore="UnusedResources">No hay cómics de esta temática en la biblioteca</string>
+
     <!-- Favorites screen. Texts fixed by docs/design/screens/favoritos.md, section 5 (Spanish). -->
     <string name="favorites_title">Favoritos</string>
     <plurals name="favorites_count">

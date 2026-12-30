@@ -11,6 +11,7 @@ import com.javiervav.librarycatalog.domain.model.SearchPageModel
 import com.javiervav.librarycatalog.domain.model.aBookSummaryModel
 import com.javiervav.librarycatalog.domain.repository.CatalogRepository
 import com.javiervav.librarycatalog.domain.usecase.GetBooksByAuthorUseCase
+import com.javiervav.librarycatalog.domain.usecase.GetComicsByThemeUseCase
 import com.javiervav.librarycatalog.presentation.MainDispatcherRule
 import com.javiervav.librarycatalog.presentation.common.ErrorUIModel
 import com.javiervav.librarycatalog.presentation.common.NextPageUIState
@@ -25,7 +26,8 @@ class BookListViewModelTest {
     @get:Rule
     val mainDispatcherRule = MainDispatcherRule()
 
-    private data class Request(val authorId: AuthorId, val order: BookOrderModel, val page: Int)
+    /** [source] tells which of the two operations of the repository was called. */
+    private data class Request(val source: BookListSource, val order: BookOrderModel, val page: Int)
 
     /** Repository whose calls stay suspended until the test completes them. */
     private class ControlledRepository : CatalogRepository {
@@ -36,16 +38,21 @@ class BookListViewModelTest {
             results[request].complete(outcome)
         }
 
-        override suspend fun getBooksByAuthor(
-            authorId: AuthorId,
-            order: BookOrderModel,
-            page: Int,
+        private suspend fun suspendRequest(
+            request: Request,
         ): Outcome<SearchPageModel, CatalogError> {
-            requests += Request(authorId, order, page)
+            requests += request
             val result = CompletableDeferred<Outcome<SearchPageModel, CatalogError>>()
             results += result
             return result.await()
         }
+
+        override suspend fun getBooksByAuthor(
+            authorId: AuthorId,
+            order: BookOrderModel,
+            page: Int,
+        ): Outcome<SearchPageModel, CatalogError> =
+            suspendRequest(Request(BookListSource.Author(authorId), order, page))
 
         override suspend fun searchBooks(query: String, page: Int): Outcome<SearchPageModel, CatalogError> =
             error("Not used by the book list tests")
@@ -54,27 +61,41 @@ class BookListViewModelTest {
             theme: ComicThemeModel,
             order: BookOrderModel,
             page: Int,
-        ): Outcome<SearchPageModel, CatalogError> = error("Not used by the book list tests")
+        ): Outcome<SearchPageModel, CatalogError> =
+            suspendRequest(Request(BookListSource.Theme(theme), order, page))
 
         override suspend fun getBookDetail(id: BookId): Outcome<BookDetailModel, CatalogError> =
             error("Not used by the book list tests")
     }
 
     private val authorId = AuthorId("109788")
-    private val repository = ControlledRepository()
+    private lateinit var repository: ControlledRepository
     private lateinit var viewModel: BookListViewModel
 
-    // Not a property initializer: it loads on creation and needs the Main dispatcher set by the rule.
-    @Before
-    fun createViewModel() {
-        viewModel =
-            BookListViewModel(BookListSource.Author(authorId), GetBooksByAuthorUseCase(repository))
+    /** A new list of [source] over an empty repository. */
+    private fun open(source: BookListSource) {
+        repository = ControlledRepository()
+        viewModel = BookListViewModel(
+            source,
+            GetBooksByAuthorUseCase(repository),
+            GetComicsByThemeUseCase(repository),
+        )
     }
 
+    // Not a property initializer: it loads on creation and needs the Main dispatcher set by the rule.
+    // The tests of a theme open their own list.
+    @Before
+    fun openAuthor() = open(BookListSource.Author(authorId))
+
     private fun request(page: Int, order: BookOrderModel = BookOrderModel.NEWEST_FIRST) =
-        Request(authorId, order, page)
+        Request(BookListSource.Author(authorId), order, page)
 
     private fun oldest(page: Int) = request(page, BookOrderModel.OLDEST_FIRST)
+
+    private val theme = BookListSource.Theme(ComicThemeModel.HORROR)
+
+    private fun themeRequest(page: Int, order: BookOrderModel = BookOrderModel.MOST_POPULAR) =
+        Request(theme, order, page)
 
     private fun change(order: BookOrderUIModel) = viewModel.onEvent(BookListUIEvent.ChangeOrder(order))
 
@@ -250,5 +271,67 @@ class BookListViewModelTest {
         change(BookOrderUIModel.NEWEST_FIRST)
 
         assertEquals(listOf(request(0), oldest(0), oldest(0), request(0)), repository.requests)
+    }
+
+    @Test
+    fun `a theme starts loading and requests page 0 by popularity`() {
+        open(theme)
+
+        assertEquals(BookListUIState.Loading(BookOrderUIModel.MOST_POPULAR), viewModel.state.value)
+        assertEquals(listOf(themeRequest(0)), repository.requests)
+    }
+
+    @Test
+    fun `the following pages of a theme are requested by popularity`() {
+        open(theme)
+        repository.complete(page("1", hasMore = true))
+
+        viewModel.onEvent(BookListUIEvent.LoadNextPage)
+        repository.complete(page("2"))
+
+        assertEquals(listOf(themeRequest(0), themeRequest(1)), repository.requests)
+        assertEquals(listOf("1", "2"), books().books.map { it.id })
+    }
+
+    @Test
+    fun `a theme requests page 0 in another order and its following pages keep it`() {
+        open(theme)
+        repository.complete(page("1", "2"))
+
+        change(BookOrderUIModel.NEWEST_FIRST)
+        repository.complete(page("2", hasMore = true))
+        viewModel.onEvent(BookListUIEvent.LoadNextPage)
+        repository.complete(page("1"))
+        change(BookOrderUIModel.OLDEST_FIRST)
+        repository.complete(page("1", "2"))
+        change(BookOrderUIModel.MOST_POPULAR)
+
+        assertEquals(
+            listOf(
+                themeRequest(0),
+                themeRequest(0, BookOrderModel.NEWEST_FIRST),
+                themeRequest(1, BookOrderModel.NEWEST_FIRST),
+                themeRequest(0, BookOrderModel.OLDEST_FIRST),
+                themeRequest(0),
+            ),
+            repository.requests,
+        )
+    }
+
+    @Test
+    fun `retries of a theme ask for the theme again`() {
+        open(theme)
+        repository.complete(Outcome.Failure(CatalogError.Network))
+        viewModel.onEvent(BookListUIEvent.Retry)
+        repository.complete(page("1", hasMore = true))
+        viewModel.onEvent(BookListUIEvent.LoadNextPage)
+        repository.complete(Outcome.Failure(CatalogError.Source))
+
+        viewModel.onEvent(BookListUIEvent.RetryNextPage)
+
+        assertEquals(
+            listOf(themeRequest(0), themeRequest(0), themeRequest(1), themeRequest(1)),
+            repository.requests,
+        )
     }
 }
