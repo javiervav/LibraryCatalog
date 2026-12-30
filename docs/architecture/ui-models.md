@@ -1898,7 +1898,7 @@ internal object CoverDefaults {
     val ListPlaceholderIcon: Dp = 32.dp  // 45 % of 72 dp
     val DetailPlaceholderIcon: Dp = 40.dp // 45 % of 90 dp
     const val FADE_MILLIS: Int = 150
-    val DetailStackBelowWidth: Dp = 340.dp        // TO CONFIRM: stack the header if window width < this
+    val DetailStackBelowWidth: Dp = 320.dp        // stack the header if window width < this (340 dp until 2026-12-30)
     const val DETAIL_STACK_FONT_SCALE: Float = 1.3f // TO CONFIRM: stack the header if fontScale >= this
     const val FONT_SCALE_EPSILON: Float = 0.01f    // float tolerance for the comparison above
 }
@@ -2021,6 +2021,16 @@ se recorta con esquina `CornerRadius`. Cuatro aspectos posibles:
   - Se recalcula sola al rotar o cambiar la fuente (son `CompositionLocal`); no es `UIState`.
 - La portada no responde al toque. La barra superior y el corazón no cambian. Horizontal:
   misma regla, dentro del contenido que se desplaza.
+- **Título en la barra superior** (probado por el usuario, 2026-12-30: "Me convence"): aparece
+  cuando el borde inferior del título de la cabecera ha pasado media barra (28 de 56 dp) por
+  detrás de ella, o cuando la cabecera ya no es el primer elemento visible. Fundido de 200 ms
+  en los dos sentidos; sin él si las animaciones están desactivadas
+  (`rememberAnimationsEnabled()`). La posición es estado de elemento de UI, no `UIState`:
+  `DetailContent` la comunica con `onTitleBottomChange`. El título de la barra no se lee en
+  voz alta (ya se lee el de la cabecera).
+- **Título corto (`shortTitle`) en la cabecera y en la barra**
+  ([ADR-070](adr/ADR-070-titulo-corto-en-la-ficha.md), Accepted). Modelo y línea "Autoría": 5j;
+  paso X1: 7.17.
 - **Esqueleto de la ficha (`detail/DetailSkeleton.kt`, estado 2):** `SkeletonBlock` de
   `DetailWidth` × `DetailHeight` con `CornerRadius` junto a las barras de título, autor y año,
   con la **misma** regla de apilado que la cabecera real (decisión Minor del architect: así no
@@ -2609,6 +2619,57 @@ data class OrderChanged(val order: BookOrderModel) : AuthorBooksMutation
 - Textos nuevos: "Más recientes", "Más antiguas" y, para el lector de pantalla, "Ordenar: %1$s" (en
   minúsculas). Iconos nuevos: el de orden del botón y la marca del menú, según el mockup, con su entrada en
   `THIRD_PARTY_NOTICES.md`.
+
+## 5j. Título corto y "Autoría" en la ficha (paquete `detail`) — vigente (2026-12-30)
+
+> Deriva de [ADR-070](adr/ADR-070-titulo-corto-en-la-ficha.md) (**Accepted**), opción A, y de ADR-022.
+> Diseño: [ficha.md](../design/screens/ficha.md).
+
+```kotlin
+// BookDetailUIModel gains, without default values:
+/** shortTitleOf(title); header and top bar. [title] stays complete (enlarged cover description). */
+val shortTitle: String
+/** creditLinesOf(title), ready to show. Empty: no "Autoría" label. */
+val credits: List<String>
+
+// detail/CreditLines.kt, pure
+internal fun creditLinesOf(title: String): List<String>
+```
+
+- **Dónde vive:** `BookDetailModel.toUIModel()` rellena los dos campos. `creditLinesOf` sale de
+  `DetailContent.kt` y recibe el título completo; usa `responsibilityOf`, que sigue en
+  `common/ShortTitle.kt`. Los composables no llaman a `shortTitleOf`, `responsibilityOf` ni
+  `creditLinesOf`.
+- `showDataSection` pasa a `credits.isNotEmpty() || publisher != null || isbns.isNotEmpty()`.
+- "Autoría" es el primer elemento de "Datos", antes de Editorial e ISBN.
+
+**Regla de `creditLinesOf`** (la probada por el usuario; no cambia en X1):
+
+1. Sin mención de responsabilidad, lista vacía.
+2. Se parte por ";", se recortan los espacios y se descartan las partes vacías. Se quita el punto
+   final si va detrás de cuatro letras seguidas (las iniciales y "Jr." conservan el suyo).
+3. Cada parte sin coma queda igual. Con coma, el primer caso que se cumpla:
+   - lo anterior a la primera coma empieza por minúscula: "{función}: {resto}";
+   - lo posterior a la última coma empieza por minúscula: "{función}: {lo anterior}";
+   - lo anterior a la primera coma es una sola palabra: "{palabra}: {resto}";
+   - en otro caso (lista de nombres), queda igual.
+4. La línea empieza por mayúscula.
+
+| Título (parte tras " / ") | Líneas |
+|---|---|
+| `guion, Séverine Vidal` | `Guion: Séverine Vidal` |
+| `Guion, Séverine Vidal` | `Guion: Séverine Vidal` |
+| `Frank Miller, guión` | `Guión: Frank Miller` |
+| `Jeph Loeb, Tim Sale, guión` | `Guión: Jeph Loeb, Tim Sale` |
+| `guion, Jeph Loeb, Tim Sale` | `Guion: Jeph Loeb, Tim Sale` |
+| `Jeph Loeb, Tim Sale` | `Jeph Loeb, Tim Sale` |
+| `Salman Rushdie ; traducción del inglés por Javier Calvo.` | `Salman Rushdie` y `Traducción del inglés por Javier Calvo` |
+| `Jeph Loeb ... [et al.]` | sin cambios |
+| `Jeph Loeb, Tim Sale ... [et al.]` | sin cambios |
+| `Robert Downey Jr.` | sin cambios (conserva el punto) |
+| Sin " / ", `Título /` o solo `;` tras la barra | lista vacía |
+
+**Límite conocido:** `Hergé, Bob de Moor` da `Hergé: Bob de Moor`. No se corrige en X1.
 
 ## 6. D2: `BookId` y la inyección asistida (decidido)
 
@@ -3245,7 +3306,7 @@ usuario en `docs/product/`; no es tarea del developer y no bloquea.
 | C5. Cliente de imágenes | Base común | En `data.cover`: `FailedCoverUrls` (con `@Singleton`), `CoverResponseInterceptor` (con `fillerSize` y `fillerMd5` con valor por defecto, solo para los tests; producción usa los valores por defecto) y `CoverImageKeyMapper`; alias nuevo `coil` (`io.coil-kt.coil3:coil`, versión `coil`) en `libs.versions.toml` y `:app` declara `implementation(libs.coil)` en lugar de `libs.coil.core` (ADR-049; si no compila, las dos; Minor en el informe); en `data.di`: `CoverImageModule` con el `@Provides @Singleton` del `ImageLoader`, que construye dentro el `OkHttpClient` de imágenes (sin exponerlo como binding: no choca con el `OkHttpClient` del OPAC) con todo lo de `contracts.md`, 3d ("Cliente de imágenes"): `UserAgentInterceptor` de `AppInfo`, `CoverResponseInterceptor` como interceptor de aplicación, `followRedirects(false)`, `Dispatcher` con `maxRequestsPerHost = 4`, `Cache(File(cacheDir, "covers"), 20 MB)`, **timeouts por defecto** (ADR-048, punto 1: no se llama a ningún `*Timeout`); `ImageLoader` con `diskCache(null)`, caché en memoria por defecto, `OkHttpNetworkFetcherFactory(callFactory = { client })` y el `Mapper`. En `:app`, `LibraryCatalogApplication` implementa `SingletonImageLoader.Factory` y devuelve un `dagger.Lazy<ImageLoader>` inyectado (nada se construye al arrancar). Sin permisos nuevos | Interceptor sobre una cadena de OkHttp sin red: un `OkHttpClient` de test con `CoverResponseInterceptor` y, detrás, un interceptor que devuelve respuestas fijas. Casos: portada válida (200, `image/gif`, 30 KB) pasa; relleno (3.963 bytes y md5) → "sin portada" y URL en fallidos; 3.963 bytes con otro md5 → pasa; 403, 404, 301, 500, `text/html`, cuerpo > 1 MB → "sin portada"; URL ya fallida → "sin portada" sin llegar al interceptor de detrás; URL de otro host o `http` → "sin portada" sin llegar; `IOException` de detrás → relanzada y URL en fallidos. `FailedCoverUrls`: añadir y consultar. Sin peticiones reales. El `@Module`, el `Mapper` y la `Application`, sin test (Android) |
 | C6. Estado | Búsqueda y ficha | `coverIsbn: String?` en `BookSummaryUIModel` y `BookDetailUIModel` (5f.1); los mappers lo copian; las construcciones existentes de estos `UIModel` (tests, `@Preview`) pasan `null`. Sin cambios visibles | Mappers: copian `coverIsbn` (valor y `null`) |
 | C7. Lista | Búsqueda | `common/CoverDefaults.kt`, `common/AnimationsEnabled.kt` (y `rememberShimmerProgress` pasa a usarlo, mismo comportamiento), `common/CoverImage.kt` con `ic_open_book.xml` (5f.2), la tarjeta de resultado con portada y el esqueleto de la lista (5f.3), según el diseño Approved | `shouldFadeCover`: las 8 combinaciones (solo cierto con esqueleto mostrado, sin caché de memoria y animaciones activas). El resto es UI, sin test unitario |
-| C8. Ficha | Ficha | `detail/DetailHeaderLayout.kt` (`shouldStackDetailHeader`), la cabecera con portada lado a lado o apilada y el esqueleto de la ficha con el hueco (5f.4), según el diseño Approved | `shouldStackDetailHeader`: 360 dp y 1,0 → lado a lado; 339 dp → apilada; 340 dp → lado a lado; 1,15 → lado a lado; 1,3 → apilada; 2,0 → apilada. El resto es UI, sin test unitario |
+| C8. Ficha | Ficha | `detail/DetailHeaderLayout.kt` (`shouldStackDetailHeader`), la cabecera con portada lado a lado o apilada y el esqueleto de la ficha con el hueco (5f.4), según el diseño Approved | `shouldStackDetailHeader`: 360 dp y 1,0 → lado a lado; 319 dp → apilada; 320 dp → lado a lado (339 y 340 dp hasta el 2026-12-30); 1,15 → lado a lado; 1,3 → apilada; 2,0 → apilada. El resto es UI, sin test unitario |
 
 **Lo que el developer no decide (y si lo necesita, se detiene y lo anota):** versiones,
 dependencias o permisos distintos de C1 y del alias `coil` de C5 (ADR-049); valores de `CoverDefaults` distintos de 5f.1;
@@ -3846,6 +3907,23 @@ usuario en su navegador; con más de 20 obras no consta prueba (comprobación 4)
 | 4 | Un autor con más de 20 obras, en los dos órdenes, hasta el final | El orden sigue bien entre páginas y el número final es el mismo en los dos |
 | 5 | Un autor con una sola obra | "1 obra", sin botón |
 | 6 | Modo avión y cambiar el orden | Aviso con "Reintentar" bajo el botón; con conexión, reintentar pide el orden elegido |
+
+### 7.17 Título corto y "Autoría" en la ficha (paso X1) — **LISTO** (2026-12-30)
+
+Modelo y regla: 5j. Un solo paso y un commit, solo `:presentation`. **Parte del código sin commitear**
+del árbol de trabajo (`CoverDefaults.kt`, `ShortTitle.kt`, `DetailContent.kt`, `DetailScreen.kt` y
+`strings.xml`): no se descarta ni se reescribe; se conserva lo que se ve y se mueve la lógica.
+
+| Ámbito | Contenido | Tests |
+|--------|-----------|-------|
+| `DetailUIState.kt`, `DetailUIMapper.kt` | `shortTitle`, `credits` y `showDataSection` (5j) | `DetailUIMapperTest`: `title` completo y `shortTitle` cortado; `credits` con mención y vacía sin ella; `showDataSection` cierta solo con mención, y falsa sin mención, editorial ni ISBN |
+| `detail/CreditLines.kt` (nuevo) | `creditLinesOf`, `creditLineOf` y `ClosingPeriod`, trasladadas desde `DetailContent.kt` | `CreditLinesTest` (nuevo): todas las filas de la tabla de 5j |
+| `common/ShortTitle.kt` | `responsibilityOf`, sin cambios | `responsibilityOf`: con mención, sin barra, `Título /`, `/ Autor`, y con dos barras (todo lo posterior a la primera) |
+| `DetailContent.kt`, `DetailScreen.kt` | Leen `shortTitle`, `credits` y `showDataSection`; sin llamadas a las funciones de texto | `DetailCoverOverlayTest` y `DetailFavoriteTest`: solo los campos nuevos en sus construcciones |
+| `CoverDefaults.kt` | Umbral de 320 dp, ya en el código | `DetailHeaderLayoutTest`: los casos de 339 y 340 dp pasan a 319 dp (apilada) y 320 dp (lado a lado), también en el nombre |
+
+**Criterios:** se ve igual que en la versión probada por el usuario; búsqueda, Favoritos y Novedades no
+cambian; sin dependencias ni cambios en `:domain` o `:data`. Done según `CLAUDE.md`.
 
 ## 8. Registro del debate
 

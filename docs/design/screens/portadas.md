@@ -162,11 +162,12 @@ hacia abajo y obliga a ampliar la imagen por encima de su resolución (borrosa).
 
 ### 4.2 Pantallas estrechas, fuente grande y horizontal
 
-- **Ancho de menos de 340 dp o fuente del sistema de 130 % o más:** la cabecera se apila, con
+- **Ancho de menos de 320 dp o fuente del sistema de 130 % o más** (cambiado el 2026-12-30; antes
+  340 dp, y el móvil del usuario mide 339)**:** la cabecera se apila, con
   la portada (caja de 80 × 120 dp) alineada a la izquierda encima del texto, que ocupa todo el ancho
   (si no, el título quedaría en columnas de menos de 200 dp y, con fuente grande, de unos
-  5 caracteres). Coste: "Dónde encontrarlo" baja de la primera pantalla. Umbrales
-  provisionales (Minor, a confirmar en la prueba del usuario en un dispositivo; mockup 5).
+  5 caracteres). Coste: "Dónde encontrarlo" baja de la primera pantalla (mockup 5). Aprobado el
+  2026-12-30 tras la prueba en el móvil: "Me convence, actualiza el diseño y haz commit".
 - **Horizontal:** sin diseño específico (decisión del 2026-12-07; ancho máximo de 640 dp). La
   portada va dentro del contenido que se desplaza, con el mismo tamaño y la misma disposición
   lateral (mockup 6). No se fija ni se oculta.
@@ -342,7 +343,7 @@ sección 10.
    esqueleto y relleno siguen decorativos.
 7. Sin atribución.
 8. Portada alineada arriba, a la izquierda, con 12 dp (lista) y 16 dp (ficha) de separación.
-9. Ficha apilada con ancho menor de 340 dp o fuente de 130 % o más (umbrales provisionales).
+9. Ficha apilada con ancho menor de 320 dp o fuente de 130 % o más (340 dp hasta el 2026-12-30).
 10. Cabecera de la ficha sin cambios en sus estados de error y "Ya no está".
 
 ### Important (decididas por el usuario el 2026-12-17)
@@ -366,5 +367,5 @@ perfectas", 2026-12-29). No consta que se comprobara cada punto de esta lista.
 - La altura de la fila con fuente grande y los umbrales de la ficha apilada: se verán en un
   dispositivo.
 - Ninguno de los valores de contraste se ha medido con herramienta.
-- Fuente al 200 % (texto de unos 212 dp, muy estrecho), umbrales de 340 dp y 130 % de la ficha
+- Fuente al 200 % (texto de unos 212 dp, muy estrecho), umbrales de 320 dp y 130 % de la ficha
   apilada y altura real de la tarjeta: todo es cálculo a mano, no una medida en dispositivo.
