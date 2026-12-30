@@ -20,7 +20,10 @@ internal object AppInfoModule {
     @Provides
     fun provideAppInfo(@ApplicationContext context: Context): AppInfo =
         AppInfo(
-            versionName = context.packageManager.getPackageInfo(context.packageName, 0).versionName.orEmpty(),
+            versionName = context.packageManager
+                .getPackageInfo(context.packageName, 0)
+                .versionName
+                .orEmpty(),
             androidVersion = Build.VERSION.RELEASE,
         )
 }
