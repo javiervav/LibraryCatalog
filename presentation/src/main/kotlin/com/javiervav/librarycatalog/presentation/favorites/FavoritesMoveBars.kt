@@ -2,8 +2,8 @@ package com.javiervav.librarycatalog.presentation.favorites
 
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
-import androidx.compose.foundation.background
 import androidx.compose.foundation.LocalIndication
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.PressInteraction
@@ -35,19 +35,19 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.javiervav.librarycatalog.presentation.R
+import kotlin.time.TimeSource
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import kotlin.time.TimeSource
 
 /** Minimum height of the move bar, without the system bar inset (favoritos-orden.md, 1.1; M14). */
 private val MoveBarHeight = 64.dp
@@ -60,7 +60,11 @@ private const val DisabledStepAlpha = 0.38f
  * the place of the "Favoritos" bar, with the same 56 dp.
  */
 @Composable
-internal fun FavoritesMoveTopBar(onCancel: () -> Unit, onDone: () -> Unit, modifier: Modifier = Modifier) {
+internal fun FavoritesMoveTopBar(
+    onCancel: () -> Unit,
+    onDone: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
     Row(
         modifier = modifier
             .fillMaxWidth()
