@@ -30,11 +30,11 @@ import com.javiervav.librarycatalog.presentation.booklist.orders
 import com.javiervav.librarycatalog.presentation.comicnews.ComicNewsBadgeViewModel
 import com.javiervav.librarycatalog.presentation.comicnews.ComicNewsScreen
 import com.javiervav.librarycatalog.presentation.common.BookCardInfo
+import com.javiervav.librarycatalog.presentation.common.ComicThemeUIModel
+import com.javiervav.librarycatalog.presentation.common.toModel
 import com.javiervav.librarycatalog.presentation.detail.DetailScreen
 import com.javiervav.librarycatalog.presentation.detail.DetailViewModel
-import com.javiervav.librarycatalog.presentation.explore.ComicThemeUIModel
 import com.javiervav.librarycatalog.presentation.explore.ExploreScreen
-import com.javiervav.librarycatalog.presentation.explore.toModel
 import com.javiervav.librarycatalog.presentation.favorites.FavoritesScreen
 import com.javiervav.librarycatalog.presentation.membercardimage.MemberCardImageScreen
 import com.javiervav.librarycatalog.presentation.membercards.MemberCardsScreen

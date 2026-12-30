@@ -1,11 +1,11 @@
-package com.javiervav.librarycatalog.presentation.explore
+package com.javiervav.librarycatalog.presentation.common
 
 import com.javiervav.librarycatalog.domain.model.ComicThemeModel
 import com.javiervav.librarycatalog.presentation.R
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
-class ExploreUIMapperTest {
+class ComicThemeUIMapperTest {
     @Test
     fun `keeps the tiles in the order of the design`() {
         val expected = listOf(
@@ -60,5 +60,11 @@ class ExploreUIMapperTest {
         assertEquals(14, themes.toSet().size)
         assertEquals(ComicThemeModel.entries.toSet(), themes.toSet())
         ComicThemeUIModel.entries.forEach { assertEquals(it.name, it.toModel().name) }
+    }
+
+    @Test
+    fun `maps every theme to its tile and back`() {
+        ComicThemeUIModel.entries.forEach { assertEquals(it, it.toModel().toUIModel()) }
+        ComicThemeModel.entries.forEach { assertEquals(it, it.toUIModel().toModel()) }
     }
 }

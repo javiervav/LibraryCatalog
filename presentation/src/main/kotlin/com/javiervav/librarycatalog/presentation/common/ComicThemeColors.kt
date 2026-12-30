@@ -1,13 +1,13 @@
-package com.javiervav.librarycatalog.presentation.explore
+package com.javiervav.librarycatalog.presentation.common
 
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.ui.graphics.Color
 
-// The only place with the colours of the comic themes, used only by Explore (design explorar.md,
-// colour variant A; values in visual-criteria.md, section 1). They are decorative, with no green
-// or red, which mean availability.
+// The only place with the colours of the comic themes, used only by Explore and the theme pills of
+// the book detail (design explorar.md, colour variant A; values in visual-criteria.md, section 1).
+// They are decorative, with no green or red, which mean availability.
 
 /** Light and dark value of one of the eight icon tones. */
 private class IconTone(val light: Color, val dark: Color)
