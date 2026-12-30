@@ -38,9 +38,25 @@ internal fun List<String>.moved(id: String, step: MoveStep): List<String> = when
     MoveStep.BOTTOM -> movedTo(id, lastIndex)
 }
 
-/** Steps that change the order of [id] in [order]: none of TOP/UP at the top, none of DOWN/BOTTOM at the bottom. */
+/**
+ * Steps that change the order of [id] in [order]: none of TOP/UP at the top, none of DOWN/BOTTOM
+ * at the bottom, none at all if [id] is missing.
+ */
 internal fun availableSteps(order: List<String>, id: String): Set<MoveStep> =
-    MoveStep.entries.filterTo(mutableSetOf()) { order.moved(id, it) != order }
+    availableStepsAt(order.indexOf(id), order.size)
+
+/** [availableSteps] of the card at [index] of a list of [size], without looking for it. */
+internal fun availableStepsAt(index: Int, size: Int): Set<MoveStep> = buildSet {
+    if (index !in 0 until size) return@buildSet
+    if (index > 0) {
+        add(MoveStep.TOP)
+        add(MoveStep.UP)
+    }
+    if (index < size - 1) {
+        add(MoveStep.DOWN)
+        add(MoveStep.BOTTOM)
+    }
+}
 
 /** Whether the move mode can start: 2 or more favorites, no pending order and no mode on. */
 internal fun canEnterMoveMode(favoritesCount: Int, hasPendingOrder: Boolean, inMoveMode: Boolean): Boolean =

@@ -18,7 +18,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.text.InlineTextContent
 import androidx.compose.foundation.text.appendInlineContent
@@ -385,7 +385,7 @@ private fun FavoritesList(
             contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 0.dp, bottom = 16.dp),
             verticalArrangement = Arrangement.spacedBy(4.dp),
         ) {
-            items(favorites, key = { it.id }) { favorite ->
+            itemsIndexed(favorites, key = { _, favorite -> favorite.id }) { index, favorite ->
                 val id = favorite.id
                 // M2: the long press goes on the body layer; the availability button sits above
                 // it and keeps its touch. Null when the mode cannot start.
@@ -393,7 +393,7 @@ private fun FavoritesList(
                     canEnterMoveMode(favorites.size, move.pendingOrder != null, move.isActive)
                 // M12: the TalkBack steps that make sense here; none in the mode or with a pending
                 // order.
-                val steps = if (canEnter) availableSteps(favorites.map { it.id }, id) else emptySet()
+                val steps = if (canEnter) availableStepsAt(index, favorites.size) else emptySet()
                 FavoriteCard(
                     favorite = favorite,
                     // M9: while an order is pending every tap is ignored (and in the mode there are
