@@ -38,10 +38,15 @@ android {
     signingConfigs {
         if (keystorePropertiesFile.exists()) {
             create("release") {
-                storeFile = file(keystoreProperties.getProperty("storeFile"))
-                storePassword = keystoreProperties.getProperty("storePassword")
-                keyAlias = keystoreProperties.getProperty("keyAlias")
-                keyPassword = keystoreProperties.getProperty("keyPassword")
+                // Names the missing key; it never prints a value.
+                fun required(key: String): String =
+                    requireNotNull(keystoreProperties.getProperty(key)?.takeIf { it.isNotBlank() }) {
+                        "keystore.properties: missing key '$key' (see ADR-019)"
+                    }
+                storeFile = file(required("storeFile"))
+                storePassword = required("storePassword")
+                keyAlias = required("keyAlias")
+                keyPassword = required("keyPassword")
             }
         }
     }
