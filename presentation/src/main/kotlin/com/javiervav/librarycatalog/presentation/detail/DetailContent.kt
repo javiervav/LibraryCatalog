@@ -29,7 +29,11 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.LayoutCoordinates
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.onPlaced
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.semantics.Role
@@ -49,6 +53,7 @@ import com.javiervav.librarycatalog.presentation.R
 import com.javiervav.librarycatalog.presentation.common.CoverImage
 import com.javiervav.librarycatalog.presentation.common.CoverSize
 import com.javiervav.librarycatalog.presentation.search.availableColor
+import kotlin.math.roundToInt
 
 /** Lines of the summary before "Leer más" (design: "unas 6 líneas"). */
 private const val SUMMARY_COLLAPSED_LINES = 6
@@ -61,6 +66,7 @@ internal fun DetailContent(
     onCoverEnlarge: () -> Unit,
     coverFocusRequester: FocusRequester,
     onAuthorClick: (authorId: String, authorName: String) -> Unit,
+    onTitleBottomChange: (Int) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     LazyColumn(
@@ -69,7 +75,9 @@ internal fun DetailContent(
         contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 0.dp, bottom = 16.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        item(key = "header") { Header(book, onCoverEnlarge, coverFocusRequester) }
+        item(key = "header") {
+            Header(book, onCoverEnlarge, coverFocusRequester, onTitleBottomChange)
+        }
         item(key = "copies-title") { SectionTitle(R.string.detail_section_copies) }
         if (book.showCopiesSummary) {
             item(key = "copies-summary") {
@@ -109,7 +117,13 @@ internal fun DetailContent(
 
 /** Cover, then title (heading, no line limit), all authors one per line, and year. */
 @Composable
-private fun Header(book: BookDetailUIModel, onCoverEnlarge: () -> Unit, coverFocusRequester: FocusRequester) {
+private fun Header(
+    book: BookDetailUIModel,
+    onCoverEnlarge: () -> Unit,
+    coverFocusRequester: FocusRequester,
+    onTitleBottomChange: (Int) -> Unit,
+) {
+    var header by remember { mutableStateOf<LayoutCoordinates?>(null) }
     DetailHeaderLayout(
         cover = {
             CoverImage(
@@ -120,11 +134,20 @@ private fun Header(book: BookDetailUIModel, onCoverEnlarge: () -> Unit, coverFoc
                 onEnlarge = onCoverEnlarge,
             )
         },
-        modifier = Modifier.padding(top = 8.dp),
+        modifier = Modifier
+            .onPlaced { header = it }
+            .padding(top = 8.dp),
     ) {
         Text(
-            text = book.title,
-            modifier = Modifier.semantics { heading() },
+            text = book.shortTitle,
+            modifier = Modifier
+                .onGloballyPositioned { title ->
+                    header?.takeIf { it.isAttached }?.let {
+                        val bottom = it.localPositionOf(title, Offset(0f, title.size.height.toFloat()))
+                        onTitleBottomChange(bottom.y.roundToInt())
+                    }
+                }
+                .semantics { heading() },
             style = MaterialTheme.typography.headlineSmall,
             color = MaterialTheme.colorScheme.onSurface,
         )
@@ -299,10 +322,16 @@ private fun CopyField(label: String, value: String?, missing: String, prominent:
     }
 }
 
-/** Publisher and ISBNs (one per line); absent ones show no label and no gap. */
+/** Credits, publisher and ISBNs (one per line); absent ones show no label and no gap. */
 @Composable
 private fun DataSection(book: BookDetailUIModel) {
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        if (book.credits.isNotEmpty()) {
+            DataItem(
+                label = stringResource(R.string.detail_label_responsibility),
+                values = book.credits,
+            )
+        }
         book.publisher?.let { publisher ->
             DataItem(
                 label = stringResource(R.string.detail_label_publisher),

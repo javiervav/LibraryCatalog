@@ -10,6 +10,7 @@ import kotlin.test.assertTrue
 class DetailFavoriteTest {
     private val book = BookDetailUIModel(
         title = "T",
+        shortTitle = "T",
         authors = emptyList(),
         year = null,
         publisher = null,
@@ -22,6 +23,7 @@ class DetailFavoriteTest {
         coverIsbn = null,
         localCoverId = null,
         authorLinks = emptyList(),
+        credits = emptyList(),
     )
     private val content = DetailLoadUIState.Content(book)
 

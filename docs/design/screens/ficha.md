@@ -19,6 +19,16 @@ Favoritos ya no tiene corazón ([favoritos-cuadricula.md](favoritos-cuadricula.m
 El usuario eligió la opción A ("1. A") a la pregunta de si mostrar el corazón en la pantalla de
 error cuando el libro es favorito.
 
+Cabecera y barra superior (Approved, 2026-12-30), tras probarlo en el móvil: portada junto a
+título, autores y año salvo ancho menor de 320 dp o letra muy grande; título acortado antes de
+" /"; y el título pasa a la barra cuando el de la ficha ha subido media barra. Palabras del
+usuario, transmitidas por la sesión principal: "Me convence, actualiza el diseño y haz commit".
+
+Autoría en "Datos" (Approved, 2026-12-30), tras probarlo: "Datos" empieza por "Autoría", con
+la mención de responsabilidad del título, una línea por función. El usuario pidió "Quiero que en
+vez de \",\", se muestre \":\"" y, al verlo, dijo (transmitido por la sesión principal): "Me
+gusta, actualiza el diseño y haz commit".
+
 ## Propósito
 Mostrar los datos de un libro y, sobre todo, si hay ejemplares disponibles en la Biblioteca
 González Garcés y dónde encontrarlos (estado, signatura y sala de cada uno).
@@ -33,23 +43,34 @@ Barra superior pequeña con flecha de atrás y, a la derecha, el **corazón de f
 ficha cargada y, solo si el libro es favorito, en los estados de error 5 y 6; ver
 screens/favoritos.md, sección 2). Es el único sitio desde el que se quita un favorito (salvo el
 botón del estado 9, que también está en la ficha). Al desplazar, muestra el título
-del libro. La barra de navegación inferior **no se ve** en la ficha. El resto, de arriba abajo, en una sola columna con scroll:
+del libro (ver "Título en la barra superior"). La barra de navegación inferior **no se ve** en la
+ficha. El resto, de arriba abajo, en una sola columna con scroll:
 
 1. **Cabecera:** a la izquierda, la **portada** en una caja fija de 80 × 120 dp (2:3), alineada
-   arriba; a su derecha, a 16 dp, título (headlineSmall, sin límite de líneas), autores y año.
+   arriba; a su derecha, a 16 dp, título (headlineSmall, sin límite de líneas, acortado antes
+   de " /"; ver "Reglas de presentación de datos"), autores y año.
    La imagen se encaja entera, al inicio de la caja, con el fondo, el borde y la esquina de 4 dp
    ajustados a ella. Sin portada (o sin ISBN) se muestra el relleno propio del tamaño de la caja. Con ancho de menos
-   de 340 dp o fuente del sistema de 130 % o más, la cabecera se apila: la portada, alineada
-   a la izquierda, encima del texto, que ocupa todo el ancho (umbrales provisionales, a
-   confirmar en la prueba del usuario). Con una imagen pintada, tocar la portada la amplía en
+   de 320 dp o fuente del sistema de 130 % o más, la cabecera se apila: la portada, alineada
+   a la izquierda, encima del texto, que ocupa todo el ancho. (El umbral era de 340 dp; el
+   móvil del usuario mide 339 dp.) Con una imagen pintada, tocar la portada la amplía en
    una capa negra a pantalla completa (Approved 2026-12-23; sin indicador de pulsable ni zoom
    con gestos); el esqueleto y el relleno no responden al toque. Detalle en
    [portadas.md](portadas.md), sección 4, y [portada-ampliada.md](portada-ampliada.md).
 2. **Dónde encontrarlo:**
    - Resumen de ejemplares, solo si hay más de uno: "1 de 3 ejemplares disponibles".
    - Una tarjeta por ejemplar, en el orden del OPAC (ver más abajo).
-3. **Datos** (solo si hay alguno): editorial e ISBN (uno por línea si hay varios).
+3. **Datos** (solo si hay alguno): Autoría (ver "Reglas de presentación de datos"), editorial e
+   ISBN (uno por línea si hay varios), en este orden.
 4. **Resumen** (solo si existe): texto recortado a unas 6 líneas con la acción "Leer más".
+
+### Título en la barra superior
+- El mismo texto que el título de la cabecera (acortado), titleMedium, una línea con elipsis,
+  entre la flecha y el corazón.
+- Aparece cuando el título de la ficha, al subir por detrás de la barra, ha llegado con su borde
+  inferior a la mitad de ella (28 dp de los 56 dp). No espera a que desaparezca la portada.
+- Aparece y desaparece con un fundido de 200 ms; con las animaciones del sistema desactivadas,
+  sin fundido.
 
 ### Tarjeta de ejemplar
 De arriba abajo:
@@ -67,6 +88,16 @@ De arriba abajo:
 Los campos se apilan en vertical (no en columnas) para que aguanten fuentes grandes.
 
 ### Reglas de presentación de datos
+- **Título:** en la cabecera y en la barra superior se muestra solo lo anterior a la primera
+  "/" con espacio delante (la mención de responsabilidad no se ve en el título: "Azúcar negro",
+  no "Azúcar negro / guion, …"; se muestra en "Datos" como "Autoría"). Sin esa barra, o sin
+  texto antes de ella, el título se muestra entero y no hay "Autoría".
+- **Autoría:** el texto que sigue a esa barra, una línea por cada parte separada por ";", con
+  mayúscula inicial y sin punto final (el punto se conserva en iniciales y abreviaturas cortas,
+  como "Jr."). Formato "Función: nombre", tanto si el catálogo escribe "función, nombre" como
+  "nombre, función": "guion, Séverine Vidal" se ve "Guion: Séverine Vidal". La función se
+  reconoce porque empieza en minúscula o es una sola palabra antes de la coma. Si no se
+  distingue (por ejemplo, una lista de nombres) o no hay coma, la parte se muestra como viene.
 - **Signatura o sala ausentes:** la línea no se oculta; se muestra en gris cursiva
   "Signatura no indicada" o "Sala no indicada", para que se vea que falta el dato.
 - **Fecha de devolución:** se muestra tal como la da el OPAC, sin reformatear (su formato
@@ -75,7 +106,7 @@ Los campos se apilan en vertical (no en columnas) para que aguanten fuentes gran
 - **Autores:** todos, uno por línea o separados por comas según el ancho; en la ficha no se
   abrevia con "y otros" (a diferencia de la lista).
 - **Año, editorial, ISBN y resumen ausentes:** no se muestra la etiqueta ni un hueco. Si no
-  hay editorial ni ISBN, no aparece la sección "Datos". Si no hay resumen, no aparece
+  hay autoría, editorial ni ISBN, no aparece la sección "Datos". Si no hay resumen, no aparece
   "Resumen".
 - **Varios ISBN:** uno por línea.
 - **Resumen largo:** recortado a unas 6 líneas con "Leer más"; al pulsar, se amplía en la
@@ -146,7 +177,7 @@ su error, sin snackbar ni confirmación. Al pulsar "Reintentar" rige de nuevo el
 | Sala ausente | Sala no indicada |
 | Sin ejemplares | Sin ejemplares en la Biblioteca González Garcés |
 | Sección datos | Datos |
-| Etiquetas de datos | Editorial / ISBN |
+| Etiquetas de datos | Autoría / Editorial / ISBN |
 | Sección resumen | Resumen |
 | Ampliar / recortar | Leer más / Leer menos |
 | Portada con imagen (descripción, solo voz) | Ampliar portada |

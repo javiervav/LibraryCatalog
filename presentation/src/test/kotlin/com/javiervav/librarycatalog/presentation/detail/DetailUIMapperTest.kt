@@ -63,9 +63,34 @@ class DetailUIMapperTest {
     }
 
     @Test
-    fun `showDataSection is false without publisher and ISBNs`() {
-        val ui = aBookDetailModel(publisher = null, isbns = emptyList()).toUIModel()
+    fun `showDataSection is false without credits, publisher and ISBNs`() {
+        val ui = aBookDetailModel(title = "T", publisher = null, isbns = emptyList()).toUIModel()
         assertFalse(ui.showDataSection)
+    }
+
+    @Test
+    fun `title stays complete and shortTitle is cut`() {
+        val ui = aBookDetailModel(title = "Azúcar negro / guion, Séverine Vidal").toUIModel()
+
+        assertEquals("Azúcar negro / guion, Séverine Vidal", ui.title)
+        assertEquals("Azúcar negro", ui.shortTitle)
+    }
+
+    @Test
+    fun `credits come from the statement of responsibility`() {
+        val ui = aBookDetailModel(title = "T / guion, Séverine Vidal").toUIModel()
+        assertEquals(listOf("Guion: Séverine Vidal"), ui.credits)
+    }
+
+    @Test
+    fun `credits are empty without a statement of responsibility`() {
+        assertTrue(aBookDetailModel(title = "T").toUIModel().credits.isEmpty())
+    }
+
+    @Test
+    fun `showDataSection is true with credits only`() {
+        val ui = aBookDetailModel(title = "T / Autor", publisher = null, isbns = emptyList()).toUIModel()
+        assertTrue(ui.showDataSection)
     }
 
     @Test

@@ -56,8 +56,8 @@ internal object CoverDefaults {
 
     const val FADE_MILLIS: Int = 150
 
-    /** TO CONFIRM: stack the detail header if the window width is below this. */
-    val DetailStackBelowWidth: Dp = 340.dp
+    /** Stack the detail header if the window width is below this (340 dp until 2026-12-30). */
+    val DetailStackBelowWidth: Dp = 320.dp
 
     /** TO CONFIRM: stack the detail header if the font scale is at least this. */
     const val DETAIL_STACK_FONT_SCALE: Float = 1.3f

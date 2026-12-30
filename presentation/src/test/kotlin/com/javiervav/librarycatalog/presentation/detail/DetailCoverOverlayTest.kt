@@ -9,6 +9,7 @@ class DetailCoverOverlayTest {
     private fun content(coverIsbn: String?, localCoverId: String?) = DetailLoadUIState.Content(
         BookDetailUIModel(
             title = "T",
+            shortTitle = "T",
             authors = emptyList(),
             year = null,
             publisher = null,
@@ -21,6 +22,7 @@ class DetailCoverOverlayTest {
             coverIsbn = coverIsbn,
             localCoverId = localCoverId,
             authorLinks = emptyList(),
+            credits = emptyList(),
         ),
     )
 

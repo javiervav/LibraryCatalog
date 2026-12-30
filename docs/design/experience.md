@@ -53,8 +53,11 @@ de uso"); palabras del usuario: "Recomendadas las tres, apruebo el diseño".
 - Frases cortas, sin tecnicismos (nada de "HTML", "HTTP" o "timeout").
 - Sin exclamaciones ni humor. Neutro y amable.
 - El contenido del catálogo (títulos, resúmenes, estados del OPAC) se muestra tal como lo
-  devuelve la fuente, sin traducir ni reescribir. **Excepción (Favoritos, ADR-057):** el título
-  se muestra sin la mención de responsabilidad (lo anterior a la primera " / ").
+  devuelve la fuente, sin traducir ni reescribir. **Excepción (Favoritos, ADR-057; Ficha,
+  cabecera y barra superior, desde el 2026-12-30):** el título se muestra sin la mención de
+  responsabilidad (solo lo anterior a la primera " / "). En la Ficha, esa mención se muestra en
+  "Datos" como "Autoría", reformateada a "Función: nombre" (2026-12-30; reglas en
+  [screens/ficha.md](screens/ficha.md)).
 
 ## Navegación
 

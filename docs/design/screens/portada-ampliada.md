@@ -53,7 +53,7 @@ la portada sigue siendo tocar la tarjeta; el usuario pidió solo la ficha) ni na
   regla de portadas.md 5 se mantiene.
 - **¿Se indica que es pulsable?** No hay icono, insignia ni etiqueta (decisión 1 de la
   sección 8). La ficha se ve exactamente igual que hoy.
-- **Ficha apilada** (ancho menor de 340 dp o fuente de 130 % o más) y horizontal: la misma
+- **Ficha apilada** (ancho menor de 320 dp o fuente de 130 % o más) y horizontal: la misma
   caja con el mismo comportamiento.
 - **Desde Favoritos o sin conexión:** igual. La imagen de la ficha, si está pintada, sale de la
   caché; si no hay imagen (relleno) no hay nada que pulsar.

@@ -247,7 +247,8 @@ claro (4,66); surfaceDim no se usa en las pantallas aprobadas.
 
 - Barra de búsqueda (SearchBar / campo de texto con forma de píldora).
 - Top app bar pequeña en la ficha, con atrás y el título al desplazar (el título del libro
-  puede ser largo y va en el cuerpo, no en una barra grande).
+  puede ser largo y va en el cuerpo, no en una barra grande). El título entra en la barra cuando
+  el del cuerpo ha subido media barra, con fundido de 200 ms (screens/ficha.md).
 - Tarjetas tonales para resultados y para cada ejemplar. La de resultado lleva la portada a la
   izquierda (2026-12-17; ver la sección 9).
 - Esqueletos de carga (primera búsqueda y ficha): bloques de esquina redondeada en un tono
@@ -499,5 +500,6 @@ nuevo (negro #000000 y blanco puros, como la imagen ampliada de la tarjeta de so
 fundido de 200 ms de la capa. Sección 7: botón "Ampliar portada" y capa con panel titulado.
 
 A confirmar en la prueba del usuario (no verificado): la esquina de 4 dp frente a la marca de
-agua, la altura real de la tarjeta, la fila con fuente al 200 %, los umbrales de 340 dp y
-130 % de la ficha apilada y los contrastes (calculados a mano, sin herramienta).
+agua, la altura real de la tarjeta, la fila con fuente al 200 %, los umbrales de 320 dp
+(340 dp hasta el 2026-12-30) y 130 % de la ficha apilada y los contrastes (calculados a mano,
+sin herramienta).

@@ -4,6 +4,7 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -34,6 +35,7 @@ import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
@@ -41,7 +43,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -93,10 +97,16 @@ internal fun DetailScreen(
 ) {
     // Kept here so that the top bar can show the title once the header scrolls away.
     val listState = rememberLazyListState()
-    val titleVisibleInBar by remember {
-        derivedStateOf { listState.firstVisibleItemIndex > 0 }
+    // Bottom of the title inside the header item, so the bar takes it over as soon as it is gone.
+    var titleBottom by remember { mutableIntStateOf(Int.MAX_VALUE) }
+    val halfBar = with(LocalDensity.current) { (TopBarHeight / 2).roundToPx() }
+    val titleVisibleInBar by remember(halfBar) {
+        derivedStateOf {
+            listState.firstVisibleItemIndex > 0 ||
+                listState.firstVisibleItemScrollOffset - halfBar >= titleBottom
+        }
     }
-    val barTitle = (state.load as? DetailLoadUIState.Content)?.book?.title?.takeIf { titleVisibleInBar }
+    val barTitle = (state.load as? DetailLoadUIState.Content)?.book?.shortTitle
 
     // Enlarged cover layer (ui-models.md, 5g.3): element state of this screen, no ViewModel involved.
     var coverEnlarged by rememberSaveable { mutableStateOf(false) }
@@ -132,6 +142,7 @@ internal fun DetailScreen(
                 Column(modifier = Modifier.widthIn(max = MaxContentWidth).fillMaxSize()) {
                     DetailTopBar(
                         title = barTitle,
+                        titleShown = titleVisibleInBar,
                         onBack = onBack,
                         favorite = state.isFavorite.takeIf { state.showHeart() },
                         onHeartClick = { isFavorite -> onEvent(heartEvent(isFavorite)) },
@@ -144,6 +155,7 @@ internal fun DetailScreen(
                             onCoverEnlarge = { coverEnlarged = true },
                             coverFocusRequester = coverFocusRequester,
                             onAuthorClick = onAuthorClick,
+                            onTitleBottomChange = { titleBottom = it },
                         )
                         DetailLoadUIState.NotFound -> DetailNotFound(
                             showRemoveButton = state.showRemoveButton(),
@@ -185,6 +197,9 @@ internal fun DetailScreen(
     }
 }
 
+private val TopBarHeight = 56.dp
+private const val TITLE_FADE_MILLIS = 200
+
 /**
  * Small top bar: back arrow (48 dp target), the book title once scrolled and, on the right, the
  * favorite heart. [favorite] is null when the heart must not be shown.
@@ -192,6 +207,7 @@ internal fun DetailScreen(
 @Composable
 private fun DetailTopBar(
     title: String?,
+    titleShown: Boolean,
     onBack: () -> Unit,
     favorite: Boolean?,
     onHeartClick: (Boolean) -> Unit,
@@ -200,7 +216,7 @@ private fun DetailTopBar(
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .height(56.dp)
+            .height(TopBarHeight)
             .padding(horizontal = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -211,6 +227,11 @@ private fun DetailTopBar(
             )
         }
         if (title != null) {
+            val alpha by animateFloatAsState(
+                targetValue = if (titleShown) 1f else 0f,
+                animationSpec = tween(if (rememberAnimationsEnabled()) TITLE_FADE_MILLIS else 0),
+                label = "barTitle",
+            )
             // The title is already read as the heading of the content: not read twice.
             Text(
                 text = title,
@@ -219,6 +240,7 @@ private fun DetailTopBar(
                     // its 48 dp whatever the title length.
                     .weight(1f)
                     .padding(start = 4.dp, end = 16.dp)
+                    .graphicsLayer { this.alpha = alpha }
                     .clearAndSetSemantics { },
                 style = MaterialTheme.typography.titleMedium,
                 color = MaterialTheme.colorScheme.onSurface,

@@ -55,6 +55,7 @@
     <string name="detail_location_missing">Sala no indicada</string>
     <string name="detail_no_copies">Sin ejemplares en la Biblioteca González Garcés</string>
     <string name="detail_section_data">Datos</string>
+    <string name="detail_label_responsibility">Autoría</string>
     <string name="detail_label_publisher">Editorial</string>
     <string name="detail_label_isbn">ISBN</string>
     <string name="detail_section_summary">Resumen</string>
