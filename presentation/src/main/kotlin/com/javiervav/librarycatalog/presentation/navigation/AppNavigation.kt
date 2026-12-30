@@ -84,14 +84,14 @@ fun AppNavigation() {
 
     fun openAuthorBooks(authorId: String, authorName: String) {
         val stack = currentStack()
-        if (canOpenAuthorBooks(stack.lastOrNull())) {
+        if (canOpenBookList(stack.lastOrNull())) {
             stack.add(AuthorBooks(authorId, authorName, UUID.randomUUID().toString()))
         }
     }
 
     fun openThemeBooks(themeId: String) {
         val stack = currentStack()
-        if (canOpenThemeBooks(stack.lastOrNull())) {
+        if (canOpenBookList(stack.lastOrNull())) {
             stack.add(ThemeBooks(themeId, UUID.randomUUID().toString()))
         }
     }

@@ -120,16 +120,21 @@ class TabNavigationTest {
     }
 
     @Test
-    fun `a list of an author opens unless one is already on top`() {
-        openingTops.forEach { top ->
-            assertEquals(top !is AuthorBooks, canOpenAuthorBooks(top), "top: $top")
-        }
+    fun `a list of books does not open over a list of an author or of a theme`() {
+        assertFalse(canOpenBookList(AuthorBooks("1", "Jeph Loeb", "a")))
+        assertFalse(canOpenBookList(ThemeBooks("HORROR", "a")))
     }
 
     @Test
-    fun `a list of a theme opens unless one is already on top`() {
+    fun `a list of books opens over a detail and over Explore`() {
+        assertTrue(canOpenBookList(Detail("1", "a")))
+        assertTrue(canOpenBookList(Explore))
+    }
+
+    @Test
+    fun `a list of books opens unless one is already on top`() {
         openingTops.forEach { top ->
-            assertEquals(top !is ThemeBooks, canOpenThemeBooks(top), "top: $top")
+            assertEquals(top !is AuthorBooks && top !is ThemeBooks, canOpenBookList(top), "top: $top")
         }
     }
 
