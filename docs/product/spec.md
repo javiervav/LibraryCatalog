@@ -27,6 +27,16 @@ Incluido:
   - Se ordenan por año, de más recientes a más antiguas, y se puede invertir el orden. La
     elección no se recuerda.
   - La app no comprueba de antemano si el autor tiene más obras.
+- Explorar cómics por temática (ADR-071 a ADR-073):
+  - Catorce temáticas fijas: Aventuras, Fantástico, Ciencia ficción, Terror, Intriga y
+    misterio, Humor, Histórico, Biográfico, Vida cotidiana, Social y político, Superhéroes,
+    Manga, Romántico y Erótico.
+  - Cada una abre la lista de sus cómics en la Biblioteca González Garcés, con portada, título,
+    autor, año, disponibilidad y número de obras.
+  - Se ordenan por popularidad (por defecto) o por año, ascendente o descendente. La elección
+    no se recuerda.
+  - Salen las obras que el catálogo marca con ese género en castellano; las marcadas de otra
+    forma no aparecen.
 - Novedades de cómic (ADR-060 a ADR-064): cómics de adultos incorporados por la Biblioteca
   González Garcés, del más reciente al más antiguo, en cuadrícula con portada, título y autor,
   y acceso a la ficha. Las obras no vistas se marcan como nuevas y un punto en la barra avisa.
@@ -54,8 +64,8 @@ Incluido:
   - Se añade o quita un libro desde su ficha, también cuando la ficha no se puede cargar y
     el libro ya es favorito. Ni la lista de resultados ni la de Favoritos tienen icono de
     favorito.
-  - La barra de la pantalla principal tiene Búsqueda, Novedades, un botón redondo que abre la
-    tarjeta de socio y Favoritos.
+  - La barra de la pantalla principal tiene Búsqueda, Explorar, un botón redondo que abre la
+    tarjeta de socio, Novedades y Favoritos.
   - Los favoritos se muestran en una lista compacta. Cada uno tiene la portada, el título
     sin la mención de autoría (lo que va antes de " /"), y la signatura y la sala en la
     Biblioteca González Garcés. Si tiene varios ejemplares distintos, solo se muestra la
@@ -104,6 +114,8 @@ ISBN).
 - Detalle: opac-detail.pl (biblionumber={id}).
 - Obras de un autor: opac-search.pl (q=an:{número de autor}, branch_group_limit=branch:BC,
   sort_by=pubdate_dsc o pubdate_asc).
+- Explorar: opac-search.pl (q=*, limit=branch:BC, limit=index-term-genre.raw:{género},
+  sort_by=popularity_dsc, pubdate_dsc o pubdate_asc).
 - Novedades de cómic: opac-shelves.pl (op=view, shelfnumber=681, sortfield=dateadded,
   direction=desc) y su RSS (rss=1, op=view, shelfnumber=681).
 - Hoy devuelven HTML. Si existen formatos alternativos es una investigación pendiente.
