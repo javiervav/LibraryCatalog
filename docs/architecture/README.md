@@ -88,8 +88,12 @@ en debate y no deben implementarse.
 | [ADR-071](adr/ADR-071-comics-por-tematica.md) | De dónde salen los cómics de una temática (un nombre de género en castellano por temática) | Accepted (opción A; "acepto ADR-071, ADR-072 y ADR-073"; pasos E1 a E5 de `ui-models.md` 7.18 **LISTOS**) | 2026-12-30 | ADR-001, ADR-007, ADR-014, ADR-030, ADR-066, ADR-069 |
 | [ADR-072](adr/ADR-072-lista-de-obras-comun.md) | Una sola lista de obras para autores y temáticas | Accepted (opción A; misma cita que ADR-071) | 2026-12-30 | ADR-004, ADR-008, ADR-022, ADR-066, ADR-067, ADR-069 |
 | [ADR-073](adr/ADR-073-explorar-quinto-destino.md) | Explorar como quinto destino y tope de letra en la barra (sustituye en parte a ADR-045 y ADR-063) | Accepted (opción A; misma cita que ADR-071) | 2026-12-30 | ADR-036, ADR-045, ADR-063, ADR-067 |
+| [ADR-074](adr/ADR-074-ficha-solo-con-ejemplares-de-la-biblioteca.md) | Pedir la ficha solo con los ejemplares de la González Garcés | Accepted (opción A; "acepto el ADR-074"; paso Y1 de `ui-models.md` 7.19 **LISTO**) | 2026-12-30 | ADR-001, ADR-007, ADR-030, ADR-033 |
 
 ## Documentos
+
+**Ejemplares que faltan en la ficha (2026-12-30): vigente** (ADR-074 Accepted). `contracts.md` 4g, `ui-models.md` 7.19
+(paso Y1 **LISTO**), regla "desde Y1" en `conventions.md` y hechos en `koha-opac.md`, sección 5.
 
 **Explorar (2026-12-30): vigente** (ADR-071 a ADR-073 Accepted; diseño Approved, color A). `contracts.md` 3g y
 4f, `ui-models.md` 5k y 7.18 (pasos E1 a E5 **LISTOS**, en orden), `navigation.md` 6e, y secciones de `conventions.md` y

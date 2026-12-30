@@ -265,6 +265,22 @@ normalización.
   `schema.org` ni qué clase llevan.
 - Textos de estado en JS: `"Prestado"` y `"Prestado ata (%s)"`.
 
+### Paginación y filtro de ejemplares (2026-12-30)
+Fuente: tres páginas guardadas por el usuario de `biblionumber=2118251` (30 ejemplares) y su prueba en el navegador.
+- Verificado: la tabla trae 25 ejemplares por página. Los enlaces llevan `viewallitems=1`, `offset=25`,
+  `homebranch=`, `ob=dateaccessioned` y `sb=DESC` (alta más reciente primero). La página 1 tenía 25 filas y ninguna de
+  la González Garcés; la 2, cinco filas y una de esa biblioteca.
+- Verificado: el selector `select#homebranch` recarga con `biblionumber`, `viewallitems=1` y `homebranch={código}`.
+  Con `homebranch=BC` llega una sola fila, la de la biblioteca, sin paginación. La estructura es la misma, sin la
+  columna `item_notes`.
+- La pestaña "Exemplares ( 30 )" cuenta los de toda la red, también con el filtro.
+- Verificado con un código inexistente (`homebranch=ZZZ`, cuarta página guardada): sin redirección ni error. Sale
+  `div.alert.alert-warning` ("A túa biblioteca non ten exemplares, amosaremos os exemplares existentes noutras
+  bibliotecas"), el selector queda en `ALL` y se listan los de todas las bibliotecas, 25 por página.
+- **Sin verificar:** que una obra real sin ejemplares en `BC` responda igual, y si con más de 25 propios se pagina
+  también.
+- Uso en la app: [ADR-074](adr/ADR-074-ficha-solo-con-ejemplares-de-la-biblioteca.md) (Accepted).
+
 ## 5b. Listas públicas (`opac-shelves.pl`, 2026-12-29)
 Fuentes: tres páginas guardadas por el usuario con su sesión iniciada (lista 681 en orden por defecto,
 en orden descendente y RSS) y el código de Koha 18.11.03, leído con un resumidor. Lista 681: "BPC Miguel
@@ -1167,3 +1183,4 @@ no hizo peticiones. Propuesta en [ADR-053](adr/ADR-053-limpiar-gif-de-cegal-ante
 | `https://catalogo-rbgalicia.xunta.gal/cgi-bin/koha/opac-image.pl?thumbnail=1&biblionumber=1567555` (una petición de la sesión principal: 200, `image/png`, 44.950 bytes, 140 × 215 px, `Expires` inmediato) (6.10.3) | 2026-12-17 |
 | `https://static.cegal.es/imagenes/marcadas/9788415/978841562807.gif` (medición de la sesión principal: 200, `image/gif`, 43.557 bytes) (6.10.1) | 2026-12-17 |
 | https://git.koha-community.org/Koha-community/Koha/raw/branch/18.11.x/opac/opac-image.pl (segunda lectura: `-expires => '+30m'`, `NoImage` sin imagen) y https://git.koha-community.org/Koha-community/Koha/raw/branch/18.11.x/C4/Images.pm (`NoImage`: GIF de 1 × 1 px, 43 bytes, `image/gif`; miniatura PNG de 140 × 200 como máximo) (6.10.4) | 2026-12-17 |
+| `AbismoDelOlvido1.html`, `AbismoDelOlvido2.html` y `AbismoDelOlvidoBC.html`, guardadas por el usuario (sección 5, paginación y filtro) | 2026-12-30 |
