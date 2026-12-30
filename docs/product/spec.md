@@ -15,7 +15,9 @@ Incluido:
   González Garcés. Número total de resultados cuando el catálogo lo proporcione.
 - Detalle: portada, título, autor, año, editorial, ISBN, resumen y disponibilidad en la
   Biblioteca González Garcés. Para cada ejemplar de esa biblioteca: estado (disponible,
-  prestado hasta una fecha u otro motivo), signatura y sala.
+  prestado hasta una fecha u otro motivo), signatura y sala. El título va sin la mención de
+  autoría (lo que va antes de " /"); la mención se muestra en «Datos» como «Autoría», una
+  persona o función por línea, como «Función: nombre» cuando se puede distinguir (ADR-070).
 - Obras de un autor (ADR-066 a ADR-069):
   - Al final de la ficha, la sección «Autores» tiene una fila «Obras de {nombre}» por cada
     autor que el catálogo enlaza, incluidos traductores, coloristas y similares. Si el
@@ -89,8 +91,9 @@ ISBN).
 - La búsqueda se limita a los fondos de la Biblioteca González Garcés y la
   disponibilidad se muestra para esa biblioteca.
 - Interfaz solo en castellano. El contenido del catálogo se muestra tal como lo
-  devuelve la fuente, salvo el título en Favoritos y en Novedades, que se acorta, y el nombre
-  del autor en «Obras de…», que se muestra como «Nombre Apellido» y sin fechas.
+  devuelve la fuente, salvo el título en la ficha, Favoritos y Novedades, que se acorta, la
+  «Autoría» de la ficha, que se reordena, y el nombre del autor en «Obras de…», que se muestra
+  como «Nombre Apellido» y sin fechas.
 - Al abrir la app, como mucho una vez al día y nunca en segundo plano, se consulta el RSS de
   la lista de novedades. Es la única petición que no pide el usuario.
 - App nativa Android (Kotlin, Jetpack Compose). Las decisiones técnicas corresponden
