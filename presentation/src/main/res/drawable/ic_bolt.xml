@@ -1,0 +1,21 @@
+<!--
+  Source: Material Symbols by Google, icon "bolt" (style: Outlined),
+  https://github.com/google/material-design-icons
+  (symbols/web/bolt/materialsymbolsoutlined/bolt_24px.svg).
+  License: Apache License 2.0, https://www.apache.org/licenses/LICENSE-2.0
+  Modified: converted from SVG to Android Vector Drawable. The 960 canvas of the original
+  (viewBox "0 -960 960 960") is kept and the group moves its origin down by 960, so the
+  geometry is unchanged.
+  See THIRD_PARTY_NOTICES.md at the repository root.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="960"
+    android:viewportHeight="960">
+    <group android:translateY="960">
+        <path
+            android:fillColor="#FF000000"
+            android:pathData="m422-232 207-248H469l29-227-185 267h139l-30 208ZM320-80l40-280H160l360-520h80l-40 320h240L400-80h-80Zm151-390Z" />
+    </group>
+</vector>
