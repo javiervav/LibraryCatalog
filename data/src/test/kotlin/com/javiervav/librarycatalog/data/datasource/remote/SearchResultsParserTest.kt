@@ -1,5 +1,6 @@
 package com.javiervav.librarycatalog.data.datasource.remote
 
+import com.javiervav.librarycatalog.data.fixture
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
@@ -8,10 +9,6 @@ import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 class SearchResultsParserTest {
-
-    private fun fixture(name: String): String =
-        checkNotNull(javaClass.classLoader?.getResourceAsStream(name)) { "Missing $name" }
-            .use { it.readBytes().toString(Charsets.UTF_8) }
 
     @Test
     fun `real page gives every result with biblionumber and title`() {

@@ -1,5 +1,6 @@
 package com.javiervav.librarycatalog.data.datasource.remote
 
+import com.javiervav.librarycatalog.data.fixture
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
@@ -9,10 +10,6 @@ import kotlin.test.assertTrue
 import org.jsoup.Jsoup
 
 class ComicNewsPageParserTest {
-
-    private fun fixture(name: String): String =
-        checkNotNull(javaClass.classLoader?.getResourceAsStream(name)) { "Missing $name" }
-            .use { it.readBytes().toString(Charsets.UTF_8) }
 
     /** Invented HTML with the structure of the real list page. */
     private fun shelves(content: String): String =

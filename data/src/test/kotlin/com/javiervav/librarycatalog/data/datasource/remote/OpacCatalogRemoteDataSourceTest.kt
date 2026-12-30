@@ -2,6 +2,7 @@ package com.javiervav.librarycatalog.data.datasource.remote
 
 import com.javiervav.librarycatalog.data.di.AppInfo
 import com.javiervav.librarycatalog.data.di.DataModule
+import com.javiervav.librarycatalog.data.fixture
 import com.javiervav.librarycatalog.data.network.LanguageInterceptor
 import com.javiervav.librarycatalog.domain.model.BookOrderModel
 import com.javiervav.librarycatalog.domain.model.ComicThemeModel
@@ -29,10 +30,6 @@ import org.jsoup.Jsoup
  * [LanguageInterceptor], so the requests it records are the ones that would go on the wire.
  */
 class OpacCatalogRemoteDataSourceTest {
-
-    private fun fixture(name: String): String =
-        checkNotNull(javaClass.classLoader?.getResourceAsStream(name)) { "Missing $name" }
-            .use { it.readBytes().toString(Charsets.UTF_8) }
 
     private class Canned(val code: Int, val location: String? = null, val body: String = "") {
         fun response(request: Request): Response = Response.Builder()

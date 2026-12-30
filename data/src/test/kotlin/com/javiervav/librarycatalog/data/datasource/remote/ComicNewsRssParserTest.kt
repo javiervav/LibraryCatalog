@@ -1,5 +1,6 @@
 package com.javiervav.librarycatalog.data.datasource.remote
 
+import com.javiervav.librarycatalog.data.fixture
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
@@ -19,11 +20,6 @@ class ComicNewsRssParserTest {
         "\n\n<rss version=\"2.0\"><channel><title>List</title>" +
             "<link>https://example.org/cgi-bin/koha/opac-shelves.pl?shelfnumber=1</link>" +
             items.joinToString("") + "</channel></rss>"
-
-    private fun fixture(name: String): String =
-        checkNotNull(javaClass.classLoader?.getResourceAsStream(name)) { "Missing $name" }
-            .bufferedReader()
-            .use { it.readText() }
 
     @Test
     fun `reads every work of the real feed`() {

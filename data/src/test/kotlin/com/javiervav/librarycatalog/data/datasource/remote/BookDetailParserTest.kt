@@ -1,5 +1,6 @@
 package com.javiervav.librarycatalog.data.datasource.remote
 
+import com.javiervav.librarycatalog.data.fixture
 import com.javiervav.librarycatalog.data.model.AuthorDto
 import com.javiervav.librarycatalog.data.model.ItemDto
 import kotlin.test.Test
@@ -10,10 +11,6 @@ import kotlin.test.assertTrue
 import org.jsoup.Jsoup
 
 class BookDetailParserTest {
-
-    private fun fixture(name: String): String =
-        checkNotNull(javaClass.classLoader?.getResourceAsStream(name)) { "Missing $name" }
-            .use { it.readBytes().toString(Charsets.UTF_8) }
 
     private val realPage get() = fixture("detail-1803751.html")
 

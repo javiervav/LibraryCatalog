@@ -1,6 +1,7 @@
 package com.javiervav.librarycatalog.data.model
 
 import com.javiervav.librarycatalog.data.datasource.remote.parseBookDetail
+import com.javiervav.librarycatalog.data.fixture
 import com.javiervav.librarycatalog.domain.model.AuthorId
 import com.javiervav.librarycatalog.domain.model.AuthorModel
 import com.javiervav.librarycatalog.domain.model.BookCopyModel
@@ -160,8 +161,7 @@ class BookDetailConversionsTest {
 
     @Test
     fun `real page gives one available copy at the target library`() {
-        val html = checkNotNull(javaClass.classLoader?.getResourceAsStream("detail-1803751.html"))
-            .use { it.readBytes().toString(Charsets.UTF_8) }
+        val html = fixture("detail-1803751.html")
 
         val dto = parseBookDetail(html)
         val model = dto.toModel()
@@ -177,8 +177,7 @@ class BookDetailConversionsTest {
 
     @Test
     fun `real page checked out copy keeps its due date`() {
-        val html = checkNotNull(javaClass.classLoader?.getResourceAsStream("detail-1803751.html"))
-            .use { it.readBytes().toString(Charsets.UTF_8) }
+        val html = fixture("detail-1803751.html")
 
         val checkedOut = parseBookDetail(html).items.single { !it.isAvailable() }
 
@@ -201,8 +200,7 @@ class BookDetailConversionsTest {
 
     @Test
     fun `real detail page without COinS ISBN uses the visible ISBN for the cover`() {
-        val html = checkNotNull(javaClass.classLoader?.getResourceAsStream("detail-9788415628071.html"))
-            .use { it.readBytes().toString(Charsets.UTF_8) }
+        val html = fixture("detail-9788415628071.html")
 
         val dto = parseBookDetail(html)
 
@@ -214,8 +212,7 @@ class BookDetailConversionsTest {
 
     @Test
     fun `real detail page gives its cover ISBN-13 and the search conversion keeps it`() {
-        val html = checkNotNull(javaClass.classLoader?.getResourceAsStream("detail-1803751.html"))
-            .use { it.readBytes().toString(Charsets.UTF_8) }
+        val html = fixture("detail-1803751.html")
 
         val dto = parseBookDetail(html)
 
@@ -223,14 +220,9 @@ class BookDetailConversionsTest {
         assertEquals("9788432236372", dto.toSearchResultDto().toModel().coverIsbn)
     }
 
-    private fun detailFixture(name: String) =
-        checkNotNull(javaClass.classLoader?.getResourceAsStream(name))
-            .use { parseBookDetail(it.readBytes().toString(Charsets.UTF_8)) }
+    private fun detailFixture(name: String) = parseBookDetail(fixture(name))
 
-    private fun filteredDocument() = Jsoup.parse(
-        checkNotNull(javaClass.classLoader?.getResourceAsStream("detail-2118251-bc.html"))
-            .use { it.readBytes().toString(Charsets.UTF_8) },
-    )
+    private fun filteredDocument() = Jsoup.parse(fixture("detail-2118251-bc.html"))
 
     @Test
     fun `filtered page gives one available copy in detail and search`() {
@@ -269,11 +261,8 @@ class BookDetailConversionsTest {
 
     @Test
     fun `copies of other libraries mixed in the filtered page are dropped`() {
-        val others = Jsoup.parse(
-            checkNotNull(
-                javaClass.classLoader?.getResourceAsStream("detail-2118251-other-libraries.html"),
-            ).use { it.readBytes().toString(Charsets.UTF_8) },
-        ).select("table#holdingst tr[typeof=Offer]")
+        val others = Jsoup.parse(fixture("detail-2118251-other-libraries.html"))
+            .select("table#holdingst tr[typeof=Offer]")
         val document = filteredDocument()
         val body = checkNotNull(document.selectFirst("table#holdingst tbody"))
         body.prependChild(others[0].clone())
