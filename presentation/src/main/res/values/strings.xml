@@ -3,6 +3,7 @@
     <!-- Bottom navigation bar. Tab names fixed by docs/design/screens/favoritos.md (Spanish). -->
     <string name="nav_tab_search" tools:ignore="Typos">Búsqueda</string>
     <string name="nav_tab_favorites">Favoritos</string>
+    <string name="nav_tab_explore">Explorar</string>
     <string name="nav_tab_comic_news">Novedades</string>
     <!-- Spoken name of the Novedades tab while it shows the dot (novedades-comic.md, section 9). -->
     <string name="nav_tab_comic_news_unseen">Novedades, hay obras nuevas</string>
@@ -118,8 +119,7 @@
     <string name="explore_theme_erotic">Erótico</string>
 
     <!-- List of a comic theme. Text fixed by docs/design/screens/explorar.md, section 8. -->
-    <!-- UnusedResources ignored: nothing opens a theme until step E5 of Explore, which removes this. -->
-    <string name="themebooks_empty" tools:ignore="UnusedResources">No hay cómics de esta temática en la biblioteca</string>
+    <string name="themebooks_empty">No hay cómics de esta temática en la biblioteca</string>
 
     <!-- Favorites screen. Texts fixed by docs/design/screens/favoritos.md, section 5 (Spanish). -->
     <string name="favorites_title">Favoritos</string>

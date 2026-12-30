@@ -244,6 +244,7 @@ private const val CenterButtonLayerAlpha = 0.10f
 
 private fun TopLevelTab.iconRes(selected: Boolean): Int = when (this) {
     TopLevelTab.SEARCH -> R.drawable.ic_search
+    TopLevelTab.EXPLORE -> R.drawable.ic_explore
     TopLevelTab.COMIC_NEWS -> R.drawable.ic_auto_awesome
     TopLevelTab.FAVORITES -> if (selected) R.drawable.ic_favorite else R.drawable.ic_favorite_border
     // Drawn by BottomBarCenterButton, never as a regular tab.
@@ -252,6 +253,7 @@ private fun TopLevelTab.iconRes(selected: Boolean): Int = when (this) {
 
 private fun TopLevelTab.labelRes(): Int = when (this) {
     TopLevelTab.SEARCH -> R.string.nav_tab_search
+    TopLevelTab.EXPLORE -> R.string.nav_tab_explore
     TopLevelTab.COMIC_NEWS -> R.string.nav_tab_comic_news
     TopLevelTab.FAVORITES -> R.string.nav_tab_favorites
     TopLevelTab.MEMBER_CARDS -> R.string.nav_tab_member_cards

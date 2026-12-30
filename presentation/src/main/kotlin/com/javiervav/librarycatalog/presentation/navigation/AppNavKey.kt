@@ -22,6 +22,17 @@ data class Detail(val bookId: String, val visitId: String = "") : AppNavKey
 @Serializable
 data class AuthorBooks(val authorId: String, val authorName: String, val visitId: String) : AppNavKey
 
+/** Root of the Explore tab (ADR-073). */
+@Serializable
+data object Explore : AppNavKey
+
+/**
+ * Comics of a theme. [themeId] is the name of a ComicThemeUIModel. [visitId] makes each opening a
+ * separate entry (ADR-067).
+ */
+@Serializable
+data class ThemeBooks(val themeId: String, val visitId: String) : AppNavKey
+
 /** Root of the Favorites tab (ADR-036). */
 @Serializable
 data object Favorites : AppNavKey
