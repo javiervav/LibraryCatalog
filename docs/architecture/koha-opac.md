@@ -115,14 +115,16 @@ rige por el [ADR-001](adr/ADR-001-fuente-de-datos-catalogo.md).
 - Verificado en `Generos.html` (guardada por el usuario): el filtro "Xénero" es `li#index-term-genre_id`; cada
   valor lleva su recuento en `title` y enlaza con `limit=index-term-genre.raw:{nombre}`. Los nombres repiten la
   misma temática en castellano, en gallego y con grafías distintas.
-- Los códigos no cubren todas las obras de un género: superhéroes da 159 con sus dos códigos y 274 solo con el
-  nombre "Cómic de superhéroes" ([ADR-071](adr/ADR-071-comics-por-tematica.md)).
+- Los códigos no cubren todas las obras de un género: superhéroes da 159 con sus dos códigos y 311 con el nombre
+  "Cómic de superhéroes" en toda la BC ([ADR-071](adr/ADR-071-comics-por-tematica.md)). El 274 de `Generos.html` es
+  el recuento del filtro dentro de otra búsqueda (cómic europeo, americano o manga, en la BC), no el total.
 - La lista no distingue los cómics: en las filas miradas, el tipo de material es siempre "Monografía".
 - Deducción: el buscador es Elasticsearch (campo `.raw`), no Zebra. Afecta a lo dicho arriba sobre el campo 008.
 - Verificado por el usuario en el navegador, filtro por género: funciona `q=*&limit=branch%3ABC&limit=index-term-genre.raw:{valor}`
   con `sort_by=popularity_dsc`, y `{valor}` en Latin-1 codificado dos veces (`C%25F3mic%2520de%2520terror`). "Cómic de
-  terror", 160; "Cómic de superhéroes", 311; "Banda deseñada de terror", 31, todas entre las 160. Varios `limit` de
-  género se combinan con "y"; `offset=20` probado así. No funcionan: `OR` dentro de un `limit`, el género en `q`
+  terror", 160; "Cómic de superhéroes", 311; "Banda deseñada de terror", 31, todas entre las 160. Esas 31
+  están etiquetadas con el nombre en gallego, no escritas en gallego: así se lee "obras en gallego" en ADR-071, que
+  no se edita por estar Accepted. Varios `limit` de género se combinan con "y"; `offset=20` probado así. No funcionan: `OR` dentro de un `limit`, el género en `q`
   (cero resultados) ni `index-term-genre:` sin `.raw` (error).
 - **Sin verificar:** el orden por año con el filtro de género, y si la popularidad cuenta los préstamos de toda la Rede.
 

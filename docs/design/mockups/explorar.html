@@ -27,9 +27,9 @@
   .body > * { flex:none; }
   .sub { margin:0 0 4px; font-size:14px; line-height:20px; color:var(--var); }
   .grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
-  .tile { min-height:64px; border-radius:16px; background:var(--card); padding:12px; display:flex; align-items:center; gap:12px; font-size:14px; line-height:20px; font-weight:500; }
+  .tile { min-height:64px; border-radius:16px; background:var(--card); padding:12px 8px 12px 12px; display:flex; align-items:center; gap:8px; font-size:14px; line-height:20px; font-weight:500; }
   .tile .icon { color:var(--primary); }
-  .vert .tile { flex-direction:column; justify-content:center; text-align:center; gap:6px; min-height:88px; }
+  .vert .tile { flex-direction:column; justify-content:center; text-align:center; gap:6px; min-height:88px; padding:12px; }
   .one { grid-template-columns:1fr; }
   .big .tile { font-size:21px; line-height:28px; }
   .big .top { font-size:30px; } .big .sub { font-size:20px; line-height:26px; }
@@ -99,7 +99,7 @@
 </svg>
 
 <h1>Explorar — Approved 2026-12-30 (color A; B, prueba futura)</h1>
-<p class="note">Aproximación web, no una especificación nativa de Material 3. Ancho de 339 dp. Obras, años y portadas son de ejemplo; el número de obras también. Calavera, huella y flor son dibujos provisionales. Documento: screens/explorar.md.</p>
+<p class="note">Aproximación web, no una especificación nativa de Material 3. Ancho de 339 dp. Obras, años y portadas son de ejemplo; el número de obras también. Calavera, huella y flor son dibujos provisionales. Casilla: 8 dp entre icono y nombre y 8 dp al final; se estima que "Superhéroes" cabe entero a 339 dp solo hasta el 120 % de fuente. Documento: screens/explorar.md.</p>
 
 <h2>A. Aprobada</h2>
 <div class="row" id="main"></div>

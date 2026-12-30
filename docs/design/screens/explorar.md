@@ -30,6 +30,10 @@ transmitida por la sesión principal: "sí a las tres."
 2. Las etiquetas de la barra crecen como máximo hasta el 120 % de fuente.
 3. Las tarjetas de la lista de una temática llevan el autor.
 
+Ajuste del 2026-12-30, porque "Superhéroes" se partía a 339 dp con la letra al 115 %; respuesta
+literal del usuario, transmitida por la sesión principal: "sí, junta el icono y el nombre y sin
+vistas previas". En la casilla: 8 dp entre icono y nombre y 8 dp de relleno al final, en lugar de 12.
+
 ## 2. Propósito
 Descubrir cómics de la Biblioteca González Garcés sin saber qué buscar: elegir una temática y
 ojear sus obras, las más populares primero.
@@ -43,7 +47,7 @@ De arriba abajo:
 4. Barra inferior.
 
 **Casilla (dirección A, aprobada):** fondo `surfaceContainer`, esquina de 16 dp, alto mínimo
-64 dp, relleno de 12 dp; icono de 24 dp en su color (ver "Color en las casillas") a la izquierda, 12 dp y el nombre (14 sp
+64 dp, relleno de 12 dp salvo al final, de 8 dp; icono de 24 dp en su color (ver "Color en las casillas") a la izquierda, 8 dp y el nombre (14 sp
 medio, `onSurface`, hasta 2 líneas, sin elipsis). Toda la casilla se toca. Sin contadores (evita
 peticiones), sin portadas y sin fondos de color. Las dos casillas de una fila tienen el
 mismo alto.
@@ -71,12 +75,17 @@ Destino de la barra: `explore` (brújula). Los 15 nombres existen en el reposito
 `google/material-design-icons` (comprobado el 2026-12-30), con licencia Apache 2.0.
 
 **Medidas a 339 dp de ancho** (cálculo a mano, sin verificar en dispositivo): columnas de unos
-149 dp y unos 89 dp para el texto. "Ciencia ficción", "Intriga y misterio", "Vida cotidiana" y
-"Social y político" pasan a 2 líneas. Las 7 filas ocupan unos 500 dp, así que con letra normal
-deberían verse las 14 sin desplazar en un móvil de unos 800 dp de alto.
+149 dp y unos 97,5 dp para el texto. "Intriga y misterio" y "Social y político" pasan a 2 líneas;
+"Ciencia ficción" y "Vida cotidiana" quedan al límite. Las 7 filas ocupan unos 500 dp, así que con
+letra normal deberían verse las 14 sin desplazar en un móvil de unos 800 dp de alto.
 
 **Letra grande:** con la fuente al 130 % o más, 1 columna y la pantalla se desplaza (misma regla
 que Novedades). En 2 columnas se partirían palabras como "Superhéroes".
+
+**Límite estimado:** a 339 dp, "Superhéroes" solo cabe entero hasta el 120 % de fuente, y con muy
+poco margen (necesita unos 97 dp de los 97,5); entre el 121 % y el 129 % se espera que se parta.
+Extrapolado de la prueba del developer en emulador al 115 %; las medidas nuevas no se han
+comprobado.
 
 ### Direcciones consideradas
 
@@ -200,6 +209,9 @@ chips debajo. La cuadrícula de temáticas no cambiaría.
 - Al 200 % de fuente: 1 columna, nombres sin elipsis, las casillas crecen.
 
 ## 10. Para el architect
+Resuelto después en ADR-071: se consulta por nombre de género, no por código. Lo que sigue es lo
+que se preguntó.
+
 Información recibida de la sesión principal, no comprobada por el designer: la web filtra por
 código de materia (castellano `OR` gallego), ordena por `popularity_dsc` y devuelve de 12 a 1500
 obras por temática, en páginas de 20.
@@ -214,4 +226,4 @@ obras por temática, en páginas de 20.
 ## 11. Cambios que necesitaría la spec (la cambia el usuario)
 - Función nueva "Explorar": cómics por temática, ordenados por popularidad o año.
 - Barra: Búsqueda, Explorar, tarjeta, Novedades y Favoritos.
-- Fuentes de datos: la consulta por código de materia.
+- Fuentes de datos: la consulta por nombre de género (ADR-071).
