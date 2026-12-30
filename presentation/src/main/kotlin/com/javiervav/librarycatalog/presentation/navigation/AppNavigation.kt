@@ -11,6 +11,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
+import androidx.navigation3.runtime.NavBackStack
+import androidx.navigation3.runtime.NavEntry
 import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberDecoratedNavEntries
@@ -229,49 +231,11 @@ fun AppNavigation() {
         }
     }
 
-    // One set of decorators per stack (ADR-036): the inactive tab keeps its ViewModels and
-    // saveable state because its keys stay in its own stack.
-    val searchEntries = rememberDecoratedNavEntries(
-        backStack = searchStack,
-        entryDecorators = listOf(
-            rememberSaveableStateHolderNavEntryDecorator(),
-            rememberViewModelStoreNavEntryDecorator(),
-        ),
-        entryProvider = entryProvider,
-    )
-    val exploreEntries = rememberDecoratedNavEntries(
-        backStack = exploreStack,
-        entryDecorators = listOf(
-            rememberSaveableStateHolderNavEntryDecorator(),
-            rememberViewModelStoreNavEntryDecorator(),
-        ),
-        entryProvider = entryProvider,
-    )
-    val comicNewsEntries = rememberDecoratedNavEntries(
-        backStack = comicNewsStack,
-        entryDecorators = listOf(
-            rememberSaveableStateHolderNavEntryDecorator(),
-            rememberViewModelStoreNavEntryDecorator(),
-        ),
-        entryProvider = entryProvider,
-    )
-    val favoritesEntries = rememberDecoratedNavEntries(
-        backStack = favoritesStack,
-        entryDecorators = listOf(
-            rememberSaveableStateHolderNavEntryDecorator(),
-            rememberViewModelStoreNavEntryDecorator(),
-        ),
-        entryProvider = entryProvider,
-    )
-
-    val memberCardsEntries = rememberDecoratedNavEntries(
-        backStack = memberCardsStack,
-        entryDecorators = listOf(
-            rememberSaveableStateHolderNavEntryDecorator(),
-            rememberViewModelStoreNavEntryDecorator(),
-        ),
-        entryProvider = entryProvider,
-    )
+    val searchEntries = rememberTabEntries(searchStack, entryProvider)
+    val exploreEntries = rememberTabEntries(exploreStack, entryProvider)
+    val comicNewsEntries = rememberTabEntries(comicNewsStack, entryProvider)
+    val favoritesEntries = rememberTabEntries(favoritesStack, entryProvider)
+    val memberCardsEntries = rememberTabEntries(memberCardsStack, entryProvider)
 
     NavDisplay(
         entries = visibleStackTabs(currentTab).flatMap { tab ->
@@ -288,3 +252,20 @@ fun AppNavigation() {
         predictivePopTransitionSpec = { _ -> popTransition(this) },
     )
 }
+
+/**
+ * The entries of one tab. Each call remembers its own decorators (ADR-036): an inactive tab keeps
+ * its ViewModels and saveable state because its keys stay in its own stack.
+ */
+@Composable
+private fun rememberTabEntries(
+    backStack: NavBackStack<NavKey>,
+    entryProvider: (NavKey) -> NavEntry<NavKey>,
+): List<NavEntry<NavKey>> = rememberDecoratedNavEntries(
+    backStack = backStack,
+    entryDecorators = listOf(
+        rememberSaveableStateHolderNavEntryDecorator(),
+        rememberViewModelStoreNavEntryDecorator(),
+    ),
+    entryProvider = entryProvider,
+)

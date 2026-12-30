@@ -34,7 +34,11 @@ class DefaultFavoritesRepositoryTest {
             throw UnsupportedOperationException()
         }
 
-        override suspend fun searchByAuthor(authorityId: String, sortBy: String, offset: Int): SearchPageDto = throw UnsupportedOperationException()
+        override suspend fun searchByAuthor(
+            authorityId: String,
+            sortBy: String,
+            offset: Int,
+        ): SearchPageDto = throw UnsupportedOperationException()
 
         override suspend fun searchByGenre(
             genre: String,
@@ -54,7 +58,18 @@ class DefaultFavoritesRepositoryTest {
         items: List<ItemDto>,
         isbns: List<String> = emptyList(),
         slot: Boolean = false,
-    ) = BookDetailDto("9", "Title", listOf("Author"), ", 2020", null, isbns, null, items, slot, emptyList())
+    ) = BookDetailDto(
+        biblionumber = "9",
+        title = "Title",
+        authors = listOf("Author"),
+        rawDate = ", 2020",
+        publisher = null,
+        isbns = isbns,
+        summary = null,
+        items = items,
+        hasLocalCoverSlot = slot,
+        linkedAuthors = emptyList(),
+    )
 
     private fun item(library: String, call: String, available: Boolean) = ItemDto(
         homeLibrary = library,

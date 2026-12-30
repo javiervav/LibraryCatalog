@@ -64,9 +64,8 @@ class DetailViewModelTest {
 
     private val repository = ControlledRepository()
 
-    // Created per test, after the rule has set Dispatchers.Main: the load starts on creation.
     private val favorites = FakeFavoritesRepository()
-    private val viewModel by lazy { createViewModel(favorites) }
+    private lateinit var viewModel: DetailViewModel
 
     private fun createViewModel(favoritesRepository: FavoritesRepository) = DetailViewModel(
         bookId = BookId("42"),
@@ -84,9 +83,10 @@ class DetailViewModelTest {
         repository.calls.last().result.complete(Outcome.Success(book))
     }
 
+    // Not a property initializer: loading on creation needs the Main dispatcher set by the rule.
     @Before
-    fun createViewModel() {
-        viewModel
+    fun setUp() {
+        viewModel = createViewModel(favorites)
     }
 
     @Test
@@ -128,6 +128,23 @@ class DetailViewModelTest {
 
         repository.calls.last().result.complete(Outcome.Success(aBookDetailModel(title = "Dune")))
         assertIs<DetailLoadUIState.Content>(viewModel.state.value.load)
+    }
+
+    @Test
+    fun `a second failure after Retry shows the new error and can be retried again`() {
+        repository.calls.last().result.complete(Outcome.Failure(CatalogError.Network))
+        viewModel.onEvent(DetailUIEvent.Retry)
+        repository.calls.last().result.complete(Outcome.Failure(CatalogError.Source))
+
+        assertEquals(
+            DetailLoadUIState.Error(ErrorUIModel.ServiceUnavailable),
+            viewModel.state.value.load,
+        )
+
+        viewModel.onEvent(DetailUIEvent.Retry)
+
+        assertEquals(DetailLoadUIState.Loading, viewModel.state.value.load)
+        assertEquals(3, repository.calls.size)
     }
 
     @Test

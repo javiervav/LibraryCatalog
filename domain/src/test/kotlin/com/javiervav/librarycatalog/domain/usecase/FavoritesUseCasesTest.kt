@@ -7,6 +7,7 @@ import com.javiervav.librarycatalog.domain.model.FavoriteModel
 import com.javiervav.librarycatalog.domain.model.aBookDetailModel
 import com.javiervav.librarycatalog.domain.model.aFavoriteModel
 import com.javiervav.librarycatalog.domain.repository.FakeFavoritesRepository
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.launch
@@ -15,6 +16,7 @@ import kotlinx.coroutines.test.runTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
+@OptIn(ExperimentalCoroutinesApi::class)
 class FavoritesUseCasesTest {
     private val repository = FakeFavoritesRepository()
 

@@ -1,5 +1,6 @@
 package com.javiervav.librarycatalog.presentation.favorites
 
+import android.content.res.Resources
 import androidx.annotation.StringRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -28,7 +29,7 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -88,8 +89,7 @@ private fun AvailabilityCheckUIModel.isResult(): Boolean = when (this) {
  * cover, short title, call number and room of the first block and availability slot. No fixed
  * height: call number and room are never cut. Tapping the row (outside the button, also on the
  * slot texts "Ver ficha" and "Ya no está") opens the detail. It has no remove action (ADR-058).
- * Accessibility order: body, availability slot. The 72 x 96 dp cover is the accepted intermediate
- * state until T6.
+ * Accessibility order: body, availability slot.
  *
  * Move mode (ui-models.md, 5c.11): [onLongClick] (null when the mode cannot start) goes on the
  * body layer next to the click and enters the mode. With [moveMode] on, the availability slot is
@@ -122,16 +122,12 @@ internal fun FavoriteCard(
     // Only a single-block card has a check (ADR-040).
     val check = (copies as? FavoriteCopiesUIModel.SingleBlock)?.check
     val statusText = check?.let { stringResource(it.statusText()) }
-    val copiesSpoken = copiesSpoken(groups)
-    val bodyDescription = when (copies) {
-        is FavoriteCopiesUIModel.SingleBlock ->
-            spokenDescription(listOf(favorite.title) + copiesSpoken + listOfNotNull(statusText))
-        is FavoriteCopiesUIModel.MultipleBlocks -> spokenDescription(
-            listOf(favorite.title) + copiesSpoken +
-                pluralStringResource(R.plurals.favorites_more_copies_spoken, copies.moreCopies, copies.moreCopies) +
-                stringResource(R.string.favorites_see_availability_in_detail),
-        )
-    }
+    val bodyDescription = spokenCardDescription(
+        title = favorite.title,
+        copies = copies,
+        statusText = statusText,
+        texts = ResourceSpokenTexts(LocalResources.current),
+    )
     val shape = RoundedCornerShape(16.dp)
     val moveActions = moveActions(if (moveMode) emptySet() else moveSteps, onMoveStep)
 
@@ -256,20 +252,26 @@ private fun moveActions(steps: Set<MoveStep>, onMoveStep: (MoveStep) -> Unit): L
     }
 }
 
-/** Spoken form of the copies: "Signatura X. Sala Y." of the block shown, or "no copies". */
-@Composable
-private fun copiesSpoken(groups: List<ShelfMarkGroupUIModel>): List<String> {
-    if (groups.isEmpty()) return listOf(stringResource(R.string.favorites_no_copies))
-    return groups.map { group ->
-        val parts = listOfNotNull(
-            if (group.copies >= 2) pluralStringResource(R.plurals.favorites_copies_spoken, group.copies, group.copies) else null,
-            group.callNumber?.let { stringResource(R.string.favorites_call_number_spoken, it) }
-                ?: stringResource(R.string.favorites_call_number_missing),
-            group.location?.let { stringResource(R.string.favorites_location_spoken, it) }
-                ?: stringResource(R.string.favorites_location_missing),
-        )
-        parts.joinToString(separator = ". ")
-    }
+/** [SpokenTexts] of the string resources. */
+private class ResourceSpokenTexts(private val resources: Resources) : SpokenTexts {
+    override val noCopies get() = resources.getString(R.string.favorites_no_copies)
+    override val callNumberMissing
+        get() = resources.getString(R.string.favorites_call_number_missing)
+    override val locationMissing get() = resources.getString(R.string.favorites_location_missing)
+    override val seeAvailabilityInDetail
+        get() = resources.getString(R.string.favorites_see_availability_in_detail)
+
+    override fun copies(count: Int) =
+        resources.getQuantityString(R.plurals.favorites_copies_spoken, count, count)
+
+    override fun callNumber(value: String) =
+        resources.getString(R.string.favorites_call_number_spoken, value)
+
+    override fun location(value: String) =
+        resources.getString(R.string.favorites_location_spoken, value)
+
+    override fun moreCopies(count: Int) =
+        resources.getQuantityString(R.plurals.favorites_more_copies_spoken, count, count)
 }
 
 /**

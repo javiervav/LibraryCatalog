@@ -7,9 +7,9 @@ import com.javiervav.librarycatalog.domain.model.ComicThemeModel
 import com.javiervav.librarycatalog.domain.model.SearchPageModel
 import com.javiervav.librarycatalog.domain.model.aBookSummaryModel
 import com.javiervav.librarycatalog.domain.repository.FakeCatalogRepository
-import kotlinx.coroutines.test.runTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlinx.coroutines.test.runTest
 
 class GetComicsByThemeUseCaseTest {
     private val repository = FakeCatalogRepository()

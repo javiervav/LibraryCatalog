@@ -77,6 +77,22 @@ class FavoritesMoveTest {
     }
 
     @Test
+    fun `availableSteps of a card that is not in the list is empty`() {
+        assertEquals(emptySet(), availableSteps(listOf("a", "b"), "z"))
+        assertEquals(emptySet(), availableSteps(listOf("a"), "a"))
+    }
+
+    @Test
+    fun `availableSteps offers exactly the steps that change the order`() {
+        val list = listOf("a", "b", "c", "d")
+
+        for ((index, id) in list.withIndex()) {
+            val changing = MoveStep.entries.filter { list.moved(id, it) != list }.toSet()
+            assertEquals(changing, availableStepsAt(index, list.size), "index=$index")
+        }
+    }
+
+    @Test
     fun `availableSteps in a list of two`() {
         val list = listOf("a", "b")
         assertEquals(setOf(MoveStep.DOWN, MoveStep.BOTTOM), availableSteps(list, "a"))

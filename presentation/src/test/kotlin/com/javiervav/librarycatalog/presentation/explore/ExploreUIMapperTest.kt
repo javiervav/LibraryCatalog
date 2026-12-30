@@ -30,6 +30,29 @@ class ExploreUIMapperTest {
         assertEquals(14, expected.map { it.second }.toSet().size)
     }
 
+    /** Also catches two constants that trade their tiles, which keeps the order and the names. */
+    @Test
+    fun `each label searches its own theme`() {
+        val expected = mapOf(
+            R.string.explore_theme_adventure to ComicThemeModel.ADVENTURE,
+            R.string.explore_theme_fantasy to ComicThemeModel.FANTASY,
+            R.string.explore_theme_science_fiction to ComicThemeModel.SCIENCE_FICTION,
+            R.string.explore_theme_horror to ComicThemeModel.HORROR,
+            R.string.explore_theme_mystery to ComicThemeModel.MYSTERY,
+            R.string.explore_theme_humor to ComicThemeModel.HUMOR,
+            R.string.explore_theme_historical to ComicThemeModel.HISTORICAL,
+            R.string.explore_theme_biographical to ComicThemeModel.BIOGRAPHICAL,
+            R.string.explore_theme_everyday_life to ComicThemeModel.EVERYDAY_LIFE,
+            R.string.explore_theme_social_political to ComicThemeModel.SOCIAL_POLITICAL,
+            R.string.explore_theme_superhero to ComicThemeModel.SUPERHERO,
+            R.string.explore_theme_manga to ComicThemeModel.MANGA,
+            R.string.explore_theme_romance to ComicThemeModel.ROMANCE,
+            R.string.explore_theme_erotic to ComicThemeModel.EROTIC,
+        )
+
+        assertEquals(expected, ComicThemeUIModel.entries.associate { it.labelRes to it.toModel() })
+    }
+
     @Test
     fun `maps every tile to its own domain theme`() {
         val themes = ComicThemeUIModel.entries.map { it.toModel() }

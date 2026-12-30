@@ -18,7 +18,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.text.InlineTextContent
 import androidx.compose.foundation.text.appendInlineContent
@@ -157,7 +157,8 @@ internal fun FavoritesScreen(
 
     /** M13: announces the position of [id] in [order] if the rules say so. */
     fun announceMove(id: String, order: List<String>, repeating: Boolean, released: Boolean) {
-        val title = (state as? FavoritesUIState.Content)?.favorites?.firstOrNull { it.id == id }?.title ?: return
+        val favorites = (state as? FavoritesUIState.Content)?.favorites ?: return
+        val title = favorites.firstOrNull { it.id == id }?.title ?: return
         announcer.announce(title, order.indexOf(id) + 1, order.size, repeating, released)
     }
 
@@ -169,16 +170,22 @@ internal fun FavoritesScreen(
         }
     }
 
-    /** One step of a tap ([repeating] false) or of the hold-to-repeat. Returns whether the order changed. */
+    /**
+     * One step of a tap ([repeating] false) or of the hold-to-repeat. Returns whether the order
+     * changed.
+     */
     fun applyStep(step: MoveStep, repeating: Boolean): Boolean {
         if (!move.step(step)) return false
         val id = move.movingId ?: return false
         val order = move.draftOrder ?: return false
         // M4: a brief tick when the card reaches the first or the last position.
-        if (order.first() == id || order.last() == id) haptic.performHapticFeedback(HapticFeedbackType.SegmentTick)
+        if (order.first() == id || order.last() == id) {
+            haptic.performHapticFeedback(HapticFeedbackType.SegmentTick)
+        }
         announceMove(id, order, repeating = repeating, released = false)
         // M6: animated after a tap, instant during the repetition.
-        keepVisibleRequest = KeepVisibleRequest((keepVisibleRequest?.sequence ?: 0) + 1, animate = !repeating)
+        val sequence = (keepVisibleRequest?.sequence ?: 0) + 1
+        keepVisibleRequest = KeepVisibleRequest(sequence, animate = !repeating)
         return true
     }
 
@@ -378,16 +385,19 @@ private fun FavoritesList(
             contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 0.dp, bottom = 16.dp),
             verticalArrangement = Arrangement.spacedBy(4.dp),
         ) {
-            items(favorites, key = { it.id }) { favorite ->
+            itemsIndexed(favorites, key = { _, favorite -> favorite.id }) { index, favorite ->
                 val id = favorite.id
-                // M2: the long press goes on the body layer; the availability button sits above it and
-                // keeps its touch. Null when the mode cannot start.
-                val canEnter = canEnterMoveMode(favorites.size, move.pendingOrder != null, move.isActive)
-                // M12: the TalkBack steps that make sense here; none in the mode or with a pending order.
-                val steps = if (canEnter) availableSteps(favorites.map { it.id }, id) else emptySet()
+                // M2: the long press goes on the body layer; the availability button sits above
+                // it and keeps its touch. Null when the mode cannot start.
+                val canEnter =
+                    canEnterMoveMode(favorites.size, move.pendingOrder != null, move.isActive)
+                // M12: the TalkBack steps that make sense here; none in the mode or with a pending
+                // order.
+                val steps = if (canEnter) availableStepsAt(index, favorites.size) else emptySet()
                 FavoriteCard(
                     favorite = favorite,
-                    // M9: while an order is pending every tap is ignored (and in the mode there are none).
+                    // M9: while an order is pending every tap is ignored (and in the mode there are
+                    // none).
                     onClick = { if (move.tapsEnabled) onBookClick(id) },
                     onRefreshClick = { if (move.tapsEnabled) onRefreshClick(id) },
                     modifier = Modifier.animateItem(
@@ -449,7 +459,12 @@ private const val IconMarker = "[check]"
  * M6: brings the card [id] fully into view with [marginPx] (animated after a tap). If it is not
  * among the visible items (to the first or the last position of a long list), jumps to it.
  */
-private suspend fun LazyListState.keepVisible(id: String, order: List<String>, marginPx: Float, animate: Boolean) {
+private suspend fun LazyListState.keepVisible(
+    id: String,
+    order: List<String>,
+    marginPx: Float,
+    animate: Boolean,
+) {
     val info = layoutInfo
     val item = info.visibleItemsInfo.firstOrNull { it.key == id }
     if (item == null) {

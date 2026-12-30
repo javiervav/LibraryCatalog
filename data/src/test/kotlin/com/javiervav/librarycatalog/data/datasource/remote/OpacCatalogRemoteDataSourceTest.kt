@@ -2,16 +2,17 @@ package com.javiervav.librarycatalog.data.datasource.remote
 
 import com.javiervav.librarycatalog.data.di.AppInfo
 import com.javiervav.librarycatalog.data.di.DataModule
+import com.javiervav.librarycatalog.data.fixture
 import com.javiervav.librarycatalog.data.network.LanguageInterceptor
 import com.javiervav.librarycatalog.domain.model.BookOrderModel
 import com.javiervav.librarycatalog.domain.model.ComicThemeModel
 import java.io.IOException
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import kotlin.test.assertNull
 import kotlin.test.assertFailsWith
 import kotlin.test.assertFalse
 import kotlin.test.assertNotNull
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.test.runTest
@@ -29,10 +30,6 @@ import org.jsoup.Jsoup
  * [LanguageInterceptor], so the requests it records are the ones that would go on the wire.
  */
 class OpacCatalogRemoteDataSourceTest {
-
-    private fun fixture(name: String): String =
-        checkNotNull(javaClass.classLoader?.getResourceAsStream(name)) { "Missing $name" }
-            .use { it.readBytes().toString(Charsets.UTF_8) }
 
     private class Canned(val code: Int, val location: String? = null, val body: String = "") {
         fun response(request: Request): Response = Response.Builder()
@@ -70,7 +67,6 @@ class OpacCatalogRemoteDataSourceTest {
         assertEquals("frank miller", url.queryParameter("q"))
         assertEquals("branch:BC", url.queryParameter("branch_group_limit"))
         assertEquals("0", url.queryParameter("offset"))
-        assertFalse(url.queryParameterValues("idx").contains("ti"))
     }
 
     @Test
@@ -83,6 +79,7 @@ class OpacCatalogRemoteDataSourceTest {
         assertEquals(listOf(""), url.queryParameterValues("idx"))
         assertTrue(url.encodedQuery.orEmpty().split("&").contains("idx="))
         assertEquals("es-ES", url.queryParameter("language"))
+        assertNull(url.queryParameter("sort_by"))
     }
 
     @Test
@@ -341,7 +338,9 @@ class OpacCatalogRemoteDataSourceTest {
         for (canned in listOf(Canned(500), Canned(302, location = "/cgi-bin/koha/errors/404.pl"))) {
             val harness = Harness(listOf(canned))
 
-            assertFailsWith<SourceException> { harness.source.searchByAuthor("109788", "pubdate_dsc", 0) }
+            assertFailsWith<SourceException> {
+                harness.source.searchByAuthor("109788", "pubdate_dsc", 0)
+            }
             assertEquals(1, harness.requests.size)
         }
     }

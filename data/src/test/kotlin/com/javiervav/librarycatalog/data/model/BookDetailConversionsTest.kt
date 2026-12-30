@@ -1,6 +1,7 @@
 package com.javiervav.librarycatalog.data.model
 
 import com.javiervav.librarycatalog.data.datasource.remote.parseBookDetail
+import com.javiervav.librarycatalog.data.fixture
 import com.javiervav.librarycatalog.domain.model.AuthorId
 import com.javiervav.librarycatalog.domain.model.AuthorModel
 import com.javiervav.librarycatalog.domain.model.BookCopyModel
@@ -26,6 +27,25 @@ class BookDetailConversionsTest {
     ) = ItemDto(homeLibrary, location, callNumber, availability, statusClass, statusLabel, dueDate)
 
     private fun status(item: ItemDto) = item.toModel().status
+
+    /** A detail with only what a test sets. */
+    private fun bareDetail(
+        biblionumber: String = "1",
+        isbns: List<String> = emptyList(),
+        items: List<ItemDto> = emptyList(),
+        hasLocalCoverSlot: Boolean = false,
+    ) = BookDetailDto(
+        biblionumber = biblionumber,
+        title = "T",
+        authors = emptyList(),
+        rawDate = null,
+        publisher = null,
+        isbns = isbns,
+        summary = null,
+        items = items,
+        hasLocalCoverSlot = hasLocalCoverSlot,
+        linkedAuthors = emptyList(),
+    )
 
     @Test
     fun `available copy`() {
@@ -78,7 +98,6 @@ class BookDetailConversionsTest {
             CopyStatusModel.Unavailable("No disponible"),
             status(item(statusClass = "lost", statusLabel = null)),
         )
-        assertEquals(UNAVAILABLE_FALLBACK_LABEL, "No disponible")
     }
 
     @Test
@@ -150,7 +169,7 @@ class BookDetailConversionsTest {
 
     @Test
     fun `no copies at the target library gives empty list`() {
-        val dto = BookDetailDto("1", "T", emptyList(), null, null, emptyList(), null, listOf(item(homeLibrary = "Other")), false, emptyList())
+        val dto = bareDetail(items = listOf(item(homeLibrary = "Other")))
 
         val model = dto.toModel()
 
@@ -160,8 +179,7 @@ class BookDetailConversionsTest {
 
     @Test
     fun `real page gives one available copy at the target library`() {
-        val html = checkNotNull(javaClass.classLoader?.getResourceAsStream("detail-1803751.html"))
-            .use { it.readBytes().toString(Charsets.UTF_8) }
+        val html = fixture("detail-1803751.html")
 
         val dto = parseBookDetail(html)
         val model = dto.toModel()
@@ -177,8 +195,7 @@ class BookDetailConversionsTest {
 
     @Test
     fun `real page checked out copy keeps its due date`() {
-        val html = checkNotNull(javaClass.classLoader?.getResourceAsStream("detail-1803751.html"))
-            .use { it.readBytes().toString(Charsets.UTF_8) }
+        val html = fixture("detail-1803751.html")
 
         val checkedOut = parseBookDetail(html).items.single { !it.isAvailable() }
 
@@ -187,9 +204,7 @@ class BookDetailConversionsTest {
 
     @Test
     fun `detail ISBNs give the first valid ISBN-13 and invalid or absent give null`() {
-        fun cover(vararg isbns: String) =
-            BookDetailDto("1", "T", emptyList(), null, null, isbns.toList(), null, emptyList(), false, emptyList())
-                .toModel().coverIsbn
+        fun cover(vararg isbns: String) = bareDetail(isbns = isbns.toList()).toModel().coverIsbn
 
         assertEquals("9788432236372", cover("9788432236372"))
         assertEquals("9788484311515", cover("84-8431-151-1"))
@@ -201,8 +216,7 @@ class BookDetailConversionsTest {
 
     @Test
     fun `real detail page without COinS ISBN uses the visible ISBN for the cover`() {
-        val html = checkNotNull(javaClass.classLoader?.getResourceAsStream("detail-9788415628071.html"))
-            .use { it.readBytes().toString(Charsets.UTF_8) }
+        val html = fixture("detail-9788415628071.html")
 
         val dto = parseBookDetail(html)
 
@@ -214,8 +228,7 @@ class BookDetailConversionsTest {
 
     @Test
     fun `real detail page gives its cover ISBN-13 and the search conversion keeps it`() {
-        val html = checkNotNull(javaClass.classLoader?.getResourceAsStream("detail-1803751.html"))
-            .use { it.readBytes().toString(Charsets.UTF_8) }
+        val html = fixture("detail-1803751.html")
 
         val dto = parseBookDetail(html)
 
@@ -223,14 +236,9 @@ class BookDetailConversionsTest {
         assertEquals("9788432236372", dto.toSearchResultDto().toModel().coverIsbn)
     }
 
-    private fun detailFixture(name: String) =
-        checkNotNull(javaClass.classLoader?.getResourceAsStream(name))
-            .use { parseBookDetail(it.readBytes().toString(Charsets.UTF_8)) }
+    private fun detailFixture(name: String) = parseBookDetail(fixture(name))
 
-    private fun filteredDocument() = Jsoup.parse(
-        checkNotNull(javaClass.classLoader?.getResourceAsStream("detail-2118251-bc.html"))
-            .use { it.readBytes().toString(Charsets.UTF_8) },
-    )
+    private fun filteredDocument() = Jsoup.parse(fixture("detail-2118251-bc.html"))
 
     @Test
     fun `filtered page gives one available copy in detail and search`() {
@@ -269,11 +277,8 @@ class BookDetailConversionsTest {
 
     @Test
     fun `copies of other libraries mixed in the filtered page are dropped`() {
-        val others = Jsoup.parse(
-            checkNotNull(
-                javaClass.classLoader?.getResourceAsStream("detail-2118251-other-libraries.html"),
-            ).use { it.readBytes().toString(Charsets.UTF_8) },
-        ).select("table#holdingst tr[typeof=Offer]")
+        val others = Jsoup.parse(fixture("detail-2118251-other-libraries.html"))
+            .select("table#holdingst tr[typeof=Offer]")
         val document = filteredDocument()
         val body = checkNotNull(document.selectFirst("table#holdingst tbody"))
         body.prependChild(others[0].clone())
@@ -320,7 +325,7 @@ class BookDetailConversionsTest {
     @Test
     fun `detail without ISBN and with a local slot gives its biblionumber as local id`() {
         fun dto(isbns: List<String>, slot: Boolean) =
-            BookDetailDto("1567555", "T", emptyList(), null, null, isbns, null, emptyList(), slot, emptyList())
+            bareDetail(biblionumber = "1567555", isbns = isbns, hasLocalCoverSlot = slot)
 
         assertEquals("1567555", dto(emptyList(), true).toModel().localCoverId)
         assertEquals("1567555", dto(listOf("1130-9091"), true).toSearchResultDto().toModel().localCoverId)

@@ -1,6 +1,7 @@
 package com.javiervav.librarycatalog.data.model
 
 import com.javiervav.librarycatalog.data.datasource.remote.parseSearchResults
+import com.javiervav.librarycatalog.data.fixture
 import com.javiervav.librarycatalog.domain.model.BookId
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -81,8 +82,7 @@ class SearchConversionsTest {
 
     @Test
     fun `real batman page gives a cover ISBN for rows with ISBN and null for the five without`() {
-        val html = checkNotNull(javaClass.classLoader?.getResourceAsStream("search-batman-caballero-maldito.html"))
-            .use { it.readBytes().toString(Charsets.UTF_8) }
+        val html = fixture("search-batman-caballero-maldito.html")
 
         val models = parseSearchResults(html).results.map { it.toModel() }.associateBy { it.id.value }
 
@@ -98,8 +98,7 @@ class SearchConversionsTest {
 
     @Test
     fun `real keyword page gives cover ISBN-13 for valid slots and null for local ones`() {
-        val html = checkNotNull(javaClass.classLoader?.getResourceAsStream("search-keyword-frank-miller.html"))
-            .use { it.readBytes().toString(Charsets.UTF_8) }
+        val html = fixture("search-keyword-frank-miller.html")
 
         val models = parseSearchResults(html).results.map { it.toModel() }
 
@@ -112,9 +111,7 @@ class SearchConversionsTest {
 
     @Test
     fun `real lists give the local cover id of the rows with a local slot and null for the rest`() {
-        fun models(name: String) = checkNotNull(javaClass.classLoader?.getResourceAsStream(name))
-            .use { parseSearchResults(it.readBytes().toString(Charsets.UTF_8)) }
-            .results.map { it.toModel() }
+        fun models(name: String) = parseSearchResults(fixture(name)).results.map { it.toModel() }
 
         val batman = models("search-batman-caballero-maldito.html")
         val batmanIds = setOf("1567555", "961610", "446580", "1247575", "446591")

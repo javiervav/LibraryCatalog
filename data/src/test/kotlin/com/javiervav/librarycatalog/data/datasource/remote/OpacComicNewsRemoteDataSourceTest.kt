@@ -2,6 +2,7 @@ package com.javiervav.librarycatalog.data.datasource.remote
 
 import com.javiervav.librarycatalog.data.di.AppInfo
 import com.javiervav.librarycatalog.data.di.DataModule
+import com.javiervav.librarycatalog.data.fixture
 import java.io.IOException
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -20,10 +21,6 @@ import okhttp3.ResponseBody.Companion.toResponseBody
  * client, so no request leaves the JVM and the recorded ones are those that would go on the wire.
  */
 class OpacComicNewsRemoteDataSourceTest {
-
-    private fun fixture(name: String): String =
-        checkNotNull(javaClass.classLoader?.getResourceAsStream(name)) { "Missing $name" }
-            .use { it.readBytes().toString(Charsets.UTF_8) }
 
     private class Harness(
         code: Int = 200,

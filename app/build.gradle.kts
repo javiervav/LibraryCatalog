@@ -35,8 +35,28 @@ android {
         keystorePropertiesFile.inputStream().use { keystoreProperties.load(it) }
     }
 
+    // The first required key that is missing or blank in an existing file.
+    val missingKeystoreKey =
+        listOf("storeFile", "storePassword", "keyAlias", "keyPassword")
+            .takeIf { keystorePropertiesFile.exists() }
+            ?.firstOrNull { keystoreProperties.getProperty(it).isNullOrBlank() }
+
+    // An incomplete file fails only the tasks that sign the release, so debug, tests and lint
+    // still run. The message names the missing key; it never prints a value.
+    if (missingKeystoreKey != null) {
+        val message = "keystore.properties: missing key '$missingKeystoreKey' (see ADR-019)"
+        val checkReleaseSigning = tasks.register("checkReleaseSigning") {
+            doLast { throw GradleException(message) }
+        }
+        tasks.configureEach {
+            if (name == "packageRelease" || name == "signReleaseBundle") {
+                dependsOn(checkReleaseSigning)
+            }
+        }
+    }
+
     signingConfigs {
-        if (keystorePropertiesFile.exists()) {
+        if (keystorePropertiesFile.exists() && missingKeystoreKey == null) {
             create("release") {
                 storeFile = file(keystoreProperties.getProperty("storeFile"))
                 storePassword = keystoreProperties.getProperty("storePassword")

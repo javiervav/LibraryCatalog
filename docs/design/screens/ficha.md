@@ -29,6 +29,12 @@ la mención de responsabilidad del título, una línea por función. El usuario 
 vez de \",\", se muestre \":\"" y, al verlo, dijo (transmitido por la sesión principal): "Me
 gusta, actualiza el diseño y haz commit".
 
+Autores (Approved, 2026-12-29): nueva última sección, con una fila "Obras de {nombre}" por
+autor. Palabras del usuario, transmitidas por la sesión principal: "sí, \"Autores\" y \"Obras de
+Jeph Loeb\"". Detalle en [mas-de-este-autor.md](mas-de-este-autor.md), secciones 2 y 3, y mockup
+[mas-de-este-autor.html](../mockups/mas-de-este-autor.html) (ficha.html no la dibuja). Integrado
+aquí el 2026-12-30.
+
 ## Propósito
 Mostrar los datos de un libro y, sobre todo, si hay ejemplares disponibles en la Biblioteca
 González Garcés y dónde encontrarlos (estado, signatura y sala de cada uno).
@@ -63,6 +69,11 @@ ficha. El resto, de arriba abajo, en una sola columna con scroll:
 3. **Datos** (solo si hay alguno): Autoría (ver "Reglas de presentación de datos"), editorial e
    ISBN (uno por línea si hay varios), en este orden.
 4. **Resumen** (solo si existe): texto recortado a unas 6 líneas con la acción "Leer más".
+5. **Autores** (solo si el catálogo enlaza alguno): siempre la última sección. Un grupo tonal
+   con una fila "Obras de {nombre}" y cheurón por cada autor, sin máximo, en el orden del
+   catálogo (incluye traductores, coloristas y otros colaboradores, sin distinguirlos). Un autor
+   sin enlace no tiene fila. No se comprueba antes si tiene más obras. Al desplegar el resumen,
+   la sección baja con él.
 
 ### Título en la barra superior
 - El mismo texto que el título de la cabecera (acortado), titleMedium, una línea con elipsis,
@@ -105,6 +116,9 @@ Los campos se apilan en vertical (no en columnas) para que aguanten fuentes gran
 - **Etiqueta de otro estado:** tal cual la da el OPAC, sin traducir ni reescribir.
 - **Autores:** todos, uno por línea o separados por comas según el ancho; en la ficha no se
   abrevia con "y otros" (a diferencia de la lista).
+- **Nombre en la sección "Autores":** "Nombre Apellido", sin fechas ("Loeb, Jeph (1958- )" es
+  "Jeph Loeb"). Se quita el paréntesis final; si queda exactamente una coma, se intercambian las
+  dos partes; en otro caso se muestra tal cual. La cabecera no cambia.
 - **Año, editorial, ISBN y resumen ausentes:** no se muestra la etiqueta ni un hueco. Si no
   hay autoría, editorial ni ISBN, no aparece la sección "Datos". Si no hay resumen, no aparece
   "Resumen".
@@ -120,13 +134,13 @@ Los campos se apilan en vertical (no en columnas) para que aguanten fuentes gran
 
 | # | Estado | Qué ve la persona usuaria |
 |---|--------|---------------------------|
-| 1 | Ideal | Cabecera, ejemplares, datos y resumen (mockup 1 y 2). |
+| 1 | Ideal | Cabecera, ejemplares, datos, resumen (mockup 1 y 2) y autores. La sección "Autores" no aparece en los estados 2, 5, 6 ni 9. |
 | 2 | Cargando | Esqueleto completo de la ficha: un bloque de 80 × 120 dp para la portada junto a las barras de título, autor y año, un título de sección y dos tarjetas de ejemplar fantasma, con brillo suave animado. Se mantiene hasta que llega la respuesta o el error. Sin texto visible; los lectores de pantalla oyen "Cargando ficha…". La barra superior con atrás sigue activa y cancela la petición. |
 | 3 | (Retirado) | Antes: espera larga con aviso y "Cancelar". Eliminado el 2026-12-07 (open-questions.md, entradas 22-23). |
 | 4 | (Descartado) | Antes: cargando con los datos del resultado (título, autores y año). Descartado el 2026-12-07 (open-questions.md, pregunta 18): a la ficha solo se le pasa el identificador del libro. Se podría retomar con un ADR nuevo si la carga resulta lenta en uso real. |
 | 5 | Error sin conexión | Icono, "Sin conexión", texto y "Reintentar". Si el libro es favorito, corazón relleno en la barra superior. |
 | 6 | Error del servicio | Icono, "El catálogo no responde", texto y "Reintentar". Si el libro es favorito, corazón relleno en la barra superior. Cubre también las respuestas del catálogo que no se reconocen como "no existe" (estado 9). |
-| 7 | Sin ejemplares | Cabecera y datos con la tarjeta "Sin ejemplares en la Biblioteca González Garcés". |
+| 7 | Sin ejemplares | Cabecera y datos con la tarjeta "Sin ejemplares en la Biblioteca González Garcés". La sección "Autores" se muestra igual. |
 | 8 | Datos incompletos | Se omite lo que falta, salvo la signatura y la sala del ejemplar (mockup 9). |
 | 9 | Ya no está en el catálogo | Icono de información, "Ya no está en el catálogo" y "Este libro ya no se encuentra en el catálogo." Sin "Reintentar" y sin corazón. Si el libro es favorito, botón "Quitar de favoritos". Mockup: favoritos.html, B5. |
 
@@ -138,10 +152,14 @@ corazón desaparece, porque sin ficha cargada no se puede volver a añadir; la p
 su error, sin snackbar ni confirmación. Al pulsar "Reintentar" rige de nuevo el estado 2.
 
 ## Interacciones
-- **Entrar:** al tocar un resultado de la lista. La petición se lanza al entrar.
-- **Atrás** (flecha o gesto del sistema): vuelve a los resultados con la lista y la
-  posición conservadas (viable según el architect, pregunta 17(c)). Si hay una petición en
-  curso, se cancela. Al volver se aplica el mismo desvanecimiento con la flecha y con el
+- **Entrar:** al tocar un resultado de la lista (o una obra en otra lista de la app). La
+  petición se lanza al entrar.
+- **Tocar una fila de "Autores":** abre la lista de obras de ese autor
+  ([mas-de-este-autor.md](mas-de-este-autor.md)); la petición se lanza entonces, nunca antes.
+  Atrás vuelve a la ficha. Cada ficha o lista que se abre se carga de cero.
+- **Atrás** (flecha o gesto del sistema): vuelve a la pantalla de origen; desde Búsqueda, a los
+  resultados con la lista y la posición conservadas (viable según el architect, pregunta 17(c)).
+  Si hay una petición en curso, se cancela. Al volver se aplica el mismo desvanecimiento con la flecha y con el
   gesto o botón del sistema (sin animación predictiva que reduce la pantalla). La ficha se abre con la transición por defecto del sistema de
   navegación, sin transición de contenedor propia.
 - **Rotar la pantalla** conserva la ficha abierta.
@@ -180,6 +198,8 @@ su error, sin snackbar ni confirmación. Al pulsar "Reintentar" rige de nuevo el
 | Etiquetas de datos | Autoría / Editorial / ISBN |
 | Sección resumen | Resumen |
 | Ampliar / recortar | Leer más / Leer menos |
+| Sección autores | Autores |
+| Fila de autor | Obras de {nombre} |
 | Portada con imagen (descripción, solo voz) | Ampliar portada |
 | Cargando (solo anuncio para lector de pantalla, no visible) | Cargando ficha… |
 | Sin conexión, título | Sin conexión |
@@ -198,6 +218,8 @@ su error, sin snackbar ni confirmación. Al pulsar "Reintentar" rige de nuevo el
   "Ejemplar 1 de 3. Disponible. Signatura N RUSH qui. Sala Sala préstamo." Las secciones
   ("Dónde encontrarlo", "Datos", "Resumen") son encabezados para navegar entre ellas.
 - "Leer más" anuncia su estado (contraído / expandido).
+- "Autores" es encabezado; cada fila es un botón de 56 dp como mínimo que se lee "Obras de
+  {nombre}" (el cheurón no se lee). Con fuente grande la fila pasa a 2 o más líneas, sin elipsis.
 - El corazón es un botón de 48 dp con descripción de acción ("Añadir a favoritos" / "Quitar
   de favoritos"); al cambiar, el lector de pantalla anuncia el nuevo estado. El estado 9 se
   anuncia con prioridad alta. La forma (contorno / relleno) distingue los estados además del

@@ -135,6 +135,24 @@ class SearchViewModelTest {
     }
 
     @Test
+    fun `a second failure after Retry shows the new error and can be retried again`() {
+        viewModel.onEvent(SearchUIEvent.Search("dune"))
+        repository.calls.last().result.complete(Outcome.Failure(CatalogError.Network))
+        viewModel.onEvent(SearchUIEvent.Retry)
+        repository.calls.last().result.complete(Outcome.Failure(CatalogError.Source))
+
+        assertEquals(
+            SearchUIState.Error("dune", ErrorUIModel.ServiceUnavailable),
+            viewModel.state.value,
+        )
+
+        viewModel.onEvent(SearchUIEvent.Retry)
+
+        assertEquals(SearchUIState.Loading("dune"), viewModel.state.value)
+        assertEquals(3, repository.calls.size)
+    }
+
+    @Test
     fun `Retry outside Error does nothing`() {
         searchWithResults()
 
@@ -218,6 +236,22 @@ class SearchViewModelTest {
 
         assertEquals(3, results().books.size)
         assertEquals(NextPageUIState.Idle, results().nextPage)
+    }
+
+    @Test
+    fun `a second next page failure keeps the books and can be retried again`() {
+        searchWithResults()
+        viewModel.onEvent(SearchUIEvent.LoadNextPage)
+        repository.calls.last().result.complete(Outcome.Failure(CatalogError.Network))
+        viewModel.onEvent(SearchUIEvent.RetryNextPage)
+        repository.calls.last().result.complete(Outcome.Failure(CatalogError.Source))
+
+        assertEquals(NextPageUIState.Failed, results().nextPage)
+        assertEquals(2, results().books.size)
+
+        viewModel.onEvent(SearchUIEvent.RetryNextPage)
+
+        assertEquals(listOf(0, 1, 1, 1), repository.calls.map { it.page })
     }
 
     @Test

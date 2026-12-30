@@ -151,7 +151,7 @@ fun MemberCardImageScreen(
 
     LightSystemBarIcons()
 
-    val transformableState = rememberTransformableState { zoomChange, panChange, _ ->
+    val transformableState = rememberTransformableState { _, zoomChange, panChange, _ ->
         // Pinch zooms around the centre; the drag moves the zoomed image.
         transform = transform.transformedBy(zoomChange, panChange, Offset.Zero, fitted, container)
     }

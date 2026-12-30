@@ -6,8 +6,9 @@ recomendadas" (texto de la lista vacía). El fichero conserva su nombre.
 
 Estado: **Approved** (2026-12-29). Palabras del usuario, transmitidas por la sesión principal:
 "apruebo el diseño sin número de obras", corregido acto seguido con "Quiero el número de obras" y,
-sobre qué número mostrar, "sí, usa el número real". Queda pendiente integrarlo en
-[ficha.md](ficha.md), experience.md y visual-criteria.md (sección 9).
+sobre qué número mostrar, "sí, usa el número real". Integrado el 2026-12-30 en
+[ficha.md](ficha.md), [experience.md](../experience.md) y
+[visual-criteria.md](../visual-criteria.md) (secciones 5 a 7).
 
 **Cambio del 2026-12-29 tras probarlo** (palabras del usuario, transmitidas por la sesión
 principal): "Quiero cambiar una cosa: Que cuando hago click sobre ver las obras de algún autor, que
@@ -167,8 +168,9 @@ de origen no tiene ejemplares en la biblioteca y el autor no tiene otras allí.
   autor la web anuncia 16 resultados y la página trae 13, sin página siguiente; los títulos
   colaborativos aparecen.
 - Preguntas técnicas en [../../open-questions.md](../../open-questions.md) (2026-12-29).
-- Pendiente tras la aprobación: cambian ficha.md, experience.md y visual-criteria.md; `docs/product/spec.md`
-  lo actualiza el usuario; icono nuevo `chevron_right` (lo acredita el developer).
+- Tras la aprobación: integrado en ficha.md, experience.md y visual-criteria.md (2026-12-30);
+  `docs/product/spec.md` ya recoge la función; el icono `chevron_right` está acreditado en
+  `THIRD_PARTY_NOTICES.md`.
 
 ## 10. Ordenar la lista por fecha
 

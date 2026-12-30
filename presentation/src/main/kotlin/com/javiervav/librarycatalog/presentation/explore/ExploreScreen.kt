@@ -41,6 +41,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.javiervav.librarycatalog.presentation.R
+import com.javiervav.librarycatalog.presentation.common.TabTopBar
 import com.javiervav.librarycatalog.presentation.search.MaxContentWidth
 import kotlinx.coroutines.flow.drop
 
@@ -81,7 +82,7 @@ fun ExploreScreen(
             contentAlignment = Alignment.TopCenter,
         ) {
             Column(modifier = Modifier.widthIn(max = MaxContentWidth).fillMaxSize()) {
-                ExploreTopBar()
+                TabTopBar(title = stringResource(R.string.explore_title))
                 Column(
                     modifier = Modifier
                         .fillMaxSize()
@@ -100,25 +101,6 @@ fun ExploreScreen(
                 }
             }
         }
-    }
-}
-
-/** Small top bar with the title (a heading), as in the other tabs. */
-@Composable
-private fun ExploreTopBar(modifier: Modifier = Modifier) {
-    Box(
-        modifier = modifier
-            .fillMaxWidth()
-            .height(56.dp)
-            .padding(horizontal = 16.dp),
-        contentAlignment = Alignment.CenterStart,
-    ) {
-        Text(
-            text = stringResource(R.string.explore_title),
-            modifier = Modifier.semantics { heading() },
-            style = MaterialTheme.typography.titleLarge,
-            color = MaterialTheme.colorScheme.onSurface,
-        )
     }
 }
 

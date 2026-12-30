@@ -32,9 +32,13 @@ class BookListViewModelTest {
     /** Repository whose calls stay suspended until the test completes them. */
     private class ControlledRepository : CatalogRepository {
         val requests = mutableListOf<Request>()
-        private val results = mutableListOf<CompletableDeferred<Outcome<SearchPageModel, CatalogError>>>()
+        private val results =
+            mutableListOf<CompletableDeferred<Outcome<SearchPageModel, CatalogError>>>()
 
-        fun complete(outcome: Outcome<SearchPageModel, CatalogError>, request: Int = results.lastIndex) {
+        fun complete(
+            outcome: Outcome<SearchPageModel, CatalogError>,
+            request: Int = results.lastIndex,
+        ) {
             results[request].complete(outcome)
         }
 
@@ -54,8 +58,10 @@ class BookListViewModelTest {
         ): Outcome<SearchPageModel, CatalogError> =
             suspendRequest(Request(BookListSource.Author(authorId), order, page))
 
-        override suspend fun searchBooks(query: String, page: Int): Outcome<SearchPageModel, CatalogError> =
-            error("Not used by the book list tests")
+        override suspend fun searchBooks(
+            query: String,
+            page: Int,
+        ): Outcome<SearchPageModel, CatalogError> = error("Not used by the book list tests")
 
         override suspend fun getComicsByTheme(
             theme: ComicThemeModel,
@@ -82,8 +88,8 @@ class BookListViewModelTest {
         )
     }
 
-    // Not a property initializer: it loads on creation and needs the Main dispatcher set by the rule.
-    // The tests of a theme open their own list.
+    // Not a property initializer: it loads on creation and needs the Main dispatcher set by the
+    // rule. The tests of a theme open their own list.
     @Before
     fun openAuthor() = open(BookListSource.Author(authorId))
 
@@ -97,7 +103,8 @@ class BookListViewModelTest {
     private fun themeRequest(page: Int, order: BookOrderModel = BookOrderModel.MOST_POPULAR) =
         Request(theme, order, page)
 
-    private fun change(order: BookOrderUIModel) = viewModel.onEvent(BookListUIEvent.ChangeOrder(order))
+    private fun change(order: BookOrderUIModel) =
+        viewModel.onEvent(BookListUIEvent.ChangeOrder(order))
 
     private fun page(vararg ids: String, hasMore: Boolean = false) =
         Outcome.Success(
@@ -191,6 +198,21 @@ class BookListViewModelTest {
         assertEquals(listOf(request(0), request(1), request(1)), repository.requests)
         repository.complete(page("2"))
         assertEquals(listOf("1", "2"), books().books.map { it.id })
+    }
+
+    @Test
+    fun `retrying a next page keeps the oldest first order`() {
+        repository.complete(page("1", "2"))
+        change(BookOrderUIModel.OLDEST_FIRST)
+        repository.complete(page("2", hasMore = true))
+        viewModel.onEvent(BookListUIEvent.LoadNextPage)
+        repository.complete(Outcome.Failure(CatalogError.Network))
+
+        viewModel.onEvent(BookListUIEvent.RetryNextPage)
+        repository.complete(page("1"))
+
+        assertEquals(listOf(request(0), oldest(0), oldest(1), oldest(1)), repository.requests)
+        assertEquals(listOf("2", "1"), books().books.map { it.id })
     }
 
     @Test

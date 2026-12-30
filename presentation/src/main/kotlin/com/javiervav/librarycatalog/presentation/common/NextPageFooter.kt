@@ -1,5 +1,6 @@
 package com.javiervav.librarycatalog.presentation.common
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -28,7 +29,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.javiervav.librarycatalog.presentation.R
 
-/** Design state 6. */
+/** Footer of a list while its next page loads. */
 @Composable
 internal fun LoadingMoreIndicator() {
     Box(
@@ -41,9 +42,16 @@ internal fun LoadingMoreIndicator() {
     }
 }
 
-/** Design state 7. The loaded list stays; automatic loading stops until "Reintentar". */
+/**
+ * Footer of a list whose next page failed. The loaded list stays; automatic loading stops until
+ * "Reintentar". The texts are those of a search unless the screen gives its own.
+ */
 @Composable
-internal fun NextPageError(onRetryClick: () -> Unit) {
+internal fun NextPageError(
+    onRetryClick: () -> Unit,
+    @StringRes messageRes: Int = R.string.search_next_page_error,
+    @StringRes retryRes: Int = R.string.search_action_retry,
+) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -63,14 +71,14 @@ internal fun NextPageError(onRetryClick: () -> Unit) {
                 tint = MaterialTheme.colorScheme.error,
             )
             Text(
-                text = stringResource(R.string.search_next_page_error),
+                text = stringResource(messageRes),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurface,
                 textAlign = TextAlign.Center,
             )
         }
         FilledTonalButton(onClick = onRetryClick, modifier = Modifier.heightIn(min = 48.dp)) {
-            Text(stringResource(R.string.search_action_retry))
+            Text(stringResource(retryRes))
         }
     }
 }

@@ -101,6 +101,21 @@ class CoverImageTest {
     }
 
     @Test
+    fun `a 2 to 3 image in a 2 to 3 box keeps its proportion inside the border`() {
+        // Inside the border the box is 62 x 94, a little taller than 2:3: the width decides.
+        assertEquals(IntSize(64, 95), fittedCoverFrame(IntSize(64, 96), Size(200f, 300f), 1))
+    }
+
+    @Test
+    fun `the frame fills a box with no room inside its border`() {
+        val narrow = IntSize(2, 96)
+        val short = IntSize(64, 2)
+
+        assertEquals(narrow, fittedCoverFrame(narrow, Size(200f, 300f), 1))
+        assertEquals(short, fittedCoverFrame(short, Size(200f, 300f), 1))
+    }
+
+    @Test
     fun `the frame fills the box without a usable image size`() {
         val box = IntSize(72, 96)
         assertEquals(box, fittedCoverFrame(box, Size.Unspecified, 1))

@@ -23,7 +23,9 @@ class AuthorDisplayNameTest {
 
     @Test
     fun `a name with two commas is kept without the final parenthesis`() {
-        assertEquals("King, Martin Luther, Jr.", authorDisplayName("King, Martin Luther, Jr. (1929-1968)"))
+        val shown = authorDisplayName("King, Martin Luther, Jr. (1929-1968)")
+
+        assertEquals("King, Martin Luther, Jr.", shown)
     }
 
     @Test
