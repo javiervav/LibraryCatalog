@@ -7,11 +7,14 @@ sealed interface BookListSource {
     data class Author(val id: AuthorId) : BookListSource
 }
 
+/** By year only: the order by popularity is not offered for the books of an author (ADR-071). */
+private val AUTHOR_ORDERS = listOf(
+    BookOrderUIModel.NEWEST_FIRST,
+    BookOrderUIModel.OLDEST_FIRST,
+)
+
 /** Orders offered in the menu, in menu order. The first one is the initial order. */
 internal val BookListSource.orders: List<BookOrderUIModel>
     get() = when (this) {
-        is BookListSource.Author -> listOf(
-            BookOrderUIModel.NEWEST_FIRST,
-            BookOrderUIModel.OLDEST_FIRST,
-        )
+        is BookListSource.Author -> AUTHOR_ORDERS
     }
