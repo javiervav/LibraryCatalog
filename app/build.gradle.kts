@@ -35,18 +35,33 @@ android {
         keystorePropertiesFile.inputStream().use { keystoreProperties.load(it) }
     }
 
+    // The first required key that is missing or blank in an existing file.
+    val missingKeystoreKey =
+        listOf("storeFile", "storePassword", "keyAlias", "keyPassword")
+            .takeIf { keystorePropertiesFile.exists() }
+            ?.firstOrNull { keystoreProperties.getProperty(it).isNullOrBlank() }
+
+    // An incomplete file fails only the tasks that sign the release, so debug, tests and lint
+    // still run. The message names the missing key; it never prints a value.
+    if (missingKeystoreKey != null) {
+        val message = "keystore.properties: missing key '$missingKeystoreKey' (see ADR-019)"
+        val checkReleaseSigning = tasks.register("checkReleaseSigning") {
+            doLast { throw GradleException(message) }
+        }
+        tasks.configureEach {
+            if (name == "packageRelease" || name == "signReleaseBundle") {
+                dependsOn(checkReleaseSigning)
+            }
+        }
+    }
+
     signingConfigs {
-        if (keystorePropertiesFile.exists()) {
+        if (keystorePropertiesFile.exists() && missingKeystoreKey == null) {
             create("release") {
-                // Names the missing key; it never prints a value.
-                fun required(key: String): String =
-                    requireNotNull(keystoreProperties.getProperty(key)?.takeIf { it.isNotBlank() }) {
-                        "keystore.properties: missing key '$key' (see ADR-019)"
-                    }
-                storeFile = file(required("storeFile"))
-                storePassword = required("storePassword")
-                keyAlias = required("keyAlias")
-                keyPassword = required("keyPassword")
+                storeFile = file(keystoreProperties.getProperty("storeFile"))
+                storePassword = keystoreProperties.getProperty("storePassword")
+                keyAlias = keystoreProperties.getProperty("keyAlias")
+                keyPassword = keystoreProperties.getProperty("keyPassword")
             }
         }
     }
