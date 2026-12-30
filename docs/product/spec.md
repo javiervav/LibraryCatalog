@@ -111,7 +111,8 @@ ISBN).
 
 ## Fuentes de datos (a validar por el architect)
 - Búsqueda por palabras clave: opac-search.pl (idx= vacío, q={query}, branch_group_limit=branch:BC).
-- Detalle: opac-detail.pl (biblionumber={id}).
+- Detalle: opac-detail.pl (biblionumber={id}, viewallitems=1, homebranch=BC: solo los
+  ejemplares de la Biblioteca González Garcés).
 - Obras de un autor: opac-search.pl (q=an:{número de autor}, branch_group_limit=branch:BC,
   sort_by=pubdate_dsc o pubdate_asc).
 - Explorar: opac-search.pl (q=*, limit=branch:BC, limit=index-term-genre.raw:{género},
