@@ -9,10 +9,10 @@ import com.javiervav.librarycatalog.domain.model.ComicThemeModel
 import java.io.IOException
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import kotlin.test.assertNull
 import kotlin.test.assertFailsWith
 import kotlin.test.assertFalse
 import kotlin.test.assertNotNull
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.test.runTest
@@ -79,6 +79,7 @@ class OpacCatalogRemoteDataSourceTest {
         assertEquals(listOf(""), url.queryParameterValues("idx"))
         assertTrue(url.encodedQuery.orEmpty().split("&").contains("idx="))
         assertEquals("es-ES", url.queryParameter("language"))
+        assertNull(url.queryParameter("sort_by"))
     }
 
     @Test
@@ -337,7 +338,9 @@ class OpacCatalogRemoteDataSourceTest {
         for (canned in listOf(Canned(500), Canned(302, location = "/cgi-bin/koha/errors/404.pl"))) {
             val harness = Harness(listOf(canned))
 
-            assertFailsWith<SourceException> { harness.source.searchByAuthor("109788", "pubdate_dsc", 0) }
+            assertFailsWith<SourceException> {
+                harness.source.searchByAuthor("109788", "pubdate_dsc", 0)
+            }
             assertEquals(1, harness.requests.size)
         }
     }

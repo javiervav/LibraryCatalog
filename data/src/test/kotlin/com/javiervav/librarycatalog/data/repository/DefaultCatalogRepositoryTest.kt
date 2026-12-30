@@ -42,7 +42,11 @@ class DefaultCatalogRepositoryTest {
 
         val authorCalls = mutableListOf<Triple<String, String, Int>>()
 
-        override suspend fun searchByAuthor(authorityId: String, sortBy: String, offset: Int): SearchPageDto {
+        override suspend fun searchByAuthor(
+            authorityId: String,
+            sortBy: String,
+            offset: Int,
+        ): SearchPageDto {
             authorCalls += Triple(authorityId, sortBy, offset)
             return searchBehavior()
         }
@@ -65,14 +69,21 @@ class DefaultCatalogRepositoryTest {
     }
 
     private val page = SearchPageDto(
-        results = listOf(SearchResultDto("7", "Title", listOf("Author"), ", 1999", true, emptyList(), false)),
+        results = listOf(
+            SearchResultDto("7", "Title", listOf("Author"), ", 1999", true, emptyList(), false),
+        ),
         hasNextPage = true,
         totalCount = 1,
     )
 
+    private fun repository(
+        remote: FakeRemote,
+        local: FakeFavoritesLocalDataSource = FakeFavoritesLocalDataSource(),
+    ) = DefaultCatalogRepository(remote, local)
+
     @Test
     fun `success converts the page to the domain model`() = runTest {
-        val repository = DefaultCatalogRepository(FakeRemote { page }, FakeFavoritesLocalDataSource())
+        val repository = repository(FakeRemote { page })
 
         val outcome = repository.searchBooks("quijote", 0)
 
@@ -96,33 +107,35 @@ class DefaultCatalogRepositoryTest {
 
     @Test
     fun `IOException is Network`() = runTest {
-        val repository = DefaultCatalogRepository(FakeRemote { throw IOException("down") }, FakeFavoritesLocalDataSource())
+        val repository = repository(FakeRemote { throw IOException("down") })
 
         assertEquals(Outcome.Failure(CatalogError.Network), repository.searchBooks("a", 0))
     }
 
     @Test
     fun `SourceException is Source`() = runTest {
-        val repository = DefaultCatalogRepository(FakeRemote { throw SourceException("bad") }, FakeFavoritesLocalDataSource())
+        val repository = repository(FakeRemote { throw SourceException("bad") })
 
         assertEquals(Outcome.Failure(CatalogError.Source), repository.searchBooks("a", 0))
     }
 
     @Test
     fun `cancellation is rethrown`() = runTest {
-        val repository = DefaultCatalogRepository(FakeRemote { throw CancellationException("cancelled") }, FakeFavoritesLocalDataSource())
+        val repository = repository(FakeRemote { throw CancellationException("cancelled") })
 
         assertFailsWith<CancellationException> { repository.searchBooks("a", 0) }
     }
 
     private fun authorPage(vararg ids: String, totalCount: Int?) = SearchPageDto(
-        results = ids.map { SearchResultDto(it, "Title", emptyList(), null, true, emptyList(), false) },
+        results = ids.map {
+            SearchResultDto(it, "Title", emptyList(), null, true, emptyList(), false)
+        },
         hasNextPage = false,
         totalCount = totalCount,
     )
 
     private suspend fun booksByAuthor(dto: SearchPageDto, page: Int = 0) =
-        DefaultCatalogRepository(FakeRemote { dto }, FakeFavoritesLocalDataSource())
+        repository(FakeRemote { dto })
             .getBooksByAuthor(AuthorId("109788"), BookOrderModel.NEWEST_FIRST, page)
 
     @Test
@@ -156,9 +169,12 @@ class DefaultCatalogRepositoryTest {
             IOException("down") to CatalogError.Network,
             SourceException("bad") to CatalogError.Source,
         )) {
-            val repository = DefaultCatalogRepository(FakeRemote { throw failure }, FakeFavoritesLocalDataSource())
+            val repository = repository(FakeRemote { throw failure })
 
-            assertEquals(Outcome.Failure(expected), repository.getBooksByAuthor(AuthorId("1"), BookOrderModel.NEWEST_FIRST, 0))
+            assertEquals(
+                Outcome.Failure(expected),
+                repository.getBooksByAuthor(AuthorId("1"), BookOrderModel.NEWEST_FIRST, 0),
+            )
         }
     }
 
@@ -215,10 +231,20 @@ class DefaultCatalogRepositoryTest {
     }
 
     private fun storedFavorite(id: String, coverIsbn: String? = null) = FavoriteWithShelfMarks(
-        favorite = FavoriteEntity(id, "T", null, addedOrder = 0, coverIsbn = coverIsbn, localCoverId = null),
+        favorite = FavoriteEntity(
+            biblionumber = id,
+            title = "T",
+            year = null,
+            addedOrder = 0,
+            coverIsbn = coverIsbn,
+            localCoverId = null,
+        ),
         authors = emptyList(),
         shelfMarks = listOf(ShelfMarkEntity(id, 0, "OLD", "Sala")),
     )
+
+    private fun availableItem(library: String, callNumber: String) =
+        ItemDto(library, "Sala", callNumber, "InStock", "available", "Dispoñible", null)
 
     private fun detailDto(isbns: List<String> = listOf("1"), slot: Boolean = false) = BookDetailDto(
         biblionumber = "9",
@@ -229,8 +255,8 @@ class DefaultCatalogRepositoryTest {
         isbns = isbns,
         summary = null,
         items = listOf(
-            ItemDto("Town – Miguel González Garcés", "Sala", "N A", "InStock", "available", "Dispoñible", null),
-            ItemDto("Other library", "Sala", "N B", "InStock", "available", "Dispoñible", null),
+            availableItem("Town – Miguel González Garcés", "N A"),
+            availableItem("Other library", "N B"),
         ),
         hasLocalCoverSlot = slot,
         linkedAuthors = emptyList(),
@@ -240,7 +266,7 @@ class DefaultCatalogRepositoryTest {
     fun `detail success converts and asks for the biblionumber`() = runTest {
         val remote = FakeRemote(detailBehavior = { detailDto() })
 
-        val outcome = DefaultCatalogRepository(remote, FakeFavoritesLocalDataSource()).getBookDetail(BookId("9"))
+        val outcome = repository(remote).getBookDetail(BookId("9"))
 
         val value = (outcome as Outcome.Success).value
         assertEquals(listOf("9"), remote.detailCalls)

@@ -56,7 +56,11 @@ class FakeCatalogRepository : CatalogRepository {
         return bookDetailResult
     }
 
-    override suspend fun getBooksByAuthor(authorId: AuthorId, order: BookOrderModel, page: Int): Outcome<SearchPageModel, CatalogError> {
+    override suspend fun getBooksByAuthor(
+        authorId: AuthorId,
+        order: BookOrderModel,
+        page: Int,
+    ): Outcome<SearchPageModel, CatalogError> {
         _booksByAuthorCalls += BooksByAuthorCall(authorId, order, page)
         return booksByAuthorResult
     }

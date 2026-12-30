@@ -7,9 +7,9 @@ import com.javiervav.librarycatalog.domain.model.BookOrderModel
 import com.javiervav.librarycatalog.domain.model.SearchPageModel
 import com.javiervav.librarycatalog.domain.model.aBookSummaryModel
 import com.javiervav.librarycatalog.domain.repository.FakeCatalogRepository
-import kotlinx.coroutines.test.runTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlinx.coroutines.test.runTest
 
 class GetBooksByAuthorUseCaseTest {
     private val repository = FakeCatalogRepository()
@@ -24,7 +24,13 @@ class GetBooksByAuthorUseCaseTest {
 
         assertEquals(Outcome.Success(page), result)
         assertEquals(
-            listOf(FakeCatalogRepository.BooksByAuthorCall(AuthorId("109788"), BookOrderModel.OLDEST_FIRST, 2)),
+            listOf(
+                FakeCatalogRepository.BooksByAuthorCall(
+                    AuthorId("109788"),
+                    BookOrderModel.OLDEST_FIRST,
+                    2,
+                ),
+            ),
             repository.booksByAuthorCalls,
         )
     }

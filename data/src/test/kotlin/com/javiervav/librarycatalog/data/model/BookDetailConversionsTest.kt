@@ -28,6 +28,25 @@ class BookDetailConversionsTest {
 
     private fun status(item: ItemDto) = item.toModel().status
 
+    /** A detail with only what a test sets. */
+    private fun bareDetail(
+        biblionumber: String = "1",
+        isbns: List<String> = emptyList(),
+        items: List<ItemDto> = emptyList(),
+        hasLocalCoverSlot: Boolean = false,
+    ) = BookDetailDto(
+        biblionumber = biblionumber,
+        title = "T",
+        authors = emptyList(),
+        rawDate = null,
+        publisher = null,
+        isbns = isbns,
+        summary = null,
+        items = items,
+        hasLocalCoverSlot = hasLocalCoverSlot,
+        linkedAuthors = emptyList(),
+    )
+
     @Test
     fun `available copy`() {
         val model = item("InStock", "available", "Dispoñible", null).toModel()
@@ -150,7 +169,7 @@ class BookDetailConversionsTest {
 
     @Test
     fun `no copies at the target library gives empty list`() {
-        val dto = BookDetailDto("1", "T", emptyList(), null, null, emptyList(), null, listOf(item(homeLibrary = "Other")), false, emptyList())
+        val dto = bareDetail(items = listOf(item(homeLibrary = "Other")))
 
         val model = dto.toModel()
 
@@ -185,9 +204,7 @@ class BookDetailConversionsTest {
 
     @Test
     fun `detail ISBNs give the first valid ISBN-13 and invalid or absent give null`() {
-        fun cover(vararg isbns: String) =
-            BookDetailDto("1", "T", emptyList(), null, null, isbns.toList(), null, emptyList(), false, emptyList())
-                .toModel().coverIsbn
+        fun cover(vararg isbns: String) = bareDetail(isbns = isbns.toList()).toModel().coverIsbn
 
         assertEquals("9788432236372", cover("9788432236372"))
         assertEquals("9788484311515", cover("84-8431-151-1"))
@@ -308,7 +325,7 @@ class BookDetailConversionsTest {
     @Test
     fun `detail without ISBN and with a local slot gives its biblionumber as local id`() {
         fun dto(isbns: List<String>, slot: Boolean) =
-            BookDetailDto("1567555", "T", emptyList(), null, null, isbns, null, emptyList(), slot, emptyList())
+            bareDetail(biblionumber = "1567555", isbns = isbns, hasLocalCoverSlot = slot)
 
         assertEquals("1567555", dto(emptyList(), true).toModel().localCoverId)
         assertEquals("1567555", dto(listOf("1130-9091"), true).toSearchResultDto().toModel().localCoverId)

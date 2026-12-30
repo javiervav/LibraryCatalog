@@ -79,7 +79,8 @@ class BookListReducerTest {
 
     @Test
     fun `announced number of the first page is shown while there are more pages`() {
-        val state = first(page("1", hasMore = true, total = 15)).next(page("2", hasMore = true, total = 99))
+        val state = first(page("1", hasMore = true, total = 15))
+            .next(page("2", hasMore = true, total = 99))
 
         assertEquals(15, state.books().shownCount)
     }
@@ -100,7 +101,9 @@ class BookListReducerTest {
 
     @Test
     fun `number is kept after a next page failure`() {
-        val state = reduce(first(page("1", hasMore = true, total = 15)), BookListMutation.NextPageFailed)
+        val loaded = first(page("1", hasMore = true, total = 15))
+
+        val state = reduce(loaded, BookListMutation.NextPageFailed)
 
         assertEquals(NextPageUIState.Failed, state.books().nextPage)
         assertEquals(15, state.books().shownCount)
@@ -116,7 +119,8 @@ class BookListReducerTest {
 
     @Test
     fun `first page failure is Error and LoadStarted goes back to Loading`() {
-        val failed = reduce(BookListUIState.Loading(newest), BookListMutation.FirstPageFailed(CatalogError.Source))
+        val failure = BookListMutation.FirstPageFailed(CatalogError.Source)
+        val failed = reduce(BookListUIState.Loading(newest), failure)
 
         assertEquals(BookListUIState.Error(ErrorUIModel.ServiceUnavailable, newest, null), failed)
         assertEquals(BookListUIState.Loading(newest), reduce(failed, BookListMutation.LoadStarted))
@@ -153,7 +157,10 @@ class BookListReducerTest {
         val loading = first(page("1", "2")).changeToOldest()
         val failed = reduce(loading, BookListMutation.FirstPageFailed(CatalogError.Network))
 
-        assertEquals(BookListUIState.Error(ErrorUIModel.NoConnection, oldest, ReorderUIModel(2)), failed)
+        assertEquals(
+            BookListUIState.Error(ErrorUIModel.NoConnection, oldest, ReorderUIModel(2)),
+            failed,
+        )
         assertEquals(loading, reduce(failed, BookListMutation.LoadStarted))
     }
 
