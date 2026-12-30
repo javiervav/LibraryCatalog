@@ -83,7 +83,7 @@ class DetailViewModelTest {
         repository.calls.last().result.complete(Outcome.Success(book))
     }
 
-    // Not a property initializer: it loads on creation and needs the Main dispatcher set by the rule.
+    // Not a property initializer: loading on creation needs the Main dispatcher set by the rule.
     @Before
     fun setUp() {
         viewModel = createViewModel(favorites)
@@ -136,7 +136,10 @@ class DetailViewModelTest {
         viewModel.onEvent(DetailUIEvent.Retry)
         repository.calls.last().result.complete(Outcome.Failure(CatalogError.Source))
 
-        assertEquals(DetailLoadUIState.Error(ErrorUIModel.ServiceUnavailable), viewModel.state.value.load)
+        assertEquals(
+            DetailLoadUIState.Error(ErrorUIModel.ServiceUnavailable),
+            viewModel.state.value.load,
+        )
 
         viewModel.onEvent(DetailUIEvent.Retry)
 
