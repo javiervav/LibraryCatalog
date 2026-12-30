@@ -20,6 +20,9 @@ private const val SEARCH_PATH = "cgi-bin/koha/opac-search.pl"
 private const val DETAIL_PATH = "cgi-bin/koha/opac-detail.pl"
 private const val NOT_FOUND_PATH = "/cgi-bin/koha/errors/404.pl"
 
+/** Search limit that keeps only the books of González Garcés. */
+private const val LIBRARY_LIMIT = "branch:BC"
+
 /**
  * Koha OPAC implementation. It only requests `opac-search.pl` or `opac-detail.pl` when called, and the caller does
  * so on an explicit user action (ADR-001). The `language` parameter is added by the
@@ -112,7 +115,7 @@ internal fun searchUrl(query: String, offset: Int, sortBy: String? = null): Http
         .addPathSegments(SEARCH_PATH)
         .addQueryParameter("idx", "")
         .addQueryParameter("q", query)
-        .addQueryParameter("branch_group_limit", "branch:BC")
+        .addQueryParameter("branch_group_limit", LIBRARY_LIMIT)
         .addQueryParameter("offset", offset.toString())
         .apply { if (sortBy != null) addQueryParameter("sort_by", sortBy) }
         .build()
@@ -126,7 +129,7 @@ internal fun genreSearchUrl(genre: String, sortBy: String, offset: Int): HttpUrl
         .addPathSegments(SEARCH_PATH)
         .addQueryParameter("idx", "")
         .addQueryParameter("q", "*")
-        .addQueryParameter("limit", "branch:BC")
+        .addQueryParameter("limit", LIBRARY_LIMIT)
         // Not addEncodedQueryParameter: each "%" of encodeGenre has to become "%25".
         .addQueryParameter("limit", "index-term-genre.raw:${encodeGenre(genre)}")
         .addQueryParameter("sort_by", sortBy)
