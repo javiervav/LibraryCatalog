@@ -131,6 +131,20 @@ class DetailViewModelTest {
     }
 
     @Test
+    fun `a second failure after Retry shows the new error and can be retried again`() {
+        repository.calls.last().result.complete(Outcome.Failure(CatalogError.Network))
+        viewModel.onEvent(DetailUIEvent.Retry)
+        repository.calls.last().result.complete(Outcome.Failure(CatalogError.Source))
+
+        assertEquals(DetailLoadUIState.Error(ErrorUIModel.ServiceUnavailable), viewModel.state.value.load)
+
+        viewModel.onEvent(DetailUIEvent.Retry)
+
+        assertEquals(DetailLoadUIState.Loading, viewModel.state.value.load)
+        assertEquals(3, repository.calls.size)
+    }
+
+    @Test
     fun `Failed NotFound shows the NotFound state and Retry is ignored`() {
         repository.calls.single().result.complete(Outcome.Failure(CatalogError.NotFound))
         assertEquals(DetailLoadUIState.NotFound, viewModel.state.value.load)
