@@ -35,6 +35,12 @@ Jeph Loeb\"". Detalle en [mas-de-este-autor.md](mas-de-este-autor.md), secciones
 [mas-de-este-autor.html](../mockups/mas-de-este-autor.html) (ficha.html no la dibuja). Integrado
 aquí el 2026-12-30.
 
+Temáticas (Approved, 2026-12-30): sección nueva después de los ejemplares, con una pill por cada
+temática de Explorar que tenga la obra (posición C, estilo E2). Palabras del usuario, transmitidas
+por la sesión principal: "En cuanto a las temáticas, acepto las recomendadas: E2 y C". Detalle en
+[ficha-tematicas.md](ficha-tematicas.md) y mockup
+[ficha-tematicas.html](../mockups/ficha-tematicas.html) (ficha.html no la dibuja).
+
 ## Propósito
 Mostrar los datos de un libro y, sobre todo, si hay ejemplares disponibles en la Biblioteca
 González Garcés y dónde encontrarlos (estado, signatura y sala de cada uno).
@@ -66,10 +72,13 @@ ficha. El resto, de arriba abajo, en una sola columna con scroll:
 2. **Dónde encontrarlo:**
    - Resumen de ejemplares, solo si hay más de uno: "1 de 3 ejemplares disponibles".
    - Una tarjeta por ejemplar, en el orden del OPAC (ver más abajo).
-3. **Datos** (solo si hay alguno): Autoría (ver "Reglas de presentación de datos"), editorial e
+3. **Temáticas** (solo si la obra tiene alguna de las 14 de Explorar): una pill por temática, con
+   icono, nombre y fondo suave de su color. Todas, en el orden de Explorar, en las líneas que
+   hagan falta. Detalle en [ficha-tematicas.md](ficha-tematicas.md).
+4. **Datos** (solo si hay alguno): Autoría (ver "Reglas de presentación de datos"), editorial e
    ISBN (uno por línea si hay varios), en este orden.
-4. **Resumen** (solo si existe): texto recortado a unas 6 líneas con la acción "Leer más".
-5. **Autores** (solo si el catálogo enlaza alguno): siempre la última sección. Un grupo tonal
+5. **Resumen** (solo si existe): texto recortado a unas 6 líneas con la acción "Leer más".
+6. **Autores** (solo si el catálogo enlaza alguno): siempre la última sección. Un grupo tonal
    con una fila "Obras de {nombre}" y cheurón por cada autor, sin máximo, en el orden del
    catálogo (incluye traductores, coloristas y otros colaboradores, sin distinguirlos). Un autor
    sin enlace no tiene fila. No se comprueba antes si tiene más obras. Al desplegar el resumen,
@@ -122,6 +131,10 @@ Los campos se apilan en vertical (no en columnas) para que aguanten fuentes gran
 - **Año, editorial, ISBN y resumen ausentes:** no se muestra la etiqueta ni un hueco. Si no
   hay autoría, editorial ni ISBN, no aparece la sección "Datos". Si no hay resumen, no aparece
   "Resumen".
+- **Temáticas:** una obra muestra las mismas temáticas en cuyas listas aparece, salvo que no tenga
+  ejemplares en la González Garcés: entonces las muestra igual, aunque no esté en esas listas. Solo
+  las 14 de Explorar, por su nombre en castellano; sin ninguna, ni título ni hueco. La
+  correspondencia técnica la decide el architect.
 - **Varios ISBN:** uno por línea.
 - **Resumen largo:** recortado a unas 6 líneas con "Leer más"; al pulsar, se amplía en la
   misma pantalla y la acción pasa a "Leer menos".
@@ -134,13 +147,13 @@ Los campos se apilan en vertical (no en columnas) para que aguanten fuentes gran
 
 | # | Estado | Qué ve la persona usuaria |
 |---|--------|---------------------------|
-| 1 | Ideal | Cabecera, ejemplares, datos, resumen (mockup 1 y 2) y autores. La sección "Autores" no aparece en los estados 2, 5, 6 ni 9. |
+| 1 | Ideal | Cabecera, ejemplares, temáticas, datos, resumen (mockup 1 y 2) y autores. Las secciones "Temáticas" y "Autores" no aparecen en los estados 2, 5, 6 ni 9. |
 | 2 | Cargando | Esqueleto completo de la ficha: un bloque de 80 × 120 dp para la portada junto a las barras de título, autor y año, un título de sección y dos tarjetas de ejemplar fantasma, con brillo suave animado. Se mantiene hasta que llega la respuesta o el error. Sin texto visible; los lectores de pantalla oyen "Cargando ficha…". La barra superior con atrás sigue activa y cancela la petición. |
 | 3 | (Retirado) | Antes: espera larga con aviso y "Cancelar". Eliminado el 2026-12-07 (open-questions.md, entradas 22-23). |
 | 4 | (Descartado) | Antes: cargando con los datos del resultado (título, autores y año). Descartado el 2026-12-07 (open-questions.md, pregunta 18): a la ficha solo se le pasa el identificador del libro. Se podría retomar con un ADR nuevo si la carga resulta lenta en uso real. |
 | 5 | Error sin conexión | Icono, "Sin conexión", texto y "Reintentar". Si el libro es favorito, corazón relleno en la barra superior. |
 | 6 | Error del servicio | Icono, "El catálogo no responde", texto y "Reintentar". Si el libro es favorito, corazón relleno en la barra superior. Cubre también las respuestas del catálogo que no se reconocen como "no existe" (estado 9). |
-| 7 | Sin ejemplares | Cabecera y datos con la tarjeta "Sin ejemplares en la Biblioteca González Garcés". La sección "Autores" se muestra igual. |
+| 7 | Sin ejemplares | Cabecera y datos con la tarjeta "Sin ejemplares en la Biblioteca González Garcés". Las secciones "Temáticas" y "Autores" se muestran igual (la obra no está en las listas que abren sus pills: ficha-tematicas.md, sección 7). |
 | 8 | Datos incompletos | Se omite lo que falta, salvo la signatura y la sala del ejemplar (mockup 9). |
 | 9 | Ya no está en el catálogo | Icono de información, "Ya no está en el catálogo" y "Este libro ya no se encuentra en el catálogo." Sin "Reintentar" y sin corazón. Si el libro es favorito, botón "Quitar de favoritos". Mockup: favoritos.html, B5. |
 
@@ -157,6 +170,9 @@ su error, sin snackbar ni confirmación. Al pulsar "Reintentar" rige de nuevo el
 - **Tocar una fila de "Autores":** abre la lista de obras de ese autor
   ([mas-de-este-autor.md](mas-de-este-autor.md)); la petición se lanza entonces, nunca antes.
   Atrás vuelve a la ficha. Cada ficha o lista que se abre se carga de cero.
+- **Tocar una pill de "Temáticas":** abre la lista de esa temática, la misma de Explorar
+  ([explorar.md](explorar.md), sección 4); la petición se lanza entonces, nunca antes. Atrás
+  vuelve a la ficha en el mismo punto.
 - **Atrás** (flecha o gesto del sistema): vuelve a la pantalla de origen; desde Búsqueda, a los
   resultados con la lista y la posición conservadas (viable según el architect, pregunta 17(c)).
   Si hay una petición en curso, se cancela. Al volver se aplica el mismo desvanecimiento con la flecha y con el
@@ -194,6 +210,9 @@ su error, sin snackbar ni confirmación. Al pulsar "Reintentar" rige de nuevo el
 | Signatura ausente | Signatura no indicada |
 | Sala ausente | Sala no indicada |
 | Sin ejemplares | Sin ejemplares en la Biblioteca González Garcés |
+| Sección temáticas | Temáticas |
+| Pill de temática | Nombre de la temática, como en Explorar |
+| Pill de temática (descripción, solo voz) | Ver cómics de la temática {nombre} |
 | Sección datos | Datos |
 | Etiquetas de datos | Autoría / Editorial / ISBN |
 | Sección resumen | Resumen |
@@ -218,6 +237,9 @@ su error, sin snackbar ni confirmación. Al pulsar "Reintentar" rige de nuevo el
   "Ejemplar 1 de 3. Disponible. Signatura N RUSH qui. Sala Sala préstamo." Las secciones
   ("Dónde encontrarlo", "Datos", "Resumen") son encabezados para navegar entre ellas.
 - "Leer más" anuncia su estado (contraído / expandido).
+- "Temáticas" es encabezado; cada pill es un botón de 48 dp como mínimo (32 dp visibles) que se
+  lee "Ver cómics de la temática {nombre}" (el icono no se lee). El nombre siempre está, así que
+  la temática no depende del color. Con fuente grande las pills pasan a más líneas, sin elipsis.
 - "Autores" es encabezado; cada fila es un botón de 56 dp como mínimo que se lee "Obras de
   {nombre}" (el cheurón no se lee). Con fuente grande la fila pasa a 2 o más líneas, sin elipsis.
 - El corazón es un botón de 48 dp con descripción de acción ("Añadir a favoritos" / "Quitar

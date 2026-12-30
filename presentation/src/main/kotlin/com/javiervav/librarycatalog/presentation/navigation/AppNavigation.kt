@@ -30,11 +30,11 @@ import com.javiervav.librarycatalog.presentation.booklist.orders
 import com.javiervav.librarycatalog.presentation.comicnews.ComicNewsBadgeViewModel
 import com.javiervav.librarycatalog.presentation.comicnews.ComicNewsScreen
 import com.javiervav.librarycatalog.presentation.common.BookCardInfo
+import com.javiervav.librarycatalog.presentation.common.ComicThemeUIModel
+import com.javiervav.librarycatalog.presentation.common.toModel
 import com.javiervav.librarycatalog.presentation.detail.DetailScreen
 import com.javiervav.librarycatalog.presentation.detail.DetailViewModel
-import com.javiervav.librarycatalog.presentation.explore.ComicThemeUIModel
 import com.javiervav.librarycatalog.presentation.explore.ExploreScreen
-import com.javiervav.librarycatalog.presentation.explore.toModel
 import com.javiervav.librarycatalog.presentation.favorites.FavoritesScreen
 import com.javiervav.librarycatalog.presentation.membercardimage.MemberCardImageScreen
 import com.javiervav.librarycatalog.presentation.membercards.MemberCardsScreen
@@ -84,14 +84,14 @@ fun AppNavigation() {
 
     fun openAuthorBooks(authorId: String, authorName: String) {
         val stack = currentStack()
-        if (canOpenAuthorBooks(stack.lastOrNull())) {
+        if (canOpenBookList(stack.lastOrNull())) {
             stack.add(AuthorBooks(authorId, authorName, UUID.randomUUID().toString()))
         }
     }
 
     fun openThemeBooks(themeId: String) {
         val stack = currentStack()
-        if (canOpenThemeBooks(stack.lastOrNull())) {
+        if (canOpenBookList(stack.lastOrNull())) {
             stack.add(ThemeBooks(themeId, UUID.randomUUID().toString()))
         }
     }
@@ -194,6 +194,7 @@ fun AppNavigation() {
                 viewModel = viewModel,
                 onBack = ::goBack,
                 onAuthorClick = ::openAuthorBooks,
+                onThemeClick = ::openThemeBooks,
             )
         }
         entry<AuthorBooks> { key ->
@@ -213,7 +214,7 @@ fun AppNavigation() {
             )
         }
         entry<ThemeBooks> { key ->
-            // No bar: second level of the Explore stack.
+            // No bar: second level of the active stack, opened from Explore or from a detail.
             val theme = ComicThemeUIModel.valueOf(key.themeId)
             val source = BookListSource.Theme(theme.toModel())
             val viewModel = hiltViewModel<BookListViewModel, BookListViewModel.Factory> { factory ->

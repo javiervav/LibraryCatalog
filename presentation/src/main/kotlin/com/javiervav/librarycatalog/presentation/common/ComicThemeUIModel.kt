@@ -1,10 +1,10 @@
-package com.javiervav.librarycatalog.presentation.explore
+package com.javiervav.librarycatalog.presentation.common
 
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import com.javiervav.librarycatalog.presentation.R
 
-/** Tiles in screen order. [name] is stored in the navigation key: constants are never renamed. */
+/** Themes in the order of Explore. [name] is stored in the navigation key: never rename them. */
 enum class ComicThemeUIModel(@StringRes val labelRes: Int, @DrawableRes val iconRes: Int) {
     ADVENTURE(R.string.explore_theme_adventure, R.drawable.ic_hiking),
     FANTASY(R.string.explore_theme_fantasy, R.drawable.ic_castle),

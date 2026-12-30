@@ -15,6 +15,9 @@ private val AUTHORITY_NUMBER_REGEX = Regex("""[?&]q=an(?::|%3A)(?:"|%22)?(\d+)""
 /** Links of the author line, without the icons that open each authority record. */
 private const val AUTHOR_LINK_SELECTOR = "h5.author > a:not(.authlink)"
 
+/** Links of the subjects block, without the icons that open each authority record. */
+private const val SUBJECT_LINK_SELECTOR = "span.results_summary.subjects a:not(.authlink)"
+
 /**
  * Parses an OPAC detail page (opac-detail.pl). It is the only detail parser: the detail screen
  * and the single-result search (ADR-030) both use it.
@@ -52,6 +55,7 @@ internal fun parseBookDetail(html: String): BookDetailDto {
         items = document.select("table#holdingst tr[typeof=Offer]").mapNotNull { parseItem(it) },
         hasLocalCoverSlot = document.selectFirst("div#bookcover [id=local-thumbnail-preview]") != null,
         linkedAuthors = parseLinkedAuthors(document),
+        subjects = parseSubjects(document),
     )
 }
 
@@ -78,6 +82,11 @@ private fun parseLinkedAuthors(document: Document): List<AuthorDto> =
             if (name.isEmpty()) null else AuthorDto(authorityId = number, name = name)
         }
         .distinctBy { it.authorityId }
+
+private fun parseSubjects(document: Document): List<String> =
+    document.select(SUBJECT_LINK_SELECTOR)
+        .map { it.text().trim() }
+        .filter { it.isNotEmpty() }
 
 /** Text of `span.results_summary.{kind}` without its label, or null if absent or blank. */
 private fun summaryText(document: Document, kind: String): String? {

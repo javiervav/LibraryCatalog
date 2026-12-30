@@ -1,6 +1,6 @@
 # Modelos de UI: UIState, UIEvent, Mutation y UIModel por pantalla
 
-Derived from: [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-007](adr/ADR-007-politica-de-red.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-011](adr/ADR-011-modelo-de-errores.md), [ADR-012](adr/ADR-012-librerias-de-tests-unitarios.md), [ADR-014](adr/ADR-014-paginacion-de-resultados.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md), [ADR-021](adr/ADR-021-implementacion-por-pasos.md), [ADR-022](adr/ADR-022-modelos-de-ui-propios.md), [ADR-023](adr/ADR-023-timeouts-por-defecto.md), [ADR-024](adr/ADR-024-texto-de-busqueda-en-la-ui.md), [ADR-025](adr/ADR-025-estado-tras-cierre-del-proceso.md), [ADR-026](adr/ADR-026-revision-por-bloques.md), [ADR-030](adr/ADR-030-busqueda-con-un-unico-resultado.md) (solo sección 7), [ADR-032](adr/ADR-032-busqueda-por-palabra-clave.md) (solo sección 7.1, pasos 10 y 11); [ADR-033](adr/ADR-033-datos-de-favoritos-y-peticiones.md), [ADR-034](adr/ADR-034-persistencia-local-room-3.md) y [ADR-035](adr/ADR-035-fuente-unica-de-verdad-de-favoritos.md) (secciones 3, 5b, 5c y 7.3); [ADR-036](adr/ADR-036-navegacion-con-pestanas.md) (solo 7.3, paso F11); [ADR-037](adr/ADR-037-orden-manual-de-favoritos.md), [ADR-038](adr/ADR-038-arrastre-para-reordenar.md) y [ADR-039](adr/ADR-039-orden-provisional-en-la-pantalla.md) (solo las partes de reordenar de 5c.2 y 5c.6, la sección 5c.8 y la 7.4); [ADR-040](adr/ADR-040-comprobacion-solo-en-favoritos-de-un-bloque.md) (tarjeta de un bloque y de varios bloques en 5c.1 y 5c.4 a 5c.8, y la sección 7.5); [ADR-041](adr/ADR-041-almacenamiento-de-tarjetas-de-socio.md) a [ADR-045](adr/ADR-045-barra-inferior-propia.md) (secciones 5d, 5e y 7.7); [ADR-046](adr/ADR-046-portadas-en-lista-y-ficha.md), [ADR-047](adr/ADR-047-libreria-de-imagenes-para-portadas.md) y [ADR-048](adr/ADR-048-politica-de-red-de-las-portadas.md) y [ADR-049](adr/ADR-049-artefacto-coil-en-app.md), Accepted (secciones 5f y 7.8, vigentes desde el diseño Approved del 2026-12-17, [portadas.md](../design/screens/portadas.md)); [ADR-050](adr/ADR-050-isbn-de-la-obra-para-la-portada.md), Accepted (solo 7.8.1, paso C9); [ADR-051](adr/ADR-051-portada-local-de-la-rede-por-biblionumber.md), Accepted el 2026-12-17 (5f.5 y pasos C10 a C13 de 7.8.1; diseño Approved mantenido para las imágenes de la Rede, decisión del usuario del 2026-12-17), [ADR-052](adr/ADR-052-abebooks-como-respaldo-de-cegal.md), Accepted el 2026-12-21 (paso C14 de 7.8.2, solo `:data`); [ADR-053](adr/ADR-053-limpiar-gif-de-cegal-antes-de-decodificar.md), Accepted el 2026-12-22 (paso C15 de 7.8.3, solo `:data`); [ADR-054](adr/ADR-054-portadas-en-favoritos-clave-guardada.md), **Accepted** el 2026-12-22 con la opción A, puntos 3 y 5 incluidos (5c.10 y 7.9, pasos P1 a P3 **LISTOS**); [ADR-055](adr/ADR-055-portada-ampliada-en-la-ficha.md), **Accepted** el 2026-12-23 con las dos recomendaciones (5g y 7.10; Z1 **LISTO**, Z2 tras Z1 aprobado); [ADR-056](adr/ADR-056-modo-mover-para-reordenar-favoritos.md), **Accepted** el 2026-12-24 (5c.11 y 7.11 vigentes, O1 listo; 5c.8 sustituida, rige hasta O2); [ADR-057](adr/ADR-057-titulo-corto-en-favoritos.md), **Accepted** el 2026-12-28 (5c.12 y 7.12, paso T1 **LISTO**); [ADR-058](adr/ADR-058-quitar-favoritos-solo-desde-la-ficha.md) y [ADR-059](adr/ADR-059-tamano-de-portada-en-favoritos.md), **Accepted** el 2026-12-28 (5c.13 y 7.13, pasos T5 y T6 **LISTOS**); [ADR-060](adr/ADR-060-fuente-de-novedades-de-comic.md) a [ADR-064](adr/ADR-064-portada-y-etiqueta-en-novedades.md), **Accepted** el 2026-12-29 (5h y 7.14); [ADR-065](adr/ADR-065-portadas-2-3-ajustadas-a-la-imagen.md), **Accepted** el 2026-12-29 (5f.6); [ADR-066](adr/ADR-066-obras-de-un-autor.md), [ADR-067](adr/ADR-067-navegacion-a-las-obras-de-un-autor.md) y [ADR-068](adr/ADR-068-lista-de-autor-con-la-obra-de-origen.md), **Accepted** el 2026-12-29 (5i y 7.16, pasos W1 a W7 **LISTOS**); [ADR-074](adr/ADR-074-ficha-solo-con-ejemplares-de-la-biblioteca.md), **Accepted** el 2026-12-30 (7.19, paso Y1 **LISTO**)
+Derived from: [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-007](adr/ADR-007-politica-de-red.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-011](adr/ADR-011-modelo-de-errores.md), [ADR-012](adr/ADR-012-librerias-de-tests-unitarios.md), [ADR-014](adr/ADR-014-paginacion-de-resultados.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md), [ADR-021](adr/ADR-021-implementacion-por-pasos.md), [ADR-022](adr/ADR-022-modelos-de-ui-propios.md), [ADR-023](adr/ADR-023-timeouts-por-defecto.md), [ADR-024](adr/ADR-024-texto-de-busqueda-en-la-ui.md), [ADR-025](adr/ADR-025-estado-tras-cierre-del-proceso.md), [ADR-026](adr/ADR-026-revision-por-bloques.md), [ADR-030](adr/ADR-030-busqueda-con-un-unico-resultado.md) (solo sección 7), [ADR-032](adr/ADR-032-busqueda-por-palabra-clave.md) (solo sección 7.1, pasos 10 y 11); [ADR-033](adr/ADR-033-datos-de-favoritos-y-peticiones.md), [ADR-034](adr/ADR-034-persistencia-local-room-3.md) y [ADR-035](adr/ADR-035-fuente-unica-de-verdad-de-favoritos.md) (secciones 3, 5b, 5c y 7.3); [ADR-036](adr/ADR-036-navegacion-con-pestanas.md) (solo 7.3, paso F11); [ADR-037](adr/ADR-037-orden-manual-de-favoritos.md), [ADR-038](adr/ADR-038-arrastre-para-reordenar.md) y [ADR-039](adr/ADR-039-orden-provisional-en-la-pantalla.md) (solo las partes de reordenar de 5c.2 y 5c.6, la sección 5c.8 y la 7.4); [ADR-040](adr/ADR-040-comprobacion-solo-en-favoritos-de-un-bloque.md) (tarjeta de un bloque y de varios bloques en 5c.1 y 5c.4 a 5c.8, y la sección 7.5); [ADR-041](adr/ADR-041-almacenamiento-de-tarjetas-de-socio.md) a [ADR-045](adr/ADR-045-barra-inferior-propia.md) (secciones 5d, 5e y 7.7); [ADR-046](adr/ADR-046-portadas-en-lista-y-ficha.md), [ADR-047](adr/ADR-047-libreria-de-imagenes-para-portadas.md) y [ADR-048](adr/ADR-048-politica-de-red-de-las-portadas.md) y [ADR-049](adr/ADR-049-artefacto-coil-en-app.md), Accepted (secciones 5f y 7.8, vigentes desde el diseño Approved del 2026-12-17, [portadas.md](../design/screens/portadas.md)); [ADR-050](adr/ADR-050-isbn-de-la-obra-para-la-portada.md), Accepted (solo 7.8.1, paso C9); [ADR-051](adr/ADR-051-portada-local-de-la-rede-por-biblionumber.md), Accepted el 2026-12-17 (5f.5 y pasos C10 a C13 de 7.8.1; diseño Approved mantenido para las imágenes de la Rede, decisión del usuario del 2026-12-17), [ADR-052](adr/ADR-052-abebooks-como-respaldo-de-cegal.md), Accepted el 2026-12-21 (paso C14 de 7.8.2, solo `:data`); [ADR-053](adr/ADR-053-limpiar-gif-de-cegal-antes-de-decodificar.md), Accepted el 2026-12-22 (paso C15 de 7.8.3, solo `:data`); [ADR-054](adr/ADR-054-portadas-en-favoritos-clave-guardada.md), **Accepted** el 2026-12-22 con la opción A, puntos 3 y 5 incluidos (5c.10 y 7.9, pasos P1 a P3 **LISTOS**); [ADR-055](adr/ADR-055-portada-ampliada-en-la-ficha.md), **Accepted** el 2026-12-23 con las dos recomendaciones (5g y 7.10; Z1 **LISTO**, Z2 tras Z1 aprobado); [ADR-056](adr/ADR-056-modo-mover-para-reordenar-favoritos.md), **Accepted** el 2026-12-24 (5c.11 y 7.11 vigentes, O1 listo; 5c.8 sustituida, rige hasta O2); [ADR-057](adr/ADR-057-titulo-corto-en-favoritos.md), **Accepted** el 2026-12-28 (5c.12 y 7.12, paso T1 **LISTO**); [ADR-058](adr/ADR-058-quitar-favoritos-solo-desde-la-ficha.md) y [ADR-059](adr/ADR-059-tamano-de-portada-en-favoritos.md), **Accepted** el 2026-12-28 (5c.13 y 7.13, pasos T5 y T6 **LISTOS**); [ADR-060](adr/ADR-060-fuente-de-novedades-de-comic.md) a [ADR-064](adr/ADR-064-portada-y-etiqueta-en-novedades.md), **Accepted** el 2026-12-29 (5h y 7.14); [ADR-065](adr/ADR-065-portadas-2-3-ajustadas-a-la-imagen.md), **Accepted** el 2026-12-29 (5f.6); [ADR-066](adr/ADR-066-obras-de-un-autor.md), [ADR-067](adr/ADR-067-navegacion-a-las-obras-de-un-autor.md) y [ADR-068](adr/ADR-068-lista-de-autor-con-la-obra-de-origen.md), **Accepted** el 2026-12-29 (5i y 7.16, pasos W1 a W7 **LISTOS**); [ADR-074](adr/ADR-074-ficha-solo-con-ejemplares-de-la-biblioteca.md), **Accepted** el 2026-12-30 (7.19, paso Y1 **LISTO**); [ADR-075](adr/ADR-075-tematicas-en-la-ficha.md), **Accepted** el 2026-12-30 (5l y 7.20, pasos G1 a G3 **LISTOS**)
 
 > **Estado: Vigente.** Aprobado por el usuario el 2026-12-07. Las decisiones están en la
 > sección 8 (Registro del debate).
@@ -70,6 +70,9 @@ Derived from: [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-004](adr/ADR-004-g
 >
 > **Explorar (sección 5k y bloque 7.18): vigente (2026-12-30).** Deriva de ADR-071, ADR-072 y ADR-073,
 > Accepted. Diseño Approved. E1 a E5 **LISTOS**, en orden (rama `feature/explore`).
+>
+> **Temáticas en la ficha (sección 5l y bloque 7.20): vigente (2026-12-30).** Diseño Approved; ADR-075
+> Accepted. G1 a G3 **LISTOS**, en orden (rama `feature/detail-themes`).
 
 El Kotlin de este documento es especificación, no código de producción. Los nombres de
 paquete son relativos a `com.javiervav.librarycatalog.presentation`. Los modelos de
@@ -2742,7 +2745,7 @@ enum class ComicThemeUIModel(@StringRes val labelRes: Int, @DrawableRes val icon
 
 internal fun ComicThemeUIModel.toModel(): ComicThemeModel
 
-// explore/ComicThemeColors.kt: the only place with these colours
+// common/ComicThemeColors.kt: the only place with these colours
 @Composable @ReadOnlyComposable
 internal fun ComicThemeUIModel.iconColor(): Color
 
@@ -2766,6 +2769,52 @@ fun ExploreScreen(onThemeClick: (themeId: String) -> Unit, scrollToTopRequest: I
   dibujos provisionales. `explore` entra en E5.
 - **Accesibilidad:** cada casilla, `Role.Button` y su nombre; icono sin descripción.
 - **Textos:** diseño, sección 8.
+
+## 5l. Temáticas en la ficha (paquete `detail`) — vigente (2026-12-30)
+
+> Deriva de [ADR-075](adr/ADR-075-tematicas-en-la-ficha.md) (Accepted) y de
+> ADR-022. Diseño [ficha-tematicas.md](../design/screens/ficha-tematicas.md) Approved: estilo E2, posición C.
+> Contratos: `contracts.md`, 3h.
+
+```kotlin
+// BookDetailUIModel gains, without default value:
+/** Comic themes in the order of Explore, unique. Empty: the section is not shown. */
+val themes: List<ComicThemeUIModel>
+
+// ComicThemeUIModel, its colours and its mapper move from `explore` to `common`: two screens use them (ADR-022).
+// common/ComicThemeUIMapper.kt gains the inverse of toModel():
+internal fun ComicThemeModel.toUIModel(): ComicThemeUIModel
+
+// common/ComicThemeColors.kt gains:
+/** Soft background of the pill, for the light or dark theme of the system. */
+@Composable @ReadOnlyComposable
+internal fun ComicThemeUIModel.softColor(): Color
+
+// detail/ThemePills.kt
+@Composable
+internal fun ThemePills(themes: List<ComicThemeUIModel>, onThemeClick: (themeId: String) -> Unit, modifier: Modifier = Modifier)
+
+// Both versions of DetailScreen, and DetailContent, gain:
+onThemeClick: (themeId: String) -> Unit      // name of the ComicThemeUIModel, as in ExploreScreen
+```
+
+- **Mapper:** `ComicThemeUIModel.entries.filter { it.toModel() in themes }`: el orden es el de Explorar, no el del
+  catálogo.
+- **Sin cambios** en `DetailUIState`, `DetailUIEvent`, `DetailMutation`, el reducer ni `DetailViewModel`. Abrir una lista es
+  navegación, por callback, como `onAuthorClick`.
+- **Mover de paquete** no cambia los nombres de las constantes, que van en la clave de navegación, ni los recursos
+  `explore_theme_*`. `ExploreScreen` no cambia a la vista.
+- **Posición:** dos elementos de `DetailContent`, título y pills, después de los ejemplares (o de "sin ejemplares") y antes
+  de "Datos". No dependen de `copies`. Van dentro de `Content`: no aparecen al cargar ni en los errores.
+- **Pills:** `FlowRow` (ya se usa en `BookListScreen`), con 8 dp entre pills y 0 dp entre líneas. Cada una es un `Surface`
+  de Material 3 con `onClick` y forma `CircleShape`, con 32 dp de alto **mínimo** en su contenido. Se cuenta con que ese
+  `Surface` reserve por sí solo el área táctil de 48 dp; se comprueba en el paso G3. El nombre puede ocupar varias
+  líneas, sin elipsis.
+- **Color:** fondo `softColor()`, icono `iconColor()` de 18 dp y nombre en `onSurface`, `labelLarge`. Los ocho fondos claros
+  y oscuros están en `visual-criteria.md`, sección 1.
+- **Accesibilidad:** título, encabezado; cada pill, `Role.Button` con "Ver cómics de la temática {nombre}"; el nombre
+  visible y el icono no se leen aparte.
+- **Textos nuevos:** `detail_section_themes` ("Temáticas") y `detail_theme_description` ("Ver cómics de la temática %1$s").
 
 ## 6. D2: `BookId` y la inyección asistida (decidido)
 
@@ -4102,6 +4151,42 @@ Los tests actuales pasan sin cambiar lo que esperan. Done según `CLAUDE.md`.
 | 5 | Una obra con varios ejemplares en la biblioteca y otra con uno prestado | Los mismos que en la web, con la fecha de devolución |
 | 6 | Una obra sin ejemplares en la biblioteca, si se puede llegar a ella desde la app (por ejemplo, un favorito antiguo) | "Sin ejemplares", no "ya no está en el catálogo". Es el caso real que falta por probar con `BC`; si no se encuentra ninguna, no bloquea |
 | 7 | Si se conoce una obra con más de 25 ejemplares en la propia biblioteca, abrirla en el navegador con el filtro y en la app | Se anota si la web pagina y si faltan ejemplares en la app; es un límite aceptado en ADR-074, no bloquea |
+
+### 7.20 Temáticas en la ficha (bloque `feature/detail-themes`, pasos G1 a G3) — **LISTO** (2026-12-30)
+
+[ADR-075](adr/ADR-075-tematicas-en-la-ficha.md) Accepted. Diseño Approved. Modelos: 5l;
+contratos: `contracts.md`, 3h y 4h; navegación: `navigation.md`, 6f.
+
+Un paso, una tarea del developer; en orden. Cada uno compila por sí solo y **hasta G3 nada cambia a la vista**. Sin
+dependencias, versiones ni permisos nuevos; `:app` no cambia.
+
+| Paso | Ámbito | Contenido | Tests y criterios |
+|------|--------|-----------|-------------------|
+| G1. Temáticas en los datos | `:domain` y `:data` | `themes`, `subjects`, `comicThemesOf`, traslado de `genreName` y muestra nueva (abajo) | Tabla de 4h. Los tests de `searchByGenre`, `encodeGenre` y `genreName` pasan, cambiando solo imports |
+| G2. Modelo compartido | `:presentation` | `ComicThemeUIModel`, `ComicThemeColors.kt` y su mapper pasan a `common`, con `ComicThemeModel.toUIModel()`; `BookDetailUIModel.themes` | Mapper: ida y vuelta de las 14; ficha con las temáticas en el orden de Explorar aunque lleguen en otro; vacía sin ninguna; iguales con `copies` vacía. Explorar se ve igual |
+| G3. Pills y navegación | `:presentation` | `softColor`, `ThemePills`, la sección en `DetailContent`, textos, `onThemeClick` y `navigation.md`, 6f | `TabNavigationTest`: `canOpenBookList` es falsa sobre `AuthorBooks` y sobre `ThemeBooks`, y cierta sobre `Detail` y `Explore`. En emulador: claro, oscuro, letra al 200 % y área táctil de 48 dp |
+
+**Muestra para G1:** `data/src/test/resources/detail-2118251-subjects.html`, con tres elementos de `AbismoDelOlvidoBC.html`
+(carpeta Descargas del usuario) dentro de un `<html><body>` mínimo: `abbr.unapi-id`, `h1.title` y
+`span.results_summary.subjects`. No entran la página entera, la cabecera ni ningún `<script>`. Antes del commit, el
+developer busca datos personales, cookies y tokens con las reglas de 7.14 y anota el resultado en su informe.
+
+**Comprobaciones manuales** (el usuario, en su móvil, tras G3):
+
+| # | Qué se hace | Qué se espera |
+|---|-------------|---------------|
+| 1 | Abrir "El abismo del olvido" | Tras los ejemplares, "Temáticas" con Histórico y Social y político, a la vez que la ficha |
+| 2 | Abrir una novela | Ni título ni hueco |
+| 3 | Tocar una pill | Su lista, por popularidad, sin barra inferior; atrás vuelve al mismo punto de la ficha |
+| 4 | Desde Explorar, abrir varios cómics de una temática | Todos muestran esa temática. **Si alguno no, se anota cuál y se avisa al architect** |
+| 5 | Si se encuentra un libro *sobre* cómics, abrirlo | Se anota si muestra alguna temática; no bloquea (ADR-075) |
+| 6 | Una obra sin ejemplares en la biblioteca, si se encuentra | Las pills se ven igual |
+| 7 | Abrir fichas desde Búsqueda, Novedades, Favoritos y Explorar, y tocar una pill en cada una | Igual en las cuatro; atrás vuelve por el mismo camino |
+| 8 | Ficha, pill, otra ficha, otra pill, y atrás hasta el principio | Un paso cada vez; las anteriores, como se dejaron |
+| 9 | Tocar dos pills, o una pill y un autor, muy seguidos | Se abre una sola lista |
+| 10 | Tocar una pill en modo avión | "Sin conexión" en la lista; atrás, la ficha sigue ahí |
+| 11 | Claro, oscuro y letra muy grande | Colores del diseño; nombres enteros, en varias líneas si hace falta |
+| 12 | Favoritos: abrir, comprobar disponibilidad y volver | Como antes |
 
 ## 8. Registro del debate
 

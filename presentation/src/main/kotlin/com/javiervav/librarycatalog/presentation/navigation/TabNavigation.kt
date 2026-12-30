@@ -54,8 +54,8 @@ internal fun visibleStackTabs(currentTab: TopLevelTab): List<TopLevelTab> =
 /** False when the top entry is already a detail (double tap on a card). */
 internal fun canOpenDetail(top: NavKey?): Boolean = top !is Detail
 
-/** False when the top entry is already a list of an author (double tap on a row). */
-internal fun canOpenAuthorBooks(top: NavKey?): Boolean = top !is AuthorBooks
-
-/** False when the top entry is already the list of a theme (double tap on a tile). */
-internal fun canOpenThemeBooks(top: NavKey?): Boolean = top !is ThemeBooks
+/**
+ * False when the top entry is already a list of books, of an author or of a theme: a double tap, or
+ * a theme pill and an author row of the detail tapped in quick succession, open a single list.
+ */
+internal fun canOpenBookList(top: NavKey?): Boolean = top !is AuthorBooks && top !is ThemeBooks

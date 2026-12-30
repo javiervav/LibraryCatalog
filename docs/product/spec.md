@@ -37,6 +37,13 @@ Incluido:
     no se recuerda.
   - Salen las obras que el catálogo marca con ese género en castellano; las marcadas de otra
     forma no aparecen.
+- Temáticas en la ficha (ADR-075):
+  - Si la obra tiene alguna de las catorce temáticas de Explorar, la ficha las muestra como
+    etiquetas de color bajo «Dónde encontrarlo». Al tocar una se abre su lista.
+  - Solo cuenta el nombre en castellano que usan esas listas. Sin ninguna temática, no se
+    muestra nada.
+  - Una obra sin ejemplares en la biblioteca las muestra igual, aunque no aparezca en la
+    lista.
 - Novedades de cómic (ADR-060 a ADR-064): cómics de adultos incorporados por la Biblioteca
   González Garcés, del más reciente al más antiguo, en cuadrícula con portada, título y autor,
   y acceso a la ficha. Las obras no vistas se marcan como nuevas y un punto en la barra avisa.

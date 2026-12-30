@@ -3,7 +3,9 @@ package com.javiervav.librarycatalog.presentation.detail
 import com.javiervav.librarycatalog.domain.model.BookCopyModel
 import com.javiervav.librarycatalog.domain.model.BookDetailModel
 import com.javiervav.librarycatalog.domain.model.CopyStatusModel
+import com.javiervav.librarycatalog.presentation.common.ComicThemeUIModel
 import com.javiervav.librarycatalog.presentation.common.shortTitleOf
+import com.javiervav.librarycatalog.presentation.common.toModel
 
 internal fun BookDetailModel.toUIModel(): BookDetailUIModel {
     val credits = creditLinesOf(title)
@@ -23,6 +25,8 @@ internal fun BookDetailModel.toUIModel(): BookDetailUIModel {
         localCoverId = localCoverId,
         authorLinks = linkedAuthors.map { AuthorLinkUIModel(it.id.value, authorDisplayName(it.name)) },
         credits = credits,
+        // Walks the tiles, not the set of the model, to get the order of Explore.
+        themes = ComicThemeUIModel.entries.filter { it.toModel() in themes },
     )
 }
 

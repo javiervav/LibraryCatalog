@@ -217,6 +217,16 @@ Están en una línea HTML generada por XSLT:
 Hay que revisar el año: en COinS viene con puntuación ISBD (`, 2020`) y requiere
 normalización.
 
+### Materias de la ficha (2026-12-30)
+- Verificado en tres fichas guardadas (2118251, 1567555 y 1803751): cada materia es un enlace directo de
+  `span.results_summary.subjects`. Casi todos van a `opac-search.pl?q=an:{id}`, seguidos de otro con la clase
+  `authlink`, que es un icono.
+- Excepción vista: la séptima materia de 2118251, "Cómic e novela gráfica", va a `q=su,phr:"{texto}"`, sin número de
+  autoridad ni `authlink`. La tabla de ADR-075 lista solo las otras seis; sus temáticas no cambian.
+- Los géneros van ahí mezclados con las materias, en castellano y en gallego, y pueden repetirse. Las novelas llevan
+  "Novela…"; los cómics, "Cómic…" o "Banda deseñada…".
+- Uso en la app: [ADR-075](adr/ADR-075-tematicas-en-la-ficha.md) (Accepted).
+
 ### Autores y sus obras (2026-12-29)
 - Verificado en las dos fichas guardadas: cada autor es `h5.author > a:not(.authlink)` y enlaza con
   `opac-search.pl?q=an:{id}` (número de autoridad). Incluye traductores, con su papel dentro del enlace en

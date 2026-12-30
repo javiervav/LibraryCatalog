@@ -3,8 +3,10 @@ package com.javiervav.librarycatalog.presentation.detail
 import com.javiervav.librarycatalog.domain.model.AuthorId
 import com.javiervav.librarycatalog.domain.model.AuthorModel
 import com.javiervav.librarycatalog.domain.model.BookCopyModel
+import com.javiervav.librarycatalog.domain.model.ComicThemeModel
 import com.javiervav.librarycatalog.domain.model.CopyStatusModel
 import com.javiervav.librarycatalog.domain.model.aBookDetailModel
+import com.javiervav.librarycatalog.presentation.common.ComicThemeUIModel
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -208,5 +210,39 @@ class DetailUIMapperTest {
     @Test
     fun `authorLinks is empty without linked authors`() {
         assertTrue(aBookDetailModel(linkedAuthors = emptyList()).toUIModel().authorLinks.isEmpty())
+    }
+
+    @Test
+    fun `themes follow the order of Explore, not the order of the model`() {
+        val ui = aBookDetailModel(
+            themes = linkedSetOf(
+                ComicThemeModel.SOCIAL_POLITICAL,
+                ComicThemeModel.HISTORICAL,
+                ComicThemeModel.ADVENTURE,
+            ),
+        ).toUIModel()
+
+        assertEquals(
+            listOf(
+                ComicThemeUIModel.ADVENTURE,
+                ComicThemeUIModel.HISTORICAL,
+                ComicThemeUIModel.SOCIAL_POLITICAL,
+            ),
+            ui.themes,
+        )
+    }
+
+    @Test
+    fun `themes are empty without any`() {
+        assertTrue(aBookDetailModel(themes = emptySet()).toUIModel().themes.isEmpty())
+    }
+
+    @Test
+    fun `themes are the same without copies`() {
+        val themes = setOf(ComicThemeModel.HISTORICAL)
+
+        val ui = aBookDetailModel(themes = themes, copies = emptyList()).toUIModel()
+
+        assertEquals(listOf(ComicThemeUIModel.HISTORICAL), ui.themes)
     }
 }

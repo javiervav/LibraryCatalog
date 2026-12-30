@@ -36,6 +36,7 @@ fun aBookDetailModel(
     coverIsbn: String? = null,
     localCoverId: String? = null,
     linkedAuthors: List<AuthorModel> = emptyList(),
+    themes: Set<ComicThemeModel> = emptySet(),
 ): BookDetailModel = BookDetailModel(
     id = id,
     title = title,
@@ -48,6 +49,7 @@ fun aBookDetailModel(
     coverIsbn = coverIsbn,
     localCoverId = localCoverId,
     linkedAuthors = linkedAuthors,
+    themes = themes,
 )
 
 fun aFavoriteModel(

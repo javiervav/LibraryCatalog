@@ -1,6 +1,6 @@
 package com.javiervav.librarycatalog.domain.model
 
-/** Themes of the Explore screen. How the catalog names them is known only by :data. */
+/** Comic themes of the app. How the catalog names them is known only by :data. */
 enum class ComicThemeModel {
     ADVENTURE,
     FANTASY,

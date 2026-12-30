@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Temáticas en la ficha — mockup (Approved: C y E2)</title>
+<style>
+  /* Web approximation, not a native Material 3 specification. 1px = 1dp, phone width 339dp. */
+  :root { --surface:#FFF; --on:#1A1C1E; --var:#42474E; --card:#EBEFF5; --line:#C3C7CF; --primary:#0061A4;
+    --ok:#1B6D2F; --filler:#DDE2E9; --sk:#D6DCE6; }
+  .dark { --surface:#111418; --on:#E1E2E8; --var:#C2C7CF; --card:#1C2025; --line:#42474E; --primary:#9FCAFF;
+    --ok:#7FDA8E; --filler:#32353B; --sk:#2C323A; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:24px; background:#CFD6D5; font-family:Roboto,"Segoe UI",system-ui,sans-serif; color:#161D1D; }
+  h1 { font-size:22px; margin:0 0 4px; } h2.doc { font-size:18px; margin:40px 0 0; }
+  .note { font-size:13px; max-width:860px; margin:6px 0 0; }
+  .row { display:flex; flex-wrap:wrap; gap:24px; margin-top:16px; align-items:flex-start; }
+  .label { font-size:13px; font-weight:600; margin-bottom:6px; max-width:339px; }
+  .annot, .measure { font-size:12px; margin-top:6px; max-width:339px; }
+  .measure { font-weight:600; }
+  .phone { position:relative; width:339px; height:752px; background:var(--surface); color:var(--on); border-radius:28px; overflow:hidden; display:flex; flex-direction:column; box-shadow:0 2px 10px rgba(0,0,0,.25); }
+  .phone.frag { height:auto; padding-bottom:8px; }
+  .status { flex:none; height:24px; }
+  .gest { flex:none; height:24px; }
+  .top { flex:none; height:56px; display:flex; align-items:center; padding:0 4px; gap:4px; }
+  .top .t { flex:1; min-width:0; font-size:16px; font-weight:500; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .ibtn { width:48px; height:48px; display:grid; place-items:center; flex:none; }
+  .ibtn.fav { color:var(--var); }
+  .icon { width:24px; height:24px; fill:currentColor; flex:none; }
+  .body { flex:1; min-height:0; overflow:hidden; padding:0 16px 8px; display:flex; flex-direction:column; gap:8px; }
+  .frag .body { flex:none; }
+  .body > * { flex:none; }
+  .head { display:flex; gap:16px; align-items:flex-start; }
+  .cover { width:80px; height:120px; flex:none; border-radius:4px; border:1px solid var(--line); background:linear-gradient(160deg,#1F4E79,#0B2239); }
+  .hx { flex:1; min-width:0; }
+  .ht { font-size:24px; line-height:32px; font-weight:400; margin:0 0 4px; }
+  .au { font-size:16px; line-height:24px; margin:0; }
+  .yr { font-size:14px; line-height:20px; margin:2px 0 0; color:var(--var); }
+  h2.sec { font-size:16px; line-height:24px; font-weight:500; margin:16px 0 0; }
+  .sum { font-size:14px; line-height:20px; color:var(--var); margin:0; }
+  .card { background:var(--card); border-radius:16px; padding:16px; display:flex; flex-direction:column; gap:10px; }
+  .st { display:flex; align-items:center; gap:6px; font-size:14px; line-height:20px; font-weight:500; color:var(--var); }
+  .st .icon { width:20px; height:20px; }
+  .st.ok { color:var(--ok); }
+  .k { font-size:12px; line-height:16px; color:var(--var); letter-spacing:.4px; }
+  .v { font-size:22px; line-height:28px; font-weight:500; }
+  .v.small { font-size:16px; line-height:24px; font-weight:400; }
+  .data { display:flex; flex-direction:column; gap:12px; }
+  .dv { font-size:16px; line-height:24px; }
+  .summary { font-size:16px; line-height:24px; margin:0; }
+  .authors { background:var(--card); border-radius:16px; }
+  .authors div { min-height:56px; display:flex; align-items:center; justify-content:space-between; padding:8px 16px; font-size:16px; border-top:1px solid var(--line); }
+  .authors div:first-child { border-top:0; }
+  .empty { font-size:13px; line-height:18px; color:var(--var); }
+
+  /* Theme pills: 32dp visual height inside a 48dp touch target.
+     --f strong tone (light), --s soft tone (light), --df tone (dark), --ds soft tone (dark) */
+  .themes { display:flex; flex-wrap:wrap; column-gap:8px; }
+  .themes.up { margin-top:-8px; }
+  .themes.scroll { flex-wrap:nowrap; overflow:hidden; margin-right:-16px; }
+  .themes.scroll .hit { flex:none; }
+  .hit { display:flex; align-items:center; min-height:48px; max-width:100%; }
+  .pill { display:inline-flex; align-items:center; gap:8px; min-height:32px; padding:0 16px 0 8px; border-radius:999px; font-size:14px; line-height:20px; font-weight:500; }
+  .pill .icon { width:18px; height:18px; color:var(--f); }
+  .dark .pill .icon { color:var(--df); }
+  .s1 { background:var(--card); color:var(--on); }
+  .s2 { background:var(--s); color:var(--on); }
+  .dark .s2 { background:var(--ds); }
+  .s3 { background:var(--s); color:var(--f); padding:0 16px; }
+  .dark .s3 { background:var(--ds); color:var(--df); }
+  .s4 { background:var(--f); color:#FFF; }
+  .s4 .icon { color:#FFF; }
+  .dark .s4 { background:var(--df); color:#111418; }
+  .dark .s4 .icon { color:#111418; }
+
+  /* Colour swatch boards */
+  .sw { width:339px; background:var(--surface); color:var(--on); border-radius:16px; padding:8px 16px; box-shadow:0 2px 10px rgba(0,0,0,.25); }
+
+  /* Font scale 150%: header stacked (ficha.md, from 130%) */
+  .big .head { flex-direction:column; gap:12px; }
+  .big .hx { width:100%; flex:none; }
+  .big .ht { font-size:36px; line-height:48px; }
+  .big .au { font-size:24px; line-height:36px; }
+  .big .yr { font-size:21px; line-height:30px; }
+  .big h2.sec { font-size:24px; line-height:36px; }
+  .big .sum { font-size:21px; line-height:30px; }
+  .big .st { font-size:21px; line-height:30px; }
+  .big .k { font-size:18px; line-height:24px; }
+  .big .v { font-size:33px; line-height:42px; }
+  .big .v.small { font-size:24px; line-height:36px; }
+  .big .dv, .big .summary { font-size:24px; line-height:36px; }
+  .big .top .t { font-size:24px; }
+  .big .pill { font-size:21px; line-height:30px; padding-top:4px; padding-bottom:4px; }
+  .huge .pill { font-size:28px; line-height:40px; padding-top:4px; padding-bottom:4px; }
+
+  .sk { background:var(--sk); border-radius:8px; }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <!-- Theme icons: same as explorar.html. Material Symbols Outlined (Apache 2.0) paths, except skull,
+       fingerprint and local_florist, which are hand-drawn stand-ins. -->
+  <symbol id="hiking" viewBox="0 -960 960 960"><path d="m280-40 123-622q6-29 27-43.5t44-14.5q23 0 42.5 10t31.5 30l40 64q18 29 46.5 52.5T700-529v-71h60v560h-60v-406q-48-11-89-35t-71-59l-24 120 84 80v300h-80v-240l-84-80-72 320h-84Zm17-395-85-16q-16-3-25-16.5t-6-30.5l30-157q6-32 34-50.5t60-12.5l46 9-54 274Zm243-305q-33 0-56.5-23.5T460-820q0-33 23.5-56.5T540-900q33 0 56.5 23.5T620-820q0 33-23.5 56.5T540-740Z"/></symbol>
+  <symbol id="castle" viewBox="0 -960 960 960"><path d="M40-120v-480h80v80h80v-320h80v80h80v-80h80v80h80v-80h80v80h80v-80h80v320h80v-80h80v480H560v-120q0-33-23.5-56.5T480-320q-33 0-56.5 23.5T400-240v120H40Zm80-80h200v-40q0-66 47-113t113-47q66 0 113 47t47 113v40h200v-240H680v-240H280v240H120v240Zm240-280h80v-120h-80v120Zm160 0h80v-120h-80v120Zm-40 40Z"/></symbol>
+  <symbol id="rocket" viewBox="0 -960 960 960"><path d="m226-559 78 33q14-28 29-54t33-52l-56-11-84 84Zm142 83 114 113q42-16 90-49t90-75q70-70 109.5-155.5T806-800q-72-5-158 34.5T492-656q-42 42-75 90t-49 90Zm178-65q-23-23-23-56.5t23-56.5q23-23 57-23t57 23q23 23 23 56.5T660-541q-23 23-57 23t-57-23Zm19 321 84-84-11-56q-26 18-52 32.5T532-299l33 79Zm313-653q19 121-23.5 235.5T708-419l20 99q4 20-2 39t-20 33L538-80l-84-197-171-171-197-84 167-168q14-14 33.5-20t39.5-2l99 20q104-104 218-147t235-24ZM157-321q35-35 85.5-35.5T328-322q35 35 34.5 85.5T327-151q-25 25-83.5 43T82-76q14-103 32-161.5t43-83.5Z"/></symbol>
+  <symbol id="skull" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2a9 9 0 0 0-5 16.5V22h10v-3.500A9 9 0 0 0 12 2zM8.500 9a2 2 0 1 1 0 4 2 2 0 0 1 0-4zm7 0a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM12 13.500l1.500 3h-3z"/></symbol>
+  <symbol id="finger" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M5 6c4-4 10-4 14 0M3.500 12c0-4 4-6.500 8.500-6.500s8.500 2.500 8.500 6c0 3-4 3.500-5 1-1-4-7-3-7 .5 0 4 2.500 6.500 5 8M6.500 20c-3-4-2.500-11 5.500-11 4 0 6 2 6 4M9 21c-3-4-2-8 3-8 3 0 0 5 6 5"/></g></symbol>
+  <symbol id="humor" viewBox="0 -960 960 960"><path d="M480-260q68 0 123.5-38.5T684-400H276q25 63 80.5 101.5T480-260ZM312-520l44-42 42 42 42-42-84-86-86 86 42 42Zm250 0 42-42 44 42 42-42-86-86-84 86 42 42ZM480-80q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Z"/></symbol>
+  <symbol id="history" viewBox="0 -960 960 960"><path d="M320-160q-33 0-56.5-23.5T240-240v-120h120v-90q-35-2-66.5-15.5T236-506v-44h-46L60-680q36-46 89-65t107-19q27 0 52.5 4t51.5 15v-55h480v520q0 50-35 85t-85 35H320Zm120-200h240v80q0 17 11.5 28.5T720-240q17 0 28.5-11.5T760-280v-440H440v24l240 240v56h-56L510-514l-8 8q-14 14-29.5 25T440-464v104ZM224-630h92v86q12 8 25 11t27 3q23 0 41.5-7t36.5-25l8-8-56-56q-29-29-65-43.5T256-684q-20 0-38 3t-36 9l42 42Zm376 350H320v40h286q-3-9-4.5-19t-1.5-21Z"/></symbol>
+  <symbol id="person" viewBox="0 -960 960 960"><path d="M480-480q-66 0-113-47t-47-113q0-66 47-113t113-47q66 0 113 47t47 113q0 66-47 113t-113 47ZM160-160v-112q0-34 17.5-62.5T224-378q62-31 126-46.5T480-440q66 0 130 15.5T736-378q29 15 46.5 43.5T800-272v112H160Zm80-80h480v-32q0-11-5.5-20T700-306q-54-27-109-40.5T480-360q-56 0-111 13.5T260-306q-9 5-14.5 14t-5.5 20v32Zm240-320q33 0 56.5-23.5T560-640q0-33-23.5-56.5T480-720q-33 0-56.5 23.5T400-640q0 33 23.5 56.5T480-560Z"/></symbol>
+  <symbol id="cafe" viewBox="0 -960 960 960"><path d="M160-120v-80h640v80H160Zm160-160q-66 0-113-47t-47-113v-400h640q33 0 56.5 23.5T880-760v120q0 33-23.5 56.5T800-560h-80v120q0 66-47 113t-113 47H320Zm0-80h240q33 0 56.5-23.5T640-440v-320H240v320q0 33 23.5 56.5T320-360Zm400-280h80v-120h-80v120Z"/></symbol>
+  <symbol id="campaign" viewBox="0 -960 960 960"><path d="M720-440v-80h160v80H720Zm48 280-128-96 48-64 128 96-48 64Zm-80-480-48-64 128-96 48 64-128 96ZM200-200v-160h-40q-33 0-56.5-23.5T80-440v-80q0-33 23.5-56.5T160-600h160l200-120v480L320-360h-40v160h-80Zm240-182v-196l-98 58H160v80h182l98 58Zm120 36v-268q27 24 43.5 58.5T620-480q0 41-16.5 75.5T560-346Z"/></symbol>
+  <symbol id="bolt" viewBox="0 -960 960 960"><path d="m422-232 207-248H469l29-227-185 267h139l-30 208ZM320-80l40-280H160l360-520h80l-40 320h240L400-80h-80Z"/></symbol>
+  <symbol id="stories" viewBox="0 -960 960 960"><path d="M480-160q-48-38-104-59t-116-21q-42 0-82.5 11T100-198q-21 11-40.5-1T40-234v-482q0-11 5.5-21T62-752q46-24 96-36t102-12q58 0 113.5 15T480-740v484q51-32 107-48t113-16q36 0 70.5 6t69.5 18v-480q15 5 29.5 10.5T898-752q11 5 16.5 15t5.5 21v482q0 23-19.5 35t-40.5 1q-37-20-77.5-31T700-240q-60 0-116 21t-104 59Zm80-200v-380l200-200v400L560-360Zm-160 65v-396q-33-14-68.5-21.5T260-720q-37 0-72 7t-68 21v397q35-13 69.5-19t70.5-6q36 0 70.5 6t69.5 19Z"/></symbol>
+  <symbol id="flower" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8" r="2"/><path d="M12 6c-1-5 6-4 3 1 5-3 6 4 0 2 4 4-2 7-3 2-1 5-7 2-3-2-6 2-5-5 0-2-3-5 4-6 3-1zM12 11v11M12 19c-4 0-6-2-6-4 3 0 6 1 6 4zm0 0c4 0 6-2 6-4-3 0-6 1-6 4z"/></g></symbol>
+  <symbol id="fire" viewBox="0 -960 960 960"><path d="M240-400q0 52 21 98.5t60 81.5q-1-5-1-9v-9q0-32 12-60t35-51l113-111 113 111q23 23 35 51t12 60v9q0 4-1 9 39-35 60-81.5t21-98.5q0-50-18.5-94.5T648-574q-20 13-42 19.5t-45 6.5q-62 0-107.5-41T401-690q-39 33-69 68.5t-50.5 72Q261-513 250.5-475T240-400Zm240 52-57 56q-11 11-17 25t-6 29q0 32 23.5 55t56.5 23q33 0 56.5-23t23.5-55q0-16-6-29.5T537-292l-57-56Zm0-492v132q0 34 23.5 57t57.5 23q18 0 33.5-7.5T622-658l18-22q74 42 117 117t43 163q0 134-93 227T480-80q-134 0-227-93t-93-227q0-129 86.5-245T480-840Z"/></symbol>
+  <symbol id="back" viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></symbol>
+  <symbol id="heart" viewBox="0 0 24 24"><path d="M16.5 3c-1.74 0-3.41.81-4.5 2.09C10.91 3.81 9.24 3 7.5 3 4.42 3 2 5.42 2 8.5c0 3.78 3.4 6.86 8.55 11.54L12 21.35l1.45-1.32C18.6 15.36 22 12.28 22 8.5 22 5.42 19.58 3 16.5 3zm-4.4 15.55-.1.1-.1-.1C7.14 14.24 4 11.39 4 8.5 4 6.5 5.5 5 7.5 5c1.54 0 3.04.99 3.57 2.36h1.87C13.46 5.99 14.96 5 16.5 5c2 0 3.5 1.5 3.5 3.5 0 2.89-3.14 5.74-7.9 10.05z"/></symbol>
+  <symbol id="ok" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></symbol>
+  <symbol id="block" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zM4 12c0-4.42 3.58-8 8-8 1.85 0 3.55.63 4.9 1.69L5.69 16.9A7.9 7.9 0 0 1 4 12zm8 8c-1.85 0-3.55-.63-4.9-1.69L18.31 7.1A7.9 7.9 0 0 1 20 12c0 4.42-3.58 8-8 8z"/></symbol>
+</svg>
+
+<h1>Temáticas en la ficha — Approved (2026-12-30): posición C y estilo E2</h1>
+<p class="note">Aproximación web, no una especificación nativa de Material 3. Ancho de 339 dp y alto supuesto de 752 dp (lo que no cabe en el marco no se ve sin desplazar). Las temáticas de "El abismo del olvido", "Hoka Hey!" y "Batman: caballero maldito" son las comunicadas; autores, años, signaturas, salas, datos, resúmenes y las obras "inventadas" son de ejemplo y no proceden del catálogo. Documento: screens/ficha-tematicas.md.</p>
+<p class="note"><b>Elegido por el usuario:</b> posición C (después de los ejemplares, con el título "Temáticas") y estilo E2 (fondo suave del color de la temática, con icono). El resto de posiciones y estilos se conserva solo como registro.</p>
+
+<h2 class="doc">1. Estilos de pill, las 14 temáticas</h2>
+<p class="note">Los colores son los de Explorar (ocho tonos repartidos entre las 14). E2 y E3 usan además los fondos suaves de la variante B de Explorar, que allí se descartó para las casillas.</p>
+<div class="row" id="swatch"></div>
+<div class="row" id="swatchdark"></div>
+
+<h2 class="doc">2. Posiciones en la ficha</h2>
+<p class="note">Misma obra, dos temáticas, estilo E2 y un ejemplar. La línea en negrita bajo cada pantalla la calcula la propia página: depende de la fuente del navegador. Las cifras del documento son cálculo a mano con medidas nominales.</p>
+<div class="row" id="pos"></div>
+<p class="note">Con dos ejemplares: en C las temáticas todavía se ven sin desplazar; con tres o más ya no.</p>
+<div class="row" id="pos2"></div>
+
+<h2 class="doc">3. Cada estilo en la ficha (posición C)</h2>
+<div class="row" id="styles"></div>
+<div class="row" id="stylesdark"></div>
+
+<h2 class="doc">4. Una temática, nombres largos y tres o más</h2>
+<p class="note">Todas las pills se ven, en tantas líneas como hagan falta. La alternativa de una sola fila con desplazamiento lateral aparece al final, solo para comparar.</p>
+<div class="row" id="many"></div>
+
+<h2 class="doc">5. Letra grande</h2>
+<p class="note">Fuente al 150 %: la cabecera se apila (regla actual desde el 130 %).</p>
+<div class="row" id="big"></div>
+<div class="row" id="huge"></div>
+
+<h2 class="doc">6. Otros estados</h2>
+<div class="row" id="states"></div>
+
+<script>
+var N = ['Aventuras','Fantástico','Ciencia ficción','Terror','Intriga y misterio','Humor','Histórico','Biográfico','Vida cotidiana','Social y político','Superhéroes','Manga','Romántico','Erótico'];
+var I = ['hiking','castle','rocket','skull','finger','humor','history','person','cafe','campaign','bolt','stories','flower','fire'];
+/* [strong light, soft light, tone dark, soft dark] */
+var C = { blue:['#0B57A4','#DCEBFF','#9FCAFF','#16324F'], indigo:['#3F4AA8','#E3E5FF','#BDC2FF','#2A2F5C'], violet:['#6B3FA0','#EFE3FF','#D7BAFF','#3D2A57'], magenta:['#97267A','#FFE0F2','#FFACE0','#52213F'], orange:['#8F4600','#FFE6CC','#FFB876','#4A2D12'], ochre:['#705500','#F8EDB8','#E5C54A','#3C3310'], cyan:['#00627A','#D2F1FA','#7FD3EC','#0F3842'], slate:['#4A5568','#E4E8F0','#C2CADB','#333A47'] };
+var TC = ['orange','violet','cyan','slate','indigo','ochre','orange','blue','cyan','magenta','blue','violet','magenta','orange'];
+
+var B = {
+  abismo: { t:'El abismo del olvido', a:'Paco Roca, Rodrigo Terrasa', y:'2023', sig:'C ROC abi', th:[6,9] },
+  hoka:   { t:'Hoka Hey!', a:'Neyef', y:'2023', sig:'C NEY hok', th:[0,8] },
+  batman: { t:'Batman: caballero maldito', a:'Brian Azzarello', y:'2019', sig:'C AZZ bat', th:[10] },
+  three:  { t:'Obra inventada', a:'Autora de Ejemplo', y:'2024', sig:'C EJE obr', th:[2,4,9] },
+  four:   { t:'Obra inventada', a:'Autora de Ejemplo', y:'2024', sig:'C EJE obr', th:[2,4,9,10] },
+  novel:  { t:'Novela de ejemplo', a:'Autor de Ejemplo', y:'2020', sig:'N EJE nov', th:[] }
+};
+
+function ic(id){ return '<svg class="icon" aria-hidden="true"><use href="#'+id+'"/></svg>'; }
+function pill(i, s){
+  var c = C[TC[i]];
+  var v = '--f:'+c[0]+';--s:'+c[1]+';--df:'+c[2]+';--ds:'+c[3];
+  return '<span class="hit" role="button" aria-label="Ver cómics de la temática '+N[i]+'"><span class="pill '+s+'" style="'+v+'">'+(s==='s3'?'':ic(I[i]))+'<span>'+N[i]+'</span></span></span>';
+}
+function themes(list, s, cls){
+  if (!list.length) return '';
+  return '<div class="tm themes '+(cls||'')+'">'+list.map(function(i){ return pill(i, s); }).join('')+'</div>';
+}
+function section(list, s, cls){
+  if (!list.length) return '';
+  return '<h2 class="sec tm">Temáticas</h2>'+themes(list, s, 'up '+(cls||''));
+}
+function head(b, inner){
+  return '<div class="head"><div class="cover" aria-hidden="true"></div><div class="hx"><h3 class="ht">'+b.t+'</h3><p class="au">'+b.a+'</p><p class="yr">'+b.y+'</p>'+(inner||'')+'</div></div>';
+}
+function card(b, ok){
+  return '<div class="card"><span class="st'+(ok?' ok':'')+'">'+ic(ok?'ok':'block')+(ok?'Disponible':'Prestado hasta 15/01/2027')+'</span><div><div class="k">Signatura</div><div class="v">'+b.sig+'</div></div><div><div class="k">Sala</div><div class="v small">Sala préstamo</div></div></div>';
+}
+function where(b, copies){
+  var h = '<h2 class="sec">Dónde encontrarlo</h2>';
+  if (copies > 1) h += '<p class="sum">1 de '+copies+' ejemplares disponibles</p>';
+  h += card(b, true);
+  for (var n = 1; n < copies; n++) h += card(b, false);
+  return h;
+}
+function datos(){ return '<h2 class="sec">Datos</h2><div class="data"><div><div class="k">Editorial</div><div class="dv">Editorial de ejemplo</div></div><div><div class="k">ISBN</div><div class="dv">978-84-000-0000-0</div></div></div>'; }
+function resumen(){ return '<h2 class="sec">Resumen</h2><p class="summary">Texto de ejemplo del resumen de la obra, con varias líneas para ilustrar la posición de lo que viene debajo.</p>'; }
+function autores(b){ return '<h2 class="sec">Autores</h2><div class="authors">'+b.a.split(', ').map(function(a){ return '<div>Obras de '+a+'<span aria-hidden="true">›</span></div>'; }).join('')+'</div>'; }
+function phone(inner, o){
+  o = o || {};
+  return '<div class="phone '+(o.cls||'')+'"><div class="status"></div><div class="top"><span class="ibtn" aria-label="Volver">'+ic('back')+'</span><span class="t">'+(o.bar||'')+'</span><span class="ibtn fav" aria-label="Añadir a favoritos">'+ic('heart')+'</span></div><div class="body">'+inner+'</div>'+(o.frag?'':'<div class="gest"></div>')+'</div>';
+}
+function ficha(b, o){
+  o = o || {};
+  var p = o.pos, s = o.s || 's2', copies = o.copies || 1;
+  var h = head(b, p==='A' ? themes(b.th, s, o.row) : '');
+  if (p==='B') h += themes(b.th, s, 'up '+(o.row||''));
+  h += where(b, copies);
+  if (p==='C') h += section(b.th, s, o.row);
+  if (!o.frag) {
+    h += datos() + resumen();
+    if (p==='D') h += section(b.th, s, o.row);
+    h += autores(b);
+  }
+  return phone(h, o);
+}
+function frame(label, html, note, measure){
+  return '<div><div class="label">'+label+'</div>'+html+(measure?'<div class="measure"></div>':'')+(note?'<div class="annot">'+note+'</div>':'')+'</div>';
+}
+function put(id, html){ document.getElementById(id).innerHTML = html; }
+
+var S = [['s1','E1. Como en Explorar: fondo neutro, icono en color'],['s2','E2. Fondo suave del color, con icono (elegido)'],['s3','E3. Fondo suave, sin icono, texto en color'],['s4','E4. Color intenso']];
+function board(o, dark){
+  return frame(o[1]+(dark?' · oscuro':' · claro'), '<div class="sw '+(dark?'dark':'')+'"><div class="themes">'+N.map(function(n,i){ return pill(i, o[0]); }).join('')+'</div></div>');
+}
+put('swatch', S.map(function(o){ return board(o, false); }).join(''));
+put('swatchdark', S.map(function(o){ return board(o, true); }).join(''));
+
+var A = B.abismo;
+put('pos',
+  frame('0. Hoy, sin temáticas (referencia)', ficha(A, {}), 'Ficha aprobada actual.') +
+  frame('A. Bajo el año, junto a la portada', ficha(A, {pos:'A'}), 'La columna de texto solo mide 211 dp: dos pills casi nunca caben en una línea.', true) +
+  frame('B. Fila bajo la cabecera', ficha(A, {pos:'B'}), 'Se ven de un vistazo. Cuesta 48 dp por cada línea de pills.', true) +
+  frame('C. Después de los ejemplares (elegida)',ficha(A, {pos:'C'}), 'No mueve la disponibilidad y se ve sin desplazar.', true) +
+  frame('D. Al final, antes de "Autores" (sin desplazar)', ficha(A, {pos:'D'}), 'No mueve la disponibilidad, pero no se ven al entrar.', true) +
+  frame('D. La misma, desplazada', phone(datos()+resumen()+section(A.th,'s2')+autores(A), {bar:A.t}), 'Junto a "Autores": lo que se puede seguir explorando.')
+);
+put('pos2',
+  frame('C. Dos ejemplares', ficha(B.hoka, {pos:'C', copies:2}), '', true) +
+  frame('B. Dos ejemplares', ficha(B.hoka, {pos:'B', copies:2}), '', true) +
+  frame('C. Tres ejemplares: hay que desplazar', ficha(B.hoka, {pos:'C', copies:3}), '', true)
+);
+put('styles', S.map(function(o){ return frame(o[1]+' · claro', ficha(B.hoka, {pos:'C', s:o[0], frag:true, cls:'frag'})); }).join(''));
+put('stylesdark', S.map(function(o){ return frame(o[1]+' · oscuro', ficha(B.hoka, {pos:'C', s:o[0], frag:true, cls:'frag dark'})); }).join(''));
+
+put('many',
+  frame('Una temática (C)', ficha(B.batman, {pos:'C'}), '', true) +
+  frame('Tres, nombres largos (C)', ficha(B.three, {pos:'C'}), 'Con icono, cada nombre largo puede ocupar su propia línea.', true) +
+  frame('Cuatro (C), tema oscuro', ficha(B.four, {pos:'C', cls:'dark'}), '', true) +
+  frame('Tres en B: el coste sube', ficha(B.three, {pos:'B'}), '', true) +
+  frame('Tres en A: descartable', ficha(B.three, {pos:'A'}), '', true) +
+  frame('Alternativa: una fila con desplazamiento (B)', ficha(B.three, {pos:'B', row:'scroll'}), 'Siempre 48 dp, pero hay temáticas fuera de la vista.', true)
+);
+put('big',
+  frame('150 %, C (elegida)',ficha(A, {pos:'C', cls:'big'}), 'La disponibilidad no cambia; para ver las temáticas hay que desplazar.', true) +
+  frame('150 %, B', ficha(A, {pos:'B', cls:'big'}), 'Dos líneas de pills empujan el primer ejemplar.', true) +
+  frame('150 %, C desplazada, tema oscuro', phone(card(A,true)+section(A.th,'s2')+datos(), {bar:A.t, cls:'big dark'}), '')
+);
+put('huge',
+  frame('200 %: los nombres más largos siguen enteros', '<div class="sw huge"><div class="themes">'+[2,4,9,8].map(function(i){ return pill(i,'s2'); }).join('')+'</div></div>', 'Si un nombre no cupiera, pasa a dos líneas dentro de la pill; nunca con elipsis.')
+);
+var sk = function(w,h,x){ return '<div class="sk" style="width:'+w+';height:'+h+'px;margin-top:'+(x||0)+'px"></div>'; };
+put('states',
+  frame('Sin ninguna de las 14 (novelas y algunos cómics)', ficha(B.novel, {pos:'C'}), 'No aparece la sección, ni título ni hueco.') +
+  frame('Cargando: el esqueleto no cambia', phone('<div class="head"><div class="sk" style="width:80px;height:120px;flex:none"></div><div class="hx">'+sk('90%',26)+sk('60%',16,14)+sk('20%',14,10)+'</div></div>'+sk('44%',18,20)+'<div class="card">'+sk('34%',16)+sk('42%',22)+sk('32%',16)+'</div>'), 'No reserva sitio: no se sabe aún si la obra tiene temáticas. En los errores de la ficha tampoco hay pills.')
+);
+
+/* Measures how far the first copy card moves, compared with the same screen without themes. */
+document.querySelectorAll('.measure').forEach(function(m){
+  var ph = m.parentNode.querySelector('.phone');
+  var first = ph.querySelector('.card');
+  var base = ph.cloneNode(true);
+  base.querySelectorAll('.tm').forEach(function(e){ e.parentNode.removeChild(e); });
+  m.parentNode.appendChild(base);
+  var diff = first.offsetTop - base.querySelector('.card').offsetTop;
+  var fits = first.offsetTop + first.offsetHeight <= ph.clientHeight - 24;
+  m.parentNode.removeChild(base);
+  m.textContent = 'La primera tarjeta de ejemplar baja ' + diff + ' dp. Se ve entera sin desplazar: ' + (fits ? 'sí' : 'no') + '.';
+});
+</script>
+</body>
+</html>

@@ -55,6 +55,9 @@
     <string name="detail_call_number_missing">Signatura no indicada</string>
     <string name="detail_location_missing">Sala no indicada</string>
     <string name="detail_no_copies">Sin ejemplares en la Biblioteca González Garcés</string>
+    <!-- Themes section, after the copies (docs/design/screens/ficha-tematicas.md, section 8). -->
+    <string name="detail_section_themes">Temáticas</string>
+    <string name="detail_theme_description">Ver cómics de la temática %1$s</string>
     <string name="detail_section_data">Datos</string>
     <string name="detail_label_responsibility">Autoría</string>
     <string name="detail_label_publisher">Editorial</string>

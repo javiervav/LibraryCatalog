@@ -101,6 +101,8 @@ comprobado.
 El usuario preguntó: "qué opinas de meter algo de color en la pantalla? No te parece un poco
 sosa?" y, tras compararlas en el mockup (sección "Color"), eligió implementar la A y probar la B
 más adelante; probada la B en el móvil, se quedó con la A. El color se limita a Explorar.
+(Ampliado el 2026-12-30: las temáticas llevan color también en las pills de la ficha, con los
+fondos suaves de la B; las casillas no cambian. Ver [ficha-tematicas.md](ficha-tematicas.md).)
 
 | Opción | Qué es | A favor | En contra |
 |---|---|---|---|

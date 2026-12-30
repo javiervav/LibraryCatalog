@@ -74,6 +74,7 @@ fun DetailScreen(
     viewModel: DetailViewModel,
     onBack: () -> Unit,
     onAuthorClick: (authorId: String, authorName: String) -> Unit,
+    onThemeClick: (themeId: String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -82,6 +83,7 @@ fun DetailScreen(
         onEvent = viewModel::onEvent,
         onBack = onBack,
         onAuthorClick = onAuthorClick,
+        onThemeClick = onThemeClick,
         modifier = modifier,
     )
 }
@@ -93,6 +95,7 @@ internal fun DetailScreen(
     onEvent: (DetailUIEvent) -> Unit,
     onBack: () -> Unit,
     onAuthorClick: (authorId: String, authorName: String) -> Unit,
+    onThemeClick: (themeId: String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     // Kept here so that the top bar can show the title once the header scrolls away.
@@ -155,6 +158,7 @@ internal fun DetailScreen(
                             onCoverEnlarge = { coverEnlarged = true },
                             coverFocusRequester = coverFocusRequester,
                             onAuthorClick = onAuthorClick,
+                            onThemeClick = onThemeClick,
                             onTitleBottomChange = { titleBottom = it },
                         )
                         DetailLoadUIState.NotFound -> DetailNotFound(

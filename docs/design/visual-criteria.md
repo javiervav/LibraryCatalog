@@ -17,6 +17,9 @@ el 2026-12-07. La subsección "Roles restantes de Material 3 (ampliación
 no está verificado con herramienta: se comprobará al implementar. El HTML de los mockups
 es una aproximación web, no una especificación nativa de Material 3.
 
+Pills de temática en la ficha (secciones 1, 5 y 7) añadidas el 2026-12-30; palabras del usuario,
+transmitidas por la sesión principal: "En cuanto a las temáticas, acepto las recomendadas: E2 y C".
+
 ## 1. Color
 
 **Decidido por el usuario (2026-12-06):** paleta fija, sin color dinámico (Material You)
@@ -176,27 +179,34 @@ Resultado: todos los pares calculados cumplen 4,5:1 (texto) y 3:1 (iconos y bord
 margen más ajustado es primary sobre surfaceDim claro (4,65) y secondary sobre surfaceDim
 claro (4,66); surfaceDim no se usa en las pantallas aprobadas.
 
-### Iconos de temática en Explorar (Approved 2026-12-30, variante A)
+### Color de las temáticas: Explorar y pills de la ficha (Approved 2026-12-30)
 
-Palabras del usuario: "Estoy entre A y B. De momento, que se implemente A y luego ya probaré B,
-quiero ver cómo quedan en el dispositivo." **Excepción al único acento azul, solo en Explorar:**
-el icono de cada casilla lleva color; fondo (`surfaceContainer`) y texto (`onSurface`) no cambian.
-Color decorativo, sin verde ni rojo. Valores provisionales; contraste sobre la casilla estimado a
-mano por encima de 4,5:1, sin verificar con herramienta.
+**Excepción al único acento azul, solo para las temáticas,** en dos sitios. Color decorativo, sin
+verde ni rojo. Valores provisionales.
 
-| Tono | Claro | Oscuro | Temáticas |
-|---|---|---|---|
-| Azul | #0B57A4 | #9FCAFF | Biográfico, Superhéroes |
-| Índigo | #3F4AA8 | #BDC2FF | Intriga y misterio |
-| Violeta | #6B3FA0 | #D7BAFF | Fantástico, Manga |
-| Magenta | #97267A | #FFACE0 | Social y político, Romántico |
-| Naranja | #8F4600 | #FFB876 | Aventuras, Histórico, Erótico |
-| Ocre | #705500 | #E5C54A | Humor |
-| Cian | #00627A | #7FD3EC | Ciencia ficción, Vida cotidiana |
-| Gris azulado | #4A5568 | #C2CADB | Terror |
+- **Casillas de Explorar (variante A).** Palabras del usuario: "Estoy entre A y B. De momento, que
+  se implemente A y luego ya probaré B, quiero ver cómo quedan en el dispositivo." El icono lleva
+  color; fondo (`surfaceContainer`) y texto (`onSurface`) no cambian. Contraste sobre la casilla
+  estimado a mano por encima de 4,5:1, sin verificar con herramienta.
+- **Pills de la ficha (estilo E2).** Palabras del usuario: "En cuanto a las temáticas, acepto las
+  recomendadas: E2 y C". Fondo suave del color, icono en el color y nombre en `onSurface`.
+  Contraste a mano, sin herramienta: icono sobre el fondo suave, 5,7 a 6,1 en claro y 7,0 a 7,7
+  en oscuro (umbral 3); `onSurface` sobre el fondo suave, más de 13 y de 8,8 (umbral 4,5).
 
-Variante B (fondo suave por casilla): probada en el móvil y descartada (2026-12-30), ver
-[screens/explorar.md](screens/explorar.md).
+| Tono | Claro | Oscuro | Fondo suave claro (pill) | Fondo suave oscuro (pill) | Temáticas |
+|---|---|---|---|---|---|
+| Azul | #0B57A4 | #9FCAFF | #DCEBFF | #16324F | Biográfico, Superhéroes |
+| Índigo | #3F4AA8 | #BDC2FF | #E3E5FF | #2A2F5C | Intriga y misterio |
+| Violeta | #6B3FA0 | #D7BAFF | #EFE3FF | #3D2A57 | Fantástico, Manga |
+| Magenta | #97267A | #FFACE0 | #FFE0F2 | #52213F | Social y político, Romántico |
+| Naranja | #8F4600 | #FFB876 | #FFE6CC | #4A2D12 | Aventuras, Histórico, Erótico |
+| Ocre | #705500 | #E5C54A | #F8EDB8 | #3C3310 | Humor |
+| Cian | #00627A | #7FD3EC | #D2F1FA | #0F3842 | Ciencia ficción, Vida cotidiana |
+| Gris azulado | #4A5568 | #C2CADB | #E4E8F0 | #333A47 | Terror |
+
+Variante B (fondo suave por casilla en Explorar): probada en el móvil y descartada (2026-12-30),
+ver [screens/explorar.md](screens/explorar.md). Sus fondos suaves solo se usan en las pills de la
+ficha; las casillas no cambian.
 
 ### Disponibilidad
 
@@ -319,6 +329,11 @@ Variante B (fondo suave por casilla): probada en el móvil y descartada (2026-12
   implementado, ADR-056.) Las filas, sin botón de disponibilidad durante el modo, conservando
   su hueco (2026-12-28). Sin colores nuevos. Detalle: screens/favoritos-orden.md.
 
+- **Sección "Temáticas" de la ficha (Approved 2026-12-30):** título de sección y pills totalmente
+  redondeadas, después de los ejemplares. 32 dp de alto visible en un área táctil de 48 dp, icono
+  de 18 dp (el de su casilla de Explorar), labelLarge, 8 dp delante del icono, 8 dp hasta el
+  nombre, 16 dp detrás y 8 dp entre pills. Pasan a las líneas que hagan falta; el nombre sin
+  elipsis. Sin borde ni sombra. Colores en la sección 1. Detalle: screens/ficha-tematicas.md.
 - **Sección "Autores" de la ficha (Approved 2026-12-29):** título de sección y un grupo tonal
   (`surfaceContainer`, esquina de 16 dp) con una fila por autor, separadas por divisor
   `outlineVariant`. Fila de 56 dp como mínimo, toda ella pulsable: "Obras de {nombre}"
@@ -488,6 +503,9 @@ sobre #0061A4 daría 2,66). Pendiente para el developer en docs/open-questions.m
   al lector de pantalla; el foco no se pierde al cambiar el icono por el indicador
   (screens/favoritos-cuadricula.md, sección 9).
 - Mensajes de carga y error anunciados al lector de pantalla.
+- Temáticas en la ficha (2026-12-30): "Temáticas" es encabezado y cada pill es un botón que se
+  lee "Ver cómics de la temática {nombre}" (el icono no se lee). La temática siempre lleva el
+  nombre, nunca solo color.
 - Obras de un autor (2026-12-29): en la ficha, "Autores" es encabezado y cada fila es un botón
   que se lee "Obras de {nombre}" (el cheurón no se lee). En la lista, el título es encabezado,
   "{N} obras" se anuncia al cambiar, el botón del orden se lee "Ordenar: {orden}" y la opción

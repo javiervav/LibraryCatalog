@@ -23,6 +23,7 @@ class DetailCoverOverlayTest {
             localCoverId = localCoverId,
             authorLinks = emptyList(),
             credits = emptyList(),
+            themes = emptyList(),
         ),
     )
 

@@ -6,6 +6,7 @@ import com.javiervav.librarycatalog.domain.model.AuthorId
 import com.javiervav.librarycatalog.domain.model.AuthorModel
 import com.javiervav.librarycatalog.domain.model.BookCopyModel
 import com.javiervav.librarycatalog.domain.model.BookId
+import com.javiervav.librarycatalog.domain.model.ComicThemeModel
 import com.javiervav.librarycatalog.domain.model.CopyStatusModel
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -45,6 +46,7 @@ class BookDetailConversionsTest {
         items = items,
         hasLocalCoverSlot = hasLocalCoverSlot,
         linkedAuthors = emptyList(),
+        subjects = emptyList(),
     )
 
     @Test
@@ -146,6 +148,7 @@ class BookDetailConversionsTest {
             ),
             hasLocalCoverSlot = false,
             linkedAuthors = listOf(AuthorDto("7", "Loeb, Jeph"), AuthorDto("8", "Sale, Tim")),
+            subjects = emptyList(),
         )
 
         val model = dto.toModel()
@@ -331,5 +334,28 @@ class BookDetailConversionsTest {
         assertEquals("1567555", dto(listOf("1130-9091"), true).toSearchResultDto().toModel().localCoverId)
         assertNull(dto(emptyList(), false).toModel().localCoverId)
         assertNull(dto(listOf("978-84-15628-07-1"), true).toModel().localCoverId)
+    }
+
+    @Test
+    fun `real detail pages give the themes of their exact genre names`() {
+        fun themes(name: String) = detailFixture(name).toModel().themes
+
+        assertEquals(setOf(ComicThemeModel.SUPERHERO), themes("detail-9788415628071.html"))
+        assertEquals(
+            setOf(ComicThemeModel.HISTORICAL, ComicThemeModel.SOCIAL_POLITICAL),
+            themes("detail-2118251-subjects.html"),
+        )
+        assertEquals(emptySet(), themes("detail-1803751.html"))
+    }
+
+    @Test
+    fun `themes do not depend on the copies of the target library`() {
+        val comic = detailFixture("detail-2118251-subjects.html")
+        val withCopy = comic.copy(items = listOf(item())).toModel()
+        val withoutCopies = comic.copy(items = listOf(item(homeLibrary = "Other"))).toModel()
+
+        assertEquals(1, withCopy.copies.size)
+        assertEquals(emptyList(), withoutCopies.copies)
+        assertEquals(withCopy.themes, withoutCopies.themes)
     }
 }

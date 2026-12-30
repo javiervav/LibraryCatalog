@@ -89,8 +89,13 @@ en debate y no deben implementarse.
 | [ADR-072](adr/ADR-072-lista-de-obras-comun.md) | Una sola lista de obras para autores y temáticas | Accepted (opción A; misma cita que ADR-071) | 2026-12-30 | ADR-004, ADR-008, ADR-022, ADR-066, ADR-067, ADR-069 |
 | [ADR-073](adr/ADR-073-explorar-quinto-destino.md) | Explorar como quinto destino y tope de letra en la barra (sustituye en parte a ADR-045 y ADR-063) | Accepted (opción A; misma cita que ADR-071) | 2026-12-30 | ADR-036, ADR-045, ADR-063, ADR-067 |
 | [ADR-074](adr/ADR-074-ficha-solo-con-ejemplares-de-la-biblioteca.md) | Pedir la ficha solo con los ejemplares de la González Garcés | Accepted (opción A; "acepto el ADR-074"; paso Y1 de `ui-models.md` 7.19 **LISTO**) | 2026-12-30 | ADR-001, ADR-007, ADR-030, ADR-033 |
+| [ADR-075](adr/ADR-075-tematicas-en-la-ficha.md) | De dónde salen las temáticas de la ficha (solo el nombre exacto que usan las listas de Explorar) | Accepted (opción A; "acepto ADR-075"; pasos G1 a G3 de `ui-models.md` 7.20 **LISTOS**) | 2026-12-30 | ADR-001, ADR-022, ADR-071, ADR-072, ADR-074 |
 
 ## Documentos
+
+**Temáticas en la ficha (2026-12-30): vigente** (ADR-075 Accepted; diseño Approved). `contracts.md` 3h y 4h,
+`ui-models.md` 5l y 7.20 (pasos G1 a G3 **LISTOS**, en orden), `navigation.md` 6f, y secciones de `conventions.md` y `koha-opac.md`
+(hechos).
 
 **Ejemplares que faltan en la ficha (2026-12-30): vigente** (ADR-074 Accepted). `contracts.md` 4g, `ui-models.md` 7.19
 (paso Y1 **LISTO**), regla "desde Y1" en `conventions.md` y hechos en `koha-opac.md`, sección 5.

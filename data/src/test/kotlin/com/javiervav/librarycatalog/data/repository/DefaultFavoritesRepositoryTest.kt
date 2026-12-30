@@ -58,6 +58,7 @@ class DefaultFavoritesRepositoryTest {
         items: List<ItemDto>,
         isbns: List<String> = emptyList(),
         slot: Boolean = false,
+        subjects: List<String> = emptyList(),
     ) = BookDetailDto(
         biblionumber = "9",
         title = "Title",
@@ -69,6 +70,7 @@ class DefaultFavoritesRepositoryTest {
         items = items,
         hasLocalCoverSlot = slot,
         linkedAuthors = emptyList(),
+        subjects = subjects,
     )
 
     private fun item(library: String, call: String, available: Boolean) = ItemDto(
@@ -96,6 +98,7 @@ class DefaultFavoritesRepositoryTest {
         coverIsbn = null,
         localCoverId = null,
         linkedAuthors = emptyList(),
+        themes = emptySet(),
     )
 
     private val local = FakeFavoritesLocalDataSource()
@@ -190,6 +193,21 @@ class DefaultFavoritesRepositoryTest {
         remote.detail = { dto(listOf(item(target, "N A", true))) }
         repository.checkAvailability(BookId("9"))
         assertEquals(null, repository.observeFavorites().first().single().localCoverId)
+    }
+
+    @Test
+    fun `check stores the same whatever the subjects of the detail are`() = runTest {
+        repository.addFavorite(book)
+        val items = listOf(item(target, "N A", true))
+        remote.detail = { dto(items) }
+        repository.checkAvailability(BookId("9"))
+        val storedWithoutSubjects = local.stored
+
+        remote.detail = { dto(items, subjects = listOf("Cómic de terror")) }
+        repository.checkAvailability(BookId("9"))
+
+        assertEquals(storedWithoutSubjects, local.stored)
+        assertEquals(local.refreshCalls.first(), local.refreshCalls.last())
     }
 
     @Test

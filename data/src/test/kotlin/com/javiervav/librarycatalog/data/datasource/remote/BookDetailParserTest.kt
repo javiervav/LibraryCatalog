@@ -338,4 +338,57 @@ class BookDetailParserTest {
     fun `page without author line gives no linked authors`() {
         assertTrue(parseBookDetail(minimalPage()).linkedAuthors.isEmpty())
     }
+
+    @Test
+    fun `real comic page gives every subject link in page order, repeated ones included`() {
+        assertEquals(
+            listOf(
+                "Banda deseñada de superheroes",
+                "Cómic americano",
+                "Cómic americano",
+                "Cómic de superhéroes",
+            ),
+            parseBookDetail(fixture("detail-9788415628071.html")).subjects,
+        )
+    }
+
+    @Test
+    fun `real novel page gives its subjects`() {
+        assertEquals(
+            listOf(
+                "Novela de aventuras",
+                "Novela de aventuras",
+                "Novela fantástica",
+                "Novela fantástica",
+            ),
+            parseBookDetail(realPage).subjects,
+        )
+    }
+
+    @Test
+    fun `subjects include the links that are not of an authority record`() {
+        assertEquals(
+            listOf(
+                "Cómic histórico",
+                "Banda deseñada histórica",
+                "Banda deseñada social e política",
+                "Cómic social y político",
+                "Cómic español e hispanoamericano",
+                "Banda deseñada española e hispanoamericana",
+                // A plain subject search (q=su,phr:), without the icon of an authority record.
+                "Cómic e novela gráfica",
+            ),
+            parseBookDetail(fixture("detail-2118251-subjects.html")).subjects,
+        )
+    }
+
+    @Test
+    fun `page without subjects block or with empty links gives no subjects`() {
+        val emptyLinks = "<span class=\"results_summary subjects\">" +
+            "<span class=\"label\">Materia(s): </span>" +
+            "<a href='/x'></a><a href='/y'>  </a><a class=\"authlink\" href='/z'>icon</a></span>"
+
+        assertEquals(emptyList(), parseBookDetail(minimalPage()).subjects)
+        assertEquals(emptyList(), parseBookDetail(minimalPage(body = emptyLinks)).subjects)
+    }
 }

@@ -41,7 +41,9 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.javiervav.librarycatalog.presentation.R
+import com.javiervav.librarycatalog.presentation.common.ComicThemeUIModel
 import com.javiervav.librarycatalog.presentation.common.TabTopBar
+import com.javiervav.librarycatalog.presentation.common.iconColor
 import com.javiervav.librarycatalog.presentation.search.MaxContentWidth
 import kotlinx.coroutines.flow.drop
 

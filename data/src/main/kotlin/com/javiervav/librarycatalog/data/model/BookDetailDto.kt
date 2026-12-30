@@ -16,4 +16,6 @@ internal data class BookDetailDto(
     val hasLocalCoverSlot: Boolean,
     /** Authors of the author line linked by authority number; unique, in page order. */
     val linkedAuthors: List<AuthorDto>,
+    /** Text of every subject link, in page order, repeated ones included. */
+    val subjects: List<String>,
 )
