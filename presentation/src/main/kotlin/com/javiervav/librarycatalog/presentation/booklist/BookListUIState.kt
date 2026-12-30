@@ -5,7 +5,7 @@ import com.javiervav.librarycatalog.presentation.common.ErrorUIModel
 import com.javiervav.librarycatalog.presentation.common.NextPageUIState
 
 /** Order shown in the menu. Converted to and from BookOrderModel in BookListUIMapper.kt. */
-enum class BookOrderUIModel { NEWEST_FIRST, OLDEST_FIRST }
+enum class BookOrderUIModel { NEWEST_FIRST, OLDEST_FIRST, MOST_POPULAR }
 
 /** The list is being requested again in another order. [count]: number seen before the change, or null. */
 data class ReorderUIModel(val count: Int?)

@@ -358,6 +358,7 @@ private val BookOrderUIModel.labelRes: Int
     get() = when (this) {
         BookOrderUIModel.NEWEST_FIRST -> R.string.authorbooks_order_newest
         BookOrderUIModel.OLDEST_FIRST -> R.string.authorbooks_order_oldest
+        BookOrderUIModel.MOST_POPULAR -> R.string.authorbooks_order_popular
     }
 
 /** Design state 7. No button: the user goes back. */

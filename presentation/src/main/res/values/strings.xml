@@ -93,6 +93,8 @@
     <string name="authorbooks_empty">No hay obras de %1$s en la biblioteca</string>
     <string name="authorbooks_order_newest">Más recientes</string>
     <string name="authorbooks_order_oldest">Más antiguas</string>
+    <!-- Only offered for a comic theme (docs/design/screens/explorar.md, section 8). -->
+    <string name="authorbooks_order_popular">Más populares</string>
     <!-- Screen reader only; %1$s is the active order in lowercase. -->
     <string name="authorbooks_order_description">Ordenar: %1$s</string>
 

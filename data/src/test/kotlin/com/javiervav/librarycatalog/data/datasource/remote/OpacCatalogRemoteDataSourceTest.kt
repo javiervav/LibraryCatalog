@@ -4,12 +4,14 @@ import com.javiervav.librarycatalog.data.di.AppInfo
 import com.javiervav.librarycatalog.data.di.DataModule
 import com.javiervav.librarycatalog.data.network.LanguageInterceptor
 import com.javiervav.librarycatalog.domain.model.BookOrderModel
+import com.javiervav.librarycatalog.domain.model.ComicThemeModel
 import java.io.IOException
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
 import kotlin.test.assertFailsWith
 import kotlin.test.assertFalse
+import kotlin.test.assertNotNull
 import kotlin.test.assertTrue
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.test.runTest
@@ -20,6 +22,7 @@ import okhttp3.Protocol
 import okhttp3.Request
 import okhttp3.Response
 import okhttp3.ResponseBody.Companion.toResponseBody
+import org.jsoup.Jsoup
 
 /**
  * Simulated responses only: a canned application interceptor sits after the real
@@ -287,6 +290,97 @@ class OpacCatalogRemoteDataSourceTest {
             val harness = Harness(listOf(canned))
 
             assertFailsWith<SourceException> { harness.source.searchByAuthor("109788", "pubdate_dsc", 0) }
+            assertEquals(1, harness.requests.size)
+        }
+    }
+
+    /** Text and link of every value of the saved "Xénero" filter of the web. */
+    private val genreFacet: Map<String, String> by lazy {
+        Jsoup.parse(fixture("genre-facet.html"))
+            .select("li#index-term-genre_id span.facet-label > a")
+            .associate { it.text() to it.attr("href") }
+    }
+
+    @Test
+    fun `every theme has its own genre name, which is a comic one`() {
+        val names = ComicThemeModel.entries.map { it.genreName() }
+
+        assertEquals(14, names.size)
+        assertEquals(names.size, names.toSet().size)
+        assertTrue(names.all { it.startsWith("Cómic ") })
+    }
+
+    @Test
+    fun `every genre name is in the saved filter of the web, linked with the same encoding`() {
+        for (theme in ComicThemeModel.entries) {
+            val name = theme.genreName()
+            val link = assertNotNull(genreFacet[name], "$name is not in the filter")
+            val twiceEncoded = encodeGenre(name).replace("%", "%25")
+
+            assertTrue(link.contains("limit=index-term-genre.raw:$twiceEncoded&"), "$name: $link")
+        }
+    }
+
+    @Test
+    fun `encodeGenre uses ISO-8859-1 and writes spaces as percent 20`() {
+        assertEquals("C%F3mic%20de%20terror", encodeGenre("Cómic de terror"))
+        assertEquals("C%F3mic%20de%20superh%E9roes", encodeGenre("Cómic de superhéroes"))
+        assertTrue(ComicThemeModel.entries.none { "+" in encodeGenre(it.genreName()) })
+    }
+
+    @Test
+    fun `toSortBy maps the order by popularity`() {
+        assertEquals("popularity_dsc", BookOrderModel.MOST_POPULAR.toSortBy())
+    }
+
+    @Test
+    fun `searchByGenre sends the raw url tried on the web`() = runTest {
+        val harness = Harness(listOf(Canned(200, body = fixture("search-quijote.html"))))
+
+        harness.source.searchByGenre("Cómic de terror", "popularity_dsc", 20)
+
+        val url = harness.requests.single().url
+        assertEquals("/cgi-bin/koha/opac-search.pl", url.encodedPath)
+        assertEquals(
+            "idx=&q=*&limit=branch%3ABC&limit=index-term-genre.raw%3AC%25F3mic%2520de%2520terror" +
+                "&sort_by=popularity_dsc&offset=20&language=es-ES",
+            url.encodedQuery,
+        )
+        assertEquals("*", url.queryParameter("q"))
+        assertEquals(
+            listOf("branch:BC", "index-term-genre.raw:C%F3mic%20de%20terror"),
+            url.queryParameterValues("limit"),
+        )
+        assertNull(url.queryParameter("branch_group_limit"))
+    }
+
+    @Test
+    fun `searchByGenre redirected to a single book requests its detail`() = runTest {
+        val harness = Harness(
+            listOf(
+                Canned(302, location = "/cgi-bin/koha/opac-detail.pl?biblionumber=9"),
+                Canned(200, body = detailPage),
+            ),
+        )
+
+        val page = harness.source.searchByGenre("Cómic erótico", "popularity_dsc", 0)
+
+        assertEquals(2, harness.requests.size)
+        assertNull(harness.requests.last().url.queryParameter("sort_by"))
+        assertNull(harness.requests.last().url.queryParameter("limit"))
+        assertEquals("9", page.results.single().biblionumber)
+        assertEquals(false, page.hasNextPage)
+        assertEquals(1, page.totalCount)
+    }
+
+    @Test
+    fun `searchByGenre failures are SourceException`() = runTest {
+        for (canned in listOf(Canned(500), Canned(302, location = "/cgi-bin/koha/errors/404.pl"))) {
+            val harness = Harness(listOf(canned))
+
+            assertFailsWith<SourceException> {
+                harness.source.searchByGenre("Cómic manga", "popularity_dsc", 0)
+            }
             assertEquals(1, harness.requests.size)
         }
     }

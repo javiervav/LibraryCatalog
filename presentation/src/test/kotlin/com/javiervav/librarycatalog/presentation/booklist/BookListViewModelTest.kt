@@ -6,6 +6,7 @@ import com.javiervav.librarycatalog.domain.model.AuthorId
 import com.javiervav.librarycatalog.domain.model.BookDetailModel
 import com.javiervav.librarycatalog.domain.model.BookId
 import com.javiervav.librarycatalog.domain.model.BookOrderModel
+import com.javiervav.librarycatalog.domain.model.ComicThemeModel
 import com.javiervav.librarycatalog.domain.model.SearchPageModel
 import com.javiervav.librarycatalog.domain.model.aBookSummaryModel
 import com.javiervav.librarycatalog.domain.repository.CatalogRepository
@@ -48,6 +49,12 @@ class BookListViewModelTest {
 
         override suspend fun searchBooks(query: String, page: Int): Outcome<SearchPageModel, CatalogError> =
             error("Not used by the book list tests")
+
+        override suspend fun getComicsByTheme(
+            theme: ComicThemeModel,
+            order: BookOrderModel,
+            page: Int,
+        ): Outcome<SearchPageModel, CatalogError> = error("Not used by the book list tests")
 
         override suspend fun getBookDetail(id: BookId): Outcome<BookDetailModel, CatalogError> =
             error("Not used by the book list tests")
