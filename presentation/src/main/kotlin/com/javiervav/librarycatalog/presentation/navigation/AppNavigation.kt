@@ -7,6 +7,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.res.stringResource
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
@@ -19,12 +20,19 @@ import androidx.navigation3.ui.NavDisplay
 import androidx.navigation3.ui.defaultPopTransitionSpec
 import com.javiervav.librarycatalog.domain.model.AuthorId
 import com.javiervav.librarycatalog.domain.model.BookId
-import com.javiervav.librarycatalog.presentation.authorbooks.AuthorBooksScreen
-import com.javiervav.librarycatalog.presentation.authorbooks.AuthorBooksViewModel
+import com.javiervav.librarycatalog.presentation.R
+import com.javiervav.librarycatalog.presentation.booklist.BookListScreen
+import com.javiervav.librarycatalog.presentation.booklist.BookListSource
+import com.javiervav.librarycatalog.presentation.booklist.BookListViewModel
+import com.javiervav.librarycatalog.presentation.booklist.orders
 import com.javiervav.librarycatalog.presentation.comicnews.ComicNewsBadgeViewModel
 import com.javiervav.librarycatalog.presentation.comicnews.ComicNewsScreen
+import com.javiervav.librarycatalog.presentation.common.BookCardInfo
 import com.javiervav.librarycatalog.presentation.detail.DetailScreen
 import com.javiervav.librarycatalog.presentation.detail.DetailViewModel
+import com.javiervav.librarycatalog.presentation.explore.ComicThemeUIModel
+import com.javiervav.librarycatalog.presentation.explore.ExploreScreen
+import com.javiervav.librarycatalog.presentation.explore.toModel
 import com.javiervav.librarycatalog.presentation.favorites.FavoritesScreen
 import com.javiervav.librarycatalog.presentation.membercardimage.MemberCardImageScreen
 import com.javiervav.librarycatalog.presentation.membercards.MemberCardsScreen
@@ -43,6 +51,7 @@ fun AppNavigation() {
     val badgeViewModel = hiltViewModel<ComicNewsBadgeViewModel>()
     val hasUnseenComicNews by badgeViewModel.hasUnseen.collectAsStateWithLifecycle()
     val searchStack = rememberNavBackStack(Search)
+    val exploreStack = rememberNavBackStack(Explore)
     val comicNewsStack = rememberNavBackStack(ComicNews)
     val favoritesStack = rememberNavBackStack(Favorites)
     val memberCardsStack = rememberNavBackStack(MemberCards)
@@ -56,6 +65,7 @@ fun AppNavigation() {
 
     fun stackOf(tab: TopLevelTab) = when (tab) {
         TopLevelTab.SEARCH -> searchStack
+        TopLevelTab.EXPLORE -> exploreStack
         TopLevelTab.COMIC_NEWS -> comicNewsStack
         TopLevelTab.FAVORITES -> favoritesStack
         TopLevelTab.MEMBER_CARDS -> memberCardsStack
@@ -74,6 +84,13 @@ fun AppNavigation() {
         val stack = currentStack()
         if (canOpenAuthorBooks(stack.lastOrNull())) {
             stack.add(AuthorBooks(authorId, authorName, UUID.randomUUID().toString()))
+        }
+    }
+
+    fun openThemeBooks(themeId: String) {
+        val stack = currentStack()
+        if (canOpenThemeBooks(stack.lastOrNull())) {
+            stack.add(ThemeBooks(themeId, UUID.randomUUID().toString()))
         }
     }
 
@@ -105,6 +122,18 @@ fun AppNavigation() {
                 SearchScreen(
                     onBookClick = ::openDetail,
                     scrollToTopRequest = scrollToTopRequests.getValue(TopLevelTab.SEARCH).intValue,
+                )
+            }
+        }
+        entry<Explore> {
+            TopLevelScaffold(
+                selectedTab = TopLevelTab.EXPLORE,
+                onTabClick = ::selectTab,
+                hasUnseenComicNews = hasUnseenComicNews,
+            ) {
+                ExploreScreen(
+                    onThemeClick = ::openThemeBooks,
+                    scrollToTopRequest = scrollToTopRequests.getValue(TopLevelTab.EXPLORE).intValue,
                 )
             }
         }
@@ -167,11 +196,32 @@ fun AppNavigation() {
         }
         entry<AuthorBooks> { key ->
             // No bar: second level of the active stack, like the detail.
-            val viewModel = hiltViewModel<AuthorBooksViewModel, AuthorBooksViewModel.Factory> { factory ->
-                factory.create(AuthorId(key.authorId))
+            val source = BookListSource.Author(AuthorId(key.authorId))
+            val viewModel = hiltViewModel<BookListViewModel, BookListViewModel.Factory> { factory ->
+                factory.create(source)
             }
-            AuthorBooksScreen(
-                authorName = key.authorName,
+            BookListScreen(
+                title = key.authorName,
+                emptyText = stringResource(R.string.authorbooks_empty, key.authorName),
+                orders = source.orders,
+                cardInfo = BookCardInfo.YEAR,
+                viewModel = viewModel,
+                onBookClick = ::openDetail,
+                onBack = ::goBack,
+            )
+        }
+        entry<ThemeBooks> { key ->
+            // No bar: second level of the Explore stack.
+            val theme = ComicThemeUIModel.valueOf(key.themeId)
+            val source = BookListSource.Theme(theme.toModel())
+            val viewModel = hiltViewModel<BookListViewModel, BookListViewModel.Factory> { factory ->
+                factory.create(source)
+            }
+            BookListScreen(
+                title = stringResource(theme.labelRes),
+                emptyText = stringResource(R.string.themebooks_empty),
+                orders = source.orders,
+                cardInfo = BookCardInfo.AUTHOR_ABOVE_YEAR,
                 viewModel = viewModel,
                 onBookClick = ::openDetail,
                 onBack = ::goBack,
@@ -183,6 +233,14 @@ fun AppNavigation() {
     // saveable state because its keys stay in its own stack.
     val searchEntries = rememberDecoratedNavEntries(
         backStack = searchStack,
+        entryDecorators = listOf(
+            rememberSaveableStateHolderNavEntryDecorator(),
+            rememberViewModelStoreNavEntryDecorator(),
+        ),
+        entryProvider = entryProvider,
+    )
+    val exploreEntries = rememberDecoratedNavEntries(
+        backStack = exploreStack,
         entryDecorators = listOf(
             rememberSaveableStateHolderNavEntryDecorator(),
             rememberViewModelStoreNavEntryDecorator(),
@@ -219,6 +277,7 @@ fun AppNavigation() {
         entries = visibleStackTabs(currentTab).flatMap { tab ->
             when (tab) {
                 TopLevelTab.SEARCH -> searchEntries
+                TopLevelTab.EXPLORE -> exploreEntries
                 TopLevelTab.COMIC_NEWS -> comicNewsEntries
                 TopLevelTab.FAVORITES -> favoritesEntries
                 TopLevelTab.MEMBER_CARDS -> memberCardsEntries

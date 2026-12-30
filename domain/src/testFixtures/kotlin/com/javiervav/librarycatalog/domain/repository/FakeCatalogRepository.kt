@@ -6,6 +6,7 @@ import com.javiervav.librarycatalog.domain.model.AuthorId
 import com.javiervav.librarycatalog.domain.model.BookDetailModel
 import com.javiervav.librarycatalog.domain.model.BookId
 import com.javiervav.librarycatalog.domain.model.BookOrderModel
+import com.javiervav.librarycatalog.domain.model.ComicThemeModel
 import com.javiervav.librarycatalog.domain.model.SearchPageModel
 import com.javiervav.librarycatalog.domain.model.aBookDetailModel
 
@@ -15,6 +16,12 @@ class FakeCatalogRepository : CatalogRepository {
 
     data class BooksByAuthorCall(val authorId: AuthorId, val order: BookOrderModel, val page: Int)
 
+    data class ComicsByThemeCall(
+        val theme: ComicThemeModel,
+        val order: BookOrderModel,
+        val page: Int,
+    )
+
     var searchResult: Outcome<SearchPageModel, CatalogError> =
         Outcome.Success(SearchPageModel(books = emptyList(), hasMore = false, totalCount = 0))
 
@@ -23,6 +30,12 @@ class FakeCatalogRepository : CatalogRepository {
 
     var booksByAuthorResult: Outcome<SearchPageModel, CatalogError> =
         Outcome.Success(SearchPageModel(books = emptyList(), hasMore = false, totalCount = 0))
+
+    var comicsByThemeResult: Outcome<SearchPageModel, CatalogError> =
+        Outcome.Success(SearchPageModel(books = emptyList(), hasMore = false, totalCount = 0))
+
+    private val _comicsByThemeCalls = mutableListOf<ComicsByThemeCall>()
+    val comicsByThemeCalls: List<ComicsByThemeCall> get() = _comicsByThemeCalls
 
     private val _booksByAuthorCalls = mutableListOf<BooksByAuthorCall>()
     val booksByAuthorCalls: List<BooksByAuthorCall> get() = _booksByAuthorCalls
@@ -46,5 +59,14 @@ class FakeCatalogRepository : CatalogRepository {
     override suspend fun getBooksByAuthor(authorId: AuthorId, order: BookOrderModel, page: Int): Outcome<SearchPageModel, CatalogError> {
         _booksByAuthorCalls += BooksByAuthorCall(authorId, order, page)
         return booksByAuthorResult
+    }
+
+    override suspend fun getComicsByTheme(
+        theme: ComicThemeModel,
+        order: BookOrderModel,
+        page: Int,
+    ): Outcome<SearchPageModel, CatalogError> {
+        _comicsByThemeCalls += ComicsByThemeCall(theme, order, page)
+        return comicsByThemeResult
     }
 }

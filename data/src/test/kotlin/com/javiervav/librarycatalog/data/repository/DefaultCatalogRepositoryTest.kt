@@ -16,6 +16,7 @@ import com.javiervav.librarycatalog.domain.error.CatalogError
 import com.javiervav.librarycatalog.domain.model.AuthorId
 import com.javiervav.librarycatalog.domain.model.BookId
 import com.javiervav.librarycatalog.domain.model.BookOrderModel
+import com.javiervav.librarycatalog.domain.model.ComicThemeModel
 import com.javiervav.librarycatalog.domain.model.CopyStatusModel
 import java.io.IOException
 import kotlin.coroutines.cancellation.CancellationException
@@ -42,6 +43,17 @@ class DefaultCatalogRepositoryTest {
 
         override suspend fun searchByAuthor(authorityId: String, sortBy: String, offset: Int): SearchPageDto {
             authorCalls += Triple(authorityId, sortBy, offset)
+            return behavior()
+        }
+
+        val genreCalls = mutableListOf<Triple<String, String, Int>>()
+
+        override suspend fun searchByGenre(
+            genre: String,
+            sortBy: String,
+            offset: Int,
+        ): SearchPageDto {
+            genreCalls += Triple(genre, sortBy, offset)
             return behavior()
         }
 
@@ -146,6 +158,58 @@ class DefaultCatalogRepositoryTest {
             val repository = DefaultCatalogRepository(FakeRemote { throw failure }, FakeFavoritesLocalDataSource())
 
             assertEquals(Outcome.Failure(expected), repository.getBooksByAuthor(AuthorId("1"), BookOrderModel.NEWEST_FIRST, 0))
+        }
+    }
+
+    @Test
+    fun `comics by theme forwards the genre name, the order and the offset`() = runTest {
+        val remote = FakeRemote { authorPage(totalCount = 1) }
+        val repository = DefaultCatalogRepository(remote, FakeFavoritesLocalDataSource())
+
+        repository.getComicsByTheme(ComicThemeModel.HORROR, BookOrderModel.MOST_POPULAR, 0)
+        repository.getComicsByTheme(ComicThemeModel.SUPERHERO, BookOrderModel.NEWEST_FIRST, 1)
+        repository.getComicsByTheme(ComicThemeModel.SUPERHERO, BookOrderModel.OLDEST_FIRST, 2)
+
+        assertEquals(
+            listOf(
+                Triple("Cómic de terror", "popularity_dsc", 0),
+                Triple("Cómic de superhéroes", "pubdate_dsc", 20),
+                Triple("Cómic de superhéroes", "pubdate_asc", 40),
+            ),
+            remote.genreCalls,
+        )
+    }
+
+    @Test
+    fun `comics by theme keep the received order and the announced total`() = runTest {
+        for (announced in listOf(160, null)) {
+            val repository = DefaultCatalogRepository(
+                FakeRemote { authorPage("8", "6", "7", totalCount = announced) },
+                FakeFavoritesLocalDataSource(),
+            )
+
+            val outcome =
+                repository.getComicsByTheme(ComicThemeModel.MANGA, BookOrderModel.MOST_POPULAR, 0)
+
+            val value = (outcome as Outcome.Success).value
+            assertEquals(listOf("8", "6", "7"), value.books.map { it.id.value })
+            assertEquals(announced, value.totalCount)
+        }
+    }
+
+    @Test
+    fun `comics by theme failures are converted`() = runTest {
+        for ((failure, expected) in listOf(
+            IOException("down") to CatalogError.Network,
+            SourceException("bad") to CatalogError.Source,
+        )) {
+            val remote = FakeRemote { throw failure }
+            val repository = DefaultCatalogRepository(remote, FakeFavoritesLocalDataSource())
+
+            assertEquals(
+                Outcome.Failure(expected),
+                repository.getComicsByTheme(ComicThemeModel.EROTIC, BookOrderModel.MOST_POPULAR, 0),
+            )
         }
     }
 

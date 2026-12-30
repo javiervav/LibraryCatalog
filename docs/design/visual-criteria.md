@@ -176,6 +176,28 @@ Resultado: todos los pares calculados cumplen 4,5:1 (texto) y 3:1 (iconos y bord
 margen más ajustado es primary sobre surfaceDim claro (4,65) y secondary sobre surfaceDim
 claro (4,66); surfaceDim no se usa en las pantallas aprobadas.
 
+### Iconos de temática en Explorar (Approved 2026-12-30, variante A)
+
+Palabras del usuario: "Estoy entre A y B. De momento, que se implemente A y luego ya probaré B,
+quiero ver cómo quedan en el dispositivo." **Excepción al único acento azul, solo en Explorar:**
+el icono de cada casilla lleva color; fondo (`surfaceContainer`) y texto (`onSurface`) no cambian.
+Color decorativo, sin verde ni rojo. Valores provisionales; contraste sobre la casilla estimado a
+mano por encima de 4,5:1, sin verificar con herramienta.
+
+| Tono | Claro | Oscuro | Temáticas |
+|---|---|---|---|
+| Azul | #0B57A4 | #9FCAFF | Biográfico, Superhéroes |
+| Índigo | #3F4AA8 | #BDC2FF | Intriga y misterio |
+| Violeta | #6B3FA0 | #D7BAFF | Fantástico, Manga |
+| Magenta | #97267A | #FFACE0 | Social y político, Romántico |
+| Naranja | #8F4600 | #FFB876 | Aventuras, Histórico, Erótico |
+| Ocre | #705500 | #E5C54A | Humor |
+| Cian | #00627A | #7FD3EC | Ciencia ficción, Vida cotidiana |
+| Gris azulado | #4A5568 | #C2CADB | Terror |
+
+Variante B (fondo suave por casilla): probada en el móvil y descartada (2026-12-30), ver
+[screens/explorar.md](screens/explorar.md).
+
 ### Disponibilidad
 
 - **Disponible:** verde (provisional #1B6D2F claro / #7FDA8E oscuro) + icono de check
@@ -293,6 +315,14 @@ claro (4,66); surfaceDim no se usa en las pantallas aprobadas.
   navegación, con cuatro botones iguales de 64 dp de alto (icono de 24 dp y etiqueta de 11 sp,
   onSurface); los imposibles al 38 % de opacidad. Las filas, sin botón de disponibilidad
   durante el modo, conservando su hueco (2026-12-28). Sin colores nuevos. Detalle: screens/favoritos-orden.md.
+
+### Barra inferior de cinco elementos (Approved 2026-12-30)
+
+Aprobada con Explorar ("sí a las tres." y la aprobación de la sección 1). **Sustituye a las dos
+subsecciones siguientes solo en el número de elementos, su posición y el crecimiento de las
+etiquetas:** Búsqueda, Explorar, botón redondo de la tarjeta, Novedades y Favoritos, en cinco
+huecos iguales (el botón vuelve al centro). Icono de "Explorar": `explore`. Las etiquetas crecen
+como máximo hasta el 120 % de fuente. Altura, pastilla, círculo, colores y puntito no cambian.
 
 ### Barra inferior de cuatro elementos (Approved 2026-12-29)
 

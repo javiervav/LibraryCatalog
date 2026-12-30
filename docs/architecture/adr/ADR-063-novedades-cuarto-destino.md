@@ -1,5 +1,5 @@
 # ADR-063: Novedades como cuarto destino de la barra inferior
-- Status: Accepted
+- Status: Accepted (número de destinos y posición de Novedades sustituidos por ADR-073)
 - Date: 2026-12-29
 - Depends on: ADR-015, ADR-036, ADR-044, ADR-045
 

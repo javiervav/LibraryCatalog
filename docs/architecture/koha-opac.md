@@ -107,6 +107,27 @@ rige por el [ADR-001](adr/ADR-001-fuente-de-datos-catalogo.md).
 - Un parámetro `count` para cambiar el tamaño de página aparece en el RSS
   (`count=50`). En HTML no está verificado.
 
+### Temáticas de cómic (2026-12-30)
+- Verificado por el usuario en el navegador: `q=an:{código}` sirve también para materias y géneros; `OR` en
+  mayúsculas suma códigos y en minúsculas no; `sort_by=popularity_dsc` funciona.
+- Códigos vistos (castellano / gallego): superhéroes 405389 / 515783, terror 417024 / 659357, aventuras 382720 /
+  640820, vida cotidiana 407220 / 407236, manga 661143, europeo 382718 / 638095, americano 547422 / 636342.
+- Verificado en `Generos.html` (guardada por el usuario): el filtro "Xénero" es `li#index-term-genre_id`; cada
+  valor lleva su recuento en `title` y enlaza con `limit=index-term-genre.raw:{nombre}`. Los nombres repiten la
+  misma temática en castellano, en gallego y con grafías distintas.
+- Los códigos no cubren todas las obras de un género: superhéroes da 159 con sus dos códigos y 311 con el nombre
+  "Cómic de superhéroes" en toda la BC ([ADR-071](adr/ADR-071-comics-por-tematica.md)). El 274 de `Generos.html` es
+  el recuento del filtro dentro de otra búsqueda (cómic europeo, americano o manga, en la BC), no el total.
+- La lista no distingue los cómics: en las filas miradas, el tipo de material es siempre "Monografía".
+- Deducción: el buscador es Elasticsearch (campo `.raw`), no Zebra. Afecta a lo dicho arriba sobre el campo 008.
+- Verificado por el usuario en el navegador, filtro por género: funciona `q=*&limit=branch%3ABC&limit=index-term-genre.raw:{valor}`
+  con `sort_by=popularity_dsc`, y `{valor}` en Latin-1 codificado dos veces (`C%25F3mic%2520de%2520terror`). "Cómic de
+  terror", 160; "Cómic de superhéroes", 311; "Banda deseñada de terror", 31, todas entre las 160. Esas 31
+  están etiquetadas con el nombre en gallego, no escritas en gallego: así se lee "obras en gallego" en ADR-071, que
+  no se edita por estar Accepted. Varios `limit` de género se combinan con "y"; `offset=20` probado así. No funcionan: `OR` dentro de un `limit`, el género en `q`
+  (cero resultados) ni `index-term-genre:` sin `.raw` (error).
+- **Sin verificar:** el orden por año con el filtro de género, y si la popularidad cuenta los préstamos de toda la Rede.
+
 ### Búsqueda sin resultados (verificado 2026-12-09)
 Fuente: página guardada por el usuario el 2026-12-09
 (`data/src/test/resources/no-results.html`, consulta `asdf` con el límite

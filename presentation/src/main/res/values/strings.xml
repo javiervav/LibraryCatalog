@@ -3,6 +3,7 @@
     <!-- Bottom navigation bar. Tab names fixed by docs/design/screens/favoritos.md (Spanish). -->
     <string name="nav_tab_search" tools:ignore="Typos">Búsqueda</string>
     <string name="nav_tab_favorites">Favoritos</string>
+    <string name="nav_tab_explore">Explorar</string>
     <string name="nav_tab_comic_news">Novedades</string>
     <!-- Spoken name of the Novedades tab while it shows the dot (novedades-comic.md, section 9). -->
     <string name="nav_tab_comic_news_unseen">Novedades, hay obras nuevas</string>
@@ -93,8 +94,32 @@
     <string name="authorbooks_empty">No hay obras de %1$s en la biblioteca</string>
     <string name="authorbooks_order_newest">Más recientes</string>
     <string name="authorbooks_order_oldest">Más antiguas</string>
+    <!-- Only offered for a comic theme (docs/design/screens/explorar.md, section 8). -->
+    <string name="authorbooks_order_popular">Más populares</string>
     <!-- Screen reader only; %1$s is the active order in lowercase. -->
     <string name="authorbooks_order_description">Ordenar: %1$s</string>
+
+    <!-- Explore screen. Texts fixed by docs/design/screens/explorar.md, sections 3 and 8 (Spanish).
+         The themes are in screen order. -->
+    <string name="explore_title">Explorar</string>
+    <string name="explore_subtitle">Cómics por temática</string>
+    <string name="explore_theme_adventure">Aventuras</string>
+    <string name="explore_theme_fantasy">Fantástico</string>
+    <string name="explore_theme_science_fiction">Ciencia ficción</string>
+    <string name="explore_theme_horror">Terror</string>
+    <string name="explore_theme_mystery">Intriga y misterio</string>
+    <string name="explore_theme_humor">Humor</string>
+    <string name="explore_theme_historical">Histórico</string>
+    <string name="explore_theme_biographical">Biográfico</string>
+    <string name="explore_theme_everyday_life">Vida cotidiana</string>
+    <string name="explore_theme_social_political">Social y político</string>
+    <string name="explore_theme_superhero">Superhéroes</string>
+    <string name="explore_theme_manga">Manga</string>
+    <string name="explore_theme_romance">Romántico</string>
+    <string name="explore_theme_erotic">Erótico</string>
+
+    <!-- List of a comic theme. Text fixed by docs/design/screens/explorar.md, section 8. -->
+    <string name="themebooks_empty">No hay cómics de esta temática en la biblioteca</string>
 
     <!-- Favorites screen. Texts fixed by docs/design/screens/favoritos.md, section 5 (Spanish). -->
     <string name="favorites_title">Favoritos</string>

@@ -10,7 +10,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 
 /**
- * Scaffold of a tab root: the content plus the AppBottomBar with its four items.
+ * Scaffold of a tab root: the content plus the AppBottomBar with its five items.
  * Screens do not know about the bar (ADR-036, point 2, P2). [showBottomBar] is false only while the
  * Favorites move mode is on (ADR-056, point 3a); the screen then draws its own bar and takes the
  * system insets itself, so this scaffold stops consuming them. [hasUnseenComicNews] draws the dot

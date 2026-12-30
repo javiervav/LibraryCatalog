@@ -1,23 +1,23 @@
-package com.javiervav.librarycatalog.presentation.authorbooks
+package com.javiervav.librarycatalog.presentation.booklist
 
 import com.javiervav.librarycatalog.presentation.common.BookSummaryUIModel
 import com.javiervav.librarycatalog.presentation.common.ErrorUIModel
 import com.javiervav.librarycatalog.presentation.common.NextPageUIState
 
-/** Order shown in the menu. Converted to and from BookOrderModel in AuthorBooksUIMapper.kt. */
-enum class BookOrderUIModel { NEWEST_FIRST, OLDEST_FIRST }
+/** Order shown in the menu. Converted to and from BookOrderModel in BookListUIMapper.kt. */
+enum class BookOrderUIModel { NEWEST_FIRST, OLDEST_FIRST, MOST_POPULAR }
 
 /** The list is being requested again in another order. [count]: number seen before the change, or null. */
 data class ReorderUIModel(val count: Int?)
 
-sealed interface AuthorBooksUIState {
+sealed interface BookListUIState {
     val order: BookOrderUIModel
 
     /** Design state 2. Initial state. [reorder] null: first load, without number or order control. */
     data class Loading(
-        override val order: BookOrderUIModel = BookOrderUIModel.NEWEST_FIRST,
+        override val order: BookOrderUIModel,
         val reorder: ReorderUIModel? = null,
-    ) : AuthorBooksUIState
+    ) : BookListUIState
 
     /** Design states 1, 3 and 4. */
     data class Books(
@@ -32,8 +32,8 @@ sealed interface AuthorBooksUIState {
         val lastLoadedPage: Int,
         val hasMore: Boolean,
         val nextPage: NextPageUIState = NextPageUIState.Idle,
-        override val order: BookOrderUIModel = BookOrderUIModel.NEWEST_FIRST,
-    ) : AuthorBooksUIState {
+        override val order: BookOrderUIModel,
+    ) : BookListUIState {
         /** False with a single book. */
         val showsOrder: Boolean
             get() = hasMore || books.size > 1
@@ -44,12 +44,12 @@ sealed interface AuthorBooksUIState {
     }
 
     /** Design state 7. */
-    data class Empty(override val order: BookOrderUIModel) : AuthorBooksUIState
+    data class Empty(override val order: BookOrderUIModel) : BookListUIState
 
     /** Design states 5 and 6. [reorder] not null: the order control stays above the message, without the number. */
     data class Error(
         val error: ErrorUIModel,
         override val order: BookOrderUIModel,
         val reorder: ReorderUIModel?,
-    ) : AuthorBooksUIState
+    ) : BookListUIState
 }

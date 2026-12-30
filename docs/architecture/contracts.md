@@ -1,6 +1,6 @@
 # Contratos de dominio y de datos
 
-Derived from: [ADR-001](adr/ADR-001-fuente-de-datos-catalogo.md), [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-005](adr/ADR-005-cliente-http-y-parseo-html.md), [ADR-007](adr/ADR-007-politica-de-red.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-009](adr/ADR-009-anotaciones-inyeccion-en-domain.md), [ADR-010](adr/ADR-010-data-como-libreria-android.md), [ADR-011](adr/ADR-011-modelo-de-errores.md), [ADR-014](adr/ADR-014-paginacion-de-resultados.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md), [ADR-022](adr/ADR-022-modelos-de-ui-propios.md), [ADR-023](adr/ADR-023-timeouts-por-defecto.md), [ADR-028](adr/ADR-028-paquete-raiz-de-app.md), [ADR-030](adr/ADR-030-busqueda-con-un-unico-resultado.md); [ADR-032](adr/ADR-032-busqueda-por-palabra-clave.md); [ADR-033](adr/ADR-033-datos-de-favoritos-y-peticiones.md), [ADR-034](adr/ADR-034-persistencia-local-room-3.md), [ADR-035](adr/ADR-035-fuente-unica-de-verdad-de-favoritos.md), [ADR-037](adr/ADR-037-orden-manual-de-favoritos.md); secciones 3c y 4c: [ADR-041](adr/ADR-041-almacenamiento-de-tarjetas-de-socio.md) y [ADR-043](adr/ADR-043-preparar-y-mostrar-la-imagen.md); sección 3d (vigente desde el diseño Approved del 2026-12-17): [ADR-046](adr/ADR-046-portadas-en-lista-y-ficha.md), [ADR-047](adr/ADR-047-libreria-de-imagenes-para-portadas.md), [ADR-048](adr/ADR-048-politica-de-red-de-las-portadas.md), [ADR-049](adr/ADR-049-artefacto-coil-en-app.md) y [ADR-050](adr/ADR-050-isbn-de-la-obra-para-la-portada.md) (los cinco Accepted; ADR-050 sustituye el origen del ISBN de ADR-048, punto 7); secciones 3d (clave, `Mapper` e interceptores) y 3d.1: [ADR-051](adr/ADR-051-portada-local-de-la-rede-por-biblionumber.md) (Accepted, 2026-12-17; sustituye en parte a ADR-046 y ADR-048), [ADR-052](adr/ADR-052-abebooks-como-respaldo-de-cegal.md) (Accepted, 2026-12-21; sección 3d.2); sección 3d.3: [ADR-053](adr/ADR-053-limpiar-gif-de-cegal-antes-de-decodificar.md) (Accepted, 2026-12-22); secciones 3b.1 y 4b.1: [ADR-054](adr/ADR-054-portadas-en-favoritos-clave-guardada.md) (Accepted, 2026-12-22); secciones 3f y 4e: [ADR-066](adr/ADR-066-obras-de-un-autor.md) y [ADR-068](adr/ADR-068-lista-de-autor-con-la-obra-de-origen.md) (Accepted, 2026-12-29)
+Derived from: [ADR-001](adr/ADR-001-fuente-de-datos-catalogo.md), [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-005](adr/ADR-005-cliente-http-y-parseo-html.md), [ADR-007](adr/ADR-007-politica-de-red.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-009](adr/ADR-009-anotaciones-inyeccion-en-domain.md), [ADR-010](adr/ADR-010-data-como-libreria-android.md), [ADR-011](adr/ADR-011-modelo-de-errores.md), [ADR-014](adr/ADR-014-paginacion-de-resultados.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md), [ADR-022](adr/ADR-022-modelos-de-ui-propios.md), [ADR-023](adr/ADR-023-timeouts-por-defecto.md), [ADR-028](adr/ADR-028-paquete-raiz-de-app.md), [ADR-030](adr/ADR-030-busqueda-con-un-unico-resultado.md); [ADR-032](adr/ADR-032-busqueda-por-palabra-clave.md); [ADR-033](adr/ADR-033-datos-de-favoritos-y-peticiones.md), [ADR-034](adr/ADR-034-persistencia-local-room-3.md), [ADR-035](adr/ADR-035-fuente-unica-de-verdad-de-favoritos.md), [ADR-037](adr/ADR-037-orden-manual-de-favoritos.md); secciones 3c y 4c: [ADR-041](adr/ADR-041-almacenamiento-de-tarjetas-de-socio.md) y [ADR-043](adr/ADR-043-preparar-y-mostrar-la-imagen.md); sección 3d (vigente desde el diseño Approved del 2026-12-17): [ADR-046](adr/ADR-046-portadas-en-lista-y-ficha.md), [ADR-047](adr/ADR-047-libreria-de-imagenes-para-portadas.md), [ADR-048](adr/ADR-048-politica-de-red-de-las-portadas.md), [ADR-049](adr/ADR-049-artefacto-coil-en-app.md) y [ADR-050](adr/ADR-050-isbn-de-la-obra-para-la-portada.md) (los cinco Accepted; ADR-050 sustituye el origen del ISBN de ADR-048, punto 7); secciones 3d (clave, `Mapper` e interceptores) y 3d.1: [ADR-051](adr/ADR-051-portada-local-de-la-rede-por-biblionumber.md) (Accepted, 2026-12-17; sustituye en parte a ADR-046 y ADR-048), [ADR-052](adr/ADR-052-abebooks-como-respaldo-de-cegal.md) (Accepted, 2026-12-21; sección 3d.2); sección 3d.3: [ADR-053](adr/ADR-053-limpiar-gif-de-cegal-antes-de-decodificar.md) (Accepted, 2026-12-22); secciones 3b.1 y 4b.1: [ADR-054](adr/ADR-054-portadas-en-favoritos-clave-guardada.md) (Accepted, 2026-12-22); secciones 3f y 4e: [ADR-066](adr/ADR-066-obras-de-un-autor.md) y [ADR-068](adr/ADR-068-lista-de-autor-con-la-obra-de-origen.md) (Accepted, 2026-12-29); secciones 3g y 4f: [ADR-071](adr/ADR-071-comics-por-tematica.md) (Accepted el 2026-12-30)
 
 > **Estado: Vigente.** Aprobado por el usuario el 2026-12-06; `BookId` cambiado a
 > `data class` con aprobación del usuario el 2026-12-07; nombres de modelos y
@@ -2233,6 +2233,94 @@ internal fun searchUrl(query: String, offset: Int, sortBy: String? = null): Http
 | `searchByAuthor` | `sort_by` enviado una sola vez, también con `offset` 20; redirección a una ficha: dos llamadas, la segunda sin `sort_by`, un resultado y total 1 |
 | `toSortBy` y repositorio | Los dos valores; `offset` de la página 1 con cada orden; las obras, en el orden recibido |
 | Caso de uso | Pasa autor, orden y página |
+
+## 3g. Dominio de Explorar (`:domain`) — vigente (2026-12-30)
+
+> [ADR-071](adr/ADR-071-comics-por-tematica.md) Accepted. Diseño
+> [explorar.md](../design/screens/explorar.md) Approved. Paso E2 de `ui-models.md`, 7.18. Amplía contratos públicos.
+
+```kotlin
+/** Themes of the Explore screen. How the catalog names them is known only by :data. */
+enum class ComicThemeModel {
+    ADVENTURE, FANTASY, SCIENCE_FICTION, HORROR, MYSTERY, HUMOR, HISTORICAL, BIOGRAPHICAL,
+    EVERYDAY_LIFE, SOCIAL_POLITICAL, SUPERHERO, MANGA, ROMANCE, EROTIC,
+}
+
+/** Order of a list of books, as sorted by the catalog. */
+enum class BookOrderModel { NEWEST_FIRST, OLDEST_FIRST, MOST_POPULAR }
+
+// CatalogRepository gains one operation.
+/**
+ * Comics of [theme] at González Garcés. page is 0-based. Main-safe. totalCount is the announced total, or
+ * null. Never fails with CatalogError.NotFound.
+ */
+suspend fun getComicsByTheme(theme: ComicThemeModel, order: BookOrderModel, page: Int): Outcome<SearchPageModel, CatalogError>
+
+class GetComicsByThemeUseCase @Inject constructor(private val repository: CatalogRepository) {
+    suspend operator fun invoke(theme: ComicThemeModel, order: BookOrderModel, page: Int): Outcome<SearchPageModel, CatalogError>
+}
+```
+
+- El dominio no impide pedir las obras de un autor por popularidad; la pantalla no lo ofrece.
+- `FakeCatalogRepository` se amplía.
+
+## 4f. Datos de Explorar (`:data`, internos) — vigente (2026-12-30)
+
+> Deriva de ADR-071 (Accepted).
+
+```kotlin
+// CatalogRemoteDataSource gains:
+/** Same parser, single-result handling (ADR-030) and errors as [search]. Only the URL differs (below). */
+suspend fun searchByGenre(genre: String, sortBy: String, offset: Int): SearchPageDto
+
+/** Percent-encodes [genre] as ISO-8859-1, with spaces as %20: "Cómic de terror" -> "C%F3mic%20de%20terror". */
+internal fun encodeGenre(genre: String): String
+
+/** Exact Spanish name of the genre in the catalog, accents included. */
+internal fun ComicThemeModel.genreName(): String
+
+// BookOrderModel.toSortBy(): MOST_POPULAR -> "popularity_dsc"
+```
+
+URL, con los parámetros en este orden. Es la forma que probó el usuario:
+
+```
+opac-search.pl?idx=&q=*&limit=branch%3ABC&limit=index-term-genre.raw:C%25F3mic%2520de%2520terror&sort_by=popularity_dsc&offset=20
+```
+
+- **Doble codificación.** `encodeGenre` hace la primera, en Latin-1; la segunda la hace `addQueryParameter`, que
+  convierte cada `%` en `%25`. No se usa `addEncodedQueryParameter`. En la URL los dos puntos pueden salir como `%3A`:
+  equivale. `URLEncoder` escribe los espacios como `+`; tienen que acabar en `%20`.
+- La biblioteca va en `limit=branch:BC`, no en `branch_group_limit`: es lo probado con el filtro de género. `search` y
+  `searchByAuthor` no cambian.
+- **Un solo `limit` de género.** Varios se combinan con "y" y pierden obras.
+
+Nombres, comprobados uno a uno en el filtro "Xénero" de `Generos.html`:
+
+| Temática | Nombre |
+|----------|--------|
+| `ADVENTURE` | Cómic de aventuras |
+| `FANTASY` | Cómic fantástico |
+| `SCIENCE_FICTION` | Cómic de ciencia ficción |
+| `HORROR` | Cómic de terror |
+| `MYSTERY` | Cómic de intriga y misterio |
+| `HUMOR` | Cómic de humor |
+| `HISTORICAL` | Cómic histórico |
+| `BIOGRAPHICAL` | Cómic biográfico |
+| `EVERYDAY_LIFE` | Cómic de la vida cotidiana |
+| `SOCIAL_POLITICAL` | Cómic social y político |
+| `SUPERHERO` | Cómic de superhéroes |
+| `MANGA` | Cómic manga |
+| `ROMANCE` | Cómic romántico |
+| `EROTIC` | Cómic erótico |
+
+| Pieza | Tests |
+|-------|-------|
+| `genreName` | Las 14 temáticas, sin repetir; todos empiezan por "Cómic"; cada uno existe tal cual en el fragmento guardado del filtro (`genre-facet.html`) |
+| `encodeGenre` | "Cómic de terror" y "Cómic de superhéroes"; espacios como `%20`, nunca `+` |
+| `searchByGenre` | La URL **en crudo** contiene `C%25F3mic%2520de%2520terror`; `q=*`, los dos `limit`, `sort_by` y `offset`; redirección a una ficha: un resultado; 500: `SourceException` |
+| `toSortBy` | El valor nuevo; los dos de año no cambian |
+| Repositorio y caso de uso | Pasan temática, orden y página; `offset` de la página 1; obras en el orden recibido |
 
 ## 5. Casos límite
 

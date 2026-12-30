@@ -27,6 +27,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -36,12 +37,14 @@ import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import com.javiervav.librarycatalog.presentation.R
 
@@ -49,7 +52,8 @@ import com.javiervav.librarycatalog.presentation.R
  * Own bottom bar (ADR-045): one equal-width slot per tab, measures in BottomBarDefaults.kt.
  * Colors follow visual-criteria.md section 5. The member card tab is drawn as a round button
  * without label (ADR-044, design tarjeta-de-socio.md section 1), also in an equal slot. The
- * Novedades icon carries a dot while there are unseen comics (ADR-063).
+ * Novedades icon carries a dot while there are unseen comics (ADR-063). The font scale of the bar
+ * stops at [BottomBarMaxFontScale] (ADR-073).
  */
 @Composable
 internal fun AppBottomBar(
@@ -58,32 +62,41 @@ internal fun AppBottomBar(
     hasUnseenComicNews: Boolean,
     modifier: Modifier = Modifier,
 ) {
-    Surface(modifier = modifier, color = MaterialTheme.colorScheme.surfaceContainer) {
-        Row(
-            modifier = Modifier
-                .windowInsetsPadding(NavigationBarDefaults.windowInsets)
-                .heightIn(min = BottomBarHeight)
-                // Gives every slot the full row height as touch area, also when the bar grows.
-                .height(IntrinsicSize.Min)
-                .fillMaxWidth()
-                .selectableGroup(),
-        ) {
-            TopLevelTab.entries.forEach { tab ->
-                val selected = isTabSelected(tab, selectedTab)
-                if (tab == TopLevelTab.MEMBER_CARDS) {
-                    BottomBarCenterButton(
-                        selected = selected,
-                        onClick = { onTabClick(tab) },
-                        modifier = Modifier.weight(1f),
-                    )
-                } else {
-                    BottomBarTab(
-                        tab = tab,
-                        selected = selected,
-                        hasDot = tab == TopLevelTab.COMIC_NEWS && hasUnseenComicNews,
-                        onClick = { onTabClick(tab) },
-                        modifier = Modifier.weight(1f),
-                    )
+    val density = LocalDensity.current
+    // Only replaced above the limit; up to it the density of the system is kept as it is.
+    val barDensity = if (density.fontScale > BottomBarMaxFontScale) {
+        Density(density.density, cappedFontScale(density.fontScale))
+    } else {
+        density
+    }
+    CompositionLocalProvider(LocalDensity provides barDensity) {
+        Surface(modifier = modifier, color = MaterialTheme.colorScheme.surfaceContainer) {
+            Row(
+                modifier = Modifier
+                    .windowInsetsPadding(NavigationBarDefaults.windowInsets)
+                    .heightIn(min = BottomBarHeight)
+                    // Gives every slot the full row height as touch area, also when the bar grows.
+                    .height(IntrinsicSize.Min)
+                    .fillMaxWidth()
+                    .selectableGroup(),
+            ) {
+                TopLevelTab.entries.forEach { tab ->
+                    val selected = isTabSelected(tab, selectedTab)
+                    if (tab == TopLevelTab.MEMBER_CARDS) {
+                        BottomBarCenterButton(
+                            selected = selected,
+                            onClick = { onTabClick(tab) },
+                            modifier = Modifier.weight(1f),
+                        )
+                    } else {
+                        BottomBarTab(
+                            tab = tab,
+                            selected = selected,
+                            hasDot = tab == TopLevelTab.COMIC_NEWS && hasUnseenComicNews,
+                            onClick = { onTabClick(tab) },
+                            modifier = Modifier.weight(1f),
+                        )
+                    }
                 }
             }
         }
@@ -158,6 +171,8 @@ private fun BottomBarTab(
                 style = MaterialTheme.typography.labelMedium,
                 fontSize = BottomBarLabelSize,
                 fontWeight = FontWeight.Medium,
+                softWrap = false,
+                maxLines = 1,
             )
         }
     }
@@ -229,6 +244,7 @@ private const val CenterButtonLayerAlpha = 0.10f
 
 private fun TopLevelTab.iconRes(selected: Boolean): Int = when (this) {
     TopLevelTab.SEARCH -> R.drawable.ic_search
+    TopLevelTab.EXPLORE -> R.drawable.ic_explore
     TopLevelTab.COMIC_NEWS -> R.drawable.ic_auto_awesome
     TopLevelTab.FAVORITES -> if (selected) R.drawable.ic_favorite else R.drawable.ic_favorite_border
     // Drawn by BottomBarCenterButton, never as a regular tab.
@@ -237,6 +253,7 @@ private fun TopLevelTab.iconRes(selected: Boolean): Int = when (this) {
 
 private fun TopLevelTab.labelRes(): Int = when (this) {
     TopLevelTab.SEARCH -> R.string.nav_tab_search
+    TopLevelTab.EXPLORE -> R.string.nav_tab_explore
     TopLevelTab.COMIC_NEWS -> R.string.nav_tab_comic_news
     TopLevelTab.FAVORITES -> R.string.nav_tab_favorites
     TopLevelTab.MEMBER_CARDS -> R.string.nav_tab_member_cards

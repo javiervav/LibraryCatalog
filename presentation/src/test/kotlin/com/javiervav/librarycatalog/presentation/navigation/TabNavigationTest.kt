@@ -12,8 +12,9 @@ class TabNavigationTest {
         assertEquals(
             listOf(
                 TopLevelTab.SEARCH,
-                TopLevelTab.COMIC_NEWS,
+                TopLevelTab.EXPLORE,
                 TopLevelTab.MEMBER_CARDS,
+                TopLevelTab.COMIC_NEWS,
                 TopLevelTab.FAVORITES,
             ),
             TopLevelTab.entries,
@@ -21,8 +22,15 @@ class TabNavigationTest {
     }
 
     @Test
+    fun `the member card button is in the middle of the bar`() {
+        assertEquals(TopLevelTab.MEMBER_CARDS, TopLevelTab.entries[TopLevelTab.entries.size / 2])
+        assertEquals(1, TopLevelTab.entries.size % 2)
+    }
+
+    @Test
     fun `each tab has its own root key`() {
         assertEquals(Search, TopLevelTab.SEARCH.root)
+        assertEquals(Explore, TopLevelTab.EXPLORE.root)
         assertEquals(ComicNews, TopLevelTab.COMIC_NEWS.root)
         assertEquals(MemberCards, TopLevelTab.MEMBER_CARDS.root)
         assertEquals(Favorites, TopLevelTab.FAVORITES.root)
@@ -38,8 +46,12 @@ class TabNavigationTest {
     }
 
     @Test
-    fun `tapping the active Search, Novedades or Favorites sends the list to the top`() {
+    fun `tapping the active Search, Explore, Novedades or Favorites sends the list to the top`() {
         assertEquals(TabClickAction.ScrollToTop, tabClickAction(TopLevelTab.SEARCH, TopLevelTab.SEARCH))
+        assertEquals(
+            TabClickAction.ScrollToTop,
+            tabClickAction(TopLevelTab.EXPLORE, TopLevelTab.EXPLORE),
+        )
         assertEquals(TabClickAction.ScrollToTop, tabClickAction(TopLevelTab.FAVORITES, TopLevelTab.FAVORITES))
         assertEquals(TabClickAction.ScrollToTop, tabClickAction(TopLevelTab.COMIC_NEWS, TopLevelTab.COMIC_NEWS))
     }
@@ -68,7 +80,8 @@ class TabNavigationTest {
     }
 
     @Test
-    fun `back at the root of the member card, Favorites or Novedades goes to Search`() {
+    fun `back at the root of any tab but Search goes to Search`() {
+        assertEquals(BackAction.GoToSearch, backAction(TopLevelTab.EXPLORE, stackSize = 1))
         assertEquals(BackAction.GoToSearch, backAction(TopLevelTab.MEMBER_CARDS, stackSize = 1))
         assertEquals(BackAction.GoToSearch, backAction(TopLevelTab.FAVORITES, stackSize = 1))
         assertEquals(BackAction.GoToSearch, backAction(TopLevelTab.COMIC_NEWS, stackSize = 1))
@@ -95,6 +108,10 @@ class TabNavigationTest {
         assertEquals(listOf(TopLevelTab.SEARCH, TopLevelTab.FAVORITES), visibleStackTabs(TopLevelTab.FAVORITES))
         assertEquals(listOf(TopLevelTab.SEARCH, TopLevelTab.MEMBER_CARDS), visibleStackTabs(TopLevelTab.MEMBER_CARDS))
         assertEquals(listOf(TopLevelTab.SEARCH, TopLevelTab.COMIC_NEWS), visibleStackTabs(TopLevelTab.COMIC_NEWS))
+        assertEquals(
+            listOf(TopLevelTab.SEARCH, TopLevelTab.EXPLORE),
+            visibleStackTabs(TopLevelTab.EXPLORE),
+        )
     }
 
     @Test
@@ -110,18 +127,27 @@ class TabNavigationTest {
     }
 
     @Test
+    fun `a list of a theme opens unless one is already on top`() {
+        openingTops.forEach { top ->
+            assertEquals(top !is ThemeBooks, canOpenThemeBooks(top), "top: $top")
+        }
+    }
+
+    @Test
     fun `keys with the same data and another visit are different entries`() {
         assertNotEquals(Detail("1", "a").toString(), Detail("1", "b").toString())
         assertNotEquals(
             AuthorBooks("1", "Jeph Loeb", "a").toString(),
             AuthorBooks("1", "Jeph Loeb", "b").toString(),
         )
+        assertNotEquals(ThemeBooks("HORROR", "a").toString(), ThemeBooks("HORROR", "b").toString())
     }
 
     /** One key of each kind, and an empty stack. */
     private val openingTops = listOf(
         null,
         Search,
+        Explore,
         ComicNews,
         Favorites,
         MemberCards,
@@ -129,5 +155,6 @@ class TabNavigationTest {
         MemberCardImage("path"),
         Detail("1", "a"),
         AuthorBooks("1", "Jeph Loeb", "a"),
+        ThemeBooks("HORROR", "a"),
     )
 }

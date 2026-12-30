@@ -56,3 +56,6 @@ internal fun canOpenDetail(top: NavKey?): Boolean = top !is Detail
 
 /** False when the top entry is already a list of an author (double tap on a row). */
 internal fun canOpenAuthorBooks(top: NavKey?): Boolean = top !is AuthorBooks
+
+/** False when the top entry is already the list of a theme (double tap on a tile). */
+internal fun canOpenThemeBooks(top: NavKey?): Boolean = top !is ThemeBooks

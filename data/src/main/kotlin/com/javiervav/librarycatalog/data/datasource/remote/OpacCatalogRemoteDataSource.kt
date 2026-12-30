@@ -20,6 +20,9 @@ private const val SEARCH_PATH = "cgi-bin/koha/opac-search.pl"
 private const val DETAIL_PATH = "cgi-bin/koha/opac-detail.pl"
 private const val NOT_FOUND_PATH = "/cgi-bin/koha/errors/404.pl"
 
+/** Search limit that keeps only the books of González Garcés. */
+private const val LIBRARY_LIMIT = "branch:BC"
+
 /**
  * Koha OPAC implementation. It only requests `opac-search.pl` or `opac-detail.pl` when called, and the caller does
  * so on an explicit user action (ADR-001). The `language` parameter is added by the
@@ -35,6 +38,9 @@ internal class OpacCatalogRemoteDataSource @Inject constructor(
 
     override suspend fun search(query: String, offset: Int): SearchPageDto = requestSearch(searchUrl(query, offset))
 
+    override suspend fun searchByGenre(genre: String, sortBy: String, offset: Int): SearchPageDto =
+        requestSearch(genreSearchUrl(genre, sortBy, offset))
+
     private suspend fun requestSearch(url: HttpUrl): SearchPageDto {
         val request = Request.Builder().url(url).get().build()
         val singleResult = client.newCall(request).await().use { response ->
@@ -49,8 +55,8 @@ internal class OpacCatalogRemoteDataSource @Inject constructor(
             return withContext(dispatcher) { parseSearchResults(body.string()) }
         }
         // The biblionumber of the result is the one from Location, not the one read from the HTML.
-        // searchBooks and getBooksByAuthor never return NotFound (ADR-033): a missing record here is
-        // an unexpected response.
+        // searchBooks, getBooksByAuthor and getComicsByTheme never return NotFound (ADR-033):
+        // a missing record here is an unexpected response.
         val detail = try {
             getBookDetail(singleResult)
         } catch (_: NotFoundException) {
@@ -93,10 +99,14 @@ internal class OpacCatalogRemoteDataSource @Inject constructor(
     }
 }
 
-/** NEWEST_FIRST -> "pubdate_dsc", OLDEST_FIRST -> "pubdate_asc". */
+/**
+ * NEWEST_FIRST -> "pubdate_dsc", OLDEST_FIRST -> "pubdate_asc",
+ * MOST_POPULAR -> "popularity_dsc".
+ */
 internal fun BookOrderModel.toSortBy(): String = when (this) {
     BookOrderModel.NEWEST_FIRST -> "pubdate_dsc"
     BookOrderModel.OLDEST_FIRST -> "pubdate_asc"
+    BookOrderModel.MOST_POPULAR -> "popularity_dsc"
 }
 
 /** [sortBy] null: the parameter is not sent. */
@@ -105,9 +115,25 @@ internal fun searchUrl(query: String, offset: Int, sortBy: String? = null): Http
         .addPathSegments(SEARCH_PATH)
         .addQueryParameter("idx", "")
         .addQueryParameter("q", query)
-        .addQueryParameter("branch_group_limit", "branch:BC")
+        .addQueryParameter("branch_group_limit", LIBRARY_LIMIT)
         .addQueryParameter("offset", offset.toString())
         .apply { if (sortBy != null) addQueryParameter("sort_by", sortBy) }
+        .build()
+
+/**
+ * All the books of [genre] at González Garcés, in the form tried on the web (ADR-071): the
+ * library goes in a `limit`, not in `branch_group_limit`, and the genre name is encoded twice.
+ */
+internal fun genreSearchUrl(genre: String, sortBy: String, offset: Int): HttpUrl =
+    OPAC_BASE_URL.toHttpUrl().newBuilder()
+        .addPathSegments(SEARCH_PATH)
+        .addQueryParameter("idx", "")
+        .addQueryParameter("q", "*")
+        .addQueryParameter("limit", LIBRARY_LIMIT)
+        // Not addEncodedQueryParameter: each "%" of encodeGenre has to become "%25".
+        .addQueryParameter("limit", "index-term-genre.raw:${encodeGenre(genre)}")
+        .addQueryParameter("sort_by", sortBy)
+        .addQueryParameter("offset", offset.toString())
         .build()
 
 internal fun detailUrl(biblionumber: String): HttpUrl =
