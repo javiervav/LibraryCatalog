@@ -4,15 +4,11 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -22,12 +18,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.javiervav.librarycatalog.presentation.R
+import com.javiervav.librarycatalog.presentation.common.TabTopBar
 import com.javiervav.librarycatalog.presentation.search.MaxContentWidth
 import kotlinx.coroutines.flow.drop
 
@@ -75,7 +69,7 @@ internal fun ComicNewsScreen(
             contentAlignment = Alignment.TopCenter,
         ) {
             Column(modifier = Modifier.widthIn(max = MaxContentWidth).fillMaxSize()) {
-                ComicNewsTopBar()
+                TabTopBar(title = stringResource(R.string.comicnews_title))
                 ComicNewsBody(state, onEvent, onBookClick, scrollToTopRequest)
             }
         }
@@ -123,25 +117,6 @@ private fun ComicNewsBody(
         is ComicNewsContentUIState.Error -> ComicNewsError(
             error = content.error,
             onRetryClick = { onEvent(ComicNewsUIEvent.Retry) },
-        )
-    }
-}
-
-/** Small top bar with the title (a heading), as in Favorites. */
-@Composable
-private fun ComicNewsTopBar(modifier: Modifier = Modifier) {
-    Box(
-        modifier = modifier
-            .fillMaxWidth()
-            .height(56.dp)
-            .padding(horizontal = 16.dp),
-        contentAlignment = Alignment.CenterStart,
-    ) {
-        Text(
-            text = stringResource(R.string.comicnews_title),
-            modifier = Modifier.semantics { heading() },
-            style = MaterialTheme.typography.titleLarge,
-            color = MaterialTheme.colorScheme.onSurface,
         )
     }
 }
