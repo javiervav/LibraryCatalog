@@ -79,6 +79,36 @@ class BookDetailParserTest {
     }
 
     @Test
+    fun `page filtered by library gives the only copy of the target library`() {
+        val detail = parseBookDetail(fixture("detail-2118251-bc.html"))
+
+        assertEquals("2118251", detail.biblionumber)
+        assertEquals(
+            listOf(
+                ItemDto(
+                    homeLibrary = "A Coruña – Biblioteca Pública Miguel González Garcés",
+                    shelvingLocation = "Comicteca",
+                    callNumber = "CE ROC abi",
+                    availability = "InStock",
+                    statusClass = "available",
+                    statusLabel = "Dispoñible",
+                    dueDate = null,
+                ),
+            ),
+            detail.items,
+        )
+    }
+
+    @Test
+    fun `page of the other libraries gives the copies of its first page`() {
+        val items = parseBookDetail(fixture("detail-2118251-other-libraries.html")).items
+
+        assertEquals(25, items.size)
+        assertEquals(19, items.count { it.statusClass == "available" })
+        assertTrue(items.none { it.homeLibrary.contains("Miguel González Garcés") })
+    }
+
+    @Test
     fun `page without copies table gives empty items`() {
         val document = Jsoup.parse(realPage)
         document.select("table#holdingst").remove()

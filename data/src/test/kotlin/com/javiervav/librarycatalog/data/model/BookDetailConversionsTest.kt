@@ -11,6 +11,7 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
+import org.jsoup.Jsoup
 
 class BookDetailConversionsTest {
 
@@ -225,6 +226,74 @@ class BookDetailConversionsTest {
     private fun detailFixture(name: String) =
         checkNotNull(javaClass.classLoader?.getResourceAsStream(name))
             .use { parseBookDetail(it.readBytes().toString(Charsets.UTF_8)) }
+
+    private fun filteredDocument() = Jsoup.parse(
+        checkNotNull(javaClass.classLoader?.getResourceAsStream("detail-2118251-bc.html"))
+            .use { it.readBytes().toString(Charsets.UTF_8) },
+    )
+
+    @Test
+    fun `filtered page gives one available copy in detail and search`() {
+        val dto = detailFixture("detail-2118251-bc.html")
+
+        assertEquals(
+            listOf(BookCopyModel(CopyStatusModel.Available, "CE ROC abi", "Comicteca")),
+            dto.toModel().copies,
+        )
+        assertTrue(dto.toSearchResultDto().availableAtTargetLibrary)
+    }
+
+    @Test
+    fun `page of the other libraries gives no copies and not available`() {
+        val dto = detailFixture("detail-2118251-other-libraries.html")
+
+        assertEquals(19, dto.items.count { it.isAvailable() })
+        assertEquals(emptyList(), dto.toModel().copies)
+        assertFalse(dto.toSearchResultDto().availableAtTargetLibrary)
+    }
+
+    @Test
+    fun `filtered page without rows or without table gives no copies`() {
+        val withoutRows = filteredDocument()
+        withoutRows.select("table#holdingst tr[typeof=Offer]").remove()
+        val withoutTable = filteredDocument()
+        withoutTable.select("table#holdingst").remove()
+
+        for (document in listOf(withoutRows, withoutTable)) {
+            val dto = parseBookDetail(document.outerHtml())
+
+            assertEquals(emptyList(), dto.toModel().copies)
+            assertFalse(dto.toSearchResultDto().availableAtTargetLibrary)
+        }
+    }
+
+    @Test
+    fun `copies of other libraries mixed in the filtered page are dropped`() {
+        val others = Jsoup.parse(
+            checkNotNull(
+                javaClass.classLoader?.getResourceAsStream("detail-2118251-other-libraries.html"),
+            ).use { it.readBytes().toString(Charsets.UTF_8) },
+        ).select("table#holdingst tr[typeof=Offer]")
+        val document = filteredDocument()
+        val body = checkNotNull(document.selectFirst("table#holdingst tbody"))
+        body.prependChild(others[0].clone())
+        body.appendChild(others[1].clone())
+
+        val dto = parseBookDetail(document.outerHtml())
+
+        assertEquals(3, dto.items.size)
+        assertEquals(listOf("CE ROC abi"), dto.toModel().copies.map { it.callNumber })
+    }
+
+    @Test
+    fun `more than 25 copies of the target library are all kept`() {
+        val document = filteredDocument()
+        val row = checkNotNull(document.selectFirst("table#holdingst tr[typeof=Offer]"))
+        val body = checkNotNull(document.selectFirst("table#holdingst tbody"))
+        repeat(25) { body.appendChild(row.clone()) }
+
+        assertEquals(26, parseBookDetail(document.outerHtml()).toModel().copies.size)
+    }
 
     @Test
     fun `real detail page with ISBN and local slot keeps the ISBN and no local id`() {

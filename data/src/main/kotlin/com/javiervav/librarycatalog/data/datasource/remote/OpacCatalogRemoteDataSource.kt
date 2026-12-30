@@ -20,8 +20,11 @@ private const val SEARCH_PATH = "cgi-bin/koha/opac-search.pl"
 private const val DETAIL_PATH = "cgi-bin/koha/opac-detail.pl"
 private const val NOT_FOUND_PATH = "/cgi-bin/koha/errors/404.pl"
 
+/** Code of González Garcés in the OPAC. */
+private const val LIBRARY_CODE = "BC"
+
 /** Search limit that keeps only the books of González Garcés. */
-private const val LIBRARY_LIMIT = "branch:BC"
+private const val LIBRARY_LIMIT = "branch:$LIBRARY_CODE"
 
 /**
  * Koha OPAC implementation. It only requests `opac-search.pl` or `opac-detail.pl` when called, and the caller does
@@ -136,8 +139,14 @@ internal fun genreSearchUrl(genre: String, sortBy: String, offset: Int): HttpUrl
         .addQueryParameter("offset", offset.toString())
         .build()
 
+/**
+ * Detail page with only the copies of González Garcés. Without the filter the OPAC lists the
+ * copies of every library in pages of 25, and only the first page is read (ADR-074).
+ */
 internal fun detailUrl(biblionumber: String): HttpUrl =
     OPAC_BASE_URL.toHttpUrl().newBuilder()
         .addPathSegments(DETAIL_PATH)
         .addQueryParameter("biblionumber", biblionumber)
+        .addQueryParameter("viewallitems", "1")
+        .addQueryParameter("homebranch", LIBRARY_CODE)
         .build()
