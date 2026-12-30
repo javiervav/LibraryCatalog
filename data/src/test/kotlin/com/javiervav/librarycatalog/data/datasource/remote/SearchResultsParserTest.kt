@@ -275,13 +275,29 @@ class SearchResultsParserTest {
     }
 
     @Test
-    fun `local slot outside the row is ignored and the class is not read`() {
-        val outside = parseSearchResults(page(row() + "<tr><td><span id=\"local-thumbnail9\"></span></td></tr>"))
-        val classless = parseSearchResults(page(row(extra = "<span id=\"local-thumbnail1\" class=\"x y\"></span>")))
-        val none = parseSearchResults(page(row(extra = "<span id=\"qlees-thumbnail1\"></span>")))
+    fun `local slot outside the row is ignored`() {
+        val outside = "<tr><td><span id=\"local-thumbnail9\"></span></td></tr>"
 
-        assertFalse(outside.results.single().hasLocalCoverSlot)
-        assertTrue(classless.results.single().hasLocalCoverSlot)
-        assertFalse(none.results.single().hasLocalCoverSlot)
+        val result = parseSearchResults(page(row() + outside)).results.single()
+
+        assertFalse(result.hasLocalCoverSlot)
+    }
+
+    @Test
+    fun `local slot is found whatever its class`() {
+        val slot = "<span id=\"local-thumbnail1\" class=\"x y\"></span>"
+
+        val result = parseSearchResults(page(row(extra = slot))).results.single()
+
+        assertTrue(result.hasLocalCoverSlot)
+    }
+
+    @Test
+    fun `slot of another cover provider is not a local slot`() {
+        val slot = "<span id=\"qlees-thumbnail1\"></span>"
+
+        val result = parseSearchResults(page(row(extra = slot))).results.single()
+
+        assertFalse(result.hasLocalCoverSlot)
     }
 }

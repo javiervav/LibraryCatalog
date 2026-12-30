@@ -64,9 +64,8 @@ class DetailViewModelTest {
 
     private val repository = ControlledRepository()
 
-    // Created per test, after the rule has set Dispatchers.Main: the load starts on creation.
     private val favorites = FakeFavoritesRepository()
-    private val viewModel by lazy { createViewModel(favorites) }
+    private lateinit var viewModel: DetailViewModel
 
     private fun createViewModel(favoritesRepository: FavoritesRepository) = DetailViewModel(
         bookId = BookId("42"),
@@ -84,9 +83,10 @@ class DetailViewModelTest {
         repository.calls.last().result.complete(Outcome.Success(book))
     }
 
+    // Not a property initializer: it loads on creation and needs the Main dispatcher set by the rule.
     @Before
-    fun createViewModel() {
-        viewModel
+    fun setUp() {
+        viewModel = createViewModel(favorites)
     }
 
     @Test

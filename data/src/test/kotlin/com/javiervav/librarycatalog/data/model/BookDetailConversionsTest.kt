@@ -79,7 +79,6 @@ class BookDetailConversionsTest {
             CopyStatusModel.Unavailable("No disponible"),
             status(item(statusClass = "lost", statusLabel = null)),
         )
-        assertEquals(UNAVAILABLE_FALLBACK_LABEL, "No disponible")
     }
 
     @Test

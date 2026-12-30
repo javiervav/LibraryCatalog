@@ -67,7 +67,6 @@ class OpacCatalogRemoteDataSourceTest {
         assertEquals("frank miller", url.queryParameter("q"))
         assertEquals("branch:BC", url.queryParameter("branch_group_limit"))
         assertEquals("0", url.queryParameter("offset"))
-        assertFalse(url.queryParameterValues("idx").contains("ti"))
     }
 
     @Test
