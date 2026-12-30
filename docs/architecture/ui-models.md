@@ -67,6 +67,9 @@ Derived from: [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-004](adr/ADR-004-g
 > [ADR-068](adr/ADR-068-lista-de-autor-con-la-obra-de-origen.md) Accepted. W1 a W7 **LISTOS**, en orden
 > (rama `feature/more-by-author`). Ordenar por año (5i.7, paso W8): vigente, W8 **LISTO**
 > ([ADR-069](adr/ADR-069-orden-por-ano-de-las-obras-de-un-autor.md) Accepted).
+>
+> **Explorar (sección 5k y bloque 7.18): vigente (2026-12-30).** Deriva de ADR-071, ADR-072 y ADR-073,
+> Accepted. Diseño Approved. E1 a E5 **LISTOS**, en orden (rama `feature/explore`).
 
 El Kotlin de este documento es especificación, no código de producción. Los nombres de
 paquete son relativos a `com.javiervav.librarycatalog.presentation`. Los modelos de
@@ -2671,6 +2674,97 @@ internal fun creditLinesOf(title: String): List<String>
 
 **Límite conocido:** `Hergé, Bob de Moor` da `Hergé: Bob de Moor`. No se corrige en X1.
 
+## 5k. Explorar (paquete `explore`) y lista de obras común (paquete `booklist`) — vigente (2026-12-30)
+
+> Deriva de [ADR-071](adr/ADR-071-comics-por-tematica.md), [ADR-072](adr/ADR-072-lista-de-obras-comun.md) y
+> [ADR-073](adr/ADR-073-explorar-quinto-destino.md), los tres Accepted. Diseño
+> [explorar.md](../design/screens/explorar.md) Approved, con el color A. Contratos: `contracts.md`, 3g.
+
+### 5k.1 Lista común (`booklist`, antes `authorbooks`)
+Los tipos de 5i cambian de prefijo: `AuthorBooks…` pasa a `BookList…` (`UIState`, `UIEvent`, `Mutation`,
+`ViewModel`, `Screen`, reducer y mapper). El comportamiento de 5i.4 y 5i.7 es el mismo. Los recursos
+`authorbooks_*` conservan su nombre.
+
+```kotlin
+/** Where the books come from. */
+sealed interface BookListSource {
+    data class Author(val id: AuthorId) : BookListSource
+    data class Theme(val theme: ComicThemeModel) : BookListSource     // step E3
+}
+
+enum class BookOrderUIModel { NEWEST_FIRST, OLDEST_FIRST, MOST_POPULAR }   // third value: step E2
+
+/** Orders offered in the menu, in menu order. The first one is the initial order. */
+internal val BookListSource.orders: List<BookOrderUIModel>
+// Author -> NEWEST_FIRST, OLDEST_FIRST
+// Theme  -> MOST_POPULAR, NEWEST_FIRST, OLDEST_FIRST
+
+// BookListViewModel.Factory
+fun create(source: BookListSource): BookListViewModel
+
+@Composable
+fun BookListScreen(
+    title: String,
+    emptyText: String,
+    orders: List<BookOrderUIModel>,
+    cardInfo: BookCardInfo,
+    viewModel: BookListViewModel,
+    onBookClick: (bookId: String) -> Unit,
+    onBack: () -> Unit,
+    modifier: Modifier = Modifier,
+)
+
+// common/BookCard.kt: replaces showAuthor
+enum class BookCardInfo {
+    AUTHOR_AND_YEAR,        // search: one line, "Author · year", as today
+    YEAR,                   // books of an author, as today
+    AUTHOR_ABOVE_YEAR,      // theme: author on one line with ellipsis, year below
+}
+```
+
+- Estado inicial: `Loading(order = source.orders.first())`. `order` deja de tener valor por defecto en
+  `Loading` y `Books`, para que ninguna lista empiece con el orden de la otra.
+- El ViewModel recibe los dos casos de uso y elige con un `when` sobre `source`, en una sola función privada que
+  usan la primera página y las siguientes.
+- El menú recorre `orders`, nunca `BookOrderUIModel.entries`.
+- `AUTHOR_ABOVE_YEAR`: sin autor o sin año, esa línea no se pinta. Conserva "y otros". La lectura en voz alta es la
+  de la búsqueda.
+
+### 5k.2 Pantalla Explorar (`explore`)
+Sin ViewModel, `UIState` ni eventos: las casillas son fijas y no hay nada que cargar. Es una excepción a los siete
+ficheros por pantalla, porque no hay estado que gestionar.
+
+```kotlin
+/** Tiles in screen order. [name] is stored in the navigation key: constants are never renamed. */
+enum class ComicThemeUIModel(@StringRes val labelRes: Int, @DrawableRes val iconRes: Int)
+
+internal fun ComicThemeUIModel.toModel(): ComicThemeModel
+
+// explore/ComicThemeColors.kt: the only place with these colours
+@Composable @ReadOnlyComposable
+internal fun ComicThemeUIModel.iconColor(): Color
+
+/** 1 with a font of 130 % or more, otherwise 2. */
+internal fun exploreColumns(fontScale: Float): Int
+
+@Composable
+fun ExploreScreen(onThemeClick: (themeId: String) -> Unit, scrollToTopRequest: Int, modifier: Modifier = Modifier)
+```
+
+- **Cuadrícula:** `Column` con `verticalScroll` y una `Row` por fila, con `height(IntrinsicSize.Min)` y las casillas a
+  todo el alto. No `LazyVerticalGrid`: son 14 elementos fijos y no iguala el alto de una fila. Ancho máximo
+  centrado, como el resto.
+- **Posición:** `rememberScrollState()` dentro de la entrada. `scrollToTopRequest`, como las demás pestañas.
+- **Color A:** solo el icono, con los valores claro y oscuro de `visual-criteria.md`, sección 1. Fondo
+  `surfaceContainer` y texto `onSurface`. La prueba de la variante B queda fuera de este bloque; al estar los
+  colores en un solo fichero, será un cambio pequeño.
+- **Umbral de 1,3** propio de `explore`, con la tolerancia `CoverDefaults.FONT_SCALE_EPSILON`.
+- **Iconos:** los 14 de la sección 3 del diseño, Material Symbols Outlined, sin arcos y con su entrada en
+  `THIRD_PARTY_NOTICES.md`. Calavera, huella y flor se toman del repositorio oficial, no del mockup, donde son
+  dibujos provisionales. `explore` entra en E5.
+- **Accesibilidad:** cada casilla, `Role.Button` y su nombre; icono sin descripción.
+- **Textos:** diseño, sección 8.
+
 ## 6. D2: `BookId` y la inyección asistida (decidido)
 
 ADR-015 pasa el identificador al ViewModel de la ficha con la inyección asistida de
@@ -3924,6 +4018,41 @@ del árbol de trabajo (`CoverDefaults.kt`, `ShortTitle.kt`, `DetailContent.kt`, 
 
 **Criterios:** se ve igual que en la versión probada por el usuario; búsqueda, Favoritos y Novedades no
 cambian; sin dependencias ni cambios en `:domain` o `:data`. Done según `CLAUDE.md`.
+
+### 7.18 Explorar (bloque `feature/explore`, pasos E1 a E5) — **E1 a E5 LISTOS, en orden** (2026-12-30)
+
+[ADR-071](adr/ADR-071-comics-por-tematica.md), [ADR-072](adr/ADR-072-lista-de-obras-comun.md) y
+[ADR-073](adr/ADR-073-explorar-quinto-destino.md) Accepted; diseño Approved. Modelos: 5k; contratos: `contracts.md`, 3g y 4f; navegación: `navigation.md`, 6e.
+
+Un paso, una tarea del developer; en orden. Cada uno compila por sí solo y **hasta E5 nada cambia a la vista**. Sin
+dependencias, versiones ni permisos nuevos; `:app` no cambia.
+
+| Paso | Ámbito | Contenido | Tests y criterios |
+|------|--------|-----------|-------------------|
+| E1. Lista común | `:presentation` | `authorbooks` pasa a `booklist` (5k.1), con `BookListSource.Author`, `orders`, `emptyText` y `BookCardInfo` con sus dos primeros valores | Los tests actuales pasan, adaptados solo a los nombres y al orden inicial explícito. La lista de un autor y la búsqueda se ven y se leen igual |
+| E2. Datos de una temática | `:domain`, `:data` y la conversión del orden en `:presentation` | `contracts.md`, 3g y 4f; `BookOrderUIModel.MOST_POPULAR` con su texto "Más populares" (necesario para compilar); muestra de géneros (abajo) | Tabla de 4f. El menú de un autor sigue con dos órdenes; los tests de `search` y `searchByAuthor` pasan sin tocarlos |
+| E3. Lista de una temática | `:presentation` | `BookListSource.Theme`, `AUTHOR_ABOVE_YEAR` y el texto de lista vacía | ViewModel: la primera petición de una temática es la página 0 por popularidad; cambio de orden y páginas siguientes con temática; con autor nunca se llama al caso de uso de temáticas, ni al revés. `orders` de cada origen |
+| E4. Pantalla Explorar | `:presentation` | Paquete `explore` (5k.2), 14 iconos, colores y textos | `toModel`: las 14, sin repetir; orden de las casillas del diseño; `exploreColumns` con 1,0, 1,29, 1,3 y 2,0. Vista previa en claro, oscuro y letra grande |
+| E5. Navegación y barra | `:presentation` | `navigation.md`, 6e: destino, pila, clave `ThemeBooks`, icono `explore` y tope de letra | `TabNavigationTest`: atrás y toque para `EXPLORE`, orden de la barra, `canOpenThemeBooks`. `cappedFontScale` con 0,85, 1,0, 1,2, 1,3 y 2,0 |
+
+**Muestra para E2:** de `Generos.html` (carpeta Descargas del usuario) solo se copia el elemento
+`li#index-term-genre_id`, como `data/src/test/resources/genre-facet.html`. No entra la página entera. Antes del
+commit, el developer busca datos personales con las reglas de 7.14 y anota el resultado en su informe.
+
+**Comprobaciones manuales** (el usuario, en su móvil, tras E5):
+
+| # | Qué se hace | Qué se espera |
+|---|-------------|---------------|
+| 1 | Mirar la barra, con letra normal y muy grande | Cinco elementos, botón redondo en el centro, ninguna etiqueta cortada ni en dos líneas; el puntito no toca al vecino |
+| 2 | Abrir Explorar, en claro y en oscuro | Las 14 casillas; cada icono en su color; las dos de una fila, igual de altas |
+| 3 | Explorar en modo avión | Se ve igual; al tocar una casilla, "Sin conexión" |
+| 4 | Abrir las 14 temáticas, una a una y sin prisa | Todas tienen obras y son cómics; Terror, unas 160, y Superhéroes, unas 311 |
+| 5 | Superhéroes, bajar varias páginas | Carga de 20 en 20, sin repetidas; autor sobre el año |
+| 6 | En Terror, cambiar entre los tres órdenes y bajar una página en cada uno. **El orden por año no está probado con esta consulta (ADR-071)** | Desde arriba y con el mismo número; en los de año, los años de verdad van en orden. Si no, se para y se avisa al architect |
+| 7 | Abrir una ficha y volver; rotar; cambiar de pestaña | Mismo orden y posición, sin volver a cargar |
+| 8 | Atrás desde la lista y desde Explorar | A Explorar; a Búsqueda |
+| 9 | "Obras de" un autor | Como antes, con dos órdenes |
+| 10 | Letra al 130 % o más | Casillas en una columna, sin palabras partidas |
 
 ## 8. Registro del debate
 

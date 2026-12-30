@@ -1,6 +1,6 @@
 # Navegación
 
-Derived from: [ADR-002](adr/ADR-002-versiones-base-toolchain.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md), [ADR-022](adr/ADR-022-modelos-de-ui-propios.md), [ADR-025](adr/ADR-025-estado-tras-cierre-del-proceso.md); sección 6 además de [ADR-033](adr/ADR-033-datos-de-favoritos-y-peticiones.md), [ADR-035](adr/ADR-035-fuente-unica-de-verdad-de-favoritos.md) y [ADR-036](adr/ADR-036-navegacion-con-pestanas.md); sección 6b de [ADR-042](adr/ADR-042-selector-de-imagen.md), [ADR-044](adr/ADR-044-tercer-destino-tarjeta-de-socio.md) y [ADR-045](adr/ADR-045-barra-inferior-propia.md); nota de la sección 7 del 2026-12-23 de [ADR-055](adr/ADR-055-portada-ampliada-en-la-ficha.md) (Accepted el 2026-12-23, sin cambios de navegación); nota de la sección 7 del 2026-12-24 de [ADR-056](adr/ADR-056-modo-mover-para-reordenar-favoritos.md) (Accepted el 2026-12-24, vigente desde O2: barra oculta y atrás durante el modo Mover); sección 6d de [ADR-066](adr/ADR-066-obras-de-un-autor.md), [ADR-067](adr/ADR-067-navegacion-a-las-obras-de-un-autor.md) y [ADR-068](adr/ADR-068-lista-de-autor-con-la-obra-de-origen.md) (Accepted el 2026-12-29)
+Derived from: [ADR-002](adr/ADR-002-versiones-base-toolchain.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md), [ADR-022](adr/ADR-022-modelos-de-ui-propios.md), [ADR-025](adr/ADR-025-estado-tras-cierre-del-proceso.md); sección 6 además de [ADR-033](adr/ADR-033-datos-de-favoritos-y-peticiones.md), [ADR-035](adr/ADR-035-fuente-unica-de-verdad-de-favoritos.md) y [ADR-036](adr/ADR-036-navegacion-con-pestanas.md); sección 6b de [ADR-042](adr/ADR-042-selector-de-imagen.md), [ADR-044](adr/ADR-044-tercer-destino-tarjeta-de-socio.md) y [ADR-045](adr/ADR-045-barra-inferior-propia.md); nota de la sección 7 del 2026-12-23 de [ADR-055](adr/ADR-055-portada-ampliada-en-la-ficha.md) (Accepted el 2026-12-23, sin cambios de navegación); nota de la sección 7 del 2026-12-24 de [ADR-056](adr/ADR-056-modo-mover-para-reordenar-favoritos.md) (Accepted el 2026-12-24, vigente desde O2: barra oculta y atrás durante el modo Mover); sección 6d de [ADR-066](adr/ADR-066-obras-de-un-autor.md), [ADR-067](adr/ADR-067-navegacion-a-las-obras-de-un-autor.md) y [ADR-068](adr/ADR-068-lista-de-autor-con-la-obra-de-origen.md) (Accepted el 2026-12-29); sección 6e de [ADR-072](adr/ADR-072-lista-de-obras-comun.md) y [ADR-073](adr/ADR-073-explorar-quinto-destino.md) (Accepted el 2026-12-30)
 
 > **Estado: Vigente.** Aprobado por el usuario el 2026-12-07. La **sección 6b** (tercer
 > destino "Tarjeta de socio" y barra propia, ADR-044 y ADR-045, Accepted el 2026-12-11)
@@ -733,6 +733,61 @@ internal fun canOpenAuthorBooks(top: NavKey?): Boolean = top !is AuthorBooks
 
 Ejemplo: ficha 1 (a mitad), lista, ficha 2, lista, ficha 1. La última ficha 1 se pide otra vez y aparece
 arriba. Cuatro veces atrás llevan a la primera ficha 1, que sigue a mitad y no se pide.
+
+## 6e. Quinto destino: Explorar — vigente (2026-12-30)
+
+> [ADR-073](adr/ADR-073-explorar-quinto-destino.md) y [ADR-072](adr/ADR-072-lista-de-obras-comun.md), Accepted. Diseño
+> [explorar.md](../design/screens/explorar.md), Approved. Paso E5 de `ui-models.md`, 7.18. Hasta E5 rige 6c.
+
+```mermaid
+graph LR
+    Search["Search"] -- "barra" --> Explore["Explore<br/>14 temáticas"]
+    Explore -- "barra: Búsqueda, o atrás" --> Search
+    Explore -- "onThemeClick(themeId)" --> Theme["ThemeBooks(themeId)<br/>sin barra"]
+    Theme -- "onBookClick(bookId)" --> Detail["Detail(bookId)<br/>en la pila de Explorar"]
+    Detail -- "onAuthorClick" --> Books["AuthorBooks(...)"]
+```
+
+```kotlin
+/** Root of the Explore tab. */
+@Serializable
+data object Explore : AppNavKey
+
+/** Comics of a theme. [themeId] is the name of a ComicThemeUIModel. [visitId]: a new entry per opening (ADR-067). */
+@Serializable
+data class ThemeBooks(val themeId: String, val visitId: String) : AppNavKey
+
+enum class TopLevelTab(val root: AppNavKey) {
+    SEARCH(Search),
+    EXPLORE(Explore),
+    MEMBER_CARDS(MemberCards),
+    COMIC_NEWS(ComicNews),
+    FAVORITES(Favorites),
+}
+
+// TabNavigation.kt, pure
+internal fun canOpenThemeBooks(top: NavKey?): Boolean = top !is ThemeBooks
+
+// BottomBarDefaults.kt
+internal const val BottomBarMaxFontScale: Float = 1.2f
+internal fun cappedFontScale(systemFontScale: Float): Float   // min(system, BottomBarMaxFontScale)
+```
+
+- Quinta pila, con sus propios decoradores. `tabClickAction`, `backAction` y `visibleStackTabs` no cambian.
+- La entrada de `ThemeBooks` busca la temática por su nombre y pasa a `BookListScreen` el título, el texto de lista
+  vacía, los órdenes y `AUTHOR_ABOVE_YEAR`. Crea el ViewModel con `BookListSource.Theme`. La de `AuthorBooks` usa la
+  misma pantalla con `BookListSource.Author`; su clave no cambia.
+- `openThemeBooks(themeId)` crea el `visitId`, junto a `openDetail` y `openAuthorBooks`.
+- **Tope de letra:** `AppBottomBar` sustituye `LocalDensity` para su contenido solo si la escala del sistema supera
+  1,2; por debajo no toca nada. Etiquetas en una línea, sin partir.
+- El puntito sigue siendo de Novedades, ahora en cuarto lugar.
+
+| Situación | Explorar |
+|-----------|----------|
+| Cambiar de pestaña, abrir una ficha y volver, rotar | Se conservan la posición, la lista y el orden; no se pide nada |
+| Abrir otra vez una temática | Se carga de cero, por popularidad |
+| Atrás con la petición en curso | Se cancela |
+| Android cierra la app en segundo plano y se vuelve | Se restaura el camino. La lista visible se pide otra vez, con el orden inicial (ADR-025) |
 
 ## 7. Registro
 

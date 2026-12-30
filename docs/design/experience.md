@@ -80,6 +80,20 @@ de uso"); palabras del usuario: "Recomendadas las tres, apruebo el diseño".
   ficha, cargar más, reintentar). **Única excepción (Approved 2026-12-29):** al abrir la app,
   como mucho una vez al día, se consulta si hay novedades de cómic (sección siguiente).
 
+## Explorar (Approved 2026-12-30)
+
+Palabras del usuario: "Estoy entre A y B. De momento, que se implemente A y luego ya probaré B,
+quiero ver cómo quedan en el dispositivo." Pantalla en
+[screens/explorar.md](screens/explorar.md). Amplía y, donde choca, sustituye a las secciones de
+navegación:
+
+- Destinos de primer nivel: **Búsqueda, Explorar, Tarjeta de socio (botón redondo, de nuevo en el
+  centro), Novedades y Favoritos**. Atrás desde Explorar vuelve a Búsqueda.
+- Para descubrir cómics sin saber qué buscar: 14 temáticas fijas; la lista de cada una es de
+  segundo nivel, sin barra inferior, y solo se pide al tocar la casilla.
+- El color de los iconos es decorativo y exclusivo de esta pantalla. La variante B de color queda
+  como prueba futura en el dispositivo, sin aprobar.
+
 ## Novedades de cómic (Approved 2026-12-29)
 
 Palabras del usuario, transmitidas por la sesión principal: "M2, apruebo el diseño". Pantalla en

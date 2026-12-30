@@ -399,6 +399,20 @@ y `.md` hace que GitHub lo muestre con formato.
 | La búsqueda normal no envía `sort_by` | No cambia su orden | ADR-069 |
 | Cambiar el orden cancela la carga en curso y pide la página 0. Elegir el orden activo no hace nada. El orden vive en el `UIState`; no se guarda | Diseño aprobado; no mezclar órdenes | ADR-069 |
 
+## Explorar (2026-12-30)
+
+> ADR-071 a ADR-073 Accepted. El reviewer exige cada fila desde su paso (`ui-models.md`, 7.18).
+
+| Regla | Motivo | ADR |
+|-------|--------|-----|
+| **Desde E1.** Las listas de obras de un autor y de una temática son la misma pantalla y el mismo ViewModel (`booklist`). Lo que cambia entre ellas entra por `BookListSource` o por parámetros de la pantalla. El menú recorre los órdenes de cada origen, nunca todo el `enum` | Una sola lógica de páginas y orden | [ADR-072](adr/ADR-072-lista-de-obras-comun.md) |
+| **Desde E2.** Una temática se pide por un solo nombre de género, en castellano, en un único `limit=index-term-genre.raw:` y codificado dos veces (Latin-1 primero), con test de la URL en crudo. Nombres, sintaxis y codificación no salen de `:data`. Todo nombre empieza por "Cómic" y existe en la muestra guardada (con test) | Solo cómics; es la única forma que funciona, y varios filtros se combinan con "y" | [ADR-071](adr/ADR-071-comics-por-tematica.md) |
+| **Desde E2.** El orden por popularidad solo se ofrece en las temáticas | Las obras de un autor no cambian | [ADR-071](adr/ADR-071-comics-por-tematica.md) |
+| **Desde E4.** Explorar no hace peticiones, ni muestra contadores: se pide al tocar una casilla | Pocas peticiones | [ADR-071](adr/ADR-071-comics-por-tematica.md), [ADR-001](adr/ADR-001-fuente-de-datos-catalogo.md) |
+| **Desde E4.** Los colores de las temáticas solo están en `ComicThemeColors.kt` y solo se usan en Explorar | Excepción acotada del diseño; facilita probar la variante B | Diseño Approved, sin ADR |
+| **Desde E5.** Cinco destinos con una pila cada uno, y no más. Las constantes de `ComicThemeUIModel` no se renombran: su nombre va en la clave de navegación | La barra está llena; no romper una pila guardada | [ADR-073](adr/ADR-073-explorar-quinto-destino.md) |
+| **Desde E5.** El tope de letra del 120 % se aplica solo dentro de `AppBottomBar`. El resto de la app sigue la letra del sistema | Es la única excepción aprobada | [ADR-073](adr/ADR-073-explorar-quinto-destino.md) |
+
 ## Portadas — vigente (2026-12-17)
 
 > **2026-12-17. Vigente:** ADR-046, ADR-047 (Coil 3.6.3) y
