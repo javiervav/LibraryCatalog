@@ -197,6 +197,58 @@ class OpacCatalogRemoteDataSourceTest {
     }
 
     @Test
+    fun `detailUrl asks only for the copies of the target library`() {
+        assertEquals(
+            "$OPAC_BASE_URL/cgi-bin/koha/opac-detail.pl" +
+                "?biblionumber=2118251&viewallitems=1&homebranch=BC",
+            detailUrl("2118251").toString(),
+        )
+    }
+
+    @Test
+    fun `getBookDetail sends one request with the library filter and the language`() = runTest {
+        val harness = Harness(listOf(Canned(200, body = fixture("detail-2118251-bc.html"))))
+
+        harness.source.getBookDetail("2118251")
+
+        assertEquals(
+            "biblionumber=2118251&viewallitems=1&homebranch=BC&language=es-ES",
+            harness.requests.single().url.encodedQuery,
+        )
+    }
+
+    @Test
+    fun `single search result requests the filtered detail although Location has no filter`() = runTest {
+        val harness = Harness(
+            listOf(
+                Canned(302, location = "/cgi-bin/koha/opac-detail.pl?biblionumber=2118251"),
+                Canned(200, body = fixture("detail-2118251-bc.html")),
+            ),
+        )
+
+        val page = harness.source.search("el abismo del olvido", 0)
+
+        assertEquals(2, harness.requests.size)
+        assertEquals(
+            "biblionumber=2118251&viewallitems=1&homebranch=BC&language=es-ES",
+            harness.requests[1].url.encodedQuery,
+        )
+        assertTrue(page.results.single().availableAtTargetLibrary)
+    }
+
+    @Test
+    fun `getBookDetail without copies at the target library does not request more pages`() = runTest {
+        val harness = Harness(
+            listOf(Canned(200, body = fixture("detail-2118251-other-libraries.html"))),
+        )
+
+        val detail = harness.source.getBookDetail("2118251")
+
+        assertEquals(1, harness.requests.size)
+        assertEquals(25, detail.items.size)
+    }
+
+    @Test
     fun `getBookDetail treats any other 3xx or non 2xx as SourceException`() = runTest {
         for (canned in listOf(
             Canned(302, location = "/cgi-bin/koha/opac-blocked.pl"),

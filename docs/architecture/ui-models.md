@@ -1,6 +1,6 @@
 # Modelos de UI: UIState, UIEvent, Mutation y UIModel por pantalla
 
-Derived from: [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-007](adr/ADR-007-politica-de-red.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-011](adr/ADR-011-modelo-de-errores.md), [ADR-012](adr/ADR-012-librerias-de-tests-unitarios.md), [ADR-014](adr/ADR-014-paginacion-de-resultados.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md), [ADR-021](adr/ADR-021-implementacion-por-pasos.md), [ADR-022](adr/ADR-022-modelos-de-ui-propios.md), [ADR-023](adr/ADR-023-timeouts-por-defecto.md), [ADR-024](adr/ADR-024-texto-de-busqueda-en-la-ui.md), [ADR-025](adr/ADR-025-estado-tras-cierre-del-proceso.md), [ADR-026](adr/ADR-026-revision-por-bloques.md), [ADR-030](adr/ADR-030-busqueda-con-un-unico-resultado.md) (solo sección 7), [ADR-032](adr/ADR-032-busqueda-por-palabra-clave.md) (solo sección 7.1, pasos 10 y 11); [ADR-033](adr/ADR-033-datos-de-favoritos-y-peticiones.md), [ADR-034](adr/ADR-034-persistencia-local-room-3.md) y [ADR-035](adr/ADR-035-fuente-unica-de-verdad-de-favoritos.md) (secciones 3, 5b, 5c y 7.3); [ADR-036](adr/ADR-036-navegacion-con-pestanas.md) (solo 7.3, paso F11); [ADR-037](adr/ADR-037-orden-manual-de-favoritos.md), [ADR-038](adr/ADR-038-arrastre-para-reordenar.md) y [ADR-039](adr/ADR-039-orden-provisional-en-la-pantalla.md) (solo las partes de reordenar de 5c.2 y 5c.6, la sección 5c.8 y la 7.4); [ADR-040](adr/ADR-040-comprobacion-solo-en-favoritos-de-un-bloque.md) (tarjeta de un bloque y de varios bloques en 5c.1 y 5c.4 a 5c.8, y la sección 7.5); [ADR-041](adr/ADR-041-almacenamiento-de-tarjetas-de-socio.md) a [ADR-045](adr/ADR-045-barra-inferior-propia.md) (secciones 5d, 5e y 7.7); [ADR-046](adr/ADR-046-portadas-en-lista-y-ficha.md), [ADR-047](adr/ADR-047-libreria-de-imagenes-para-portadas.md) y [ADR-048](adr/ADR-048-politica-de-red-de-las-portadas.md) y [ADR-049](adr/ADR-049-artefacto-coil-en-app.md), Accepted (secciones 5f y 7.8, vigentes desde el diseño Approved del 2026-12-17, [portadas.md](../design/screens/portadas.md)); [ADR-050](adr/ADR-050-isbn-de-la-obra-para-la-portada.md), Accepted (solo 7.8.1, paso C9); [ADR-051](adr/ADR-051-portada-local-de-la-rede-por-biblionumber.md), Accepted el 2026-12-17 (5f.5 y pasos C10 a C13 de 7.8.1; diseño Approved mantenido para las imágenes de la Rede, decisión del usuario del 2026-12-17), [ADR-052](adr/ADR-052-abebooks-como-respaldo-de-cegal.md), Accepted el 2026-12-21 (paso C14 de 7.8.2, solo `:data`); [ADR-053](adr/ADR-053-limpiar-gif-de-cegal-antes-de-decodificar.md), Accepted el 2026-12-22 (paso C15 de 7.8.3, solo `:data`); [ADR-054](adr/ADR-054-portadas-en-favoritos-clave-guardada.md), **Accepted** el 2026-12-22 con la opción A, puntos 3 y 5 incluidos (5c.10 y 7.9, pasos P1 a P3 **LISTOS**); [ADR-055](adr/ADR-055-portada-ampliada-en-la-ficha.md), **Accepted** el 2026-12-23 con las dos recomendaciones (5g y 7.10; Z1 **LISTO**, Z2 tras Z1 aprobado); [ADR-056](adr/ADR-056-modo-mover-para-reordenar-favoritos.md), **Accepted** el 2026-12-24 (5c.11 y 7.11 vigentes, O1 listo; 5c.8 sustituida, rige hasta O2); [ADR-057](adr/ADR-057-titulo-corto-en-favoritos.md), **Accepted** el 2026-12-28 (5c.12 y 7.12, paso T1 **LISTO**); [ADR-058](adr/ADR-058-quitar-favoritos-solo-desde-la-ficha.md) y [ADR-059](adr/ADR-059-tamano-de-portada-en-favoritos.md), **Accepted** el 2026-12-28 (5c.13 y 7.13, pasos T5 y T6 **LISTOS**); [ADR-060](adr/ADR-060-fuente-de-novedades-de-comic.md) a [ADR-064](adr/ADR-064-portada-y-etiqueta-en-novedades.md), **Accepted** el 2026-12-29 (5h y 7.14); [ADR-065](adr/ADR-065-portadas-2-3-ajustadas-a-la-imagen.md), **Accepted** el 2026-12-29 (5f.6); [ADR-066](adr/ADR-066-obras-de-un-autor.md), [ADR-067](adr/ADR-067-navegacion-a-las-obras-de-un-autor.md) y [ADR-068](adr/ADR-068-lista-de-autor-con-la-obra-de-origen.md), **Accepted** el 2026-12-29 (5i y 7.16, pasos W1 a W7 **LISTOS**)
+Derived from: [ADR-003](adr/ADR-003-modulos-y-capas.md), [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md), [ADR-007](adr/ADR-007-politica-de-red.md), [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md), [ADR-011](adr/ADR-011-modelo-de-errores.md), [ADR-012](adr/ADR-012-librerias-de-tests-unitarios.md), [ADR-014](adr/ADR-014-paginacion-de-resultados.md), [ADR-015](adr/ADR-015-libreria-de-navegacion.md), [ADR-021](adr/ADR-021-implementacion-por-pasos.md), [ADR-022](adr/ADR-022-modelos-de-ui-propios.md), [ADR-023](adr/ADR-023-timeouts-por-defecto.md), [ADR-024](adr/ADR-024-texto-de-busqueda-en-la-ui.md), [ADR-025](adr/ADR-025-estado-tras-cierre-del-proceso.md), [ADR-026](adr/ADR-026-revision-por-bloques.md), [ADR-030](adr/ADR-030-busqueda-con-un-unico-resultado.md) (solo sección 7), [ADR-032](adr/ADR-032-busqueda-por-palabra-clave.md) (solo sección 7.1, pasos 10 y 11); [ADR-033](adr/ADR-033-datos-de-favoritos-y-peticiones.md), [ADR-034](adr/ADR-034-persistencia-local-room-3.md) y [ADR-035](adr/ADR-035-fuente-unica-de-verdad-de-favoritos.md) (secciones 3, 5b, 5c y 7.3); [ADR-036](adr/ADR-036-navegacion-con-pestanas.md) (solo 7.3, paso F11); [ADR-037](adr/ADR-037-orden-manual-de-favoritos.md), [ADR-038](adr/ADR-038-arrastre-para-reordenar.md) y [ADR-039](adr/ADR-039-orden-provisional-en-la-pantalla.md) (solo las partes de reordenar de 5c.2 y 5c.6, la sección 5c.8 y la 7.4); [ADR-040](adr/ADR-040-comprobacion-solo-en-favoritos-de-un-bloque.md) (tarjeta de un bloque y de varios bloques en 5c.1 y 5c.4 a 5c.8, y la sección 7.5); [ADR-041](adr/ADR-041-almacenamiento-de-tarjetas-de-socio.md) a [ADR-045](adr/ADR-045-barra-inferior-propia.md) (secciones 5d, 5e y 7.7); [ADR-046](adr/ADR-046-portadas-en-lista-y-ficha.md), [ADR-047](adr/ADR-047-libreria-de-imagenes-para-portadas.md) y [ADR-048](adr/ADR-048-politica-de-red-de-las-portadas.md) y [ADR-049](adr/ADR-049-artefacto-coil-en-app.md), Accepted (secciones 5f y 7.8, vigentes desde el diseño Approved del 2026-12-17, [portadas.md](../design/screens/portadas.md)); [ADR-050](adr/ADR-050-isbn-de-la-obra-para-la-portada.md), Accepted (solo 7.8.1, paso C9); [ADR-051](adr/ADR-051-portada-local-de-la-rede-por-biblionumber.md), Accepted el 2026-12-17 (5f.5 y pasos C10 a C13 de 7.8.1; diseño Approved mantenido para las imágenes de la Rede, decisión del usuario del 2026-12-17), [ADR-052](adr/ADR-052-abebooks-como-respaldo-de-cegal.md), Accepted el 2026-12-21 (paso C14 de 7.8.2, solo `:data`); [ADR-053](adr/ADR-053-limpiar-gif-de-cegal-antes-de-decodificar.md), Accepted el 2026-12-22 (paso C15 de 7.8.3, solo `:data`); [ADR-054](adr/ADR-054-portadas-en-favoritos-clave-guardada.md), **Accepted** el 2026-12-22 con la opción A, puntos 3 y 5 incluidos (5c.10 y 7.9, pasos P1 a P3 **LISTOS**); [ADR-055](adr/ADR-055-portada-ampliada-en-la-ficha.md), **Accepted** el 2026-12-23 con las dos recomendaciones (5g y 7.10; Z1 **LISTO**, Z2 tras Z1 aprobado); [ADR-056](adr/ADR-056-modo-mover-para-reordenar-favoritos.md), **Accepted** el 2026-12-24 (5c.11 y 7.11 vigentes, O1 listo; 5c.8 sustituida, rige hasta O2); [ADR-057](adr/ADR-057-titulo-corto-en-favoritos.md), **Accepted** el 2026-12-28 (5c.12 y 7.12, paso T1 **LISTO**); [ADR-058](adr/ADR-058-quitar-favoritos-solo-desde-la-ficha.md) y [ADR-059](adr/ADR-059-tamano-de-portada-en-favoritos.md), **Accepted** el 2026-12-28 (5c.13 y 7.13, pasos T5 y T6 **LISTOS**); [ADR-060](adr/ADR-060-fuente-de-novedades-de-comic.md) a [ADR-064](adr/ADR-064-portada-y-etiqueta-en-novedades.md), **Accepted** el 2026-12-29 (5h y 7.14); [ADR-065](adr/ADR-065-portadas-2-3-ajustadas-a-la-imagen.md), **Accepted** el 2026-12-29 (5f.6); [ADR-066](adr/ADR-066-obras-de-un-autor.md), [ADR-067](adr/ADR-067-navegacion-a-las-obras-de-un-autor.md) y [ADR-068](adr/ADR-068-lista-de-autor-con-la-obra-de-origen.md), **Accepted** el 2026-12-29 (5i y 7.16, pasos W1 a W7 **LISTOS**); [ADR-074](adr/ADR-074-ficha-solo-con-ejemplares-de-la-biblioteca.md), **Accepted** el 2026-12-30 (7.19, paso Y1 **LISTO**)
 
 > **Estado: Vigente.** Aprobado por el usuario el 2026-12-07. Las decisiones están en la
 > sección 8 (Registro del debate).
@@ -787,7 +787,9 @@ Ejemplos de clase y M (A, B y C son pares signatura y sala distintos; `n` = `cop
   `ORDER BY home.branchname, items.enumchron, LPAD(items.copynumber, 8, '0'),
   items.dateaccessioned DESC`, y `opac-detail.pl` no reordena (salvo
   `HighlightOwnItemsOnOPAC`, que solo afecta a un usuario identificado). Verificado en el
-  código de la comunidad, no en la instancia, que usa una plantilla propia.
+  código de la comunidad, no en la instancia, que usa una plantilla propia. **Corrección
+  (2026-12-30):** en la Rede el orden es por fecha de alta, la más reciente primero, en
+  páginas de 25 (`koha-opac.md`, sección 5). Un ejemplar nuevo puede cambiar el primero.
 - Es un orden determinista mientras la biblioteca no añada, quite o renumere ejemplares.
   Con empates en todas las columnas, el orden lo decide la base de datos de Koha, sin
   garantía.
@@ -4053,6 +4055,53 @@ commit, el developer busca datos personales con las reglas de 7.14 y anota el re
 | 8 | Atrás desde la lista y desde Explorar | A Explorar; a Búsqueda |
 | 9 | "Obras de" un autor | Como antes, con dos órdenes |
 | 10 | Letra al 130 % o más | Casillas en una columna, sin palabras partidas |
+
+### 7.19 Ejemplares que faltan en la ficha (paso Y1, rama `feature/detail-copies`) — **LISTO** (2026-12-30)
+
+[ADR-074](adr/ADR-074-ficha-solo-con-ejemplares-de-la-biblioteca.md) Accepted. Contrato: `contracts.md`, 4g. Un solo
+paso y un commit, solo `:data`, sin cambios de diseño.
+
+La prueba previa sin ejemplares ya está hecha, con un código de biblioteca inexistente: la web no da error, avisa y
+lista los de otras bibliotecas. La app los descarta con `isFromTargetLibrary()`.
+
+| Ámbito | Contenido |
+|--------|-----------|
+| `OpacCatalogRemoteDataSource.kt` | `detailUrl` con `viewallitems=1` y `homebranch=BC`; `BC` definido una sola vez |
+| `data/src/test/resources/detail-2118251-bc.html` (nuevo) | Fragmento de `AbismoDelOlvidoBC.html` (abajo) |
+| `data/src/test/resources/detail-2118251-other-libraries.html` (nuevo) | Fragmento de `AbismoDelOlvidoVacio.html` (abajo) |
+| `BookDetailParser.kt` y conversiones | Sin cambios |
+
+**Muestras:** de cada página (carpeta Descargas del usuario) solo se copian cuatro elementos, dentro de un
+`<html><body>` mínimo: `abbr.unapi-id`, `span.Z3988`, `h1.title` y `div#holdings`. De la segunda se conservan el
+aviso, la paginación y las 25 filas. No entran la página entera, la cabecera ni ningún `<script>`. Antes
+del commit, el developer busca datos personales, cookies y tokens con las reglas de 7.14 y anota el resultado en su informe.
+
+| Test | Qué comprueba |
+|------|---------------|
+| `detailUrl` | Dirección exacta: ruta, `biblionumber`, `viewallitems=1` y `homebranch=BC`, una vez cada uno; sin `offset` ni `language` |
+| `getBookDetail` | La petición lleva el filtro y `language=es-ES`; es una sola |
+| Búsqueda con un único resultado | La segunda petición lleva el filtro aunque `Location` no lo traiga; siguen siendo dos |
+| Parser con la muestra `bc` | Un ejemplar: biblioteca de origen González Garcés, "Comicteca", "CE ROC abi", `InStock`, `available`, sin fecha |
+| Conversiones con la muestra `bc` | `toModel()`: una copia disponible. `toSearchResultDto()`: disponible |
+| Sin ejemplares propios (muestra `other-libraries`) | El parser lee 25 ejemplares, varios disponibles; `toModel()` da `copies` vacía y `toSearchResultDto()`, no disponible; sin error |
+| `getBookDetail` sin ejemplares propios | Con esa muestra como respuesta, una sola petición: no se pide la página 2 |
+| Tabla vacía o ausente | La muestra `bc` sin filas y sin tabla da `copies` vacía y no disponible, sin error |
+| Filas mezcladas | Con filas de otras bibliotecas añadidas a `bc`, `copies` solo tiene la de la González Garcés |
+| Más de 25 propios | Con 26 filas propias en el HTML salen las 26: la app no pone ningún tope |
+
+Los tests actuales pasan sin cambiar lo que esperan. Done según `CLAUDE.md`.
+
+**Comprobaciones manuales** (el usuario, en su móvil, tras Y1):
+
+| # | Qué se hace | Qué se espera |
+|---|-------------|---------------|
+| 1 | Buscar "El abismo del olvido" y abrir la ficha | Un ejemplar, "CE ROC abi", Comicteca, con el mismo estado que en la web |
+| 2 | Una búsqueda que dé esa obra como único resultado | La tarjeta muestra la misma disponibilidad que la ficha |
+| 3 | Guardarla en Favoritos y comprobar disponibilidad | Signatura y sala; mismo estado que la ficha |
+| 4 | Si ya estaba guardada sin ejemplares, abrir su ficha y volver a Favoritos | Aparecen la signatura y la sala |
+| 5 | Una obra con varios ejemplares en la biblioteca y otra con uno prestado | Los mismos que en la web, con la fecha de devolución |
+| 6 | Una obra sin ejemplares en la biblioteca, si se puede llegar a ella desde la app (por ejemplo, un favorito antiguo) | "Sin ejemplares", no "ya no está en el catálogo". Es el caso real que falta por probar con `BC`; si no se encuentra ninguna, no bloquea |
+| 7 | Si se conoce una obra con más de 25 ejemplares en la propia biblioteca, abrirla en el navegador con el filtro y en la app | Se anota si la web pagina y si faltan ejemplares en la app; es un límite aceptado en ADR-074, no bloquea |
 
 ## 8. Registro del debate
 
