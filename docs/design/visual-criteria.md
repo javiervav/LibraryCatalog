@@ -312,9 +312,25 @@ Variante B (fondo suave por casilla): probada en el móvil y descartada (2026-12
   texto "Listo" en primary) con el fondo de la barra superior habitual; tarjeta marcada con
   fondo secondaryContainer y contorno de 3 dp primary (el contorno evita depender solo del
   color); barra inferior fija de 64 dp, mismo contenedor surfaceContainer que la de
-  navegación, con cuatro botones iguales de 64 dp de alto (icono de 24 dp y etiqueta de 11 sp,
-  onSurface); los imposibles al 38 % de opacidad. Las filas, sin botón de disponibilidad
-  durante el modo, conservando su hueco (2026-12-28). Sin colores nuevos. Detalle: screens/favoritos-orden.md.
+  navegación, con cuatro botones tonales de igual ancho: 52 dp de alto dentro de la barra
+  (6 dp arriba y abajo), esquina de 16 dp, 8 dp entre ellos y a los lados, secondaryContainer /
+  onSecondaryContainer, icono de 24 dp y etiqueta labelMedium (12 sp); los imposibles al 38 %
+  de opacidad. Con fuente grande la barra crece. (Descripción alineada el 2026-12-30 con lo
+  implementado, ADR-056.) Las filas, sin botón de disponibilidad durante el modo, conservando
+  su hueco (2026-12-28). Sin colores nuevos. Detalle: screens/favoritos-orden.md.
+
+- **Sección "Autores" de la ficha (Approved 2026-12-29):** título de sección y un grupo tonal
+  (`surfaceContainer`, esquina de 16 dp) con una fila por autor, separadas por divisor
+  `outlineVariant`. Fila de 56 dp como mínimo, toda ella pulsable: "Obras de {nombre}"
+  (bodyLarge, `onSurface`) y cheurón de 24 dp (`onSurfaceVariant`, decorativo).
+- **Lista de obras de un autor (Approved 2026-12-29);** la de una temática de Explorar usa la
+  misma (2026-12-30): barra superior pequeña con atrás y título (titleLarge, 1 línea con
+  elipsis); fila con "{N} obras" (bodyMedium, `onSurfaceVariant`) a un lado y el botón de texto
+  del orden, con icono `swap_vert` de 18 dp y 48 dp de alto como mínimo, al otro; menú de
+  selección única con marca de verificación y fondo `secondaryContainer` en la opción activa.
+  Debajo, las tarjetas de resultado de la búsqueda (portada de 64 × 96 dp): sin línea de autor
+  en la lista de un autor y con ella en la de una temática. Sin barra inferior y sin colores
+  nuevos. Detalle: screens/mas-de-este-autor.md.
 
 ### Barra inferior de cinco elementos (Approved 2026-12-30)
 
@@ -447,14 +463,17 @@ sobre #0061A4 daría 2,66). Pendiente para el developer en docs/open-questions.m
 - Portada ampliada de la ficha (2026-12-23): fundido de 200 ms de toda la capa al abrir y al
   cerrar (también con atrás, sin animación predictiva); sin fundido con "reducir animaciones".
   Sin movimiento ni escala.
+- Obras de un autor (2026-12-29): sin movimiento propio. Se abre con la transición por defecto
+  de la navegación y se vuelve con el mismo desvanecimiento que desde la ficha; esqueletos como
+  los de la búsqueda.
 - Modo "Mover" de Favoritos (2026-12-24, sustituye al movimiento del arrastre): la tarjeta
-  marcada cambia de sitio con un desplazamiento corto (unos 150 ms) y la lista se desplaza para
+  marcada cambia de sitio con un desplazamiento corto (unos 100 ms) y la lista se desplaza para
   mantenerla a la vista; mantener Subir o Bajar repite a unas 3 posiciones por segundo tras 0,4
   s y a unas 8 tras 1 s (cifras sin probar en el dispositivo; se ajustan al probar). Respuesta
   háptica breve al entrar y al llegar a un extremo. Con "reducir animaciones" la tarjeta salta
   a su sitio sin desplazamiento animado. La entrada y salida del modo, y el cambio de barras,
-  son un fundido breve de M3. El soporte de háptico y de "reducir animaciones" no está
-  verificado; lo comprobará el architect al implementar.
+  son instantáneos, sin fundido (ADR-056; alineado el 2026-12-30). No consta que el háptico ni
+  "reducir animaciones" se hayan comprobado en el dispositivo.
 
 ## 7. Accesibilidad
 
@@ -469,6 +488,11 @@ sobre #0061A4 daría 2,66). Pendiente para el developer en docs/open-questions.m
   al lector de pantalla; el foco no se pierde al cambiar el icono por el indicador
   (screens/favoritos-cuadricula.md, sección 9).
 - Mensajes de carga y error anunciados al lector de pantalla.
+- Obras de un autor (2026-12-29): en la ficha, "Autores" es encabezado y cada fila es un botón
+  que se lee "Obras de {nombre}" (el cheurón no se lee). En la lista, el título es encabezado,
+  "{N} obras" se anuncia al cambiar, el botón del orden se lee "Ordenar: {orden}" y la opción
+  activa del menú se anuncia como seleccionada. Con fuente grande las filas de autor crecen sin
+  elipsis y el botón del orden pasa a una segunda línea.
 - Portadas (2026-12-17): decorativas, sin foco ni texto hablado; no se anuncia su carga ni su
   fallo. Excepción (2026-12-23): en la ficha, con imagen pintada, la caja es un botón
   "Ampliar portada"; la capa ampliada es un panel "Portada de «{título}»" con foco inicial en

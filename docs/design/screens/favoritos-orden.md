@@ -40,8 +40,12 @@ corazón, a la altura de 176 dp y a "unas 2 o 3 tarjetas" quedan sin efecto.
 - **Barra inferior fija de 64 dp** con cuatro botones tonales: Al principio, Subir, Bajar, Al
   final (icono y etiqueta). Sustituye a la barra de navegación mientras dura el modo (que mide lo
   mismo); la barra de navegación se oculta.
+  Los botones miden 52 dp de alto dentro de la barra (esquina de 16 dp, 8 dp entre ellos),
+  `secondaryContainer` / `onSecondaryContainer`, etiqueta labelMedium (12 sp).
+- **Entrar y salir:** el cambio de barras es instantáneo, sin fundido (ADR-056).
 - **Lista:** se desplaza sola para que la tarjeta marcada no salga de la vista tras cada
-  movimiento. Cada movimiento es visual hasta que se sale (ver 1.3).
+  movimiento; las demás se recolocan en unos 100 ms. Cada movimiento es visual hasta que se sale
+  (ver 1.3).
 - **Durante el modo:** el corazón, el icono de actualizar y abrir la ficha no responden (los iconos
   se quitan de las tarjetas para que no se pulsen por error). No se pide nada a la red. Cambiar de
   pestaña no es posible (la barra de navegación no se ve). Los favoritos nuevos siguen entrando
@@ -95,8 +99,8 @@ no está verificado).
   mantener. Foco en la tarjeta marcada al entrar y al salir.
 - Anuncio cortés al mover, sin repetirse durante la repetición: solo al soltar o cada 1 s,
   "{título}, posición 6 de 12". La X se lee "Cancelar".
-- Botones de 64 dp de alto (mínimo 48). Con fuente al 200 % las etiquetas pueden pasar a dos
-  líneas y la barra crece; nada se corta.
+- Botones de 52 dp de alto dentro de la barra de 64 dp (mínimo 48). Con fuente al 200 % las
+  etiquetas pueden pasar a dos líneas y la barra crece; nada se corta.
 - Contraste (aproximación a mano, sin herramienta): los pares son los de visual-criteria.md; el
   contorno `primary` sobre `surface` ronda los 5,6:1 (aproximación). Sin colores nuevos.
 

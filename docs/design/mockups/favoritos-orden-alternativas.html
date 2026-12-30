@@ -107,6 +107,10 @@
   .mbar .mb { flex: 1; height: 64px; border-radius: 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 12px; font-weight: 500; color: var(--on-surface); }
   .mbar .mb.press { background: var(--sec-container); color: var(--on-sec-container); }
   .mbar .mb.off { opacity: .38; }
+  /* M1 as implemented (ADR-056): tonal buttons, 52px inside a 64px bar */
+  .mbar.m1 { height: 64px; padding: 6px 8px; gap: 8px; }
+  .mbar.m1 .mb { height: 52px; background: var(--sec-container); color: var(--on-sec-container); }
+  .mbar.m1 .mb.press { filter: brightness(.9); }
   .mbar.two { flex-wrap: wrap; }
   .mbar.two .mb { flex: 1 1 30%; height: 48px; flex-direction: row; gap: 6px; font-size: 13px; background: var(--card-hi); }
   .mbar.two .mb.press { background: var(--sec-container); }
@@ -160,14 +164,14 @@
         <article class="card mark"><div class="ctop"><div class="cover"></div><div class="cmain"><div class="chead"><h3>Los pazos de Ulloa</h3></div><div class="c2"><div class="r s">Signatura: <b>N&nbsp;PARD&nbsp;paz</b></div><div class="r">Sala: <span class="v">Sala préstamo</span></div></div></div></div></article>
         <article class="card"><div class="ctop"><div class="cover"></div><div class="cmain"><div class="chead"><h3>Quijote en Galicia</h3></div><div class="c2"><div class="r s">Signatura: <b>N&nbsp;CERV&nbsp;qui</b></div><div class="r">Sala: <span class="v">Sala préstamo</span></div></div></div></div></article>
       </div>
-      <div class="mbar">
+      <div class="mbar m1">
         <div class="mb"><svg class="icon"><use href="#i-top"/></svg>Al principio</div>
         <div class="mb"><svg class="icon"><use href="#i-up"/></svg>Subir</div>
         <div class="mb press"><svg class="icon"><use href="#i-down"/></svg>Bajar</div>
         <div class="mb"><svg class="icon"><use href="#i-bottom"/></svg>Al final</div>
       </div>
     </div>
-    <div class="annot">La pulsación larga entra en el modo. La barra inferior (que sustituye a la de navegación mientras dura) tiene cuatro botones de 64 dp. "Subir" y "Bajar" se repiten mientras se mantienen pulsados: una pulsación corta mueve 1; al mantener, tras 0,4 s empieza a moverse a unas 3 posiciones por segundo y acelera a unas 8 pasado 1 s (valores propuestos, sin probar en el dispositivo). La lista se desplaza para que la tarjeta marcada (secondaryContainer y contorno primary) no salga de la vista. El corazón, "actualizar" y abrir la ficha se desactivan durante el modo (las tarjetas pierden esos iconos).</div>
+    <div class="annot">La pulsación larga entra en el modo. La barra inferior (que sustituye a la de navegación mientras dura) mide 64 dp y tiene cuatro botones tonales. "Subir" y "Bajar" se repiten mientras se mantienen pulsados: una pulsación corta mueve 1; al mantener, tras 0,4 s empieza a moverse a unas 3 posiciones por segundo y acelera a unas 8 pasado 1 s (valores propuestos, sin probar en el dispositivo). La lista se desplaza para que la tarjeta marcada (secondaryContainer y contorno primary) no salga de la vista. El corazón, "actualizar" y abrir la ficha se desactivan durante el modo (las tarjetas pierden esos iconos).</div>
   </div>
 
   <div class="frame"><div class="label">M1b Tarjeta en el primer puesto</div>
@@ -179,7 +183,7 @@
         <article class="card"><div class="ctop"><div class="cover"></div><div class="cmain"><div class="chead"><h3>Quichotte</h3></div><div class="c2"><div class="r s">Signatura: <b>N&nbsp;RUSH&nbsp;qui</b></div><div class="r">Sala: <span class="v">Sala préstamo</span></div></div></div></div></article>
         <article class="card"><div class="ctop"><div class="cover"></div><div class="cmain"><div class="chead"><h3>Quijote en Galicia</h3></div><div class="c2"><div class="r s">Signatura: <b>N&nbsp;CERV&nbsp;qui</b></div></div></div></div></article>
       </div>
-      <div class="mbar">
+      <div class="mbar m1">
         <div class="mb off"><svg class="icon"><use href="#i-top"/></svg>Al principio</div>
         <div class="mb off"><svg class="icon"><use href="#i-up"/></svg>Subir</div>
         <div class="mb"><svg class="icon"><use href="#i-down"/></svg>Bajar</div>

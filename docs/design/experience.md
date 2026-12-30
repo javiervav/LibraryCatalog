@@ -21,6 +21,9 @@ directamente en main."
 Cambio del 2026-12-17 (portadas en la lista y en la ficha; principios 2, 4 y 7 y "Sensación
 de uso"); palabras del usuario: "Recomendadas las tres, apruebo el diseño".
 
+Obras de un autor (diseño Approved el 2026-12-29), integrado el 2026-12-30 en el principio 4,
+"Tono", "Navegación" y su propia sección.
+
 ## Principios
 
 1. **Llegar rápido al libro.** El campo de búsqueda es lo primero y lo más visible. Buscar
@@ -33,8 +36,8 @@ de uso"); palabras del usuario: "Recomendadas las tres, apruebo el diseño".
    círculo ni contorno, y una línea bajo la barra explica cómo comprobar.
 4. **Honestidad con la espera.** El catálogo puede tardar. La app siempre muestra que
    trabaja y permite salir (lanzar otra búsqueda o volver atrás cancela la petición). No se
-   queda en blanco ni bloquea. Las cargas iniciales (primera búsqueda y ficha) usan
-   esqueletos que anticipan la forma del contenido, con brillo suave hasta que llega la
+   queda en blanco ni bloquea. Las cargas iniciales (primera búsqueda, ficha y listas de
+   obras) usan esqueletos que anticipan la forma del contenido, con brillo suave hasta que llega la
    respuesta o el error; al cargar más resultados se usa un indicador circular pequeño. No
    hay aviso de espera larga ni botón "Cancelar" en la v1; se puede reintroducir si en uso
    real hay esperas largas frecuentes.
@@ -57,14 +60,17 @@ de uso"); palabras del usuario: "Recomendadas las tres, apruebo el diseño".
   cabecera y barra superior, desde el 2026-12-30):** el título se muestra sin la mención de
   responsabilidad (solo lo anterior a la primera " / "). En la Ficha, esa mención se muestra en
   "Datos" como "Autoría", reformateada a "Función: nombre" (2026-12-30; reglas en
-  [screens/ficha.md](screens/ficha.md)).
+  [screens/ficha.md](screens/ficha.md)). **Excepción (nombre del autor, 2026-12-29):** en las
+  filas "Obras de {nombre}" y en el título de su lista se muestra "Nombre Apellido", sin fechas.
 
 ## Navegación
 
 - Dos niveles. Primer nivel: **Búsqueda** y **Favoritos** (pestañas) y, desde el 2026-12-11,
   el botón central **Tarjeta de socio** (ver la sección "Tarjeta de socio y barra más baja"),
   con una barra de navegación inferior (se abre en Búsqueda). Segundo nivel: la **Ficha**, que se abre desde
-  cualquiera de las dos y **no muestra la barra**.
+  cualquiera de las dos y **no muestra la barra**. Las listas de obras (de un autor o de una
+  temática) son también de segundo nivel, sin barra. (Los destinos vigentes de la barra están
+  en "Explorar".)
 - Cambiar de pestaña conserva el estado de cada una (la búsqueda con su lista y posición;
   Favoritos con los resultados de comprobación). Volver a tocar la pestaña activa lleva la
   lista al principio. Atrás en Favoritos vuelve a Búsqueda; atrás en Búsqueda sale de la
@@ -77,7 +83,8 @@ de uso"); palabras del usuario: "Recomendadas las tres, apruebo el diseño".
   la pantalla. Volver cancela cualquier petición en curso.
 - Una nueva búsqueda sustituye a la anterior y cancela la que estuviera en curso.
 - Las peticiones solo se lanzan por una acción de la persona usuaria (buscar, abrir una
-  ficha, cargar más, reintentar). **Única excepción (Approved 2026-12-29):** al abrir la app,
+  ficha o una lista de obras, cambiar su orden, cargar más, reintentar, comprobar
+  disponibilidad). **Única excepción (Approved 2026-12-29):** al abrir la app,
   como mucho una vez al día, se consulta si hay novedades de cómic (sección siguiente).
 
 ## Explorar (Approved 2026-12-30)
@@ -93,6 +100,23 @@ navegación:
   segundo nivel, sin barra inferior, y solo se pide al tocar la casilla.
 - El color de los iconos es decorativo y exclusivo de esta pantalla. La variante B de color se
   probó en el móvil y se descartó (2026-12-30): "Me gusta la opción de antes, la A".
+
+## Obras de un autor (Approved 2026-12-29)
+
+Palabras del usuario, transmitidas por la sesión principal: "sí, \"Autores\" y \"Obras de Jeph
+Loeb\"" y "que aparezcan todas, incluída la actual." Pantalla en
+[screens/mas-de-este-autor.md](screens/mas-de-este-autor.md).
+
+- Para seguir leyendo a un autor sin escribir nada: al final de la ficha, la sección "Autores"
+  tiene una fila "Obras de {nombre}" por autor. No se comprueba antes si tiene más obras; el
+  catálogo se consulta solo al tocar.
+- La lista reúne sus obras en la Biblioteca González Garcés, también la de origen, con el número
+  de obras. Se ordena por año ("Más recientes" por defecto o "Más antiguas", "Acepto la A"); la
+  elección no se recuerda. Las tarjetas son las de la búsqueda, sin línea de autor.
+- Se puede encadenar ficha, lista y ficha. Atrás deshace el camino paso a paso y vuelve a lo ya
+  cargado; lo que se abre de nuevo se carga de cero. Funciona igual desde una ficha abierta en
+  cualquier parte de la app.
+- Las listas de temática de Explorar siguen el mismo patrón.
 
 ## Novedades de cómic (Approved 2026-12-29)
 
