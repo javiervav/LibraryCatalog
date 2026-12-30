@@ -382,7 +382,7 @@ y `.md` hace que GitHub lo muestre con formato.
 | El final de la lista lo marca la paginación, nunca el total. Al añadir una página se descartan los `id` ya presentes | El total anunciado puede ser mayor que las filas | [ADR-066](adr/ADR-066-obras-de-un-autor.md) |
 | Las claves `Detail` y `AuthorBooks` llevan un `visitId` (UUID) creado solo en `openDetail` y `openAuthorBooks`: abrir es siempre una entrada nueva, cargada de cero. Las pantallas y los ViewModels no lo reciben. Sin `contentKey` propio | Decisión del usuario: "Quiero que se cargue de cero" | [ADR-067](adr/ADR-067-navegacion-a-las-obras-de-un-autor.md) |
 | Atrás solo quita la entrada de arriba; las anteriores conservan su estado y no se vuelven a pedir | Cada visita es independiente | [ADR-067](adr/ADR-067-navegacion-a-las-obras-de-un-autor.md) |
-| No se apila una ficha sobre otra ficha ni una lista sobre otra lista (`canOpenDetail`, `canOpenAuthorBooks`, con test) | Un doble toque no repite la petición | [ADR-067](adr/ADR-067-navegacion-a-las-obras-de-un-autor.md) |
+| No se apila una ficha sobre otra ficha ni una lista sobre otra lista (`canOpenDetail`, `canOpenBookList`, con test) | Un doble toque no repite la petición | [ADR-067](adr/ADR-067-navegacion-a-las-obras-de-un-autor.md) |
 
 **Desde W8**
 ([ADR-069](adr/ADR-069-orden-por-ano-de-las-obras-de-un-autor.md), Accepted):
@@ -403,7 +403,7 @@ y `.md` hace que GitHub lo muestre con formato.
 | **Desde E2.** Una temática se pide por un solo nombre de género, en castellano, en un único `limit=index-term-genre.raw:` y codificado dos veces (Latin-1 primero), con test de la URL en crudo. Nombres, sintaxis y codificación no salen de `:data`. Todo nombre empieza por "Cómic" y existe en la muestra guardada (con test) | Solo cómics; es la única forma que funciona, y varios filtros se combinan con "y" | [ADR-071](adr/ADR-071-comics-por-tematica.md) |
 | **Desde E2.** El orden por popularidad solo se ofrece en las temáticas | Las obras de un autor no cambian | [ADR-071](adr/ADR-071-comics-por-tematica.md) |
 | **Desde E4.** Explorar no hace peticiones, ni muestra contadores: se pide al tocar una casilla | Pocas peticiones | [ADR-071](adr/ADR-071-comics-por-tematica.md), [ADR-001](adr/ADR-001-fuente-de-datos-catalogo.md) |
-| **Desde E4.** Los colores de las temáticas solo están en `ComicThemeColors.kt` y solo se usan en Explorar | Excepción acotada del diseño; facilita probar la variante B | Diseño Approved, sin ADR |
+| **Desde E4.** Los colores de las temáticas solo están en `common/ComicThemeColors.kt`. Dónde se usan lo fija la fila "Desde G2", que sustituye a esta en ese punto | Excepción acotada del diseño; facilita probar la variante B | Diseño Approved, sin ADR |
 | **Desde E5.** Cinco destinos con una pila cada uno, y no más. Las constantes de `ComicThemeUIModel` no se renombran: su nombre va en la clave de navegación | La barra está llena; no romper una pila guardada | [ADR-073](adr/ADR-073-explorar-quinto-destino.md) |
 | **Desde E5.** El tope de letra del 120 % se aplica solo dentro de `AppBottomBar`. El resto de la app sigue la letra del sistema | Es la única excepción aprobada | [ADR-073](adr/ADR-073-explorar-quinto-destino.md) |
 

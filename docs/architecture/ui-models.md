@@ -2745,7 +2745,7 @@ enum class ComicThemeUIModel(@StringRes val labelRes: Int, @DrawableRes val icon
 
 internal fun ComicThemeUIModel.toModel(): ComicThemeModel
 
-// explore/ComicThemeColors.kt: the only place with these colours
+// common/ComicThemeColors.kt: the only place with these colours
 @Composable @ReadOnlyComposable
 internal fun ComicThemeUIModel.iconColor(): Color
 

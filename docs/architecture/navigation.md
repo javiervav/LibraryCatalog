@@ -708,7 +708,7 @@ data class AuthorBooks(val authorId: String, val authorName: String, val visitId
 
 // TabNavigation.kt, pure. False when the top entry is already of the same kind (double tap).
 internal fun canOpenDetail(top: NavKey?): Boolean = top !is Detail
-internal fun canOpenAuthorBooks(top: NavKey?): Boolean = top !is AuthorBooks
+// Book lists use canOpenBookList (6f).
 ```
 
 - **`visitId`:** `UUID.randomUUID().toString()`, creado en `openDetail` y `openAuthorBooks`, los únicos sitios
@@ -767,8 +767,7 @@ enum class TopLevelTab(val root: AppNavKey) {
     FAVORITES(Favorites),
 }
 
-// TabNavigation.kt, pure
-internal fun canOpenThemeBooks(top: NavKey?): Boolean = top !is ThemeBooks
+// TabNavigation.kt, pure: opening a theme uses canOpenBookList (6f).
 
 // BottomBarDefaults.kt
 internal const val BottomBarMaxFontScale: Float = 1.2f
