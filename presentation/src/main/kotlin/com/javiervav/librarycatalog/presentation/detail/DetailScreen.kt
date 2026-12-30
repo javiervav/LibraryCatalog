@@ -142,7 +142,7 @@ internal fun DetailScreen(
                 Column(modifier = Modifier.widthIn(max = MaxContentWidth).fillMaxSize()) {
                     DetailTopBar(
                         title = barTitle,
-                    titleShown = titleVisibleInBar,
+                        titleShown = titleVisibleInBar,
                         onBack = onBack,
                         favorite = state.isFavorite.takeIf { state.showHeart() },
                         onHeartClick = { isFavorite -> onEvent(heartEvent(isFavorite)) },

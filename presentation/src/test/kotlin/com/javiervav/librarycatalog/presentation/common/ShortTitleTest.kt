@@ -26,6 +26,11 @@ class ShortTitleTest {
     }
 
     @Test
+    fun `is null when nothing precedes a spaced slash`() {
+        assertNull(responsibilityOf(" / Autor"))
+    }
+
+    @Test
     fun `keeps everything after the first of two slashes`() {
         assertEquals("Autor A. Dos / Autor B", responsibilityOf("Uno / Autor A. Dos / Autor B"))
     }

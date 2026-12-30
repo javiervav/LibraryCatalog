@@ -85,6 +85,14 @@ class CreditLinesTest {
     }
 
     @Test
+    fun `initials keep their period`() {
+        assertEquals(
+            listOf("Guion: J.M."),
+            creditLinesOf("T / guion, J.M."),
+        )
+    }
+
+    @Test
     fun `no slash gives no lines`() {
         assertEquals(
             emptyList<String>(),
