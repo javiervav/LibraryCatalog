@@ -237,7 +237,7 @@ private fun MoveBarButton(
 }
 
 /** Per-button flag of the hold-to-repeat: the click that ends a press that repeated is ignored. */
-private class HoldState {
+internal class HoldState {
     var ignoreNextClick = false
 }
 
@@ -245,9 +245,15 @@ private class HoldState {
  * M5: waits [nextRepeatDelayMillis] for the time held and applies one step, until [onRepeat]
  * returns false (the end of the list) or the press ends (cancellation). [onEnd] runs once if at
  * least one step was repeated. The only wait loop allowed in the UI (ADR-056, 3(b)).
+ * [timeSource] is a parameter only so that tests can run it in virtual time.
  */
-private suspend fun repeatWhileHeld(hold: HoldState, onRepeat: () -> Boolean, onEnd: () -> Unit) {
-    val start = TimeSource.Monotonic.markNow()
+internal suspend fun repeatWhileHeld(
+    hold: HoldState,
+    onRepeat: () -> Boolean,
+    onEnd: () -> Unit,
+    timeSource: TimeSource = TimeSource.Monotonic,
+) {
+    val start = timeSource.markNow()
     var repeated = false
     try {
         while (true) {
