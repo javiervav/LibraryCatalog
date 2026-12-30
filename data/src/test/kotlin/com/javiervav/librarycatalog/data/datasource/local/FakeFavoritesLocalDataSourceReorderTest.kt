@@ -2,9 +2,13 @@ package com.javiervav.librarycatalog.data.datasource.local
 
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.runTest
 
+@OptIn(ExperimentalCoroutinesApi::class)
 class FakeFavoritesLocalDataSourceReorderTest {
 
     private fun stored(id: String) = FavoriteWithShelfMarks(
@@ -46,12 +50,19 @@ class FakeFavoritesLocalDataSourceReorderTest {
 
     @Test
     fun `reorder with the same order does not write`() = runTest {
-        val fake = fakeWith("a", "b")
-        val before = fake.stored
+        val fake = fakeWith("a", "b") // top first: b, a
+        val emissions = mutableListOf<List<String>>()
+        val job = launch(UnconfinedTestDispatcher(testScheduler)) {
+            fake.observeAll().collect { list ->
+                emissions += list.map { it.favorite.biblionumber }
+            }
+        }
 
         fake.reorder(listOf("b", "a"))
+        fake.reorder(listOf("a", "b"))
+        job.cancel()
 
-        assertEquals(before, fake.stored)
-        assertEquals(listOf("b", "a"), fake.ids())
+        // The first value and the real change: nothing for the same order.
+        assertEquals(listOf(listOf("b", "a"), listOf("a", "b")), emissions)
     }
 }

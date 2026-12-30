@@ -367,29 +367,28 @@ class DefaultCatalogRepositoryTest {
 
     @Test
     fun `detail failure leaves the stored favorite untouched`() = runTest {
-        val local = FakeFavoritesLocalDataSource()
-        local.insert(storedFavorite("9", coverIsbn = "9788484311515"))
-        val repository = DefaultCatalogRepository(
-            FakeRemote(detailBehavior = { throw SourceException("bad") }),
-            local,
+        val failures = listOf(
+            IOException("down"),
+            SourceException("bad"),
+            NotFoundException("gone"),
         )
+        for (failure in failures) {
+            val local = FakeFavoritesLocalDataSource()
+            local.insert(storedFavorite("9", coverIsbn = "9788484311515"))
+            val repository = DefaultCatalogRepository(
+                FakeRemote(detailBehavior = { throw failure }),
+                local,
+            )
 
-        repository.getBookDetail(BookId("9"))
+            repository.getBookDetail(BookId("9"))
 
-        assertEquals(listOf(storedFavorite("9", coverIsbn = "9788484311515")), local.stored)
-    }
-
-    @Test
-    fun `detail failure does not touch the local source`() = runTest {
-        val local = FakeFavoritesLocalDataSource()
-        val repository = DefaultCatalogRepository(
-            FakeRemote(detailBehavior = { throw IOException("down") }),
-            local,
-        )
-
-        repository.getBookDetail(BookId("9"))
-
-        assertEquals(emptyList(), local.refreshCalls)
+            assertEquals(emptyList(), local.refreshCalls, "$failure")
+            assertEquals(
+                listOf(storedFavorite("9", coverIsbn = "9788484311515")),
+                local.stored,
+                "$failure",
+            )
+        }
     }
 
     @Test

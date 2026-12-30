@@ -52,6 +52,11 @@ class MergeOrderTest {
     }
 
     @Test
+    fun `unknown, repeated and missing ids in the same request`() {
+        assertEquals(listOf("a", "c", "d", "b"), mergeOrder(current, listOf("d", "x", "b", "d")))
+    }
+
+    @Test
     fun `empty current returns empty`() {
         assertEquals(emptyList(), mergeOrder(emptyList(), listOf("a", "b")))
     }
