@@ -187,6 +187,11 @@ class TabNavigationTest {
             "com.javiervav.librarycatalog.presentation.navigation.ThemeBooks",
             descriptor.serialName,
         )
+        // The saved stack names the class itself, which a rename or a move would change.
+        assertEquals(
+            "com.javiervav.librarycatalog.presentation.navigation.ThemeBooks",
+            ThemeBooks::class.java.name,
+        )
         assertEquals(listOf("themeId", "visitId"), descriptor.elementNames.toList())
     }
 

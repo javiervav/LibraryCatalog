@@ -73,8 +73,9 @@ fun ExploreScreen(
     scrollToTopRequest: Int,
     modifier: Modifier = Modifier,
 ) {
-    // UI element state (ui-models.md, 5n): kept across navigation and rotation by the entry's
-    // saveable state, and never stored, so the app always opens on "Cómics".
+    // UI element state (ui-models.md, 5n): the entry's saveable state keeps it across navigation
+    // and rotation and, in the saved instance state, across a process death in the background
+    // (ADR-025). Nothing else keeps it, so opening the app anew shows "Cómics".
     var side by rememberSaveable { mutableStateOf(ExploreSide.COMICS) }
     // One position per side.
     val comicsScroll = rememberScrollState()
