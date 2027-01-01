@@ -49,6 +49,10 @@ data class FilterOptionsUIModel(
 internal val BookListFilterUIModel.isActive: Boolean
     get() = this != BookListFilterUIModel()
 
+/** Whether a criterion applied by the catalog is on: any but "only available". */
+internal val BookListFilterUIModel.hasCatalogFilter: Boolean
+    get() = copy(onlyAvailable = false).isActive
+
 /** Two empty year fields are the same as any year: no limit and no chip. */
 internal fun BookListFilterUIModel.normalized(): BookListFilterUIModel =
     if (years == YearFilterUIModel.Custom(from = null, to = null)) {

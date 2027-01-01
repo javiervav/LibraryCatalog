@@ -33,6 +33,7 @@ resource, its origin, its licence, links and whether it was modified.
 | `presentation/src/main/res/drawable/ic_chevron_right.xml` | icon `chevron_right`: https://github.com/google/material-design-icons/blob/master/src/navigation/chevron_right/materialicons/24px.svg | Apache 2.0 | Yes: converted from SVG to Android Vector Drawable; geometry unchanged |
 | `presentation/src/main/res/drawable/ic_swap_vert.xml` | icon `swap_vert`: https://github.com/google/material-design-icons/blob/master/src/action/swap_vert/materialicons/24px.svg | Apache 2.0 | Yes: converted from SVG to Android Vector Drawable; geometry unchanged |
 | `presentation/src/main/res/drawable/ic_check.xml` | icon `check`: https://github.com/google/material-design-icons/blob/master/src/navigation/check/materialicons/24px.svg | Apache 2.0 | Yes: converted from SVG to Android Vector Drawable; geometry unchanged |
+| `presentation/src/main/res/drawable/ic_tune.xml` | icon `tune`: https://github.com/google/material-design-icons/blob/master/src/image/tune/materialicons/24px.svg | Apache 2.0 | Yes: converted from SVG to Android Vector Drawable; geometry unchanged |
 
 ## Material Symbols (Google)
 

@@ -153,6 +153,36 @@
     <string name="filter_only_available">Solo disponibles</string>
     <string name="filter_only_available_hint">Oculta las no disponibles en la González Garcés</string>
 
+    <!-- Applied filters, numbers and messages of a filtered list (filtro-tematicas.md, sections 7 to
+         9). The chips of origin, audience and "only available" use the texts of the panel. -->
+    <string name="filter_chip_last_two">Últimos 2 años</string>
+    <string name="filter_chip_last_five">Últimos 5 años</string>
+    <string name="filter_chip_from">Desde %1$d</string>
+    <string name="filter_chip_until">Hasta %1$d</string>
+    <string name="filter_chip_range">%1$d–%2$d</string>
+    <string name="filter_chip_year">Año %1$d</string>
+    <plurals name="filter_available_count">
+        <item quantity="one">%1$d disponible de %2$d obras</item>
+        <item quantity="other">%1$d disponibles de %2$d obras</item>
+    </plurals>
+    <string name="filter_reviewed_count">Revisadas %1$d de %2$d</string>
+    <string name="filter_searching_available">Buscando disponibles…</string>
+    <string name="filter_empty_comics">Ningún cómic con estos filtros</string>
+    <plurals name="filter_none_available">
+        <item quantity="one">La única obra no está disponible</item>
+        <item quantity="other">Ninguna de las %1$d obras está disponible</item>
+    </plurals>
+    <string name="filter_show_all">Ver todas</string>
+
+    <!-- Spoken forms (filtro-tematicas.md, section 10): not visible texts. -->
+    <plurals name="filter_button_active_description">
+        <item quantity="one">Filtrar, %1$d filtro activo</item>
+        <item quantity="other">Filtrar, %1$d filtros activos</item>
+    </plurals>
+    <string name="filter_chip_remove_description">Quitar filtro: %1$s</string>
+    <string name="filter_chip_range_spoken">de %1$d a %2$d</string>
+    <string name="filter_searching_announcement">Buscando disponibles</string>
+
     <!-- Favorites screen. Texts fixed by docs/design/screens/favoritos.md, section 5 (Spanish). -->
     <string name="favorites_title">Favoritos</string>
     <plurals name="favorites_count">

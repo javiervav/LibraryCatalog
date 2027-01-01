@@ -114,7 +114,10 @@ internal fun FilterPanel(
         val wrong = firstWrongField(draft.years, found)
         if (wrong == null) {
             onApply(draft.toFilter(fromState.text.toString(), toState.text.toString()))
-            scope.launch { sheetState.hide() }.invokeOnCompletion { onDismiss() }
+            // A gesture can cut the animation short and leave the panel in sight: it stays then.
+            scope.launch { sheetState.hide() }.invokeOnCompletion {
+                if (!sheetState.isVisible) onDismiss()
+            }
         } else {
             reported = found.allReported()
             when (wrong) {
@@ -418,7 +421,8 @@ private fun PanelButtons(
     }
 }
 
-private val ComicOriginUIModel.labelRes: Int
+/** Also the text of the chip of the applied filter. */
+internal val ComicOriginUIModel.labelRes: Int
     get() = when (this) {
         ComicOriginUIModel.EUROPEAN -> R.string.filter_origin_european
         ComicOriginUIModel.AMERICAN -> R.string.filter_origin_american
@@ -433,7 +437,8 @@ private val YearChoice.labelRes: Int
         YearChoice.CUSTOM -> R.string.filter_year_custom
     }
 
-private val ComicAudienceUIModel.labelRes: Int
+/** Also the text of the chip of the applied filter. */
+internal val ComicAudienceUIModel.labelRes: Int
     get() = when (this) {
         ComicAudienceUIModel.ADULT -> R.string.filter_audience_adult
         ComicAudienceUIModel.TEEN -> R.string.filter_audience_teen
