@@ -7,6 +7,8 @@ import com.javiervav.librarycatalog.data.datasource.local.ShelfMarkEntity
 import com.javiervav.librarycatalog.data.datasource.remote.CatalogRemoteDataSource
 import com.javiervav.librarycatalog.data.datasource.remote.NotFoundException
 import com.javiervav.librarycatalog.data.datasource.remote.SourceException
+import com.javiervav.librarycatalog.data.datasource.remote.ThemeSearchRequest
+import com.javiervav.librarycatalog.data.datasource.remote.themeSearchUrl
 import com.javiervav.librarycatalog.data.model.BookDetailDto
 import com.javiervav.librarycatalog.data.model.ItemDto
 import com.javiervav.librarycatalog.data.model.SearchPageDto
@@ -16,13 +18,21 @@ import com.javiervav.librarycatalog.domain.error.CatalogError
 import com.javiervav.librarycatalog.domain.model.AuthorId
 import com.javiervav.librarycatalog.domain.model.BookId
 import com.javiervav.librarycatalog.domain.model.BookOrderModel
+import com.javiervav.librarycatalog.domain.model.ComicAudienceModel
+import com.javiervav.librarycatalog.domain.model.ComicFilterModel
+import com.javiervav.librarycatalog.domain.model.ComicOriginModel
 import com.javiervav.librarycatalog.domain.model.ComicThemeModel
 import com.javiervav.librarycatalog.domain.model.CopyStatusModel
+import com.javiervav.librarycatalog.domain.model.YearRangeModel
 import java.io.IOException
+import java.time.Clock
+import java.time.Instant
+import java.time.ZoneOffset
 import kotlin.coroutines.cancellation.CancellationException
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
+import kotlin.test.assertFalse
 import kotlinx.coroutines.test.runTest
 
 class DefaultCatalogRepositoryTest {
@@ -51,14 +61,10 @@ class DefaultCatalogRepositoryTest {
             return searchBehavior()
         }
 
-        val genreCalls = mutableListOf<Triple<String, String, Int>>()
+        val themeRequests = mutableListOf<ThemeSearchRequest>()
 
-        override suspend fun searchByGenre(
-            genre: String,
-            sortBy: String,
-            offset: Int,
-        ): SearchPageDto {
-            genreCalls += Triple(genre, sortBy, offset)
+        override suspend fun searchByTheme(request: ThemeSearchRequest): SearchPageDto {
+            themeRequests += request
             return searchBehavior()
         }
 
@@ -76,10 +82,29 @@ class DefaultCatalogRepositoryTest {
         totalCount = 1,
     )
 
+    private val clock = Clock.fixed(Instant.parse("2027-01-01T12:00:00Z"), ZoneOffset.UTC)
+
+    private fun themeRequest(genre: String, sortBy: String, offset: Int) = ThemeSearchRequest(
+        genres = listOf(genre),
+        audiences = emptyList(),
+        years = null,
+        sortBy = sortBy,
+        offset = offset,
+        excludesComicRoom = false,
+    )
+
+    /** What the "Cómic histórico" list filtered by [filter] asks the remote source for. */
+    private suspend fun requestFor(filter: ComicFilterModel): ThemeSearchRequest {
+        val remote = FakeRemote { page }
+        DefaultCatalogRepository(remote, FakeFavoritesLocalDataSource(), clock)
+            .getComicsByTheme(ComicThemeModel.HISTORICAL, filter, BookOrderModel.MOST_POPULAR, 0)
+        return remote.themeRequests.single()
+    }
+
     private fun repository(
         remote: FakeRemote,
         local: FakeFavoritesLocalDataSource = FakeFavoritesLocalDataSource(),
-    ) = DefaultCatalogRepository(remote, local)
+    ) = DefaultCatalogRepository(remote, local, clock)
 
     @Test
     fun `success converts the page to the domain model`() = runTest {
@@ -97,7 +122,7 @@ class DefaultCatalogRepositoryTest {
     @Test
     fun `offset is page times 20`() = runTest {
         val remote = FakeRemote { page }
-        val repository = DefaultCatalogRepository(remote, FakeFavoritesLocalDataSource())
+        val repository = DefaultCatalogRepository(remote, FakeFavoritesLocalDataSource(), clock)
 
         repository.searchBooks("a", 0)
         repository.searchBooks("a", 3)
@@ -152,7 +177,7 @@ class DefaultCatalogRepositoryTest {
     @Test
     fun `books by author forwards the author and offset`() = runTest {
         val remote = FakeRemote { authorPage(totalCount = 1) }
-        val repository = DefaultCatalogRepository(remote, FakeFavoritesLocalDataSource())
+        val repository = DefaultCatalogRepository(remote, FakeFavoritesLocalDataSource(), clock)
 
         repository.getBooksByAuthor(AuthorId("109788"), BookOrderModel.NEWEST_FIRST, 1)
         repository.getBooksByAuthor(AuthorId("109788"), BookOrderModel.OLDEST_FIRST, 1)
@@ -181,19 +206,117 @@ class DefaultCatalogRepositoryTest {
     @Test
     fun `comics by theme forwards the genre name, the order and the offset`() = runTest {
         val remote = FakeRemote { authorPage(totalCount = 1) }
-        val repository = DefaultCatalogRepository(remote, FakeFavoritesLocalDataSource())
+        val repository = DefaultCatalogRepository(remote, FakeFavoritesLocalDataSource(), clock)
+        val none = ComicFilterModel()
 
-        repository.getComicsByTheme(ComicThemeModel.HORROR, BookOrderModel.MOST_POPULAR, 0)
-        repository.getComicsByTheme(ComicThemeModel.SUPERHERO, BookOrderModel.NEWEST_FIRST, 1)
-        repository.getComicsByTheme(ComicThemeModel.SUPERHERO, BookOrderModel.OLDEST_FIRST, 2)
+        repository.getComicsByTheme(ComicThemeModel.HORROR, none, BookOrderModel.MOST_POPULAR, 0)
+        repository.getComicsByTheme(ComicThemeModel.SUPERHERO, none, BookOrderModel.NEWEST_FIRST, 1)
+        repository.getComicsByTheme(ComicThemeModel.SUPERHERO, none, BookOrderModel.OLDEST_FIRST, 2)
 
         assertEquals(
             listOf(
-                Triple("Cómic de terror", "popularity_dsc", 0),
-                Triple("Cómic de superhéroes", "pubdate_dsc", 20),
-                Triple("Cómic de superhéroes", "pubdate_asc", 40),
+                themeRequest("Cómic de terror", "popularity_dsc", 0),
+                themeRequest("Cómic de superhéroes", "pubdate_dsc", 20),
+                themeRequest("Cómic de superhéroes", "pubdate_asc", 40),
             ),
-            remote.genreCalls,
+            remote.themeRequests,
+        )
+    }
+
+    @Test
+    fun `an origin adds its genre after the one of the theme`() = runTest {
+        val genres = mapOf(
+            ComicOriginModel.EUROPEAN to "Cómic europeo",
+            ComicOriginModel.AMERICAN to "Cómic americano",
+            ComicOriginModel.MANGA to "Cómic manga",
+        )
+        assertEquals(ComicOriginModel.entries.toSet(), genres.keys)
+
+        for ((origin, genre) in genres) {
+            val request = requestFor(ComicFilterModel(origin = origin))
+
+            assertEquals(listOf("Cómic histórico", genre), request.genres)
+            assertEquals(emptyList(), request.audiences)
+            assertEquals(null, request.years)
+        }
+    }
+
+    @Test
+    fun `each audience asks for its catalog values`() = runTest {
+        val values = mapOf(
+            ComicAudienceModel.ADULT to listOf('e', 'a'),
+            ComicAudienceModel.TEEN to listOf('d'),
+            ComicAudienceModel.CHILDREN to listOf('b', 'c'),
+        )
+        assertEquals(ComicAudienceModel.entries.toSet(), values.keys)
+
+        for ((audience, expected) in values) {
+            val request = requestFor(ComicFilterModel(audience = audience))
+
+            assertEquals(expected, request.audiences, "$audience")
+            assertEquals(listOf("Cómic histórico"), request.genres)
+        }
+    }
+
+    @Test
+    fun `only the children audience leaves out the comics room`() = runTest {
+        for (audience in listOf(null) + ComicAudienceModel.entries) {
+            val request = requestFor(ComicFilterModel(audience = audience))
+
+            assertEquals(
+                audience == ComicAudienceModel.CHILDREN,
+                request.excludesComicRoom,
+                "$audience",
+            )
+        }
+    }
+
+    @Test
+    fun `comics for children are not limited by item type or record type`() = runTest {
+        val request = requestFor(ComicFilterModel(audience = ComicAudienceModel.CHILDREN))
+
+        val query = themeSearchUrl(request).query.orEmpty()
+
+        assertFalse("itype.raw" in query)
+        assertFalse("rtype" in query)
+    }
+
+    @Test
+    fun `an open end of the years is closed with the year of the clock`() = runTest {
+        val filter = ComicFilterModel(years = YearRangeModel(from = 2022, to = null))
+
+        assertEquals(2022..2027, requestFor(filter).years)
+    }
+
+    @Test
+    fun `comics by theme pass the theme, the filter, the order and the page`() = runTest {
+        val remote = FakeRemote { authorPage(totalCount = 1) }
+        val repository = DefaultCatalogRepository(remote, FakeFavoritesLocalDataSource(), clock)
+        val filter = ComicFilterModel(
+            origin = ComicOriginModel.EUROPEAN,
+            years = YearRangeModel(from = 2015, to = 2020),
+            audience = ComicAudienceModel.CHILDREN,
+        )
+
+        repository.getComicsByTheme(
+            ComicThemeModel.HISTORICAL,
+            filter,
+            BookOrderModel.OLDEST_FIRST,
+            3,
+        )
+
+        assertEquals(
+            listOf(
+                ThemeSearchRequest(
+                    genres = listOf("Cómic histórico", "Cómic europeo"),
+                    audiences = listOf('b', 'c'),
+                    years = 2015..2020,
+                    sortBy = "pubdate_asc",
+                    offset = 60,
+                    excludesComicRoom = true,
+                ),
+            ),
+            remote.themeRequests,
         )
     }
 
@@ -203,10 +326,15 @@ class DefaultCatalogRepositoryTest {
             val repository = DefaultCatalogRepository(
                 FakeRemote { authorPage("8", "6", "7", totalCount = announced) },
                 FakeFavoritesLocalDataSource(),
+                clock,
             )
 
-            val outcome =
-                repository.getComicsByTheme(ComicThemeModel.MANGA, BookOrderModel.MOST_POPULAR, 0)
+            val outcome = repository.getComicsByTheme(
+                ComicThemeModel.MANGA,
+                ComicFilterModel(),
+                BookOrderModel.MOST_POPULAR,
+                0,
+            )
 
             val value = (outcome as Outcome.Success).value
             assertEquals(listOf("8", "6", "7"), value.books.map { it.id.value })
@@ -221,12 +349,16 @@ class DefaultCatalogRepositoryTest {
             SourceException("bad") to CatalogError.Source,
         )) {
             val remote = FakeRemote { throw failure }
-            val repository = DefaultCatalogRepository(remote, FakeFavoritesLocalDataSource())
+            val repository = DefaultCatalogRepository(remote, FakeFavoritesLocalDataSource(), clock)
 
-            assertEquals(
-                Outcome.Failure(expected),
-                repository.getComicsByTheme(ComicThemeModel.EROTIC, BookOrderModel.MOST_POPULAR, 0),
+            val outcome = repository.getComicsByTheme(
+                ComicThemeModel.EROTIC,
+                ComicFilterModel(),
+                BookOrderModel.MOST_POPULAR,
+                0,
             )
+
+            assertEquals(Outcome.Failure(expected), outcome)
         }
     }
 
@@ -293,7 +425,7 @@ class DefaultCatalogRepositoryTest {
 
         assertEquals(setOf(ComicThemeModel.HORROR), (outcome as Outcome.Success).value.themes)
         assertEquals(listOf("9"), remote.detailCalls)
-        assertEquals(emptyList(), remote.genreCalls)
+        assertEquals(emptyList(), remote.themeRequests)
     }
 
     @Test
@@ -301,6 +433,7 @@ class DefaultCatalogRepositoryTest {
         val repository = DefaultCatalogRepository(
             FakeRemote(detailBehavior = { throw IOException("down") }),
             FakeFavoritesLocalDataSource(),
+            clock,
         )
 
         assertEquals(Outcome.Failure(CatalogError.Network), repository.getBookDetail(BookId("9")))
@@ -311,6 +444,7 @@ class DefaultCatalogRepositoryTest {
         val repository = DefaultCatalogRepository(
             FakeRemote(detailBehavior = { throw SourceException("bad") }),
             FakeFavoritesLocalDataSource(),
+            clock,
         )
 
         assertEquals(Outcome.Failure(CatalogError.Source), repository.getBookDetail(BookId("9")))
@@ -321,6 +455,7 @@ class DefaultCatalogRepositoryTest {
         val repository = DefaultCatalogRepository(
             FakeRemote(detailBehavior = { throw NotFoundException("gone") }),
             FakeFavoritesLocalDataSource(),
+            clock,
         )
 
         assertEquals(Outcome.Failure(CatalogError.NotFound), repository.getBookDetail(BookId("9")))
@@ -331,6 +466,7 @@ class DefaultCatalogRepositoryTest {
         val repository = DefaultCatalogRepository(
             FakeRemote(detailBehavior = { throw CancellationException("cancelled") }),
             FakeFavoritesLocalDataSource(),
+            clock,
         )
 
         assertFailsWith<CancellationException> { repository.getBookDetail(BookId("9")) }
@@ -340,7 +476,7 @@ class DefaultCatalogRepositoryTest {
     fun `detail success refreshes the shelf marks of a favorite without creating one`() = runTest {
         val local = FakeFavoritesLocalDataSource()
         val remote = FakeRemote(detailBehavior = { detailDto() })
-        val repository = DefaultCatalogRepository(remote, local)
+        val repository = DefaultCatalogRepository(remote, local, clock)
 
         repository.getBookDetail(BookId("9"))
 
@@ -357,6 +493,7 @@ class DefaultCatalogRepositoryTest {
         val repository = DefaultCatalogRepository(
             FakeRemote(detailBehavior = { detailDto(isbns = listOf("8484311511")) }),
             local,
+            clock,
         )
 
         repository.getBookDetail(BookId("9"))
@@ -374,6 +511,7 @@ class DefaultCatalogRepositoryTest {
         val repository = DefaultCatalogRepository(
             FakeRemote(detailBehavior = { detailDto(isbns = emptyList(), slot = true) }),
             local,
+            clock,
         )
 
         repository.getBookDetail(BookId("9"))
@@ -389,6 +527,7 @@ class DefaultCatalogRepositoryTest {
         val repository = DefaultCatalogRepository(
             FakeRemote(detailBehavior = { detailDto(isbns = emptyList()) }),
             local,
+            clock,
         )
 
         repository.getBookDetail(BookId("9"))
@@ -404,6 +543,7 @@ class DefaultCatalogRepositoryTest {
         val repository = DefaultCatalogRepository(
             FakeRemote(detailBehavior = { detailDto(isbns = listOf("8484311511")) }),
             local,
+            clock,
         )
 
         repository.getBookDetail(BookId("9"))
@@ -424,6 +564,7 @@ class DefaultCatalogRepositoryTest {
             val repository = DefaultCatalogRepository(
                 FakeRemote(detailBehavior = { throw failure }),
                 local,
+                clock,
             )
 
             repository.getBookDetail(BookId("9"))
@@ -441,7 +582,7 @@ class DefaultCatalogRepositoryTest {
     fun `search does not touch the local source`() = runTest {
         val local = FakeFavoritesLocalDataSource()
 
-        DefaultCatalogRepository(FakeRemote { page }, local).searchBooks("a", 0)
+        DefaultCatalogRepository(FakeRemote { page }, local, clock).searchBooks("a", 0)
 
         assertEquals(emptyList(), local.refreshCalls)
     }

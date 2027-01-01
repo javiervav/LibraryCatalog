@@ -88,7 +88,7 @@ internal object DataModule {
     @Provides
     fun provideComicNewsDao(database: ComicNewsDatabase): ComicNewsDao = database.comicNewsDao()
 
-    /** Gives the calendar day of the daily comic news check (ADR-061). */
+    /** Gives the day of the daily comic news check (ADR-061) and the year of an open year range. */
     @Provides
     fun provideClock(): Clock = Clock.systemDefaultZone()
 

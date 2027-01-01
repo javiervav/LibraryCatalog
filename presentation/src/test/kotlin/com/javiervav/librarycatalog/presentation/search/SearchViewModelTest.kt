@@ -6,6 +6,7 @@ import com.javiervav.librarycatalog.domain.model.AuthorId
 import com.javiervav.librarycatalog.domain.model.BookDetailModel
 import com.javiervav.librarycatalog.domain.model.BookId
 import com.javiervav.librarycatalog.domain.model.BookOrderModel
+import com.javiervav.librarycatalog.domain.model.ComicFilterModel
 import com.javiervav.librarycatalog.domain.model.ComicThemeModel
 import com.javiervav.librarycatalog.domain.model.SearchPageModel
 import com.javiervav.librarycatalog.domain.model.aBookSummaryModel
@@ -46,6 +47,7 @@ class SearchViewModelTest {
 
         override suspend fun getComicsByTheme(
             theme: ComicThemeModel,
+            filter: ComicFilterModel,
             order: BookOrderModel,
             page: Int,
         ): Outcome<SearchPageModel, CatalogError> = error("Not used by the search tests")

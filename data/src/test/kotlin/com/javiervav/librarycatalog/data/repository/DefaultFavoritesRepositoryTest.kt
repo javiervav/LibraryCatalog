@@ -4,6 +4,7 @@ import com.javiervav.librarycatalog.data.datasource.local.FakeFavoritesLocalData
 import com.javiervav.librarycatalog.data.datasource.remote.CatalogRemoteDataSource
 import com.javiervav.librarycatalog.data.datasource.remote.NotFoundException
 import com.javiervav.librarycatalog.data.datasource.remote.SourceException
+import com.javiervav.librarycatalog.data.datasource.remote.ThemeSearchRequest
 import com.javiervav.librarycatalog.data.model.BookDetailDto
 import com.javiervav.librarycatalog.data.model.ItemDto
 import com.javiervav.librarycatalog.data.model.SearchPageDto
@@ -40,11 +41,8 @@ class DefaultFavoritesRepositoryTest {
             offset: Int,
         ): SearchPageDto = throw UnsupportedOperationException()
 
-        override suspend fun searchByGenre(
-            genre: String,
-            sortBy: String,
-            offset: Int,
-        ): SearchPageDto = throw UnsupportedOperationException()
+        override suspend fun searchByTheme(request: ThemeSearchRequest): SearchPageDto =
+            throw UnsupportedOperationException()
 
         override suspend fun getBookDetail(biblionumber: String): BookDetailDto {
             detailCalls += biblionumber

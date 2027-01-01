@@ -26,6 +26,7 @@ import com.javiervav.librarycatalog.presentation.R
 import com.javiervav.librarycatalog.presentation.booklist.BookListScreen
 import com.javiervav.librarycatalog.presentation.booklist.BookListSource
 import com.javiervav.librarycatalog.presentation.booklist.BookListViewModel
+import com.javiervav.librarycatalog.presentation.booklist.filterOptions
 import com.javiervav.librarycatalog.presentation.booklist.orders
 import com.javiervav.librarycatalog.presentation.comicnews.ComicNewsBadgeViewModel
 import com.javiervav.librarycatalog.presentation.comicnews.ComicNewsScreen
@@ -207,6 +208,7 @@ fun AppNavigation() {
                 title = key.authorName,
                 emptyText = stringResource(R.string.authorbooks_empty, key.authorName),
                 orders = source.orders,
+                filterOptions = source.filterOptions,
                 cardInfo = BookCardInfo.YEAR,
                 viewModel = viewModel,
                 onBookClick = ::openDetail,
@@ -224,6 +226,7 @@ fun AppNavigation() {
                 title = stringResource(theme.labelRes),
                 emptyText = stringResource(R.string.themebooks_empty),
                 orders = source.orders,
+                filterOptions = source.filterOptions,
                 cardInfo = BookCardInfo.AUTHOR_ABOVE_YEAR,
                 viewModel = viewModel,
                 onBookClick = ::openDetail,

@@ -9,6 +9,8 @@ internal fun reduce(state: BookListUIState, mutation: BookListMutation): BookLis
         BookListMutation.LoadStarted -> BookListUIState.Loading(
             order = state.order,
             reorder = (state as? BookListUIState.Error)?.reorder,
+            filter = state.filter,
+            currentYear = state.currentYear,
         )
 
         is BookListMutation.OrderChanged -> BookListUIState.Loading(
@@ -21,20 +23,38 @@ internal fun reduce(state: BookListUIState, mutation: BookListMutation): BookLis
                     is BookListUIState.Empty -> null
                 },
             ),
+            filter = state.filter,
+            currentYear = state.currentYear,
         )
 
+        is BookListMutation.FilterChanged -> when {
+            state is BookListUIState.Books && state.keepsLoadWith(mutation.filter) ->
+                state.copy(filter = mutation.filter)
+            state is BookListUIState.Loading && state.keepsLoadWith(mutation.filter) ->
+                state.copy(filter = mutation.filter)
+            else -> BookListUIState.Loading(
+                order = state.order,
+                // No number: the one on screen belongs to the previous filter.
+                reorder = ReorderUIModel(count = null),
+                filter = mutation.filter,
+                currentYear = state.currentYear,
+            )
+        }
+
         is BookListMutation.FirstPageLoaded -> loaded(
+            previous = state,
             books = mutation.page.books.map { it.toUIModel() },
             announcedCount = mutation.page.totalCount,
             page = 0,
             hasMore = mutation.page.hasMore,
-            order = state.order,
         )
 
         is BookListMutation.FirstPageFailed -> BookListUIState.Error(
             error = mutation.error.toUIModel(),
             order = state.order,
             reorder = (state as? BookListUIState.Loading)?.reorder,
+            filter = state.filter,
+            currentYear = state.currentYear,
         )
 
         // The next-page mutations only apply to Books; elsewhere the state is unchanged.
@@ -45,11 +65,11 @@ internal fun reduce(state: BookListUIState, mutation: BookListMutation): BookLis
 
         is BookListMutation.NextPageLoaded -> when (state) {
             is BookListUIState.Books -> loaded(
+                previous = state,
                 books = state.books + mutation.page.books.map { it.toUIModel() },
                 announcedCount = state.announcedCount,
                 page = state.lastLoadedPage + 1,
                 hasMore = mutation.page.hasMore,
-                order = state.order,
             )
             else -> state
         }
@@ -60,22 +80,35 @@ internal fun reduce(state: BookListUIState, mutation: BookListMutation): BookLis
         }
     }
 
-/** State after any loaded page. Repeated books keep their first position (ADR-066). */
+/**
+ * Whether [filter] can be applied without asking the catalog again: nothing but "only available"
+ * changes, which works over the loaded books (ADR-079), and they are loaded or on their way.
+ */
+internal fun BookListUIState.keepsLoadWith(filter: BookListFilterUIModel): Boolean =
+    filter == this.filter.copy(onlyAvailable = filter.onlyAvailable) &&
+        (this is BookListUIState.Books || this is BookListUIState.Loading)
+
+/**
+ * State after any loaded page, with the order and the filter of the [previous] one. Repeated books
+ * keep their first position (ADR-066).
+ */
 private fun loaded(
+    previous: BookListUIState,
     books: List<BookSummaryUIModel>,
     announcedCount: Int?,
     page: Int,
     hasMore: Boolean,
-    order: BookOrderUIModel,
 ): BookListUIState =
     if (books.isEmpty() && !hasMore) {
-        BookListUIState.Empty(order)
+        BookListUIState.Empty(previous.order, previous.filter, previous.currentYear)
     } else {
         BookListUIState.Books(
             books = books.distinctBy { it.id },
             announcedCount = announcedCount,
             lastLoadedPage = page,
             hasMore = hasMore,
-            order = order,
+            order = previous.order,
+            filter = previous.filter,
+            currentYear = previous.currentYear,
         )
     }

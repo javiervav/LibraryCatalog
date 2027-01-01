@@ -37,6 +37,20 @@ Incluido:
     no se recuerda.
   - Salen las obras que el catálogo marca con ese género en castellano; las marcadas de otra
     forma no aparecen.
+  - Las listas se pueden filtrar (botón «Filtrar», panel inferior), combinando:
+    - Origen: europeo, americano o manga (no existe dentro de Manga).
+    - Año: cualquiera, los 2 o los 5 últimos (incluido el actual) o un intervalo escrito a
+      mano; basta con uno de los dos años.
+    - Público: Adulto, Adolescente o Infantil.
+    - Solo disponibles en la Biblioteca González Garcés.
+  - Cada filtro activo se ve como una etiqueta que se puede quitar. No se recuerdan al salir de
+    la temática.
+  - Con «Solo disponibles» se indican las disponibles y el total, y la app puede pedir varias
+    partes seguidas hasta llenar la pantalla.
+  - El resultado depende de la catalogación. Las obras sin origen marcado no salen al filtrar por
+    origen, y las de público general o sin marcar solo salen con «Todos». «Adulto» incluye las
+    marcadas de 0 a 5 años. «Infantil» (6 a 13) deja fuera la Comicteca de adultos.
+  - «Obras de {nombre}» no tiene filtro.
 - Temáticas en la ficha (ADR-075):
   - Si la obra tiene alguna de las catorce temáticas de Explorar, la ficha las muestra como
     etiquetas de color bajo «Dónde encontrarlo». Al tocar una se abre su lista.
@@ -123,7 +137,9 @@ ISBN).
 - Obras de un autor: opac-search.pl (q=an:{número de autor}, branch_group_limit=branch:BC,
   sort_by=pubdate_dsc o pubdate_asc).
 - Explorar: opac-search.pl (q=*, limit=branch:BC, limit=index-term-genre.raw:{género},
-  sort_by=popularity_dsc, pubdate_dsc o pubdate_asc).
+  sort_by=popularity_dsc, pubdate_dsc o pubdate_asc). El filtro añade limit-yr (año), ta.raw o
+  mc-ta.raw (público) y un segundo género (origen). Con «Infantil», excluye con op=not las
+  signaturas CE, CA, CM y CU.
 - Novedades de cómic: opac-shelves.pl (op=view, shelfnumber=681, sortfield=dateadded,
   direction=desc) y su RSS (rss=1, op=view, shelfnumber=681).
 - Hoy devuelven HTML. Si existen formatos alternativos es una investigación pendiente.
@@ -139,6 +155,8 @@ ISBN).
   funcionar sin aviso; la app seguiría funcionando con la imagen de relleno.
 - Novedades depende de que la biblioteca mantenga la lista 681: si la cambia o la retira, la
   función deja de servir hasta actualizar la app.
+- «Solo disponibles» puede encadenar muchas peticiones en listas largas, y el catálogo podría
+  bloquear la app.
 
 ## Preguntas abiertas (resueltas por el architect)
 - Identificador de la Biblioteca González Garcés: `branch:BC`, verificado en la faceta de biblioteca del OPAC (ver docs/architecture/koha-opac.md). Resuelta 2026-12-04.

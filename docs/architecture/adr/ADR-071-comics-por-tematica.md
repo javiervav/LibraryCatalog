@@ -1,5 +1,5 @@
 # ADR-071: De dónde salen los cómics de una temática
-- Status: Accepted
+- Status: Accepted (punto 2, "un `limit` de género", sustituido en parte por ADR-078: un segundo género solo para el origen)
 - Date: 2026-12-30
 - Depends on: ADR-001, ADR-007, ADR-014, ADR-030, ADR-066, ADR-069
 

@@ -11,6 +11,16 @@ La A queda como está.
 
 Mockup: [explorar.html](../mockups/explorar.html) (aproximación web; portadas y obras de ejemplo).
 
+**Cambios Approved del 2027-01-01** ("Apruebo todo, incluido el filtro de los cómics"):
+
+- Selector "Cómics / Infantil" sobre la cuadrícula; Explorar abre siempre en "Cómics" y desaparece
+  la línea "Cómics por temática". Detalle y 12 casillas infantiles en
+  [explorar-infantil.md](explorar-infantil.md).
+- Botón "Filtrar" en la lista de una temática ([filtro-tematicas.md](filtro-tematicas.md)).
+
+Lo que este documento dice de "solo cómics" vale para el lado "Cómics". explorar.html es anterior
+y no dibuja ni el selector ni el filtro.
+
 ## 1. Decisiones del usuario
 
 Recibidas a través de la sesión principal:
@@ -43,8 +53,9 @@ ojear sus obras, las más populares primero.
 
 De arriba abajo:
 1. Barra superior "Explorar".
-2. Línea "Cómics por temática" (bodyMedium, `onSurfaceVariant`).
-3. Cuadrícula de 2 columnas con 14 casillas. Márgenes de 16 dp, 8 dp entre casillas.
+2. Selector "Cómics / Infantil", fijo (sustituye desde el 2027-01-01 a la línea "Cómics por
+   temática"; [explorar-infantil.md](explorar-infantil.md), sección 3).
+3. Cuadrícula de 2 columnas, con 14 casillas en "Cómics". Márgenes de 16 dp, 8 dp entre casillas.
 4. Barra inferior.
 
 **Casilla (dirección A, aprobada):** fondo `surfaceContainer`, esquina de 16 dp, alto mínimo
@@ -172,9 +183,10 @@ iguales: el botón vuelve a quedar en el centro. A 339 dp cada hueco mide unos 6
 - **La barra queda llena** (Material 3 admite como máximo 5 destinos): préstamos y renovación
   necesitarán otro sitio. No se diseña aquí.
 
-## 6. Hueco para el filtro futuro
-No se diseña. La fila de número y orden deja sitio para una acción de filtro, o para una fila de
-chips debajo. La cuadrícula de temáticas no cambiaría.
+## 6. Filtro
+Approved el 2027-01-01: botón "Filtrar" junto al orden, panel inferior y chips
+([filtro-tematicas.md](filtro-tematicas.md); en las listas infantiles,
+[explorar-infantil.md](explorar-infantil.md), sección 6).
 
 ## 7. Interacciones
 - Tocar una casilla abre su lista y la pide en ese momento, nunca antes.
@@ -189,8 +201,8 @@ chips debajo. La cuadrícula de temáticas no cambiaría.
 | Elemento | Texto |
 |---|---|
 | Barra y título | Explorar |
-| Subtítulo | Cómics por temática |
-| Temáticas | Las 14 de la sección 3 |
+| Selector | Cómics / Infantil |
+| Temáticas | Las 14 de la sección 3 (las infantiles, en explorar-infantil.md) |
 | Número | {N} obras / 1 obra |
 | Orden | Más populares / Más recientes / Más antiguas |
 | Cargando (solo lector de pantalla) | Buscando… |
@@ -204,7 +216,7 @@ chips debajo. La cuadrícula de temáticas no cambiaría.
 - Cada casilla es un botón de al menos 64 dp que se lee con su nombre; el icono es decorativo.
   Ninguna temática se distingue solo por icono o color.
 - Orden de foco: por filas, de izquierda a derecha.
-- "Cómics por temática" y el título de la lista son encabezados.
+- El título de la lista es encabezado. El selector es un grupo de selección única.
 - Orden: botón de 48 dp como mínimo, se lee "Ordenar: más populares"; menú de selección única
   con marca en la opción activa; con letra grande el botón baja de línea.
 - Iconos de color sobre `surfaceContainer`: por encima de 4,5:1 (estimado a mano, sin

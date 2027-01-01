@@ -2816,6 +2816,121 @@ onThemeClick: (themeId: String) -> Unit      // name of the ComicThemeUIModel, a
   visible y el icono no se leen aparte.
 - **Textos nuevos:** `detail_section_themes` ("Temáticas") y `detail_theme_description` ("Ver cómics de la temática %1$s").
 
+## 5m. Filtro de la lista (paquete `booklist`) — vigente (2027-01-01)
+
+> Deriva de [ADR-078](adr/ADR-078-filtros-que-aplica-el-catalogo.md) y [ADR-079](adr/ADR-079-solo-disponibles-en-la-app.md),
+> Accepted. Lo marcado `block 2` (la edad) es de Explorar infantil y **no se implementa** en 7.21. Diseño
+> [filtro-tematicas.md](../design/screens/filtro-tematicas.md), Approved. Contratos: `contracts.md`, 3i.
+
+```kotlin
+enum class ComicOriginUIModel { EUROPEAN, AMERICAN, MANGA }
+enum class ComicAudienceUIModel { ADULT, TEEN, CHILDREN }
+enum class ChildrenAgeUIModel { UP_TO_5, FROM_6_TO_8, FROM_9_TO_13 }      // block 2
+
+sealed interface YearFilterUIModel {
+    data object Any : YearFilterUIModel
+    data object LastTwo : YearFilterUIModel
+    data object LastFive : YearFilterUIModel
+    /** At least one end. Both fields empty is [Any]. */
+    data class Custom(val from: Int?, val to: Int?) : YearFilterUIModel
+}
+
+/** Applied filters. Null or Any: that criterion is off. */
+data class BookListFilterUIModel(
+    val origin: ComicOriginUIModel? = null,
+    val years: YearFilterUIModel = YearFilterUIModel.Any,
+    val audience: ComicAudienceUIModel? = null,
+    val age: ChildrenAgeUIModel? = null,                                  // block 2
+    val onlyAvailable: Boolean = false,
+)
+
+enum class FilterCriterion { ORIGIN, YEARS, AUDIENCE, ONLY_AVAILABLE }    // block 2 adds AGE
+
+/** Options of the panel, pure. Null: the list has no filter (books of an author). */
+data class FilterOptionsUIModel(
+    val origins: List<ComicOriginUIModel>,                                // empty in MANGA and in children's lists
+    val audiences: List<ComicAudienceUIModel>,
+    val ages: List<ChildrenAgeUIModel>,                                   // block 2; without UP_TO_5 in comics
+)
+internal val BookListSource.filterOptions: FilterOptionsUIModel?
+
+// BookListUIState: every state gains
+val filter: BookListFilterUIModel
+val currentYear: Int
+
+// Books: `books` stays as every loaded book. New, derived:
+val visibleBooks: List<BookSummaryUIModel>     // only the available ones if filter.onlyAvailable
+val reviewedCount: Int get() = books.size
+
+// BookListUIEvent gains
+data class ApplyFilter(val filter: BookListFilterUIModel) : BookListUIEvent
+data class RemoveFilter(val criterion: FilterCriterion) : BookListUIEvent
+data object ClearFilters : BookListUIEvent                                // "Quitar filtros" of the empty list
+
+// BookListMutation gains
+data class FilterChanged(val filter: BookListFilterUIModel) : BookListMutation
+
+// Panel, pure
+enum class YearError { NOT_FOUR_DIGITS, OUT_OF_RANGE, BEFORE_FROM }
+data class YearErrors(val from: YearError?, val to: YearError?)
+internal fun validateYears(from: String, to: String, currentYear: Int): YearErrors
+```
+
+**Reducer y ViewModel**
+- `FilterChanged` que solo cambia `onlyAvailable` en `Books`: se copia el filtro y se conserva lo cargado, sin pedir nada. En
+  otro caso: `Loading` con el filtro nuevo y `reorder`, como `OrderChanged`, y se pide la página 0.
+- Aplicar el mismo filtro no hace nada. Con otra carga en curso se cancela, salvo si solo cambia `onlyAvailable`.
+- Todas las mutaciones conservan `filter` y `currentYear`; el orden y el filtro de cada petición salen del estado.
+- "Últimos 2" es desde el año en curso menos 1; "Últimos 5", menos 4, sin extremo final. `currentYear` sale de `Clock`
+  al crear el ViewModel.
+- Con filtros activos, `ChangeOrder` y el filtro se admiten también en `Loading`, `Error` y `Empty`.
+
+**Solo disponibles**
+- No hay bucle en el ViewModel. `LoadMoreEffect` recibe `visibleBooks.size` y `lastLoadedPage`: tras cada página vuelve a mirar si
+  falta pantalla por llenar. También debe estar activo en "Buscando disponibles…", con cero visibles.
+- Sin visibles y con `hasMore`: "Buscando disponibles…". Sin visibles y sin `hasMore`: "Ninguna de las {M}…". Si falla la página, el
+  aviso con "Reintentar".
+- "Revisadas {r}" es `reviewedCount`; {M}, `shownCount`.
+
+**Pantalla**
+- El panel es un `ModalBottomSheet` de Material 3, ya disponible. Que esté abierto y el borrador de elecciones son estado local
+  guardable, no del `UIState`. Los años usan `rememberTextFieldState` (ADR-024) con una transformación de solo 4 cifras.
+- `Empty` con filtros de catálogo: "Ningún cómic…" o "Ningún libro con estos filtros". Sin ellos, el texto actual.
+- La fila de número, "Filtrar", orden y chips es el primer elemento de la lista, como hoy.
+- "Obras de {nombre}" no cambia a la vista.
+
+## 5n. Explorar infantil y su ficha (paquetes `explore`, `booklist` y `detail`) — vigente (2027-01-01)
+
+> Deriva de ADR-076, ADR-077 y ADR-080 (Accepted). Diseño
+> [explorar-infantil.md](../design/screens/explorar-infantil.md), Approved.
+
+```kotlin
+// common: constants go in the navigation key and are never renamed.
+enum class ChildrenThemeUIModel(@StringRes val labelRes: Int, @DrawableRes val iconRes: Int)
+
+// BookListSource gains. Same orders as Theme.
+data class Children(val list: ChildrenListModel) : BookListSource
+
+enum class ExploreSide { COMICS, CHILDREN }
+
+// common: where a theme tile or pill leads. Replaces onThemeClick(themeId) in Explore and in the detail.
+sealed interface ThemeTargetUIModel {
+    data class Comics(val theme: ComicThemeUIModel) : ThemeTargetUIModel
+    data class Children(val theme: ChildrenThemeUIModel) : ThemeTargetUIModel
+    data class ChildrenComics(val theme: ComicThemeUIModel) : ThemeTargetUIModel
+}
+
+// BookDetailUIModel.themes becomes, in the order of the pills and without repeated names:
+val themes: List<ThemeTargetUIModel>
+```
+
+- **Explorar:** el lado es `rememberSaveable`, inicial `COMICS`, con un `ScrollState` por lado. Sin ViewModel. Si Android cierra la
+  app en segundo plano y la restaura, vuelve el mismo lado con el resto del camino (ADR-025); al abrirla de nuevo, "Cómics".
+- **Mapper de la ficha:** no infantil: `Comics`, como hoy. Infantil: las de cómic en su orden y después las infantiles que
+  falten. "Aventuras" y "Humor" se unen en `Children`, en el sitio de la de cómic. Las demás de cómic, `ChildrenComics`.
+- Dos temáticas se unen por pareja fija (`ADVENTURE`, `HUMOR`), no comparando textos.
+- `SingleChoiceSegmentedButtonRow` de Material 3, ya disponible. Iconos nuevos con las reglas de 5k.2.
+
 ## 6. D2: `BookId` y la inyección asistida (decidido)
 
 ADR-015 pasa el identificador al ViewModel de la ficha con la inyección asistida de
@@ -4187,6 +4302,65 @@ developer busca datos personales, cookies y tokens con las reglas de 7.14 y anot
 | 10 | Tocar una pill en modo avión | "Sin conexión" en la lista; atrás, la ficha sigue ahí |
 | 11 | Claro, oscuro y letra muy grande | Colores del diseño; nombres enteros, en varias líneas si hace falta |
 | 12 | Favoritos: abrir, comprobar disponibilidad y volver | Como antes |
+
+### 7.21 Filtro en las temáticas de cómic (bloque `feature/theme-filter`, pasos L1 a L5) — **L1 a L5 LISTOS, en orden** (2027-01-01)
+
+ADR-078, ADR-079 y ADR-081 Accepted; diseño Approved. Modelos: 5m; contratos: `contracts.md`, 3i, 4i y 4k. **Va primero:** la
+consulta completa ya está probada, mejora listas que ya existen y el bloque infantil la reutiliza.
+
+En orden; hasta L4 nada cambia a la vista. Sin dependencias, versiones ni permisos nuevos.
+
+| Paso | Ámbito | Contenido | Tests y criterios |
+|------|--------|-----------|-------------------|
+| L1. Datos | `:domain`, `:data` y la llamada en `:presentation` | `ComicFilterModel`, `ThemeSearchRequest`, `searchByTheme`; `booklist` pasa un filtro vacío | Tabla de 4i, filas de URL y años. Sin filtros, la misma dirección que hoy |
+| L2. Estado | `:presentation` | `filter`, `currentYear`, eventos, mutación, `visibleBooks`, `filterOptions` y conversiones | Reducer y ViewModel de 5m: qué pide y qué no, cancelación, disponibles sin repetir peticiones; con un autor nunca hay filtro |
+| L3. Panel | `:presentation` | Panel inferior y validación de años, sin conectar | `validateYears`: las tablas de la sección 6 del diseño |
+| L4. Lista | `:presentation` | Botón, chips, contadores, estados vacíos y panel conectado | Textos de los chips de año; texto de número con 0, 1 y varias disponibles. Emulador: claro, oscuro, letra al 200 % y teclado abierto |
+| L5. "Infantil" sin la Comicteca | `:data` | `excludesComicRoom` | Tabla de `contracts.md`, 4k. Las demás consultas, idénticas a las de L4 |
+
+**Comprobaciones manuales** tras L5:
+
+| # | Qué se hace | Qué se espera |
+|---|-------------|---------------|
+| 1 | Histórico: Europeo, Adulto y de 2022 a 2026 | Unas 38 obras; al bajar, la segunda página sin repetidas |
+| 2 | Superhéroes: Americano; Terror: Manga | Unas 274 y unas 5 |
+| 3 | "Solo disponibles" en una temática larga, sin tocar nada | Se llena la pantalla y se para. **Se anota "Revisadas": si pasa de 100 sin llenarla, se avisa al architect (ADR-079)** |
+| 4 | Quitar "Solo disponibles" | Aparecen todas al instante |
+| 5 | Cada orden con filtros; ficha y volver; rotar | Se conservan los filtros y la posición |
+| 6 | Años: uno solo, un extremo y los errores | Lo que dice el diseño |
+| 7 | "Obras de" un autor | Como antes, sin "Filtrar" |
+| 8 | Superhéroes: Infantil; Manga: Infantil | Unas 13, sin "El Castigador", "Kick-Ass" ni Batman (queda una edición de "Crisis en tierras infinitas"); unas 8 |
+
+### 7.22 Explorar infantil (bloque `feature/explore-children`, pasos I1 a I5) — **I1 a I5 LISTOS, en orden** (2027-01-01)
+
+ADR-076, ADR-077, ADR-080 y ADR-081 Accepted; diseño Approved. Empieza con el bloque 7.21 fusionado en `main`. Modelos: 5n; contratos:
+`contracts.md`, 3j, 4j y 4k; navegación: `navigation.md`, 6g.
+
+| Paso | Ámbito | Contenido | Tests y criterios |
+|------|--------|-----------|-------------------|
+| I1. Listas infantiles | `:domain` y `:data` | `getChildrenBooks`, los 12 géneros y muestras (abajo) | Tabla de 4j |
+| I2. Ficha | `:domain` y `:data` | `isForChildren` y `childrenThemes` | Tabla de 4j; sin peticiones nuevas; Favoritos guarda lo mismo |
+| I3. Lista | `:presentation` | `BookListSource.Children`, edad en el filtro y textos | Edades ofrecidas en cada lista; con esta fuente no se llama a los otros casos de uso |
+| I4. Explorar | `:presentation` | Selector, 12 casillas, iconos y `navigation.md`, 6g | Las 12, sin repetir; `canOpenBookList` con las claves nuevas; claves guardadas de `ThemeBooks` siguen valiendo |
+| I5. Pills | `:presentation` | `ThemeTargetUIModel` en la ficha y su destino | Mapper: adulto igual que hoy; infantil con las dos familias; "Aventuras" y "Humor" unidas; orden |
+
+**Muestras para I1 e I2**, de la carpeta Descargas del usuario: `li#index-term-genre_id` de `Generos-infantil2.html` y, de
+`AntonPiñon.html`, `abbr.unapi-id`, `h1.title`,
+`span.results_summary.subjects` y `div#holdings`. Nunca la página entera ni un `<script>`. Antes del commit se buscan
+datos personales con las reglas de 7.14.
+
+**Comprobaciones manuales** tras I5:
+
+| # | Qué se hace | Qué se espera |
+|---|-------------|---------------|
+| 1 | Abrir las 12 casillas | Todas con obras y sin vídeos. Aventuras, unas 1850, sin "Vagabond"; Animales, unas 930; Cuentos, algo menos de 3600; Humor, algo menos de 1020. Puede quedar algún cómic de adultos suelto (ADR-076) |
+| 2 | En "Animales", buscar a Antón Piñón | Aparece |
+| 3 | Bajar varias páginas con cada orden | Sin repetidas; en los de año, los años en orden |
+| 4 | "Cómic": filtro de edad | Sin "0 a 5" y con la ayuda |
+| 5 | Ficha de Antón Piñón | "Humor" y "Animales". "Humor" abre la lista infantil, donde no está este libro (ADR-080) |
+| 6 | Un cómic infantil de superhéroes: tocar la pill | Solo cómics de 6 a 13 |
+| 7 | Una novela y un cómic de adultos | Como antes |
+| 8 | Cambiar de lado, de pestaña, rotar; cerrar la app y abrirla | Se mantiene el lado; al abrir de nuevo, "Cómics" |
 
 ## 8. Registro del debate
 

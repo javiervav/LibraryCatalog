@@ -41,6 +41,12 @@ por la sesión principal: "En cuanto a las temáticas, acepto las recomendadas: 
 [ficha-tematicas.md](ficha-tematicas.md) y mockup
 [ficha-tematicas.html](../mockups/ficha-tematicas.html) (ficha.html no la dibuja).
 
+Temáticas en libros infantiles (Approved, 2027-01-01): si el libro está en las salas infantiles de
+la González Garcés, muestra las pills de cómic y las infantiles, sin repetir nombres, y abren listas
+solo con libros infantiles. Palabras del usuario: "Hay alguna forma de mostrar todas las que
+correspondan y, si se hace click, sólo se muestren las infantiles?" y "Apruebo todo, incluido el
+filtro de los cómics". Detalle en [explorar-infantil.md](explorar-infantil.md), sección 7.
+
 ## Propósito
 Mostrar los datos de un libro y, sobre todo, si hay ejemplares disponibles en la Biblioteca
 González Garcés y dónde encontrarlos (estado, signatura y sala de cada uno).
@@ -72,9 +78,11 @@ ficha. El resto, de arriba abajo, en una sola columna con scroll:
 2. **Dónde encontrarlo:**
    - Resumen de ejemplares, solo si hay más de uno: "1 de 3 ejemplares disponibles".
    - Una tarjeta por ejemplar, en el orden del OPAC (ver más abajo).
-3. **Temáticas** (solo si la obra tiene alguna de las 14 de Explorar): una pill por temática, con
+3. **Temáticas** (solo si la obra tiene alguna de Explorar: las 14 de cómics y, en libros
+   infantiles, también las 12 infantiles): una pill por temática, con
    icono, nombre y fondo suave de su color. Todas, en el orden de Explorar, en las líneas que
-   hagan falta. Detalle en [ficha-tematicas.md](ficha-tematicas.md).
+   hagan falta. Detalle en [ficha-tematicas.md](ficha-tematicas.md) y, para el orden en libros
+   infantiles, [explorar-infantil.md](explorar-infantil.md), sección 12.
 4. **Datos** (solo si hay alguno): Autoría (ver "Reglas de presentación de datos"), editorial e
    ISBN (uno por línea si hay varios), en este orden.
 5. **Resumen** (solo si existe): texto recortado a unas 6 líneas con la acción "Leer más".
@@ -133,8 +141,9 @@ Los campos se apilan en vertical (no en columnas) para que aguanten fuentes gran
   "Resumen".
 - **Temáticas:** una obra muestra las mismas temáticas en cuyas listas aparece, salvo que no tenga
   ejemplares en la González Garcés: entonces las muestra igual, aunque no esté en esas listas. Solo
-  las 14 de Explorar, por su nombre en castellano; sin ninguna, ni título ni hueco. La
-  correspondencia técnica la decide el architect.
+  las de Explorar (las 14 de cómics, por su nombre en castellano; en libros infantiles, además las
+  12 infantiles); sin ninguna, ni título ni hueco. La correspondencia técnica la decide el
+  architect.
 - **Varios ISBN:** uno por línea.
 - **Resumen largo:** recortado a unas 6 líneas con "Leer más"; al pulsar, se amplía en la
   misma pantalla y la acción pasa a "Leer menos".
@@ -172,7 +181,8 @@ su error, sin snackbar ni confirmación. Al pulsar "Reintentar" rige de nuevo el
   Atrás vuelve a la ficha. Cada ficha o lista que se abre se carga de cero.
 - **Tocar una pill de "Temáticas":** abre la lista de esa temática, la misma de Explorar
   ([explorar.md](explorar.md), sección 4); la petición se lanza entonces, nunca antes. Atrás
-  vuelve a la ficha en el mismo punto.
+  vuelve a la ficha en el mismo punto. En un libro infantil la lista es solo de libros infantiles
+  ([explorar-infantil.md](explorar-infantil.md), sección 7.3).
 - **Atrás** (flecha o gesto del sistema): vuelve a la pantalla de origen; desde Búsqueda, a los
   resultados con la lista y la posición conservadas (viable según el architect, pregunta 17(c)).
   Si hay una petición en curso, se cancela. Al volver se aplica el mismo desvanecimiento con la flecha y con el
@@ -212,7 +222,7 @@ su error, sin snackbar ni confirmación. Al pulsar "Reintentar" rige de nuevo el
 | Sin ejemplares | Sin ejemplares en la Biblioteca González Garcés |
 | Sección temáticas | Temáticas |
 | Pill de temática | Nombre de la temática, como en Explorar |
-| Pill de temática (descripción, solo voz) | Ver cómics de la temática {nombre} |
+| Pill de temática (descripción, solo voz) | Ver cómics de la temática {nombre}. En libros infantiles: Ver libros infantiles (o cómics infantiles) de la temática {nombre} |
 | Sección datos | Datos |
 | Etiquetas de datos | Autoría / Editorial / ISBN |
 | Sección resumen | Resumen |

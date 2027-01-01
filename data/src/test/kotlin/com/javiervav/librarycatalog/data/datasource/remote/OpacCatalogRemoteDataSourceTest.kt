@@ -6,8 +6,13 @@ import com.javiervav.librarycatalog.data.fixture
 import com.javiervav.librarycatalog.data.model.genreName
 import com.javiervav.librarycatalog.data.network.LanguageInterceptor
 import com.javiervav.librarycatalog.domain.model.BookOrderModel
+import com.javiervav.librarycatalog.domain.model.ComicOriginModel
 import com.javiervav.librarycatalog.domain.model.ComicThemeModel
+import com.javiervav.librarycatalog.domain.model.YearRangeModel
 import java.io.IOException
+import java.time.Clock
+import java.time.Instant
+import java.time.ZoneOffset
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
@@ -58,6 +63,8 @@ class OpacCatalogRemoteDataSourceTest {
     }
 
     private val detailPage get() = fixture("detail-1803751.html")
+
+    private val clock = Clock.fixed(Instant.parse("2027-01-01T12:00:00Z"), ZoneOffset.UTC)
 
     @Test
     fun `searchUrl sends an empty idx for keyword search`() {
@@ -385,11 +392,71 @@ class OpacCatalogRemoteDataSourceTest {
         assertEquals("popularity_dsc", BookOrderModel.MOST_POPULAR.toSortBy())
     }
 
+    private fun request(
+        genres: List<String> = listOf("Cómic histórico"),
+        audiences: List<Char> = emptyList(),
+        years: IntRange? = null,
+        sortBy: String = "popularity_dsc",
+        offset: Int = 0,
+        excludesComicRoom: Boolean = false,
+    ) = ThemeSearchRequest(genres, audiences, years, sortBy, offset, excludesComicRoom)
+
+    /** Raw query of a theme search, with what the language interceptor adds. */
+    private suspend fun rawQuery(request: ThemeSearchRequest): String? {
+        val harness = Harness(listOf(Canned(200, body = fixture("search-quijote.html"))))
+        harness.source.searchByTheme(request)
+        return harness.requests.single().url.encodedQuery
+    }
+
+    private val themeStart = "idx=&q=*&limit=branch%3ABC" +
+        "&limit=index-term-genre.raw%3AC%25F3mic%2520hist%25F3rico"
+
+    private fun themeEnd(offset: Int = 0) = "&sort_by=popularity_dsc&offset=$offset&language=es-ES"
+
+    private val themeStartWithoutComicRoom = "idx=kw&q=*" +
+        "&op=not&idx=callnum&q=CE" +
+        "&op=not&idx=callnum&q=CA" +
+        "&op=not&idx=callnum&q=CM" +
+        "&op=not&idx=callnum&q=CU" +
+        "&limit=branch%3ABC&limit=index-term-genre.raw%3AC%25F3mic%2520hist%25F3rico"
+
     @Test
-    fun `searchByGenre sends the raw url tried on the web`() = runTest {
+    fun `searchByTheme leaving out the comics room sends a not term per code, in order`() = runTest {
+        val query = rawQuery(request(audiences = listOf('b', 'c'), excludesComicRoom = true))
+
+        assertEquals(
+            themeStartWithoutComicRoom + "&limit=mc-ta.raw%3Ab&limit=mc-ta.raw%3Ac" + themeEnd(),
+            query,
+        )
+    }
+
+    @Test
+    fun `searchByTheme leaves out the comics room with origin, years and offset`() = runTest {
+        val query = rawQuery(
+            request(
+                genres = listOf("Cómic histórico", "Cómic europeo"),
+                audiences = listOf('b', 'c'),
+                years = 2022..2027,
+                offset = 20,
+                excludesComicRoom = true,
+            ),
+        )
+
+        assertEquals(
+            themeStartWithoutComicRoom +
+                "&limit=index-term-genre.raw%3AC%25F3mic%2520europeo" +
+                "&limit=mc-ta.raw%3Ab&limit=mc-ta.raw%3Ac" +
+                "&limit-yr=2022-2027" +
+                themeEnd(20),
+            query,
+        )
+    }
+
+    @Test
+    fun `searchByTheme without filters sends the raw url tried on the web`() = runTest {
         val harness = Harness(listOf(Canned(200, body = fixture("search-quijote.html"))))
 
-        harness.source.searchByGenre("Cómic de terror", "popularity_dsc", 20)
+        harness.source.searchByTheme(request(genres = listOf("Cómic de terror"), offset = 20))
 
         val url = harness.requests.single().url
         assertEquals("/cgi-bin/koha/opac-search.pl", url.encodedPath)
@@ -404,10 +471,71 @@ class OpacCatalogRemoteDataSourceTest {
             url.queryParameterValues("limit"),
         )
         assertNull(url.queryParameter("branch_group_limit"))
+        assertNull(url.queryParameter("limit-yr"))
     }
 
     @Test
-    fun `searchByGenre redirected to a single book requests its detail`() = runTest {
+    fun `searchByTheme sends a second genre encoded twice`() = runTest {
+        val query = rawQuery(request(genres = listOf("Cómic histórico", "Cómic europeo")))
+
+        assertEquals(
+            themeStart + "&limit=index-term-genre.raw%3AC%25F3mic%2520europeo" + themeEnd(),
+            query,
+        )
+    }
+
+    @Test
+    fun `searchByTheme sends a single audience as a ta limit`() = runTest {
+        val query = rawQuery(request(audiences = listOf('d')))
+
+        assertEquals(themeStart + "&limit=ta.raw%3Ad" + themeEnd(), query)
+    }
+
+    @Test
+    fun `searchByTheme sends several audiences as mc-ta limits, one per value`() = runTest {
+        val query = rawQuery(request(audiences = listOf('e', 'a')))
+
+        assertEquals(themeStart + "&limit=mc-ta.raw%3Ae&limit=mc-ta.raw%3Aa" + themeEnd(), query)
+    }
+
+    @Test
+    fun `searchByTheme sends the years with both ends`() = runTest {
+        assertEquals(
+            themeStart + "&limit-yr=2022-2027" + themeEnd(),
+            rawQuery(request(years = 2022..2027)),
+        )
+        assertEquals(
+            themeStart + "&limit-yr=2019-2019" + themeEnd(),
+            rawQuery(request(years = 2019..2019)),
+        )
+    }
+
+    @Test
+    fun `searchByTheme sends every filter together, also on later pages`() = runTest {
+        for (offset in listOf(0, 20)) {
+            val query = rawQuery(
+                request(
+                    genres = listOf("Cómic histórico", "Cómic europeo"),
+                    audiences = listOf('b', 'c'),
+                    years = 2022..2027,
+                    offset = offset,
+                ),
+            )
+
+            assertEquals(
+                themeStart +
+                    "&limit=index-term-genre.raw%3AC%25F3mic%2520europeo" +
+                    "&limit=mc-ta.raw%3Ab&limit=mc-ta.raw%3Ac" +
+                    "&limit-yr=2022-2027" +
+                    themeEnd(offset),
+                query,
+                "offset $offset",
+            )
+        }
+    }
+
+    @Test
+    fun `searchByTheme redirected to a single book requests its detail`() = runTest {
         val harness = Harness(
             listOf(
                 Canned(302, location = "/cgi-bin/koha/opac-detail.pl?biblionumber=9"),
@@ -415,25 +543,51 @@ class OpacCatalogRemoteDataSourceTest {
             ),
         )
 
-        val page = harness.source.searchByGenre("Cómic erótico", "popularity_dsc", 0)
+        val page = harness.source.searchByTheme(
+            request(genres = listOf("Cómic erótico"), audiences = listOf('d'), years = 2000..2020),
+        )
 
         assertEquals(2, harness.requests.size)
         assertNull(harness.requests.last().url.queryParameter("sort_by"))
         assertNull(harness.requests.last().url.queryParameter("limit"))
+        assertNull(harness.requests.last().url.queryParameter("limit-yr"))
         assertEquals("9", page.results.single().biblionumber)
         assertEquals(false, page.hasNextPage)
         assertEquals(1, page.totalCount)
     }
 
     @Test
-    fun `searchByGenre failures are SourceException`() = runTest {
+    fun `searchByTheme failures are SourceException`() = runTest {
         for (canned in listOf(Canned(500), Canned(302, location = "/cgi-bin/koha/errors/404.pl"))) {
             val harness = Harness(listOf(canned))
 
             assertFailsWith<SourceException> {
-                harness.source.searchByGenre("Cómic manga", "popularity_dsc", 0)
+                harness.source.searchByTheme(request(genres = listOf("Cómic manga")))
             }
             assertEquals(1, harness.requests.size)
+        }
+    }
+
+    @Test
+    fun `toClosedRange keeps both ends`() {
+        assertEquals(2015..2020, YearRangeModel(from = 2015, to = 2020).toClosedRange(clock))
+        assertEquals(2019..2019, YearRangeModel(from = 2019, to = 2019).toClosedRange(clock))
+    }
+
+    @Test
+    fun `toClosedRange completes a missing end with 1900 or the current year`() {
+        assertEquals(2015..2027, YearRangeModel(from = 2015, to = null).toClosedRange(clock))
+        assertEquals(1900..2010, YearRangeModel(from = null, to = 2010).toClosedRange(clock))
+    }
+
+    @Test
+    fun `every origin genre is in the saved filter of the web`() {
+        for (origin in ComicOriginModel.entries) {
+            val name = origin.genreName()
+            val link = assertNotNull(genreFacet[name], "$name is not in the filter")
+            val twiceEncoded = encodeGenre(name).replace("%", "%25")
+
+            assertTrue(link.contains("limit=index-term-genre.raw:$twiceEncoded&"), "$name: $link")
         }
     }
 

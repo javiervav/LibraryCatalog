@@ -6,8 +6,12 @@ import com.javiervav.librarycatalog.domain.model.AuthorId
 import com.javiervav.librarycatalog.domain.model.BookDetailModel
 import com.javiervav.librarycatalog.domain.model.BookId
 import com.javiervav.librarycatalog.domain.model.BookOrderModel
+import com.javiervav.librarycatalog.domain.model.ComicAudienceModel
+import com.javiervav.librarycatalog.domain.model.ComicFilterModel
+import com.javiervav.librarycatalog.domain.model.ComicOriginModel
 import com.javiervav.librarycatalog.domain.model.ComicThemeModel
 import com.javiervav.librarycatalog.domain.model.SearchPageModel
+import com.javiervav.librarycatalog.domain.model.YearRangeModel
 import com.javiervav.librarycatalog.domain.model.aBookSummaryModel
 import com.javiervav.librarycatalog.domain.repository.CatalogRepository
 import com.javiervav.librarycatalog.domain.usecase.GetBooksByAuthorUseCase
@@ -15,9 +19,11 @@ import com.javiervav.librarycatalog.domain.usecase.GetComicsByThemeUseCase
 import com.javiervav.librarycatalog.presentation.MainDispatcherRule
 import com.javiervav.librarycatalog.presentation.common.ErrorUIModel
 import com.javiervav.librarycatalog.presentation.common.NextPageUIState
+import java.time.Year
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertIs
+import kotlin.test.assertTrue
 import kotlinx.coroutines.CompletableDeferred
 import org.junit.Before
 import org.junit.Rule
@@ -32,6 +38,7 @@ class BookListViewModelTest {
     /** Repository whose calls stay suspended until the test completes them. */
     private class ControlledRepository : CatalogRepository {
         val requests = mutableListOf<Request>()
+        val filters = mutableListOf<ComicFilterModel>()
         private val results =
             mutableListOf<CompletableDeferred<Outcome<SearchPageModel, CatalogError>>>()
 
@@ -65,10 +72,13 @@ class BookListViewModelTest {
 
         override suspend fun getComicsByTheme(
             theme: ComicThemeModel,
+            filter: ComicFilterModel,
             order: BookOrderModel,
             page: Int,
-        ): Outcome<SearchPageModel, CatalogError> =
-            suspendRequest(Request(BookListSource.Theme(theme), order, page))
+        ): Outcome<SearchPageModel, CatalogError> {
+            filters += filter
+            return suspendRequest(Request(BookListSource.Theme(theme), order, page))
+        }
 
         override suspend fun getBookDetail(id: BookId): Outcome<BookDetailModel, CatalogError> =
             error("Not used by the book list tests")
@@ -92,6 +102,17 @@ class BookListViewModelTest {
     // rule. The tests of a theme open their own list.
     @Before
     fun openAuthor() = open(BookListSource.Author(authorId))
+
+    /** The one the list counts "the last N years" from, so that expectations do not read the clock. */
+    private val currentYear: Int
+        get() = viewModel.state.value.currentYear
+
+    private fun loading(order: BookOrderUIModel = BookOrderUIModel.NEWEST_FIRST) =
+        BookListUIState.Loading(
+            order = order,
+            filter = BookListFilterUIModel(),
+            currentYear = currentYear,
+        )
 
     private fun request(page: Int, order: BookOrderModel = BookOrderModel.NEWEST_FIRST) =
         Request(BookListSource.Author(authorId), order, page)
@@ -117,10 +138,43 @@ class BookListViewModelTest {
 
     private fun books() = assertIs<BookListUIState.Books>(viewModel.state.value)
 
+    private val european = BookListFilterUIModel(origin = ComicOriginUIModel.EUROPEAN)
+    private val europeanModel = ComicFilterModel(origin = ComicOriginModel.EUROPEAN)
+    private val onlyAvailable = BookListFilterUIModel(onlyAvailable = true)
+
+    private fun apply(filter: BookListFilterUIModel) =
+        viewModel.onEvent(BookListUIEvent.ApplyFilter(filter))
+
+    private fun remove(criterion: FilterCriterion) =
+        viewModel.onEvent(BookListUIEvent.RemoveFilter(criterion))
+
+    /** A page of the books "1" (available) and "2" (not available). */
+    private fun mixedPage(hasMore: Boolean = false) = Outcome.Success(
+        SearchPageModel(
+            books = listOf(
+                aBookSummaryModel(id = BookId("1")),
+                aBookSummaryModel(id = BookId("2"), isAvailable = false),
+            ),
+            hasMore = hasMore,
+            totalCount = null,
+        ),
+    )
+
+    private fun visibleIds() = books().visibleBooks.map { it.id }
+
     @Test
     fun `creation shows Loading and requests page 0 once`() {
-        assertEquals(BookListUIState.Loading(BookOrderUIModel.NEWEST_FIRST), viewModel.state.value)
+        assertEquals(loading(), viewModel.state.value)
         assertEquals(listOf(request(0)), repository.requests)
+    }
+
+    @Test
+    fun `takes the current year from the clock when the list is opened`() {
+        val before = Year.now().value
+        open(theme)
+        val after = Year.now().value
+
+        assertTrue(viewModel.state.value.currentYear in before..after)
     }
 
     @Test
@@ -136,13 +190,19 @@ class BookListViewModelTest {
     fun `first page failure ends in Error and Retry requests page 0 again`() {
         repository.complete(Outcome.Failure(CatalogError.Network))
         assertEquals(
-            BookListUIState.Error(ErrorUIModel.NoConnection, BookOrderUIModel.NEWEST_FIRST, null),
+            BookListUIState.Error(
+                error = ErrorUIModel.NoConnection,
+                order = BookOrderUIModel.NEWEST_FIRST,
+                reorder = null,
+                filter = BookListFilterUIModel(),
+                currentYear = currentYear,
+            ),
             viewModel.state.value,
         )
 
         viewModel.onEvent(BookListUIEvent.Retry)
 
-        assertEquals(BookListUIState.Loading(BookOrderUIModel.NEWEST_FIRST), viewModel.state.value)
+        assertEquals(loading(), viewModel.state.value)
         assertEquals(listOf(request(0), request(0)), repository.requests)
         repository.complete(page("1"))
         assertEquals(listOf("1"), books().books.map { it.id })
@@ -299,8 +359,18 @@ class BookListViewModelTest {
     fun `a theme starts loading and requests page 0 by popularity`() {
         open(theme)
 
-        assertEquals(BookListUIState.Loading(BookOrderUIModel.MOST_POPULAR), viewModel.state.value)
+        assertEquals(loading(BookOrderUIModel.MOST_POPULAR), viewModel.state.value)
         assertEquals(listOf(themeRequest(0)), repository.requests)
+    }
+
+    @Test
+    fun `a theme is requested without filters, on every page`() {
+        open(theme)
+        repository.complete(page("1", hasMore = true))
+
+        viewModel.onEvent(BookListUIEvent.LoadNextPage)
+
+        assertEquals(listOf(ComicFilterModel(), ComicFilterModel()), repository.filters)
     }
 
     @Test
@@ -355,5 +425,264 @@ class BookListViewModelTest {
             listOf(themeRequest(0), themeRequest(0), themeRequest(1), themeRequest(1)),
             repository.requests,
         )
+    }
+
+    @Test
+    fun `a filter requests page 0 and the following pages and orders keep it`() {
+        open(theme)
+        repository.complete(page("1"))
+
+        apply(european)
+        assertIs<BookListUIState.Loading>(viewModel.state.value)
+        repository.complete(page("2", hasMore = true))
+        viewModel.onEvent(BookListUIEvent.LoadNextPage)
+        repository.complete(page("3"))
+        change(BookOrderUIModel.NEWEST_FIRST)
+
+        assertEquals(
+            listOf(
+                themeRequest(0),
+                themeRequest(0),
+                themeRequest(1),
+                themeRequest(0, BookOrderModel.NEWEST_FIRST),
+            ),
+            repository.requests,
+        )
+        assertEquals(
+            listOf(ComicFilterModel(), europeanModel, europeanModel, europeanModel),
+            repository.filters,
+        )
+    }
+
+    @Test
+    fun `every criterion of the catalog reaches the request`() {
+        open(theme)
+        repository.complete(page("1", "2"))
+
+        apply(
+            BookListFilterUIModel(
+                origin = ComicOriginUIModel.EUROPEAN,
+                years = YearFilterUIModel.LastTwo,
+                audience = ComicAudienceUIModel.TEEN,
+            ),
+        )
+
+        assertEquals(
+            ComicFilterModel(
+                origin = ComicOriginModel.EUROPEAN,
+                years = YearRangeModel(from = currentYear - 1, to = null),
+                audience = ComicAudienceModel.TEEN,
+            ),
+            repository.filters.last(),
+        )
+    }
+
+    @Test
+    fun `applying the applied filter requests nothing`() {
+        open(theme)
+        repository.complete(page("1", "2"))
+
+        apply(BookListFilterUIModel())
+        apply(BookListFilterUIModel(years = YearFilterUIModel.Custom(from = null, to = null)))
+
+        assertEquals(listOf(themeRequest(0)), repository.requests)
+        assertEquals(BookListFilterUIModel(), books().filter)
+    }
+
+    @Test
+    fun `two empty years are no limit of years`() {
+        open(theme)
+        repository.complete(page("1", "2"))
+
+        apply(european.copy(years = YearFilterUIModel.Custom(from = null, to = null)))
+
+        assertEquals(europeanModel, repository.filters.last())
+        assertEquals(european, viewModel.state.value.filter)
+    }
+
+    @Test
+    fun `only available hides and shows books without requesting them again`() {
+        open(theme)
+        repository.complete(mixedPage())
+
+        apply(onlyAvailable)
+        assertEquals(listOf("1"), visibleIds())
+        remove(FilterCriterion.ONLY_AVAILABLE)
+
+        assertEquals(listOf("1", "2"), visibleIds())
+        assertEquals(listOf(themeRequest(0)), repository.requests)
+    }
+
+    @Test
+    fun `with only available the next page is requested with the same catalog filter`() {
+        open(theme)
+        repository.complete(page("1"))
+        apply(european)
+        repository.complete(mixedPage(hasMore = true))
+        apply(european.copy(onlyAvailable = true))
+
+        viewModel.onEvent(BookListUIEvent.LoadNextPage)
+        repository.complete(page("3"))
+
+        assertEquals(europeanModel, repository.filters.last())
+        assertEquals(listOf("1", "3"), visibleIds())
+        assertEquals(3, books().reviewedCount)
+    }
+
+    @Test
+    fun `only available keeps a next page in progress`() {
+        open(theme)
+        repository.complete(mixedPage(hasMore = true))
+        viewModel.onEvent(BookListUIEvent.LoadNextPage)
+
+        apply(onlyAvailable)
+        assertEquals(NextPageUIState.Loading, books().nextPage)
+        repository.complete(page("3"))
+
+        assertEquals(listOf("1", "3"), visibleIds())
+        assertEquals(listOf(themeRequest(0), themeRequest(1)), repository.requests)
+    }
+
+    @Test
+    fun `removing only available keeps a next page in progress`() {
+        open(theme)
+        repository.complete(mixedPage(hasMore = true))
+        apply(onlyAvailable)
+        viewModel.onEvent(BookListUIEvent.LoadNextPage)
+
+        remove(FilterCriterion.ONLY_AVAILABLE)
+        assertEquals(NextPageUIState.Loading, books().nextPage)
+        repository.complete(page("3"))
+
+        assertEquals(listOf("1", "2", "3"), visibleIds())
+        assertEquals(listOf(themeRequest(0), themeRequest(1)), repository.requests)
+    }
+
+    @Test
+    fun `only available keeps a reload in progress`() {
+        open(theme)
+        repository.complete(page("1"))
+        apply(european.copy(onlyAvailable = true))
+
+        remove(FilterCriterion.ONLY_AVAILABLE)
+        repository.complete(mixedPage())
+
+        assertEquals(listOf(themeRequest(0), themeRequest(0)), repository.requests)
+        assertEquals(listOf("1", "2"), visibleIds())
+        assertEquals(european, books().filter)
+    }
+
+    @Test
+    fun `a new filter discards the load in progress`() {
+        open(theme)
+        repository.complete(mixedPage(hasMore = true))
+        viewModel.onEvent(BookListUIEvent.LoadNextPage)
+
+        apply(european)
+        apply(BookListFilterUIModel(origin = ComicOriginUIModel.AMERICAN))
+        repository.complete(page("8"), request = 1)
+        repository.complete(page("9"), request = 2)
+        assertIs<BookListUIState.Loading>(viewModel.state.value)
+        repository.complete(page("3"))
+
+        assertEquals(listOf("3"), books().books.map { it.id })
+    }
+
+    @Test
+    fun `removing a criterion of the catalog keeps the others and requests page 0`() {
+        open(theme)
+        repository.complete(page("1", "2"))
+        apply(
+            BookListFilterUIModel(
+                origin = ComicOriginUIModel.EUROPEAN,
+                years = YearFilterUIModel.LastFive,
+                audience = ComicAudienceUIModel.ADULT,
+            ),
+        )
+        repository.complete(page("1"))
+
+        remove(FilterCriterion.YEARS)
+        remove(FilterCriterion.AUDIENCE)
+        remove(FilterCriterion.ORIGIN)
+
+        assertEquals(
+            listOf(
+                ComicFilterModel(
+                    origin = ComicOriginModel.EUROPEAN,
+                    audience = ComicAudienceModel.ADULT,
+                ),
+                europeanModel,
+                ComicFilterModel(),
+            ),
+            repository.filters.takeLast(3),
+        )
+        assertEquals(BookListFilterUIModel(), viewModel.state.value.filter)
+    }
+
+    @Test
+    fun `an empty filtered list can be cleared, reordered and filtered again`() {
+        open(theme)
+        repository.complete(page("1", "2"))
+        apply(european)
+        repository.complete(page())
+        assertIs<BookListUIState.Empty>(viewModel.state.value)
+
+        change(BookOrderUIModel.NEWEST_FIRST)
+        repository.complete(page())
+        apply(BookListFilterUIModel(origin = ComicOriginUIModel.MANGA))
+        repository.complete(page())
+        viewModel.onEvent(BookListUIEvent.ClearFilters)
+        repository.complete(page("1"))
+
+        assertEquals(5, repository.requests.size)
+        assertEquals(ComicFilterModel(), repository.filters.last())
+        assertEquals(themeRequest(0, BookOrderModel.NEWEST_FIRST), repository.requests.last())
+        assertEquals(listOf("1"), books().books.map { it.id })
+    }
+
+    @Test
+    fun `with a filter on, order and filter can change while loading and after a failure`() {
+        open(theme)
+        repository.complete(page("1", "2"))
+        apply(european)
+
+        change(BookOrderUIModel.NEWEST_FIRST)
+        repository.complete(Outcome.Failure(CatalogError.Network))
+        viewModel.onEvent(BookListUIEvent.Retry)
+        assertEquals(europeanModel, repository.filters.last())
+        repository.complete(Outcome.Failure(CatalogError.Network))
+        remove(FilterCriterion.ORIGIN)
+
+        assertEquals(ComicFilterModel(), repository.filters.last())
+        assertEquals(5, repository.requests.size)
+    }
+
+    @Test
+    fun `without a filter, none can be set where there is no control`() {
+        open(theme)
+
+        apply(european)
+        repository.complete(Outcome.Failure(CatalogError.Network))
+        apply(european)
+        viewModel.onEvent(BookListUIEvent.Retry)
+        repository.complete(page())
+        apply(european)
+
+        assertEquals(listOf(themeRequest(0), themeRequest(0)), repository.requests)
+        assertEquals(BookListFilterUIModel(), viewModel.state.value.filter)
+    }
+
+    @Test
+    fun `the books of an author never have a filter`() {
+        repository.complete(mixedPage())
+
+        apply(european)
+        apply(onlyAvailable)
+        remove(FilterCriterion.ONLY_AVAILABLE)
+        viewModel.onEvent(BookListUIEvent.ClearFilters)
+
+        assertEquals(listOf(request(0)), repository.requests)
+        assertEquals(BookListFilterUIModel(), books().filter)
+        assertEquals(listOf("1", "2"), visibleIds())
     }
 }

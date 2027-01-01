@@ -8,6 +8,14 @@ Integrado en [ficha.md](ficha.md), [experience.md](../experience.md) y
 Mockup: [ficha-tematicas.html](../mockups/ficha-tematicas.html) (aproximación web, 339 dp). Las
 demás posiciones y estilos que dibuja quedan descartados, solo como registro.
 
+**Libros infantiles (Approved, 2027-01-01):** un libro de las salas infantiles de la González
+Garcés muestra las pills de cómic y las infantiles que le correspondan, sin repetir nombres, y cada
+una abre una lista solo con libros infantiles. Las reglas de las secciones 2, 6 y 8 siguen iguales
+para los libros de adultos; las de los infantiles están en
+[explorar-infantil.md](explorar-infantil.md), sección 7, y su mockup
+[explorar-infantil.html](../mockups/explorar-infantil.html). La sección 2 ya no limita a "solo las
+14" en esos libros.
+
 Petición, transmitida por la sesión principal. A "¿Pido al designer un boceto de la temática en la
 ficha, con la opción A?" (solo las 14 temáticas de Explorar; al tocar una se abre su lista), el
 usuario respondió: "sí, pide el boceto al designer. Que proponga varias, pero en mente tengo algo

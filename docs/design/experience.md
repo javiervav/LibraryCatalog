@@ -28,6 +28,11 @@ Temáticas en la ficha (diseño Approved el 2026-12-30), integrado en "Explorar"
 sección; palabras del usuario, transmitidas por la sesión principal: "En cuanto a las temáticas,
 acepto las recomendadas: E2 y C".
 
+Selector "Cómics / Infantil", filtro de las listas de temática y temáticas de libros infantiles
+(diseños Approved el 2027-01-01), integrados en "Navegación", "Explorar", "Temáticas en la ficha" y
+"Filtro en las listas de temática"; palabras del usuario, transmitidas por la sesión principal:
+"Apruebo todo, incluido el filtro de los cómics".
+
 ## Principios
 
 1. **Llegar rápido al libro.** El campo de búsqueda es lo primero y lo más visible. Buscar
@@ -89,7 +94,9 @@ acepto las recomendadas: E2 y C".
 - Las peticiones solo se lanzan por una acción de la persona usuaria (buscar, abrir una
   ficha o una lista de obras, cambiar su orden, cargar más, reintentar, comprobar
   disponibilidad). **Única excepción (Approved 2026-12-29):** al abrir la app,
-  como mucho una vez al día, se consulta si hay novedades de cómic (sección siguiente).
+  como mucho una vez al día, se consulta si hay novedades de cómic (sección siguiente). Con el
+  filtro "Solo disponibles" (2027-01-01), una sola elección puede encadenar varias peticiones
+  ("Filtro en las listas de temática").
 
 ## Explorar (Approved 2026-12-30)
 
@@ -100,8 +107,12 @@ navegación:
 
 - Destinos de primer nivel: **Búsqueda, Explorar, Tarjeta de socio (botón redondo, de nuevo en el
   centro), Novedades y Favoritos**. Atrás desde Explorar vuelve a Búsqueda.
-- Para descubrir cómics sin saber qué buscar: 14 temáticas fijas; la lista de cada una es de
-  segundo nivel, sin barra inferior, y solo se pide al tocar la casilla.
+- Para descubrir sin saber qué buscar, con un selector de dos lados (Approved 2027-01-01):
+  "Cómics", con 14 temáticas, e "Infantil", con 12 (solo libros infantiles prestables). La lista de
+  cada una es de segundo nivel, sin barra inferior, y solo se pide al tocar la casilla.
+- Explorar abre siempre en "Cómics": la app no recuerda el lado ("La app no tiene que recordar.
+  Que abra siempre el primer elemento (cómics)."). Detalle en
+  [screens/explorar-infantil.md](screens/explorar-infantil.md).
 - El color de las temáticas es decorativo y exclusivo de ellas: las casillas de esta pantalla y
   las pills de la ficha (sección siguiente). En las casillas, la variante B de color se probó en
   el móvil y se descartó (2026-12-30): "Me gusta la opción de antes, la A".
@@ -110,13 +121,26 @@ navegación:
 
 Pantalla en [screens/ficha-tematicas.md](screens/ficha-tematicas.md).
 
-- Para saber de qué trata un cómic y seguir por ahí: la sección "Temáticas", después de los
+- Para saber de qué trata un libro y seguir por ahí: la sección "Temáticas", después de los
   ejemplares, para no mover la disponibilidad (principio 2). Con pills del color de cada temática.
 - Una obra muestra las mismas temáticas en cuyas listas aparece; sin ejemplares en la González
-  Garcés las muestra igual, aunque no esté en esas listas. Solo las 14 de Explorar; sin ninguna no
+  Garcés las muestra igual, aunque no esté en esas listas. Solo las de Explorar; sin ninguna no
   se muestra nada (principio 7).
+- Un libro infantil (por su sala en la González Garcés) muestra las de cómic y las infantiles, sin
+  repetir nombres, y desde él solo se llega a listas de libros infantiles (Approved 2027-01-01).
 - Tocar una pill abre la lista de esa temática, de segundo nivel; atrás vuelve a la ficha. Se
   puede encadenar ficha, lista y ficha, como con "Autores".
+
+## Filtro en las listas de temática (Approved 2027-01-01)
+
+Pantallas en [screens/filtro-tematicas.md](screens/filtro-tematicas.md) (cómics) y
+[screens/explorar-infantil.md](screens/explorar-infantil.md), sección 6 (infantiles).
+
+- Un botón "Filtrar" abre un panel inferior; nada se pide hasta "Aplicar". Lo activo queda a la
+  vista como chips que se quitan con un toque. No se recuerda al salir de la lista.
+- "Solo disponibles" oculta las no disponibles y sigue cargando al bajar. La app dice cuántas
+  lleva revisadas y deja salir en cualquier momento (principio 4).
+- No aparece en "Obras de {nombre}".
 
 ## Obras de un autor (Approved 2026-12-29)
 
