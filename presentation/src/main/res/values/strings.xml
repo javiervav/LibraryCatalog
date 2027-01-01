@@ -102,10 +102,12 @@
     <!-- Screen reader only; %1$s is the active order in lowercase. -->
     <string name="authorbooks_order_description">Ordenar: %1$s</string>
 
-    <!-- Explore screen. Texts fixed by docs/design/screens/explorar.md, sections 3 and 8 (Spanish).
-         The themes are in screen order. -->
+    <!-- Explore screen. Texts fixed by docs/design/screens/explorar.md, sections 3 and 8, and
+         docs/design/screens/explorar-infantil.md, sections 3 and 9 (Spanish). The themes are in
+         screen order. -->
     <string name="explore_title">Explorar</string>
-    <string name="explore_subtitle">Cómics por temática</string>
+    <string name="explore_side_comics">Cómics</string>
+    <string name="explore_side_children">Infantil</string>
     <string name="explore_theme_adventure">Aventuras</string>
     <string name="explore_theme_fantasy">Fantástico</string>
     <string name="explore_theme_science_fiction">Ciencia ficción</string>
@@ -120,6 +122,20 @@
     <string name="explore_theme_manga">Manga</string>
     <string name="explore_theme_romance">Romántico</string>
     <string name="explore_theme_erotic">Erótico</string>
+
+    <!-- Themes of the "Infantil" side, also the titles of their lists. -->
+    <string name="children_theme_stories">Cuentos</string>
+    <string name="children_theme_animals">Animales</string>
+    <string name="children_theme_adventure">Aventuras</string>
+    <string name="children_theme_fantasy">Fantasía</string>
+    <string name="children_theme_humor">Humor</string>
+    <string name="children_theme_mystery">Misterio</string>
+    <string name="children_theme_scary">Miedo</string>
+    <string name="children_theme_real_life">Vida real</string>
+    <string name="children_theme_world_around_me">El mundo que me rodea</string>
+    <string name="children_theme_poetry_and_songs">Poesía y canciones</string>
+    <string name="children_theme_surprise_books">Libros con sorpresa</string>
+    <string name="children_theme_comic">Cómic</string>
 
     <!-- List of a comic theme. Text fixed by docs/design/screens/explorar.md, section 8. -->
     <string name="themebooks_empty">No hay cómics de esta temática en la biblioteca</string>

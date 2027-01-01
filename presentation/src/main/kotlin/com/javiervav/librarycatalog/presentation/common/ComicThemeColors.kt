@@ -5,9 +5,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.ui.graphics.Color
 
-// The only place with the colours of the comic themes, used only by Explore and the theme pills of
-// the book detail (design explorar.md, colour variant A, and ficha-tematicas.md, style E2; values in
-// visual-criteria.md, section 1). They are decorative, with no green or red, which mean availability.
+// The only place with the colours of the themes, of comics and for children, used only by Explore and
+// the theme pills of the book detail (design explorar.md, colour variant A, explorar-infantil.md,
+// section 3, and ficha-tematicas.md, style E2; values in visual-criteria.md, section 1). They are
+// decorative, with no green or red, which mean availability.
 
 /** One of the eight tones: the icon colour and the soft background of the pill, light and dark. */
 private class ThemeTone(
@@ -79,6 +80,19 @@ private val ComicThemeUIModel.tone: ThemeTone
         ComicThemeUIModel.HORROR -> Slate
     }
 
+/** A theme that matches a comic one has its tone. */
+private val ChildrenThemeUIModel.tone: ThemeTone
+    get() = when (this) {
+        ChildrenThemeUIModel.STORIES, ChildrenThemeUIModel.WORLD_AROUND_ME -> Blue
+        ChildrenThemeUIModel.MYSTERY -> Indigo
+        ChildrenThemeUIModel.FANTASY, ChildrenThemeUIModel.COMIC -> Violet
+        ChildrenThemeUIModel.POETRY_AND_SONGS -> Magenta
+        ChildrenThemeUIModel.ADVENTURE, ChildrenThemeUIModel.SURPRISE_BOOKS -> Orange
+        ChildrenThemeUIModel.ANIMALS, ChildrenThemeUIModel.HUMOR -> Ochre
+        ChildrenThemeUIModel.REAL_LIFE -> Cyan
+        ChildrenThemeUIModel.SCARY -> Slate
+    }
+
 /**
  * Colour of the icon, in the tile of Explore and in the pill of the book detail, for the light or
  * dark theme of the system.
@@ -86,6 +100,12 @@ private val ComicThemeUIModel.tone: ThemeTone
 @Composable
 @ReadOnlyComposable
 internal fun ComicThemeUIModel.iconColor(): Color =
+    if (isSystemInDarkTheme()) tone.dark else tone.light
+
+/** Colour of the icon of a children's theme, for the light or dark theme of the system. */
+@Composable
+@ReadOnlyComposable
+internal fun ChildrenThemeUIModel.iconColor(): Color =
     if (isSystemInDarkTheme()) tone.dark else tone.light
 
 /** Soft background of the pill, for the light or dark theme of the system. */

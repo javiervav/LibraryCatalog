@@ -1,6 +1,9 @@
 package com.javiervav.librarycatalog.presentation.navigation
 
 import androidx.navigation3.runtime.NavKey
+import com.javiervav.librarycatalog.domain.model.hasChildrenList
+import com.javiervav.librarycatalog.presentation.common.ThemeTargetUIModel
+import com.javiervav.librarycatalog.presentation.common.toModel
 
 /** What happens when a bar item is tapped (ADR-036, ADR-044). */
 internal enum class TabClickAction {
@@ -58,4 +61,22 @@ internal fun canOpenDetail(top: NavKey?): Boolean = top !is Detail
  * False when the top entry is already a list of books, of an author or of a theme: a double tap, or
  * a theme pill and an author row of the detail tapped in quick succession, open a single list.
  */
-internal fun canOpenBookList(top: NavKey?): Boolean = top !is AuthorBooks && top !is ThemeBooks
+internal fun canOpenBookList(top: NavKey?): Boolean = top !is AuthorBooks &&
+    top !is ThemeBooks &&
+    top !is ChildrenThemeBooks &&
+    top !is ChildrenComicBooks
+
+/**
+ * Key of the list a theme leads to (navigation.md, 6g), or null if there is none: comics for
+ * children are only listed for a theme with a children's list (ADR-082).
+ */
+internal fun themeListKey(target: ThemeTargetUIModel, visitId: String): AppNavKey? = when (target) {
+    is ThemeTargetUIModel.Comics -> ThemeBooks(target.theme.name, visitId)
+    is ThemeTargetUIModel.Children -> ChildrenThemeBooks(target.theme.name, visitId)
+    is ThemeTargetUIModel.ChildrenComics ->
+        if (target.theme.toModel().hasChildrenList) {
+            ChildrenComicBooks(target.theme.name, visitId)
+        } else {
+            null
+        }
+}
