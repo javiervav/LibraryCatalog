@@ -4,6 +4,7 @@ import androidx.lifecycle.viewModelScope
 import com.javiervav.librarycatalog.domain.common.Outcome
 import com.javiervav.librarycatalog.domain.error.CatalogError
 import com.javiervav.librarycatalog.domain.model.BookOrderModel
+import com.javiervav.librarycatalog.domain.model.ComicFilterModel
 import com.javiervav.librarycatalog.domain.model.SearchPageModel
 import com.javiervav.librarycatalog.domain.usecase.GetBooksByAuthorUseCase
 import com.javiervav.librarycatalog.domain.usecase.GetComicsByThemeUseCase
@@ -98,7 +99,7 @@ class BookListViewModel @AssistedInject constructor(
         page: Int,
     ): Outcome<SearchPageModel, CatalogError> = when (source) {
         is BookListSource.Author -> getBooksByAuthor(source.id, order, page)
-        is BookListSource.Theme -> getComicsByTheme(source.theme, order, page)
+        is BookListSource.Theme -> getComicsByTheme(source.theme, ComicFilterModel(), order, page)
     }
 
     @AssistedFactory

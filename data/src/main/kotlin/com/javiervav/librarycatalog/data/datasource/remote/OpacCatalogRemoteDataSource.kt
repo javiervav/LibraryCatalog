@@ -41,8 +41,8 @@ internal class OpacCatalogRemoteDataSource @Inject constructor(
 
     override suspend fun search(query: String, offset: Int): SearchPageDto = requestSearch(searchUrl(query, offset))
 
-    override suspend fun searchByGenre(genre: String, sortBy: String, offset: Int): SearchPageDto =
-        requestSearch(genreSearchUrl(genre, sortBy, offset))
+    override suspend fun searchByTheme(request: ThemeSearchRequest): SearchPageDto =
+        requestSearch(themeSearchUrl(request))
 
     private suspend fun requestSearch(url: HttpUrl): SearchPageDto {
         val request = Request.Builder().url(url).get().build()
@@ -124,20 +124,31 @@ internal fun searchUrl(query: String, offset: Int, sortBy: String? = null): Http
         .build()
 
 /**
- * All the books of [genre] at González Garcés, in the form tried on the web (ADR-071): the
- * library goes in a `limit`, not in `branch_group_limit`, and the genre name is encoded twice.
+ * The books of a theme at González Garcés, in the form tried on the web (ADR-071, ADR-078): the
+ * library goes in a `limit`, not in `branch_group_limit`, and each genre name is encoded twice.
  */
-internal fun genreSearchUrl(genre: String, sortBy: String, offset: Int): HttpUrl =
-    OPAC_BASE_URL.toHttpUrl().newBuilder()
+internal fun themeSearchUrl(request: ThemeSearchRequest): HttpUrl {
+    val builder = OPAC_BASE_URL.toHttpUrl().newBuilder()
         .addPathSegments(SEARCH_PATH)
         .addQueryParameter("idx", "")
         .addQueryParameter("q", "*")
         .addQueryParameter("limit", LIBRARY_LIMIT)
+    for (genre in request.genres) {
         // Not addEncodedQueryParameter: each "%" of encodeGenre has to become "%25".
-        .addQueryParameter("limit", "index-term-genre.raw:${encodeGenre(genre)}")
-        .addQueryParameter("sort_by", sortBy)
-        .addQueryParameter("offset", offset.toString())
+        builder.addQueryParameter("limit", "index-term-genre.raw:${encodeGenre(genre)}")
+    }
+    // A single audience goes as it is; several need the "mc-" form to add up. No other "mc-" limit
+    // can go with them: the OPAC joins all of them with "or", even across fields.
+    val audienceIndex = if (request.audiences.size > 1) "mc-ta.raw" else "ta.raw"
+    for (audience in request.audiences) {
+        builder.addQueryParameter("limit", "$audienceIndex:$audience")
+    }
+    request.years?.let { builder.addQueryParameter("limit-yr", "${it.first}-${it.last}") }
+    return builder
+        .addQueryParameter("sort_by", request.sortBy)
+        .addQueryParameter("offset", request.offset.toString())
         .build()
+}
 
 /**
  * Detail page with only the copies of González Garcés. Without the filter the OPAC lists the

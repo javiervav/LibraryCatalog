@@ -6,6 +6,7 @@ import com.javiervav.librarycatalog.domain.model.AuthorId
 import com.javiervav.librarycatalog.domain.model.BookDetailModel
 import com.javiervav.librarycatalog.domain.model.BookId
 import com.javiervav.librarycatalog.domain.model.BookOrderModel
+import com.javiervav.librarycatalog.domain.model.ComicFilterModel
 import com.javiervav.librarycatalog.domain.model.ComicThemeModel
 import com.javiervav.librarycatalog.domain.model.SearchPageModel
 import com.javiervav.librarycatalog.domain.model.aBookSummaryModel
@@ -32,6 +33,7 @@ class BookListViewModelTest {
     /** Repository whose calls stay suspended until the test completes them. */
     private class ControlledRepository : CatalogRepository {
         val requests = mutableListOf<Request>()
+        val filters = mutableListOf<ComicFilterModel>()
         private val results =
             mutableListOf<CompletableDeferred<Outcome<SearchPageModel, CatalogError>>>()
 
@@ -65,10 +67,13 @@ class BookListViewModelTest {
 
         override suspend fun getComicsByTheme(
             theme: ComicThemeModel,
+            filter: ComicFilterModel,
             order: BookOrderModel,
             page: Int,
-        ): Outcome<SearchPageModel, CatalogError> =
-            suspendRequest(Request(BookListSource.Theme(theme), order, page))
+        ): Outcome<SearchPageModel, CatalogError> {
+            filters += filter
+            return suspendRequest(Request(BookListSource.Theme(theme), order, page))
+        }
 
         override suspend fun getBookDetail(id: BookId): Outcome<BookDetailModel, CatalogError> =
             error("Not used by the book list tests")
@@ -301,6 +306,16 @@ class BookListViewModelTest {
 
         assertEquals(BookListUIState.Loading(BookOrderUIModel.MOST_POPULAR), viewModel.state.value)
         assertEquals(listOf(themeRequest(0)), repository.requests)
+    }
+
+    @Test
+    fun `a theme is requested without filters, on every page`() {
+        open(theme)
+        repository.complete(page("1", hasMore = true))
+
+        viewModel.onEvent(BookListUIEvent.LoadNextPage)
+
+        assertEquals(listOf(ComicFilterModel(), ComicFilterModel()), repository.filters)
     }
 
     @Test

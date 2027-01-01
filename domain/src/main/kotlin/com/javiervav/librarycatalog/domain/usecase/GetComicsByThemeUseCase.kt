@@ -3,6 +3,7 @@ package com.javiervav.librarycatalog.domain.usecase
 import com.javiervav.librarycatalog.domain.common.Outcome
 import com.javiervav.librarycatalog.domain.error.CatalogError
 import com.javiervav.librarycatalog.domain.model.BookOrderModel
+import com.javiervav.librarycatalog.domain.model.ComicFilterModel
 import com.javiervav.librarycatalog.domain.model.ComicThemeModel
 import com.javiervav.librarycatalog.domain.model.SearchPageModel
 import com.javiervav.librarycatalog.domain.repository.CatalogRepository
@@ -13,7 +14,9 @@ class GetComicsByThemeUseCase @Inject constructor(
 ) {
     suspend operator fun invoke(
         theme: ComicThemeModel,
+        filter: ComicFilterModel,
         order: BookOrderModel,
         page: Int,
-    ): Outcome<SearchPageModel, CatalogError> = repository.getComicsByTheme(theme, order, page)
+    ): Outcome<SearchPageModel, CatalogError> =
+        repository.getComicsByTheme(theme, filter, order, page)
 }

@@ -1,5 +1,6 @@
 package com.javiervav.librarycatalog.data.model
 
+import com.javiervav.librarycatalog.domain.model.ComicOriginModel
 import com.javiervav.librarycatalog.domain.model.ComicThemeModel
 
 /**
@@ -21,6 +22,13 @@ internal fun ComicThemeModel.genreName(): String = when (this) {
     ComicThemeModel.MANGA -> "Cómic manga"
     ComicThemeModel.ROMANCE -> "Cómic romántico"
     ComicThemeModel.EROTIC -> "Cómic erótico"
+}
+
+/** Exact Spanish name of the origin genre, sent together with the one of the theme. */
+internal fun ComicOriginModel.genreName(): String = when (this) {
+    ComicOriginModel.EUROPEAN -> "Cómic europeo"
+    ComicOriginModel.AMERICAN -> "Cómic americano"
+    ComicOriginModel.MANGA -> "Cómic manga"
 }
 
 /** Themes whose [genreName] is exactly one of [subjects]. */

@@ -6,6 +6,7 @@ import com.javiervav.librarycatalog.domain.model.AuthorId
 import com.javiervav.librarycatalog.domain.model.BookDetailModel
 import com.javiervav.librarycatalog.domain.model.BookId
 import com.javiervav.librarycatalog.domain.model.BookOrderModel
+import com.javiervav.librarycatalog.domain.model.ComicFilterModel
 import com.javiervav.librarycatalog.domain.model.ComicThemeModel
 import com.javiervav.librarycatalog.domain.model.SearchPageModel
 
@@ -25,11 +26,12 @@ interface CatalogRepository {
     suspend fun getBooksByAuthor(authorId: AuthorId, order: BookOrderModel, page: Int): Outcome<SearchPageModel, CatalogError>
 
     /**
-     * Comics of [theme] at González Garcés. page is 0-based. Main-safe. totalCount is the
-     * announced total, or null. Never fails with CatalogError.NotFound.
+     * Comics of [theme] at González Garcés, narrowed by [filter]. page is 0-based. Main-safe.
+     * totalCount is the announced total, or null. Never fails with CatalogError.NotFound.
      */
     suspend fun getComicsByTheme(
         theme: ComicThemeModel,
+        filter: ComicFilterModel,
         order: BookOrderModel,
         page: Int,
     ): Outcome<SearchPageModel, CatalogError>

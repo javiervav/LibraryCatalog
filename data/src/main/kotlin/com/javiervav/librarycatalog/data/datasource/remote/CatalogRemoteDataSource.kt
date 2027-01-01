@@ -18,9 +18,9 @@ internal interface CatalogRemoteDataSource {
 
     /**
      * Same parser, single-result handling (ADR-030) and errors as [search]. Only the URL differs,
-     * see [genreSearchUrl].
+     * see [themeSearchUrl].
      */
-    suspend fun searchByGenre(genre: String, sortBy: String, offset: Int): SearchPageDto
+    suspend fun searchByTheme(request: ThemeSearchRequest): SearchPageDto
 
     /** Throws IOException (network) or SourceException (HTTP not 2xx, any 3xx included, unexpected HTML). */
     suspend fun getBookDetail(biblionumber: String): BookDetailDto
