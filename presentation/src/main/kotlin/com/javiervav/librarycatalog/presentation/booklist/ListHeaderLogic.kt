@@ -11,6 +11,9 @@ internal sealed interface BookCountUIModel {
 
     /** "{d} disponibles de {M} obras", with "only available". [available] is never 0. */
     data class Available(val available: Int, val total: Int) : BookCountUIModel
+
+    /** "1 disponible de 1 obra": the plural of [Available] agrees with the available books only. */
+    data object OnlyBookAvailable : BookCountUIModel
 }
 
 /** "Revisadas {r} de {M}", so that the books found so far are not taken for all of them. */
@@ -65,7 +68,13 @@ internal val BookListUIState.headerCount: BookCountUIModel?
             val available = visibleBooks.size
             shownCount
                 ?.takeIf { available > 0 }
-                ?.let { BookCountUIModel.Available(available, total = it) }
+                ?.let {
+                    if (it == 1) {
+                        BookCountUIModel.OnlyBookAvailable
+                    } else {
+                        BookCountUIModel.Available(available, total = it)
+                    }
+                }
         } else {
             shownCount?.let { BookCountUIModel.Total(it) }
         }

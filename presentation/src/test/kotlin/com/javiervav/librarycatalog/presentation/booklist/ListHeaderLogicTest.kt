@@ -165,6 +165,14 @@ class ListHeaderLogicTest {
     }
 
     @Test
+    fun `a list of one available book is counted in the singular`() {
+        assertEquals(
+            BookCountUIModel.OnlyBookAvailable,
+            books(available = 1, announcedCount = 1, hasMore = false).headerCount,
+        )
+    }
+
+    @Test
     fun `with everything loaded the total is the number of books`() {
         assertEquals(
             BookCountUIModel.Available(5, total = 9),

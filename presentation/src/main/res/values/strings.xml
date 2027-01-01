@@ -165,6 +165,7 @@
         <item quantity="one">%1$d disponible de %2$d obras</item>
         <item quantity="other">%1$d disponibles de %2$d obras</item>
     </plurals>
+    <string name="filter_only_book_available">1 disponible de 1 obra</string>
     <string name="filter_reviewed_count">Revisadas %1$d de %2$d</string>
     <string name="filter_searching_available">Buscando disponibles…</string>
     <string name="filter_empty_comics">Ningún cómic con estos filtros</string>

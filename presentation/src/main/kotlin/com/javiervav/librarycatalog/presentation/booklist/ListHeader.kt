@@ -134,6 +134,8 @@ private fun BookCount(
             count.available,
             count.total,
         )
+        BookCountUIModel.OnlyBookAvailable ->
+            stringResource(R.string.filter_only_book_available)
     }
     Column(modifier = modifier) {
         Text(
