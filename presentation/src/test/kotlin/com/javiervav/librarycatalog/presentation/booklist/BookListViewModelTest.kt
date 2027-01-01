@@ -19,9 +19,11 @@ import com.javiervav.librarycatalog.domain.usecase.GetComicsByThemeUseCase
 import com.javiervav.librarycatalog.presentation.MainDispatcherRule
 import com.javiervav.librarycatalog.presentation.common.ErrorUIModel
 import com.javiervav.librarycatalog.presentation.common.NextPageUIState
+import java.time.Year
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertIs
+import kotlin.test.assertTrue
 import kotlinx.coroutines.CompletableDeferred
 import org.junit.Before
 import org.junit.Rule
@@ -101,7 +103,7 @@ class BookListViewModelTest {
     @Before
     fun openAuthor() = open(BookListSource.Author(authorId))
 
-    /** The one the list counts "the last N years" from, so that no test reads the clock. */
+    /** The one the list counts "the last N years" from, so that expectations do not read the clock. */
     private val currentYear: Int
         get() = viewModel.state.value.currentYear
 
@@ -164,6 +166,15 @@ class BookListViewModelTest {
     fun `creation shows Loading and requests page 0 once`() {
         assertEquals(loading(), viewModel.state.value)
         assertEquals(listOf(request(0)), repository.requests)
+    }
+
+    @Test
+    fun `takes the current year from the clock when the list is opened`() {
+        val before = Year.now().value
+        open(theme)
+        val after = Year.now().value
+
+        assertTrue(viewModel.state.value.currentYear in before..after)
     }
 
     @Test
