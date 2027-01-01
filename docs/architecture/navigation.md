@@ -834,7 +834,7 @@ graph LR
 @Serializable
 data class ChildrenThemeBooks(val themeId: String, val visitId: String) : AppNavKey
 
-/** Comics from 6 to 13. [themeId] is the name of a ComicThemeUIModel. [visitId]: ADR-067. */
+/** Comics from 6 to 13. [themeId] is the name of a ComicThemeUIModel, never EROTIC (ADR-082). [visitId]: ADR-067. */
 @Serializable
 data class ChildrenComicBooks(val themeId: String, val visitId: String) : AppNavKey
 

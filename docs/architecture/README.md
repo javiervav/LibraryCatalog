@@ -96,14 +96,15 @@ en debate y no deben implementarse.
 | [ADR-079](adr/ADR-079-solo-disponibles-en-la-app.md) | "Solo disponibles" en la app, con peticiones seguidas (sustituye en parte a ADR-007) | Accepted (opción A, sin tope; misma cita que ADR-078) | 2027-01-01 | ADR-001, ADR-007, ADR-014, ADR-072, ADR-078 |
 | [ADR-080](adr/ADR-080-tematicas-en-la-ficha-infantil.md) | Temáticas en la ficha de un libro infantil (amplía ADR-075) | Accepted (opción A; misma cita que ADR-078; **listo**, pasos I2 e I5) | 2027-01-01 | ADR-001, ADR-071, ADR-074, ADR-075, ADR-076 |
 | [ADR-081](adr/ADR-081-publico-infantil-sin-la-comicteca.md) | "Público: Infantil" de los cómics, sin la Comicteca (sustituye en parte a ADR-078) | Accepted (opción A; misma cita que ADR-076; paso L5 de `ui-models.md` 7.21 **LISTO**) | 2027-01-01 | ADR-071, ADR-078 |
+| [ADR-082](adr/ADR-082-erotico-fuera-del-lado-infantil.md) | "Erótico" fuera del lado infantil (sustituye en parte a ADR-076 y ADR-080) | Accepted (opción A; "sí, quita Erótico del lado infantil y sigue"; pasos I2 e I5 de `ui-models.md` 7.22) | 2027-01-01 | ADR-071, ADR-076, ADR-080 |
 
 ## Documentos
 
 **Filtro de temáticas (2027-01-01): vigente, L1 a L5 LISTOS, en orden** (ADR-078, ADR-079 y ADR-081 Accepted; diseño Approved).
 `contracts.md` 3i, 4i y 4k, `ui-models.md` 5m y 7.21, y filas "Desde L" de `conventions.md`.
 
-**Explorar infantil (2027-01-01): vigente, I1 a I5 LISTOS, en orden, con 7.21 ya fusionado en `main`** (ADR-076, ADR-077, ADR-080
-y ADR-081 Accepted; diseño Approved). `contracts.md` 3j, 4j y 4k, `ui-models.md` 5n y 7.22, `navigation.md` 6g, y filas "Desde I" de
+**Explorar infantil (2027-01-01): vigente, I1 a I5 LISTOS, en orden, con 7.21 ya fusionado en `main`** (ADR-076, ADR-077, ADR-080,
+ADR-081 y ADR-082 Accepted; diseño Approved). `contracts.md` 3j, 4j y 4k, `ui-models.md` 5n y 7.22, `navigation.md` 6g, y filas "Desde I" de
 `conventions.md`. Hechos de los dos en `koha-opac.md`.
 
 **Temáticas en la ficha (2026-12-30): vigente** (ADR-075 Accepted; diseño Approved). `contracts.md` 3h y 4h,

@@ -1,5 +1,5 @@
 # ADR-076: De dónde salen los libros infantiles de una temática
-- Status: Accepted
+- Status: Accepted (cómics de una temática: todas menos "Erótico", sustituido en parte por ADR-082, 2027-01-01)
 - Date: 2027-01-01
 - Depends on: ADR-001, ADR-007, ADR-014, ADR-030, ADR-071
 

@@ -43,7 +43,8 @@ por la sesión principal: "En cuanto a las temáticas, acepto las recomendadas: 
 
 Temáticas en libros infantiles (Approved, 2027-01-01): si el libro está en las salas infantiles de
 la González Garcés, muestra las pills de cómic y las infantiles, sin repetir nombres, y abren listas
-solo con libros infantiles. Palabras del usuario: "Hay alguna forma de mostrar todas las que
+solo con libros infantiles. En esos libros nunca hay pill "Erótico" ("sí, quita Erótico del lado
+infantil y sigue"). Palabras del usuario: "Hay alguna forma de mostrar todas las que
 correspondan y, si se hace click, sólo se muestren las infantiles?" y "Apruebo todo, incluido el
 filtro de los cómics". Detalle en [explorar-infantil.md](explorar-infantil.md), sección 7.
 
@@ -142,7 +143,7 @@ Los campos se apilan en vertical (no en columnas) para que aguanten fuentes gran
 - **Temáticas:** una obra muestra las mismas temáticas en cuyas listas aparece, salvo que no tenga
   ejemplares en la González Garcés: entonces las muestra igual, aunque no esté en esas listas. Solo
   las de Explorar (las 14 de cómics, por su nombre en castellano; en libros infantiles, además las
-  12 infantiles); sin ninguna, ni título ni hueco. La correspondencia técnica la decide el
+  12 infantiles y nunca "Erótico"); sin ninguna, ni título ni hueco. La correspondencia técnica la decide el
   architect.
 - **Varios ISBN:** uno por línea.
 - **Resumen largo:** recortado a unas 6 líneas con "Leer más"; al pulsar, se amplía en la

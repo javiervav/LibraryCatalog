@@ -422,7 +422,7 @@ y `.md` hace que GitHub lo muestre con formato.
 ### Filtro y listas infantiles (2027-01-01)
 
 > Filas "Desde L": **vigentes** desde su paso (`ui-models.md`, 7.21; ADR-078, ADR-079 y ADR-081 Accepted). Filas "Desde I":
-> **vigentes** desde su paso (7.22; ADR-076, ADR-077 y ADR-080 Accepted).
+> **vigentes** desde su paso (7.22; ADR-076, ADR-077, ADR-080 y ADR-082 Accepted).
 
 | Regla | Motivo | ADR |
 |-------|--------|-----|
@@ -434,6 +434,7 @@ y `.md` hace que GitHub lo muestre con formato.
 | **Desde I1.** Toda lista infantil lleva `itype.raw:LP` y un público. "Cómic" y los cómics de una temática, nunca de 0 a 5 | Sin libros de adultos | [ADR-076](adr/ADR-076-libros-infantiles-por-tematica.md) |
 | **Desde I1.** Toda lista infantil lleva `rtype:a`, sin `mc-`. Ninguna otra consulta lo lleva | Sin vídeos | [ADR-077](adr/ADR-077-solo-libros-en-las-listas-infantiles.md) |
 | **Desde I2.** Un libro es infantil por la sala de un ejemplar de la González Garcés. Ninguna petición más para saber el público | Pocas peticiones | [ADR-080](adr/ADR-080-tematicas-en-la-ficha-infantil.md) |
+| **Desde I2.** "Erótico" no existe en lo infantil: ni lista ni pill. La regla está solo en `hasChildrenList` | Decisión del usuario | [ADR-082](adr/ADR-082-erotico-fuera-del-lado-infantil.md) |
 
 ## Portadas — vigente (2026-12-17)
 
