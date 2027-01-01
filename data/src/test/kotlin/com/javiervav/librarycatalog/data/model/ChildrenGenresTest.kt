@@ -5,6 +5,7 @@ import com.javiervav.librarycatalog.data.fixture
 import com.javiervav.librarycatalog.domain.model.ChildrenListModel
 import com.javiervav.librarycatalog.domain.model.ChildrenThemeModel
 import com.javiervav.librarycatalog.domain.model.ComicThemeModel
+import com.javiervav.librarycatalog.domain.model.hasChildrenList
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
@@ -45,7 +46,7 @@ class ChildrenGenresTest {
             "Cuentos de animales",
             ChildrenListModel.Theme(ChildrenThemeModel.ANIMALS).genreName(),
         )
-        for (theme in ComicThemeModel.entries) {
+        for (theme in ComicThemeModel.entries.filter { it.hasChildrenList }) {
             assertEquals(theme.genreName(), ChildrenListModel.Comics(theme).genreName())
         }
     }

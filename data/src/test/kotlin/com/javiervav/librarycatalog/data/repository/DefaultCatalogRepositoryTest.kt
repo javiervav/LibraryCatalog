@@ -29,6 +29,8 @@ import com.javiervav.librarycatalog.domain.model.ComicOriginModel
 import com.javiervav.librarycatalog.domain.model.ComicThemeModel
 import com.javiervav.librarycatalog.domain.model.CopyStatusModel
 import com.javiervav.librarycatalog.domain.model.YearRangeModel
+import com.javiervav.librarycatalog.domain.model.hasChildrenList
+import com.javiervav.librarycatalog.domain.model.includesUpTo5
 import java.io.IOException
 import java.time.Clock
 import java.time.Instant
@@ -384,6 +386,20 @@ class DefaultCatalogRepositoryTest {
 
     private val adventure = ChildrenListModel.Theme(ChildrenThemeModel.ADVENTURE)
 
+    private val childrenComics = ComicThemeModel.entries
+        .filter { it.hasChildrenList }
+        .map { ChildrenListModel.Comics(it) }
+
+    /** Raw start of every children's url, up to the genre name. */
+    private val childrenUrlStart = "idx=kw&q=*" +
+        "&op=not&idx=callnum&q=CE&op=not&idx=callnum&q=CA" +
+        "&op=not&idx=callnum&q=CM&op=not&idx=callnum&q=CU" +
+        "&limit=branch%3ABC&limit=index-term-genre.raw%3A"
+
+    private val childrenTypes = "&limit=itype.raw%3ALP&limit=rtype%3Aa"
+
+    private val childrenUrlEnd = "&sort_by=popularity_dsc&offset=0"
+
     @Test
     fun `a children's list sends the url tried on the web`() = runTest {
         val filter = ChildrenFilterModel(years = YearRangeModel(from = 2022, to = null))
@@ -391,15 +407,63 @@ class DefaultCatalogRepositoryTest {
         val url = themeSearchUrl(childrenRequestFor(adventure, filter))
 
         assertEquals(
-            "idx=kw&q=*" +
-                "&op=not&idx=callnum&q=CE&op=not&idx=callnum&q=CA" +
-                "&op=not&idx=callnum&q=CM&op=not&idx=callnum&q=CU" +
-                "&limit=branch%3ABC&limit=index-term-genre.raw%3AAventuras" +
-                "&limit=itype.raw%3ALP&limit=rtype%3Aa" +
+            childrenUrlStart + "Aventuras" + childrenTypes +
                 "&limit=mc-ta.raw%3Aa&limit=mc-ta.raw%3Ab&limit=mc-ta.raw%3Ac" +
-                "&limit-yr=2022-2027&sort_by=popularity_dsc&offset=0",
+                "&limit-yr=2022-2027" + childrenUrlEnd,
             url.encodedQuery,
         )
+    }
+
+    @Test
+    fun `a children's list of one age sends it without the mc form`() = runTest {
+        val filter = ChildrenFilterModel(age = ChildrenAgeModel.UP_TO_5)
+
+        val url = themeSearchUrl(childrenRequestFor(adventure, filter))
+
+        assertEquals(
+            childrenUrlStart + "Aventuras" + childrenTypes + "&limit=ta.raw%3Aa" + childrenUrlEnd,
+            url.encodedQuery,
+        )
+    }
+
+    @Test
+    fun `a list of children's comics sends the two ages from 6 to 13`() = runTest {
+        val list = ChildrenListModel.Comics(ComicThemeModel.MANGA)
+
+        val url = themeSearchUrl(childrenRequestFor(list))
+
+        assertEquals(
+            childrenUrlStart + "C%25F3mic%2520manga" + childrenTypes +
+                "&limit=mc-ta.raw%3Ab&limit=mc-ta.raw%3Ac" + childrenUrlEnd,
+            url.encodedQuery,
+        )
+    }
+
+    @Test
+    fun `every children's list and age asks only for loanable books for children`() = runTest {
+        val lists = ChildrenThemeModel.entries.map { ChildrenListModel.Theme(it) } + childrenComics
+
+        for (list in lists) {
+            val admittedAges = ChildrenAgeModel.entries
+                .filter { list.includesUpTo5 || it != ChildrenAgeModel.UP_TO_5 }
+            // Null: no age chosen.
+            for (age in admittedAges + null) {
+                val url = themeSearchUrl(childrenRequestFor(list, ChildrenFilterModel(age = age)))
+
+                val case = "$list, $age"
+                val query = url.encodedQuery.orEmpty()
+                assertTrue(query.startsWith(childrenUrlStart), "$case: $query")
+                val limits = url.queryParameterValues("limit").filterNotNull()
+                assertTrue("itype.raw:LP" in limits, case)
+                assertTrue("rtype:a" in limits, case)
+                val audiences = limits
+                    .filter { it.startsWith("ta.raw:") || it.startsWith("mc-ta.raw:") }
+                    .map { it.substringAfter(':') }
+                assertTrue(audiences.isNotEmpty(), case)
+                // Never "d" (14 to 17) nor "e" (adults).
+                assertTrue(audiences.all { it in listOf("a", "b", "c") }, "$case: $audiences")
+            }
+        }
     }
 
     @Test
@@ -450,8 +514,7 @@ class DefaultCatalogRepositoryTest {
 
     @Test
     fun `up to 5 is not admitted in the lists that start at 6`() = runTest {
-        val lists = listOf(ChildrenListModel.Theme(ChildrenThemeModel.COMIC)) +
-            ComicThemeModel.entries.map { ChildrenListModel.Comics(it) }
+        val lists = listOf(ChildrenListModel.Theme(ChildrenThemeModel.COMIC)) + childrenComics
         val filter = ChildrenFilterModel(age = ChildrenAgeModel.UP_TO_5)
         val remote = FakeRemote { page }
         val repository = repository(remote)
