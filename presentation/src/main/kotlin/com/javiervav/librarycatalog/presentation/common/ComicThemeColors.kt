@@ -102,7 +102,10 @@ private val ChildrenThemeUIModel.tone: ThemeTone
 internal fun ComicThemeUIModel.iconColor(): Color =
     if (isSystemInDarkTheme()) tone.dark else tone.light
 
-/** Colour of the icon of a children's theme, for the light or dark theme of the system. */
+/**
+ * Colour of the icon of a children's theme, in the tile of Explore and in the pill of the book
+ * detail, for the light or dark theme of the system.
+ */
 @Composable
 @ReadOnlyComposable
 internal fun ChildrenThemeUIModel.iconColor(): Color =
@@ -112,4 +115,10 @@ internal fun ChildrenThemeUIModel.iconColor(): Color =
 @Composable
 @ReadOnlyComposable
 internal fun ComicThemeUIModel.softColor(): Color =
+    if (isSystemInDarkTheme()) tone.softDark else tone.softLight
+
+/** Soft background of the pill of a children's theme, for the light or dark theme of the system. */
+@Composable
+@ReadOnlyComposable
+internal fun ChildrenThemeUIModel.softColor(): Color =
     if (isSystemInDarkTheme()) tone.softDark else tone.softLight

@@ -58,6 +58,9 @@
     <!-- Themes section, after the copies (docs/design/screens/ficha-tematicas.md, section 8). -->
     <string name="detail_section_themes">Temáticas</string>
     <string name="detail_theme_description">Ver cómics de la temática %1$s</string>
+    <!-- Pills of a book for children (docs/design/screens/explorar-infantil.md, section 9). -->
+    <string name="detail_theme_description_children">Ver libros infantiles de la temática %1$s</string>
+    <string name="detail_theme_description_children_comics">Ver cómics infantiles de la temática %1$s</string>
     <string name="detail_section_data">Datos</string>
     <string name="detail_label_responsibility">Autoría</string>
     <string name="detail_label_publisher">Editorial</string>

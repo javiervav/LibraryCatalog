@@ -198,10 +198,7 @@ fun AppNavigation() {
                 viewModel = viewModel,
                 onBack = ::goBack,
                 onAuthorClick = ::openAuthorBooks,
-                // The pills of the detail are all comic themes for now.
-                onThemeClick = { themeId ->
-                    openThemeList(ThemeTargetUIModel.Comics(ComicThemeUIModel.valueOf(themeId)))
-                },
+                onThemeClick = ::openThemeList,
             )
         }
         entry<AuthorBooks> { key ->
