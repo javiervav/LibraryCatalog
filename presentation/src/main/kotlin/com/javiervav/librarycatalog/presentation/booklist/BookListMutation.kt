@@ -18,4 +18,6 @@ sealed interface BookListMutation {
     data object NextPageFailed : BookListMutation
 
     data class OrderChanged(val order: BookOrderModel) : BookListMutation
+
+    data class FilterChanged(val filter: BookListFilterUIModel) : BookListMutation
 }

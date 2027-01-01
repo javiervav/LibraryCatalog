@@ -3,8 +3,6 @@ package com.javiervav.librarycatalog.presentation.booklist
 import androidx.lifecycle.viewModelScope
 import com.javiervav.librarycatalog.domain.common.Outcome
 import com.javiervav.librarycatalog.domain.error.CatalogError
-import com.javiervav.librarycatalog.domain.model.BookOrderModel
-import com.javiervav.librarycatalog.domain.model.ComicFilterModel
 import com.javiervav.librarycatalog.domain.model.SearchPageModel
 import com.javiervav.librarycatalog.domain.usecase.GetBooksByAuthorUseCase
 import com.javiervav.librarycatalog.domain.usecase.GetComicsByThemeUseCase
@@ -14,6 +12,8 @@ import dagger.assisted.Assisted
 import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
 import dagger.hilt.android.lifecycle.HiltViewModel
+import java.time.Clock
+import java.time.Year
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 
@@ -23,7 +23,11 @@ class BookListViewModel @AssistedInject constructor(
     private val getBooksByAuthor: GetBooksByAuthorUseCase,
     private val getComicsByTheme: GetComicsByThemeUseCase,
 ) : MviViewModel<BookListUIState, BookListUIEvent, BookListMutation>(
-    BookListUIState.Loading(order = source.orders.first()),
+    BookListUIState.Loading(
+        order = source.orders.first(),
+        filter = BookListFilterUIModel(),
+        currentYear = Year.now(Clock.systemDefaultZone()).value,
+    ),
     ::reduce,
 ) {
 
@@ -50,29 +54,49 @@ class BookListViewModel @AssistedInject constructor(
                     loadFirstPage()
                 }
             }
+            is BookListUIEvent.ApplyFilter -> applyFilter(event.filter)
+            is BookListUIEvent.RemoveFilter ->
+                applyFilter(state.value.filter.without(event.criterion))
+            BookListUIEvent.ClearFilters -> applyFilter(BookListFilterUIModel())
         }
     }
 
     /** Ignored for the active order and where there is no order control. */
     private fun changeOrder(order: BookOrderUIModel) {
         val current = state.value
-        val hasControl = when (current) {
-            is BookListUIState.Books -> true
-            is BookListUIState.Loading -> current.reorder != null
-            is BookListUIState.Error -> current.reorder != null
-            is BookListUIState.Empty -> false
-        }
-        if (!hasControl || current.order == order) return
+        if (!current.hasControls() || current.order == order) return
         loadJob?.cancel()
         mutate(BookListMutation.OrderChanged(order.toModel()))
         loadFirstPage()
     }
 
+    /**
+     * Ignored in a list without filter, for the filter already applied and where there is no filter
+     * control. "Only available" alone asks for nothing: the books loaded, or on their way, stay.
+     */
+    private fun applyFilter(filter: BookListFilterUIModel) {
+        val current = state.value
+        val applied = filter.normalized()
+        if (source.filterOptions == null || applied == current.filter) return
+        if (!current.hasControls()) return
+        val keepsLoad = current.keepsLoadWith(applied)
+        mutate(BookListMutation.FilterChanged(applied))
+        if (!keepsLoad) loadFirstPage()
+    }
+
+    /** The order and filter controls are there by the rule of the order, or with a filter on. */
+    private fun BookListUIState.hasControls(): Boolean = filter.isActive || when (this) {
+        is BookListUIState.Books -> true
+        is BookListUIState.Loading -> reorder != null
+        is BookListUIState.Error -> reorder != null
+        is BookListUIState.Empty -> false
+    }
+
     private fun loadFirstPage() {
         loadJob?.cancel()
-        val order = state.value.order.toModel()
+        val requested = state.value
         loadJob = viewModelScope.launch {
-            when (val outcome = requestPage(order, page = 0)) {
+            when (val outcome = requestPage(requested, page = 0)) {
                 is Outcome.Success -> mutate(BookListMutation.FirstPageLoaded(outcome.value))
                 is Outcome.Failure -> mutate(BookListMutation.FirstPageFailed(outcome.error))
             }
@@ -86,20 +110,29 @@ class BookListViewModel @AssistedInject constructor(
         if (!current.hasMore || !allowed) return
         mutate(BookListMutation.NextPageStarted)
         loadJob = viewModelScope.launch {
-            when (val outcome = requestPage(current.order.toModel(), current.lastLoadedPage + 1)) {
+            when (val outcome = requestPage(current, current.lastLoadedPage + 1)) {
                 is Outcome.Success -> mutate(BookListMutation.NextPageLoaded(outcome.value))
                 is Outcome.Failure -> mutate(BookListMutation.NextPageFailed)
             }
         }
     }
 
-    /** One page of the books of [source], for the first page and the following ones. */
+    /**
+     * One page of the books of [source], for the first page and the following ones, with the order
+     * and the filter of [requested].
+     */
     private suspend fun requestPage(
-        order: BookOrderModel,
+        requested: BookListUIState,
         page: Int,
-    ): Outcome<SearchPageModel, CatalogError> = when (source) {
-        is BookListSource.Author -> getBooksByAuthor(source.id, order, page)
-        is BookListSource.Theme -> getComicsByTheme(source.theme, ComicFilterModel(), order, page)
+    ): Outcome<SearchPageModel, CatalogError> {
+        val order = requested.order.toModel()
+        return when (source) {
+            is BookListSource.Author -> getBooksByAuthor(source.id, order, page)
+            is BookListSource.Theme -> {
+                val filter = requested.filter.toModel(requested.currentYear)
+                getComicsByTheme(source.theme, filter, order, page)
+            }
+        }
     }
 
     @AssistedFactory

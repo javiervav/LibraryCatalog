@@ -22,6 +22,22 @@ private val THEME_ORDERS = listOf(
     BookOrderUIModel.OLDEST_FIRST,
 )
 
+private val THEME_FILTER_OPTIONS = FilterOptionsUIModel(
+    origins = ComicOriginUIModel.entries,
+    audiences = ComicAudienceUIModel.entries,
+)
+
+/** Manga is an origin itself: there is none to choose. */
+private val MANGA_FILTER_OPTIONS = THEME_FILTER_OPTIONS.copy(origins = emptyList())
+
+/** Options of the filter panel. Null: the list has no filter (books of an author). */
+internal val BookListSource.filterOptions: FilterOptionsUIModel?
+    get() = when (this) {
+        is BookListSource.Author -> null
+        is BookListSource.Theme ->
+            if (theme == ComicThemeModel.MANGA) MANGA_FILTER_OPTIONS else THEME_FILTER_OPTIONS
+    }
+
 /** Orders offered in the menu, in menu order. The first one is the initial order. */
 internal val BookListSource.orders: List<BookOrderUIModel>
     get() = when (this) {
