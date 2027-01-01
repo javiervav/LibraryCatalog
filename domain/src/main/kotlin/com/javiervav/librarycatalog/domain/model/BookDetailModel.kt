@@ -21,4 +21,8 @@ data class BookDetailModel(
      * no meaning.
      */
     val themes: Set<ComicThemeModel>,
+    /** True if any copy of González Garcés is in a children's room. */
+    val isForChildren: Boolean,
+    /** Children's themes found in the subjects, also when [isForChildren] is false. */
+    val childrenThemes: Set<ChildrenThemeModel>,
 )

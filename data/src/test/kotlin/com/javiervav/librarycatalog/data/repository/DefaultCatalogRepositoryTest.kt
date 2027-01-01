@@ -628,6 +628,26 @@ class DefaultCatalogRepositoryTest {
     }
 
     @Test
+    fun `detail says whether the book is for children with a single request`() = runTest {
+        val childrenRoom = availableItem("Town – Miguel González Garcés", "I A")
+            .copy(shelvingLocation = "Infantil e Xuvenil")
+        val remote = FakeRemote(
+            detailBehavior = {
+                detailDto(subjects = listOf("Humor", "Contos")).copy(items = listOf(childrenRoom))
+            },
+        )
+
+        val outcome = repository(remote).getBookDetail(BookId("9"))
+
+        val value = (outcome as Outcome.Success).value
+        assertTrue(value.isForChildren)
+        assertEquals(setOf(ChildrenThemeModel.HUMOR), value.childrenThemes)
+        assertEquals(listOf("9"), remote.detailCalls)
+        assertEquals(emptyList(), remote.themeRequests)
+        assertEquals(emptyList(), remote.calls)
+    }
+
+    @Test
     fun `detail IOException is Network`() = runTest {
         val repository = DefaultCatalogRepository(
             FakeRemote(detailBehavior = { throw IOException("down") }),

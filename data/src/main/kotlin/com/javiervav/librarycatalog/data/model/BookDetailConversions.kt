@@ -28,6 +28,8 @@ internal fun BookDetailDto.toModel(): BookDetailModel {
         localCoverId = localCoverIdFor(coverIsbn, hasLocalCoverSlot, biblionumber),
         linkedAuthors = linkedAuthors.map { it.toModel() },
         themes = comicThemesOf(subjects),
+        isForChildren = items.any { it.isInChildrenRoom() },
+        childrenThemes = childrenThemesOf(subjects),
     )
 }
 

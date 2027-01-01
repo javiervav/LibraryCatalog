@@ -27,3 +27,7 @@ internal fun ChildrenListModel.genreName(): String = when (this) {
     is ChildrenListModel.Theme -> theme.genreName()
     is ChildrenListModel.Comics -> theme.genreName()
 }
+
+/** Themes whose [genreName] is exactly one of [subjects]. */
+internal fun childrenThemesOf(subjects: List<String>): Set<ChildrenThemeModel> =
+    ChildrenThemeModel.entries.filter { it.genreName() in subjects }.toSet()

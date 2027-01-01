@@ -41,6 +41,38 @@ class ChildrenGenresTest {
     }
 
     @Test
+    fun `each of the genre names gives only its theme`() {
+        for (theme in ChildrenThemeModel.entries) {
+            assertEquals(setOf(theme), childrenThemesOf(listOf(theme.genreName())))
+        }
+    }
+
+    @Test
+    fun `a repeated subject gives its theme once`() {
+        assertEquals(
+            setOf(ChildrenThemeModel.HUMOR),
+            childrenThemesOf(listOf("Humor", "Humor")),
+        )
+    }
+
+    @Test
+    fun `a subject that is not exactly a genre name gives no theme`() {
+        val subjects = listOf(
+            "Literatura infantil",
+            "Contos",
+            "Contos de animais",
+            "Cuentos para contar",
+            "Cómic de humor",
+            "Aventuras -- Novela",
+            "humor",
+        )
+
+        for (subject in subjects) {
+            assertEquals(emptySet(), childrenThemesOf(listOf(subject)), subject)
+        }
+    }
+
+    @Test
     fun `a children's list asks for the genre of its theme`() {
         assertEquals(
             "Cuentos de animales",

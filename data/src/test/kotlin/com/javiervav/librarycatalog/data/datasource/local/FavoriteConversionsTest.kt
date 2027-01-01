@@ -2,6 +2,7 @@ package com.javiervav.librarycatalog.data.datasource.local
 
 import com.javiervav.librarycatalog.domain.model.BookCopyModel
 import com.javiervav.librarycatalog.domain.model.BookId
+import com.javiervav.librarycatalog.domain.model.ChildrenThemeModel
 import com.javiervav.librarycatalog.domain.model.CopyStatusModel
 import com.javiervav.librarycatalog.domain.model.FavoriteModel
 import com.javiervav.librarycatalog.domain.model.ShelfMarkModel
@@ -23,6 +24,19 @@ class FavoriteConversionsTest {
         assertEquals(listOf("B", "A", "C"), stored.authors.map { it.name })
         assertEquals(listOf(0, 1, 2), stored.authors.map { it.position })
         assertTrue(stored.authors.all { it.biblionumber == "42" })
+    }
+
+    @Test
+    fun `detail to entity stores the same for a children's book`() {
+        val childrens = aBookDetailModel(
+            isForChildren = true,
+            childrenThemes = setOf(ChildrenThemeModel.ANIMALS),
+        )
+
+        assertEquals(
+            aBookDetailModel().toFavoriteWithShelfMarks(),
+            childrens.toFavoriteWithShelfMarks(),
+        )
     }
 
     @Test
