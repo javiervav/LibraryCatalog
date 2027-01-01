@@ -41,13 +41,23 @@ private fun ComicAudienceUIModel.toModel(): ComicAudienceModel = when (this) {
 }
 
 /**
+ * First year of "the last N years", with [currentYear] as the last of them. Null for the other
+ * choices.
+ */
+internal fun YearFilterUIModel.firstYearOfLast(currentYear: Int): Int? = when (this) {
+    YearFilterUIModel.LastTwo -> currentYear - 1
+    YearFilterUIModel.LastFive -> currentYear - 4
+    YearFilterUIModel.Any, is YearFilterUIModel.Custom -> null
+}
+
+/**
  * Null: no limit, also with the two fields of the chosen years empty. "The last N years" have no
  * upper end.
  */
 private fun YearFilterUIModel.toModel(currentYear: Int): YearRangeModel? = when (this) {
     YearFilterUIModel.Any -> null
-    YearFilterUIModel.LastTwo -> YearRangeModel(from = currentYear - 1, to = null)
-    YearFilterUIModel.LastFive -> YearRangeModel(from = currentYear - 4, to = null)
+    YearFilterUIModel.LastTwo, YearFilterUIModel.LastFive ->
+        YearRangeModel(from = firstYearOfLast(currentYear), to = null)
     is YearFilterUIModel.Custom ->
         if (from == null && to == null) null else YearRangeModel(from = from, to = to)
 }

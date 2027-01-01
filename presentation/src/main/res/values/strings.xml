@@ -124,6 +124,35 @@
     <!-- List of a comic theme. Text fixed by docs/design/screens/explorar.md, section 8. -->
     <string name="themebooks_empty">No hay cómics de esta temática en la biblioteca</string>
 
+    <!-- Filter panel of a list. Texts fixed by docs/design/screens/filtro-tematicas.md, section 9
+         (Spanish). -->
+    <string name="filter_title">Filtrar</string>
+    <string name="filter_clear">Quitar filtros</string>
+    <string name="filter_apply">Aplicar</string>
+    <string name="filter_option_all">Todos</string>
+    <string name="filter_origin">Origen</string>
+    <string name="filter_origin_european">Europeo</string>
+    <string name="filter_origin_american">Americano</string>
+    <string name="filter_origin_manga">Manga</string>
+    <string name="filter_year">Año</string>
+    <string name="filter_year_any">Cualquiera</string>
+    <string name="filter_year_last_two">Últimos 2</string>
+    <string name="filter_year_last_five">Últimos 5</string>
+    <string name="filter_year_custom">Elegir años</string>
+    <string name="filter_year_since">Publicados desde %1$d</string>
+    <string name="filter_year_from">Desde</string>
+    <string name="filter_year_to">Hasta</string>
+    <string name="filter_year_help">Basta con uno de los dos</string>
+    <string name="filter_error_year_digits">Año de 4 cifras</string>
+    <string name="filter_error_year_range">Entre %1$d y %2$d</string>
+    <string name="filter_error_year_before_from">No puede ser anterior a «Desde»</string>
+    <string name="filter_audience">Público</string>
+    <string name="filter_audience_adult">Adulto</string>
+    <string name="filter_audience_teen">Adolescente</string>
+    <string name="filter_audience_children">Infantil</string>
+    <string name="filter_only_available">Solo disponibles</string>
+    <string name="filter_only_available_hint">Oculta las no disponibles en la González Garcés</string>
+
     <!-- Favorites screen. Texts fixed by docs/design/screens/favoritos.md, section 5 (Spanish). -->
     <string name="favorites_title">Favoritos</string>
     <plurals name="favorites_count">

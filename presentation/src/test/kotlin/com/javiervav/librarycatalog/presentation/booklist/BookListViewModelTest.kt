@@ -19,7 +19,6 @@ import com.javiervav.librarycatalog.domain.usecase.GetComicsByThemeUseCase
 import com.javiervav.librarycatalog.presentation.MainDispatcherRule
 import com.javiervav.librarycatalog.presentation.common.ErrorUIModel
 import com.javiervav.librarycatalog.presentation.common.NextPageUIState
-import java.time.Year
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertIs
@@ -84,7 +83,6 @@ class BookListViewModelTest {
     }
 
     private val authorId = AuthorId("109788")
-    private val thisYear = Year.now().value
     private lateinit var repository: ControlledRepository
     private lateinit var viewModel: BookListViewModel
 
@@ -103,11 +101,15 @@ class BookListViewModelTest {
     @Before
     fun openAuthor() = open(BookListSource.Author(authorId))
 
+    /** The one the list counts "the last N years" from, so that no test reads the clock. */
+    private val currentYear: Int
+        get() = viewModel.state.value.currentYear
+
     private fun loading(order: BookOrderUIModel = BookOrderUIModel.NEWEST_FIRST) =
         BookListUIState.Loading(
             order = order,
             filter = BookListFilterUIModel(),
-            currentYear = thisYear,
+            currentYear = currentYear,
         )
 
     private fun request(page: Int, order: BookOrderModel = BookOrderModel.NEWEST_FIRST) =
@@ -182,7 +184,7 @@ class BookListViewModelTest {
                 order = BookOrderUIModel.NEWEST_FIRST,
                 reorder = null,
                 filter = BookListFilterUIModel(),
-                currentYear = thisYear,
+                currentYear = currentYear,
             ),
             viewModel.state.value,
         )
@@ -457,12 +459,11 @@ class BookListViewModelTest {
         assertEquals(
             ComicFilterModel(
                 origin = ComicOriginModel.EUROPEAN,
-                years = YearRangeModel(from = thisYear - 1, to = null),
+                years = YearRangeModel(from = currentYear - 1, to = null),
                 audience = ComicAudienceModel.TEEN,
             ),
             repository.filters.last(),
         )
-        assertEquals(thisYear, viewModel.state.value.currentYear)
     }
 
     @Test
@@ -528,6 +529,21 @@ class BookListViewModelTest {
         repository.complete(page("3"))
 
         assertEquals(listOf("1", "3"), visibleIds())
+        assertEquals(listOf(themeRequest(0), themeRequest(1)), repository.requests)
+    }
+
+    @Test
+    fun `removing only available keeps a next page in progress`() {
+        open(theme)
+        repository.complete(mixedPage(hasMore = true))
+        apply(onlyAvailable)
+        viewModel.onEvent(BookListUIEvent.LoadNextPage)
+
+        remove(FilterCriterion.ONLY_AVAILABLE)
+        assertEquals(NextPageUIState.Loading, books().nextPage)
+        repository.complete(page("3"))
+
+        assertEquals(listOf("1", "2", "3"), visibleIds())
         assertEquals(listOf(themeRequest(0), themeRequest(1)), repository.requests)
     }
 
