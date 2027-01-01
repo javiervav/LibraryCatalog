@@ -90,19 +90,20 @@ en debate y no deben implementarse.
 | [ADR-073](adr/ADR-073-explorar-quinto-destino.md) | Explorar como quinto destino y tope de letra en la barra (sustituye en parte a ADR-045 y ADR-063) | Accepted (opción A; misma cita que ADR-071) | 2026-12-30 | ADR-036, ADR-045, ADR-063, ADR-067 |
 | [ADR-074](adr/ADR-074-ficha-solo-con-ejemplares-de-la-biblioteca.md) | Pedir la ficha solo con los ejemplares de la González Garcés | Accepted (opción A; "acepto el ADR-074"; paso Y1 de `ui-models.md` 7.19 **LISTO**) | 2026-12-30 | ADR-001, ADR-007, ADR-030, ADR-033 |
 | [ADR-075](adr/ADR-075-tematicas-en-la-ficha.md) | De dónde salen las temáticas de la ficha (solo el nombre exacto que usan las listas de Explorar) | Accepted (opción A; "acepto ADR-075"; pasos G1 a G3 de `ui-models.md` 7.20 **LISTOS**; ampliado por ADR-080 para los libros infantiles) | 2026-12-30 | ADR-001, ADR-022, ADR-071, ADR-072, ADR-074 |
-| [ADR-076](adr/ADR-076-libros-infantiles-por-tematica.md) | De dónde salen los libros infantiles de una temática | Proposed | 2027-01-01 | ADR-001, ADR-007, ADR-014, ADR-030, ADR-071 |
-| [ADR-077](adr/ADR-077-solo-libros-en-las-listas-infantiles.md) | Cómo se quitan los vídeos de las listas infantiles | Proposed | 2027-01-01 | ADR-071, ADR-076 |
-| [ADR-078](adr/ADR-078-filtros-que-aplica-el-catalogo.md) | Origen, año y público los filtra el catálogo (sustituye en parte a ADR-071) | Accepted (opción A; "acepto ADR-078, ADR-079 y ADR-080"; pasos L1 a L4 de `ui-models.md` 7.21 **LISTOS**) | 2027-01-01 | ADR-001, ADR-007, ADR-014, ADR-071, ADR-072 |
+| [ADR-076](adr/ADR-076-libros-infantiles-por-tematica.md) | De dónde salen los libros infantiles de una temática | Accepted (opción A; "acepto ADR-076, ADR-077 y ADR-081"; pasos I1 a I5 de `ui-models.md` 7.22 **LISTOS** tras fusionar 7.21) | 2027-01-01 | ADR-001, ADR-007, ADR-014, ADR-030, ADR-071 |
+| [ADR-077](adr/ADR-077-solo-libros-en-las-listas-infantiles.md) | Cómo se quitan los vídeos de las listas infantiles | Accepted (opción B; misma cita que ADR-076) | 2027-01-01 | ADR-071, ADR-076 |
+| [ADR-078](adr/ADR-078-filtros-que-aplica-el-catalogo.md) | Origen, año y público los filtra el catálogo (sustituye en parte a ADR-071) | Accepted (opción A; "acepto ADR-078, ADR-079 y ADR-080"; pasos L1 a L4 de `ui-models.md` 7.21 **LISTOS**; "Público: Infantil" sustituido por ADR-081) | 2027-01-01 | ADR-001, ADR-007, ADR-014, ADR-071, ADR-072 |
 | [ADR-079](adr/ADR-079-solo-disponibles-en-la-app.md) | "Solo disponibles" en la app, con peticiones seguidas (sustituye en parte a ADR-007) | Accepted (opción A, sin tope; misma cita que ADR-078) | 2027-01-01 | ADR-001, ADR-007, ADR-014, ADR-072, ADR-078 |
-| [ADR-080](adr/ADR-080-tematicas-en-la-ficha-infantil.md) | Temáticas en la ficha de un libro infantil (amplía ADR-075) | Accepted (opción A; misma cita que ADR-078; **no listo**: espera a ADR-076) | 2027-01-01 | ADR-001, ADR-071, ADR-074, ADR-075, ADR-076 |
+| [ADR-080](adr/ADR-080-tematicas-en-la-ficha-infantil.md) | Temáticas en la ficha de un libro infantil (amplía ADR-075) | Accepted (opción A; misma cita que ADR-078; **listo**, pasos I2 e I5) | 2027-01-01 | ADR-001, ADR-071, ADR-074, ADR-075, ADR-076 |
+| [ADR-081](adr/ADR-081-publico-infantil-sin-la-comicteca.md) | "Público: Infantil" de los cómics, sin la Comicteca (sustituye en parte a ADR-078) | Accepted (opción A; misma cita que ADR-076; paso L5 de `ui-models.md` 7.21 **LISTO**) | 2027-01-01 | ADR-071, ADR-078 |
 
 ## Documentos
 
-**Filtro de temáticas (2027-01-01): vigente, L1 a L4 LISTOS, en orden** (ADR-078 y ADR-079 Accepted; diseño Approved).
-`contracts.md` 3i y 4i, `ui-models.md` 5m y 7.21, y filas "Desde L" de `conventions.md`.
+**Filtro de temáticas (2027-01-01): vigente, L1 a L5 LISTOS, en orden** (ADR-078, ADR-079 y ADR-081 Accepted; diseño Approved).
+`contracts.md` 3i, 4i y 4k, `ui-models.md` 5m y 7.21, y filas "Desde L" de `conventions.md`.
 
-**Explorar infantil (2027-01-01): PENDIENTE DE ACEPTACIÓN, no listo** (ADR-076 y ADR-077 Proposed; ADR-080 Accepted, pero depende
-de ADR-076; diseño Approved). `contracts.md` 3j y 4j, `ui-models.md` 5n y 7.22, `navigation.md` 6g, y filas "Desde I" de
+**Explorar infantil (2027-01-01): vigente, I1 a I5 LISTOS, en orden, con 7.21 ya fusionado en `main`** (ADR-076, ADR-077, ADR-080
+y ADR-081 Accepted; diseño Approved). `contracts.md` 3j, 4j y 4k, `ui-models.md` 5n y 7.22, `navigation.md` 6g, y filas "Desde I" de
 `conventions.md`. Hechos de los dos en `koha-opac.md`.
 
 **Temáticas en la ficha (2026-12-30): vigente** (ADR-075 Accepted; diseño Approved). `contracts.md` 3h y 4h,

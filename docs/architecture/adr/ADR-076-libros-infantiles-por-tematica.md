@@ -1,5 +1,5 @@
 # ADR-076: De dónde salen los libros infantiles de una temática
-- Status: Proposed
+- Status: Accepted
 - Date: 2027-01-01
 - Depends on: ADR-001, ADR-007, ADR-014, ADR-030, ADR-071
 
@@ -9,10 +9,10 @@ una abre una lista de libros de 0 a 13 años prestables de la González Garcés,
 a 13. Además, una pill de la ficha puede abrir los cómics de una de las 14 temáticas, también de 6 a 13. Hay que decidir
 qué se le pide al catálogo.
 
-Comprobado en páginas guardadas por el usuario o por él en su navegador:
+Comprobado en páginas guardadas por el usuario o por él en su navegador, siempre con `branch:BC`:
 
-| Límites añadidos a `q=*` y `branch:BC` | Resultado |
-|----------------------------------------|-----------|
+| Consulta | Resultado |
+|----------|-----------|
 | `itype.raw:LP` y `mc-ta.raw:` a, b y c | 39227 obras de 0 a 13 |
 | Lo anterior y el género "Aventuras" | 1963 |
 | Lo anterior y el género "Humor" | 1025 |
@@ -20,7 +20,11 @@ Comprobado en páginas guardadas por el usuario o por él en su navegador:
 | Lo anterior y los géneros "Cuentos" y "Cuentos para contar" a la vez | 1718 |
 | `ta.raw:a`, sin LP y con LP | 8090 y 7076; con LP, el usuario no ve obras de adultos |
 | "Cómic de superhéroes", LP, b y c | **Salen cómics de adultos** ("Crisis en tierras infinitas", "El Castigador" de Ennis) |
+| "Cuentos de animales", LP, `rtype:a`, a, b y c: sin y con exclusión | 935 y 927; "Antón Piñón" sigue |
+| "Aventuras", ídem | 1948 y 1853; sin "Vagabond", pero también sin "One Piece" |
 
+- **Exclusión:** la González Garcés guarda los cómics de adultos en la Comicteca, con signaturas que empiezan por CE, CA, CM o CU.
+  Se quitan con un término de búsqueda avanzada por código (`op=not&idx=callnum&q=CE`). `NOT (...)` dentro de `q` no excluye.
 - Los valores de `mc-ta.raw` se suman entre sí y se combinan con "y" con los demás límites.
 - El filtro de géneros guardado contiene los 12 nombres de la tabla de abajo.
 - "Antón Piñón detective en acción" sale con "Cuentos de animales" y no sale con "Humor".
@@ -29,10 +33,10 @@ Comprobado en páginas guardadas por el usuario o por él en su navegador:
   de aventuras" del filtro infantil están todas en la lista de "Aventuras", y las 222 de "Cómic de humor", en la de "Humor".
 
 ## Options considered
-### Option A - Un género por casilla, prestables y edades sumadas (recomendada)
-La forma de ADR-071 más `itype.raw:LP` y las edades.
-- Pros: probada; una petición por página; mismo parser.
-- Cons: depende de que la biblioteca catalogue bien la edad, y en los cómics hay errores.
+### Option A - Un género por casilla, prestables, edades sumadas y sin la Comicteca (recomendada)
+La forma de ADR-071 más `itype.raw:LP`, las edades y las cuatro exclusiones.
+- Pros: una petición por página; mismo parser; quita casi todos los cómics de adultos.
+- Cons: pierde obras válidas que también están en la Comicteca, y depende de que la biblioteca catalogue bien la edad.
 - Impact: una operación nueva en `CatalogRepository`.
 
 ### Option B - Por la sala ("Infantil e Xuvenil")
@@ -48,7 +52,7 @@ La forma de ADR-071 más `itype.raw:LP` y las edades.
 - **"Cuentos para contar"** (recomendación inicial): 1718, menos de la mitad.
 
 ## Recomendación del architect
-**Opción A, con "Cuentos".** No se debe aceptar hasta resolver el punto abierto de abajo.
+**Opción A, con "Cuentos".**
 
 | Casilla | Género | | Casilla | Género |
 |---|---|---|---|---|
@@ -64,18 +68,30 @@ La forma de ADR-071 más `itype.raw:LP` y las edades.
 2. **Cómics de 6 a 13 de una temática:** el nombre de género de ADR-071, con LP, b y c.
 3. **Nunca otro grupo `mc-`** en la misma consulta: se suman todos entre sí y entran libros de adultos (118353 en lugar de
    39227).
-4. Orden, paginación, único resultado y codificación, como en ADR-071.
+4. **Sin la Comicteca, en todas las listas infantiles**, también en los cómics de una temática: la consulta empieza por
+   `idx=kw&q=*` y cuatro `op=not&idx=callnum&q=` con CE, CA, CM y CU. No se exige la signatura COMIC: los libros no la llevan
+   (el motivo para los cómics, en [ADR-081](ADR-081-publico-infantil-sin-la-comicteca.md)).
+5. Orden, paginación, único resultado y codificación, como en ADR-071.
 
-**Punto abierto: cómics de adultos catalogados como de 6 a 13.** La consulta actual no cumple "sin libros de adultos" en los cómics. Como
-los géneros cortos incluyen los de cómic, también pueden salir en "Cómic", "Aventuras", "Humor" y otras casillas. La sesión
-principal va a probar otra consulta; hasta entonces no se decide nada.
+La exclusión responde al usuario, que eligió aplicarla ("Sí, aplícala en las infantiles y en "Público: Infantil"", transmitido
+por la sesión principal).
+
+Probada la combinación completa antes de aceptar: "Aventuras" con exclusión, `limit-yr=2015-2026`, orden por año descendente y
+`offset=20` da 495 obras y la página 2, todas de 2025, sin "Vagabond".
 
 ## Decision
-Pendiente del usuario.
+**Opción A**, con "Cuentos" y el detalle de la sección anterior. Aceptada por el usuario el 2027-01-01. Palabras literales,
+transmitidas por la sesión principal: "acepto ADR-076, ADR-077 y ADR-081".
 
 ## Consequences
 Con la opción A:
-- Contratos públicos nuevos: `contracts.md`, 3j y 4j.
+- Contratos públicos nuevos: `contracts.md`, 3j, 4j y 4k.
+- **Se pierden obras válidas.** "One Piece" no sale en "Aventuras". En la prueba, la exclusión quita 95 de 1948 obras de "Aventuras" y 8 de
+  935 de "Cuentos de animales"; no se sabe cuántas eran válidas.
+- **No es perfecta:** una edición de "Crisis en tierras infinitas" sigue saliendo entre los superhéroes de 6 a 13.
+- La signatura puede ser la de cualquier biblioteca de la Rede (sin comprobar): un libro infantil podría faltar porque otra usa el
+  mismo código. Lugo usa CE en su Comicteca.
+- Si la biblioteca cambia sus signaturas, vuelven los cómics de adultos sin ningún error visible.
 - "Animales" son cuentos de animales: los libros informativos con el género "Animales" no salen.
 - Si el catálogo renombra un género, la casilla pierde obras sin error (como en ADR-071).
 - Los vídeos que se cuelan son otra decisión: [ADR-077](ADR-077-solo-libros-en-las-listas-infantiles.md).
@@ -87,5 +103,8 @@ Sin librerías que verificar. La web del catálogo no se consultó: bloquea las 
 |--------|------|-------|
 | `Generos-infantil2.html`, `Infantil-aventuras.html`, `Infantil-humor.html`, `Edad05.html`, guardadas por el usuario | Límites aplicados, totales, nombres y recuentos del filtro (aproximados) | 2027-01-01 |
 | `Generos-infantil.html`, ídem | Dos grupos `mc-` unidos con "o": 118353 | 2027-01-01 |
+| `Superheroes-infantil2.html`, ídem | La web interpreta los términos como `NOT (local-classification:CE)`, uno por código | 2027-01-01 |
+| `AbismoDelOlvido2.html`, `European.html`, ídem | Signaturas de la Comicteca en la González Garcés y en Lugo | 2027-01-01 |
 | Pruebas 1, 2 y 3 del usuario en su navegador, comunicadas por la sesión principal | 3602; 1718; cómics de adultos entre los de 6 a 13 | 2027-01-01 |
+| Pruebas de la exclusión, ídem | 935 y 927; 1948 y 1853; 495 con años, orden y segunda página; obras que salen y que faltan | 2027-01-01 |
 | Pruebas anteriores del usuario, ídem | 8090 sin LP; Antón Piñón; 0 a 5 con LP | 2027-01-01 |

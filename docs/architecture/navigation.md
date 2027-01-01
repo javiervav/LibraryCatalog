@@ -815,9 +815,9 @@ internal fun canOpenBookList(top: NavKey?): Boolean = top !is AuthorBooks && top
   y un autor apilaría dos listas. `openAuthorBooks` y `openThemeBooks` usan `canOpenBookList`.
 - Abrir, atrás, rotar y volver tras el cierre de la app: como en 6d y 6e.
 
-## 6g. Listas infantiles — PENDIENTE DE ACEPTACIÓN (2027-01-01)
+## 6g. Listas infantiles — vigente (2027-01-01)
 
-> Deriva de ADR-076 (**Proposed**: no implementar) y ADR-080 (Accepted, a la espera de ADR-076). Reutiliza 6e, 6f y las reglas de ADR-067. Diseño
+> Deriva de ADR-076 y ADR-080 (Accepted). Reutiliza 6e, 6f y las reglas de ADR-067. Diseño
 > [explorar-infantil.md](../design/screens/explorar-infantil.md), Approved. Pasos I4 e I5 de `ui-models.md`, 7.22.
 
 ```mermaid

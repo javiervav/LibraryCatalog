@@ -421,8 +421,8 @@ y `.md` hace que GitHub lo muestre con formato.
 
 ### Filtro y listas infantiles (2027-01-01)
 
-> Filas "Desde L": **vigentes** desde su paso (`ui-models.md`, 7.21; ADR-078 y ADR-079 Accepted). Filas "Desde I": **PENDIENTES DE
-> ACEPTACIÓN, sin efecto** (7.22; ADR-076 y ADR-077 Proposed; ADR-080 Accepted, a la espera de ADR-076).
+> Filas "Desde L": **vigentes** desde su paso (`ui-models.md`, 7.21; ADR-078, ADR-079 y ADR-081 Accepted). Filas "Desde I":
+> **vigentes** desde su paso (7.22; ADR-076, ADR-077 y ADR-080 Accepted).
 
 | Regla | Motivo | ADR |
 |-------|--------|-----|
@@ -430,6 +430,7 @@ y `.md` hace que GitHub lo muestre con formato.
 | **Desde L1.** Solo un grupo `mc-` por consulta, y siempre `mc-ta` | Dos grupos se suman entre sí y entran obras no pedidas (`koha-opac.md`, sección 4) | [ADR-078](adr/ADR-078-filtros-que-aplica-el-catalogo.md) |
 | **Desde L2.** "Solo disponibles" filtra al mostrar; `books` guarda todo lo cargado. Nunca se envía `limit=available` | El límite de la web descarta obras disponibles | [ADR-079](adr/ADR-079-solo-disponibles-en-la-app.md) |
 | **Desde L4.** Las páginas seguidas las pide solo `LoadMoreEffect`, de una en una. Ningún bucle en el ViewModel, ni reintento automático | Se paran solas al llenar la pantalla o al salir | [ADR-079](adr/ADR-079-solo-disponibles-en-la-app.md) |
+| **Desde L5.** "Público: Infantil" y toda lista infantil excluyen la Comicteca con un término `op=not` por código (`COMIC_ROOM_CODES`). Ninguna otra consulta lo hace, y nunca se exige COMIC | Sin cómics de adultos; `NOT` dentro de `q` no excluye | [ADR-081](adr/ADR-081-publico-infantil-sin-la-comicteca.md) y [ADR-076](adr/ADR-076-libros-infantiles-por-tematica.md) |
 | **Desde I1.** Toda lista infantil lleva `itype.raw:LP` y un público. "Cómic" y los cómics de una temática, nunca de 0 a 5 | Sin libros de adultos | [ADR-076](adr/ADR-076-libros-infantiles-por-tematica.md) |
 | **Desde I1.** Toda lista infantil lleva `rtype:a`, sin `mc-`. Ninguna otra consulta lo lleva | Sin vídeos | [ADR-077](adr/ADR-077-solo-libros-en-las-listas-infantiles.md) |
 | **Desde I2.** Un libro es infantil por la sala de un ejemplar de la González Garcés. Ninguna petición más para saber el público | Pocas peticiones | [ADR-080](adr/ADR-080-tematicas-en-la-ficha-infantil.md) |

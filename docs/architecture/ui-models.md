@@ -2899,9 +2899,9 @@ internal fun validateYears(from: String, to: String, currentYear: Int): YearErro
 - La fila de número, "Filtrar", orden y chips es el primer elemento de la lista, como hoy.
 - "Obras de {nombre}" no cambia a la vista.
 
-## 5n. Explorar infantil y su ficha (paquetes `explore`, `booklist` y `detail`) — PENDIENTE DE ACEPTACIÓN (2027-01-01)
+## 5n. Explorar infantil y su ficha (paquetes `explore`, `booklist` y `detail`) — vigente (2027-01-01)
 
-> Deriva de ADR-076 y ADR-077 (**Proposed**: no implementar) y de ADR-080 (Accepted, a la espera de ADR-076). Diseño
+> Deriva de ADR-076, ADR-077 y ADR-080 (Accepted). Diseño
 > [explorar-infantil.md](../design/screens/explorar-infantil.md), Approved.
 
 ```kotlin
@@ -4303,9 +4303,9 @@ developer busca datos personales, cookies y tokens con las reglas de 7.14 y anot
 | 11 | Claro, oscuro y letra muy grande | Colores del diseño; nombres enteros, en varias líneas si hace falta |
 | 12 | Favoritos: abrir, comprobar disponibilidad y volver | Como antes |
 
-### 7.21 Filtro en las temáticas de cómic (bloque `feature/theme-filter`, pasos L1 a L4) — **L1 a L4 LISTOS, en orden** (2027-01-01)
+### 7.21 Filtro en las temáticas de cómic (bloque `feature/theme-filter`, pasos L1 a L5) — **L1 a L5 LISTOS, en orden** (2027-01-01)
 
-ADR-078 y ADR-079 Accepted; diseño Approved. Modelos: 5m; contratos: `contracts.md`, 3i y 4i. **Va primero:** la
+ADR-078, ADR-079 y ADR-081 Accepted; diseño Approved. Modelos: 5m; contratos: `contracts.md`, 3i, 4i y 4k. **Va primero:** la
 consulta completa ya está probada, mejora listas que ya existen y el bloque infantil la reutiliza.
 
 En orden; hasta L4 nada cambia a la vista. Sin dependencias, versiones ni permisos nuevos.
@@ -4316,8 +4316,9 @@ En orden; hasta L4 nada cambia a la vista. Sin dependencias, versiones ni permis
 | L2. Estado | `:presentation` | `filter`, `currentYear`, eventos, mutación, `visibleBooks`, `filterOptions` y conversiones | Reducer y ViewModel de 5m: qué pide y qué no, cancelación, disponibles sin repetir peticiones; con un autor nunca hay filtro |
 | L3. Panel | `:presentation` | Panel inferior y validación de años, sin conectar | `validateYears`: las tablas de la sección 6 del diseño |
 | L4. Lista | `:presentation` | Botón, chips, contadores, estados vacíos y panel conectado | Textos de los chips de año; texto de número con 0, 1 y varias disponibles. Emulador: claro, oscuro, letra al 200 % y teclado abierto |
+| L5. "Infantil" sin la Comicteca | `:data` | `excludesComicRoom` | Tabla de `contracts.md`, 4k. Las demás consultas, idénticas a las de L4 |
 
-**Comprobaciones manuales** tras L4:
+**Comprobaciones manuales** tras L5:
 
 | # | Qué se hace | Qué se espera |
 |---|-------------|---------------|
@@ -4328,11 +4329,12 @@ En orden; hasta L4 nada cambia a la vista. Sin dependencias, versiones ni permis
 | 5 | Cada orden con filtros; ficha y volver; rotar | Se conservan los filtros y la posición |
 | 6 | Años: uno solo, un extremo y los errores | Lo que dice el diseño |
 | 7 | "Obras de" un autor | Como antes, sin "Filtrar" |
+| 8 | Superhéroes: Infantil; Manga: Infantil | Unas 13, sin "El Castigador", "Kick-Ass" ni Batman (queda una edición de "Crisis en tierras infinitas"); unas 8 |
 
-### 7.22 Explorar infantil (bloque `feature/explore-children`, pasos I1 a I5) — **NO LISTO, pendiente de aceptación** (2027-01-01)
+### 7.22 Explorar infantil (bloque `feature/explore-children`, pasos I1 a I5) — **I1 a I5 LISTOS, en orden** (2027-01-01)
 
-ADR-076 y ADR-077 **Proposed**; ADR-080 Accepted, a la espera de ADR-076. Empieza con el bloque 7.21 fusionado en `main`. Modelos: 5n; contratos:
-`contracts.md`, 3j y 4j; navegación: `navigation.md`, 6g.
+ADR-076, ADR-077, ADR-080 y ADR-081 Accepted; diseño Approved. Empieza con el bloque 7.21 fusionado en `main`. Modelos: 5n; contratos:
+`contracts.md`, 3j, 4j y 4k; navegación: `navigation.md`, 6g.
 
 | Paso | Ámbito | Contenido | Tests y criterios |
 |------|--------|-----------|-------------------|
@@ -4351,7 +4353,7 @@ datos personales con las reglas de 7.14.
 
 | # | Qué se hace | Qué se espera |
 |---|-------------|---------------|
-| 1 | Abrir las 12 casillas | Todas con obras, sin libros de adultos ni vídeos. Cuentos, unas 3600; Aventuras, unas 1950; Humor, unas 1020 |
+| 1 | Abrir las 12 casillas | Todas con obras y sin vídeos. Aventuras, unas 1850, sin "Vagabond"; Animales, unas 930; Cuentos, algo menos de 3600; Humor, algo menos de 1020. Puede quedar algún cómic de adultos suelto (ADR-076) |
 | 2 | En "Animales", buscar a Antón Piñón | Aparece |
 | 3 | Bajar varias páginas con cada orden | Sin repetidas; en los de año, los años en orden |
 | 4 | "Cómic": filtro de edad | Sin "0 a 5" y con la ayuda |

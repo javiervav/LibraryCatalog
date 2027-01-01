@@ -1,5 +1,5 @@
 # ADR-077: Cómo se quitan los vídeos de las listas infantiles
-- Status: Proposed
+- Status: Accepted
 - Date: 2027-01-01
 - Depends on: ADR-071, ADR-076
 
@@ -31,10 +31,11 @@ Era la recomendación inicial, antes de la prueba.
 **Opción B**, en todas las listas infantiles y solo en ellas, con cualquier edad. La búsqueda, los autores y las temáticas de
 cómic no cambian.
 
-Incertidumbre: baja. Falta verlo con una sola edad y con años; se comprueba en el móvil.
+Incertidumbre: baja. Falta verlo con una sola edad; se comprueba en el móvil.
 
 ## Decision
-Pendiente del usuario.
+**Opción B.** Aceptada por el usuario el 2027-01-01. Palabras literales, transmitidas por la sesión principal: "acepto ADR-076,
+ADR-077 y ADR-081".
 
 ## Consequences
 Con la opción B:

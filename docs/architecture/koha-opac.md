@@ -141,6 +141,13 @@ Fuente: páginas guardadas por el usuario y sus pruebas en el navegador, comunic
 - "Cuentos" infantil, 3602 obras; junto a "Cuentos para contar", 1718. Deducción: un género corto encuentra también los nombres
   que lo contienen ("Aventuras" incluye las 225 obras de "Cómic de aventuras" del filtro infantil).
 - **Hay cómics de adultos catalogados como de 6 a 13**, también con `itype.raw:LP`: "Crisis en tierras infinitas", "El Castigador" de Ennis.
+- **Excluir por signatura:** tras `idx=kw&q=*`, un `op=not&idx=callnum&q={código}` por código. `NOT (...)` dentro de `q` no excluye.
+  La Comicteca de la González Garcés usa CE, CA, CM y CU. Infantiles, sin y con exclusión: "Cuentos de animales", 935 y 927;
+  "Aventuras", 1948 y 1853 (también desaparece "One Piece"). Superhéroes de 6 a 13 con signatura COMIC: 44 y 9.
+- COMIC no identifica lo infantil: Ferrol la usa en su Comicteca para adultos. Lugo usa CE. Sin comprobar: si `callnum` mira los
+  ejemplares de toda la Rede.
+- Exclusión sin exigir COMIC ni prestables, 6 a 13: superhéroes, 13; manga, 8. Con `limit-yr=2015-2026`, `pubdate_dsc` y `offset=20`,
+  "Aventuras" infantil da 495 obras y la página 2, toda de 2025.
 - Segunda página con género, edades y años, por año descendente: todas las obras de 2025; no contradice el orden, no lo demuestra.
 - `limit=itype.raw:LP`: prestables. Con `ta.raw:a` deja fuera los libros de adultos vistos (8090 a 7076).
 - `limit=available` se aplica como `onloan:0` y descarta obras disponibles en la González Garcés.

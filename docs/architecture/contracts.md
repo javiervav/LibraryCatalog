@@ -2467,9 +2467,9 @@ opac-search.pl?idx=&q=*&limit=branch%3ABC&limit=index-term-genre.raw:C%25F3mic%2
 | `toClosedRange` | Los dos extremos, solo uno, un solo año |
 | Repositorio y caso de uso | Cada origen y cada público, con sus valores; pasan temática, filtro, orden y página |
 
-## 3j. Libros infantiles (`:domain`) — PENDIENTE DE ACEPTACIÓN (2027-01-01)
+## 3j. Libros infantiles (`:domain`) — vigente (2027-01-01)
 
-> Deriva de ADR-076 (**Proposed**: no implementar) y de ADR-080 (Accepted, a la espera de ADR-076), que cita
+> Deriva de ADR-076 y ADR-080 (Accepted). Pasos I1 e I2 de `ui-models.md`, 7.22. ADR-080 cita
 > esta sección y la 4j con su número anterior, 3i y 4i. Diseño
 > [explorar-infantil.md](../design/screens/explorar-infantil.md), Approved. Cambia contratos públicos.
 
@@ -2512,9 +2512,9 @@ val childrenThemes: Set<ChildrenThemeModel>
 
 - `FakeCatalogRepository` y `aBookDetailModel` se amplían. `FavoriteModel` y `BookSummaryModel` no cambian.
 
-## 4j. Datos de las listas infantiles (`:data`, internos) — PENDIENTE DE ACEPTACIÓN (2027-01-01)
+## 4j. Datos de las listas infantiles (`:data`, internos) — vigente (2027-01-01)
 
-> Deriva de ADR-076 y ADR-077 (**Proposed**: no implementar) y de ADR-080 (Accepted, a la espera de ADR-076).
+> Deriva de ADR-076, ADR-077 y ADR-080 (Accepted).
 
 ```kotlin
 // ThemeSearchRequest (4i) gains:
@@ -2533,18 +2533,42 @@ internal fun ItemDto.isInChildrenRoom(): Boolean
 Ejemplo, "Aventuras" infantil de 2022 en adelante:
 
 ```
-opac-search.pl?idx=&q=*&limit=branch%3ABC&limit=index-term-genre.raw:Aventuras&limit=itype.raw:LP&limit=rtype:a
+opac-search.pl?idx=kw&q=*
+  &op=not&idx=callnum&q=CE&op=not&idx=callnum&q=CA&op=not&idx=callnum&q=CM&op=not&idx=callnum&q=CU
+  &limit=branch%3ABC&limit=index-term-genre.raw:Aventuras&limit=itype.raw:LP&limit=rtype:a
   &limit=mc-ta.raw:a&limit=mc-ta.raw:b&limit=mc-ta.raw:c&limit-yr=2022-2027&sort_by=popularity_dsc&offset=0
 ```
 
-Público y años, como en 4i. El parser no cambia.
+Público y años, como en 4i. `excludesComicRoom` (4k) siempre es `true`. El parser no cambia.
 
 | Pieza | Tests |
 |-------|-------|
 | `genreName` infantil | Las 12, sin repetir; cada uno existe en la muestra guardada |
-| `getChildrenBooks` | La URL en crudo, con `itype.raw:LP` y `rtype:a`; 0 a 13 por defecto; solo b y c en `COMIC` y en cómics; cada edad; `UP_TO_5` no admitido; único resultado |
+| `getChildrenBooks` | La URL en crudo, con `itype.raw:LP`, `rtype:a` y las cuatro exclusiones; 0 a 13 por defecto; solo b y c en `COMIC` y en cómics; cada edad; `UP_TO_5` no admitido; único resultado |
 | Temática de cómic | Sigue sin `itype.raw` ni `rtype` |
 | Ficha | Antón Piñón: infantil, `HUMOR` y `ANIMALS`. Otra sala u otra biblioteca: no infantil. 2118251: no infantil |
+
+## 4k. Sin la Comicteca (`:data`, interno) — vigente (2027-01-01)
+
+> Deriva de ADR-076 y ADR-081 (Accepted). Amplía 4i. Lo añade L5 (`ui-models.md`, 7.21) y lo reutiliza I1. Ni `:domain` ni `:presentation` cambian.
+
+```kotlin
+// ThemeSearchRequest (4i) gains:
+/** Leaves out the works with a call number of the adult comics room. */
+val excludesComicRoom: Boolean
+
+/** Call number codes of the adult comics room of González Garcés. */
+internal val COMIC_ROOM_CODES = listOf("CE", "CA", "CM", "CU")
+```
+
+- Con `true`, la dirección empieza por `idx=kw&q=*` y, **seguidos y en este orden**, `op=not`, `idx=callnum` y `q={código}` por cada
+  código; después, los límites de siempre. Con `false`, es idéntica a la de hoy (`idx=&q=*`).
+- En una temática de cómic es `true` solo con `ComicAudienceModel.CHILDREN`.
+
+| Pieza | Tests |
+|-------|-------|
+| URL | En crudo, con el orden de los parámetros; con `false`, igual que hoy; `true` con origen, años y `offset` 20 |
+| `getComicsByTheme` | `true` solo con `CHILDREN`; sin `itype.raw` ni `rtype` |
 
 ## 5. Casos límite
 

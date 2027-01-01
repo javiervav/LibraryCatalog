@@ -1,5 +1,5 @@
 # ADR-078: Origen, año y público los filtra el catálogo
-- Status: Accepted
+- Status: Accepted (fila "Público: Infantil" sustituida por ADR-081: los mismos límites, sin la Comicteca)
 - Date: 2027-01-01
 - Depends on: ADR-001, ADR-007, ADR-014, ADR-071, ADR-072
 

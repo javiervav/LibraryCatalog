@@ -61,7 +61,8 @@ obligaba a desplazar).
   no pide nada. Cerrar arrastrando, tocando fuera o con atrás descarta los cambios.
 - "Quitar filtros" (panel) deja todo en su valor inicial y vacía los años; surte efecto al aplicar.
 - Cada filtro activo es un chip con X; tocarlo lo quita y actualiza la lista.
-- Cambiar solo "Solo disponibles" no vuelve a pedir lo ya cargado.
+- Cambiar solo "Solo disponibles" no vuelve a pedir lo ya cargado (y quitarlo no cancela la
+  petición en curso, sección 7).
 - Los filtros se conservan al cambiar el orden, al volver de una ficha y al rotar. No se recuerdan
   al salir de la temática, igual que el orden.
 - El botón no dice cuántas obras saldrán antes de aplicar: exigiría una petición por elección.
@@ -108,7 +109,8 @@ hasta llenar la pantalla o terminar la lista. Siempre de una en una.
 
 - Número: **"{d} disponibles de {M} obras"**. {M} es el total con los demás filtros (la misma regla
   que hoy: el anunciado, corregido al llegar al final). {d} son las disponibles encontradas hasta
-  ese momento.
+  ese momento. Con una sola obra en total: "1 disponible de 1 obra" (2027-01-01; a "¿Lo cambio a
+  "1 disponible de 1 obra"?", el usuario respondió: "si").
 - Mientras quedan obras por revisar, debajo: **"Revisadas {r} de {M}"**, para que {d} no parezca el
   total. Al terminar desaparece y {d} es exacto. Al final de la lista, el indicador circular.
 - Si aún no ha aparecido ninguna, no se muestra "0 disponibles": indicador en el centro, "Buscando
@@ -117,7 +119,12 @@ hasta llenar la pantalla o terminar la lista. Siempre de una en una.
   no está disponible") y "Ver todas", que quita solo ese filtro.
 - Si falla una parte, se detiene: se conserva lo cargado, con "No se pudieron cargar más
   resultados" y "Reintentar". Sin reintento automático.
-- Quitar un filtro, cambiar el orden o salir cancela la petición en curso y las siguientes.
+- Quitar un filtro de origen, año o público, cambiar el orden o salir cancela la petición en curso
+  y las siguientes.
+- Quitar **solo "Solo disponibles"** (su chip, "Ver todas" o el panel) **no cancela la petición en
+  curso**: se deja terminar y, a partir de ahí, se carga como siempre, al acercarse al final. A
+  "¿Dejamos la app como está en ese caso y corregimos el diseño?", el usuario respondió: "Sí"
+  (2027-01-01).
 - Las tarjetas no cambian: siguen diciendo "Disponible".
 
 ## 8. Estados
@@ -151,7 +158,7 @@ siempre**, para poder salir; el botón de orden se mantiene en la carga y el err
 | Público | "Público": "Todos", "Adulto", "Adolescente", "Infantil" |
 | Disponibilidad | "Solo disponibles", "Oculta las no disponibles en la González Garcés" |
 | Chips de la lista | "Europeo", "Americano", "Manga", "Últimos 2 años", "Últimos 5 años", "Desde {a}", "Hasta {a}", "{a}–{b}", "Año {a}", "Adulto", "Adolescente", "Infantil", "Solo disponibles" |
-| Número | "{M} obras" / "1 obra"; "{d} disponibles de {M} obras" / "1 disponible de {M} obras"; "Revisadas {r} de {M}" |
+| Número | "{M} obras" / "1 obra"; "{d} disponibles de {M} obras" / "1 disponible de {M} obras" / "1 disponible de 1 obra" (con una sola obra); "Revisadas {r} de {M}" |
 | Carga y vacíos | "Buscando disponibles…", "Ningún cómic con estos filtros", "Ninguna de las {M} obras está disponible", "La única obra no está disponible", "Ver todas" |
 
 ## 10. Accesibilidad
