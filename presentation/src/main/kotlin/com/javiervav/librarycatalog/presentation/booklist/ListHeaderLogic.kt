@@ -36,11 +36,20 @@ internal data class ActiveFilterUIModel(
 internal val BookListFilterUIModel.activeFilters: List<ActiveFilterUIModel>
     get() = listOfNotNull(
         origin?.let { ActiveFilterUIModel(FilterCriterion.ORIGIN, it.labelRes) },
+        age?.let { ActiveFilterUIModel(FilterCriterion.AGE, it.chipRes) },
         years.toActiveFilter(),
         audience?.let { ActiveFilterUIModel(FilterCriterion.AUDIENCE, it.labelRes) },
         ActiveFilterUIModel(FilterCriterion.ONLY_AVAILABLE, R.string.filter_only_available)
             .takeIf { onlyAvailable },
     )
+
+/** A chip says "años", which the chips of the panel leave to their heading. */
+private val ChildrenAgeUIModel.chipRes: Int
+    get() = when (this) {
+        ChildrenAgeUIModel.UP_TO_5 -> R.string.filter_chip_age_up_to_5
+        ChildrenAgeUIModel.FROM_6_TO_8 -> R.string.filter_chip_age_6_to_8
+        ChildrenAgeUIModel.FROM_9_TO_13 -> R.string.filter_chip_age_9_to_13
+    }
 
 private fun YearFilterUIModel.toActiveFilter(): ActiveFilterUIModel? = when (this) {
     YearFilterUIModel.Any -> null
@@ -131,3 +140,15 @@ internal val BookListUIState.showsOrderButton: Boolean
 /** "Filtrar" follows the rule of the order, and is always there with a filter on, to undo it. */
 internal val BookListUIState.showsFilterButton: Boolean
     get() = filter.isActive || showsOrderButton
+
+/**
+ * What an empty filtered list says: "Ningún libro…" in a children's list, the one with [options]
+ * of age, and "Ningún cómic…" in a comic theme.
+ */
+@StringRes
+internal fun noFilteredBooksRes(options: FilterOptionsUIModel?): Int =
+    if (options?.ages.isNullOrEmpty()) {
+        R.string.filter_empty_comics
+    } else {
+        R.string.filter_empty_books
+    }

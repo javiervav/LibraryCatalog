@@ -1,6 +1,8 @@
 package com.javiervav.librarycatalog.presentation.booklist
 
 import com.javiervav.librarycatalog.domain.model.BookOrderModel
+import com.javiervav.librarycatalog.domain.model.ChildrenAgeModel
+import com.javiervav.librarycatalog.domain.model.ChildrenFilterModel
 import com.javiervav.librarycatalog.domain.model.ComicAudienceModel
 import com.javiervav.librarycatalog.domain.model.ComicFilterModel
 import com.javiervav.librarycatalog.domain.model.ComicOriginModel
@@ -88,5 +90,39 @@ class BookListUIMapperTest {
     fun `any year and two empty years are no limit`() {
         assertNull(years(YearFilterUIModel.Any))
         assertNull(years(YearFilterUIModel.Custom(from = null, to = null)))
+    }
+
+    @Test
+    fun `no criterion is no limit in a children's list`() {
+        assertEquals(
+            ChildrenFilterModel(),
+            BookListFilterUIModel(onlyAvailable = true).toChildrenModel(currentYear = 2027),
+        )
+    }
+
+    @Test
+    fun `every age is converted`() {
+        assertEquals(
+            ChildrenAgeModel.entries,
+            ChildrenAgeUIModel.entries.map {
+                BookListFilterUIModel(age = it).toChildrenModel(currentYear = 2027).age
+            },
+        )
+    }
+
+    @Test
+    fun `a children's list is filtered by years as a comic theme is`() {
+        val filter = BookListFilterUIModel(
+            years = YearFilterUIModel.LastFive,
+            age = ChildrenAgeUIModel.FROM_6_TO_8,
+        )
+
+        assertEquals(
+            ChildrenFilterModel(
+                age = ChildrenAgeModel.FROM_6_TO_8,
+                years = YearRangeModel(from = 2023, to = null),
+            ),
+            filter.toChildrenModel(currentYear = 2027),
+        )
     }
 }

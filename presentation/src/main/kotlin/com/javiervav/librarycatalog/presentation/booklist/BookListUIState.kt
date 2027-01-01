@@ -17,6 +17,9 @@ enum class ComicOriginUIModel { EUROPEAN, AMERICAN, MANGA }
 
 enum class ComicAudienceUIModel { ADULT, TEEN, CHILDREN }
 
+/** Age of the reader, in the filter of a children's list. */
+enum class ChildrenAgeUIModel { UP_TO_5, FROM_6_TO_8, FROM_9_TO_13 }
+
 /** Publication years chosen in the filter. */
 sealed interface YearFilterUIModel {
     data object Any : YearFilterUIModel
@@ -34,15 +37,23 @@ data class BookListFilterUIModel(
     val origin: ComicOriginUIModel? = null,
     val years: YearFilterUIModel = YearFilterUIModel.Any,
     val audience: ComicAudienceUIModel? = null,
+    val age: ChildrenAgeUIModel? = null,
     val onlyAvailable: Boolean = false,
 )
 
-enum class FilterCriterion { ORIGIN, YEARS, AUDIENCE, ONLY_AVAILABLE }
+enum class FilterCriterion { ORIGIN, YEARS, AUDIENCE, AGE, ONLY_AVAILABLE }
 
-/** Options of the filter panel of a list. The choices of years are the same in every list. */
+/**
+ * Options of the filter panel of a list. The choices of years are the same in every list, and a
+ * criterion with no option is not shown.
+ */
 data class FilterOptionsUIModel(
     val origins: List<ComicOriginUIModel>,
     val audiences: List<ComicAudienceUIModel>,
+    /** Empty in a comic theme, which is narrowed by audience. */
+    val ages: List<ChildrenAgeUIModel>,
+    /** Whether to say under the ages why "0 a 5" is missing. */
+    val showsComicAgeHint: Boolean = false,
 )
 
 /** Whether any criterion is on. */
@@ -66,6 +77,7 @@ internal fun BookListFilterUIModel.without(criterion: FilterCriterion): BookList
         FilterCriterion.ORIGIN -> copy(origin = null)
         FilterCriterion.YEARS -> copy(years = YearFilterUIModel.Any)
         FilterCriterion.AUDIENCE -> copy(audience = null)
+        FilterCriterion.AGE -> copy(age = null)
         FilterCriterion.ONLY_AVAILABLE -> copy(onlyAvailable = false)
     }
 

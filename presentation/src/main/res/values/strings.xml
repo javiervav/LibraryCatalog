@@ -123,6 +123,8 @@
 
     <!-- List of a comic theme. Text fixed by docs/design/screens/explorar.md, section 8. -->
     <string name="themebooks_empty">No hay cómics de esta temática en la biblioteca</string>
+    <!-- Children's list. Text fixed by docs/design/screens/explorar-infantil.md, section 9. -->
+    <string name="childrenbooks_empty">No hay libros infantiles de esta temática en la biblioteca</string>
 
     <!-- Filter panel of a list. Texts fixed by docs/design/screens/filtro-tematicas.md, section 9
          (Spanish). -->
@@ -150,6 +152,14 @@
     <string name="filter_audience_adult">Adulto</string>
     <string name="filter_audience_teen">Adolescente</string>
     <string name="filter_audience_children">Infantil</string>
+    <!-- Age, in the children's lists only. Texts fixed by docs/design/screens/explorar-infantil.md,
+         section 9 (Spanish). -->
+    <string name="filter_age">Edad</string>
+    <string name="filter_age_all">Todas</string>
+    <string name="filter_age_up_to_5">0 a 5</string>
+    <string name="filter_age_6_to_8">6 a 8</string>
+    <string name="filter_age_9_to_13">9 a 13</string>
+    <string name="filter_age_comic_hint">En Cómic no salen los de 0 a 5 años</string>
     <string name="filter_only_available">Solo disponibles</string>
     <string name="filter_only_available_hint">Oculta las no disponibles en la González Garcés</string>
 
@@ -161,6 +171,9 @@
     <string name="filter_chip_until">Hasta %1$d</string>
     <string name="filter_chip_range">%1$d–%2$d</string>
     <string name="filter_chip_year">Año %1$d</string>
+    <string name="filter_chip_age_up_to_5">0 a 5 años</string>
+    <string name="filter_chip_age_6_to_8">6 a 8 años</string>
+    <string name="filter_chip_age_9_to_13">9 a 13 años</string>
     <plurals name="filter_available_count">
         <item quantity="one">%1$d disponible de %2$d obras</item>
         <item quantity="other">%1$d disponibles de %2$d obras</item>
@@ -169,6 +182,8 @@
     <string name="filter_reviewed_count">Revisadas %1$d de %2$d</string>
     <string name="filter_searching_available">Buscando disponibles…</string>
     <string name="filter_empty_comics">Ningún cómic con estos filtros</string>
+    <!-- The same in a children's list (explorar-infantil.md, sections 8 and 9). -->
+    <string name="filter_empty_books">Ningún libro con estos filtros</string>
     <plurals name="filter_none_available">
         <item quantity="one">La única obra no está disponible</item>
         <item quantity="other">Ninguna de las %1$d obras está disponible</item>

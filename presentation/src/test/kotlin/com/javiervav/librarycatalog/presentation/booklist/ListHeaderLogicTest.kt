@@ -138,6 +138,59 @@ class ListHeaderLogicTest {
     }
 
     @Test
+    fun `each age has a chip text that says years`() {
+        assertEquals(
+            listOf(
+                R.string.filter_chip_age_up_to_5,
+                R.string.filter_chip_age_6_to_8,
+                R.string.filter_chip_age_9_to_13,
+            ),
+            ChildrenAgeUIModel.entries.map {
+                val chip = BookListFilterUIModel(age = it).activeFilters.single()
+                assertEquals(FilterCriterion.AGE, chip.criterion)
+                assertEquals(chip.labelRes, chip.spokenRes)
+                chip.labelRes
+            },
+        )
+    }
+
+    @Test
+    fun `in a children's list the age chip goes before the years, as in the panel`() {
+        val filter = BookListFilterUIModel(
+            years = YearFilterUIModel.LastTwo,
+            age = ChildrenAgeUIModel.UP_TO_5,
+            onlyAvailable = true,
+        )
+
+        assertEquals(
+            listOf(FilterCriterion.AGE, FilterCriterion.YEARS, FilterCriterion.ONLY_AVAILABLE),
+            filter.activeFilters.map { it.criterion },
+        )
+        assertTrue(filter.hasCatalogFilter)
+        assertEquals(
+            BookListFilterUIModel(years = YearFilterUIModel.LastTwo, onlyAvailable = true),
+            filter.without(FilterCriterion.AGE),
+        )
+    }
+
+    @Test
+    fun `an empty filtered list speaks of books for children and of comics elsewhere`() {
+        val children = FilterOptionsUIModel(
+            origins = emptyList(),
+            audiences = emptyList(),
+            ages = ChildrenAgeUIModel.entries,
+        )
+        val comics = FilterOptionsUIModel(
+            origins = emptyList(),
+            audiences = ComicAudienceUIModel.entries,
+            ages = emptyList(),
+        )
+
+        assertEquals(R.string.filter_empty_books, noFilteredBooksRes(children))
+        assertEquals(R.string.filter_empty_comics, noFilteredBooksRes(comics))
+    }
+
+    @Test
     fun `only available is not a filter of the catalog`() {
         assertFalse(noFilter.hasCatalogFilter)
         assertFalse(onlyAvailable.hasCatalogFilter)

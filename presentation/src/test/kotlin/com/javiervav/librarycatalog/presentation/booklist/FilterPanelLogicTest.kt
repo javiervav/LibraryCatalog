@@ -116,6 +116,7 @@ class FilterPanelLogicTest {
                 onlyAvailable = true,
             ),
             BookListFilterUIModel(years = YearFilterUIModel.LastFive),
+            BookListFilterUIModel(age = ChildrenAgeUIModel.FROM_9_TO_13),
             custom(from = 2015, to = null),
             custom(from = null, to = 2010),
             custom(from = 2015, to = 2020),

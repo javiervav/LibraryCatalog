@@ -5,6 +5,7 @@ import com.javiervav.librarycatalog.domain.common.Outcome
 import com.javiervav.librarycatalog.domain.error.CatalogError
 import com.javiervav.librarycatalog.domain.model.SearchPageModel
 import com.javiervav.librarycatalog.domain.usecase.GetBooksByAuthorUseCase
+import com.javiervav.librarycatalog.domain.usecase.GetChildrenBooksUseCase
 import com.javiervav.librarycatalog.domain.usecase.GetComicsByThemeUseCase
 import com.javiervav.librarycatalog.presentation.common.NextPageUIState
 import com.javiervav.librarycatalog.presentation.mvi.MviViewModel
@@ -22,6 +23,7 @@ class BookListViewModel @AssistedInject constructor(
     @Assisted private val source: BookListSource,
     private val getBooksByAuthor: GetBooksByAuthorUseCase,
     private val getComicsByTheme: GetComicsByThemeUseCase,
+    private val getChildrenBooks: GetChildrenBooksUseCase,
 ) : MviViewModel<BookListUIState, BookListUIEvent, BookListMutation>(
     BookListUIState.Loading(
         order = source.orders.first(),
@@ -131,6 +133,10 @@ class BookListViewModel @AssistedInject constructor(
             is BookListSource.Theme -> {
                 val filter = requested.filter.toModel(requested.currentYear)
                 getComicsByTheme(source.theme, filter, order, page)
+            }
+            is BookListSource.Children -> {
+                val filter = requested.filter.toChildrenModel(requested.currentYear)
+                getChildrenBooks(source.list, filter, order, page)
             }
         }
     }
