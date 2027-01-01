@@ -442,10 +442,17 @@ class DefaultCatalogRepositoryTest {
     @Test
     fun `every children's list and age asks only for loanable books for children`() = runTest {
         val lists = ChildrenThemeModel.entries.map { ChildrenListModel.Theme(it) } + childrenComics
+        val ageValues = mapOf(
+            ChildrenAgeModel.UP_TO_5 to "a",
+            ChildrenAgeModel.FROM_6_TO_8 to "b",
+            ChildrenAgeModel.FROM_9_TO_13 to "c",
+        )
 
         for (list in lists) {
+            val startsAt6 = list is ChildrenListModel.Comics ||
+                list == ChildrenListModel.Theme(ChildrenThemeModel.COMIC)
             val admittedAges = ChildrenAgeModel.entries
-                .filter { list.includesUpTo5 || it != ChildrenAgeModel.UP_TO_5 }
+                .filter { !startsAt6 || it != ChildrenAgeModel.UP_TO_5 }
             // Null: no age chosen.
             for (age in admittedAges + null) {
                 val url = themeSearchUrl(childrenRequestFor(list, ChildrenFilterModel(age = age)))
@@ -458,10 +465,13 @@ class DefaultCatalogRepositoryTest {
                 assertTrue("rtype:a" in limits, case)
                 val audiences = limits
                     .filter { it.startsWith("ta.raw:") || it.startsWith("mc-ta.raw:") }
-                    .map { it.substringAfter(':') }
-                assertTrue(audiences.isNotEmpty(), case)
-                // Never "d" (14 to 17) nor "e" (adults).
-                assertTrue(audiences.all { it in listOf("a", "b", "c") }, "$case: $audiences")
+                // Never "d" (14 to 17) nor "e" (adults). One value goes without the mc form.
+                val expected = when {
+                    age != null -> listOf("ta.raw:${ageValues.getValue(age)}")
+                    startsAt6 -> listOf("mc-ta.raw:b", "mc-ta.raw:c")
+                    else -> listOf("mc-ta.raw:a", "mc-ta.raw:b", "mc-ta.raw:c")
+                }
+                assertEquals(expected, audiences, case)
             }
         }
     }
