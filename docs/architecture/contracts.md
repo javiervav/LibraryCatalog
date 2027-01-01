@@ -2395,6 +2395,157 @@ internal fun comicThemesOf(subjects: List<String>): Set<ComicThemeModel>
 | `toModel` | 1567555: `SUPERHERO`. 2118251: `HISTORICAL` y `SOCIAL_POLITICAL`. 1803751: vacío. Sin ejemplares propios, las mismas temáticas |
 | Repositorios | `getBookDetail` devuelve `themes` con una sola petición. `checkAvailability` guarda lo mismo que hoy |
 
+## 3i. Filtro de una temática de cómic (`:domain`) — vigente (2027-01-01)
+
+> [ADR-078](adr/ADR-078-filtros-que-aplica-el-catalogo.md) Accepted. Diseño
+> [filtro-tematicas.md](../design/screens/filtro-tematicas.md), Approved. Paso L1 de `ui-models.md`, 7.21. Cambia un
+> contrato público.
+
+```kotlin
+enum class ComicOriginModel { EUROPEAN, AMERICAN, MANGA }
+
+/** Audience of a comic. Which catalog values each one groups is known only by :data. */
+enum class ComicAudienceModel { ADULT, TEEN, CHILDREN }
+
+/** Both ends included. Null: open. At least one end is set, and from <= to. */
+data class YearRangeModel(val from: Int?, val to: Int?)
+
+/** Null: no limit. */
+data class ComicFilterModel(
+    val origin: ComicOriginModel? = null,
+    val years: YearRangeModel? = null,
+    val audience: ComicAudienceModel? = null,
+)
+
+// CatalogRepository.getComicsByTheme and GetComicsByThemeUseCase gain `filter`, without default value:
+suspend fun getComicsByTheme(
+    theme: ComicThemeModel, filter: ComicFilterModel, order: BookOrderModel, page: Int,
+): Outcome<SearchPageModel, CatalogError>
+
+```
+
+- "Solo disponibles" no está en el dominio: es cosa de la pantalla (ADR-079).
+- `FakeCatalogRepository` se amplía. `SearchPageModel` y `BookSummaryModel` no cambian.
+
+## 4i. Datos del filtro (`:data`, internos) — vigente (2027-01-01)
+
+> Deriva de ADR-078 (Accepted), como 3i.
+
+```kotlin
+/** Everything a theme list sends besides the library. */
+internal data class ThemeSearchRequest(
+    val genres: List<String>,        // one; two only with an origin
+    val audiences: List<Char>,       // "ta" values; empty: not sent
+    val years: IntRange?,            // both ends always set
+    val sortBy: String,
+    val offset: Int,
+)
+
+// CatalogRemoteDataSource: replaces searchByGenre(genre, sortBy, offset).
+suspend fun searchByTheme(request: ThemeSearchRequest): SearchPageDto
+
+/** Null ends become 1900 and the year of [clock]. */
+internal fun YearRangeModel.toClosedRange(clock: Clock): IntRange
+```
+
+Ejemplo, "Cómic histórico" europeo, de 2022 en adelante e infantil:
+
+```
+opac-search.pl?idx=&q=*&limit=branch%3ABC&limit=index-term-genre.raw:C%25F3mic%2520hist%25F3rico
+  &limit=index-term-genre.raw:C%25F3mic%2520europeo&limit=mc-ta.raw:b&limit=mc-ta.raw:c
+  &limit-yr=2022-2027&sort_by=popularity_dsc&offset=0
+```
+
+- **Público:** con un valor, `limit=ta.raw:x`; con varios, un `limit=mc-ta.raw:x` por valor. Ningún otro límite `mc-`: todos se
+  suman entre sí (`koha-opac.md`, sección 4).
+- Sin filtros, la dirección es **idéntica** a la de 4f.
+- El `Clock` ya lo aporta `DataModule`.
+
+| Pieza | Tests |
+|-------|-------|
+| URL | En crudo: cada filtro solo y todos juntos; uno y varios públicos; segundo género codificado dos veces; sin filtros, igual que hoy; todos los filtros también con `offset` 20 |
+| `toClosedRange` | Los dos extremos, solo uno, un solo año |
+| Repositorio y caso de uso | Cada origen y cada público, con sus valores; pasan temática, filtro, orden y página |
+
+## 3j. Libros infantiles (`:domain`) — PENDIENTE DE ACEPTACIÓN (2027-01-01)
+
+> Deriva de ADR-076 (**Proposed**: no implementar) y de ADR-080 (Accepted, a la espera de ADR-076), que cita
+> esta sección y la 4j con su número anterior, 3i y 4i. Diseño
+> [explorar-infantil.md](../design/screens/explorar-infantil.md), Approved. Cambia contratos públicos.
+
+```kotlin
+enum class ChildrenThemeModel {
+    STORIES, ANIMALS, ADVENTURE, FANTASY, HUMOR, MYSTERY, SCARY, REAL_LIFE, WORLD_AROUND_ME, POETRY_AND_SONGS,
+    SURPRISE_BOOKS, COMIC,
+}
+
+enum class ChildrenAgeModel { UP_TO_5, FROM_6_TO_8, FROM_9_TO_13 }
+
+/** What a children's list contains. */
+sealed interface ChildrenListModel {
+    data class Theme(val theme: ChildrenThemeModel) : ChildrenListModel
+    /** Comics of [theme], from 6 to 13. */
+    data class Comics(val theme: ComicThemeModel) : ChildrenListModel
+}
+
+/** False for Theme(COMIC) and for Comics: they start at 6. */
+val ChildrenListModel.includesUpTo5: Boolean
+
+/** Null: no limit. */
+data class ChildrenFilterModel(val age: ChildrenAgeModel? = null, val years: YearRangeModel? = null)
+
+// CatalogRepository gains one operation, and GetChildrenBooksUseCase with the same parameters:
+/**
+ * Loanable books from 0 to 13 at González Garcés. page is 0-based. Main-safe. Never fails with
+ * CatalogError.NotFound. [ChildrenFilterModel.age] UP_TO_5 requires [includesUpTo5] (IllegalArgumentException).
+ */
+suspend fun getChildrenBooks(
+    list: ChildrenListModel, filter: ChildrenFilterModel, order: BookOrderModel, page: Int,
+): Outcome<SearchPageModel, CatalogError>
+
+// BookDetailModel gains, without default value (ADR-080):
+/** True if any copy of González Garcés is in a children's room. */
+val isForChildren: Boolean
+/** Children's themes found in the subjects, also when [isForChildren] is false. */
+val childrenThemes: Set<ChildrenThemeModel>
+```
+
+- `FakeCatalogRepository` y `aBookDetailModel` se amplían. `FavoriteModel` y `BookSummaryModel` no cambian.
+
+## 4j. Datos de las listas infantiles (`:data`, internos) — PENDIENTE DE ACEPTACIÓN (2027-01-01)
+
+> Deriva de ADR-076 y ADR-077 (**Proposed**: no implementar) y de ADR-080 (Accepted, a la espera de ADR-076).
+
+```kotlin
+// ThemeSearchRequest (4i) gains:
+val loanableBooksOnly: Boolean       // itype.raw:LP and rtype:a
+
+// data.model/ChildrenGenres.kt, same rules as ComicGenres.kt
+internal fun ChildrenThemeModel.genreName(): String
+internal fun childrenThemesOf(subjects: List<String>): Set<ChildrenThemeModel>
+
+// data.model/CopyRules.kt
+internal val CHILDREN_ROOMS = setOf("Infantil e Xuvenil", "Depósito infantil")
+/** Target library and exact room name. */
+internal fun ItemDto.isInChildrenRoom(): Boolean
+```
+
+Ejemplo, "Aventuras" infantil de 2022 en adelante:
+
+```
+opac-search.pl?idx=&q=*&limit=branch%3ABC&limit=index-term-genre.raw:Aventuras&limit=itype.raw:LP&limit=rtype:a
+  &limit=mc-ta.raw:a&limit=mc-ta.raw:b&limit=mc-ta.raw:c&limit-yr=2022-2027&sort_by=popularity_dsc&offset=0
+```
+
+Público y años, como en 4i. El parser no cambia.
+
+| Pieza | Tests |
+|-------|-------|
+| `genreName` infantil | Las 12, sin repetir; cada uno existe en la muestra guardada |
+| `getChildrenBooks` | La URL en crudo, con `itype.raw:LP` y `rtype:a`; 0 a 13 por defecto; solo b y c en `COMIC` y en cómics; cada edad; `UP_TO_5` no admitido; único resultado |
+| Temática de cómic | Sigue sin `itype.raw` ni `rtype` |
+| Ficha | Antón Piñón: infantil, `HUMOR` y `ANIMALS`. Otra sala u otra biblioteca: no infantil. 2118251: no infantil |
+
 ## 5. Casos límite
 
 | Caso | Resultado |

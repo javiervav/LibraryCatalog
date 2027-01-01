@@ -419,6 +419,21 @@ y `.md` hace que GitHub lo muestre con formato.
 | **Desde G2.** `ComicThemeUIModel` y sus colores están en `common`. Los colores de temática solo se usan en Explorar y en las pills de la ficha; los fondos suaves, solo en las pills. Sustituye a la fila "Desde E4" de los colores | Los usan dos pantallas (ADR-022); excepción acotada del diseño | ADR-075 y diseño Approved |
 | **Desde G3.** Nunca se apila una lista de obras sobre otra, sea de autor o de temática: `canOpenBookList`, con test, sustituye a `canOpenAuthorBooks` y `canOpenThemeBooks` | Un toque doble no abre dos listas | [ADR-067](adr/ADR-067-navegacion-a-las-obras-de-un-autor.md) |
 
+### Filtro y listas infantiles (2027-01-01)
+
+> Filas "Desde L": **vigentes** desde su paso (`ui-models.md`, 7.21; ADR-078 y ADR-079 Accepted). Filas "Desde I": **PENDIENTES DE
+> ACEPTACIÓN, sin efecto** (7.22; ADR-076 y ADR-077 Proposed; ADR-080 Accepted, a la espera de ADR-076).
+
+| Regla | Motivo | ADR |
+|-------|--------|-----|
+| **Desde L1.** Origen, año, público y edad los filtra el catálogo. Un segundo género solo para el origen. Los años van siempre con los dos extremos. Los códigos no salen de `:data` | Número, orden y páginas correctos | [ADR-078](adr/ADR-078-filtros-que-aplica-el-catalogo.md) |
+| **Desde L1.** Solo un grupo `mc-` por consulta, y siempre `mc-ta` | Dos grupos se suman entre sí y entran obras no pedidas (`koha-opac.md`, sección 4) | [ADR-078](adr/ADR-078-filtros-que-aplica-el-catalogo.md) |
+| **Desde L2.** "Solo disponibles" filtra al mostrar; `books` guarda todo lo cargado. Nunca se envía `limit=available` | El límite de la web descarta obras disponibles | [ADR-079](adr/ADR-079-solo-disponibles-en-la-app.md) |
+| **Desde L4.** Las páginas seguidas las pide solo `LoadMoreEffect`, de una en una. Ningún bucle en el ViewModel, ni reintento automático | Se paran solas al llenar la pantalla o al salir | [ADR-079](adr/ADR-079-solo-disponibles-en-la-app.md) |
+| **Desde I1.** Toda lista infantil lleva `itype.raw:LP` y un público. "Cómic" y los cómics de una temática, nunca de 0 a 5 | Sin libros de adultos | [ADR-076](adr/ADR-076-libros-infantiles-por-tematica.md) |
+| **Desde I1.** Toda lista infantil lleva `rtype:a`, sin `mc-`. Ninguna otra consulta lo lleva | Sin vídeos | [ADR-077](adr/ADR-077-solo-libros-en-las-listas-infantiles.md) |
+| **Desde I2.** Un libro es infantil por la sala de un ejemplar de la González Garcés. Ninguna petición más para saber el público | Pocas peticiones | [ADR-080](adr/ADR-080-tematicas-en-la-ficha-infantil.md) |
+
 ## Portadas — vigente (2026-12-17)
 
 > **2026-12-17. Vigente:** ADR-046, ADR-047 (Coil 3.6.3) y

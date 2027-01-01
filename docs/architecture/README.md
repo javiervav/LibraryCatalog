@@ -21,7 +21,7 @@ en debate y no deben implementarse.
 | [ADR-004](adr/ADR-004-gestion-de-estado-ui-mvi.md) | Gestión del estado de la UI (MVI) | Accepted (estructura de ficheros por pantalla y nombres `UiState`/`UiEvent` sustituidos por ADR-022) | 2026-12-04 | ADR-003 |
 | [ADR-005](adr/ADR-005-cliente-http-y-parseo-html.md) | Cliente HTTP y parseo HTML | Accepted (tipo de :data sustituido por ADR-010) | 2026-12-05 | ADR-001, ADR-002, ADR-003 |
 | [ADR-006](adr/ADR-006-version-kotlin-agp.md) | Versión de Kotlin y de AGP | Accepted | 2026-12-05 | ADR-002 |
-| [ADR-007](adr/ADR-007-politica-de-red.md) | Política de red con el OPAC | Accepted (timeouts sustituidos por ADR-023; punto 5 sustituido en parte por ADR-061) | 2026-12-05 | ADR-001, ADR-004, ADR-005, ADR-008 |
+| [ADR-007](adr/ADR-007-politica-de-red.md) | Política de red con el OPAC | Accepted (timeouts sustituidos por ADR-023; punto 5 sustituido en parte por ADR-061; "una acción equivale a una petición", en parte por ADR-079) | 2026-12-05 | ADR-001, ADR-004, ADR-005, ADR-008 |
 | [ADR-008](adr/ADR-008-inyeccion-de-dependencias.md) | Inyección de dependencias | Accepted | 2026-12-05 | ADR-003, ADR-004, ADR-005, ADR-006 |
 | [ADR-009](adr/ADR-009-anotaciones-inyeccion-en-domain.md) | Anotaciones de inyección en `:domain` | Accepted | 2026-12-05 | ADR-003, ADR-008 |
 | [ADR-010](adr/ADR-010-data-como-libreria-android.md) | `:data` como librería Android | Accepted (imports permitidos en `:data` ampliados por ADR-034, ADR-041 y ADR-043) | 2026-12-05 | ADR-002, ADR-003, ADR-005, ADR-006, ADR-008 |
@@ -85,13 +85,25 @@ en debate y no deben implementarse.
 | [ADR-068](adr/ADR-068-lista-de-autor-con-la-obra-de-origen.md) | La lista de un autor incluye la obra de la que se viene (sustituye en parte a ADR-066, puntos 2 a 4, y a ADR-067, campo `sourceBookId`) | Accepted (opción A; "acepto ADR-068 y las recomendadas"; paso W7 de `ui-models.md` 7.16 **LISTO**) | 2026-12-29 | ADR-001, ADR-030, ADR-066, ADR-067 |
 | [ADR-069](adr/ADR-069-orden-por-ano-de-las-obras-de-un-autor.md) | Orden por año de las obras de un autor (`sort_by`; sustituye el punto 5 de ADR-066) | Accepted (opción A; "acepto ADR-069, el enlace funciona"; paso W8 de `ui-models.md` 7.16 **LISTO** tras W7) | 2026-12-29 | ADR-001, ADR-014, ADR-030, ADR-066, ADR-068 |
 | [ADR-070](adr/ADR-070-titulo-corto-en-la-ficha.md) | Título corto también en la ficha y mención en "Autoría" (sustituye en parte a ADR-057, punto 2) | Accepted (opción A; "acepto ADR-070"; paso X1 de `ui-models.md` 7.17 **LISTO**) | 2026-12-30 | ADR-022, ADR-057 |
-| [ADR-071](adr/ADR-071-comics-por-tematica.md) | De dónde salen los cómics de una temática (un nombre de género en castellano por temática) | Accepted (opción A; "acepto ADR-071, ADR-072 y ADR-073"; pasos E1 a E5 de `ui-models.md` 7.18 **LISTOS**) | 2026-12-30 | ADR-001, ADR-007, ADR-014, ADR-030, ADR-066, ADR-069 |
+| [ADR-071](adr/ADR-071-comics-por-tematica.md) | De dónde salen los cómics de una temática (un nombre de género en castellano por temática) | Accepted (opción A; "acepto ADR-071, ADR-072 y ADR-073"; pasos E1 a E5 de `ui-models.md` 7.18 **LISTOS**; "un `limit` de género" sustituido en parte por ADR-078) | 2026-12-30 | ADR-001, ADR-007, ADR-014, ADR-030, ADR-066, ADR-069 |
 | [ADR-072](adr/ADR-072-lista-de-obras-comun.md) | Una sola lista de obras para autores y temáticas | Accepted (opción A; misma cita que ADR-071) | 2026-12-30 | ADR-004, ADR-008, ADR-022, ADR-066, ADR-067, ADR-069 |
 | [ADR-073](adr/ADR-073-explorar-quinto-destino.md) | Explorar como quinto destino y tope de letra en la barra (sustituye en parte a ADR-045 y ADR-063) | Accepted (opción A; misma cita que ADR-071) | 2026-12-30 | ADR-036, ADR-045, ADR-063, ADR-067 |
 | [ADR-074](adr/ADR-074-ficha-solo-con-ejemplares-de-la-biblioteca.md) | Pedir la ficha solo con los ejemplares de la González Garcés | Accepted (opción A; "acepto el ADR-074"; paso Y1 de `ui-models.md` 7.19 **LISTO**) | 2026-12-30 | ADR-001, ADR-007, ADR-030, ADR-033 |
-| [ADR-075](adr/ADR-075-tematicas-en-la-ficha.md) | De dónde salen las temáticas de la ficha (solo el nombre exacto que usan las listas de Explorar) | Accepted (opción A; "acepto ADR-075"; pasos G1 a G3 de `ui-models.md` 7.20 **LISTOS**) | 2026-12-30 | ADR-001, ADR-022, ADR-071, ADR-072, ADR-074 |
+| [ADR-075](adr/ADR-075-tematicas-en-la-ficha.md) | De dónde salen las temáticas de la ficha (solo el nombre exacto que usan las listas de Explorar) | Accepted (opción A; "acepto ADR-075"; pasos G1 a G3 de `ui-models.md` 7.20 **LISTOS**; ampliado por ADR-080 para los libros infantiles) | 2026-12-30 | ADR-001, ADR-022, ADR-071, ADR-072, ADR-074 |
+| [ADR-076](adr/ADR-076-libros-infantiles-por-tematica.md) | De dónde salen los libros infantiles de una temática | Proposed | 2027-01-01 | ADR-001, ADR-007, ADR-014, ADR-030, ADR-071 |
+| [ADR-077](adr/ADR-077-solo-libros-en-las-listas-infantiles.md) | Cómo se quitan los vídeos de las listas infantiles | Proposed | 2027-01-01 | ADR-071, ADR-076 |
+| [ADR-078](adr/ADR-078-filtros-que-aplica-el-catalogo.md) | Origen, año y público los filtra el catálogo (sustituye en parte a ADR-071) | Accepted (opción A; "acepto ADR-078, ADR-079 y ADR-080"; pasos L1 a L4 de `ui-models.md` 7.21 **LISTOS**) | 2027-01-01 | ADR-001, ADR-007, ADR-014, ADR-071, ADR-072 |
+| [ADR-079](adr/ADR-079-solo-disponibles-en-la-app.md) | "Solo disponibles" en la app, con peticiones seguidas (sustituye en parte a ADR-007) | Accepted (opción A, sin tope; misma cita que ADR-078) | 2027-01-01 | ADR-001, ADR-007, ADR-014, ADR-072, ADR-078 |
+| [ADR-080](adr/ADR-080-tematicas-en-la-ficha-infantil.md) | Temáticas en la ficha de un libro infantil (amplía ADR-075) | Accepted (opción A; misma cita que ADR-078; **no listo**: espera a ADR-076) | 2027-01-01 | ADR-001, ADR-071, ADR-074, ADR-075, ADR-076 |
 
 ## Documentos
+
+**Filtro de temáticas (2027-01-01): vigente, L1 a L4 LISTOS, en orden** (ADR-078 y ADR-079 Accepted; diseño Approved).
+`contracts.md` 3i y 4i, `ui-models.md` 5m y 7.21, y filas "Desde L" de `conventions.md`.
+
+**Explorar infantil (2027-01-01): PENDIENTE DE ACEPTACIÓN, no listo** (ADR-076 y ADR-077 Proposed; ADR-080 Accepted, pero depende
+de ADR-076; diseño Approved). `contracts.md` 3j y 4j, `ui-models.md` 5n y 7.22, `navigation.md` 6g, y filas "Desde I" de
+`conventions.md`. Hechos de los dos en `koha-opac.md`.
 
 **Temáticas en la ficha (2026-12-30): vigente** (ADR-075 Accepted; diseño Approved). `contracts.md` 3h y 4h,
 `ui-models.md` 5l y 7.20 (pasos G1 a G3 **LISTOS**, en orden), `navigation.md` 6f, y secciones de `conventions.md` y `koha-opac.md`

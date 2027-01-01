@@ -20,6 +20,10 @@ es una aproximación web, no una especificación nativa de Material 3.
 Pills de temática en la ficha (secciones 1, 5 y 7) añadidas el 2026-12-30; palabras del usuario,
 transmitidas por la sesión principal: "En cuanto a las temáticas, acepto las recomendadas: E2 y C".
 
+Selector "Cómics / Infantil", casillas infantiles y filtro de las listas de temática (secciones 1,
+5 y 7) añadidos el 2027-01-01; palabras del usuario, transmitidas por la sesión principal:
+"Apruebo todo, incluido el filtro de los cómics".
+
 ## 1. Color
 
 **Decidido por el usuario (2026-12-06):** paleta fija, sin color dinámico (Material You)
@@ -208,6 +212,11 @@ Variante B (fondo suave por casilla en Explorar): probada en el móvil y descart
 ver [screens/explorar.md](screens/explorar.md). Sus fondos suaves solo se usan en las pills de la
 ficha; las casillas no cambian.
 
+**Casillas y pills infantiles (2027-01-01):** los mismos ocho tonos, sin valores nuevos. Azul:
+Cuentos, El mundo que me rodea. Violeta: Fantasía, Cómic. Magenta: Poesía y canciones. Naranja:
+Aventuras, Libros con sorpresa. Ocre: Animales, Humor. Cian: Vida real. Índigo: Misterio. Gris
+azulado: Miedo.
+
 ### Disponibilidad
 
 - **Disponible:** verde (provisional #1B6D2F claro / #7FDA8E oscuro) + icono de check
@@ -346,6 +355,18 @@ ficha; las casillas no cambian.
   Debajo, las tarjetas de resultado de la búsqueda (portada de 64 × 96 dp): sin línea de autor
   en la lista de un autor y con ella en la de una temática. Sin barra inferior y sin colores
   nuevos. Detalle: screens/mas-de-este-autor.md.
+
+- **Selector "Cómics / Infantil" de Explorar (Approved 2027-01-01):** botones segmentados de
+  selección única, 40 dp visibles en 48 dp táctiles, ancho completo con márgenes de 16 dp y 8 dp
+  por debajo, fijo. Opción activa con fondo `secondaryContainer` y marca de verificación de 18 dp;
+  borde `outline`. Icono y texto centrados juntos en su mitad. Detalle:
+  screens/explorar-infantil.md.
+- **Filtro de las listas de temática (Approved 2027-01-01):** botón de texto "Filtrar" con icono
+  `tune` de 18 dp junto al del orden (pasan a otra línea si no caben). Panel inferior
+  (`surfaceContainerLow`) con chips de selección única, interruptor, campos de año con contorno,
+  "Quitar filtros" (texto) y "Aplicar" (relleno), fijos abajo. En la lista, chips activos de 32 dp
+  (48 dp táctiles) con X, fondo `secondaryContainer`. Errores de año en `error` y con texto. Sin
+  colores nuevos. Detalle: screens/filtro-tematicas.md.
 
 ### Barra inferior de cinco elementos (Approved 2026-12-30)
 
@@ -505,7 +526,11 @@ sobre #0061A4 daría 2,66). Pendiente para el developer en docs/open-questions.m
 - Mensajes de carga y error anunciados al lector de pantalla.
 - Temáticas en la ficha (2026-12-30): "Temáticas" es encabezado y cada pill es un botón que se
   lee "Ver cómics de la temática {nombre}" (el icono no se lee). La temática siempre lleva el
-  nombre, nunca solo color.
+  nombre, nunca solo color. En libros infantiles, "Ver libros infantiles (o cómics infantiles) de
+  la temática {nombre}" (2027-01-01).
+- Selector y filtro (2027-01-01): selección única con marca, no solo color; chips activos leídos
+  "Quitar filtro: {nombre}"; errores de año unidos a su campo y anunciados
+  (screens/filtro-tematicas.md, sección 10).
 - Obras de un autor (2026-12-29): en la ficha, "Autores" es encabezado y cada fila es un botón
   que se lee "Obras de {nombre}" (el cheurón no se lee). En la lista, el título es encabezado,
   "{N} obras" se anuncia al cambiar, el botón del orden se lee "Ordenar: {orden}" y la opción

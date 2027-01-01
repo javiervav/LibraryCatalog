@@ -1,5 +1,5 @@
 # ADR-007: Política de red con el OPAC
-- Status: Accepted (timeouts sustituidos por ADR-023; punto 5 sustituido en parte por ADR-061: consulta diaria del RSS al abrir la app)
+- Status: Accepted (timeouts sustituidos por ADR-023; punto 5 sustituido en parte por ADR-061: consulta diaria del RSS al abrir la app; "una acción equivale a una petición" sustituido en parte por ADR-079: páginas seguidas con "Solo disponibles")
 - Date: 2026-12-05
 - Depends on: ADR-001, ADR-004, ADR-005, ADR-008
 

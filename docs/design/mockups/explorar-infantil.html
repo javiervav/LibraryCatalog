@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explorar: selector Cómics / Infantil (Approved)</title>
+<!-- Icons come from the Material Symbols web font, so this mockup needs a connection to draw them. -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+<style>
+  /* Web approximation, not a native Material 3 specification. 1px = 1dp, phone width 339dp. */
+  :root { --surface:#FFF; --on:#1A1C1E; --var:#42474E; --card:#EBEFF5; --low:#F4F7FB; --line:#C3C7CF; --outline:#73777F;
+    --primary:#0061A4; --onp:#FFF; --tonal:#D7E3F8; --ontonal:#101C2B; --ok:#1B6D2F; --sk:#D6DCE6; }
+  .dark { --surface:#111418; --on:#E1E2E8; --var:#C2C7CF; --card:#1C2025; --low:#181B1F; --line:#42474E; --outline:#8C9199;
+    --primary:#9FCAFF; --onp:#003258; --tonal:#3B4858; --ontonal:#D7E3F8; --ok:#7FDA8E; --sk:#2C323A; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:24px; background:#CFD6D5; font-family:Roboto,"Segoe UI",system-ui,sans-serif; color:#161D1D; }
+  h1 { font-size:22px; margin:0 0 4px; } h2 { font-size:18px; margin:36px 0 0; }
+  .note { font-size:13px; max-width:820px; margin:4px 0 0; }
+  .row { display:flex; flex-wrap:wrap; gap:24px; margin-top:16px; align-items:flex-start; }
+  .label { font-size:13px; font-weight:600; margin-bottom:6px; max-width:339px; }
+  .phone { position:relative; width:339px; height:752px; background:var(--surface); color:var(--on); border-radius:28px; overflow:hidden; display:flex; flex-direction:column; box-shadow:0 2px 10px rgba(0,0,0,.25); }
+  .ms { font-family:"Material Symbols Outlined"; font-size:24px; line-height:24px; width:24px; height:24px; overflow:hidden; flex:none; white-space:nowrap; display:inline-block; font-weight:400; }
+  .ms.s { font-size:18px; line-height:18px; width:18px; height:18px; }
+  .status { flex:none; height:24px; }
+  .gest { flex:none; height:24px; background:var(--card); }
+  .top { flex:none; height:64px; display:flex; align-items:center; padding:0 16px; font-size:22px; }
+  .top.back { padding:0 4px; gap:4px; }
+  .top .tt { flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; padding-right:12px; }
+  .ibtn { width:48px; height:48px; display:grid; place-items:center; flex:none; }
+  .body { flex:1; min-height:0; overflow:hidden; padding:0 16px 8px; display:flex; flex-direction:column; gap:8px; }
+  .body > * { flex:none; }
+
+  /* Selector: 40dp visible inside a 48dp touch area, fixed above the grid */
+  .segwrap { flex:none; padding:4px 16px 12px; }
+  .seg { display:flex; min-height:40px; border:1px solid var(--outline); border-radius:24px; overflow:hidden; font-size:14px; font-weight:500; }
+  /* Child selectors only: a descendant "span" selector would also stretch the check icon */
+  .seg > span { flex:1; min-width:0; display:flex; align-items:center; justify-content:center; gap:8px; white-space:nowrap; }
+  .seg > span + span { border-left:1px solid var(--outline); }
+  .seg .on { background:var(--tonal); color:var(--ontonal); }
+
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .one { grid-template-columns:1fr; }
+  .tile { min-height:64px; border-radius:16px; background:var(--card); padding:12px 8px 12px 12px; display:flex; align-items:center; gap:8px; font-size:14px; line-height:20px; font-weight:500; }
+  .tile .ms, .tpill .ms { color:var(--f); }
+  .dark .tile .ms, .dark .tpill .ms { color:var(--df); }
+
+  .nav { flex:none; height:64px; background:var(--card); display:flex; align-items:center; }
+  .dest { flex:1; min-width:0; display:flex; flex-direction:column; align-items:center; gap:2px; font-size:11px; font-weight:500; color:var(--var); white-space:nowrap; }
+  .pill { width:56px; height:28px; border-radius:14px; display:grid; place-items:center; }
+  .dest.sel { color:var(--on); } .dest.sel .pill { background:var(--tonal); color:var(--ontonal); }
+  .fabs { flex:1; display:flex; justify-content:center; }
+  .fab { width:48px; height:48px; border-radius:24px; background:var(--primary); color:var(--onp); display:grid; place-items:center; }
+
+  .countrow { display:flex; align-items:center; flex-wrap:wrap; min-height:48px; column-gap:8px; }
+  .count { margin:0; font-size:14px; color:var(--var); }
+  .count small { display:block; font-size:12px; }
+  .acts { margin-left:auto; display:flex; flex-wrap:wrap; justify-content:flex-end; column-gap:12px; }
+  .tbtn { display:inline-flex; align-items:center; gap:6px; min-height:48px; color:var(--primary); font-size:14px; font-weight:500; }
+  .res { display:flex; gap:12px; background:var(--card); border-radius:16px; padding:16px; min-height:128px; }
+  .cover { width:64px; height:96px; flex:none; border-radius:4px; border:1px solid var(--line); }
+  .cover.lg { width:80px; height:120px; background:linear-gradient(160deg,#C96F2B,#7A3A0C); }
+  .txt { flex:1; min-width:0; display:flex; flex-direction:column; gap:6px; }
+  .ti { font-size:16px; font-weight:500; line-height:22px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+  .meta { font-size:14px; color:var(--var); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .st { display:inline-flex; align-items:center; gap:6px; font-size:14px; font-weight:500; color:var(--ok); }
+  .st.no { color:var(--var); }
+  .sk { background:var(--sk); border-radius:6px; height:14px; }
+  .center { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:8px; padding:0 16px 80px; }
+  .center .h { font-size:18px; } .center .p { font-size:14px; color:var(--var); }
+  .btn { display:inline-block; margin-top:8px; padding:10px 24px; border-radius:20px; background:var(--tonal); color:var(--ontonal); font-size:14px; font-weight:500; }
+  .btn.filled { background:var(--primary); color:var(--onp); margin:0; }
+  .foot { text-align:center; font-size:14px; color:var(--var); }
+  .spin { display:inline-block; width:24px; height:24px; border-radius:50%; border:3px solid var(--primary); border-top-color:transparent; }
+
+  /* Filter sheet */
+  .chips { display:flex; flex-wrap:wrap; column-gap:8px; }
+  .hit { min-height:48px; display:flex; align-items:center; }
+  .chip { display:inline-flex; align-items:center; gap:6px; min-height:32px; padding:0 12px; border:1px solid var(--outline); border-radius:8px; font-size:14px; font-weight:500; color:var(--var); white-space:nowrap; }
+  .chip.on { background:var(--tonal); color:var(--ontonal); border-color:var(--tonal); }
+  .scrim { position:absolute; inset:0; background:rgba(0,0,0,.32); }
+  .sheet { position:absolute; left:0; right:0; bottom:0; max-height:calc(100% - 40px); background:var(--low); border-radius:28px 28px 0 0; display:flex; flex-direction:column; }
+  .handle { width:32px; height:4px; border-radius:2px; background:var(--var); opacity:.4; margin:16px auto 8px; flex:none; }
+  .sheet h3 { margin:0 24px; font-size:22px; font-weight:400; flex:none; }
+  .sc { overflow:hidden; min-height:0; padding:0 24px; }
+  .grp { margin-top:12px; font-size:14px; font-weight:500; }
+  .hint { font-size:12px; color:var(--var); }
+  .swrow { display:flex; align-items:center; gap:16px; min-height:64px; margin-top:8px; font-size:16px; }
+  .swrow > div { flex:1; }
+  .sw { width:52px; height:32px; flex:none; border-radius:16px; border:2px solid var(--outline); position:relative; }
+  .sw::after { content:""; position:absolute; width:16px; height:16px; border-radius:8px; background:var(--outline); left:6px; top:6px; }
+  .sw.on { background:var(--primary); border-color:var(--primary); }
+  .sw.on::after { width:24px; height:24px; border-radius:12px; background:var(--onp); left:22px; top:2px; }
+  .sfoot { flex:none; display:flex; flex-wrap:wrap; justify-content:flex-end; align-items:center; gap:16px; padding:8px 24px 32px; }
+
+  /* Book detail */
+  .head { display:flex; gap:16px; }
+  .head .h { font-size:24px; line-height:30px; }
+  .sec { margin:8px 0 0; font-size:16px; font-weight:500; }
+  .copy { background:var(--card); border-radius:16px; padding:16px; display:flex; flex-direction:column; gap:6px; font-size:14px; }
+  .copy b { font-size:16px; }
+  .pills { display:flex; flex-wrap:wrap; column-gap:8px; }
+  .tpill { display:inline-flex; align-items:center; gap:8px; min-height:32px; padding:0 16px 0 8px; border-radius:16px; background:var(--s); font-size:14px; font-weight:500; }
+  .dark .tpill { background:var(--ds); }
+  .data { font-size:14px; color:var(--var); }
+
+  /* Large font (about 150%): nav labels capped at 120% */
+  .big .tile { font-size:21px; line-height:28px; }
+  .big .top { font-size:33px; }
+  .big .seg { font-size:21px; min-height:48px; }
+  .big .dest { font-size:13.2px; }
+  .big .count, .big .tbtn, .big .meta, .big .st, .big .grp, .big .chip, .big .swrow, .big .btn { font-size:21px; }
+  .big .ti { font-size:24px; line-height:32px; }
+  .big .hint { font-size:18px; }
+  .big .sheet h3 { font-size:33px; }
+</style>
+</head>
+<body>
+
+<h1>Explorar: selector "Cómics / Infantil" (Approved, 2027-01-01)</h1>
+<p class="note">Aproximación web, no una especificación nativa de Material 3. Ancho de 339 dp; el alto de 752 es una suposición. Obras, autores, cifras, signaturas y portadas son inventados. Los iconos necesitan conexión. Documento: screens/explorar-infantil.md.</p>
+
+<h2>A. Explorar con selector</h2>
+<div class="row" id="a"></div>
+<h2>L. Lista de una temática infantil</h2>
+<div class="row" id="l"></div>
+<h2>F. Filtro en las listas infantiles</h2>
+<div class="row" id="f"></div>
+<h2>P. "Temáticas" en la ficha de un libro infantil</h2>
+<p class="note">Es infantil si está en la sala "Infantil e Xuvenil" o "Depósito infantil". Todas las pills que correspondan, sin repetir nombres; cada una abre una lista solo con libros infantiles.</p>
+<div class="row" id="p"></div>
+<h2>G. Letra grande (150 %)</h2>
+<div class="row" id="g"></div>
+
+<script>
+// Tones from visual-criteria.md: [icon light, soft light, icon dark, soft dark]
+var C = { blue:['#0B57A4','#DCEBFF','#9FCAFF','#16324F'], indigo:['#3F4AA8','#E3E5FF','#BDC2FF','#2A2F5C'], violet:['#6B3FA0','#EFE3FF','#D7BAFF','#3D2A57'], magenta:['#97267A','#FFE0F2','#FFACE0','#52213F'], orange:['#8F4600','#FFE6CC','#FFB876','#4A2D12'], ochre:['#705500','#F8EDB8','#E5C54A','#3C3310'], cyan:['#00627A','#D2F1FA','#7FD3EC','#0F3842'], slate:['#4A5568','#E4E8F0','#C2CADB','#333A47'] };
+var COMICS = [['hiking','Aventuras','orange'],['castle','Fantástico','violet'],['rocket_launch','Ciencia ficción','cyan'],['skull','Terror','slate'],['fingerprint','Intriga y misterio','indigo'],['sentiment_very_satisfied','Humor','ochre'],['history_edu','Histórico','orange'],['person','Biográfico','blue'],['local_cafe','Vida cotidiana','cyan'],['campaign','Social y político','magenta'],['bolt','Superhéroes','blue'],['auto_stories','Manga','violet'],['local_florist','Romántico','magenta'],['local_fire_department','Erótico','orange']];
+var KIDS = [['menu_book','Cuentos','blue'],['pets','Animales','ochre'],['hiking','Aventuras','orange'],['castle','Fantasía','violet'],['sentiment_very_satisfied','Humor','ochre'],['fingerprint','Misterio','indigo'],['skull','Miedo','slate'],['home','Vida real','cyan'],['public','El mundo que me rodea','blue'],['music_note','Poesía y canciones','magenta'],['redeem','Libros con sorpresa','orange'],['comic_bubble','Cómic','violet']];
+
+function ic(n, cls){ return '<span class="ms '+(cls||'')+'" aria-hidden="true">'+n+'</span>'; }
+function vars(k){ var c = C[k]; return '--f:'+c[0]+';--s:'+c[1]+';--df:'+c[2]+';--ds:'+c[3]; }
+function frame(label, html){ return '<div><div class="label">'+label+'</div>'+html+'</div>'; }
+function put(id, frames){ document.getElementById(id).innerHTML = frames.join(''); }
+function phone(inner, cls){ return '<div class="phone '+(cls||'')+'"><div class="status"></div>'+inner+'</div>'; }
+
+/* Explore */
+function tiles(list, one){ return '<div class="grid'+(one?' one':'')+'">'+list.map(function(t){ return '<div class="tile" role="button" style="'+vars(t[2])+'">'+ic(t[0])+'<span>'+t[1]+'</span></div>'; }).join('')+'</div>'; }
+function seg(kids){ return '<div class="segwrap"><div class="seg" role="radiogroup">'+['Cómics','Infantil'].map(function(t,i){ var on = (i===1)===kids; return '<span class="'+(on?'on':'')+'" role="radio" aria-checked="'+on+'">'+(on?ic('check','s'):'')+t+'</span>'; }).join('')+'</div></div>'; }
+function dest(i,l,sel){ return '<div class="dest'+(sel?' sel':'')+'"><div class="pill">'+ic(i)+'</div><span>'+l+'</span></div>'; }
+function nav(){ return '<div class="nav">'+dest('search','Búsqueda')+dest('explore','Explorar',true)+'<div class="fabs"><span class="fab" aria-label="Tarjeta de socio">'+ic('barcode')+'</span></div>'+dest('auto_awesome','Novedades')+dest('favorite','Favoritos')+'</div><div class="gest"></div>'; }
+function explore(kids, o){ o = o || {}; return phone('<div class="top">Explorar</div>'+seg(kids)+'<div class="body"'+(o.end?' data-end':'')+'>'+tiles(kids?KIDS:COMICS, o.one)+'</div>'+nav(), o.cls); }
+
+/* List */
+var WORKS = [['¿Dónde está el gorro de la osa?','Autora de Ejemplo, Ana','2019',1,'#C96F2B,#7A3A0C'],['Buenas noches, granja','Autor de Ejemplo, Brais','2025',1,'#2F8F83,#104A44'],['El pez que no quería nadar','Autora de Ejemplo, Carme','2016',0,'#3F6FB5,#1B3560'],['Un paraguas para siete','Autor de Ejemplo, Denís','2026',1,'#8A55A8,#452257'],['La siesta del dragón pequeño','Autora de Ejemplo, Elia','2025',1,'#5E8C3A,#2C4A17']];
+function cards(list){ return (list||WORKS).map(function(w){ return '<div class="res"><div class="cover" style="background:linear-gradient(160deg,'+w[4]+')"></div><div class="txt"><div class="ti">'+w[0]+'</div><div class="meta">'+w[1]+'</div><div class="meta">'+w[2]+'</div><span class="st'+(w[3]?'':' no')+'">'+ic(w[3]?'check_circle':'block','s')+(w[3]?'Disponible':'No disponible')+'</span></div></div>'; }).join(''); }
+function countrow(count, o){ o = o || {}; return '<div class="countrow">'+(count?'<p class="count">'+count+(o.sub?'<small>'+o.sub+'</small>':'')+'</p>':'')+'<span class="acts">'+(o.filter?'<span class="tbtn" role="button">'+ic('tune','s')+'Filtrar</span>':'')+(o.nosort?'':'<span class="tbtn" role="button">Más populares'+ic('swap_vert','s')+'</span>')+'</span></div>'; }
+function active(list){ return '<div class="chips">'+list.map(function(l){ return '<span class="hit"><span class="chip on" role="button" aria-label="Quitar filtro: '+l+'">'+l+ic('close','s')+'</span></span>'; }).join('')+'</div>'; }
+function list(title, content, cls, extra){ return phone('<div class="top back"><span class="ibtn" aria-label="Volver">'+ic('arrow_back')+'</span><span class="tt">'+title+'</span></div>'+content+(extra||''), cls); }
+function body(h){ return '<div class="body">'+h+'</div>'; }
+function skel(){ var s=''; for(var i=0;i<5;i++) s+='<div class="res"><div class="cover" style="background:var(--sk);border-color:transparent"></div><div class="txt"><div class="sk"></div><div class="sk" style="width:30%"></div><div class="sk" style="width:55%"></div></div></div>'; return s; }
+function msg(icon, h, p, btn){ return '<div class="center">'+(icon?ic(icon):'')+'<div class="h">'+h+'</div>'+(p?'<div class="p">'+p+'</div>':'')+(btn?'<span class="btn">'+btn+'</span>':'')+'</div>'; }
+
+/* Filter sheet */
+function opts(items, sel){ return '<div class="chips">'+items.map(function(l){ var on = l===sel; return '<span class="hit"><span class="chip'+(on?' on':'')+'" role="radio" aria-checked="'+on+'">'+(on?ic('check','s'):'')+l+'</span></span>'; }).join('')+'</div>'; }
+function sheet(s){
+  var ages = s.comic ? ['Todas','6 a 8','9 a 13'] : ['Todas','0 a 5','6 a 8','9 a 13'];
+  return '<div class="scrim"></div><div class="sheet"><div class="handle"></div><h3>Filtrar</h3><div class="sc">'
+    + '<div class="grp">Edad</div>'+opts(ages, s.age||'Todas')+(s.comic&&!s.nohint?'<div class="hint">En Cómic no salen los de 0 a 5 años</div>':'')
+    + '<div class="grp">Año</div>'+opts(['Cualquiera','Últimos 2','Últimos 5','Elegir años'], s.year||'Cualquiera')+(s.year==='Últimos 2'?'<div class="hint">Publicados desde 2026</div>':'')
+    + '<div class="swrow"><div>Solo disponibles<div class="hint">Oculta las no disponibles en la González Garcés</div></div><span class="sw'+(s.av?' on':'')+'" role="switch" aria-checked="'+(!!s.av)+'"></span></div>'
+    + '</div><div class="sfoot"><span class="tbtn" role="button">Quitar filtros</span><span class="btn filled">Aplicar</span></div></div>';
+}
+
+/* Book detail */
+function pills(items){ return '<div class="pills">'+items.map(function(t){ return '<span class="hit"><span class="tpill" role="button" style="'+vars(t[2])+'">'+ic(t[0],'s')+t[1]+'</span></span>'; }).join('')+'</div>'; }
+function kid(name, label){ var t = KIDS.filter(function(k){ return k[1]===name; })[0]; return [t[0], label||t[1], t[2]]; }
+function comic(name){ return COMICS.filter(function(k){ return k[1]===name; })[0]; }
+function detail(title, themes, cls, room){
+  return phone('<div class="top back"><span class="ibtn" aria-label="Volver">'+ic('arrow_back')+'</span><span class="tt"></span><span class="ibtn" aria-label="Añadir a favoritos">'+ic('favorite')+'</span></div>'
+    + body('<div class="head"><div class="cover lg"></div><div class="txt"><div class="h">'+title+'</div><div class="meta">Autora de Ejemplo, Ana</div><div class="meta">2021</div></div></div>'
+    + '<h3 class="sec">Dónde encontrarlo</h3><div class="copy"><span class="st">'+ic('check_circle','s')+'Disponible</span><b>I EJE cue</b><span>'+(room||'Infantil e Xuvenil')+'</span></div>'
+    + (themes ? '<h3 class="sec">Temáticas</h3>'+pills(themes) : '')
+    + '<h3 class="sec">Datos</h3><div class="data">Editorial: Editorial de Ejemplo</div>'), cls);
+}
+
+put('a', [
+  frame('A1 "Cómics": Explorar abre siempre aquí. Las 14, sin la línea "Cómics por temática"', explore(false)),
+  frame('A2 "Infantil": las 12, sin desplazar', explore(true)),
+  frame('A3 "Infantil", tema oscuro', explore(true, {cls:'dark'})),
+  frame('A4 "Cómics", tema oscuro', explore(false, {cls:'dark'}))
+]);
+
+var more = '<div class="foot">No se pudieron cargar más resultados<br><span class="btn">Reintentar</span></div>';
+put('l', [
+  frame('L1 Ideal', list('Humor', body(countrow('1012 obras', {filter:true})+cards()))),
+  frame('L2 Tema oscuro', list('El mundo que me rodea', body(countrow('640 obras', {filter:true})+cards()), 'dark')),
+  frame('L3 Cargando', list('Humor', body(skel()))),
+  frame('L4 Vacía', list('Humor', msg('sentiment_very_satisfied','No hay libros infantiles de esta temática en la biblioteca'))),
+  frame('L5 Sin conexión', list('Humor', msg('', 'Sin conexión', 'No se pudo conectar con el catálogo. Comprobar la conexión e intentar de nuevo.', 'Reintentar'))),
+  frame('L6 Error del servicio', list('Humor', msg('', 'El catálogo no responde', 'El servicio del catálogo ha fallado. Intentar de nuevo en unos minutos.', 'Reintentar'))),
+  frame('L7 Error al cargar más (al final de lo cargado)', list('Humor', body(countrow('1012 obras', {filter:true})+cards(WORKS.slice(0,3))+more)))
+]);
+
+// Available and published since 2026, so the cards match the active chips in F4
+var RECENT = WORKS.filter(function(w){ return w[3]; }).slice(0,3).map(function(w){ return [w[0],w[1],'2026',1,w[4]]; });
+var base = body(countrow('1987 obras', {filter:true})+cards());
+put('f', [
+  frame('F1 Lista con "Filtrar"', list('Aventuras', base)),
+  frame('F2 Panel: Edad, Año y Solo disponibles', list('Aventuras', base, '', sheet({age:'0 a 5', year:'Últimos 2'}))),
+  frame('F3 En "Cómic" no hay tramo de 0 a 5', list('Cómic', body(countrow('820 obras', {filter:true})+cards()), '', sheet({comic:true}))),
+  frame('F4 Con filtros activos (carga al bajar)', list('Aventuras', body(countrow('12 disponibles de 96 obras', {filter:true, sub:'Revisadas 40 de 96'})+active(['0 a 5 años','Últimos 2 años','Solo disponibles'])+cards(RECENT)+'<div class="foot"><span class="spin" role="progressbar" aria-label="Buscando disponibles"></span></div>'))),
+  frame('F5 Vacía por los filtros', list('Aventuras', body(countrow('', {filter:true, nosort:true})+active(['0 a 5 años','Últimos 2 años'])+msg('tune','Ningún libro con estos filtros','','Quitar filtros')))),
+  frame('F6 Solo disponibles: aún ninguna', list('Aventuras', body(countrow('', {filter:true})+active(['Solo disponibles'])+'<div class="center"><span class="spin" role="progressbar"></span><div class="h">Buscando disponibles…</div><div class="p">Revisadas 20 de 96</div></div>'))),
+  frame('F7 Solo disponibles: ninguna', list('Aventuras', body(countrow('', {filter:true, nosort:true})+active(['Solo disponibles'])+msg('block','Ninguna de las 9 obras está disponible','','Ver todas'))))
+]);
+
+// Invented children's comics for the list opened from a comic-only theme
+var HEROES = [['La capitana cometa','Autor de Ejemplo, Brais','2026',1,'#B4452F,#5C1F12'],['El equipo de la azotea','Autora de Ejemplo, Carme','2024',1,'#3F6FB5,#1B3560'],['Súper abuela','Autor de Ejemplo, Denís','2022',0,'#8A55A8,#452257']];
+var tale = [comic('Humor'), kid('Cuentos'), kid('Animales')];
+var hero = [comic('Aventuras'), comic('Superhéroes'), kid('Cómic')];
+var heroList = body(countrow('48 obras', {filter:true})+cards(HEROES));
+
+put('p', [
+  frame('P1 Cuento: "Humor" está en las dos familias y sale una vez', detail('Un cuento de ejemplo', tale)),
+  frame('P2 Tema oscuro', detail('Un cuento de ejemplo', tale, 'dark')),
+  frame('P3 Cómic infantil: primero las de Cómics, después las infantiles', detail('Un cómic infantil de ejemplo', hero)),
+  frame('P4 Nombres distintos salen los dos: "Terror" y "Miedo"', detail('Un cómic de miedo de ejemplo', [comic('Terror'), kid('Miedo'), kid('Cómic')])),
+  frame('P5 "Superhéroes" desde P3: solo cómics de 6 a 13', list('Superhéroes', heroList)),
+  frame('P6 Su filtro: sin 0 a 5', list('Superhéroes', heroList, '', sheet({comic:true, nohint:true}))),
+  frame('P7 Libro de adultos: sin cambios', detail('Un cómic de adultos de ejemplo', [comic('Superhéroes')], '', 'Sala préstamo'))
+]);
+
+put('g', [
+  frame('G1 Infantil en 1 columna; el selector queda fijo', explore(true, {cls:'big', one:true})),
+  frame('G2 Desplazada al final, tema oscuro', explore(true, {cls:'big dark', one:true, end:true})),
+  frame('G3 Título largo acortado; los botones pasan de línea', list('El mundo que me rodea', body(countrow('640 obras', {filter:true})+cards()), 'big')),
+  frame('G4 El panel se desplaza y los botones quedan fijos', list('Aventuras', base, 'big', sheet({age:'6 a 8'})))
+]);
+
+window.addEventListener('load', function(){ document.querySelectorAll('[data-end]').forEach(function(e){ e.scrollTop = e.scrollHeight; }); });
+</script>
+</body>
+</html>

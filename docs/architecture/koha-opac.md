@@ -128,6 +128,30 @@ rige por el [ADR-001](adr/ADR-001-fuente-de-datos-catalogo.md).
   (cero resultados) ni `index-term-genre:` sin `.raw` (error).
 - **Sin verificar:** el orden por año con el filtro de género, y si la popularidad cuenta los préstamos de toda la Rede.
 
+### Público, año, tipo de material y géneros infantiles (2027-01-01)
+Fuente: páginas guardadas por el usuario y sus pruebas en el navegador, comunicadas por la sesión principal.
+- Público, `limit=ta.raw:x`: a = 0 a 5, b = 6 a 8, c = 9 a 13, d = 14 a 17, e = adulto, g = general. Para sumar varios,
+  `limit=mc-ta.raw:x` repetido.
+- **Todos los límites `mc-` de una consulta se unen con "o"**, aunque sean de campos distintos. `mc-ta` con `mc-rtype` da 118353
+  obras en lugar de 39227.
+- Año: `limit-yr=2022-2026`; la web lo aplica como `copydate:[2022 TO 2026]`. Un solo año, `2019-2019`, funciona.
+  Sin probar: un solo extremo.
+- Origen como segundo género, probado: superhéroes y americano, 274; terror y manga, 5.
+- `limit=rtype:a`, sin `mc-`, quita los vídeos: "Aventuras" infantil pasa de 1963 a 1948 y el DVD visto desaparece.
+- "Cuentos" infantil, 3602 obras; junto a "Cuentos para contar", 1718. Deducción: un género corto encuentra también los nombres
+  que lo contienen ("Aventuras" incluye las 225 obras de "Cómic de aventuras" del filtro infantil).
+- **Hay cómics de adultos catalogados como de 6 a 13**, también con `itype.raw:LP`: "Crisis en tierras infinitas", "El Castigador" de Ennis.
+- Segunda página con género, edades y años, por año descendente: todas las obras de 2025; no contradice el orden, no lo demuestra.
+- `limit=itype.raw:LP`: prestables. Con `ta.raw:a` deja fuera los libros de adultos vistos (8090 a 7076).
+- `limit=available` se aplica como `onloan:0` y descarta obras disponibles en la González Garcés.
+- Combinación probada entera (`FiltroCombinado.html`): dos géneros, público, año y popularidad; 38 obras, dos páginas.
+- Tipo de material de cada fila: `span.results_summary.materialtype img[src]`, `BK.png` (monografía) o `VM.png` (audiovisual).
+- Los recuentos del filtro "Xénero" son aproximados: "Humor", 757 en el filtro y 1025 en su lista.
+- La ficha no muestra el público (está en MARC, 008/22). Salas vistas (`span.shelvingloc`): "Infantil e Xuvenil",
+  "Depósito infantil", "Comicteca".
+- **Una materia de la ficha puede no servir como género:** "Antón Piñón detective en acción" lleva la materia "Humor", pero el
+  límite de género "Humor" no lo encuentra; "Cuentos de animales", sí. Corrige el supuesto de ADR-075.
+
 ### Búsqueda sin resultados (verificado 2026-12-09)
 Fuente: página guardada por el usuario el 2026-12-09
 (`data/src/test/resources/no-results.html`, consulta `asdf` con el límite

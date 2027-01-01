@@ -815,6 +815,36 @@ internal fun canOpenBookList(top: NavKey?): Boolean = top !is AuthorBooks && top
   y un autor apilaría dos listas. `openAuthorBooks` y `openThemeBooks` usan `canOpenBookList`.
 - Abrir, atrás, rotar y volver tras el cierre de la app: como en 6d y 6e.
 
+## 6g. Listas infantiles — PENDIENTE DE ACEPTACIÓN (2027-01-01)
+
+> Deriva de ADR-076 (**Proposed**: no implementar) y ADR-080 (Accepted, a la espera de ADR-076). Reutiliza 6e, 6f y las reglas de ADR-067. Diseño
+> [explorar-infantil.md](../design/screens/explorar-infantil.md), Approved. Pasos I4 e I5 de `ui-models.md`, 7.22.
+
+```mermaid
+graph LR
+    Explore["Explore<br/>lado Cómics"] --> Theme["ThemeBooks"]
+    ExploreC["Explore<br/>lado Infantil"] --> Children["ChildrenThemeBooks"]
+    Detail["Detail de un libro infantil"] -- "nombre de las 12" --> Children
+    Detail -- "solo de cómic" --> ChildrenComics["ChildrenComicBooks<br/>6 a 13"]
+    DetailA["Detail de otro libro"] --> Theme
+```
+
+```kotlin
+/** [themeId] is the name of a ChildrenThemeUIModel. [visitId]: ADR-067. */
+@Serializable
+data class ChildrenThemeBooks(val themeId: String, val visitId: String) : AppNavKey
+
+/** Comics from 6 to 13. [themeId] is the name of a ComicThemeUIModel. [visitId]: ADR-067. */
+@Serializable
+data class ChildrenComicBooks(val themeId: String, val visitId: String) : AppNavKey
+
+// TabNavigation.kt: canOpenBookList is also false over the two new keys.
+```
+
+- Las tres listas usan `BookListScreen`. `ThemeBooks` no cambia: una pila guardada por la versión anterior sigue valiendo.
+- El lado de Explorar no es un destino: atrás va a Búsqueda desde los dos.
+- El filtro tampoco (ADR-078): atrás cierra el panel si está abierto y, si no, sale de la lista.
+
 ## 7. Registro
 
 - 2026-12-07: el architect redacta el borrador a partir de ADR-015, ADR-022 y las
