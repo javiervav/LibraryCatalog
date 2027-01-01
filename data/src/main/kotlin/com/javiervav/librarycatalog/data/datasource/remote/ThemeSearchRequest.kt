@@ -18,7 +18,12 @@ internal data class ThemeSearchRequest(
     val years: IntRange?,
     val sortBy: String,
     val offset: Int,
+    /** Leaves out the works with a call number of the adult comics room. */
+    val excludesComicRoom: Boolean,
 )
+
+/** Call number codes of the adult comics room of González Garcés. */
+internal val COMIC_ROOM_CODES = listOf("CE", "CA", "CM", "CU")
 
 /** Null ends become 1900 and the year of [clock]. */
 internal fun YearRangeModel.toClosedRange(clock: Clock): IntRange =

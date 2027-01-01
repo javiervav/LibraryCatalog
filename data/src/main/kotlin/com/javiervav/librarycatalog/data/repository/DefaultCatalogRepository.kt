@@ -17,6 +17,7 @@ import com.javiervav.librarycatalog.domain.model.AuthorId
 import com.javiervav.librarycatalog.domain.model.BookDetailModel
 import com.javiervav.librarycatalog.domain.model.BookId
 import com.javiervav.librarycatalog.domain.model.BookOrderModel
+import com.javiervav.librarycatalog.domain.model.ComicAudienceModel
 import com.javiervav.librarycatalog.domain.model.ComicFilterModel
 import com.javiervav.librarycatalog.domain.model.ComicThemeModel
 import com.javiervav.librarycatalog.domain.model.SearchPageModel
@@ -66,6 +67,8 @@ internal class DefaultCatalogRepository @Inject constructor(
             years = filter.years?.toClosedRange(clock),
             sortBy = order.toSortBy(),
             offset = page * PAGE_SIZE,
+            // Only for children: the other audiences have part of their comics there (ADR-081).
+            excludesComicRoom = filter.audience == ComicAudienceModel.CHILDREN,
         )
         remote.searchByTheme(request).toModel()
     }

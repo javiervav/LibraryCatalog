@@ -8,6 +8,7 @@ import com.javiervav.librarycatalog.data.datasource.remote.CatalogRemoteDataSour
 import com.javiervav.librarycatalog.data.datasource.remote.NotFoundException
 import com.javiervav.librarycatalog.data.datasource.remote.SourceException
 import com.javiervav.librarycatalog.data.datasource.remote.ThemeSearchRequest
+import com.javiervav.librarycatalog.data.datasource.remote.themeSearchUrl
 import com.javiervav.librarycatalog.data.model.BookDetailDto
 import com.javiervav.librarycatalog.data.model.ItemDto
 import com.javiervav.librarycatalog.data.model.SearchPageDto
@@ -31,6 +32,7 @@ import kotlin.coroutines.cancellation.CancellationException
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
+import kotlin.test.assertFalse
 import kotlinx.coroutines.test.runTest
 
 class DefaultCatalogRepositoryTest {
@@ -88,6 +90,7 @@ class DefaultCatalogRepositoryTest {
         years = null,
         sortBy = sortBy,
         offset = offset,
+        excludesComicRoom = false,
     )
 
     /** What the "Cómic histórico" list filtered by [filter] asks the remote source for. */
@@ -256,6 +259,29 @@ class DefaultCatalogRepositoryTest {
     }
 
     @Test
+    fun `only the children audience leaves out the comics room`() = runTest {
+        for (audience in listOf(null) + ComicAudienceModel.entries) {
+            val request = requestFor(ComicFilterModel(audience = audience))
+
+            assertEquals(
+                audience == ComicAudienceModel.CHILDREN,
+                request.excludesComicRoom,
+                "$audience",
+            )
+        }
+    }
+
+    @Test
+    fun `comics for children are not limited by item type or record type`() = runTest {
+        val request = requestFor(ComicFilterModel(audience = ComicAudienceModel.CHILDREN))
+
+        val query = themeSearchUrl(request).query.orEmpty()
+
+        assertFalse("itype.raw" in query)
+        assertFalse("rtype" in query)
+    }
+
+    @Test
     fun `an open end of the years is closed with the year of the clock`() = runTest {
         val filter = ComicFilterModel(years = YearRangeModel(from = 2022, to = null))
 
@@ -287,6 +313,7 @@ class DefaultCatalogRepositoryTest {
                     years = 2015..2020,
                     sortBy = "pubdate_asc",
                     offset = 60,
+                    excludesComicRoom = true,
                 ),
             ),
             remote.themeRequests,

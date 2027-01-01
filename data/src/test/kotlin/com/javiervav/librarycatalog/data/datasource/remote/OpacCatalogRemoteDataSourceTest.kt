@@ -398,7 +398,8 @@ class OpacCatalogRemoteDataSourceTest {
         years: IntRange? = null,
         sortBy: String = "popularity_dsc",
         offset: Int = 0,
-    ) = ThemeSearchRequest(genres, audiences, years, sortBy, offset)
+        excludesComicRoom: Boolean = false,
+    ) = ThemeSearchRequest(genres, audiences, years, sortBy, offset, excludesComicRoom)
 
     /** Raw query of a theme search, with what the language interceptor adds. */
     private suspend fun rawQuery(request: ThemeSearchRequest): String? {
@@ -411,6 +412,45 @@ class OpacCatalogRemoteDataSourceTest {
         "&limit=index-term-genre.raw%3AC%25F3mic%2520hist%25F3rico"
 
     private fun themeEnd(offset: Int = 0) = "&sort_by=popularity_dsc&offset=$offset&language=es-ES"
+
+    private val themeStartWithoutComicRoom = "idx=kw&q=*" +
+        "&op=not&idx=callnum&q=CE" +
+        "&op=not&idx=callnum&q=CA" +
+        "&op=not&idx=callnum&q=CM" +
+        "&op=not&idx=callnum&q=CU" +
+        "&limit=branch%3ABC&limit=index-term-genre.raw%3AC%25F3mic%2520hist%25F3rico"
+
+    @Test
+    fun `searchByTheme leaving out the comics room sends a not term per code, in order`() = runTest {
+        val query = rawQuery(request(audiences = listOf('b', 'c'), excludesComicRoom = true))
+
+        assertEquals(
+            themeStartWithoutComicRoom + "&limit=mc-ta.raw%3Ab&limit=mc-ta.raw%3Ac" + themeEnd(),
+            query,
+        )
+    }
+
+    @Test
+    fun `searchByTheme leaves out the comics room with origin, years and offset`() = runTest {
+        val query = rawQuery(
+            request(
+                genres = listOf("Cómic histórico", "Cómic europeo"),
+                audiences = listOf('b', 'c'),
+                years = 2022..2027,
+                offset = 20,
+                excludesComicRoom = true,
+            ),
+        )
+
+        assertEquals(
+            themeStartWithoutComicRoom +
+                "&limit=index-term-genre.raw%3AC%25F3mic%2520europeo" +
+                "&limit=mc-ta.raw%3Ab&limit=mc-ta.raw%3Ac" +
+                "&limit-yr=2022-2027" +
+                themeEnd(20),
+            query,
+        )
+    }
 
     @Test
     fun `searchByTheme without filters sends the raw url tried on the web`() = runTest {

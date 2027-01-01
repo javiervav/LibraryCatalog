@@ -126,13 +126,23 @@ internal fun searchUrl(query: String, offset: Int, sortBy: String? = null): Http
 /**
  * The books of a theme at González Garcés, in the form tried on the web (ADR-071, ADR-078): the
  * library goes in a `limit`, not in `branch_group_limit`, and each genre name is encoded twice.
+ * Leaving out the comics room takes the form of the advanced search, with one "not" term per call
+ * number code (ADR-081): a NOT inside `q` does not exclude anything.
  */
 internal fun themeSearchUrl(request: ThemeSearchRequest): HttpUrl {
     val builder = OPAC_BASE_URL.toHttpUrl().newBuilder()
         .addPathSegments(SEARCH_PATH)
-        .addQueryParameter("idx", "")
+        .addQueryParameter("idx", if (request.excludesComicRoom) "kw" else "")
         .addQueryParameter("q", "*")
-        .addQueryParameter("limit", LIBRARY_LIMIT)
+    if (request.excludesComicRoom) {
+        // The OPAC pairs each "op" with the "idx" and "q" that follow it: keep this order.
+        for (code in COMIC_ROOM_CODES) {
+            builder.addQueryParameter("op", "not")
+                .addQueryParameter("idx", "callnum")
+                .addQueryParameter("q", code)
+        }
+    }
+    builder.addQueryParameter("limit", LIBRARY_LIMIT)
     for (genre in request.genres) {
         // Not addEncodedQueryParameter: each "%" of encodeGenre has to become "%25".
         builder.addQueryParameter("limit", "index-term-genre.raw:${encodeGenre(genre)}")
