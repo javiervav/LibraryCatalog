@@ -6,6 +6,8 @@ import com.javiervav.librarycatalog.domain.model.AuthorId
 import com.javiervav.librarycatalog.domain.model.BookDetailModel
 import com.javiervav.librarycatalog.domain.model.BookId
 import com.javiervav.librarycatalog.domain.model.BookOrderModel
+import com.javiervav.librarycatalog.domain.model.ChildrenFilterModel
+import com.javiervav.librarycatalog.domain.model.ChildrenListModel
 import com.javiervav.librarycatalog.domain.model.ComicAudienceModel
 import com.javiervav.librarycatalog.domain.model.ComicFilterModel
 import com.javiervav.librarycatalog.domain.model.ComicOriginModel
@@ -79,6 +81,13 @@ class BookListViewModelTest {
             filters += filter
             return suspendRequest(Request(BookListSource.Theme(theme), order, page))
         }
+
+        override suspend fun getChildrenBooks(
+            list: ChildrenListModel,
+            filter: ChildrenFilterModel,
+            order: BookOrderModel,
+            page: Int,
+        ): Outcome<SearchPageModel, CatalogError> = error("Not used by the book list tests")
 
         override suspend fun getBookDetail(id: BookId): Outcome<BookDetailModel, CatalogError> =
             error("Not used by the book list tests")

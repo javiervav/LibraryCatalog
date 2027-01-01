@@ -6,6 +6,8 @@ import com.javiervav.librarycatalog.domain.model.AuthorId
 import com.javiervav.librarycatalog.domain.model.BookDetailModel
 import com.javiervav.librarycatalog.domain.model.BookId
 import com.javiervav.librarycatalog.domain.model.BookOrderModel
+import com.javiervav.librarycatalog.domain.model.ChildrenFilterModel
+import com.javiervav.librarycatalog.domain.model.ChildrenListModel
 import com.javiervav.librarycatalog.domain.model.ComicFilterModel
 import com.javiervav.librarycatalog.domain.model.ComicThemeModel
 import com.javiervav.librarycatalog.domain.model.SearchPageModel
@@ -24,6 +26,13 @@ class FakeCatalogRepository : CatalogRepository {
         val page: Int,
     )
 
+    data class ChildrenBooksCall(
+        val list: ChildrenListModel,
+        val filter: ChildrenFilterModel,
+        val order: BookOrderModel,
+        val page: Int,
+    )
+
     var searchResult: Outcome<SearchPageModel, CatalogError> =
         Outcome.Success(SearchPageModel(books = emptyList(), hasMore = false, totalCount = 0))
 
@@ -35,6 +44,12 @@ class FakeCatalogRepository : CatalogRepository {
 
     var comicsByThemeResult: Outcome<SearchPageModel, CatalogError> =
         Outcome.Success(SearchPageModel(books = emptyList(), hasMore = false, totalCount = 0))
+
+    var childrenBooksResult: Outcome<SearchPageModel, CatalogError> =
+        Outcome.Success(SearchPageModel(books = emptyList(), hasMore = false, totalCount = 0))
+
+    private val _childrenBooksCalls = mutableListOf<ChildrenBooksCall>()
+    val childrenBooksCalls: List<ChildrenBooksCall> get() = _childrenBooksCalls
 
     private val _comicsByThemeCalls = mutableListOf<ComicsByThemeCall>()
     val comicsByThemeCalls: List<ComicsByThemeCall> get() = _comicsByThemeCalls
@@ -75,5 +90,15 @@ class FakeCatalogRepository : CatalogRepository {
     ): Outcome<SearchPageModel, CatalogError> {
         _comicsByThemeCalls += ComicsByThemeCall(theme, filter, order, page)
         return comicsByThemeResult
+    }
+
+    override suspend fun getChildrenBooks(
+        list: ChildrenListModel,
+        filter: ChildrenFilterModel,
+        order: BookOrderModel,
+        page: Int,
+    ): Outcome<SearchPageModel, CatalogError> {
+        _childrenBooksCalls += ChildrenBooksCall(list, filter, order, page)
+        return childrenBooksResult
     }
 }

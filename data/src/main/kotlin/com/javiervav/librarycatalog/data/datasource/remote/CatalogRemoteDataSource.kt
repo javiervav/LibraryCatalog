@@ -17,8 +17,8 @@ internal interface CatalogRemoteDataSource {
     suspend fun searchByAuthor(authorityId: String, sortBy: String, offset: Int): SearchPageDto
 
     /**
-     * Same parser, single-result handling (ADR-030) and errors as [search]. Only the URL differs,
-     * see [themeSearchUrl].
+     * A theme list, of comics or for children. Same parser, single-result handling (ADR-030) and
+     * errors as [search]. Only the URL differs, see [themeSearchUrl].
      */
     suspend fun searchByTheme(request: ThemeSearchRequest): SearchPageDto
 

@@ -58,8 +58,8 @@ internal class OpacCatalogRemoteDataSource @Inject constructor(
             return withContext(dispatcher) { parseSearchResults(body.string()) }
         }
         // The biblionumber of the result is the one from Location, not the one read from the HTML.
-        // searchBooks, getBooksByAuthor and getComicsByTheme never return NotFound (ADR-033):
-        // a missing record here is an unexpected response.
+        // The list operations of the repository never return NotFound (ADR-033): a missing
+        // record here is an unexpected response.
         val detail = try {
             getBookDetail(singleResult)
         } catch (_: NotFoundException) {
@@ -124,8 +124,9 @@ internal fun searchUrl(query: String, offset: Int, sortBy: String? = null): Http
         .build()
 
 /**
- * The books of a theme at González Garcés, in the form tried on the web (ADR-071, ADR-078): the
- * library goes in a `limit`, not in `branch_group_limit`, and each genre name is encoded twice.
+ * The books of a theme at González Garcés, of comics or for children, in the form tried on the web
+ * (ADR-071, ADR-076, ADR-078): the library goes in a `limit`, not in `branch_group_limit`, and
+ * each genre name is encoded twice.
  * Leaving out the comics room takes the form of the advanced search, with one "not" term per call
  * number code (ADR-081): a NOT inside `q` does not exclude anything.
  */
@@ -146,6 +147,11 @@ internal fun themeSearchUrl(request: ThemeSearchRequest): HttpUrl {
     for (genre in request.genres) {
         // Not addEncodedQueryParameter: each "%" of encodeGenre has to become "%25".
         builder.addQueryParameter("limit", "index-term-genre.raw:${encodeGenre(genre)}")
+    }
+    if (request.loanableBooksOnly) {
+        // Loanable item type and language material as record type, which leaves out the videos.
+        builder.addQueryParameter("limit", "itype.raw:LP")
+            .addQueryParameter("limit", "rtype:a")
     }
     // A single audience goes as it is; several need the "mc-" form to add up. No other "mc-" limit
     // can go with them: the OPAC joins all of them with "or", even across fields.

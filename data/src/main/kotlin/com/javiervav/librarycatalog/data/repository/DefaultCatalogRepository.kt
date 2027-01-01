@@ -8,6 +8,7 @@ import com.javiervav.librarycatalog.data.datasource.remote.SourceException
 import com.javiervav.librarycatalog.data.datasource.remote.ThemeSearchRequest
 import com.javiervav.librarycatalog.data.datasource.remote.toClosedRange
 import com.javiervav.librarycatalog.data.datasource.remote.toSortBy
+import com.javiervav.librarycatalog.data.datasource.remote.toTaValue
 import com.javiervav.librarycatalog.data.datasource.remote.toTaValues
 import com.javiervav.librarycatalog.data.model.genreName
 import com.javiervav.librarycatalog.data.model.toModel
@@ -17,10 +18,14 @@ import com.javiervav.librarycatalog.domain.model.AuthorId
 import com.javiervav.librarycatalog.domain.model.BookDetailModel
 import com.javiervav.librarycatalog.domain.model.BookId
 import com.javiervav.librarycatalog.domain.model.BookOrderModel
+import com.javiervav.librarycatalog.domain.model.ChildrenAgeModel
+import com.javiervav.librarycatalog.domain.model.ChildrenFilterModel
+import com.javiervav.librarycatalog.domain.model.ChildrenListModel
 import com.javiervav.librarycatalog.domain.model.ComicAudienceModel
 import com.javiervav.librarycatalog.domain.model.ComicFilterModel
 import com.javiervav.librarycatalog.domain.model.ComicThemeModel
 import com.javiervav.librarycatalog.domain.model.SearchPageModel
+import com.javiervav.librarycatalog.domain.model.includesUpTo5
 import com.javiervav.librarycatalog.domain.repository.CatalogRepository
 import java.io.IOException
 import java.time.Clock
@@ -69,8 +74,36 @@ internal class DefaultCatalogRepository @Inject constructor(
             offset = page * PAGE_SIZE,
             // Only for children: the other audiences have part of their comics there (ADR-081).
             excludesComicRoom = filter.audience == ComicAudienceModel.CHILDREN,
+            loanableBooksOnly = false,
         )
         remote.searchByTheme(request).toModel()
+    }
+
+    override suspend fun getChildrenBooks(
+        list: ChildrenListModel,
+        filter: ChildrenFilterModel,
+        order: BookOrderModel,
+        page: Int,
+    ): Outcome<SearchPageModel, CatalogError> {
+        require(filter.age != ChildrenAgeModel.UP_TO_5 || list.includesUpTo5) {
+            "No books up to 5 in $list"
+        }
+        val everyAge = ChildrenAgeModel.entries
+            .filter { list.includesUpTo5 || it != ChildrenAgeModel.UP_TO_5 }
+        val ages = filter.age?.let(::listOf) ?: everyAge
+        return outcomeOf {
+            val request = ThemeSearchRequest(
+                genres = listOf(list.genreName()),
+                audiences = ages.map { it.toTaValue() },
+                years = filter.years?.toClosedRange(clock),
+                sortBy = order.toSortBy(),
+                offset = page * PAGE_SIZE,
+                // Every children's list leaves them out, comics or not (ADR-076).
+                excludesComicRoom = true,
+                loanableBooksOnly = true,
+            )
+            remote.searchByTheme(request).toModel()
+        }
     }
 }
 

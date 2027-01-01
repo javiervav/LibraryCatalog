@@ -383,6 +383,25 @@ class BookDetailParserTest {
     }
 
     @Test
+    fun `real children's book page gives its subjects and the room of each copy`() {
+        val detail = parseBookDetail(fixture("detail-2125696.html"))
+
+        assertEquals("2125696", detail.biblionumber)
+        assertEquals(
+            listOf(
+                "Literatura infantil",
+                "Humor",
+                "Contos de animais",
+                "Cuentos de animales",
+                "Contos",
+            ),
+            detail.subjects,
+        )
+        val own = detail.items.single { it.homeLibrary.endsWith("González Garcés") }
+        assertEquals("Infantil e Xuvenil", own.shelvingLocation)
+    }
+
+    @Test
     fun `page without subjects block or with empty links gives no subjects`() {
         val emptyLinks = "<span class=\"results_summary subjects\">" +
             "<span class=\"label\">Materia(s): </span>" +

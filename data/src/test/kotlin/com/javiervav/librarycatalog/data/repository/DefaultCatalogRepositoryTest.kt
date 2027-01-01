@@ -13,11 +13,16 @@ import com.javiervav.librarycatalog.data.model.BookDetailDto
 import com.javiervav.librarycatalog.data.model.ItemDto
 import com.javiervav.librarycatalog.data.model.SearchPageDto
 import com.javiervav.librarycatalog.data.model.SearchResultDto
+import com.javiervav.librarycatalog.data.model.genreName
 import com.javiervav.librarycatalog.domain.common.Outcome
 import com.javiervav.librarycatalog.domain.error.CatalogError
 import com.javiervav.librarycatalog.domain.model.AuthorId
 import com.javiervav.librarycatalog.domain.model.BookId
 import com.javiervav.librarycatalog.domain.model.BookOrderModel
+import com.javiervav.librarycatalog.domain.model.ChildrenAgeModel
+import com.javiervav.librarycatalog.domain.model.ChildrenFilterModel
+import com.javiervav.librarycatalog.domain.model.ChildrenListModel
+import com.javiervav.librarycatalog.domain.model.ChildrenThemeModel
 import com.javiervav.librarycatalog.domain.model.ComicAudienceModel
 import com.javiervav.librarycatalog.domain.model.ComicFilterModel
 import com.javiervav.librarycatalog.domain.model.ComicOriginModel
@@ -33,6 +38,7 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertFalse
+import kotlin.test.assertTrue
 import kotlinx.coroutines.test.runTest
 
 class DefaultCatalogRepositoryTest {
@@ -91,6 +97,7 @@ class DefaultCatalogRepositoryTest {
         sortBy = sortBy,
         offset = offset,
         excludesComicRoom = false,
+        loanableBooksOnly = false,
     )
 
     /** What the "Cómic histórico" list filtered by [filter] asks the remote source for. */
@@ -314,6 +321,7 @@ class DefaultCatalogRepositoryTest {
                     sortBy = "pubdate_asc",
                     offset = 60,
                     excludesComicRoom = true,
+                    loanableBooksOnly = false,
                 ),
             ),
             remote.themeRequests,
@@ -357,6 +365,134 @@ class DefaultCatalogRepositoryTest {
                 BookOrderModel.MOST_POPULAR,
                 0,
             )
+
+            assertEquals(Outcome.Failure(expected), outcome)
+        }
+    }
+
+    /** What the list [list] filtered by [filter] asks the remote source for. */
+    private suspend fun childrenRequestFor(
+        list: ChildrenListModel,
+        filter: ChildrenFilterModel = ChildrenFilterModel(),
+        order: BookOrderModel = BookOrderModel.MOST_POPULAR,
+        page: Int = 0,
+    ): ThemeSearchRequest {
+        val remote = FakeRemote { this.page }
+        repository(remote).getChildrenBooks(list, filter, order, page)
+        return remote.themeRequests.single()
+    }
+
+    private val adventure = ChildrenListModel.Theme(ChildrenThemeModel.ADVENTURE)
+
+    @Test
+    fun `a children's list sends the url tried on the web`() = runTest {
+        val filter = ChildrenFilterModel(years = YearRangeModel(from = 2022, to = null))
+
+        val url = themeSearchUrl(childrenRequestFor(adventure, filter))
+
+        assertEquals(
+            "idx=kw&q=*" +
+                "&op=not&idx=callnum&q=CE&op=not&idx=callnum&q=CA" +
+                "&op=not&idx=callnum&q=CM&op=not&idx=callnum&q=CU" +
+                "&limit=branch%3ABC&limit=index-term-genre.raw%3AAventuras" +
+                "&limit=itype.raw%3ALP&limit=rtype%3Aa" +
+                "&limit=mc-ta.raw%3Aa&limit=mc-ta.raw%3Ab&limit=mc-ta.raw%3Ac" +
+                "&limit-yr=2022-2027&sort_by=popularity_dsc&offset=0",
+            url.encodedQuery,
+        )
+    }
+
+    @Test
+    fun `every theme but comics asks for 0 to 13 by default`() = runTest {
+        for (theme in ChildrenThemeModel.entries - ChildrenThemeModel.COMIC) {
+            val request = childrenRequestFor(ChildrenListModel.Theme(theme))
+
+            assertEquals(listOf(theme.genreName()), request.genres, "$theme")
+            assertEquals(listOf('a', 'b', 'c'), request.audiences, "$theme")
+            assertEquals(null, request.years)
+            assertTrue(request.excludesComicRoom)
+            assertTrue(request.loanableBooksOnly)
+        }
+    }
+
+    @Test
+    fun `the comic list and the comics of a theme ask only for 6 to 13`() = runTest {
+        val lists = mapOf(
+            ChildrenListModel.Theme(ChildrenThemeModel.COMIC) to "Cómic",
+            ChildrenListModel.Comics(ComicThemeModel.SUPERHERO) to "Cómic de superhéroes",
+        )
+
+        for ((list, genre) in lists) {
+            val request = childrenRequestFor(list)
+
+            assertEquals(listOf(genre), request.genres)
+            assertEquals(listOf('b', 'c'), request.audiences, "$list")
+            assertTrue(request.excludesComicRoom)
+            assertTrue(request.loanableBooksOnly)
+        }
+    }
+
+    @Test
+    fun `each age asks for its one catalog value`() = runTest {
+        val values = mapOf(
+            ChildrenAgeModel.UP_TO_5 to 'a',
+            ChildrenAgeModel.FROM_6_TO_8 to 'b',
+            ChildrenAgeModel.FROM_9_TO_13 to 'c',
+        )
+        assertEquals(ChildrenAgeModel.entries.toSet(), values.keys)
+
+        for ((age, value) in values) {
+            val request = childrenRequestFor(adventure, ChildrenFilterModel(age = age))
+
+            assertEquals(listOf(value), request.audiences, "$age")
+        }
+    }
+
+    @Test
+    fun `up to 5 is not admitted in the lists that start at 6`() = runTest {
+        val lists = listOf(ChildrenListModel.Theme(ChildrenThemeModel.COMIC)) +
+            ComicThemeModel.entries.map { ChildrenListModel.Comics(it) }
+        val filter = ChildrenFilterModel(age = ChildrenAgeModel.UP_TO_5)
+        val remote = FakeRemote { page }
+        val repository = repository(remote)
+
+        for (list in lists) {
+            assertFailsWith<IllegalArgumentException>("$list") {
+                repository.getChildrenBooks(list, filter, BookOrderModel.MOST_POPULAR, 0)
+            }
+        }
+        assertTrue(remote.themeRequests.isEmpty())
+    }
+
+    @Test
+    fun `a children's list passes the order and the page`() = runTest {
+        val request = childrenRequestFor(adventure, order = BookOrderModel.NEWEST_FIRST, page = 2)
+
+        assertEquals("pubdate_dsc", request.sortBy)
+        assertEquals(40, request.offset)
+    }
+
+    @Test
+    fun `a children's list with a single book gives a one element page`() = runTest {
+        val single = SearchPageDto(page.results, hasNextPage = false, totalCount = 1)
+
+        val outcome = repository(FakeRemote { single })
+            .getChildrenBooks(adventure, ChildrenFilterModel(), BookOrderModel.MOST_POPULAR, 0)
+
+        val value = (outcome as Outcome.Success).value
+        assertEquals(listOf("7"), value.books.map { it.id.value })
+        assertFalse(value.hasMore)
+        assertEquals(1, value.totalCount)
+    }
+
+    @Test
+    fun `children's list failures are converted`() = runTest {
+        for ((failure, expected) in listOf(
+            IOException("down") to CatalogError.Network,
+            SourceException("bad") to CatalogError.Source,
+        )) {
+            val outcome = repository(FakeRemote { throw failure })
+                .getChildrenBooks(adventure, ChildrenFilterModel(), BookOrderModel.MOST_POPULAR, 0)
 
             assertEquals(Outcome.Failure(expected), outcome)
         }
