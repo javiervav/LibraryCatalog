@@ -179,11 +179,13 @@ class ListHeaderLogicTest {
             origins = emptyList(),
             audiences = emptyList(),
             ages = ChildrenAgeUIModel.entries,
+            showsComicAgeHint = false,
         )
         val comics = FilterOptionsUIModel(
             origins = emptyList(),
             audiences = ComicAudienceUIModel.entries,
             ages = emptyList(),
+            showsComicAgeHint = false,
         )
 
         assertEquals(R.string.filter_empty_books, noFilteredBooksRes(children))

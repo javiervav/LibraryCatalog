@@ -33,6 +33,7 @@ private val THEME_FILTER_OPTIONS = FilterOptionsUIModel(
     origins = ComicOriginUIModel.entries,
     audiences = ComicAudienceUIModel.entries,
     ages = emptyList(),
+    showsComicAgeHint = false,
 )
 
 /** Manga is an origin itself: there is none to choose. */

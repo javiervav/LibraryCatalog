@@ -30,7 +30,6 @@ import com.javiervav.librarycatalog.domain.model.ComicThemeModel
 import com.javiervav.librarycatalog.domain.model.CopyStatusModel
 import com.javiervav.librarycatalog.domain.model.YearRangeModel
 import com.javiervav.librarycatalog.domain.model.hasChildrenList
-import com.javiervav.librarycatalog.domain.model.includesUpTo5
 import java.io.IOException
 import java.time.Clock
 import java.time.Instant

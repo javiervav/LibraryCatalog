@@ -72,6 +72,7 @@ class BookListSourceTest {
                         ComicAudienceUIModel.CHILDREN,
                     ),
                     ages = emptyList(),
+                    showsComicAgeHint = false,
                 ),
                 BookListSource.Theme(theme).filterOptions,
             )

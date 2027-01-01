@@ -53,7 +53,7 @@ data class FilterOptionsUIModel(
     /** Empty in a comic theme, which is narrowed by audience. */
     val ages: List<ChildrenAgeUIModel>,
     /** Whether to say under the ages why "0 a 5" is missing. */
-    val showsComicAgeHint: Boolean = false,
+    val showsComicAgeHint: Boolean,
 )
 
 /** Whether any criterion is on. */
