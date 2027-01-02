@@ -136,7 +136,8 @@ internal fun themeSearchUrl(request: ThemeSearchRequest): HttpUrl {
         .addQueryParameter("idx", if (request.excludesComicRoom) "kw" else "")
         .addQueryParameter("q", "*")
     if (request.excludesComicRoom) {
-        // The OPAC pairs each "op" with the "idx" and "q" that follow it: keep this order.
+        // The OPAC matches by position: each "op" joins the term that follows it, and the first
+        // term (the "idx" and "q" above) carries none.
         for (code in COMIC_ROOM_CODES) {
             builder.addQueryParameter("op", "not")
                 .addQueryParameter("idx", "callnum")

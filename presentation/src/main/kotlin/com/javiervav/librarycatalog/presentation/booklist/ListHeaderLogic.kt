@@ -99,6 +99,10 @@ internal val BookListUIState.Books.reviewed: ReviewedUIModel?
         ?.takeIf { filter.onlyAvailable && hasMore }
         ?.let { ReviewedUIModel(reviewedCount, total = it) }
 
+/** [reviewed] below the number of books; without a number it goes with the message of the list. */
+internal val BookListUIState.headerReviewed: ReviewedUIModel?
+    get() = (this as? BookListUIState.Books)?.reviewed.takeIf { headerCount != null }
+
 /** Null when there are cards to show, or nothing is hiding them. */
 internal val BookListUIState.Books.noVisibleBooks: NoVisibleBooks?
     get() = when {

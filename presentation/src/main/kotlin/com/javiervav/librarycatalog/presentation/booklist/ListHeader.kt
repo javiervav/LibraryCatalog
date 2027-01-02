@@ -64,9 +64,7 @@ internal fun ListHeader(
     modifier: Modifier = Modifier,
 ) {
     val count = state.headerCount
-    // Only next to a number of available books; without one it goes with the message below.
-    val reviewed = (state as? BookListUIState.Books)?.reviewed
-        .takeIf { count is BookCountUIModel.Available }
+    val reviewed = state.headerReviewed
     val showsOrder = state.showsOrderButton
     val showsFilter = hasFilter && state.showsFilterButton
     val activeFilters = state.filter.activeFilters

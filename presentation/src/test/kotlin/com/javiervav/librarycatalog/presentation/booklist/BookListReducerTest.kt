@@ -253,12 +253,28 @@ class BookListReducerTest {
     }
 
     @Test
-    fun `only available alone asks again where there are no books`() {
-        val expected = loading(reorder = ReorderUIModel(null))
+    fun `only available alone asks again after a failure`() {
         val error = failure(ErrorUIModel.NoConnection, filter = onlyAvailable)
 
-        assertEquals(expected, error.filtered(noFilter))
-        assertEquals(expected, empty(onlyAvailable).filtered(noFilter))
+        assertEquals(loading(reorder = ReorderUIModel(null)), error.filtered(noFilter))
+    }
+
+    @Test
+    fun `only available alone keeps an empty list`() {
+        assertEquals(empty(onlyAvailable), empty().filtered(onlyAvailable))
+        assertEquals(empty(), empty(onlyAvailable).filtered(noFilter))
+        assertEquals(
+            empty(european),
+            empty(european.copy(onlyAvailable = true)).filtered(european),
+        )
+    }
+
+    @Test
+    fun `another catalog filter asks again for an empty list`() {
+        assertEquals(
+            loading(reorder = ReorderUIModel(null), filter = european),
+            empty().filtered(european),
+        )
     }
 
     @Test
