@@ -37,6 +37,7 @@ Incluido:
     no se recuerda.
   - Salen las obras que el catálogo marca con ese género en castellano; las marcadas de otra
     forma no aparecen.
+  - Las listas de cómics incluyen también los infantiles con esa temática.
   - Las listas se pueden filtrar (botón «Filtrar», panel inferior), combinando:
     - Origen: europeo, americano o manga (no existe dentro de Manga).
     - Año: cualquiera, los 2 o los 5 últimos (incluido el actual) o un intervalo escrito a
@@ -51,9 +52,21 @@ Incluido:
     origen, y las de público general o sin marcar solo salen con «Todos». «Adulto» incluye las
     marcadas de 0 a 5 años. «Infantil» (6 a 13) deja fuera la Comicteca de adultos.
   - «Obras de {nombre}» no tiene filtro.
-- Temáticas en la ficha (ADR-075):
-  - Si la obra tiene alguna de las catorce temáticas de Explorar, la ficha las muestra como
-    etiquetas de color bajo «Dónde encontrarlo». Al tocar una se abre su lista.
+- Explorar libros infantiles (ADR-076, ADR-077, ADR-081 y ADR-082):
+  - Explorar tiene un selector «Cómics / Infantil» y abre siempre en «Cómics».
+  - Doce temáticas fijas: Cuentos, Animales, Aventuras, Fantasía, Humor, Misterio, Miedo, Vida
+    real, El mundo que me rodea, Poesía y canciones, Libros con sorpresa y Cómic.
+  - Solo salen libros de 0 a 13 años que se pueden llevar en préstamo, sin vídeos ni Comicteca
+    de adultos. En «Cómic», solo de 6 a 13.
+  - Se ordenan como las de cómics y se filtran por edad (0 a 5, 6 a 8, 9 a 13), año y «Solo
+    disponibles».
+  - Depende de la catalogación: un libro sin esas temáticas no sale en ninguna casilla, y puede
+    colarse algún libro de adultos mal catalogado.
+- Temáticas en la ficha (ADR-075, ADR-080 y ADR-082):
+  - Si la obra tiene alguna temática de Explorar, la ficha las muestra como etiquetas de color
+    bajo «Dónde encontrarlo». Al tocar una se abre su lista.
+  - En un libro de la sala infantil salen también las temáticas infantiles, y cada etiqueta abre
+    solo libros infantiles. No hay «Erótico». La lista que se abre puede no incluir ese libro.
   - Solo cuenta el nombre en castellano que usan esas listas. Sin ninguna temática, no se
     muestra nada.
   - Una obra sin ejemplares en la biblioteca las muestra igual, aunque no aparezca en la
@@ -140,6 +153,8 @@ ISBN).
   sort_by=popularity_dsc, pubdate_dsc o pubdate_asc). El filtro añade limit-yr (año), ta.raw o
   mc-ta.raw (público) y un segundo género (origen). Con «Infantil», excluye con op=not las
   signaturas CE, CA, CM y CU.
+- Explorar infantil: la misma búsqueda, sin las signaturas CE, CA, CM y CU, con itype.raw:LP
+  (prestables), rtype:a (sin vídeos) y el público (ta.raw a, b y c).
 - Novedades de cómic: opac-shelves.pl (op=view, shelfnumber=681, sortfield=dateadded,
   direction=desc) y su RSS (rss=1, op=view, shelfnumber=681).
 - Hoy devuelven HTML. Si existen formatos alternativos es una investigación pendiente.
