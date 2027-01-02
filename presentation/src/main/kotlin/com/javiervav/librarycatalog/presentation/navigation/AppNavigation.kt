@@ -22,16 +22,20 @@ import androidx.navigation3.ui.NavDisplay
 import androidx.navigation3.ui.defaultPopTransitionSpec
 import com.javiervav.librarycatalog.domain.model.AuthorId
 import com.javiervav.librarycatalog.domain.model.BookId
+import com.javiervav.librarycatalog.domain.model.ChildrenListModel
 import com.javiervav.librarycatalog.presentation.R
 import com.javiervav.librarycatalog.presentation.booklist.BookListScreen
 import com.javiervav.librarycatalog.presentation.booklist.BookListSource
 import com.javiervav.librarycatalog.presentation.booklist.BookListViewModel
+import com.javiervav.librarycatalog.presentation.booklist.emptyTextRes
 import com.javiervav.librarycatalog.presentation.booklist.filterOptions
 import com.javiervav.librarycatalog.presentation.booklist.orders
 import com.javiervav.librarycatalog.presentation.comicnews.ComicNewsBadgeViewModel
 import com.javiervav.librarycatalog.presentation.comicnews.ComicNewsScreen
 import com.javiervav.librarycatalog.presentation.common.BookCardInfo
+import com.javiervav.librarycatalog.presentation.common.ChildrenThemeUIModel
 import com.javiervav.librarycatalog.presentation.common.ComicThemeUIModel
+import com.javiervav.librarycatalog.presentation.common.ThemeTargetUIModel
 import com.javiervav.librarycatalog.presentation.common.toModel
 import com.javiervav.librarycatalog.presentation.detail.DetailScreen
 import com.javiervav.librarycatalog.presentation.detail.DetailViewModel
@@ -90,11 +94,10 @@ fun AppNavigation() {
         }
     }
 
-    fun openThemeBooks(themeId: String) {
+    fun openThemeList(target: ThemeTargetUIModel) {
         val stack = currentStack()
-        if (canOpenBookList(stack.lastOrNull())) {
-            stack.add(ThemeBooks(themeId, UUID.randomUUID().toString()))
-        }
+        if (!canOpenBookList(stack.lastOrNull())) return
+        themeListKey(target, UUID.randomUUID().toString())?.let { stack.add(it) }
     }
 
     fun selectTab(tab: TopLevelTab) {
@@ -135,7 +138,7 @@ fun AppNavigation() {
                 hasUnseenComicNews = hasUnseenComicNews,
             ) {
                 ExploreScreen(
-                    onThemeClick = ::openThemeBooks,
+                    onThemeClick = ::openThemeList,
                     scrollToTopRequest = scrollToTopRequests.getValue(TopLevelTab.EXPLORE).intValue,
                 )
             }
@@ -195,7 +198,7 @@ fun AppNavigation() {
                 viewModel = viewModel,
                 onBack = ::goBack,
                 onAuthorClick = ::openAuthorBooks,
-                onThemeClick = ::openThemeBooks,
+                onThemeClick = ::openThemeList,
             )
         }
         entry<AuthorBooks> { key ->
@@ -233,6 +236,26 @@ fun AppNavigation() {
                 onBack = ::goBack,
             )
         }
+        entry<ChildrenThemeBooks> { key ->
+            // No bar, like the list of a comic theme.
+            val theme = ChildrenThemeUIModel.valueOf(key.themeId)
+            ChildrenBooksScreen(
+                list = ChildrenListModel.Theme(theme.toModel()),
+                title = stringResource(theme.labelRes),
+                onBookClick = ::openDetail,
+                onBack = ::goBack,
+            )
+        }
+        entry<ChildrenComicBooks> { key ->
+            // themeListKey makes this key only for a theme with a children's list (ADR-082).
+            val theme = ComicThemeUIModel.valueOf(key.themeId)
+            ChildrenBooksScreen(
+                list = ChildrenListModel.Comics(theme.toModel()),
+                title = stringResource(theme.labelRes),
+                onBookClick = ::openDetail,
+                onBack = ::goBack,
+            )
+        }
     }
 
     val searchEntries = rememberTabEntries(searchStack, entryProvider)
@@ -254,6 +277,30 @@ fun AppNavigation() {
         onBack = ::goBack,
         // Same fade as the top-bar arrow (navigation.md, section 4); unchanged by ADR-036.
         predictivePopTransitionSpec = { _ -> popTransition(this) },
+    )
+}
+
+/** A list of books for children (explorar-infantil.md, sections 5 and 7.3). */
+@Composable
+private fun ChildrenBooksScreen(
+    list: ChildrenListModel,
+    title: String,
+    onBookClick: (bookId: String) -> Unit,
+    onBack: () -> Unit,
+) {
+    val source = BookListSource.Children(list)
+    val viewModel = hiltViewModel<BookListViewModel, BookListViewModel.Factory> { factory ->
+        factory.create(source)
+    }
+    BookListScreen(
+        title = title,
+        emptyText = stringResource(source.emptyTextRes),
+        orders = source.orders,
+        filterOptions = source.filterOptions,
+        cardInfo = BookCardInfo.AUTHOR_ABOVE_YEAR,
+        viewModel = viewModel,
+        onBookClick = onBookClick,
+        onBack = onBack,
     )
 }
 

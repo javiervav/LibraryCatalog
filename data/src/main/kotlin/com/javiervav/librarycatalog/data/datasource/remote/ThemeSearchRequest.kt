@@ -1,5 +1,6 @@
 package com.javiervav.librarycatalog.data.datasource.remote
 
+import com.javiervav.librarycatalog.domain.model.ChildrenAgeModel
 import com.javiervav.librarycatalog.domain.model.ComicAudienceModel
 import com.javiervav.librarycatalog.domain.model.YearRangeModel
 import java.time.Clock
@@ -8,7 +9,7 @@ import java.time.Year
 /** The first year a search asks for when the range has no start. */
 private const val FIRST_YEAR = 1900
 
-/** Everything a theme list sends besides the library. */
+/** Everything a theme list, of comics or for children, sends besides the library. */
 internal data class ThemeSearchRequest(
     /** One genre name; two only with an origin. */
     val genres: List<String>,
@@ -20,6 +21,8 @@ internal data class ThemeSearchRequest(
     val offset: Int,
     /** Leaves out the works with a call number of the adult comics room. */
     val excludesComicRoom: Boolean,
+    /** Only books that can be borrowed, without videos: the children's lists (ADR-076, ADR-077). */
+    val loanableBooksOnly: Boolean,
 )
 
 /** Call number codes of the adult comics room of González Garcés. */
@@ -37,4 +40,11 @@ internal fun ComicAudienceModel.toTaValues(): List<Char> = when (this) {
     ComicAudienceModel.ADULT -> listOf('e', 'a')
     ComicAudienceModel.TEEN -> listOf('d')
     ComicAudienceModel.CHILDREN -> listOf('b', 'c')
+}
+
+/** UP_TO_5 -> 0 to 5, FROM_6_TO_8 -> 6 to 8, FROM_9_TO_13 -> 9 to 13. */
+internal fun ChildrenAgeModel.toTaValue(): Char = when (this) {
+    ChildrenAgeModel.UP_TO_5 -> 'a'
+    ChildrenAgeModel.FROM_6_TO_8 -> 'b'
+    ChildrenAgeModel.FROM_9_TO_13 -> 'c'
 }

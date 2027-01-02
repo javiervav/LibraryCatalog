@@ -164,6 +164,18 @@ internal fun FilterPanel(
                     onSelect = { draft = draft.copy(origin = it) },
                 )
             }
+            if (options.ages.isNotEmpty()) {
+                ChoiceGroup(
+                    title = stringResource(R.string.filter_age),
+                    choices = listOf(null) + options.ages,
+                    selected = draft.age,
+                    labelRes = { it?.labelRes ?: R.string.filter_age_all },
+                    onSelect = { draft = draft.copy(age = it) },
+                )
+                if (options.showsComicAgeHint) {
+                    HintText(stringResource(R.string.filter_age_comic_hint))
+                }
+            }
             ChoiceGroup(
                 title = stringResource(R.string.filter_year),
                 choices = YearChoice.entries,
@@ -185,13 +197,15 @@ internal fun FilterPanel(
                     onLeave = { reported = reported.afterLeaving(it, currentErrors()) },
                 )
             }
-            ChoiceGroup(
-                title = stringResource(R.string.filter_audience),
-                choices = listOf(null) + options.audiences,
-                selected = draft.audience,
-                labelRes = { it?.labelRes ?: R.string.filter_option_all },
-                onSelect = { draft = draft.copy(audience = it) },
-            )
+            if (options.audiences.isNotEmpty()) {
+                ChoiceGroup(
+                    title = stringResource(R.string.filter_audience),
+                    choices = listOf(null) + options.audiences,
+                    selected = draft.audience,
+                    labelRes = { it?.labelRes ?: R.string.filter_option_all },
+                    onSelect = { draft = draft.copy(audience = it) },
+                )
+            }
             OnlyAvailableRow(
                 checked = draft.onlyAvailable,
                 onCheckedChange = { draft = draft.copy(onlyAvailable = it) },
@@ -427,6 +441,13 @@ internal val ComicOriginUIModel.labelRes: Int
         ComicOriginUIModel.EUROPEAN -> R.string.filter_origin_european
         ComicOriginUIModel.AMERICAN -> R.string.filter_origin_american
         ComicOriginUIModel.MANGA -> R.string.filter_origin_manga
+    }
+
+private val ChildrenAgeUIModel.labelRes: Int
+    get() = when (this) {
+        ChildrenAgeUIModel.UP_TO_5 -> R.string.filter_age_up_to_5
+        ChildrenAgeUIModel.FROM_6_TO_8 -> R.string.filter_age_6_to_8
+        ChildrenAgeUIModel.FROM_9_TO_13 -> R.string.filter_age_9_to_13
     }
 
 private val YearChoice.labelRes: Int

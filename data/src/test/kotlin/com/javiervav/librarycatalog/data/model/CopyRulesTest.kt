@@ -35,6 +35,37 @@ class CopyRulesTest {
     }
 
     @Test
+    fun `copy in a children's room of the target library`() {
+        for (room in listOf("Infantil e Xuvenil", "Depósito infantil")) {
+            assertTrue(item().copy(shelvingLocation = room).isInChildrenRoom(), room)
+        }
+    }
+
+    @Test
+    fun `other rooms and names that are not exact are not children's rooms`() {
+        val rooms = listOf(
+            "Sala préstamo",
+            "Comicteca",
+            "Depósito",
+            "Infantil",
+            "infantil e xuvenil",
+            "Sala Infantil e Xuvenil",
+            null,
+        )
+
+        for (room in rooms) {
+            assertFalse(item().copy(shelvingLocation = room).isInChildrenRoom(), "$room")
+        }
+    }
+
+    @Test
+    fun `a children's room of another library does not count`() {
+        val other = item(homeLibrary = "Negreira").copy(shelvingLocation = "Infantil e Xuvenil")
+
+        assertFalse(other.isInChildrenRoom())
+    }
+
+    @Test
     fun `copy is available only when InStock and available class`() {
         assertTrue(item().isAvailable())
         assertFalse(item(availability = "OutOfStock", statusClass = "checkedout").isAvailable())

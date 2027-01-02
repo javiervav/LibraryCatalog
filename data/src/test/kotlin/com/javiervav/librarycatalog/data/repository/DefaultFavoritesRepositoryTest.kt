@@ -97,6 +97,8 @@ class DefaultFavoritesRepositoryTest {
         localCoverId = null,
         linkedAuthors = emptyList(),
         themes = emptySet(),
+        isForChildren = false,
+        childrenThemes = emptySet(),
     )
 
     private val local = FakeFavoritesLocalDataSource()

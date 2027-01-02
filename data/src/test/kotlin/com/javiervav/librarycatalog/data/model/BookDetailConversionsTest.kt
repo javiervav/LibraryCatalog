@@ -6,6 +6,7 @@ import com.javiervav.librarycatalog.domain.model.AuthorId
 import com.javiervav.librarycatalog.domain.model.AuthorModel
 import com.javiervav.librarycatalog.domain.model.BookCopyModel
 import com.javiervav.librarycatalog.domain.model.BookId
+import com.javiervav.librarycatalog.domain.model.ChildrenThemeModel
 import com.javiervav.librarycatalog.domain.model.ComicThemeModel
 import com.javiervav.librarycatalog.domain.model.CopyStatusModel
 import kotlin.test.Test
@@ -357,5 +358,52 @@ class BookDetailConversionsTest {
         assertEquals(1, withCopy.copies.size)
         assertEquals(emptyList(), withoutCopies.copies)
         assertEquals(withCopy.themes, withoutCopies.themes)
+    }
+
+    private val childrenBook get() = detailFixture("detail-2125696.html")
+
+    @Test
+    fun `real children's book page is for children and gives its children's themes`() {
+        val model = childrenBook.toModel()
+
+        assertTrue(model.isForChildren)
+        assertEquals(
+            setOf(ChildrenThemeModel.HUMOR, ChildrenThemeModel.ANIMALS),
+            model.childrenThemes,
+        )
+    }
+
+    @Test
+    fun `the same book in another room or library is not for children but keeps its themes`() {
+        val dto = childrenBook
+        val otherRoom = dto.items.map { it.copy(shelvingLocation = "Sala préstamo") }
+        val otherLibrary = dto.items.map { it.copy(homeLibrary = "Negreira") }
+
+        for (items in listOf(otherRoom, otherLibrary, emptyList())) {
+            val model = dto.copy(items = items).toModel()
+
+            assertFalse(model.isForChildren)
+            assertEquals(dto.toModel().childrenThemes, model.childrenThemes)
+        }
+    }
+
+    @Test
+    fun `one copy in a children's room is enough`() {
+        val items = listOf(
+            item(location = "Sala préstamo"),
+            item(location = "Depósito infantil"),
+        )
+
+        assertTrue(bareDetail(items = items).toModel().isForChildren)
+    }
+
+    @Test
+    fun `real adult comic page is not for children`() {
+        for (name in listOf("detail-2118251-bc.html", "detail-2118251-subjects.html")) {
+            val model = detailFixture(name).toModel()
+
+            assertFalse(model.isForChildren, name)
+            assertEquals(emptySet(), model.childrenThemes, name)
+        }
     }
 }

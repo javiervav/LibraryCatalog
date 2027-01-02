@@ -2469,7 +2469,7 @@ opac-search.pl?idx=&q=*&limit=branch%3ABC&limit=index-term-genre.raw:C%25F3mic%2
 
 ## 3j. Libros infantiles (`:domain`) — vigente (2027-01-01)
 
-> Deriva de ADR-076 y ADR-080 (Accepted). Pasos I1 e I2 de `ui-models.md`, 7.22. ADR-080 cita
+> Deriva de ADR-076, ADR-080 y ADR-082 (Accepted). Pasos I1 e I2 de `ui-models.md`, 7.22. ADR-080 cita
 > esta sección y la 4j con su número anterior, 3i y 4i. Diseño
 > [explorar-infantil.md](../design/screens/explorar-infantil.md), Approved. Cambia contratos públicos.
 
@@ -2484,9 +2484,12 @@ enum class ChildrenAgeModel { UP_TO_5, FROM_6_TO_8, FROM_9_TO_13 }
 /** What a children's list contains. */
 sealed interface ChildrenListModel {
     data class Theme(val theme: ChildrenThemeModel) : ChildrenListModel
-    /** Comics of [theme], from 6 to 13. */
+    /** Comics of [theme], from 6 to 13. Requires [hasChildrenList] (IllegalArgumentException). */
     data class Comics(val theme: ComicThemeModel) : ChildrenListModel
 }
+
+/** False only for EROTIC (ADR-082). */
+val ComicThemeModel.hasChildrenList: Boolean
 
 /** False for Theme(COMIC) and for Comics: they start at 6. */
 val ChildrenListModel.includesUpTo5: Boolean
@@ -2511,6 +2514,8 @@ val childrenThemes: Set<ChildrenThemeModel>
 ```
 
 - `FakeCatalogRepository` y `aBookDetailModel` se amplían. `FavoriteModel` y `BookSummaryModel` no cambian.
+- `hasChildrenList` y el `require` de `Comics` se añaden en I2, con su test: `false` solo en `EROTIC`, y crear esa lista falla.
+  `BookDetailModel.themes` sigue incluyendo `EROTIC` si está en las materias: se filtra en la pantalla.
 
 ## 4j. Datos de las listas infantiles (`:data`, internos) — vigente (2027-01-01)
 
@@ -2544,7 +2549,7 @@ Público y años, como en 4i. `excludesComicRoom` (4k) siempre es `true`. El par
 | Pieza | Tests |
 |-------|-------|
 | `genreName` infantil | Las 12, sin repetir; cada uno existe en la muestra guardada |
-| `getChildrenBooks` | La URL en crudo, con `itype.raw:LP`, `rtype:a` y las cuatro exclusiones; 0 a 13 por defecto; solo b y c en `COMIC` y en cómics; cada edad; `UP_TO_5` no admitido; único resultado |
+| `getChildrenBooks` | La URL en crudo, con `itype.raw:LP`, `rtype:a` y las cuatro exclusiones; 0 a 13 por defecto; solo b y c en `COMIC` y en los cómics de las 13 temáticas con `hasChildrenList`; cada edad; `UP_TO_5` no admitido; único resultado |
 | Temática de cómic | Sigue sin `itype.raw` ni `rtype` |
 | Ficha | Antón Piñón: infantil, `HUMOR` y `ANIMALS`. Otra sala u otra biblioteca: no infantil. 2118251: no infantil |
 

@@ -1,10 +1,15 @@
 package com.javiervav.librarycatalog.presentation.navigation
 
+import com.javiervav.librarycatalog.presentation.common.ChildrenThemeUIModel
+import com.javiervav.librarycatalog.presentation.common.ComicThemeUIModel
+import com.javiervav.librarycatalog.presentation.common.ThemeTargetUIModel
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNotEquals
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
+import kotlinx.serialization.descriptors.elementNames
 
 class TabNavigationTest {
     @Test
@@ -123,6 +128,8 @@ class TabNavigationTest {
     fun `a list of books does not open over a list of an author or of a theme`() {
         assertFalse(canOpenBookList(AuthorBooks("1", "Jeph Loeb", "a")))
         assertFalse(canOpenBookList(ThemeBooks("HORROR", "a")))
+        assertFalse(canOpenBookList(ChildrenThemeBooks("ANIMALS", "a")))
+        assertFalse(canOpenBookList(ChildrenComicBooks("SUPERHERO", "a")))
     }
 
     @Test
@@ -134,8 +141,58 @@ class TabNavigationTest {
     @Test
     fun `a list of books opens unless one is already on top`() {
         openingTops.forEach { top ->
-            assertEquals(top !is AuthorBooks && top !is ThemeBooks, canOpenBookList(top), "top: $top")
+            val isList = top is AuthorBooks ||
+                top is ThemeBooks ||
+                top is ChildrenThemeBooks ||
+                top is ChildrenComicBooks
+            assertEquals(!isList, canOpenBookList(top), "top: $top")
         }
+    }
+
+    @Test
+    fun `each theme target leads to its own list`() {
+        assertEquals(
+            ThemeBooks("HORROR", "a"),
+            themeListKey(ThemeTargetUIModel.Comics(ComicThemeUIModel.HORROR), "a"),
+        )
+        assertEquals(
+            ChildrenThemeBooks("ANIMALS", "a"),
+            themeListKey(ThemeTargetUIModel.Children(ChildrenThemeUIModel.ANIMALS), "a"),
+        )
+        assertEquals(
+            ChildrenComicBooks("SUPERHERO", "a"),
+            themeListKey(ThemeTargetUIModel.ChildrenComics(ComicThemeUIModel.SUPERHERO), "a"),
+        )
+    }
+
+    @Test
+    fun `every comic theme but the erotic one has a list of comics for children`() {
+        ComicThemeUIModel.entries.filter { it != ComicThemeUIModel.EROTIC }.forEach { theme ->
+            assertEquals(
+                ChildrenComicBooks(theme.name, "a"),
+                themeListKey(ThemeTargetUIModel.ChildrenComics(theme), "a"),
+            )
+        }
+        assertNull(
+            themeListKey(ThemeTargetUIModel.ChildrenComics(ComicThemeUIModel.EROTIC), "a"),
+        )
+    }
+
+    /** A saved stack is restored by the name of the class and of its properties. */
+    @Test
+    fun `a ThemeBooks key saved by an earlier version is still read`() {
+        val descriptor = ThemeBooks.serializer().descriptor
+
+        assertEquals(
+            "com.javiervav.librarycatalog.presentation.navigation.ThemeBooks",
+            descriptor.serialName,
+        )
+        // The saved stack names the class itself, which a rename or a move would change.
+        assertEquals(
+            "com.javiervav.librarycatalog.presentation.navigation.ThemeBooks",
+            ThemeBooks::class.java.name,
+        )
+        assertEquals(listOf("themeId", "visitId"), descriptor.elementNames.toList())
     }
 
     @Test
@@ -146,6 +203,14 @@ class TabNavigationTest {
             AuthorBooks("1", "Jeph Loeb", "b").toString(),
         )
         assertNotEquals(ThemeBooks("HORROR", "a").toString(), ThemeBooks("HORROR", "b").toString())
+        assertNotEquals(
+            ChildrenThemeBooks("ANIMALS", "a").toString(),
+            ChildrenThemeBooks("ANIMALS", "b").toString(),
+        )
+        assertNotEquals(
+            ChildrenComicBooks("SUPERHERO", "a").toString(),
+            ChildrenComicBooks("SUPERHERO", "b").toString(),
+        )
     }
 
     /** One key of each kind, and an empty stack. */
@@ -161,5 +226,7 @@ class TabNavigationTest {
         Detail("1", "a"),
         AuthorBooks("1", "Jeph Loeb", "a"),
         ThemeBooks("HORROR", "a"),
+        ChildrenThemeBooks("ANIMALS", "a"),
+        ChildrenComicBooks("SUPERHERO", "a"),
     )
 }

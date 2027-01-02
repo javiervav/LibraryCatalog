@@ -1,7 +1,7 @@
 package com.javiervav.librarycatalog.presentation.detail
 
-import com.javiervav.librarycatalog.presentation.common.ComicThemeUIModel
 import com.javiervav.librarycatalog.presentation.common.ErrorUIModel
+import com.javiervav.librarycatalog.presentation.common.ThemeTargetUIModel
 
 data class BookDetailUIModel(
     val title: String,
@@ -28,8 +28,8 @@ data class BookDetailUIModel(
     val authorLinks: List<AuthorLinkUIModel>,
     /** creditLinesOf(title), ready to show. Empty: no "Autoría" label. */
     val credits: List<String>,
-    /** Comic themes in the order of Explore, unique. Empty: the section is not shown. */
-    val themes: List<ComicThemeUIModel>,
+    /** Theme pills in screen order, without repeated names. Empty: the section is not shown. */
+    val themes: List<ThemeTargetUIModel>,
 )
 
 /** [name] is ready to show: "Salman Rushdie". */

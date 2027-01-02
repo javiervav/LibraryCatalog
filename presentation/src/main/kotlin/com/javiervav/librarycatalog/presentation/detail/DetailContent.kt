@@ -52,6 +52,7 @@ import androidx.compose.ui.unit.sp
 import com.javiervav.librarycatalog.presentation.R
 import com.javiervav.librarycatalog.presentation.common.CoverImage
 import com.javiervav.librarycatalog.presentation.common.CoverSize
+import com.javiervav.librarycatalog.presentation.common.ThemeTargetUIModel
 import com.javiervav.librarycatalog.presentation.search.availableColor
 import kotlin.math.roundToInt
 
@@ -66,7 +67,7 @@ internal fun DetailContent(
     onCoverEnlarge: () -> Unit,
     coverFocusRequester: FocusRequester,
     onAuthorClick: (authorId: String, authorName: String) -> Unit,
-    onThemeClick: (themeId: String) -> Unit,
+    onThemeClick: (ThemeTargetUIModel) -> Unit,
     onTitleBottomChange: (Int) -> Unit,
     modifier: Modifier = Modifier,
 ) {

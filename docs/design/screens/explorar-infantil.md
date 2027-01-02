@@ -113,6 +113,8 @@ adultos mal catalogados.
 - Coste: los cómics de verdad para 0 a 5 no salen en "Cómic".
 - No cierra del todo el problema: si esos mismos registros llevan además otra temática, podrían
   salir en esa casilla. Sin comprobar. Si ocurre, vuelve a diseño y al usuario.
+- Un cómic infantil con la materia "Erótico", si existiera, podría salir aquí; lo que no hay es
+  pill ni lista "Erótico" (sección 7.2).
 
 ## 6. Filtro en las listas infantiles
 Usa la forma de [filtro-tematicas.md](filtro-tematicas.md): botón "Filtrar" junto al orden, panel
@@ -139,7 +141,12 @@ La app lo sabe por la **sala de la González Garcés**: "Infantil e Xuvenil" o "
 esas salas se comporta igual. Los libros de adultos no cambian.
 
 ### 7.2 Qué pills se ven
-- **Todas las que correspondan**, de cómic (las 14) y de infantil (las 12).
+- **Todas las que correspondan**, de cómic y de infantil (las 12), **salvo "Erótico"**: de las 14
+  de cómic valen 13.
+- **"Erótico" no existe en el lado infantil:** ni pill ni lista, aunque la ficha tenga esa materia.
+  A "¿Quito la etiqueta y la lista \"Erótico\" del lado infantil y sigo con el paso 2?", el
+  usuario respondió: "sí, quita Erótico del lado infantil y sigue". Se le avisó de que, si hubiera
+  algún cómic así, aún podría salir en la casilla "Cómic". El lado de adultos no cambia.
 - Dos con el mismo nombre ("Aventuras", "Humor") salen **una sola vez**. Nombres distintos se
   muestran los dos, aunque se parezcan ("Terror" y "Miedo", "Fantástico" y "Fantasía").
 - Misma sección, posición (después de los ejemplares) y estilo E2 que ya hay, con el icono y el
@@ -157,7 +164,7 @@ Siempre una lista **solo con libros infantiles**:
 | Pill | Lista que abre |
 |---|---|
 | Nombre de una de las 12 casillas (también "Aventuras" y "Humor") | La misma de Explorar, lado Infantil |
-| Nombre que solo está en Cómics ("Superhéroes", "Terror"...) | Los cómics de esa temática de 6 a 13 |
+| Nombre que solo está en Cómics ("Superhéroes", "Terror"...; nunca "Erótico", sección 7.2) | Los cómics de esa temática de 6 a 13 |
 
 La lista de cómics de 6 a 13 es como la de la sección 5: título con el nombre de la temática y el
 filtro de la sección 6, con "Edad" en Todas, 6 a 8 y 9 a 13.

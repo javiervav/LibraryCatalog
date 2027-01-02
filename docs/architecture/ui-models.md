@@ -2901,7 +2901,7 @@ internal fun validateYears(from: String, to: String, currentYear: Int): YearErro
 
 ## 5n. Explorar infantil y su ficha (paquetes `explore`, `booklist` y `detail`) — vigente (2027-01-01)
 
-> Deriva de ADR-076, ADR-077 y ADR-080 (Accepted). Diseño
+> Deriva de ADR-076, ADR-077, ADR-080 y ADR-082 (Accepted). Diseño
 > [explorar-infantil.md](../design/screens/explorar-infantil.md), Approved.
 
 ```kotlin
@@ -2927,7 +2927,8 @@ val themes: List<ThemeTargetUIModel>
 - **Explorar:** el lado es `rememberSaveable`, inicial `COMICS`, con un `ScrollState` por lado. Sin ViewModel. Si Android cierra la
   app en segundo plano y la restaura, vuelve el mismo lado con el resto del camino (ADR-025); al abrirla de nuevo, "Cómics".
 - **Mapper de la ficha:** no infantil: `Comics`, como hoy. Infantil: las de cómic en su orden y después las infantiles que
-  falten. "Aventuras" y "Humor" se unen en `Children`, en el sitio de la de cómic. Las demás de cómic, `ChildrenComics`.
+  falten. "Aventuras" y "Humor" se unen en `Children`, en el sitio de la de cómic. Las demás de cómic, `ChildrenComics`,
+  salvo las que no tienen `hasChildrenList` ("Erótico"), que se omiten (ADR-082).
 - Dos temáticas se unen por pareja fija (`ADVENTURE`, `HUMOR`), no comparando textos.
 - `SingleChoiceSegmentedButtonRow` de Material 3, ya disponible. Iconos nuevos con las reglas de 5k.2.
 
@@ -4333,16 +4334,16 @@ En orden; hasta L4 nada cambia a la vista. Sin dependencias, versiones ni permis
 
 ### 7.22 Explorar infantil (bloque `feature/explore-children`, pasos I1 a I5) — **I1 a I5 LISTOS, en orden** (2027-01-01)
 
-ADR-076, ADR-077, ADR-080 y ADR-081 Accepted; diseño Approved. Empieza con el bloque 7.21 fusionado en `main`. Modelos: 5n; contratos:
+ADR-076, ADR-077, ADR-080, ADR-081 y ADR-082 Accepted; diseño Approved. Empieza con el bloque 7.21 fusionado en `main`. Modelos: 5n; contratos:
 `contracts.md`, 3j, 4j y 4k; navegación: `navigation.md`, 6g.
 
 | Paso | Ámbito | Contenido | Tests y criterios |
 |------|--------|-----------|-------------------|
 | I1. Listas infantiles | `:domain` y `:data` | `getChildrenBooks`, los 12 géneros y muestras (abajo) | Tabla de 4j |
-| I2. Ficha | `:domain` y `:data` | `isForChildren` y `childrenThemes` | Tabla de 4j; sin peticiones nuevas; Favoritos guarda lo mismo |
+| I2. Ficha | `:domain` y `:data` | `isForChildren` y `childrenThemes`. **Ajuste de I1 (ADR-082), en un commit aparte:** `hasChildrenList` y el `require` de `ChildrenListModel.Comics` | Tabla de 4j; sin peticiones nuevas; Favoritos guarda lo mismo. Los tests de I1 que recorren las 14 temáticas con `Comics` (`ChildrenListModelTest`, `ChildrenGenresTest`, `DefaultCatalogRepositoryTest`) pasan a las 13; test nuevo: con `EROTIC` falla |
 | I3. Lista | `:presentation` | `BookListSource.Children`, edad en el filtro y textos | Edades ofrecidas en cada lista; con esta fuente no se llama a los otros casos de uso |
 | I4. Explorar | `:presentation` | Selector, 12 casillas, iconos y `navigation.md`, 6g | Las 12, sin repetir; `canOpenBookList` con las claves nuevas; claves guardadas de `ThemeBooks` siguen valiendo |
-| I5. Pills | `:presentation` | `ThemeTargetUIModel` en la ficha y su destino | Mapper: adulto igual que hoy; infantil con las dos familias; "Aventuras" y "Humor" unidas; orden |
+| I5. Pills | `:presentation` | `ThemeTargetUIModel` en la ficha y su destino | Mapper: adulto igual que hoy; infantil con las dos familias; "Aventuras" y "Humor" unidas; orden; "Erótico" se omite en un libro infantil y se conserva en otro (ADR-082) |
 
 **Muestras para I1 e I2**, de la carpeta Descargas del usuario: `li#index-term-genre_id` de `Generos-infantil2.html` y, de
 `AntonPiñon.html`, `abbr.unapi-id`, `h1.title`,
@@ -4361,6 +4362,7 @@ datos personales con las reglas de 7.14.
 | 6 | Un cómic infantil de superhéroes: tocar la pill | Solo cómics de 6 a 13 |
 | 7 | Una novela y un cómic de adultos | Como antes |
 | 8 | Cambiar de lado, de pestaña, rotar; cerrar la app y abrirla | Se mantiene el lado; al abrir de nuevo, "Cómics" |
+| 9 | En "Humor" y en "Aventuras", aplicar cada edad sola: "0 a 5", "6 a 8" y "9 a 13" | Cada una da obras, menos que sin filtro y sin vídeos |
 
 ## 8. Registro del debate
 

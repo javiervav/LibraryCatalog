@@ -173,6 +173,7 @@ internal fun BookListScreen(
                         if (state.hasHeader) header(true, fixedHeaderModifier)
                         if (state.filter.hasCatalogFilter) {
                             NoFilteredBooksMessage(
+                                textRes = noFilteredBooksRes(filterOptions),
                                 onClearClick = { onEvent(BookListUIEvent.ClearFilters) },
                             )
                         } else {

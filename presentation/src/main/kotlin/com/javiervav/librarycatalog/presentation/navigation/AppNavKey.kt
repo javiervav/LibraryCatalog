@@ -33,6 +33,20 @@ data object Explore : AppNavKey
 @Serializable
 data class ThemeBooks(val themeId: String, val visitId: String) : AppNavKey
 
+/**
+ * Books for children of a theme. [themeId] is the name of a ChildrenThemeUIModel. [visitId] makes
+ * each opening a separate entry (ADR-067).
+ */
+@Serializable
+data class ChildrenThemeBooks(val themeId: String, val visitId: String) : AppNavKey
+
+/**
+ * Comics of a theme from 6 to 13. [themeId] is the name of a ComicThemeUIModel, never EROTIC
+ * (ADR-082). [visitId] makes each opening a separate entry (ADR-067).
+ */
+@Serializable
+data class ChildrenComicBooks(val themeId: String, val visitId: String) : AppNavKey
+
 /** Root of the Favorites tab (ADR-036). */
 @Serializable
 data object Favorites : AppNavKey

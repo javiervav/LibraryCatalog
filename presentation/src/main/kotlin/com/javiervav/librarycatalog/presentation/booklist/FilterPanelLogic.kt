@@ -58,6 +58,7 @@ internal data class FilterDraft(
     val origin: ComicOriginUIModel? = null,
     val years: YearChoice = YearChoice.ANY,
     val audience: ComicAudienceUIModel? = null,
+    val age: ChildrenAgeUIModel? = null,
     val onlyAvailable: Boolean = false,
 ) : Serializable
 
@@ -71,6 +72,7 @@ internal fun BookListFilterUIModel.toDraft(): FilterDraft = FilterDraft(
         is YearFilterUIModel.Custom -> YearChoice.CUSTOM
     },
     audience = audience,
+    age = age,
     onlyAvailable = onlyAvailable,
 )
 
@@ -99,6 +101,7 @@ internal fun FilterDraft.toFilter(from: String, to: String): BookListFilterUIMod
         origin = origin,
         years = years.toFilter(from, to),
         audience = audience,
+        age = age,
         onlyAvailable = onlyAvailable,
     ).normalized()
 

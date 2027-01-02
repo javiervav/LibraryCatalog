@@ -3,13 +3,18 @@ package com.javiervav.librarycatalog.presentation.detail
 import com.javiervav.librarycatalog.domain.model.AuthorId
 import com.javiervav.librarycatalog.domain.model.AuthorModel
 import com.javiervav.librarycatalog.domain.model.BookCopyModel
+import com.javiervav.librarycatalog.domain.model.ChildrenThemeModel
 import com.javiervav.librarycatalog.domain.model.ComicThemeModel
 import com.javiervav.librarycatalog.domain.model.CopyStatusModel
 import com.javiervav.librarycatalog.domain.model.aBookDetailModel
+import com.javiervav.librarycatalog.presentation.common.ChildrenThemeUIModel
 import com.javiervav.librarycatalog.presentation.common.ComicThemeUIModel
+import com.javiervav.librarycatalog.presentation.common.ThemeTargetUIModel
+import com.javiervav.librarycatalog.presentation.navigation.themeListKey
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
+import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
@@ -224,9 +229,9 @@ class DetailUIMapperTest {
 
         assertEquals(
             listOf(
-                ComicThemeUIModel.ADVENTURE,
-                ComicThemeUIModel.HISTORICAL,
-                ComicThemeUIModel.SOCIAL_POLITICAL,
+                comics(ComicThemeUIModel.ADVENTURE),
+                comics(ComicThemeUIModel.HISTORICAL),
+                comics(ComicThemeUIModel.SOCIAL_POLITICAL),
             ),
             ui.themes,
         )
@@ -243,6 +248,140 @@ class DetailUIMapperTest {
 
         val ui = aBookDetailModel(themes = themes, copies = emptyList()).toUIModel()
 
-        assertEquals(listOf(ComicThemeUIModel.HISTORICAL), ui.themes)
+        assertEquals(listOf(comics(ComicThemeUIModel.HISTORICAL)), ui.themes)
     }
+
+    @Test
+    fun `a book that is not for children ignores its children themes and keeps the erotic one`() {
+        val ui = aBookDetailModel(
+            themes = setOf(ComicThemeModel.HUMOR, ComicThemeModel.EROTIC),
+            isForChildren = false,
+            childrenThemes = setOf(ChildrenThemeModel.HUMOR, ChildrenThemeModel.ANIMALS),
+        ).toUIModel()
+
+        assertEquals(
+            listOf(comics(ComicThemeUIModel.HUMOR), comics(ComicThemeUIModel.EROTIC)),
+            ui.themes,
+        )
+    }
+
+    @Test
+    fun `a book for children has its comic pills first and then the children ones`() {
+        val ui = aChildrensBook(
+            themes = linkedSetOf(ComicThemeModel.SUPERHERO, ComicThemeModel.FANTASY),
+            childrenThemes = linkedSetOf(
+                ChildrenThemeModel.COMIC,
+                ChildrenThemeModel.SCARY,
+                ChildrenThemeModel.STORIES,
+            ),
+        )
+
+        assertEquals(
+            listOf(
+                childrenComics(ComicThemeUIModel.FANTASY),
+                childrenComics(ComicThemeUIModel.SUPERHERO),
+                children(ChildrenThemeUIModel.STORIES),
+                children(ChildrenThemeUIModel.SCARY),
+                children(ChildrenThemeUIModel.COMIC),
+            ),
+            ui.themes,
+        )
+    }
+
+    @Test
+    fun `Aventuras and Humor of both sides are one pill, where the comic one is`() {
+        val ui = aChildrensBook(
+            themes = setOf(
+                ComicThemeModel.ADVENTURE,
+                ComicThemeModel.HORROR,
+                ComicThemeModel.HUMOR,
+            ),
+            childrenThemes = setOf(
+                ChildrenThemeModel.ANIMALS,
+                ChildrenThemeModel.ADVENTURE,
+                ChildrenThemeModel.HUMOR,
+            ),
+        )
+
+        assertEquals(
+            listOf(
+                children(ChildrenThemeUIModel.ADVENTURE),
+                childrenComics(ComicThemeUIModel.HORROR),
+                children(ChildrenThemeUIModel.HUMOR),
+                children(ChildrenThemeUIModel.ANIMALS),
+            ),
+            ui.themes,
+        )
+    }
+
+    @Test
+    fun `a comic Aventuras or Humor alone opens the children list too`() {
+        val ui = aChildrensBook(
+            themes = setOf(ComicThemeModel.ADVENTURE, ComicThemeModel.HUMOR),
+        )
+
+        assertEquals(
+            listOf(
+                children(ChildrenThemeUIModel.ADVENTURE),
+                children(ChildrenThemeUIModel.HUMOR),
+            ),
+            ui.themes,
+        )
+    }
+
+    @Test
+    fun `a children Humor alone goes with the children pills`() {
+        val ui = aChildrensBook(
+            themes = setOf(ComicThemeModel.HORROR),
+            childrenThemes = setOf(ChildrenThemeModel.HUMOR, ChildrenThemeModel.STORIES),
+        )
+
+        assertEquals(
+            listOf(
+                childrenComics(ComicThemeUIModel.HORROR),
+                children(ChildrenThemeUIModel.STORIES),
+                children(ChildrenThemeUIModel.HUMOR),
+            ),
+            ui.themes,
+        )
+    }
+
+    @Test
+    fun `a book for children has no erotic pill`() {
+        val withAnother = aChildrensBook(
+            themes = setOf(ComicThemeModel.ROMANCE, ComicThemeModel.EROTIC),
+        )
+        val alone = aChildrensBook(themes = setOf(ComicThemeModel.EROTIC))
+
+        assertEquals(listOf(childrenComics(ComicThemeUIModel.ROMANCE)), withAnother.themes)
+        assertTrue(alone.themes.isEmpty())
+    }
+
+    @Test
+    fun `every pill of a book for children opens a list, once each`() {
+        val ui = aChildrensBook(
+            themes = ComicThemeModel.entries.toSet(),
+            childrenThemes = ChildrenThemeModel.entries.toSet(),
+        )
+
+        // 13 comic themes and 12 children ones, with two names of both sides.
+        assertEquals(23, ui.themes.size)
+        assertEquals(23, ui.themes.toSet().size)
+        ui.themes.forEach { assertNotNull(themeListKey(it, "a"), "$it") }
+    }
+
+    private fun aChildrensBook(
+        themes: Set<ComicThemeModel> = emptySet(),
+        childrenThemes: Set<ChildrenThemeModel> = emptySet(),
+    ): BookDetailUIModel = aBookDetailModel(
+        themes = themes,
+        isForChildren = true,
+        childrenThemes = childrenThemes,
+    ).toUIModel()
+
+    private fun comics(theme: ComicThemeUIModel) = ThemeTargetUIModel.Comics(theme)
+
+    private fun children(theme: ChildrenThemeUIModel) = ThemeTargetUIModel.Children(theme)
+
+    private fun childrenComics(theme: ComicThemeUIModel) = ThemeTargetUIModel.ChildrenComics(theme)
 }

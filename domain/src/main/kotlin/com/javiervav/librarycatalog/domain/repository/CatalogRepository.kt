@@ -6,6 +6,8 @@ import com.javiervav.librarycatalog.domain.model.AuthorId
 import com.javiervav.librarycatalog.domain.model.BookDetailModel
 import com.javiervav.librarycatalog.domain.model.BookId
 import com.javiervav.librarycatalog.domain.model.BookOrderModel
+import com.javiervav.librarycatalog.domain.model.ChildrenFilterModel
+import com.javiervav.librarycatalog.domain.model.ChildrenListModel
 import com.javiervav.librarycatalog.domain.model.ComicFilterModel
 import com.javiervav.librarycatalog.domain.model.ComicThemeModel
 import com.javiervav.librarycatalog.domain.model.SearchPageModel
@@ -32,6 +34,18 @@ interface CatalogRepository {
     suspend fun getComicsByTheme(
         theme: ComicThemeModel,
         filter: ComicFilterModel,
+        order: BookOrderModel,
+        page: Int,
+    ): Outcome<SearchPageModel, CatalogError>
+
+    /**
+     * Loanable books from 0 to 13 at González Garcés. page is 0-based. Main-safe. Never fails with
+     * CatalogError.NotFound. [ChildrenFilterModel.age] UP_TO_5 requires a list whose includesUpTo5
+     * is true (IllegalArgumentException).
+     */
+    suspend fun getChildrenBooks(
+        list: ChildrenListModel,
+        filter: ChildrenFilterModel,
         order: BookOrderModel,
         page: Int,
     ): Outcome<SearchPageModel, CatalogError>

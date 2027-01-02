@@ -399,7 +399,16 @@ class OpacCatalogRemoteDataSourceTest {
         sortBy: String = "popularity_dsc",
         offset: Int = 0,
         excludesComicRoom: Boolean = false,
-    ) = ThemeSearchRequest(genres, audiences, years, sortBy, offset, excludesComicRoom)
+        loanableBooksOnly: Boolean = false,
+    ) = ThemeSearchRequest(
+        genres,
+        audiences,
+        years,
+        sortBy,
+        offset,
+        excludesComicRoom,
+        loanableBooksOnly,
+    )
 
     /** Raw query of a theme search, with what the language interceptor adds. */
     private suspend fun rawQuery(request: ThemeSearchRequest): String? {
@@ -451,6 +460,60 @@ class OpacCatalogRemoteDataSourceTest {
             query,
         )
     }
+
+    @Test
+    fun `searchByTheme of loanable books sends the item and record types before the ages`() =
+        runTest {
+            val query = rawQuery(
+                request(
+                    genres = listOf("Fantasía"),
+                    audiences = listOf('a', 'b', 'c'),
+                    years = 2022..2027,
+                    offset = 20,
+                    excludesComicRoom = true,
+                    loanableBooksOnly = true,
+                ),
+            )
+
+            assertEquals(
+                "idx=kw&q=*" +
+                    "&op=not&idx=callnum&q=CE&op=not&idx=callnum&q=CA" +
+                    "&op=not&idx=callnum&q=CM&op=not&idx=callnum&q=CU" +
+                    "&limit=branch%3ABC&limit=index-term-genre.raw%3AFantas%25EDa" +
+                    "&limit=itype.raw%3ALP&limit=rtype%3Aa" +
+                    "&limit=mc-ta.raw%3Aa&limit=mc-ta.raw%3Ab&limit=mc-ta.raw%3Ac" +
+                    "&limit-yr=2022-2027" +
+                    themeEnd(20),
+                query,
+            )
+        }
+
+    @Test
+    fun `searchByTheme of loanable books redirected to a single book requests its detail`() =
+        runTest {
+            val harness = Harness(
+                listOf(
+                    Canned(302, location = "/cgi-bin/koha/opac-detail.pl?biblionumber=9"),
+                    Canned(200, body = detailPage),
+                ),
+            )
+
+            val page = harness.source.searchByTheme(
+                request(
+                    genres = listOf("Miedo"),
+                    audiences = listOf('a'),
+                    excludesComicRoom = true,
+                    loanableBooksOnly = true,
+                ),
+            )
+
+            assertEquals(2, harness.requests.size)
+            assertNull(harness.requests.last().url.queryParameter("limit"))
+            assertNull(harness.requests.last().url.queryParameter("op"))
+            assertEquals("9", page.results.single().biblionumber)
+            assertEquals(false, page.hasNextPage)
+            assertEquals(1, page.totalCount)
+        }
 
     @Test
     fun `searchByTheme without filters sends the raw url tried on the web`() = runTest {

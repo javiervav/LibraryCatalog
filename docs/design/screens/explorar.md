@@ -60,9 +60,12 @@ De arriba abajo:
 
 **Casilla (dirección A, aprobada):** fondo `surfaceContainer`, esquina de 16 dp, alto mínimo
 64 dp, relleno de 12 dp salvo al final, de 8 dp; icono de 24 dp en su color (ver "Color en las casillas") a la izquierda, 8 dp y el nombre (14 sp
-medio, `onSurface`, hasta 2 líneas, sin elipsis). Toda la casilla se toca. Sin contadores (evita
-peticiones), sin portadas y sin fondos de color. Las dos casillas de una fila tienen el
-mismo alto.
+medio, `onSurface`, sin límite de líneas ni elipsis: la casilla crece, como las infantiles). Toda
+la casilla se toca. Sin contadores (evita peticiones), sin portadas y sin fondos de color. Las dos
+casillas de una fila tienen el mismo alto.
+
+Cambio del 2027-01-02: antes decía "hasta 2 líneas". A "¿Corrijo el diseño para quitar el límite
+de 2 líneas en las casillas de cómics?", el usuario respondió: "sí, corrige el diseño".
 
 Orden fijo, de izquierda a derecha y de arriba abajo:
 

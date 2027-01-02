@@ -545,7 +545,7 @@ graph TD
    permisos nuevos; `:app` no cambia. W8 (ordenar por año): **listo** tras W7 (ADR-069 Accepted).
    Filtro de las temáticas (rama `feature/theme-filter`; pasos L1 a L5 de `ui-models.md`, 7.21): **listos**, en orden
    (ADR-078, ADR-079 y ADR-081 Accepted, 2027-01-01; diseño Approved). Después, Explorar infantil (rama `feature/explore-children`
-   desde `main`; pasos I1 a I5 de 7.22): **listos**, en orden (ADR-076, ADR-077 y ADR-080 Accepted, 2027-01-01). Los dos, sin módulos, paquetes, dependencias ni permisos nuevos.
+   desde `main`; pasos I1 a I5 de 7.22): **listos**, en orden (ADR-076, ADR-077, ADR-080 y ADR-082 Accepted, 2027-01-01). Los dos, sin módulos, paquetes, dependencias ni permisos nuevos.
 2. **Revisión automática de cada paso:** el reviewer revisa los commits del paso. Solo
    los bloqueos vuelven al developer, como máximo dos vueltas. Desviaciones menores y
    sugerencias se acumulan para el usuario.

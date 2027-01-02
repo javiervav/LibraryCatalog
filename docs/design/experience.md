@@ -128,6 +128,8 @@ Pantalla en [screens/ficha-tematicas.md](screens/ficha-tematicas.md).
   se muestra nada (principio 7).
 - Un libro infantil (por su sala en la González Garcés) muestra las de cómic y las infantiles, sin
   repetir nombres, y desde él solo se llega a listas de libros infantiles (Approved 2027-01-01).
+  En el lado infantil no existe "Erótico", ni pill ni lista ("sí, quita Erótico del lado infantil y
+  sigue").
 - Tocar una pill abre la lista de esa temática, de segundo nivel; atrás vuelve a la ficha. Se
   puede encadenar ficha, lista y ficha, como con "Autores".
 

@@ -10,7 +10,8 @@ demás posiciones y estilos que dibuja quedan descartados, solo como registro.
 
 **Libros infantiles (Approved, 2027-01-01):** un libro de las salas infantiles de la González
 Garcés muestra las pills de cómic y las infantiles que le correspondan, sin repetir nombres, y cada
-una abre una lista solo con libros infantiles. Las reglas de las secciones 2, 6 y 8 siguen iguales
+una abre una lista solo con libros infantiles. **Nunca "Erótico"** en esos libros (usuario: "sí,
+quita Erótico del lado infantil y sigue"). Las reglas de las secciones 2, 6 y 8 siguen iguales
 para los libros de adultos; las de los infantiles están en
 [explorar-infantil.md](explorar-infantil.md), sección 7, y su mockup
 [explorar-infantil.html](../mockups/explorar-infantil.html). La sección 2 ya no limita a "solo las

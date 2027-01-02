@@ -71,10 +71,14 @@ internal fun NoVisibleBooksContent(
 
 /** The catalog filters leave no book. */
 @Composable
-internal fun NoFilteredBooksMessage(onClearClick: () -> Unit, modifier: Modifier = Modifier) {
+internal fun NoFilteredBooksMessage(
+    @StringRes textRes: Int,
+    onClearClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
     FilterResultMessage(
         iconRes = R.drawable.ic_tune,
-        text = stringResource(R.string.filter_empty_comics),
+        text = stringResource(textRes),
         actionRes = R.string.filter_clear,
         onActionClick = onClearClick,
         modifier = modifier,

@@ -1,6 +1,8 @@
 package com.javiervav.librarycatalog.presentation.booklist
 
 import com.javiervav.librarycatalog.domain.model.BookOrderModel
+import com.javiervav.librarycatalog.domain.model.ChildrenAgeModel
+import com.javiervav.librarycatalog.domain.model.ChildrenFilterModel
 import com.javiervav.librarycatalog.domain.model.ComicAudienceModel
 import com.javiervav.librarycatalog.domain.model.ComicFilterModel
 import com.javiervav.librarycatalog.domain.model.ComicOriginModel
@@ -27,6 +29,16 @@ internal fun BookListFilterUIModel.toModel(currentYear: Int): ComicFilterModel =
     years = years.toModel(currentYear),
     audience = audience?.toModel(),
 )
+
+/** The same as [toModel], for a children's list. */
+internal fun BookListFilterUIModel.toChildrenModel(currentYear: Int): ChildrenFilterModel =
+    ChildrenFilterModel(age = age?.toModel(), years = years.toModel(currentYear))
+
+private fun ChildrenAgeUIModel.toModel(): ChildrenAgeModel = when (this) {
+    ChildrenAgeUIModel.UP_TO_5 -> ChildrenAgeModel.UP_TO_5
+    ChildrenAgeUIModel.FROM_6_TO_8 -> ChildrenAgeModel.FROM_6_TO_8
+    ChildrenAgeUIModel.FROM_9_TO_13 -> ChildrenAgeModel.FROM_9_TO_13
+}
 
 private fun ComicOriginUIModel.toModel(): ComicOriginModel = when (this) {
     ComicOriginUIModel.EUROPEAN -> ComicOriginModel.EUROPEAN

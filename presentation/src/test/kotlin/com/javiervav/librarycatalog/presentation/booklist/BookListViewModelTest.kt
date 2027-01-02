@@ -6,6 +6,10 @@ import com.javiervav.librarycatalog.domain.model.AuthorId
 import com.javiervav.librarycatalog.domain.model.BookDetailModel
 import com.javiervav.librarycatalog.domain.model.BookId
 import com.javiervav.librarycatalog.domain.model.BookOrderModel
+import com.javiervav.librarycatalog.domain.model.ChildrenAgeModel
+import com.javiervav.librarycatalog.domain.model.ChildrenFilterModel
+import com.javiervav.librarycatalog.domain.model.ChildrenListModel
+import com.javiervav.librarycatalog.domain.model.ChildrenThemeModel
 import com.javiervav.librarycatalog.domain.model.ComicAudienceModel
 import com.javiervav.librarycatalog.domain.model.ComicFilterModel
 import com.javiervav.librarycatalog.domain.model.ComicOriginModel
@@ -15,6 +19,7 @@ import com.javiervav.librarycatalog.domain.model.YearRangeModel
 import com.javiervav.librarycatalog.domain.model.aBookSummaryModel
 import com.javiervav.librarycatalog.domain.repository.CatalogRepository
 import com.javiervav.librarycatalog.domain.usecase.GetBooksByAuthorUseCase
+import com.javiervav.librarycatalog.domain.usecase.GetChildrenBooksUseCase
 import com.javiervav.librarycatalog.domain.usecase.GetComicsByThemeUseCase
 import com.javiervav.librarycatalog.presentation.MainDispatcherRule
 import com.javiervav.librarycatalog.presentation.common.ErrorUIModel
@@ -32,13 +37,14 @@ class BookListViewModelTest {
     @get:Rule
     val mainDispatcherRule = MainDispatcherRule()
 
-    /** [source] tells which of the two operations of the repository was called. */
+    /** [source] tells which of the three operations of the repository was called. */
     private data class Request(val source: BookListSource, val order: BookOrderModel, val page: Int)
 
     /** Repository whose calls stay suspended until the test completes them. */
     private class ControlledRepository : CatalogRepository {
         val requests = mutableListOf<Request>()
         val filters = mutableListOf<ComicFilterModel>()
+        val childrenFilters = mutableListOf<ChildrenFilterModel>()
         private val results =
             mutableListOf<CompletableDeferred<Outcome<SearchPageModel, CatalogError>>>()
 
@@ -80,6 +86,16 @@ class BookListViewModelTest {
             return suspendRequest(Request(BookListSource.Theme(theme), order, page))
         }
 
+        override suspend fun getChildrenBooks(
+            list: ChildrenListModel,
+            filter: ChildrenFilterModel,
+            order: BookOrderModel,
+            page: Int,
+        ): Outcome<SearchPageModel, CatalogError> {
+            childrenFilters += filter
+            return suspendRequest(Request(BookListSource.Children(list), order, page))
+        }
+
         override suspend fun getBookDetail(id: BookId): Outcome<BookDetailModel, CatalogError> =
             error("Not used by the book list tests")
     }
@@ -95,11 +111,12 @@ class BookListViewModelTest {
             source,
             GetBooksByAuthorUseCase(repository),
             GetComicsByThemeUseCase(repository),
+            GetChildrenBooksUseCase(repository),
         )
     }
 
     // Not a property initializer: it loads on creation and needs the Main dispatcher set by the
-    // rule. The tests of a theme open their own list.
+    // rule. The tests of a theme or of a children's list open their own.
     @Before
     fun openAuthor() = open(BookListSource.Author(authorId))
 
@@ -684,5 +701,114 @@ class BookListViewModelTest {
         assertEquals(listOf(request(0)), repository.requests)
         assertEquals(BookListFilterUIModel(), books().filter)
         assertEquals(listOf("1", "2"), visibleIds())
+    }
+
+    private val animals =
+        BookListSource.Children(ChildrenListModel.Theme(ChildrenThemeModel.ANIMALS))
+
+    private fun childrenRequest(page: Int, order: BookOrderModel = BookOrderModel.MOST_POPULAR) =
+        Request(animals, order, page)
+
+    @Test
+    fun `a children's list requests page 0 by popularity without filters`() {
+        open(animals)
+
+        assertEquals(loading(BookOrderUIModel.MOST_POPULAR), viewModel.state.value)
+        assertEquals(listOf(childrenRequest(0)), repository.requests)
+        assertEquals(listOf(ChildrenFilterModel()), repository.childrenFilters)
+    }
+
+    @Test
+    fun `a children's list asks only for children's books, also on later requests`() {
+        open(animals)
+        repository.complete(Outcome.Failure(CatalogError.Network))
+        viewModel.onEvent(BookListUIEvent.Retry)
+        repository.complete(page("1", hasMore = true))
+        viewModel.onEvent(BookListUIEvent.LoadNextPage)
+        repository.complete(Outcome.Failure(CatalogError.Network))
+        viewModel.onEvent(BookListUIEvent.RetryNextPage)
+        repository.complete(page("2"))
+        change(BookOrderUIModel.OLDEST_FIRST)
+
+        assertEquals(
+            listOf(
+                childrenRequest(0),
+                childrenRequest(0),
+                childrenRequest(1),
+                childrenRequest(1),
+                childrenRequest(0, BookOrderModel.OLDEST_FIRST),
+            ),
+            repository.requests,
+        )
+        assertEquals(emptyList(), repository.filters)
+    }
+
+    @Test
+    fun `age and years reach a children's list, and the following pages and orders keep them`() {
+        open(animals)
+        repository.complete(page("1", "2"))
+
+        apply(
+            BookListFilterUIModel(
+                years = YearFilterUIModel.LastTwo,
+                age = ChildrenAgeUIModel.UP_TO_5,
+            ),
+        )
+        assertIs<BookListUIState.Loading>(viewModel.state.value)
+        repository.complete(page("1", hasMore = true))
+        viewModel.onEvent(BookListUIEvent.LoadNextPage)
+        repository.complete(page("2"))
+        change(BookOrderUIModel.NEWEST_FIRST)
+
+        val filter = ChildrenFilterModel(
+            age = ChildrenAgeModel.UP_TO_5,
+            years = YearRangeModel(from = currentYear - 1, to = null),
+        )
+        assertEquals(
+            listOf(ChildrenFilterModel(), filter, filter, filter),
+            repository.childrenFilters,
+        )
+    }
+
+    @Test
+    fun `removing the age requests page 0 without it`() {
+        open(animals)
+        repository.complete(page("1", "2"))
+        apply(BookListFilterUIModel(age = ChildrenAgeUIModel.FROM_6_TO_8))
+        repository.complete(page())
+        assertIs<BookListUIState.Empty>(viewModel.state.value)
+
+        remove(FilterCriterion.AGE)
+
+        assertEquals(3, repository.requests.size)
+        assertEquals(ChildrenFilterModel(), repository.childrenFilters.last())
+        assertEquals(BookListFilterUIModel(), viewModel.state.value.filter)
+    }
+
+    @Test
+    fun `only available asks a children's list for nothing new`() {
+        open(animals)
+        repository.complete(mixedPage())
+
+        apply(onlyAvailable)
+
+        assertEquals(listOf(childrenRequest(0)), repository.requests)
+        assertEquals(listOf("1"), visibleIds())
+    }
+
+    @Test
+    fun `the children's comics of a theme are asked for as a children's list`() {
+        val manga = BookListSource.Children(ChildrenListModel.Comics(ComicThemeModel.MANGA))
+
+        open(manga)
+        repository.complete(page("1", "2"))
+        apply(BookListFilterUIModel(age = ChildrenAgeUIModel.FROM_9_TO_13))
+
+        val request = Request(manga, BookOrderModel.MOST_POPULAR, page = 0)
+        assertEquals(listOf(request, request), repository.requests)
+        assertEquals(
+            ChildrenFilterModel(age = ChildrenAgeModel.FROM_9_TO_13),
+            repository.childrenFilters.last(),
+        )
     }
 }

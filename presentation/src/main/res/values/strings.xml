@@ -58,6 +58,9 @@
     <!-- Themes section, after the copies (docs/design/screens/ficha-tematicas.md, section 8). -->
     <string name="detail_section_themes">Temáticas</string>
     <string name="detail_theme_description">Ver cómics de la temática %1$s</string>
+    <!-- Pills of a book for children (docs/design/screens/explorar-infantil.md, section 9). -->
+    <string name="detail_theme_description_children">Ver libros infantiles de la temática %1$s</string>
+    <string name="detail_theme_description_children_comics">Ver cómics infantiles de la temática %1$s</string>
     <string name="detail_section_data">Datos</string>
     <string name="detail_label_responsibility">Autoría</string>
     <string name="detail_label_publisher">Editorial</string>
@@ -102,10 +105,12 @@
     <!-- Screen reader only; %1$s is the active order in lowercase. -->
     <string name="authorbooks_order_description">Ordenar: %1$s</string>
 
-    <!-- Explore screen. Texts fixed by docs/design/screens/explorar.md, sections 3 and 8 (Spanish).
-         The themes are in screen order. -->
+    <!-- Explore screen. Texts fixed by docs/design/screens/explorar.md, sections 3 and 8, and
+         docs/design/screens/explorar-infantil.md, sections 3 and 9 (Spanish). The themes are in
+         screen order. -->
     <string name="explore_title">Explorar</string>
-    <string name="explore_subtitle">Cómics por temática</string>
+    <string name="explore_side_comics">Cómics</string>
+    <string name="explore_side_children">Infantil</string>
     <string name="explore_theme_adventure">Aventuras</string>
     <string name="explore_theme_fantasy">Fantástico</string>
     <string name="explore_theme_science_fiction">Ciencia ficción</string>
@@ -121,8 +126,24 @@
     <string name="explore_theme_romance">Romántico</string>
     <string name="explore_theme_erotic">Erótico</string>
 
+    <!-- Themes of the "Infantil" side, also the titles of their lists. -->
+    <string name="children_theme_stories">Cuentos</string>
+    <string name="children_theme_animals">Animales</string>
+    <string name="children_theme_adventure">Aventuras</string>
+    <string name="children_theme_fantasy">Fantasía</string>
+    <string name="children_theme_humor">Humor</string>
+    <string name="children_theme_mystery">Misterio</string>
+    <string name="children_theme_scary">Miedo</string>
+    <string name="children_theme_real_life">Vida real</string>
+    <string name="children_theme_world_around_me">El mundo que me rodea</string>
+    <string name="children_theme_poetry_and_songs">Poesía y canciones</string>
+    <string name="children_theme_surprise_books">Libros con sorpresa</string>
+    <string name="children_theme_comic">Cómic</string>
+
     <!-- List of a comic theme. Text fixed by docs/design/screens/explorar.md, section 8. -->
     <string name="themebooks_empty">No hay cómics de esta temática en la biblioteca</string>
+    <!-- Children's list. Text fixed by docs/design/screens/explorar-infantil.md, section 9. -->
+    <string name="childrenbooks_empty">No hay libros infantiles de esta temática en la biblioteca</string>
 
     <!-- Filter panel of a list. Texts fixed by docs/design/screens/filtro-tematicas.md, section 9
          (Spanish). -->
@@ -150,6 +171,14 @@
     <string name="filter_audience_adult">Adulto</string>
     <string name="filter_audience_teen">Adolescente</string>
     <string name="filter_audience_children">Infantil</string>
+    <!-- Age, in the children's lists only. Texts fixed by docs/design/screens/explorar-infantil.md,
+         section 9 (Spanish). -->
+    <string name="filter_age">Edad</string>
+    <string name="filter_age_all">Todas</string>
+    <string name="filter_age_up_to_5">0 a 5</string>
+    <string name="filter_age_6_to_8">6 a 8</string>
+    <string name="filter_age_9_to_13">9 a 13</string>
+    <string name="filter_age_comic_hint">En Cómic no salen los de 0 a 5 años</string>
     <string name="filter_only_available">Solo disponibles</string>
     <string name="filter_only_available_hint">Oculta las no disponibles en la González Garcés</string>
 
@@ -161,6 +190,9 @@
     <string name="filter_chip_until">Hasta %1$d</string>
     <string name="filter_chip_range">%1$d–%2$d</string>
     <string name="filter_chip_year">Año %1$d</string>
+    <string name="filter_chip_age_up_to_5">0 a 5 años</string>
+    <string name="filter_chip_age_6_to_8">6 a 8 años</string>
+    <string name="filter_chip_age_9_to_13">9 a 13 años</string>
     <plurals name="filter_available_count">
         <item quantity="one">%1$d disponible de %2$d obras</item>
         <item quantity="other">%1$d disponibles de %2$d obras</item>
@@ -169,6 +201,8 @@
     <string name="filter_reviewed_count">Revisadas %1$d de %2$d</string>
     <string name="filter_searching_available">Buscando disponibles…</string>
     <string name="filter_empty_comics">Ningún cómic con estos filtros</string>
+    <!-- The same in a children's list (explorar-infantil.md, sections 8 and 9). -->
+    <string name="filter_empty_books">Ningún libro con estos filtros</string>
     <plurals name="filter_none_available">
         <item quantity="one">La única obra no está disponible</item>
         <item quantity="other">Ninguna de las %1$d obras está disponible</item>

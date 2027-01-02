@@ -59,6 +59,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.javiervav.librarycatalog.presentation.R
 import com.javiervav.librarycatalog.presentation.common.EnlargedCover
 import com.javiervav.librarycatalog.presentation.common.ErrorUIModel
+import com.javiervav.librarycatalog.presentation.common.ThemeTargetUIModel
 import com.javiervav.librarycatalog.presentation.common.enlargedCoverFadeMillis
 import com.javiervav.librarycatalog.presentation.common.rememberAnimationsEnabled
 import com.javiervav.librarycatalog.presentation.search.CenteredMessage
@@ -74,7 +75,7 @@ fun DetailScreen(
     viewModel: DetailViewModel,
     onBack: () -> Unit,
     onAuthorClick: (authorId: String, authorName: String) -> Unit,
-    onThemeClick: (themeId: String) -> Unit,
+    onThemeClick: (ThemeTargetUIModel) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -95,7 +96,7 @@ internal fun DetailScreen(
     onEvent: (DetailUIEvent) -> Unit,
     onBack: () -> Unit,
     onAuthorClick: (authorId: String, authorName: String) -> Unit,
-    onThemeClick: (themeId: String) -> Unit,
+    onThemeClick: (ThemeTargetUIModel) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     // Kept here so that the top bar can show the title once the header scrolls away.

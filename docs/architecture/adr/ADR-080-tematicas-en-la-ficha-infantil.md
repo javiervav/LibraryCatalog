@@ -1,5 +1,5 @@
 # ADR-080: Temáticas en la ficha de un libro infantil
-- Status: Accepted
+- Status: Accepted (un libro infantil no muestra "Erótico", sustituido en parte por ADR-082, 2027-01-01)
 - Date: 2027-01-01
 - Depends on: ADR-001, ADR-071, ADR-074, ADR-075, ADR-076
 
