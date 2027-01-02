@@ -2851,6 +2851,8 @@ data class FilterOptionsUIModel(
     val origins: List<ComicOriginUIModel>,                                // empty in MANGA and in children's lists
     val audiences: List<ComicAudienceUIModel>,
     val ages: List<ChildrenAgeUIModel>,                                   // block 2; without UP_TO_5 in comics
+    /** Whether to say under the ages why "0 a 5" is missing: only in the "Cómic" tile. */
+    val showsComicAgeHint: Boolean,                                       // block 2
 )
 internal val BookListSource.filterOptions: FilterOptionsUIModel?
 
@@ -2877,8 +2879,8 @@ internal fun validateYears(from: String, to: String, currentYear: Int): YearErro
 ```
 
 **Reducer y ViewModel**
-- `FilterChanged` que solo cambia `onlyAvailable` en `Books`: se copia el filtro y se conserva lo cargado, sin pedir nada. En
-  otro caso: `Loading` con el filtro nuevo y `reorder`, como `OrderChanged`, y se pide la página 0.
+- `FilterChanged` que solo cambia `onlyAvailable` en `Books`, `Loading` o `Empty`: se copia el filtro y se conserva el estado, sin
+  pedir nada (`Empty`, desde 2027-01-02: el catálogo ya respondió que no hay obras). En otro caso, también en `Error`: `Loading` con el filtro nuevo y `reorder`, como `OrderChanged`, y se pide la página 0.
 - Aplicar el mismo filtro no hace nada. Con otra carga en curso se cancela, salvo si solo cambia `onlyAvailable`.
 - Todas las mutaciones conservan `filter` y `currentYear`; el orden y el filtro de cada petición salen del estado.
 - "Últimos 2" es desde el año en curso menos 1; "Últimos 5", menos 4, sin extremo final. `currentYear` sale de `Clock`

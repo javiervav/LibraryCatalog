@@ -32,6 +32,8 @@ internal fun reduce(state: BookListUIState, mutation: BookListMutation): BookLis
                 state.copy(filter = mutation.filter)
             state is BookListUIState.Loading && state.keepsLoadWith(mutation.filter) ->
                 state.copy(filter = mutation.filter)
+            state is BookListUIState.Empty && state.keepsLoadWith(mutation.filter) ->
+                state.copy(filter = mutation.filter)
             else -> BookListUIState.Loading(
                 order = state.order,
                 // No number: the one on screen belongs to the previous filter.
@@ -82,11 +84,12 @@ internal fun reduce(state: BookListUIState, mutation: BookListMutation): BookLis
 
 /**
  * Whether [filter] can be applied without asking the catalog again: nothing but "only available"
- * changes, which works over the loaded books (ADR-079), and they are loaded or on their way.
+ * changes, which works over the loaded books (ADR-079), and they are loaded, on their way or known
+ * to be none. After a failure there is nothing to work over.
  */
 internal fun BookListUIState.keepsLoadWith(filter: BookListFilterUIModel): Boolean =
     filter == this.filter.copy(onlyAvailable = filter.onlyAvailable) &&
-        (this is BookListUIState.Books || this is BookListUIState.Loading)
+        this !is BookListUIState.Error
 
 /**
  * State after any loaded page, with the order and the filter of the [previous] one. Repeated books

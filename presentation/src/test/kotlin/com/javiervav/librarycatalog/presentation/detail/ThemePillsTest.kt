@@ -18,6 +18,11 @@ class ThemePillsTest {
             R.string.detail_theme_description_children,
             ThemeTargetUIModel.Children(ChildrenThemeUIModel.ANIMALS).descriptionRes(),
         )
+        // "Cómic" is one of the tiles of the children's side, so it is read as the others.
+        assertEquals(
+            R.string.detail_theme_description_children,
+            ThemeTargetUIModel.Children(ChildrenThemeUIModel.COMIC).descriptionRes(),
+        )
         assertEquals(
             R.string.detail_theme_description_children_comics,
             ThemeTargetUIModel.ChildrenComics(ComicThemeUIModel.HORROR).descriptionRes(),

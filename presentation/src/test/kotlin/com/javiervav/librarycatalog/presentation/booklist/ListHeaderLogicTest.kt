@@ -265,6 +265,24 @@ class ListHeaderLogicTest {
     // Reviewed books
 
     @Test
+    fun `the reviewed books go below the number, also with a single book`() {
+        assertEquals(
+            ReviewedUIModel(reviewed = 20, total = 124),
+            books(available = 3, unavailable = 17).headerReviewed,
+        )
+        val onlyBook = books(available = 1, announcedCount = 1)
+        assertEquals(BookCountUIModel.OnlyBookAvailable, onlyBook.headerCount)
+        assertEquals(ReviewedUIModel(reviewed = 1, total = 1), onlyBook.headerReviewed)
+    }
+
+    @Test
+    fun `without a number the reviewed books are not told in the header`() {
+        assertNull(books(unavailable = 20).headerReviewed)
+        assertNull(books(available = 3, filter = noFilter).headerReviewed)
+        assertNull(loading(ReorderUIModel(40), onlyAvailable).headerReviewed)
+    }
+
+    @Test
     fun `the reviewed books are told while some are left to look at`() {
         assertEquals(
             ReviewedUIModel(reviewed = 20, total = 124),

@@ -658,6 +658,22 @@ class BookListViewModelTest {
     }
 
     @Test
+    fun `only available asks nothing for an empty list and keeps it`() {
+        open(theme)
+        repository.complete(page("1", "2"))
+        apply(european)
+        repository.complete(page())
+
+        apply(european.copy(onlyAvailable = true))
+        assertIs<BookListUIState.Empty>(viewModel.state.value)
+        remove(FilterCriterion.ONLY_AVAILABLE)
+
+        assertIs<BookListUIState.Empty>(viewModel.state.value)
+        assertEquals(european, viewModel.state.value.filter)
+        assertEquals(listOf(themeRequest(0), themeRequest(0)), repository.requests)
+    }
+
+    @Test
     fun `with a filter on, order and filter can change while loading and after a failure`() {
         open(theme)
         repository.complete(page("1", "2"))

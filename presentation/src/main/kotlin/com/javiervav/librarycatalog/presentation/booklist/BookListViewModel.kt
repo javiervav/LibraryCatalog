@@ -74,7 +74,7 @@ class BookListViewModel @AssistedInject constructor(
 
     /**
      * Ignored in a list without filter, for the filter already applied and where there is no filter
-     * control. "Only available" alone asks for nothing: the books loaded, or on their way, stay.
+     * control. "Only available" alone asks for nothing, except after a failure.
      */
     private fun applyFilter(filter: BookListFilterUIModel) {
         val current = state.value
